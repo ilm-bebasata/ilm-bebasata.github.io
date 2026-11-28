@@ -1,8 +1,7 @@
-var CACHE='ilm3d-v3';
+var CACHE='ilm3d-v4';
 var FILES=[
  './','./index.html','./manifest.webmanifest','./icon.svg',
- './js/molecules.js','./js/atoms.js','./js/quiz1.js','./js/quiz2.js','./js/viewer3d.js','./js/app.js',
- 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+ './js/molecules.js','./js/atoms.js','./js/quiz1.js','./js/quiz2.js','./js/nano3d.js','./js/viewer3d.js','./js/app.js'
 ];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));
