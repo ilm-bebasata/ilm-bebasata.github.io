@@ -1,6 +1,6 @@
-var CACHE='ilm3d-v2';
+var CACHE='ilm3d-v3';
 var FILES=[
- './','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png',
+ './','./index.html','./manifest.webmanifest','./icon.svg',
  './js/molecules.js','./js/atoms.js','./js/quiz1.js','./js/quiz2.js','./js/viewer3d.js','./js/app.js',
  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
 ];
