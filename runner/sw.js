@@ -1,4 +1,4 @@
-var CACHE='glass-runner-v1';
+var CACHE='glass-runner-v2';
 var FILES=[
  './','./index.html','./manifest.webmanifest','./icon.svg',
  './js/nano3d.js','./js/game.js'
