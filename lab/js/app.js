@@ -26,7 +26,12 @@ var sfx={
 document.addEventListener('pointerdown',function(){ac();},{once:true});
 
 /* ---------- التنقل ---------- */
-function go(fn){if(viewer){viewer.dispose();viewer=null;}window.scrollTo(0,0);fn();}
+function go(fn){try{if(viewer){viewer.dispose();viewer=null;}window.scrollTo(0,0);fn();}catch(e){showErr(e);}}
+window.go=go;
+function showErr(e){var d=document.createElement('div');
+ d.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;background:#5c1f1f;border:1px solid #ef4444;color:#fff;padding:12px 16px;border-radius:12px;z-index:99;font-size:14px;text-align:center';
+ d.textContent='حصل خطأ في التحميل. جرّب تحديث الصفحة';
+ document.body.appendChild(d);setTimeout(function(){d.remove();},5000);console.error(e);}
 function topbar(title,sub,backFn){
  return '<div class="topbar">'+(backFn?'<button class="back-btn" onclick="'+backFn+'">→ رجوع</button>':'<div class="logo">ع</div>')
  +'<div><h1>'+title+'</h1><p>'+sub+'</p></div></div>';}
@@ -78,6 +83,7 @@ function molView(i){
  +'<p>الكتلة المولية: '+m.mw+' جم/مول • الحالة: '+m.state+'</p><p>'+m.desc+'</p>'
  +'<div class="legend">'+legend+'</div></div>'
  +'<p class="footer-note">الأشكال مبنية على الأطوال والزوايا الحقيقية للروابط</p>';
+ if(!window.makeViewer){showErr(new Error('3D lib missing'));return;}
  var stage=document.getElementById('stage');
  viewer=makeViewer(stage,{dist:5});
  viewer.setModel(buildMolecule(m));
@@ -104,6 +110,7 @@ function atomsScreen(){
   +'<i>'+el.z+'</i><b>'+el.sym+'</b><span>'+el.name+'</span></div>';});
  h+='</div><p class="footer-note">الأحجام والمسافات توضيحية وليست بمقياس حقيقي</p>';
  app.innerHTML=h;
+ if(!window.makeViewer){showErr(new Error('3D lib missing'));return;}
  var stage=document.getElementById('stage');
  viewer=makeViewer(stage,{dist:6.5});
  var built=buildAtom(a);
@@ -221,6 +228,7 @@ window.startGame=function(){
    stageHtml:'<div class="stage" id="stage" style="margin-bottom:14px"><div class="badge">؟</div><div class="hint">اسحب للتدوير وافحص الجزيء من كل الجهات</div></div>',
    stageMount:function(){var st=document.getElementById('stage');
     if(viewer)viewer.dispose();
+    if(!window.makeViewer)return;
     viewer=makeViewer(st,{dist:5});viewer.setModel(buildMolecule(Q.mol));},
    back:'sfx.click();go(gameScreen)',nextLabel:'التالي',
    onEnd:function(state){
