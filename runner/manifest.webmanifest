@@ -1,0 +1,17 @@
+{
+  "name": "ممر الزجاج | علم ببساطة",
+  "short_name": "ممر الزجاج",
+  "description": "اجرِ في ممر النيون، اتفادى العوائق واجمع العملات - لعبة مجانية تعمل بدون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0e1f",
+  "theme_color": "#0a0e1f",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
