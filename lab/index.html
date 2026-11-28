@@ -12,6 +12,7 @@
 :root{--navy:#0d1830;--card:#16244a;--line:#263763;--orange:#f97316;--gold:#f9c36b;--text:#f5f1e8;--dim:#a9b4cc;--green:#22c55e;--red:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+body{user-select:none;-webkit-user-select:none;touch-action:manipulation}
 body{font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',Arial,sans-serif;background:
  radial-gradient(1200px 600px at 80% -10%,#1c2f5e 0%,transparent 60%),
  radial-gradient(900px 500px at -20% 110%,#241a4a 0%,transparent 55%),var(--navy);
@@ -120,7 +121,7 @@ body{font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',Arial,sans-serif;backgroun
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="js/nano3d.js"></script>
 <script src="js/molecules.js"></script>
 <script src="js/atoms.js"></script>
 <script src="js/quiz1.js"></script>
