@@ -52,7 +52,7 @@ function home(){
  +'</div>'
  +'<div class="stats-row"><div class="stat"><b>12</b><span>جزيء 3D</span></div>'
  +'<div class="stat"><b>20</b><span>عنصر</span></div><div class="stat"><b>40</b><span>سؤال</span></div></div>'
- +'<p class="footer-note">صُنع ب❤️ لقناة علم ببساطة</p>';
+ +'<p class="footer-note">صُنع ب❤️ لقناة <a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:none;font-weight:700">علم ببساطة على يوتيوب</a></p>';
 }
 
 /* ---------- قائمة الجزيئات ---------- */
