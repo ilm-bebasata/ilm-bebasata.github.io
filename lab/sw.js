@@ -1,4 +1,4 @@
-var CACHE='ilm3d-v4';
+var CACHE='ilm3d-v5';
 var FILES=[
  './','./index.html','./manifest.webmanifest','./icon.svg',
  './js/molecules.js','./js/atoms.js','./js/quiz1.js','./js/quiz2.js','./js/nano3d.js','./js/viewer3d.js','./js/app.js'
