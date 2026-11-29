@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1b2a6b">
+<title>مغامرة الحروف والأرقام | علم ببساطة</title>
+<meta name="description" content="لعبة تعليمية للأطفال: الحروف والأرقام والحيوانات والأشكال - مجانية وبدون إنترنت وبدون إعلانات.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{--bg:#1b2a6b;--card:#ffffff;--ink:#2b2f4c;--yel:#ffc93c;--org:#ff8a3c;--grn:#4ade80;--blu:#38bdf8;--pnk:#f472b6;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#28418f,#1b2a6b 60%,#16225a);color:var(--ink);touch-action:manipulation}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;animation:pop .3s ease}
+.hidden{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+h1{color:#fff;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{color:#cdd7ff;font-size:15px;margin-top:6px}
+/* الدليل الكرتوني */
+.buddy{width:110px;height:130px;margin-bottom:6px;animation:floaty 3s ease-in-out infinite}
+/* أزرار الجزر */
+.islands{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;width:100%;max-width:420px}
+.island{border:none;border-radius:26px;padding:22px 10px;font-family:inherit;cursor:pointer;
+ background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .1s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.island:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.island .ic{font-size:44px}
+.island b{font-size:19px}
+.island span{font-size:12px;color:#7c819e}
+.island.c1{background:#fff7e0}.island.c2{background:#e4f8ff}.island.c3{background:#e9ffe9}.island.c4{background:#ffe9f3}
+/* شاشة اللعب */
+.topbar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;z-index:5}
+.pill{background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18);font-size:16px}
+.backbtn{border:none;background:#ffffffcc;border-radius:14px;font-size:20px;padding:8px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.18);font-family:inherit}
+.prompt{color:#fff;font-size:24px;font-weight:800;margin:54px 0 8px;text-shadow:0 2px 0 rgba(0,0,0,.25);min-height:70px;display:flex;align-items:center}
+.big-prompt{font-size:64px;animation:bounce 1.2s infinite}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:420px}
+.choice{border:none;border-radius:24px;background:var(--card);font-family:inherit;cursor:pointer;
+ box-shadow:0 6px 0 rgba(0,0,0,.22);padding:18px 8px;font-size:40px;font-weight:800;transition:transform .1s;display:flex;align-items:center;justify-content:center;min-height:96px}
+.choice:active{transform:scale(.94)}
+.choice.right{background:var(--grn);animation:pop .35s}
+.choice.wrong{background:var(--red);animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.choice .emoji{font-size:48px;font-weight:400}
+.stars{font-size:26px;letter-spacing:4px}
+/* شاشة المكافأة */
+.reward-card{background:#fff;border-radius:30px;padding:30px 26px;box-shadow:0 10px 0 rgba(0,0,0,.25);max-width:360px;width:100%}
+.reward-card h2{font-size:26px;margin-bottom:8px}
+.reward-card p{color:#7c819e;margin-bottom:16px}
+.btn{border:none;border-radius:18px;padding:15px 34px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;
+ background:var(--yel);color:#5a4300;box-shadow:0 5px 0 #d9a400;margin:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a400}
+.btn.blue{background:var(--blu);color:#083a52;box-shadow:0 5px 0 #1d8ec2}
+.btn.blue:active{box-shadow:0 2px 0 #1d8ec2}
+/* كونفيتي */
+.confetti{position:fixed;top:-12px;width:12px;height:12px;z-index:50;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.footer{position:fixed;bottom:8px;left:0;right:0;text-align:center;color:#8893c9;font-size:11px}
+</style>
+</head>
+<body>
+<!-- القايمة الرئيسية -->
+<div class="screen" id="menu">
+  <svg class="buddy" viewBox="0 0 110 130" aria-hidden="true">
+    <!-- دليل كرتوني: ولد -->
+    <circle cx="55" cy="38" r="26" fill="#ffdba8"/>
+    <path d="M29 34 Q33 8 55 8 Q77 8 81 34 Q70 22 55 22 Q40 22 29 34Z" fill="#4a3521"/>
+    <circle cx="45" cy="38" r="4" fill="#2b2f4c"/>
+    <circle cx="65" cy="38" r="4" fill="#2b2f4c"/>
+    <circle cx="46.5" cy="36.5" r="1.3" fill="#fff"/>
+    <circle cx="66.5" cy="36.5" r="1.3" fill="#fff"/>
+    <path d="M46 50 Q55 58 64 50" stroke="#2b2f4c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="33" y="64" width="44" height="46" rx="18" fill="#38bdf8"/>
+    <rect x="33" y="64" width="44" height="14" rx="7" fill="#ffc93c"/>
+    <rect x="16" y="70" width="16" height="30" rx="8" fill="#ffdba8" transform="rotate(18 24 85)"/>
+    <rect x="78" y="70" width="16" height="30" rx="8" fill="#ffdba8" transform="rotate(-18 86 85)"/>
+    <rect x="38" y="108" width="13" height="18" rx="6" fill="#2b2f4c"/>
+    <rect x="59" y="108" width="13" height="18" rx="6" fill="#2b2f4c"/>
+  </svg>
+  <h1>مغامرة الحروف والأرقام</h1>
+  <p class="sub">اختار جزيرة والعب واتعلم! ⭐ النجوم: <b id="menuStars" style="color:var(--yel)">0</b></p>
+  <div class="islands">
+    <button class="island c1" data-go="letters"><span class="ic">🔤</span><b>جزيرة الحروف</b><span>اتعلم حروف اللغة العربية</span></button>
+    <button class="island c2" data-go="numbers"><span class="ic">🔢</span><b>جزيرة الأرقام</b><span>عد واتعلم الأرقام</span></button>
+    <button class="island c3" data-go="animals"><span class="ic">🦁</span><b>جزيرة الحيوانات</b><span>اعرف أسماء الحيوانات</span></button>
+    <button class="island c4" data-go="shapes"><span class="ic">🔺</span><b>جزيرة الأشكال</b><span>الأشكال والألوان</span></button>
+  </div>
+  <p class="footer"><a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg" target="_blank" rel="noopener" style="color:#aab6ea;text-decoration:none">قناة علم ببساطة 📺</a> • بلا إعلانات • تعمل بدون إنترنت</p>
+</div>
+
+<!-- شاشة اللعب العامة -->
+<div class="screen hidden" id="play">
+  <div class="topbar">
+    <button class="backbtn" id="backBtn">🏠</button>
+    <div class="pill">⭐ <span id="starTxt">0</span></div>
+    <div class="pill" id="roundTxt">1 / 8</div>
+  </div>
+  <div class="prompt" id="promptTxt"></div>
+  <div class="choices" id="choices"></div>
+</div>
+
+<!-- شاشة المكافأة -->
+<div class="screen hidden" id="reward">
+  <div class="reward-card">
+    <div style="font-size:60px" id="rewardEmoji">🏆</div>
+    <h2 id="rewardTitle">برافو!</h2>
+    <p id="rewardSub"></p>
+    <div class="stars" id="rewardStars"></div>
+    <div style="margin-top:16px">
+      <button class="btn blue" id="againBtn">🔁 العب تاني</button>
+      <button class="btn" id="homeBtn">🏠 الجزر</button>
+    </div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
