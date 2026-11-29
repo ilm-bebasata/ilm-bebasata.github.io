@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أوراق تدريب للطباعة - علم ببساطة</title>
+<meta name="description" content="أوراق تدريب عربية مجانية للطباعة: تتبع الحروف والأرقام للأطفال، من قناة علم ببساطة">
+<style>
+:root{--navy:#0e2a47;--orange:#ff8c1a;--ink:#1a2b3c;--line:#c9d6e2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f2f6fa;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--navy);color:#fff;border-radius:0 0 18px 18px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--orange);color:var(--navy);font-weight:900;font-size:26px;display:grid;place-items:center}
+h1{font-size:20px}
+.sub{font-size:12px;opacity:.85;margin-top:2px}
+.tabs{display:flex;gap:8px;margin:16px 0 10px}
+.tab{flex:1;padding:11px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+.tab.on{border-color:var(--orange);background:#fff4e6;color:#b35c00}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-bottom:14px}
+.chip{padding:11px 0;text-align:center;font-size:20px;font-weight:800;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:transform .08s}
+.chip:active{transform:scale(.93)}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.actions{display:flex;gap:10px;margin-bottom:18px}
+.btn{flex:1;padding:14px;border:0;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer}
+.btn-p{background:var(--orange);color:#3a2400}
+.btn-n{background:#e2ebf3;color:var(--navy)}
+/* worksheet */
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;box-shadow:0 4px 18px rgba(14,42,71,.08)}
+.sheet h2{text-align:center;color:var(--navy);font-size:26px;margin-bottom:4px}
+.sheet .wordline{text-align:center;font-size:20px;margin-bottom:18px;color:#456}
+.sheet .wordline b{color:#b35c00}
+.rowline{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px dashed var(--line);padding:6px 4px;margin-bottom:14px}
+.trace{font-weight:400;color:#9db3c7;user-select:none;line-height:1}
+.big{font-size:74px}.mid{font-size:56px}.sml{font-size:44px}
+.shapes{display:flex;justify-content:center;gap:22px;font-size:34px;color:#7c93a8;margin:4px 0 18px}
+.count{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:40px;margin:10px 0 16px}
+.foot{text-align:center;margin-top:18px;font-size:12px;color:#789}
+footer{text-align:center;padding:20px;font-size:13px;color:#567}
+footer a{color:#b35c00;font-weight:700;text-decoration:none}
+@media print{
+  body{background:#fff}
+  header,.tabs,.grid,.actions,footer,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .sheet{border:0;border-radius:0;box-shadow:none;padding:10px}
+  .big{font-size:64px}.mid{font-size:50px}.sml{font-size:40px}
+}
+</style>
+</head>
+<body>
+<header><div class="logo">ع</div><div><h1>أوراق تدريب للطباعة</h1><div class="sub">علم ببساطة - مجاني تماماً، اطبع وعلّم</div></div></header>
+<div class="wrap">
+<div class="tabs">
+  <button class="tab on" id="tabL">الحروف</button>
+  <button class="tab" id="tabN">الأرقام</button>
+</div>
+<div class="grid" id="grid"></div>
+<div class="actions">
+  <button class="btn btn-p" id="printBtn">اطبع الورقة</button>
+  <button class="btn btn-n" id="nextBtn">اللي بعده</button>
+</div>
+<div class="sheet" id="sheet"></div>
+</div>
+<footer class="no-print">صُنع بحب من قناة <a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg">علم ببساطة</a> · <a href="../">الصفحة الرئيسية</a> · <a href="../kids/">لعبة الحروف والأرقام</a></footer>
+<script>
+const LETTERS=[
+["أ","أَسَد","🦁"],["ب","بَطَّة","🦆"],["ت","تُفَّاحَة","🍎"],["ث","ثَعْلَب","🦊"],
+["ج","جَمَل","🐪"],["ح","حِصَان","🐎"],["خ","خَرُوف","🐑"],["د","دُبّ","🐻"],
+["ذ","ذُرَة","🌽"],["ر","رِيشَة","🪶"],["ز","زَرَافَة","🦒"],["س","سَمَكَة","🐟"],
+["ش","شَمْس","☀️"],["ص","صَارُوخ","🚀"],["ض","ضِفْدَع","🐸"],["ط","طَائِرَة","✈️"],
+["ظ","ظَرْف","✉️"],["ع","عُصْفُور","🐦"],["غ","غَيْمَة","☁️"],["ف","فَرَاوْلَة","🍓"],
+["ق","قَمَر","🌙"],["ك","كِتَاب","📖"],["ل","لَيْمُون","🍋"],["م","مَوْز","🍌"],
+["ن","نَجْمَة","⭐"],["هـ","هِلَال","🌙"],["و","وَرْدَة","🌹"],["ي","يَد","✋"]];
+const NUMBERS=[["١","واحِد",1],["٢","اِثْنَان",2],["٣","ثَلاثَة",3],["٤","أَرْبَعَة",4],["٥","خَمْسَة",5],
+["٦","سِتَّة",6],["٧","سَبْعَة",7],["٨","ثَمانِيَة",8],["٩","تِسْعَة",9],["١٠","عَشَرَة",10]];
+const NAMES={أ:"الأَلِف",ب:"الباء",ت:"التاء",ث:"الثاء",ج:"الجيم",ح:"الحاء",خ:"الخاء",د:"الدال",ذ:"الذال",ر:"الراء",ز:"الزاي",س:"السين",ش:"الشين",ص:"الصاد",ض:"الضاد",ط:"الطاء",ظ:"الظاء",ع:"العين",غ:"الغين",ف:"الفاء",ق:"القاف",ك:"الكاف",ل:"اللام",م:"الميم",ن:"النون",هـ:"الهاء",و:"الواو",ي:"الياء"};
+let mode="L",idx=0;
+const grid=document.getElementById("grid"),sheet=document.getElementById("sheet");
+function rep(ch,n,cls){let s="";for(let i=0;i<n;i++)s+='<span class="trace '+cls+'">'+ch+"</span>";return s}
+function letterSheet(i){
+ const [ch,word,emo]=LETTERS[i];
+ const join='<div class="shapes"><span>'+ch+"ـ</span><span>ـ"+ch+"ـ</span><span>ـ"+ch+"</span></div>";
+ sheet.innerHTML='<h2>حَرْف '+NAMES[ch]+'</h2>'
+ +'<div class="wordline">'+emo+' <b>'+word+'</b></div>'+join
+ +'<div class="rowline">'+rep(ch,4,"big")+'</div>'
+ +'<div class="rowline">'+rep(ch,5,"mid")+'</div>'
+ +'<div class="rowline">'+rep(ch,6,"sml")+'</div>'
+ +'<div class="foot">قناة علم ببساطة · ilm-bebasata.github.io</div>';
+}
+function numberSheet(i){
+ const [d,name,n]=NUMBERS[i];
+ let emos="";for(let k=0;k<n;k++)emos+='<span>🎈</span>';
+ sheet.innerHTML='<h2>رَقْم '+name+'</h2>'
+ +'<div class="wordline"><b>'+d+'</b> = '+name+'</div>'
+ +'<div class="count">'+emos+'</div>'
+ +'<div class="rowline">'+rep(d,5,"big")+'</div>'
+ +'<div class="rowline">'+rep(d,6,"mid")+'</div>'
+ +'<div class="rowline">'+rep(d,7,"sml")+'</div>'
+ +'<div class="foot">قناة علم ببساطة · ilm-bebasata.github.io</div>';
+}
+function drawGrid(){
+ grid.innerHTML="";
+ const arr=mode==="L"?LETTERS:NUMBERS;
+ arr.forEach((it,i)=>{
+  const b=document.createElement("button");b.className="chip"+(i===idx?" on":"");
+  b.textContent=it[0];b.onclick=()=>{idx=i;render()};grid.appendChild(b);
+ });
+}
+function render(){drawGrid();mode==="L"?letterSheet(idx):numberSheet(idx)}
+document.getElementById("tabL").onclick=()=>{mode="L";idx=0;tabL.classList.add("on");tabN.classList.remove("on");render()};
+document.getElementById("tabN").onclick=()=>{mode="N";idx=0;tabN.classList.add("on");tabL.classList.remove("on");render()};
+document.getElementById("nextBtn").onclick=()=>{idx=(idx+1)%(mode==="L"?28:10);render()};
+document.getElementById("printBtn").onclick=()=>window.print();
+render();
+</script>
+</body>
+</html>
