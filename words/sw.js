@@ -1,4 +1,4 @@
-var CACHE='kelmet-elsor-v1';
+var CACHE='kelmet-elsor-v2';
 var FILES=[
  './','./index.html','./manifest.webmanifest','./icon.svg',
  './js/words.js','./js/game.js'
