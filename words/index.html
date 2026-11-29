@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#171233">
+<title>كلمة السر 60 | علم ببساطة</title>
+<meta name="description" content="كوّن أكبر عدد من الكلمات العربية في 60 ثانية - تحدي يومي مجاني يعمل بدون إنترنت.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root{--bg:#171233;--card:#241d4d;--line:#3a2f6e;--acc:#fbbf24;--vio:#a78bfa;--grn:#4ade80;--red:#f87171;--text:#f4f2ff;--dim:#9a91c9}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:radial-gradient(circle at 50% -10%,#2d2363,#171233 65%);color:var(--text);touch-action:manipulation}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;animation:pop .3s}
+.hidden{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 16px rgba(251,191,36,.7)}50%{text-shadow:0 0 30px rgba(251,191,36,1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes slidein{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+h1{font-size:32px;animation:glow 2.5s infinite}
+.sub{color:var(--dim);font-size:14px;margin:10px 0 20px;line-height:1.9}
+.btn{border:none;border-radius:16px;padding:15px 40px;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;
+ background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3a2600;box-shadow:0 7px 0 #b45309;margin:6px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b45309}
+.btn.ghost{background:transparent;border:2px solid var(--vio);color:var(--vio);box-shadow:none;padding:11px 26px;font-size:15px}
+.stat-row{display:flex;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.stat b{display:block;color:var(--acc);font-size:21px}
+.stat span{font-size:11.5px;color:var(--dim)}
+/* اللعب */
+#playTop{position:fixed;top:0;left:0;right:0;padding:10px 14px;z-index:5}
+.timerbar{height:8px;background:#2c2358;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#fbbf24,#f87171);border-radius:99px;transition:width .2s linear}
+.score-row{display:flex;justify-content:space-between;align-items:center}
+.score-row .score{font-size:26px;font-weight:800;color:var(--acc)}
+.score-row .time{font-size:22px;font-weight:800}
+#current{min-height:64px;display:flex;align-items:center;justify-content:center;gap:6px;margin:66px 0 4px;flex-wrap:wrap}
+#current .cl{width:44px;height:52px;border-radius:12px;background:#312868;border:1px solid var(--line);
+ display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;animation:slidein .15s}
+#current.good .cl{background:#1d4d33;border-color:var(--grn);color:var(--grn)}
+#current.bad{animation:shake .35s}
+#feedback{min-height:26px;font-size:16px;font-weight:700;margin-bottom:6px}
+#tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:400px;margin:6px 0 10px}
+.tile{width:56px;height:62px;border:none;border-radius:14px;background:linear-gradient(180deg,#4c3f92,#3a2f6e);
+ color:#fff;font-size:28px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #241d4d;transition:transform .1s}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #241d4d}
+.tile.used{opacity:.28;pointer-events:none}
+.ctrls{display:flex;gap:10px}
+.cbtn{border:none;border-radius:12px;padding:10px 18px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line)}
+#found{position:fixed;bottom:0;left:0;right:0;max-height:24vh;overflow-y:auto;background:#120e29e6;
+ padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start}
+#found span{background:#312868;border-radius:10px;padding:5px 12px;font-size:14px;animation:slidein .2s}
+#found span b{color:var(--acc);font-size:12px;margin-right:4px}
+.words-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;max-height:32vh;overflow-y:auto}
+.words-list span{background:#312868;border-radius:10px;padding:5px 12px;font-size:14px}
+.words-list span.miss{opacity:.45;text-decoration:line-through}
+.newbest{color:var(--acc);font-weight:800;font-size:17px;animation:pop .5s}
+.footer-note{position:fixed;bottom:8px;left:0;right:0;text-align:center;color:#5a5187;font-size:11px}
+</style>
+</head>
+<body>
+<div class="screen" id="menu">
+  <h1>كلمة السر 60</h1>
+  <p class="sub">عندك 60 ثانية و9 حروف<br>كوّن أكبر عدد ممكن من الكلمات العربية!<br>في تحدي يومي: نفس الحروف لكل الناس كل يوم 🗓️</p>
+  <div class="stat-row">
+    <div class="stat"><b id="bestTxt">0</b><span>أفضل نتيجة</span></div>
+    <div class="stat"><b id="dayStreakTxt">0</b><span>أيام متتالية</span></div>
+    <div class="stat"><b id="gamesTxt">0</b><span>جولة</span></div>
+  </div>
+  <button class="btn" id="dailyBtn">🗓️ تحدي اليوم</button>
+  <button class="btn ghost" id="randomBtn">🎲 جولة عشوائية</button>
+  <p class="footer-note"><a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg" target="_blank" rel="noopener" style="color:#7a6fb5;text-decoration:none">قناة علم ببساطة 📺</a> • تعمل بدون إنترنت</p>
+</div>
+
+<div class="screen hidden" id="play">
+  <div id="playTop">
+    <div class="timerbar"><i id="tbar" style="width:100%"></i></div>
+    <div class="score-row"><div class="score" id="scoreTxt">0</div><div class="time" id="timeTxt">60</div></div>
+  </div>
+  <div id="current"></div>
+  <div id="feedback"></div>
+  <div id="tiles"></div>
+  <div class="ctrls">
+    <button class="cbtn" id="clearBtn">⌫ مسح</button>
+    <button class="cbtn" id="shuffleBtn">🔀 خلط</button>
+    <button class="cbtn" id="submitBtn" style="background:var(--acc);color:#3a2600;border:none">دخول ✓</button>
+  </div>
+  <div id="found"></div>
+</div>
+
+<div class="screen hidden" id="over">
+  <h1 style="font-size:26px">خلص الوقت! ⏰</h1>
+  <div class="stat-row">
+    <div class="stat"><b id="finalScore">0</b><span>نقطة</span></div>
+    <div class="stat"><b id="finalWords">0</b><span>كلمة</span></div>
+    <div class="stat"><b id="finalLong">-</b><span>أطول كلمة</span></div>
+  </div>
+  <div id="newBestTag"></div>
+  <p class="sub" style="margin:8px 0">الكلمات اللي كانت ممكنة:</p>
+  <div class="words-list" id="allWords"></div>
+  <button class="btn" id="retryBtn">🔄 العب تاني</button>
+  <button class="btn ghost" id="shareBtn">📤 شارك نتيجتك</button>
+  <button class="btn ghost" id="menuBtn">القائمة</button>
+</div>
+<script src="js/words.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
