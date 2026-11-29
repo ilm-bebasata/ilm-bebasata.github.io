@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#171233"/>
+<rect x="76" y="156" width="160" height="200" rx="28" fill="#4c3f92" stroke="#a78bfa" stroke-width="8"/>
+<rect x="276" y="156" width="160" height="200" rx="28" fill="#4c3f92" stroke="#a78bfa" stroke-width="8"/>
+<text x="156" y="292" font-size="100" font-weight="bold" text-anchor="middle" fill="#fbbf24" font-family="Tahoma,Arial,sans-serif">ك</text>
+<text x="356" y="292" font-size="100" font-weight="bold" text-anchor="middle" fill="#f4f2ff" font-family="Tahoma,Arial,sans-serif">ل</text>
+</svg>
