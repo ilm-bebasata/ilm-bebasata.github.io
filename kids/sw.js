@@ -1,4 +1,4 @@
-var CACHE='kids-adventure-v1';
+var CACHE='kids-adventure-v2';
 var FILES=[
  './','./index.html','./manifest.webmanifest','./icon.svg',
  './js/app.js'
