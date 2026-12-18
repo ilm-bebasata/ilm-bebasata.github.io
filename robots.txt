@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ilm-bebasata.github.io/sitemap.xml
+Sitemap: https://ilm-bebasata.github.io/sitemap-1.xml
