@@ -3,12 +3,27 @@
    - الأيقونات والملفات الثابتة من الكاش الأول (أسرع، وتشتغل أوفلاين)
    - أي كاش قديم بيتمسح عند التفعيل
 */
-var CACHE = 'faal-v2';
+var CACHE = 'faal-v3-2026-12-19';
 var ASSETS = [
+  '/quiz/',
+  '/quiz/index.html',
   '/quiz/manifest.json',
   '/quiz/icons/icon-192.png',
   '/quiz/icons/icon-512.png',
-  '/quiz/icons/icon-maskable-512.png'
+  '/quiz/icons/icon-maskable-512.png',
+  '/quiz/fonts/cairo-arabic.woff2',
+  '/quiz/fonts/cairo-latin.woff2',
+  '/quiz/fonts/baloo-arabic.woff2',
+  '/quiz/fonts/baloo-latin.woff2',
+  '/quiz/audio/win.mp3',
+  '/quiz/audio/lose.mp3',
+  '/quiz/audio/bravo.mp3',
+  '/quiz/audio/monster.mp3',
+  '/quiz/audio/nour.mp3',
+  '/quiz/audio/dhikr.mp3',
+  '/quiz/audio/correct.mp3',
+  '/quiz/audio/wrong.mp3',
+  '/quiz/audio/unlock.mp3'
 ];
 
 self.addEventListener('install', function (e) {
