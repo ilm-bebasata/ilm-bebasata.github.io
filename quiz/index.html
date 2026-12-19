@@ -177,6 +177,15 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .buy{margin:14px 0 0;background:#fff8ef;border:1px solid #ffd9ae;border-radius:14px;padding:12px;font-size:13.5px}
 .buy a{font-weight:800;color:#a34d00}
 /* sheets */
+.lq{margin:4px 0 10px}
+.slot{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#f7f9fe;border:2px dashed #cfdcf1;border-radius:14px;padding:8px;margin-bottom:10px}
+.slot.empty::after{content:"رتّب الحروف هنا";font-size:12.5px;color:#9fb0cc;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{width:44px;height:48px;border-radius:12px;border:1px solid #dbe5f5;background:linear-gradient(165deg,#fff,#e9f0fb);color:var(--navy);font:800 22px/1 inherit;cursor:pointer;box-shadow:0 3px 8px rgba(22,48,90,.12),inset 0 1px 0 #fff;transition:transform .12s ease}
+.tile:active{transform:scale(.94)}
+.tile.used{visibility:hidden}
+.slot .tile{width:38px;height:42px;font-size:19px;background:linear-gradient(165deg,#ffb45f,#ea6b02);color:#fff;border-color:#ffd0a0}
+.lqhint{font-size:12px;color:var(--mut);text-align:center;margin-top:8px}
 .hint{display:none;margin:9px 0 0;background:#fff8ef;border:1px dashed #ffcf9c;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#8a4400;font-weight:700;line-height:1.7}
 .hint.show{display:block}
 .hint b{font-size:18px;letter-spacing:3px;color:#b35200;font-weight:900}
@@ -476,7 +485,13 @@ function showMap(celeSi){
 
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
-  cur=g; queue=FLAT[g].qs.slice(); qi=0; score=0; helps=0; hints={};
+  cur=g; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
+  var lq=-1;
+  for(var z=queue.length-1; z>=0; z--){
+    var a0=String(queue[z].o[queue[z].a]||'').replace(/\s+/g,'');
+    if(/^[ء-ي]{4,12}$/.test(a0)){ lq=z; break; }
+  }
+  if(lq>=0 && queue.length>2){ queue[lq].t='letters'; }
   $('s-stages').hidden=true; $('s-end').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
 }
@@ -489,14 +504,74 @@ function renderQ(){
   $('qBar').style.width=Math.round(qi*100/queue.length)+'%';
   $('qText').textContent=q.q;
   var h='';
-  q.o.forEach(function(t,i){ h+='<button class="opt" data-i="'+i+'" type="button">'+t+'</button>'; });
-  $('opts').innerHTML=h;
-  [].forEach.call($('opts').children,function(b){ b.onclick=function(){ pick(parseInt(b.getAttribute('data-i'),10)); }; });
+  if(q.t==='letters'){
+    h='<div class="lq"><div class="slot empty" id="slot"></div><div class="tiles" id="tiles"></div>'
+      +'<div class="lqhint">دوس على الحروف بالترتيب. دوس على أي حرف في المستطيل فوق عشان تشيله.</div></div>';
+    $('opts').innerHTML=h;
+    buildTiles(q);
+  } else {
+    q.o.forEach(function(t,i){ h+='<button class="opt" data-i="'+i+'" type="button">'+t+'</button>'; });
+    $('opts').innerHTML=h;
+    [].forEach.call($('opts').children,function(b){ b.onclick=function(){ pick(parseInt(b.getAttribute('data-i'),10)); }; });
+  }
   $('fb').className='fb'; $('fbT').textContent=''; $('fbW').textContent='';
   $('les').className='les'; $('les').innerHTML='';
   $('next').className='next'; $('next').textContent=(qi+1<queue.length)?'السؤال التالي':'خلّص المستوى';
   var hb=$('helpBtn'); hb.disabled=(helps>=3); hb.textContent=(helps>=3?'خلصت المساعدات':('مساعدة ('+(3-helps)+')'));
   var hh=$('hint'); hh.className='hint'; hh.innerHTML='';
+}
+var LQ=null;
+function normAr(s){
+  return String(s||'').replace(/[ً-ْـ]/g,'')
+    .replace(/[أإآٱ]/g,'ا')
+    .replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/\s+/g,'').toLowerCase();
+}
+function buildTiles(q){
+  var ans=String(q.o[q.a]||'').replace(/\s+/g,'');
+  var letters=ans.split('');
+  LQ={ans:ans, letters:letters, built:[]};
+  var idx=letters.map(function(_,i){ return i; });
+  shuffle(idx);
+  var t='';
+  idx.forEach(function(i){ t+='<button class="tile" type="button" data-i="'+i+'">'+letters[i]+'</button>'; });
+  $('tiles').innerHTML=t;
+  [].forEach.call($('tiles').children,function(b){ b.onclick=function(){ useTile(parseInt(b.getAttribute('data-i'),10)); }; });
+  paintLQ();
+}
+function paintLQ(){
+  if(!LQ) return;
+  var slot=$('slot'); if(!slot) return;
+  var h='';
+  LQ.built.forEach(function(i,pos){ h+='<button class="tile" type="button" data-pos="'+pos+'">'+LQ.letters[i]+'</button>'; });
+  slot.innerHTML=h;
+  slot.className='slot'+(LQ.built.length?'':' empty');
+  [].forEach.call(slot.children,function(b){ b.onclick=function(){ var pos=parseInt(b.getAttribute('data-pos'),10); LQ.built.splice(pos,1); paintLQ(); }; });
+  [].forEach.call($('tiles').children,function(b){
+    var i=parseInt(b.getAttribute('data-i'),10);
+    b.className='tile'+(LQ.built.indexOf(i)>=0?' used':'');
+  });
+}
+function useTile(i){
+  if(answered||!LQ||LQ.built.indexOf(i)>=0) return;
+  LQ.built.push(i); paintLQ();
+  if(LQ.built.length===LQ.letters.length) checkLetters();
+}
+function checkLetters(){
+  if(!LQ) return;
+  var built=LQ.built.map(function(i){ return LQ.letters[i]; }).join('');
+  if(normAr(built)===normAr(LQ.ans)){
+    answered=true; score++;
+    $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=queue[qi].w||'';
+    $('les').innerHTML='الدرس '+queue[qi].ln+' — '+queue[qi].lt+(queue[qi].lu?(' · <a href="'+queue[qi].lu+'">صفحة الدرس</a>'):'');
+    $('les').className='les show';
+    var hb=$('helpBtn'); hb.disabled=true;
+    $('next').className='next show';
+  } else {
+    $('fb').className='fb show bad'; $('fbT').textContent='الترتيب مش صح';
+    $('fbW').textContent='شيل حرف أو اتنين وجرّب ترتيب تاني.';
+    setTimeout(function(){ if(LQ && !answered){ LQ.built=[]; paintLQ(); } },900);
+  }
 }
 function pick(i){
   if(answered) return;
