@@ -914,6 +914,7 @@ function showMap(celeSi){
 }
 
 var CURG=-1, MECH_CUR='mcq', BT=null, GRIDLV=false;
+var GRIDW={'يزيد':1,'تزيد':1,'يصغر':1,'تتضاعف':1,'يتضاعف':1,'سالبة':1,'سريعة':1,'أربع':1};
 var MECH_NAME=['اختياري','تركيب','توصيل','سلسلة حروف','اختياري','سلسلة حروف'];
 var MECH_ICO=[
  '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><rect x="6.5" y="3" width="7.5" height="2" rx="1"/><circle cx="3" cy="8" r="1.5"/><rect x="6.5" y="7" width="7.5" height="2" rx="1"/><circle cx="3" cy="12" r="1.5"/><rect x="6.5" y="11" width="7.5" height="2" rx="1"/></svg>',
@@ -1043,7 +1044,9 @@ function renderQ(){
   var h='';
   if(q.t==='grid'){
     var termG=String(q.o[q.a]||'').trim();
-    h='<div class="wtarget">دوّر في الشبكة على مصطلح من '+termG.length+' حروف، بيبدأ بـ <b>'+termG.charAt(0)+'</b></div>'
+    var pfxG=(termG.indexOf('ال')===0)?termG.slice(0,3):termG.slice(0,2);
+    var wG=GRIDW[termG]?'كلمة':'مصطلح';
+    h='<div class="wtarget">دوّر في الشبكة على '+wG+' من '+termG.length+' حروف، بيبدأ بـ <b>'+pfxG+'</b></div>'
       +'<div class="whint">دوس على الحروف بالترتيب — أفقي أو رأسي أو قطري، وكل حرف جنب اللي قبله.</div>'
       +'<div class="wgrid" id="wgrid"></div>';
     $('opts').innerHTML=h;
