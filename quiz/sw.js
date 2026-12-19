@@ -3,7 +3,7 @@
    - الأيقونات والملفات الثابتة من الكاش الأول (أسرع، وتشتغل أوفلاين)
    - أي كاش قديم بيتمسح عند التفعيل
 */
-var CACHE = 'faal-v3-2026-12-19';
+var CACHE = 'faal-v4-2026-12-19';
 var ASSETS = [
   '/quiz/',
   '/quiz/index.html',
@@ -19,8 +19,6 @@ var ASSETS = [
   '/quiz/audio/lose.mp3',
   '/quiz/audio/bravo.mp3',
   '/quiz/audio/monster.mp3',
-  '/quiz/audio/nour.mp3',
-  '/quiz/audio/dhikr.mp3',
   '/quiz/audio/correct.mp3',
   '/quiz/audio/wrong.mp3',
   '/quiz/audio/unlock.mp3'

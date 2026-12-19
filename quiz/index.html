@@ -280,6 +280,11 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+1EE00-1EEFF}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+/* ===== SOUND ===== */
+.sndBtn{width:38px;height:38px;border-radius:12px;border:2px solid rgba(255,255,255,.20);background:rgba(255,255,255,.10);color:#fff;font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;margin-inline-start:auto;padding:0}
+.sndBtn:active{transform:scale(.94)}
+.sndBtn.off{background:rgba(255,255,255,.04);color:#7f96b8;border-color:rgba(255,255,255,.10)}
+@media (max-width:560px){.logo{flex:1 1 auto}.sndBtn{order:2}}
 /* ===== EQUATIONS ===== */
 .eq{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:'Cairo',sans-serif;font-weight:700;font-size:17px;line-height:1.5;letter-spacing:.3px;white-space:nowrap;color:#fff}
 .eq sub,.eq sup{font-size:.66em;line-height:0}
@@ -461,6 +466,7 @@ footer{color:#8fa8c9}
 
 <div class="top"><div class="in">
 <a class="logo" href="/"><b>ع</b> علم ببساطة</a>
+<button id="sndBtn" class="sndBtn" type="button" aria-label="كتم الصوت" title="كتم الصوت">🔊</button>
 <nav><a href="/">الرئيسية</a><a href="/lessons/">الدروس</a><a href="/start/">ابدأ من هنا</a><a class="on" href="/quiz/">تفاعل</a></nav>
 </div></div>
 
@@ -1271,5 +1277,61 @@ if('serviceWorker' in navigator){
   });
 }
 
+/* ---------- sound ---------- */
+var SKEY='faal_sound_v1', sndOn=true, SND={}, lastVoice='', voiceBusy=false, okCount=0, audioReady=false;
+try{ if(localStorage.getItem(SKEY)==='0') sndOn=false; }catch(e){}
+var AF={win:'audio/win.mp3',lose:'audio/lose.mp3',bravo:'audio/bravo.mp3',monster:'audio/monster.mp3',correct:'audio/correct.mp3',wrong:'audio/wrong.mp3',unlock:'audio/unlock.mp3'};
+var VOICE={win:1,lose:1,bravo:1,monster:1};
+function preloadSnd(){
+  for(var k in AF){
+    try{ var a=new Audio(); a.preload='auto'; a.src=AF[k]; a.volume=(VOICE[k]?0.95:0.5); SND[k]=a; }catch(e){}
+  }
+}
+function sndBtnPaint(){
+  var b=document.getElementById('sndBtn'); if(!b) return;
+  b.textContent=sndOn?'🔊':'🔇';
+  b.className='sndBtn'+(sndOn?'':' off');
+  var lab=sndOn?'كتم الصوت':'تشغيل الصوت';
+  b.setAttribute('aria-label',lab); b.setAttribute('title',lab);
+}
+function toggleSnd(){
+  sndOn=!sndOn;
+  try{ localStorage.setItem(SKEY, sndOn?'1':'0'); }catch(e){}
+  if(!sndOn){ for(var k in SND){ try{ SND[k].pause(); }catch(e){} } voiceBusy=false; }
+  sndBtnPaint();
+}
+function playSnd(k){
+  if(!sndOn) return;
+  var a=SND[k]; if(!a) return;
+  var isVoice=!!VOICE[k];
+  if(isVoice){
+    if(k===lastVoice && k!=='win' && k!=='lose') return;
+    if(voiceBusy && k!=='win' && k!=='lose') return;
+    lastVoice=k; voiceBusy=true;
+    a.onended=function(){ voiceBusy=false; };
+    a.onerror=function(){ voiceBusy=false; };
+  }
+  try{ a.currentTime=0; var p=a.play(); if(p&&p.catch) p.catch(function(){ if(isVoice) voiceBusy=false; }); }catch(e){ if(isVoice) voiceBusy=false; }
+}
+function sayCorrect(){ playSnd('bravo'); }
+function unlockSnd(){
+  if(audioReady) return;
+  var a=SND.correct; if(!a) return;
+  audioReady=true;
+  try{
+    a.muted=true;
+    var p=a.play();
+    if(p&&p.then){ p.then(function(){ a.pause(); a.currentTime=0; a.muted=false; }).catch(function(){ a.muted=false; }); }
+    else { a.pause(); a.muted=false; }
+  }catch(e){}
+}
+(function(){
+  preloadSnd(); sndBtnPaint();
+  var b=document.getElementById('sndBtn'); if(b) b.onclick=function(){ toggleSnd(); };
+  var once=function(){ unlockSnd(); document.removeEventListener('pointerdown',once); document.removeEventListener('touchstart',once); document.removeEventListener('keydown',once); };
+  document.addEventListener('pointerdown',once,{passive:true});
+  document.addEventListener('touchstart',once,{passive:true});
+  document.addEventListener('keydown',once);
+})();
 </script>
 </body></html>
