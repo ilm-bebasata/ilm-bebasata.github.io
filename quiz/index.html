@@ -71,6 +71,7 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .pbar .back{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;color:var(--navy);cursor:pointer}
 .pbar .st{font-size:13.5px;color:var(--navy);font-weight:800}
 .pbar .sm{font-size:12.5px;color:var(--mut);margin-inline-start:auto}
+.band{position:absolute;left:0;right:0;pointer-events:none;z-index:0}
 .mapWrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid #e2eaf7;
   background:
     radial-gradient(120% 55% at 88% 0%,rgba(255,138,31,.14),transparent 62%),
@@ -224,6 +225,20 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .el.locked .s,.el.locked .ar,.el.locked .en,.el.locked .u{color:#b9c4d6}
 .el.locked .u{color:#c3cddd}
 .el.new{animation:elpop .8s ease}
+.el.cat-metal{background:linear-gradient(165deg,#f7fbff,#e8f1ff);border-color:#c9dcfa}
+.el.cat-metal .s{color:#1d4f9c}
+.el.cat-nonmetal{background:linear-gradient(165deg,#f7fdf9,#e6f7ec);border-color:#c3e7d1}
+.el.cat-nonmetal .s{color:#14713c}
+.el.cat-noble{background:linear-gradient(165deg,#faf8ff,#efe9ff);border-color:#d6c9fb}
+.el.cat-noble .s{color:#5b3bc4}
+.el.cat-metalloid{background:linear-gradient(165deg,#f5fdfd,#e2f6f6);border-color:#bde6e6}
+.el.cat-metalloid .s{color:#0a7a7a}
+.el.cat-h{background:linear-gradient(165deg,#fff9f2,#ffe9d4);border-color:#ffd0a0}
+.el.cat-h .s{color:#b35200}
+.el .cat{display:block;font-size:9.5px;font-weight:800;color:var(--mut);margin-top:2px;letter-spacing:.2px}
+.elLegend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:11px;font-weight:800}
+.elLegend span{display:inline-flex;align-items:center;gap:5px;color:var(--mut)}
+.elLegend i{width:11px;height:11px;border-radius:3px;display:inline-block}
 @keyframes elpop{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(255,138,31,.5)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 .sheet{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:flex-end;z-index:50}
 .sheet.open{display:flex}
@@ -364,6 +379,7 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 <div class="sm" id="elemSub"></div>
 </div>
 <div class="card"><p style="margin:0 0 10px;font-size:13px;color:var(--mut)">كل 5 ذرات بتفتح عنصر جديد. الذرات بتيجي من المستويات: 1 نجمة = ذرة، 2 = ذرتين، 3 = 3 ذرات. مفيش شراء ولا فلوس.</p>
+<div class="elLegend"><span><i style="background:#1d4f9c"></i>فلزات</span><span><i style="background:#14713c"></i>لافلزات</span><span><i style="background:#5b3bc4"></i>غازات نبيلة</span><span><i style="background:#0a7a7a"></i>أشباه فلزات</span><span><i style="background:#b35200"></i>هيدروجين</span></div>
 <div class="elGrid" id="elGrid"></div></div>
 </section>
 
@@ -422,6 +438,15 @@ function header(){
 function stateOf(g){ if(starsOf(FLAT[g].k)>0) return 'done'; if(unlocked(g)) return 'open'; return 'locked'; }
 function currentG(){ for(var i=0;i<FLAT.length;i++){ if(starsOf(FLAT[i].k)===0 && unlocked(i)) return i; } return Math.max(0,FLAT.length-1); }
 
+var STCOL=[
+ {c:'#7c5cff', d:'#5433c9', bg:'rgba(124,92,255,.09)'},
+ {c:'#0fa3a3', d:'#0a7a7a', bg:'rgba(15,163,163,.09)'},
+ {c:'#ff8a1f', d:'#d96b00', bg:'rgba(255,138,31,.11)'},
+ {c:'#1f9d55', d:'#14713c', bg:'rgba(31,157,85,.09)'},
+ {c:'#d6427e', d:'#a52a5c', bg:'rgba(214,66,126,.09)'},
+ {c:'#2f6fd0', d:'#1f4f9b', bg:'rgba(47,111,208,.09)'}
+];
+function stc(si){ return STCOL[si%STCOL.length]; }
 var MAPW=0;
 function renderMap(){
   var wrap=$('mapWrap'); if(!wrap) return;
@@ -457,29 +482,41 @@ function renderMap(){
     var sb=(b.k==='lvl')? stateOf(b.l.g) : null;
     if(sa==='done' || sb==='done'){ cls='done'; }
     else if(sa==='open' || sb==='open'){ cls='next'; }
-    if(cls==='done'){ svgH+='<path class="seg glow" d="'+s2+'"/><path class="seg done" d="'+s2+'"/>'; }
-    else if(cls==='next'){ svgH+='<path class="seg next" d="'+s2+'"/>'; }
+    var col=stc(a.k==='lvl'? a.l.si : (b.k==='lvl'? b.l.si : 0));
+    if(cls==='done'){ svgH+='<path class="seg glow" style="stroke:'+col.c+';opacity:.20" d="'+s2+'"/><path class="seg done" style="stroke:'+col.c+'" d="'+s2+'"/>'; }
+    else if(cls==='next'){ svgH+='<path class="seg next" style="stroke:'+col.c+';opacity:.45" d="'+s2+'"/>'; }
   }
   svgH+='</svg>';
-  var h='<div class="trail" style="height:'+H+'px;max-width:430px;margin:0 auto">'+svgH;
+  var h='<div class="trail" style="height:'+H+'px;max-width:430px;margin:0 auto">';
+  var bi=0;
+  STAGES.forEach(function(s,si){
+    var col=stc(si);
+    var yTop=TOP-24, yEnd=TOP-24;
+    var gi=0;
+    items.forEach(function(o){ if(o.si!==si) return; if(o.t==='gate'){ yTop=o.y-72; } yEnd=o.y+72; });
+    h+='<div class="band" style="top:'+Math.round(yTop)+'px;height:'+Math.round(yEnd-yTop)+'px;background:linear-gradient(180deg,'+col.bg+',rgba(255,255,255,0))"></div>';
+  });
+  h+=svgH;
   items.forEach(function(o){
     if(o.t==='gate'){
       var s=o.s, open=stageOpen(o.si), need=stageNeed(s), got=stageStarsOf(s);
       var pct=need? Math.min(100,Math.round(got*100/need)) : 0;
       var done=need>0 && got>=need;
-      h+='<div class="gate'+(open?'':' locked')+'" data-gate="'+o.si+'" style="top:'+Math.round(o.y-GATEH/2)+'px">'
-        +'<div class="grow"><span class="mic">'+svg(s.icon)+'</span>'
+      var col=stc(o.si);
+      h+='<div class="gate'+(open?'':' locked')+'" data-gate="'+o.si+'" style="top:'+Math.round(o.y-GATEH/2)+'px;border-inline-start:5px solid '+col.c+'">'
+        +'<div class="grow"><span class="mic" style="background:linear-gradient(160deg,'+col.c+','+col.d+')">'+svg(s.icon)+'</span>'
         +'<span class="gt"><b>المرحلة '+s.n+': '+s.name+'</b><small>'+(s.levels.length? (s.levels.length+' مستوى · '+(s.levels.length*3)+' نجمة كاملة') : 'الأسئلة بتتجهز')+'</small></span>'
         +'<span class="gst">'+(done?'<span class="gd">✓</span>':(open?'':'<span class="gl">🔒</span>'))+'</span></div>'
-        +(s.levels.length? '<div class="gbar"><i style="width:'+pct+'%"></i></div>'
-          +'<div class="gcap"><span>نجومك في المرحلة <b>'+got+'/'+need+'</b></span><span>'+(done?'الشرط خلص':'محتاج '+need+' تفتح اللي بعدها')+'</span></div>' : '')
+        +(s.levels.length? '<div class="gbar"><i style="width:'+pct+'%;background:linear-gradient(90deg,'+col.c+','+col.d+')"></i></div>'
+          +'<div class="gcap"><span>نجومك في المرحلة <b style="color:'+col.d+'">'+got+'/'+need+'</b></span><span>'+(done?'الشرط خلص':'محتاج '+need+' تفتح اللي بعدها')+'</span></div>' : '')
         +'</div>';
       return;
     }
     var l=o.l, st=stateOf(l.g), stars=starsOf(l.k);
+    var ncol=stc(o.si);
     h+='<div class="nd '+st+'" style="left:'+Math.round(o.x)+'px;top:'+Math.round(o.y-32)+'px">'
       +'<span class="cw">'+(st==='open'?'<span class="here">أنت هنا</span>':'')
-      +'<button class="coin" type="button" data-g="'+l.g+'" aria-label="مستوى '+l.n+' — الدرس '+l.li+'"><span class="num">'+l.n+'</span></button>'
+      +'<button class="coin" type="button" data-g="'+l.g+'"'+(st==='done'?' style="background:linear-gradient(165deg,'+ncol.c+','+ncol.d+');color:#fff;outline-color:'+ncol.c+'"':'')+' aria-label="مستوى '+l.n+' — الدرس '+l.li+'"><span class="num">'+l.n+'</span></button>'
       +(st==='done'?'<span class="chk">✓</span>':'')
       +(st==='locked'?'<span class="lk">🔒</span>':'')
       +'</span><div class="st3">'+starsHtml(stars,3)+'</div></div>';
@@ -821,26 +858,26 @@ $('dhSkip').onclick=function(){ clearInterval(dhTimer); dhTimer=null; $('dhikr')
 
 /* ---------- atoms + elements ---------- */
 var ELEM=[
- {z:1,s:'H',ar:'هيدروجين',en:'Hydrogen',u:'وقود خلايا الوقود'},
- {z:2,s:'He',ar:'هيليوم',en:'Helium',u:'ملء البالونات والتبريد'},
- {z:3,s:'Li',ar:'ليثيوم',en:'Lithium',u:'بطاريات الموبايل'},
- {z:4,s:'Be',ar:'بيريليوم',en:'Beryllium',u:'سبائك خفيفة في الطيران'},
- {z:5,s:'B',ar:'بورون',en:'Boron',u:'زجاج مقاوم للحرارة'},
- {z:6,s:'C',ar:'كربون',en:'Carbon',u:'الفولاذ والجرافيت'},
- {z:7,s:'N',ar:'نيتروجين',en:'Nitrogen',u:'تبريد وتغليف الأطعمة'},
- {z:8,s:'O',ar:'أكسجين',en:'Oxygen',u:'التنفس والعلاج الطبي'},
- {z:9,s:'F',ar:'فلور',en:'Fluorine',u:'معجون الأسنان (فلوريد)'},
- {z:10,s:'Ne',ar:'نيون',en:'Neon',u:'لافتات النيون'},
- {z:11,s:'Na',ar:'صوديوم',en:'Sodium',u:'ملح الطعام وضوء الشوارع'},
- {z:12,s:'Mg',ar:'مغنيسيوم',en:'Magnesium',u:'سبائك خفيفة وأدوية'},
- {z:13,s:'Al',ar:'ألومنيوم',en:'Aluminium',u:'العلب والأسلاك'},
- {z:14,s:'Si',ar:'سيليكون',en:'Silicon',u:'رقائق الكمبيوتر والزجاج'},
- {z:15,s:'P',ar:'فوسفور',en:'Phosphorus',u:'الأسمدة وأعواد الثقاب'},
- {z:16,s:'S',ar:'كبريت',en:'Sulfur',u:'حمض الكبريتيك والمطاط'},
- {z:17,s:'Cl',ar:'كلور',en:'Chlorine',u:'تعقيم المياه'},
- {z:18,s:'Ar',ar:'أرجون',en:'Argon',u:'لحام المعادن والمصابيح'},
- {z:19,s:'K',ar:'بوتاسيوم',en:'Potassium',u:'الأسمدة ووظائف الأعصاب'},
- {z:20,s:'Ca',ar:'كالسيوم',en:'Calcium',u:'العظام والأسمنت'}
+ {z:1,s:'H',ar:'هيدروجين',en:'Hydrogen',u:'وقود خلايا الوقود',c:'h',cn:'هيدروجين'},
+ {z:2,s:'He',ar:'هيليوم',en:'Helium',u:'ملء البالونات والتبريد',c:'noble',cn:'غاز نبيل'},
+ {z:3,s:'Li',ar:'ليثيوم',en:'Lithium',u:'بطاريات الموبايل',c:'metal',cn:'فلز'},
+ {z:4,s:'Be',ar:'بيريليوم',en:'Beryllium',u:'سبائك خفيفة في الطيران',c:'metal',cn:'فلز'},
+ {z:5,s:'B',ar:'بورون',en:'Boron',u:'زجاج مقاوم للحرارة',c:'metalloid',cn:'شبه فلز'},
+ {z:6,s:'C',ar:'كربون',en:'Carbon',u:'الفولاذ والجرافيت',c:'nonmetal',cn:'لافلز'},
+ {z:7,s:'N',ar:'نيتروجين',en:'Nitrogen',u:'تبريد وتغليف الأطعمة',c:'nonmetal',cn:'لافلز'},
+ {z:8,s:'O',ar:'أكسجين',en:'Oxygen',u:'التنفس والعلاج الطبي',c:'nonmetal',cn:'لافلز'},
+ {z:9,s:'F',ar:'فلور',en:'Fluorine',u:'معجون الأسنان (فلوريد)',c:'nonmetal',cn:'لافلز'},
+ {z:10,s:'Ne',ar:'نيون',en:'Neon',u:'لافتات النيون',c:'noble',cn:'غاز نبيل'},
+ {z:11,s:'Na',ar:'صوديوم',en:'Sodium',u:'ملح الطعام وضوء الشوارع',c:'metal',cn:'فلز'},
+ {z:12,s:'Mg',ar:'مغنيسيوم',en:'Magnesium',u:'سبائك خفيفة وأدوية',c:'metal',cn:'فلز'},
+ {z:13,s:'Al',ar:'ألومنيوم',en:'Aluminium',u:'العلب والأسلاك',c:'metal',cn:'فلز'},
+ {z:14,s:'Si',ar:'سيليكون',en:'Silicon',u:'رقائق الكمبيوتر والزجاج',c:'metalloid',cn:'شبه فلز'},
+ {z:15,s:'P',ar:'فوسفور',en:'Phosphorus',u:'الأسمدة وأعواد الثقاب',c:'nonmetal',cn:'لافلز'},
+ {z:16,s:'S',ar:'كبريت',en:'Sulfur',u:'حمض الكبريتيك والمطاط',c:'nonmetal',cn:'لافلز'},
+ {z:17,s:'Cl',ar:'كلور',en:'Chlorine',u:'تعقيم المياه',c:'nonmetal',cn:'لافلز'},
+ {z:18,s:'Ar',ar:'أرجون',en:'Argon',u:'لحام المعادن والمصابيح',c:'noble',cn:'غاز نبيل'},
+ {z:19,s:'K',ar:'بوتاسيوم',en:'Potassium',u:'الأسمدة ووظائف الأعصاب',c:'metal',cn:'فلز'},
+ {z:20,s:'Ca',ar:'كالسيوم',en:'Calcium',u:'العظام والأسمنت',c:'metal',cn:'فلز'}
 ];
 var AKEY='faal_atoms_v1';
 var atm={atoms:0, un:[]};
@@ -865,10 +902,11 @@ function renderElements(){
   var h='';
   ELEM.forEach(function(e){
     var got=atm.un.indexOf(e.z)>=0;
-    h+='<div class="el'+(got?'':' locked')+'"><span class="z">'+e.z+'</span>'
+    h+='<div class="el'+(got?(' cat-'+e.c):' locked')+'"><span class="z">'+e.z+'</span>'
       +'<div class="s">'+(got?e.s:'؟')+'</div>'
       +'<div class="ar">'+(got?e.ar:'عنصر مقفول')+'</div>'
       +'<div class="en">'+(got?e.en:'')+'</div>'
+      +'<span class="cat">'+(got?e.cn:'')+'</span>'
       +(got?'<div class="u">'+e.u+'</div>':'')
       +'</div>';
   });
