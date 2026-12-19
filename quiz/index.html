@@ -285,6 +285,16 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 .sndBtn:active{transform:scale(.94)}
 .sndBtn.off{background:rgba(255,255,255,.04);color:#7f96b8;border-color:rgba(255,255,255,.10)}
 @media (max-width:560px){.logo{flex:1 1 auto}.sndBtn{order:2}}
+/* ===== BUILD MECHANIC ===== */
+.bslot{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.22);border-radius:16px;padding:10px;margin-bottom:12px}
+.bph{color:#7f96b8;font-size:13px;font-weight:700}
+.btokens{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.btok{min-height:44px;padding:9px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.14);background:linear-gradient(180deg,#2b4670,#1e3350);color:#eaf2ff;font-family:Cairo,sans-serif;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.30)}
+.btok:active{transform:scale(.96)}
+.btok.in{background:linear-gradient(180deg,#ffc06a,#ef7305);color:#fff;box-shadow:0 4px 0 #a34d00}
+.brow{display:flex;justify-content:center;margin-bottom:8px}
+.bclear{min-height:40px;padding:8px 22px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#dbe8fb;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;cursor:pointer}
+.bhint{text-align:center;font-size:12px;color:#a9c1e2;margin-top:4px}
 /* ===== EQUATIONS ===== */
 .eq{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:'Cairo',sans-serif;font-weight:700;font-size:17px;line-height:1.5;letter-spacing:.3px;white-space:nowrap;color:#fff}
 .eq sub,.eq sup{font-size:.66em;line-height:0}
@@ -747,20 +757,82 @@ function showMap(celeSi){
   scrollToEl(document.querySelector('.nd.open') || document.querySelector('.coin[data-g="'+g+'"]'));
 }
 
-var CURG=-1;
+var CURG=-1, MECH_CUR='mcq', BT=null;
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
   cur=g; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
-  var wantGrid=(g%2===0);
+  var MECH=['mcq','build','match','chain'];
+  var lv=FLAT[g].n; MECH_CUR=MECH[(lv-1)%4];
+  if(MECH_CUR==='match') MECH_CUR='mcq';
+  var wantGrid=(MECH_CUR==='chain');
   var lq=-1;
   for(var z=queue.length-1; z>=0; z--){
     var a0=String(queue[z].o[queue[z].a]||'').trim();
     var okLen=(wantGrid? (a0.length>=4&&a0.length<=8) : (a0.length>=4&&a0.length<=12));
     if(/^[ء-ي]+$/.test(a0) && okLen){ lq=z; break; }
   }
-  if(lq>=0 && queue.length>2){ queue[lq].t=(wantGrid?'grid':'letters'); }
+  if(MECH_CUR==='build'){
+    queue.forEach(function(q){
+      var a=String(q.o[q.a]||'').trim();
+      var n=a.split(/\s+/).filter(Boolean).length;
+      if(n>=2 && n<=6 && a.indexOf('|')<0){ q.t='build'; }
+    });
+  } else if(wantGrid){
+    if(lq>=0 && queue.length>2){ queue[lq].t='grid'; }
+  }
   $('s-stages').hidden=true; $('s-end').hidden=true; $('s-bonus').hidden=true; $('s-elem').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
+}
+function buildInit(q){
+  var ans=String(q.o[q.a]||'').trim().split(/\s+/).filter(Boolean);
+  var extra=[];
+  q.o.forEach(function(o,i){
+    if(i===q.a) return;
+    String(o).trim().split(/\s+/).slice(0,2).forEach(function(w){
+      if(w && ans.indexOf(w)<0 && extra.indexOf(w)<0 && extra.length<2) extra.push(w);
+    });
+  });
+  var all=ans.concat(extra);
+  for(var i=all.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=all[i]; all[i]=all[j]; all[j]=t; }
+  BT={all:all, ans:ans, placed:[]};
+}
+function paintBuild(){
+  var s=document.getElementById('bslot'), t=document.getElementById('btokens');
+  if(!s||!t||!BT) return;
+  s.innerHTML = BT.placed.length
+    ? BT.placed.map(function(i,k){ return '<button class="btok in" data-k="'+k+'" type="button">'+BT.all[i]+'</button>'; }).join('')
+    : '<span class="bph">الإجابة هتتكوّن هنا</span>';
+  t.innerHTML = BT.all.map(function(w,i){
+    return (BT.placed.indexOf(i)>=0)? '' : '<button class="btok" data-i="'+i+'" type="button">'+w+'</button>';
+  }).join('');
+  [].forEach.call(s.querySelectorAll('.btok.in'),function(b){
+    b.onclick=function(){ var k=parseInt(b.getAttribute('data-k'),10); BT.placed.splice(k,1); paintBuild(); };
+  });
+  [].forEach.call(t.querySelectorAll('.btok'),function(b){
+    b.onclick=function(){ var i=parseInt(b.getAttribute('data-i'),10); BT.placed.push(i); paintBuild(); checkBuild(); };
+  });
+  var c=document.getElementById('bclear');
+  if(c) c.onclick=function(){ if(!BT) return; BT.placed=[]; paintBuild(); };
+}
+function checkBuild(){
+  if(!BT || answered) return;
+  if(BT.placed.length < BT.ans.length) return;
+  var built=BT.placed.map(function(i){ return BT.all[i]; });
+  var ok = built.length===BT.ans.length && built.every(function(w,i){ return w===BT.ans[i]; });
+  if(ok){
+    answered=true; score++;
+    try{ sayCorrect(); }catch(e){}
+    $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=queue[qi].w||'';
+    $('les').innerHTML='الدرس '+queue[qi].ln+' — '+queue[qi].lt+(queue[qi].lu?(' · <a href="'+queue[qi].lu+'">صفحة الدرس</a>'):'');
+    $('les').className='les show';
+    $('helpBtn').disabled=true;
+    $('next').className='next show';
+  } else {
+    try{ playSnd('wrong'); }catch(e){}
+    $('fb').className='fb show bad'; $('fbT').textContent='الترتيب مش صح';
+    $('fbW').textContent='شيل قطعة أو اتنين وجرّب تاني.';
+    setTimeout(function(){ if(BT && !answered){ BT.placed=[]; paintBuild(); } },700);
+  }
 }
 function renderQ(){
   answered=false; helpedThis=false;
@@ -777,6 +849,13 @@ function renderQ(){
       +'<div class="wgrid" id="wgrid"></div>';
     $('opts').innerHTML=h;
     buildGrid(q);
+  } else if(q.t==='build'){
+    buildInit(q);
+    h='<div class="bslot" id="bslot"></div><div class="btokens" id="btokens"></div>'
+     +'<div class="brow"><button class="bclear" id="bclear" type="button">مسح</button></div>'
+     +'<div class="bhint">دوس على القطع بالترتيب اللي تكوّن بيه الإجابة.</div>';
+    $('opts').innerHTML=h;
+    paintBuild();
   } else if(q.t==='letters'){
     h='<div class="lq"><div class="slot empty" id="slot"></div><div class="tiles" id="tiles"></div>'
       +'<div class="lqhint">دوس على الحروف بالترتيب. دوس على أي حرف في المستطيل فوق عشان تشيله.</div></div>';
@@ -1012,14 +1091,17 @@ function grantHint(){
   var q=queue[qi], ans=String(q.o[q.a]||'').trim();
   var n=(hints[qi]||0)+1;
   hints[qi]=n; helps++;
-  if(q.t==='eq'){
-    var hbe=$('hint');
-    hbe.innerHTML='<b style="font-size:15px;letter-spacing:0">تلميح</b><br>'+ (q.h||'') + (n>1?'<br>الإجابة بتبدأ بـ: <b style="letter-spacing:0">'+String(q.o[q.a]).slice(0,3)+'</b>':'');
-    hbe.classList.add('show'); paintHelp(); return;
-  }
-  var letters=ans.replace(/\s+/g,'').slice(0,n);
   var hb=$('hint');
-  hb.innerHTML=(n===1?'أول حرف من الإجابة: ':'أول '+n+' حروف من الإجابة: ')+'<b>'+letters+'</b>';
+  if(!q.t || q.t==='mcq'){
+    hb.innerHTML='الإجابة: <b style="letter-spacing:0">'+String(q.o[q.a]||'').trim()+'</b>';
+    hb.classList.add('show'); paintHelp(); return;
+  }
+  if(n===1){
+    hb.innerHTML='تلميح: '+(q.h || 'افتكر تعريف المصطلح من الدرس.');
+  } else {
+    var first=String(q.o[q.a]||'').trim().charAt(0);
+    hb.innerHTML='أول حرف من الإجابة: <b style="letter-spacing:0">'+first+'</b>';
+  }
   hb.classList.add('show');
   paintHelp();
 }
