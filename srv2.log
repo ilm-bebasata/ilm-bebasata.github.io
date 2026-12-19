@@ -1,5 +1,0 @@
-127.0.0.1 - - [19/Dec/2026 14:52:53] "GET /_t.html HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 14:52:53] "GET /fonts/cairo-latin.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 14:52:53] "GET /fonts/baloo-latin.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 14:52:53] "GET /fonts/cairo-arabic.woff2 HTTP/1.1" 200 -
-127.0.0.1 - - [19/Dec/2026 14:52:53] "GET /fonts/baloo-arabic.woff2 HTTP/1.1" 200 -
