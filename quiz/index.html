@@ -474,6 +474,27 @@ footer{color:#8fa8c9}
 .subline{color:#a9c1e2}
 .subline a{color:#ffb45f}
 .dh .box{background:linear-gradient(180deg,#22375c,#16283f)}
+.p2cta{margin:14px 0 0}
+.p2cta button{width:100%;background:linear-gradient(180deg,#f97316,#ea580c);color:#fff;border:0;border-radius:18px;padding:14px 16px;font:inherit;font-weight:900;font-size:17px;box-shadow:0 6px 0 #b45309;cursor:pointer}
+.p2cta .p2sub{color:#c2d5ef;font-size:12.5px;margin-top:10px;text-align:center;line-height:1.8}
+#s-2p .p2head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+#s-2p .p2head .st{flex:1;color:#fff;font-weight:900;font-size:16px}
+#s-2p label{display:block;margin:14px 0 0;color:#fff;font-size:14px;font-weight:700}
+#s-2p input,#s-2p select{width:100%;margin-top:8px;padding:13px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.16);background:#12233c;color:#fff;font:inherit;font-size:16px;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+#s-2p .p2top{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#fff;margin-bottom:10px;font-size:15px;gap:10px}
+#s-2p .p2top .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-2p .p2top .tm{flex:none;background:#12233c;border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;color:#ffb45f;font-size:16px;min-width:64px;text-align:center}
+#s-2p .p2top .tm.low{color:#ff7b7b;border-color:#ff7b7b}
+#s-2p .who1{color:#7dd3fc}
+#s-2p .who2{color:#fda4af}
+#s-2p .p2res{display:flex;gap:10px;margin:16px 0 6px}
+#s-2p .p2res .box{flex:1;background:#12233c;border:2px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 10px;text-align:center;color:#fff;min-width:0}
+#s-2p .p2res .box.win{border-color:#f59e0b;background:#1b2f4d}
+#s-2p .p2res .nm{font-weight:900;font-size:15px;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#s-2p .p2res .pt{font-size:30px;font-weight:900;color:#ffb45f;line-height:1}
+#s-2p .p2res .sb{font-size:12px;color:#a9c1e2;margin-top:8px}
+#s-2p .p2win{text-align:center;color:#fff;font-weight:900;font-size:20px;line-height:1.6}
+#s-2p .p2win small{display:block;color:#a9c1e2;font-size:13px;font-weight:700;margin-top:6px}
 </style></head><body>
 
 <div class="top"><div class="in">
@@ -496,6 +517,7 @@ footer{color:#8fa8c9}
 <p id="heroP">خريطة واحدة متواصلة: 11 مرحلة، كل مرحلة موضوع كيمياء، والمستويات دواير على المسار. كل مستوى 5 أسئلة من درس واحد: 5 صح = 3 نجوم، 4 = نجمتين، 3 = نجمة. المساعدة بتنقص نجمة (3 كحد أقصى)، وكل 5 ذرات بتفتح عنصر في جدول العناصر.</p>
 </div>
 <div class="gradeSw" id="gradeSw"><button type="button" data-g="g2">تانية ثانوي</button><button type="button" data-g="g3">تالتة ثانوي</button></div>
+<div class="p2cta"><button id="p2open" type="button">تحدي لاعبين — نفس الجهاز</button><div class="p2sub">لاعبين بالتناوب على نفس الموبايل: 5 أسئلة لكل واحد، وللسؤال 25 ثانية. النقاط على الصحة والسرعة.</div></div>
 <h2 style="font-size:16px;color:var(--navy);margin:18px 0 8px">خريطة المراحل</h2>
 <div class="mapWrap" id="mapWrap"></div>
 </section>
@@ -533,12 +555,36 @@ footer{color:#8fa8c9}
 <div class="buy">عايز الأسئلة مكتوبة وتحلّها على الورق؟ أسئلة الفصل الأول كاملة + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>
 </div>
 </section>
+<section id="s-2p" hidden>
+<div class="p2head"><button class="back" id="p2Back" type="button">رجوع</button><div class="st">تحدي لاعبين</div></div>
+<div class="card" id="p2setup">
+<div class="q" style="margin-bottom:6px">لاعبين على نفس الجهاز</div>
+<p style="color:#a9c1e2;font-size:13px;line-height:1.8;margin:0">اكتبوا الأسماء واختاروا المستوى. كل لاعب 5 أسئلة بالتناوب، وللسؤال 25 ثانية. لو الوقت خلص السؤال بيتحسب غلط ويمشي.</p>
+<label>اسم اللاعب الأول<input id="p2n1" type="text" maxlength="12" value="لاعب 1"></label>
+<label>اسم اللاعب التاني<input id="p2n2" type="text" maxlength="12" value="لاعب 2"></label>
+<label>المستوى<select id="p2lv"></select></label>
+<button class="btn p" id="p2start" type="button" style="margin-top:18px">ابدأ التحدي</button>
+</div>
+<div class="card" id="p2game" hidden>
+<div class="p2top"><span class="who who1" id="p2who"></span><span class="tm" id="p2t">25 ث</span></div>
+<div class="bar"><i id="p2bar" style="width:100%"></i></div>
+<div class="q" id="p2q"></div>
+<div id="p2opts"></div>
+<div class="fb" id="p2fb"><b id="p2fbT"></b><span id="p2fbW"></span></div>
+</div>
+<div class="card" id="p2end" hidden>
+<div class="p2win" id="p2win"></div>
+<div class="p2res" id="p2res"></div>
+<button class="btn p" id="p2again" type="button">تحدي تاني</button>
+<button class="btn s" id="p2map" type="button">ارجع للمسار</button>
+</div>
+</section>
+
 </main>
 
 <div class="sheet" id="sheet"><div class="box">
 <h3>محتاج مساعدة؟</h3>
 <p>كل مساعدة بتديك حرف زيادة من الإجابة (مش الإجابة كلها)، وبتنقص نجمة. 3 مساعدات كحد أقصى في المستوى.</p>
-<button class="opt2" id="hDhikr"><b>ذكر 5 ثواني: سبحان الله</b><small>عدّاد 5 ثواني، وبعدها أول حرف من الإجابة</small></button>
 <button class="opt2" id="hVideo"><b>مقطع من القناة</b><small>فيديو قصير من فيديوهاتنا، وبعدها أول حرف من الإجابة</small></button>
 <button class="close" id="hClose">إلغاء</button>
 </div></div>
@@ -553,12 +599,6 @@ footer{color:#8fa8c9}
 <button class="close" id="vClose">إلغاء</button>
 </div></div>
 
-<div class="dh" id="dhikr"><div class="box">
-<div class="word">سبحان الله</div>
-<div class="cnt"><span id="dhCount">5</span></div>
-<div class="hint">5 ثواني ذكر، وبعدها أول حرف من الإجابة</div>
-<button class="skip" id="dhSkip">إلغاء</button>
-</div></div>
 
 <section id="s-bonus" hidden>
 <div class="pbar">
@@ -1087,7 +1127,6 @@ function paintHelp(){
 }
 $('helpBtn').onclick=function(){ if(answered||helps>=3||helpBusy) return; $('sheet').classList.add('open'); };
 $('hClose').onclick=function(){ $('sheet').classList.remove('open'); };
-$('hDhikr').onclick=function(){ $('sheet').classList.remove('open'); openDhikr(); };
 
 function grantHint(){
   if(answered||helps>=3) return;
@@ -1133,19 +1172,6 @@ function closeVideo(){
 $('hVideo').onclick=function(){ $('sheet').classList.remove('open'); openVideo(); };
 $('vClose').onclick=function(){ closeVideo(); };
 
-var dhTimer=null, dhLeft=5;
-function openDhikr(){
-  helpBusy=true; dhLeft=5;
-  $('dhCount').textContent='5';
-  $('dhikr').classList.add('open');
-  clearInterval(dhTimer);
-  dhTimer=setInterval(function(){
-    dhLeft--; $('dhCount').textContent=String(Math.max(0,dhLeft));
-    if(dhLeft<=0){ clearInterval(dhTimer); dhTimer=null;
-      $('dhikr').classList.remove('open'); helpBusy=false; grantHint(); }
-  },1000);
-}
-$('dhSkip').onclick=function(){ clearInterval(dhTimer); dhTimer=null; $('dhikr').classList.remove('open'); helpBusy=false; };
 
 /* ---------- atoms + elements ---------- */
 var ELEM=[
@@ -1418,5 +1444,152 @@ function unlockSnd(){
   document.addEventListener('touchstart',once,{passive:true});
   document.addEventListener('keydown',once);
 })();
+</script>
+<script>
+(function(){
+  var N=10, SECS=25;
+  var P={names:['لاعب 1','لاعب 2'], pool:[], qi:0, sc:[0,0], ok:[0,0], t0:0, left:SECS, tid:null, locked:true, live:false};
+  function q(id){ return document.getElementById(id); }
+  function pickIdx(){ var v=parseInt(q('p2lv').value,10); return isNaN(v)?0:v; }
+  function fillLevels(){
+    var sel=q('p2lv'), h='';
+    for(var i=0;i<FLAT.length;i++){
+      var f=FLAT[i], s=STAGES[f.si];
+      h+='<option value="'+i+'">المرحلة '+s.n+' · المستوى '+f.n+' · الدرس '+f.li+'</option>';
+    }
+    sel.innerHTML=h;
+    var d=(typeof cur==='number'&&cur>=0&&cur<FLAT.length)?cur:0;
+    sel.value=String(d);
+  }
+  function makePool(idx){
+    var si=FLAT[idx].si, pool=[];
+    FLAT.forEach(function(f){
+      if(f.si!==si) return;
+      f.qs.forEach(function(x){ if(!x.t || x.t==='mcq') pool.push(x); });
+    });
+    shuffle(pool);
+    if(!pool.length) return [];
+    var out=[];
+    while(out.length<N){ out.push(pool[out.length % pool.length]); }
+    return out;
+  }
+  function open2P(){
+    ['s-stages','s-play','s-end','s-bonus','s-elem'].forEach(function(id){ var e=q(id); if(e) e.hidden=true; });
+    q('s-2p').hidden=false;
+    fillLevels();
+    q('p2setup').hidden=false; q('p2game').hidden=true; q('p2end').hidden=true;
+    q('p2n1').value=P.names[0]; q('p2n2').value=P.names[1];
+    window.scrollTo(0,0);
+  }
+  function stopT(){ if(P.tid){ clearInterval(P.tid); P.tid=null; } }
+  function startMatch(){
+    P.names[0]=(q('p2n1').value||'').trim().slice(0,12)||'لاعب 1';
+    P.names[1]=(q('p2n2').value||'').trim().slice(0,12)||'لاعب 2';
+    P.pool=makePool(pickIdx());
+    if(P.pool.length<N){ alert('مفيش أسئلة كفاية في المرحلة دي'); return; }
+    P.qi=0; P.sc=[0,0]; P.ok=[0,0]; P.live=true;
+    q('p2setup').hidden=true; q('p2end').hidden=true; q('p2game').hidden=false;
+    showQ(); window.scrollTo(0,0);
+  }
+  function showQ(){
+    var p=P.qi%2, it=P.pool[P.qi];
+    var wh=q('p2who');
+    wh.textContent=P.names[p]+' — سؤال '+(Math.floor(P.qi/2)+1)+' من '+(N/2);
+    wh.className='who '+(p===0?'who1':'who2');
+    q('p2q').textContent=it.q;
+    var box=q('p2opts'); box.innerHTML='';
+    it.o.forEach(function(txt,i){
+      var b=document.createElement('button');
+      b.className='opt'; b.type='button'; b.textContent=String(txt);
+      b.onclick=function(){ answer(i); };
+      box.appendChild(b);
+    });
+    q('p2fb').className='fb'; q('p2fbT').textContent=''; q('p2fbW').textContent='';
+    P.locked=false; P.left=SECS; P.t0=Date.now();
+    paintT();
+    stopT();
+    P.tid=setInterval(function(){
+      var el=(Date.now()-P.t0)/1000;
+      P.left=Math.max(0,SECS-el);
+      paintT();
+      if(P.left<=0){ stopT(); timeout(); }
+    },100);
+  }
+  function paintT(){
+    var n=Math.ceil(P.left), tm=q('p2t');
+    tm.textContent=n+' ث';
+    tm.className='tm'+(n<=8?' low':'');
+    q('p2bar').style.width=Math.round(P.left*100/SECS)+'%';
+  }
+  function lockOpts(){ [].forEach.call(q('p2opts').children,function(b){ b.disabled=true; }); }
+  function answer(i){
+    if(P.locked) return;
+    P.locked=true; stopT(); lockOpts();
+    var p=P.qi%2, it=P.pool[P.qi], right=(i===it.a);
+    var btns=q('p2opts').children;
+    if(btns[i]) btns[i].classList.add(right?'ok':'bad');
+    if(right){
+      var bonus=Math.round(P.left/SECS*10);
+      P.sc[p]+=10+bonus; P.ok[p]++;
+      try{ sayCorrect(); }catch(e){}
+      q('p2fb').className='fb show ok'; q('p2fbT').textContent='صح +'+(10+bonus);
+      q('p2fbW').textContent=(it.w||'');
+    } else {
+      try{ playSnd('wrong'); }catch(e){}
+      q('p2fb').className='fb show bad'; q('p2fbT').textContent='غلط';
+      q('p2fbW').textContent='';
+    }
+    setTimeout(next,1100);
+  }
+  function timeout(){
+    if(P.locked) return;
+    P.locked=true; lockOpts();
+    try{ playSnd('wrong'); }catch(e){}
+    q('p2fb').className='fb show bad'; q('p2fbT').textContent='الوقت خلص';
+    q('p2fbW').textContent='السؤال اتحسب غلط.';
+    setTimeout(next,1000);
+  }
+  function next(){
+    P.qi++;
+    if(P.qi>=N){ endMatch(); return; }
+    showQ();
+  }
+  function endMatch(){
+    P.live=false; stopT();
+    q('p2game').hidden=true; q('p2end').hidden=false;
+    var a=P.sc[0], b=P.sc[1], w=-1;
+    if(a>b) w=0; else if(b>a) w=1;
+    var head='';
+    if(w<0){ head='تعادل!'; }
+    else { head=P.names[w]+' كسب'; }
+    q('p2win').innerHTML=head+'<small>'+(w<0?('الاتنين '+a+' نقطة'):('بفارق '+Math.abs(a-b)+' نقطة'))+'</small>';
+    var h='';
+    [0,1].forEach(function(p){
+      h+='<div class="box'+((w===p)?' win':'')+'">'
+        +'<div class="nm">'+P.names[p].replace(/</g,'&lt;')+'</div>'
+        +'<div class="pt">'+P.sc[p]+'</div>'
+        +'<div class="sb">'+P.ok[p]+' من '+(N/2)+' صح</div>'
+        +'</div>';
+    });
+    q('p2res').innerHTML=h;
+    try{ playSnd(w===0?'monster':(w>=0?'win':'lose')); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  function backToMap(){
+    stopT(); P.live=false;
+    q('s-2p').hidden=true;
+    try{ showMap(); }catch(e){ q('s-stages').hidden=false; }
+    window.scrollTo(0,0);
+  }
+  window.open2P=open2P;
+  window.P2PEEK=function(){ return P; };
+  document.addEventListener('DOMContentLoaded',function(){});
+  var b1=q('p2open'); if(b1) b1.onclick=open2P;
+  var b2=q('p2Back'); if(b2) b2.onclick=backToMap;
+  var b3=q('p2start'); if(b3) b3.onclick=startMatch;
+  var b4=q('p2again'); if(b4) b4.onclick=function(){ q('p2end').hidden=true; q('p2setup').hidden=false; window.scrollTo(0,0); };
+  var b5=q('p2map'); if(b5) b5.onclick=backToMap;
+})();
+
 </script>
 </body></html>
