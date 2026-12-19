@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تفاعل — لعبة كيمياء: 10 مراحل و88 مستوى | علم ببساطة</title>
+<title>تفاعل — لعبة كيمياء مجانية: مراحل ومستويات على خريطة | علم ببساطة</title>
 <meta name="description" content="تفاعل — لعبة كيمياء مجانية: 10 مراحل، 88 مستوى، 440 سؤال. كل مستوى 5 أسئلة من درس، ونجوم على كل مستوى. بدون تسجيل وبدون تتبع.">
 <link rel="canonical" href="https://ilm-bebasata.github.io/quiz/">
 <link rel="manifest" href="/quiz/manifest.json">
@@ -177,6 +177,25 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .buy{margin:14px 0 0;background:#fff8ef;border:1px solid #ffd9ae;border-radius:14px;padding:12px;font-size:13.5px}
 .buy a{font-weight:800;color:#a34d00}
 /* sheets */
+.hint{display:none;margin:9px 0 0;background:#fff8ef;border:1px dashed #ffcf9c;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#8a4400;font-weight:700;line-height:1.7}
+.hint.show{display:block}
+.hint b{font-size:18px;letter-spacing:3px;color:#b35200;font-weight:900}
+.atomRow{margin-top:7px}
+.atomBtn{width:100%;background:#eef3fb;border:1px solid #dde7f6;border-radius:11px;padding:7px 10px;font:inherit;font-size:12.5px;font-weight:800;color:var(--navy);cursor:pointer}
+.atomBtn:active{transform:scale(.99)}
+.elGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(min-width:560px){.elGrid{grid-template-columns:repeat(4,1fr)}}
+.el{position:relative;border-radius:14px;padding:9px 10px;background:#fff;border:1px solid var(--line);box-shadow:0 3px 10px rgba(22,48,90,.07);overflow:hidden}
+.el .z{position:absolute;top:6px;left:8px;font-size:10.5px;color:var(--mut);font-weight:800}
+.el .s{font-size:24px;font-weight:900;color:var(--navy);line-height:1.1}
+.el .ar{font-size:12.5px;font-weight:800;color:var(--navy2)}
+.el .en{font-size:10.5px;color:var(--mut);font-weight:700}
+.el .u{font-size:10.5px;color:#7a5a34;margin-top:3px;line-height:1.45}
+.el.locked{background:#f1f4f9;border-color:#e6ecf6;box-shadow:none}
+.el.locked .s,.el.locked .ar,.el.locked .en,.el.locked .u{color:#b9c4d6}
+.el.locked .u{color:#c3cddd}
+.el.new{animation:elpop .8s ease}
+@keyframes elpop{0%{transform:scale(.9);box-shadow:0 0 0 0 rgba(255,138,31,.5)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
 .sheet{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:flex-end;z-index:50}
 .sheet.open{display:flex}
 .sheet .box{background:#fff;width:100%;max-width:760px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px;max-height:92vh;overflow:auto}
@@ -220,8 +239,9 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 <main>
 <div id="updBar" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#0f2547;color:#fff;padding:10px 14px;gap:10px;align-items:center;justify-content:center;font-size:14px;box-shadow:0 -6px 18px rgba(0,0,0,.28)"><span>فيه تحديث جديد للعبة</span><button id="updBtn" type="button" style="background:#f97316;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer">اضغط للتحديث</button></div>
 <div class="prog">
-<div class="plabel"><div><span id="pDone">0</span> من <span id="pTotal">106</span> مستوى</div><div>النجوم: <span id="pStars">0</span> من <span id="pMax">318</span></div></div>
-<div class="bar"><i id="pBar"></i></div>
+<div class="plabel"><div><span id="pDone">0</span> من <span id="pTotal">106</span> مستوى</div><div>النجوم: <span id="pStars">0</span> من <span id="pMax">318</span> · ذرات: <b id="pAtoms">0</b></div></div>
+<div class="bar"><i id="pBar" style="width:0"></i></div>
+<div class="atomRow"><button class="atomBtn" type="button" id="openElem">جدول العناصر · <span id="pElemCount">0</span> من 20 عنصر</button></div>
 <button id="installBtn" class="inst" style="display:none" type="button">ثبّت التطبيق على شاشتك</button>
 </div>
 <section id="s-stages">
@@ -246,6 +266,7 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 <div class="q" id="qText"></div>
 <div id="opts"></div>
 <div class="fb" id="fb"><b id="fbT"></b><span id="fbW"></span></div>
+<div class="hint" id="hint"></div>
 <div class="les" id="les"></div>
 <div class="row2"><button class="help" id="helpBtn" type="button">مساعدة</button></div>
 <button class="next" id="next" type="button">السؤال التالي</button>
@@ -268,32 +289,39 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 </main>
 
 <div class="sheet" id="sheet"><div class="box">
-<h3>تحتاج مساعدة؟</h3>
-<p>المساعدة بتشيل اختيارين غلط في السؤال ده. كل مساعدة بتنقص نجمة من نجوم المستوى.</p>
-<button class="opt2" id="hDhikr"><b>عدّاد ذكر: سبحان الله</b><small>اضغط على الشاشة 10 مرات، والمساعدة تفتح</small></button>
-<button class="opt2" id="hVideo"><b>شاهد 10 ثواني</b><small>فيديو قصير من القناة، والمساعدة تفتح بعد 10 ثواني</small></button>
-<div id="adSlot" hidden><!-- مكان إعلان ممول محجوز: لما الحساب يتقبل، الإعلان يتحمّل هنا والمساعدة تفتح بعد ما يخلص --></div>
+<h3>محتاج مساعدة؟</h3>
+<p>كل مساعدة بتديك حرف زيادة من الإجابة (مش الإجابة كلها)، وبتنقص نجمة. 3 مساعدات كحد أقصى في المستوى.</p>
+<button class="opt2" id="hDhikr"><b>ذكر 5 ثواني: سبحان الله</b><small>عدّاد 5 ثواني، وبعدها أول حرف من الإجابة</small></button>
+<button class="opt2" id="hVideo"><b>مقطع من القناة</b><small>فيديو قصير من فيديوهاتنا، وبعدها أول حرف من الإجابة</small></button>
 <button class="close" id="hClose">إلغاء</button>
 </div></div>
 
 <div class="sheet" id="vid"><div class="box">
-<h3>شاهد 10 ثواني</h3>
-<p>فيديو قصير من قناة علم ببساطة. أول ما الـ10 ثواني تخلص، المساعدة تفتح.</p>
+<h3>مقطع من القناة</h3>
+<p>فيديو قصير من قناة علم ببساطة. أول ما المقطع يخلص، أول حرف من الإجابة يظهر.</p>
 <div class="player"><iframe id="vidFrame" title="فيديو من قناة علم ببساطة" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-<div class="vcount"><b id="vCount">10</b> ثانية</div>
-<div class="vready" id="vReady">المساعدة جاهزة</div>
+<div class="vcount"><b id="vCount">12</b> ثانية</div>
+<div class="vready" id="vReady">الحرف جاهز</div>
 <div class="subline"><a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة</a></div>
 <button class="close" id="vClose">إلغاء</button>
 </div></div>
 
 <div class="dh" id="dhikr"><div class="box">
 <div class="word">سبحان الله</div>
-<div class="cnt"><span id="dhCount">0</span> من 10</div>
-<div class="hint">اضغط على الدايرة لحد ما توصل 10</div>
-<div class="tap" id="tapArea">اضغط هنا</div>
-<div class="done" id="dhDone"><button id="dhGo">افتح المساعدة</button></div>
+<div class="cnt"><span id="dhCount">5</span></div>
+<div class="hint">5 ثواني ذكر، وبعدها أول حرف من الإجابة</div>
 <button class="skip" id="dhSkip">إلغاء</button>
 </div></div>
+
+<section id="s-elem" hidden>
+<div class="pbar">
+<button class="back" id="elemBack">رجوع</button>
+<div class="st">جدول العناصر</div>
+<div class="sm" id="elemSub"></div>
+</div>
+<div class="card"><p style="margin:0 0 10px;font-size:13px;color:var(--mut)">كل 5 ذرات بتفتح عنصر جديد. الذرات بتيجي من المستويات: 1 نجمة = ذرة، 2 = ذرتين، 3 = 3 ذرات. مفيش شراء ولا فلوس.</p>
+<div class="elGrid" id="elGrid"></div></div>
+</section>
 
 <footer>الأسئلة من أوراق الدروس المنشورة على الموقع · مجاني وبدون تسجيل وبدون تتبع · من غير أي صوت · <a href="/privacy/" style="color:inherit;text-decoration:underline">سياسة الخصوصية</a></footer>
 
@@ -448,7 +476,7 @@ function showMap(celeSi){
 
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
-  cur=g; queue=FLAT[g].qs.slice(); qi=0; score=0; helps=0;
+  cur=g; queue=FLAT[g].qs.slice(); qi=0; score=0; helps=0; hints={};
   $('s-stages').hidden=true; $('s-end').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
 }
@@ -467,26 +495,34 @@ function renderQ(){
   $('fb').className='fb'; $('fbT').textContent=''; $('fbW').textContent='';
   $('les').className='les'; $('les').innerHTML='';
   $('next').className='next'; $('next').textContent=(qi+1<queue.length)?'السؤال التالي':'خلّص المستوى';
-  var hb=$('helpBtn'); hb.disabled=false; hb.textContent='مساعدة';
+  var hb=$('helpBtn'); hb.disabled=(helps>=3); hb.textContent=(helps>=3?'خلصت المساعدات':('مساعدة ('+(3-helps)+')'));
+  var hh=$('hint'); hh.className='hint'; hh.innerHTML='';
 }
 function pick(i){
   if(answered) return;
-  answered=true;
   var q=queue[qi], btns=$('opts').children;
   var right=(i===q.a);
-  if(right) score++;
-  for(var j=0;j<btns.length;j++){
-    btns[j].disabled=true;
-    if(j===q.a) btns[j].classList.add('ok');
-    else if(j===i) btns[j].classList.add('bad');
+  btns[i].disabled=true;
+  btns[i].classList.add(right?'ok':'bad');
+  var hb=$('helpBtn');
+  if(right){
+    answered=true; score++;
+    for(var j=0;j<btns.length;j++){ btns[j].disabled=true; }
+    $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=q.w||'';
+    $('les').innerHTML='الدرس '+q.ln+' — '+q.lt+(q.lu?(' · <a href="'+q.lu+'">صفحة الدرس</a>'):'');
+    $('les').className='les show';
+    hb.disabled=true;
+    $('next').className='next show';
+    return;
   }
-  $('fb').className='fb show '+(right?'ok':'bad');
-  $('fbT').textContent=right?'صح':'غلط';
-  $('fbW').textContent=q.w||'';
-  $('les').innerHTML='الدرس '+q.ln+' — '+q.lt+(q.lu?(' · <a href="'+q.lu+'">صفحة الدرس</a>'):'');
-  $('les').className='les show';
-  var hb=$('helpBtn'); hb.disabled=true;
-  $('next').className='next show';
+  var left=0;
+  for(var j2=0;j2<btns.length;j2++){ if(!btns[j2].disabled) left++; }
+  $('fb').className='fb show bad'; $('fbT').textContent='غلط';
+  $('fbW').textContent = left? 'جرّب تاني، أو خد مساعدة تجيبلك أول حرف من الإجابة.' : 'السؤال ده فاتك — الإجابة مش هتظهر، راجع الدرس وجرّب المستوى تاني.';
+  if(left===0){
+    answered=true; hb.disabled=true;
+    $('next').className='next show';
+  }
 }
 $('next').onclick=function(){
   if(!answered) return;
@@ -501,9 +537,10 @@ function endLevel(){
   var l=FLAT[cur];
   var beforeOpen=STAGES.map(function(s,i){ return stageOpen(i); });
   var stars = (score>=5)?3:(score===4?2:(score===3?1:0));
-  if(stars>0 && helps>0) stars = Math.max(1, stars-1);
+  if(helps>0) stars = Math.max(0, stars - helps);
   var prev=starsOf(l.k), prevBest=bestOf(l.k);
   if(stars>prev || score>prevBest){ prog[pk(l.k)]={stars:Math.max(stars,prev), best:Math.max(score,prevBest)}; save(); }
+  addAtoms(Math.max(0, stars-prev));
   var s=STAGES[l.si];
   $('endStars').innerHTML=starsHtml(stars);
   $('endTitle').textContent='خلصت المرحلة '+s.n+': '+s.name+' — الدرس '+l.li;
@@ -536,51 +573,130 @@ $('waBtn').onclick=function(){
 };
 
 /* ---------- help ---------- */
-$('helpBtn').onclick=function(){ if(answered||helpedThis) return; $('sheet').classList.add('open'); };
+var helps=0, hints={}, helpBusy=false;
+function helpLeft(){ return 3-helps; }
+function paintHelp(){
+  var hb=$('helpBtn');
+  if(helps>=3){ hb.disabled=true; hb.textContent='خلصت المساعدات'; }
+  else { hb.disabled=answered; hb.textContent='مساعدة ('+helpLeft()+')'; }
+}
+$('helpBtn').onclick=function(){ if(answered||helps>=3||helpBusy) return; $('sheet').classList.add('open'); };
 $('hClose').onclick=function(){ $('sheet').classList.remove('open'); };
 $('hDhikr').onclick=function(){ $('sheet').classList.remove('open'); openDhikr(); };
 
-var vTimer=null, vLeft=10;
+function grantHint(){
+  if(answered||helps>=3) return;
+  var q=queue[qi], ans=String(q.o[q.a]||'').trim();
+  var n=(hints[qi]||0)+1;
+  hints[qi]=n; helps++;
+  var letters=ans.replace(/\s+/g,'').slice(0,n);
+  var hb=$('hint');
+  hb.innerHTML=(n===1?'أول حرف من الإجابة: ':'أول '+n+' حروف من الإجابة: ')+'<b>'+letters+'</b>';
+  hb.classList.add('show');
+  paintHelp();
+}
+
+var vTimer=null, vLeft=12;
 function openVideo(){
   var s=STAGES[FLAT[cur].si];
   var id=s.short||"8xqJ7CFGmnY";
-  $('vCount').textContent='10'; $('vReady').classList.remove('show');
+  helpBusy=true;
+  $('vCount').textContent='12'; $('vReady').classList.remove('show');
   $('vidFrame').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&playsinline=1&rel=0&loop=1&playlist='+id;
   $('vid').classList.add('open');
-  vLeft=10; clearInterval(vTimer);
+  vLeft=12; clearInterval(vTimer);
   vTimer=setInterval(function(){
     vLeft--; $('vCount').textContent=String(Math.max(0,vLeft));
     if(vLeft<=0){ clearInterval(vTimer); $('vReady').classList.add('show');
-      setTimeout(function(){ closeVideo(); applyHelp(); },700); }
+      setTimeout(function(){ closeVideo(); helpBusy=false; grantHint(); },700); }
   },1000);
 }
 function closeVideo(){
   clearInterval(vTimer); vTimer=null;
   $('vid').classList.remove('open');
   $('vidFrame').src='about:blank';
+  helpBusy=false;
 }
 $('hVideo').onclick=function(){ $('sheet').classList.remove('open'); openVideo(); };
 $('vClose').onclick=function(){ closeVideo(); };
 
-var dhN=0;
-function openDhikr(){ dhN=0; $('dhCount').textContent='0'; $('dhDone').classList.remove('show'); $('dhikr').classList.add('open'); }
-$('tapArea').onclick=function(){
-  if(dhN>=10) return;
-  dhN++; $('dhCount').textContent=dhN;
-  if(dhN>=10){ $('dhDone').classList.add('show'); }
-};
-$('dhSkip').onclick=function(){ $('dhikr').classList.remove('open'); };
-$('dhGo').onclick=function(){ $('dhikr').classList.remove('open'); applyHelp(); };
-function applyHelp(){
-  if(answered||helpedThis) return;
-  helpedThis=true; helps++;
-  var q=queue[qi], btns=$('opts').children;
-  var wrong=[];
-  for(var j=0;j<btns.length;j++){ if(j!==q.a && !btns[j].classList.contains('gone')) wrong.push(j); }
-  shuffle(wrong);
-  for(var t=0;t<Math.min(2,wrong.length);t++){ var el=btns[wrong[t]]; el.classList.add('gone'); el.disabled=true; }
-  var hb=$('helpBtn'); hb.disabled=true; hb.textContent='المساعدة اتستخدمت';
+var dhTimer=null, dhLeft=5;
+function openDhikr(){
+  helpBusy=true; dhLeft=5;
+  $('dhCount').textContent='5';
+  $('dhikr').classList.add('open');
+  clearInterval(dhTimer);
+  dhTimer=setInterval(function(){
+    dhLeft--; $('dhCount').textContent=String(Math.max(0,dhLeft));
+    if(dhLeft<=0){ clearInterval(dhTimer); dhTimer=null;
+      $('dhikr').classList.remove('open'); helpBusy=false; grantHint(); }
+  },1000);
 }
+$('dhSkip').onclick=function(){ clearInterval(dhTimer); dhTimer=null; $('dhikr').classList.remove('open'); helpBusy=false; };
+
+/* ---------- atoms + elements ---------- */
+var ELEM=[
+ {z:1,s:'H',ar:'هيدروجين',en:'Hydrogen',u:'وقود خلايا الوقود'},
+ {z:2,s:'He',ar:'هيليوم',en:'Helium',u:'ملء البالونات والتبريد'},
+ {z:3,s:'Li',ar:'ليثيوم',en:'Lithium',u:'بطاريات الموبايل'},
+ {z:4,s:'Be',ar:'بيريليوم',en:'Beryllium',u:'سبائك خفيفة في الطيران'},
+ {z:5,s:'B',ar:'بورون',en:'Boron',u:'زجاج مقاوم للحرارة'},
+ {z:6,s:'C',ar:'كربون',en:'Carbon',u:'الفولاذ والجرافيت'},
+ {z:7,s:'N',ar:'نيتروجين',en:'Nitrogen',u:'تبريد وتغليف الأطعمة'},
+ {z:8,s:'O',ar:'أكسجين',en:'Oxygen',u:'التنفس والعلاج الطبي'},
+ {z:9,s:'F',ar:'فلور',en:'Fluorine',u:'معجون الأسنان (فلوريد)'},
+ {z:10,s:'Ne',ar:'نيون',en:'Neon',u:'لافتات النيون'},
+ {z:11,s:'Na',ar:'صوديوم',en:'Sodium',u:'ملح الطعام وضوء الشوارع'},
+ {z:12,s:'Mg',ar:'مغنيسيوم',en:'Magnesium',u:'سبائك خفيفة وأدوية'},
+ {z:13,s:'Al',ar:'ألومنيوم',en:'Aluminium',u:'العلب والأسلاك'},
+ {z:14,s:'Si',ar:'سيليكون',en:'Silicon',u:'رقائق الكمبيوتر والزجاج'},
+ {z:15,s:'P',ar:'فوسفور',en:'Phosphorus',u:'الأسمدة وأعواد الثقاب'},
+ {z:16,s:'S',ar:'كبريت',en:'Sulfur',u:'حمض الكبريتيك والمطاط'},
+ {z:17,s:'Cl',ar:'كلور',en:'Chlorine',u:'تعقيم المياه'},
+ {z:18,s:'Ar',ar:'أرجون',en:'Argon',u:'لحام المعادن والمصابيح'},
+ {z:19,s:'K',ar:'بوتاسيوم',en:'Potassium',u:'الأسمدة ووظائف الأعصاب'},
+ {z:20,s:'Ca',ar:'كالسيوم',en:'Calcium',u:'العظام والأسمنت'}
+];
+var AKEY='faal_atoms_v1';
+var atm={atoms:0, un:[]};
+try{ var a0=JSON.parse(localStorage.getItem(AKEY)||'{}')||{}; atm.atoms=a0.atoms||0; atm.un=a0.un||[]; }catch(e){ atm={atoms:0,un:[]}; }
+function saveAtm(){ try{ localStorage.setItem(AKEY,JSON.stringify(atm)); }catch(e){} }
+function paintAtoms(){
+  var a=$('pAtoms'); if(a) a.textContent=atm.atoms;
+  var c=$('pElemCount'); if(c) c.textContent=atm.un.length;
+}
+function addAtoms(n){
+  if(!n||n<=0) return;
+  atm.atoms+=n;
+  var target=Math.floor(atm.atoms/5);
+  while(atm.un.length<target && atm.un.length<20){
+    var pool=[]; for(var i=1;i<=20;i++){ if(atm.un.indexOf(i)<0) pool.push(i); }
+    atm.un.push(pool[Math.floor(Math.random()*pool.length)]);
+  }
+  saveAtm(); paintAtoms();
+}
+function renderElements(){
+  var g=$('elGrid'); if(!g) return;
+  var h='';
+  ELEM.forEach(function(e){
+    var got=atm.un.indexOf(e.z)>=0;
+    h+='<div class="el'+(got?'':' locked')+'"><span class="z">'+e.z+'</span>'
+      +'<div class="s">'+(got?e.s:'؟')+'</div>'
+      +'<div class="ar">'+(got?e.ar:'عنصر مقفول')+'</div>'
+      +'<div class="en">'+(got?e.en:'')+'</div>'
+      +(got?'<div class="u">'+e.u+'</div>':'')
+      +'</div>';
+  });
+  g.innerHTML=h;
+  $('elemSub').textContent=atm.un.length+' من 20 · ذراتك: '+atm.atoms;
+}
+$('openElem').onclick=function(){
+  renderElements();
+  $('s-stages').hidden=true; $('s-play').hidden=true; $('s-end').hidden=true; $('s-elem').hidden=false;
+  window.scrollTo(0,0);
+};
+$('elemBack').onclick=function(){ showMap(); };
+paintAtoms();
 
 function setGrade(g){
   if(g===GRADE) return;
@@ -598,7 +714,7 @@ function syncGrade(){
   if(hp){
     hp.textContent = (GRADE==='g3')
       ? ('مراحل تالتة ثانوي على أبواب المنهج: الاتزان وحاصل الإذابة، والخلايا الجلفانية، وسلسلة الجهود والبطاريات، والتحليل الكهربي والتآكل، والعضوية، ومراجعة الأبواب الخمسة. نفس النظام: كل مستوى 5 أسئلة، 5 صح = 3 نجوم، 4 = نجمتين، 3 = نجمة، والمساعدة بتنقص نجمة.' + ((DATA.g3[4]&&DATA.g3[4].levels.length)?'':' مرحلة العضوية هتتفتح لما أسئلتها تجهز.'))
-      : '10 مراحل، كل مرحلة موضوع كيمياء. جواها مستويات على مسار، وكل مستوى 5 أسئلة من درس واحد: 5 صح = 3 نجوم، 4 = نجمتين، 3 = نجمة. أقل من كده تعيد المستوى. المساعدة بتنقص نجمة.';
+      : 'خريطة واحدة متواصلة: 11 مرحلة، كل مرحلة موضوع كيمياء، والمستويات دواير على المسار. كل مستوى 5 أسئلة من درس واحد: 5 صح = 3 نجوم، 4 = نجمتين، 3 = نجمة. المساعدة بتديك حرف من الإجابة وتنقص نجمة (3 كحد أقصى)، وكل 5 ذرات بتفتح عنصر في جدول العناصر.';
   }
 }
 (function(){
