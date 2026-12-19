@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="تفاعل">
 <link rel="apple-touch-icon" href="/quiz/icons/icon-192.png">
 <link rel="icon" href="/quiz/icons/icon-192.png">
-<link rel="preload" href="/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/baloo-arabic.woff2" as="font" type="font/woff2" crossorigin><style>
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/baloo-arabic.woff2" as="font" type="font/woff2" crossorigin><style>
 *{box-sizing:border-box}
 :root{--navy:#16305a;--navy2:#22406f;--o:#ff8a1f;--bg:#f4f7fc;--mut:#6b7a94;--line:#e3eaf6;--ok:#137a4a;--okbg:#e8f7ef;--bad:#a8261f;--badbg:#fdecea;--gold:#f5a623}
 html{-webkit-text-size-adjust:100%}
@@ -275,10 +275,11 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
 
 /* ===== FONTS: self-hosted woff2 ===== */
-@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/baloo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+1EE00-1EEFF}
-@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/baloo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+1EE00-1EEFF}
-@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/baloo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+1EE00-1EEFF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/baloo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+1EE00-1EEFF}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ===== TYPOGRAPHY ===== */
 body{font-family:Cairo,sans-serif;font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .hero h1{font-family:'Baloo Bhaijaan 2',Cairo,sans-serif;font-weight:800;font-size:31px;line-height:1.35;letter-spacing:0}
@@ -360,7 +361,11 @@ h2{color:#fff!important;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .coin::before{content:"";position:absolute;top:7px;left:12px;width:26px;height:14px;border-radius:50%;
   background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));filter:blur(1px);pointer-events:none}
 .nd.done .coin{color:#fff}
-.nd.open .coin{box-shadow:0 8px 0 #a34d00,0 16px 30px rgba(234,107,2,.55),inset 0 4px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(120,50,0,.35)}
+.nd.open .coin{color:#fff;outline-color:#a9c1e2;outline-width:3px;outline-style:solid;background:linear-gradient(165deg,#3a5c8f,#25406b)}
+.nd.open .coin::after{display:none}
+.nd.cur .coin{background:linear-gradient(165deg,#ffc06a,#ef7305);color:#fff;box-shadow:0 8px 0 #a34d00,0 16px 30px rgba(234,107,2,.55),inset 0 4px 0 rgba(255,255,255,.6),inset 0 -10px 16px rgba(120,50,0,.35);animation:curpulse 1.6s ease-in-out infinite}
+.nd.cur .coin::after{display:block}
+@keyframes curpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .nd .st3{font-size:15px;gap:1px}
 .nd .st3 i.on{color:#ffd166;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .here{background:#ff8a1f;color:#fff;border:0;font-size:11px;box-shadow:0 3px 0 #a34d00}
@@ -621,6 +626,7 @@ function stc(si){ return STCOL[si%STCOL.length]; }
 var MAPW=0;
 function renderMap(){
   var wrap=$('mapWrap'); if(!wrap) return;
+  CURG=currentG();
   var W=Math.min(wrap.clientWidth||360, 430); MAPW=W;
   var pad=Math.max(44,Math.min(76,Math.round(W*0.175)));
   var SP=112, GATEH=120, TOP=58, BOT=54, GAP=34;
@@ -684,9 +690,10 @@ function renderMap(){
       return;
     }
     var l=o.l, st=stateOf(l.g), stars=starsOf(l.k);
+    var isCur=(st==='open' && l.g===CURG);
     var ncol=stc(o.si);
-    h+='<div class="nd '+st+'" style="left:'+Math.round(o.x)+'px;top:'+Math.round(o.y-32)+'px">'
-      +'<span class="cw">'+(st==='open'?'<span class="here">أنت هنا</span>':'')
+    h+='<div class="nd '+st+(isCur?' cur':'')+'" style="left:'+Math.round(o.x)+'px;top:'+Math.round(o.y-32)+'px">'
+      +'<span class="cw">'+(isCur?'<span class="here">أنت هنا</span>':'')
       +'<button class="coin" type="button" data-g="'+l.g+'"'+(st==='done'?' style="background:linear-gradient(165deg,'+ncol.c+','+ncol.d+');color:#fff;outline-color:'+ncol.c+'"':'')+' aria-label="مستوى '+l.n+' — الدرس '+l.li+'"><span class="num">'+l.n+'</span></button>'
       +(st==='done'?'<span class="chk">✓</span>':'')
       +(st==='locked'?'<span class="lk">🔒</span>':'')
@@ -726,6 +733,7 @@ function showMap(celeSi){
   scrollToEl(document.querySelector('.nd.open') || document.querySelector('.coin[data-g="'+g+'"]'));
 }
 
+var CURG=-1;
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
   cur=g; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
@@ -820,6 +828,7 @@ function gridTap(z){
     adjacent=(Math.abs(pr-r)<=1 && Math.abs(pc-c)<=1);
   }
   if(GRID.cells[z]!==need || !adjacent){
+    try{ playSnd('wrong'); }catch(e){}
     cell.classList.add('bad');
     var that=cell;
     setTimeout(function(){ that.classList.remove('bad'); },400);
@@ -828,6 +837,7 @@ function gridTap(z){
   p.push(z); cell.classList.add('on');
   if(p.length===term.length){
     answered=true; score++;
+    try{ sayCorrect(); }catch(e){}
     [].forEach.call($('wgrid').children,function(b){ b.disabled=true; });
     p.forEach(function(i){ var el=$('wgrid').children[i]; el.classList.remove('on'); el.classList.add('locked'); });
     $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=queue[qi].w||'';
@@ -879,12 +889,14 @@ function checkLetters(){
   var built=LQ.built.map(function(i){ return LQ.letters[i]; }).join('');
   if(normAr(built)===normAr(LQ.ans)){
     answered=true; score++;
+    try{ sayCorrect(); }catch(e){}
     $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=queue[qi].w||'';
     $('les').innerHTML='الدرس '+queue[qi].ln+' — '+queue[qi].lt+(queue[qi].lu?(' · <a href="'+queue[qi].lu+'">صفحة الدرس</a>'):'');
     $('les').className='les show';
     var hb=$('helpBtn'); hb.disabled=true;
     $('next').className='next show';
   } else {
+    try{ playSnd('wrong'); }catch(e){}
     $('fb').className='fb show bad'; $('fbT').textContent='الترتيب مش صح';
     $('fbW').textContent='شيل حرف أو اتنين وجرّب ترتيب تاني.';
     setTimeout(function(){ if(LQ && !answered){ LQ.built=[]; paintLQ(); } },900);
@@ -899,6 +911,7 @@ function pick(i){
   var hb=$('helpBtn');
   if(right){
     answered=true; score++;
+    try{ sayCorrect(); }catch(e){}
     for(var j=0;j<btns.length;j++){ btns[j].disabled=true; }
     $('fb').className='fb show ok'; $('fbT').textContent='صح'; $('fbW').textContent=q.w||'';
     $('les').innerHTML='الدرس '+q.ln+' — '+q.lt+(q.lu?(' · <a href="'+q.lu+'">صفحة الدرس</a>'):'');
@@ -909,6 +922,7 @@ function pick(i){
   }
   var left=0;
   for(var j2=0;j2<btns.length;j2++){ if(!btns[j2].disabled) left++; }
+  try{ playSnd('wrong'); }catch(e){}
   $('fb').className='fb show bad'; $('fbT').textContent='غلط';
   $('fbW').textContent = left? 'جرّب تاني، أو خد مساعدة تجيبلك أول حرف من الإجابة.' : 'السؤال ده فاتك — الإجابة مش هتظهر، راجع الدرس وجرّب المستوى تاني.';
   if(left===0){
@@ -949,6 +963,7 @@ function endLevel(){
     if(pendingCele===null && nxt && nxt.si!==l.si && STAGES[nxt.si].levels.length && stageOpen(nxt.si)){ pendingCele=nxt.si; }
   }
   $('nextLevel').textContent=(pendingCele!==null)?'شوف المرحلة الجديدة':(hasNext?'المستوى اللي بعده':'');
+  try{ playSnd(stars===3?'monster':(stars>0?'win':'lose')); }catch(e){}
   $('s-play').hidden=true; $('s-end').hidden=false; header(); window.scrollTo(0,0);
 }
 $('nextLevel').onclick=function(){
@@ -1062,11 +1077,13 @@ function addAtoms(n){
   if(!n||n<=0) return;
   atm.atoms+=n;
   var target=Math.floor(atm.atoms/5);
+  var _beforeUn=atm.un.length;
   while(atm.un.length<target && atm.un.length<20){
     var pool=[]; for(var i=1;i<=20;i++){ if(atm.un.indexOf(i)<0) pool.push(i); }
     atm.un.push(pool[Math.floor(Math.random()*pool.length)]);
   }
   saveAtm(); paintAtoms();
+  if(atm.un.length>_beforeUn){ try{ playSnd('unlock'); }catch(e){} }
 }
 function renderElements(){
   var g=$('elGrid'); if(!g) return;
@@ -1239,5 +1256,6 @@ if('serviceWorker' in navigator){
     }).catch(function(){});
   });
 }
+
 </script>
 </body></html>
