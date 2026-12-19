@@ -285,6 +285,8 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 .sndBtn:active{transform:scale(.94)}
 .sndBtn.off{background:rgba(255,255,255,.04);color:#7f96b8;border-color:rgba(255,255,255,.10)}
 @media (max-width:560px){.logo{flex:1 1 auto}.sndBtn{order:2}}
+.mech{font-size:9.5px;font-weight:800;color:#9fb4d4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:99px;padding:1px 7px;margin-top:2px;white-space:nowrap}
+.nd.cur .mech{color:#ffd9ae;border-color:rgba(255,138,31,.45)}
 /* ===== BUILD MECHANIC ===== */
 .bslot{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.22);border-radius:16px;padding:10px;margin-bottom:12px}
 .bph{color:#7f96b8;font-size:13px;font-weight:700}
@@ -721,7 +723,8 @@ function renderMap(){
       +'<button class="coin" type="button" data-g="'+l.g+'"'+(st==='done'?' style="background:linear-gradient(165deg,'+ncol.c+','+ncol.d+');color:#fff;outline-color:'+ncol.c+'"':'')+' aria-label="مستوى '+l.n+' — الدرس '+l.li+'"><span class="num">'+l.n+'</span></button>'
       +(st==='done'?'<span class="chk">✓</span>':'')
       +(st==='locked'?'<span class="lk">🔒</span>':'')
-      +'</span><div class="st3">'+starsHtml(stars,3)+'</div></div>';
+      +'</span><div class="st3">'+starsHtml(stars,3)+'</div>'
+      +'<div class="mech">'+(['اختياري','تركيب','توصيل','سلسلة'][(l.n-1)%4]==='توصيل'?'اختياري':['اختياري','تركيب','توصيل','سلسلة'][(l.n-1)%4])+'</div></div>';
   });
   h+='</div>';
   wrap.innerHTML=h;
