@@ -839,10 +839,10 @@ function showMap(celeSi){
   scrollToEl(document.querySelector('.nd.open') || document.querySelector('.coin[data-g="'+g+'"]'));
 }
 
-var CURG=-1, MECH_CUR='mcq', BT=null;
+var CURG=-1, MECH_CUR='mcq', BT=null, GRIDLV=false;
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
-  cur=g; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
+  cur=g; GRIDLV=false; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
   var MECH=['mcq','build','match','chain'];
   var lv=FLAT[g].n; MECH_CUR=MECH[(lv-1)%4];
   if(MECH_CUR==='match') MECH_CUR='mcq';
@@ -860,7 +860,7 @@ function startLevel(g){
       if(n>=2 && n<=6 && a.indexOf('|')<0){ q.t='build'; }
     });
   } else if(wantGrid){
-    if(lq>=0 && queue.length>2){ queue[lq].t='grid'; }
+    if(lq>=0 && queue.length>2){ queue[lq].t='grid'; GRIDLV=true; }
   }
   $('s-stages').hidden=true; $('s-end').hidden=true; $('s-bonus').hidden=true; $('s-elem').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
@@ -1129,7 +1129,7 @@ function endLevel(){
   $('endScore').textContent=score+' من '+queue.length+' صح · مساعدة: '+helps+(stars===0?' · محتاج 3 صح على الأقل عشان تفتح اللي بعده':'');
   var hasNext=(cur+1<FLAT.length);
   $('nextLevel').style.display=(stars>0 && hasNext)?'block':'none';
-  $('bonusBtn').style.display=(stars>0 && bonusTermOf(cur))?'block':'none';
+  $('bonusBtn').style.display=(stars>0 && GRIDLV && bonusTermOf(cur))?'block':'none';
   $('retry').style.display=(stars>0)?'none':'block';
   $('nextLevel').textContent=(pendingCele!==null)?'شوف المرحلة الجديدة':((hasNext && FLAT[cur+1].si===l.si)?'المستوى اللي بعده':'المستوى اللي بعده');
   pendingCele=null;
