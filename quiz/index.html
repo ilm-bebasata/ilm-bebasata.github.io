@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار كيمياء سريع: 20 سؤال | علم ببساطة</title>
+<meta name="description" content="اختبار كيمياء من 20 سؤال اختيار من متعدد، من أوراق الدروس المنشورة: التركيب الإلكتروني وحالات التأكسد، المول والتركيز المولاري، الغاز المثالي، والصيغ الكيميائية. نتيجة فورية مع سبب مختصر لكل إجابة.">
+<link rel="canonical" href="https://ilm-bebasata.github.io/quiz/">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#16305a;--navy2:#22406f;--o:#ff8a1f;--bg:#f4f7fc;--mut:#6b7a94;--ok:#137a4a;--okbg:#e8f7ef;--bad:#a8261f;--badbg:#fdecea}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#1d2a40;font:16px/1.75 "Segoe UI",Tahoma,system-ui,-apple-system,Arial,sans-serif}
+a{color:var(--navy2)}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px;font-size:15px}
+.logo b{width:28px;height:28px;border-radius:8px;background:var(--o);color:#fff;display:grid;place-items:center;font-size:15px}
+nav{margin-inline-start:auto;display:flex;gap:12px;font-size:13px}
+nav a{color:#cdd8ee;text-decoration:none}
+main{max-width:760px;margin:auto;padding:14px}
+.hero{background:#fff;border:1px solid #e3eaf6;border-radius:16px;padding:16px;margin-bottom:12px}
+.hero h1{margin:0 0 6px;font-size:20px;color:var(--navy);line-height:1.5}
+.hero p{margin:0;color:var(--mut);font-size:14px}
+.bar{height:8px;background:#e6edf9;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--o);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.card{background:#fff;border:1px solid #e3eaf6;border-radius:16px;padding:16px}
+.q{font-weight:800;font-size:17px;color:var(--navy);margin:0 0 12px;line-height:1.7}
+.opt{display:block;width:100%;text-align:start;background:#f7f9fe;border:2px solid #e3eaf6;border-radius:12px;padding:12px 14px;margin:0 0 9px;font:inherit;font-size:15px;color:#1d2a40;cursor:pointer}
+.opt:hover{border-color:#c9d7ef}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:12px;padding:11px 13px;font-size:14px;margin:6px 0 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:#0f5c39;border:1px solid #bfe6d2}
+.fb.bad{background:var(--badbg);color:#7d1c17;border:1px solid #f3c9c5}
+.fb b{display:block;margin-bottom:2px}
+.next{width:100%;background:var(--o);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:none}
+.next.show{display:block}
+.end{text-align:center}
+.score{font-size:44px;font-weight:900;color:var(--navy);line-height:1.1;margin:6px 0 2px}
+.score small{font-size:18px;color:var(--mut);font-weight:700}
+.rate{font-size:17px;font-weight:800;color:#b85c00;margin:4px 0 12px}
+.share{width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+.again{width:100%;background:#fff;color:var(--navy);border:2px solid #dbe4f4;border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-top:9px}
+.buy{margin:16px 0 0;background:#fff8ef;border:1px solid #ffd9ae;border-radius:14px;padding:13px;font-size:14px}
+.buy a{font-weight:800;color:#a34d00}
+.more{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.more a{font-weight:800;color:var(--navy2)}
+footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color:var(--mut);text-align:center}
+@media(max-width:420px){.q{font-size:16px}.opt{font-size:14.5px;padding:11px 12px}.hero h1{font-size:18px}}
+</style></head><body>
+<header class="top"><div class="in"><a class="logo" href="/"><b>ع</b>علم ببساطة</a>
+<nav><a href="/">الرئيسية</a><a href="/lessons/">الدروس</a><a href="/quiz/">اختبار</a></nav></div></header>
+<main>
+<div class="hero">
+<h1>اختبار كيمياء سريع: 20 سؤال</h1>
+<p>أسئلة اختيار من متعدد من أوراق الدروس المنشورة. تعرف الإجابة الصح وسببها بعد كل سؤال، وفي الآخر نتيجتك من 20.</p>
+<div class="bar"><i id="bar"></i></div>
+<div class="meta"><span id="prog">سؤال 1 من 20</span><span id="sc">0 صح</span></div>
+</div>
+<div class="card" id="card">
+<p class="q" id="q"></p>
+<div id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="next" id="next" type="button">السؤال التالي</button>
+</div>
+<footer>الأسئلة من أوراق الدروس المنشورة على الموقع · بدون تسجيل وبدون تتبع</footer>
+</main>
+<script>
+var Q=[{"q":"إيه تعريف العنصر الانتقالي؟","o":["عنصر موجود في وسط الجدول الدوري","عنصر فيه مستوى d ممتلئ جزئيًا في ذرته أو في أحد أيوناته","عنصر عدده الذري أكبر من 20","عنصر فلزي لامع"],"a":1,"w":"التعريف اللي في درس 15: مستوى d ممتلئ جزئيًا، في الذرة أو في أحد الأيونات."},{"q":"ليه الزنك مش عنصر انتقالي رغم إنه في وسط الجدول؟","o":["لأن عدده الذري 30","لأن مستوى 3d عنده ممتلئ بالكامل (3d¹⁰) في الذرة وفي Zn²⁺","لأنه بيفقد إلكترونين بسهولة","لأنه مش فلز"],"a":1,"w":"مفيش d ممتلئ جزئيًا لا في الذرة ولا في الأيون، فالزنك خارج التعريف."},{"q":"في الأيون، أول إلكترون بيتشال من أنهي مستوى؟","o":["من 3d","من 4s","من 3p","من 4p"],"a":1,"w":"في الأيونات أول ما يتشال هو إلكترون 4s، وده عكس ترتيب الكتابة في الذرة المتعادلة."},{"q":"إيه توزيع الكروم الإلكتروني؟","o":["[Ar] 4s² 3d⁴","[Ar] 4s¹ 3d⁵","[Ar] 4s² 3d⁵","[Ar] 4s¹ 3d⁴"],"a":1,"w":"الكروم استثناء: المستوى النصف ممتلئ أكثر استقرارًا، فبيبقى 4s¹ 3d⁵."},{"q":"حالة تأكسد المنجنيز في أيون البرمنجنات MnO₄⁻ كام؟","o":["+7","+6","+4","+2"],"a":0,"w":"أربع ذرات أكسجين = −8، والشحنة الكلية −1، فالمنجنيز لازم يكون +7."},{"q":"كام جسيم في المول الواحد (عدد أفوجادرو)؟","o":["6.022 × 10²³","6.022 × 10⁻²³","3.14 × 10²³","1.6 × 10⁻¹⁹"],"a":0,"w":"المول كمية مادة فيها عدد أفوجادرو 6.022 × 10²³ جسيم."},{"q":"الكتلة المولية للمية 18 جرام لكل مول، يعني مول واحد من المية كتلته كام؟","o":["18 جرام","6.022 جرام","1 جرام","36 جرام"],"a":0,"w":"الكتلة المولية هي كتلة المول الواحد بالجرام، فمول المية = 18 جرام."},{"q":"40 جرام من NaOH وكتلتها المولية 40، عدد المولات كام؟","o":["0.5 مول","1 مول","4 مول","40 مول"],"a":1,"w":"عدد المولات = الكتلة ÷ الكتلة المولية = 40 ÷ 40 = 1 مول."},{"q":"التركيز المولاري بيتحسب على لتر إيه؟","o":["لتر المذيب","لتر المحلول كله","كيلوجرام المذيب","كتلة المذاب"],"a":1,"w":"المولارية مولات المذاب في لتر المحلول كله، مش في لتر المذيب."},{"q":"في التخفيف، إيه اللي بيحصل للمولات والتركيز؟","o":["المولات تزيد والتركيز يزيد","المولات ثابتة والحجم يزيد فالتركيز يقل","المولات تقل والتركيز يقل","المولات ثابتة والتركيز ثابت"],"a":1,"w":"المولات ما بتتغيرش، والحجم بيزيد، فالتركيز يقل: C1V1 = C2V2."},{"q":"إيه معادلة الغاز المثالي؟","o":["PV = nRT","PV = nRT²","P/V = nRT","PV = nR/T"],"a":0,"w":"الضغط × الحجم = عدد المولات × ثابت الغازات × درجة الحرارة المطلقة."},{"q":"الحجم المولي للغاز عند الظروف القياسية (صفر °م وضغط جوي واحد) كام؟","o":["22.4 لتر","11.2 لتر","24.5 لتر","18 لتر"],"a":0,"w":"عند الظروف القياسية المول الواحد بياخد 22.4 لتر."},{"q":"لو الضغط بضغط جوي والحجم باللتر، تستخدم أنهي قيمة لثابت الغازات؟","o":["0.0821","8.314","62.4","1"],"a":0,"w":"0.0821 L·atm/(mol·K) هي المناسبة للضغط الجوي واللتر، و8.314 محتاجة باسكال ومتر مكعب."},{"q":"قانون دالتون للضغوط الجزئية بيقول إيه؟","o":["الضغط الكلي = مجموع الضغوط الجزئية للغازات","الضغط الكلي = أكبر ضغط جزئي","الضغط الكلي = متوسط الضغوط الجزئية","الضغط الكلي مش بيتأثر بالخليط"],"a":0,"w":"الضغط الكلي للخليط = مجموع الضغوط الجزئية لكل غاز فيه."},{"q":"غاز مجموع فوق الماء، أول خطوة عشان تحسب مولاته؟","o":["تطرح ضغط بخار الماء من الضغط الكلي","تضيف ضغط بخار الماء للضغط الكلي","تضرب الضغط الكلي في 2","تقسم الضغط الكلي على درجة الحرارة"],"a":0,"w":"تطرح ضغط بخار الماء عند نفس الحرارة، وبعدها تحسب الغاز الجاف على الضغط الناتج."},{"q":"الصيغة اللي بتدي أبسط نسبة أعداد صحيحة بين الذرات اسمها إيه؟","o":["الصيغة الأولية","الصيغة الجزيئية","الصيغة البنائية","الصيغة الفراغية"],"a":0,"w":"الأولية نسبة فقط، والجزيئية بتدي العدد الفعلي للذرات."},{"q":"أنهي صيغة بتوضح كمان إزاي الذرات متصلة ببعض؟","o":["الصيغة الجزيئية","الصيغة البنائية","الصيغة الأولية","الكتلة المولية"],"a":1,"w":"البنائية فيها نفس معلومات الجزيئية، وزيادة عليها طريقة الاتصال والروابط."},{"q":"المتشابهات هي مركبات إيه؟","o":["لها نفس الصيغة الجزيئية وتركيب مختلف وخواص مختلفة","لها نفس الخواص بالظبط","لها نفس الصيغة الأولية بس","مركبات مختلفة في كل حاجة"],"a":0,"w":"نفس الصيغة الجزيئية، وتركيب مختلف، وخواص مختلفة، وبتبقى بنائية أو فراغية."},{"q":"الصيغة الأولية للجلوكوز C6H12O6 هي إيه؟","o":["CH2O","C2H4O2","CHO","C6H12O6"],"a":0,"w":"النسبة 6 : 12 : 6، وبالقسمة على 6 تبقى 1 : 2 : 1، يعني CH2O."},{"q":"حمض الخليك وميثيل فورمات، الاتنين C2H4O2، العلاقة بينهم إيه؟","o":["متشابهان بنائيان","متشابهان فراغيان","مش متشابهين خالص","نفس المركب بالظبط"],"a":0,"w":"نفس الصيغة الجزيئية وترتيب الاتصال مختلف، فهما متشابهان بنائيان."}];
+var i=0,score=0,answered=false;
+function $(id){return document.getElementById(id)}
+function render(){
+  answered=false;
+  var q=Q[i];
+  $('q').textContent=q.q;
+  $('prog').textContent='سؤال '+(i+1)+' من '+Q.length;
+  $('sc').textContent=score+' صح';
+  $('bar').style.width=(i/Q.length*100)+'%';
+  var box=$('opts'); box.innerHTML='';
+  for(var k=0;k<q.o.length;k++){
+    (function(k){
+      var b=document.createElement('button');
+      b.className='opt'; b.type='button'; b.textContent=q.o[k];
+      b.onclick=function(){pick(k)};
+      box.appendChild(b);
+    })(k);
+  }
+  $('fb').className='fb'; $('fb').innerHTML='';
+  $('next').className='next';
+  $('next').textContent=(i===Q.length-1)?'شوف نتيجتك':'السؤال التالي';
+}
+function pick(k){
+  if(answered) return;
+  answered=true;
+  var q=Q[i], btns=$('opts').children;
+  for(var j=0;j<btns.length;j++){
+    btns[j].disabled=true;
+    if(j===q.a) btns[j].className='opt ok';
+    if(j===k && k!==q.a) btns[j].className='opt bad';
+  }
+  var ok=(k===q.a);
+  if(ok) score++;
+  var fb=$('fb');
+  fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<b>'+(ok?'صح':'غلط')+'</b>'+q.w;
+  $('sc').textContent=score+' صح';
+  $('next').className='next show';
+}
+$('next').onclick=function(){
+  if(!answered) return;
+  i++;
+  if(i<Q.length){render(); window.scrollTo(0,0);}
+  else finish();
+};
+function rate(s){
+  if(s>=18) return 'ممتاز — مستواك عالي';
+  if(s>=14) return 'كويس جدًا — فاضل شوية';
+  if(s>=10) return 'مقبول — محتاج مراجعة';
+  return 'محتاج ترجع للدروس تاني';
+}
+function finish(){
+  $('bar').style.width='100%';
+  $('prog').textContent='خلصت الاختبار';
+  var s=score;
+  $('card').innerHTML='<div class="end">'
+   +'<p class="q" style="text-align:center;margin-bottom:0">نتيجتك</p>'
+   +'<div class="score">'+s+'<small> من '+Q.length+'</small></div>'
+   +'<div class="rate">'+rate(s)+'</div>'
+   +'<button class="share" id="sh" type="button">شارك نتيجتك</button>'
+   +'<button class="again" id="ag" type="button">جرّب تاني</button>'
+   +'<div class="buy">الـ60 سؤال كاملين + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>'
+   +'<p class="more">وعايز تراجع الشرح الأول؟ <a href="/lessons/">صفحات الدروس كلها هنا</a></p>'
+   +'</div>';
+  $('sh').onclick=function(){
+    var btn=this;
+    var txt='جبت '+s+' من '+Q.length+' في اختبار كيمياء علم ببساطة. جرّبه: https://ilm-bebasata.github.io/quiz/';
+    var done=function(){btn.textContent='اتنسخت'; setTimeout(function(){btn.textContent='شارك نتيجتك'},1800)};
+    if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done)}
+    else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
+  };
+  $('ag').onclick=function(){i=0;score=0;render();window.scrollTo(0,0)};
+}
+render();
+</script>
+</body></html>
