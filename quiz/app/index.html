@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفاعل — نزّل التطبيق | علم ببساطة</title>
+<meta name="description" content="نزّل لعبة تفاعل كتطبيق على الأندرويد: ملف APK مباشر، أو تثبيت من متصفح كروم في خطوتين. مجانية بدون إعلانات وبدون تسجيل.">
+<meta name="theme-color" content="#0f2a52">
+<link rel="canonical" href="https://ilm-bebasata.github.io/quiz/app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a52'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23ff8a1f' font-family='Arial' font-weight='700'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="/quiz/manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a52;--navy2:#173a70;--o:#ff8a1f;--bg:#f5f7fb;--ink:#14213d;--mut:#5b6785;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(15,42,82,.96)}
+.top .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px;padding:8px 16px}
+.logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:1.1rem}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--navy2);border:2px solid var(--o);color:var(--o);font-size:1.3rem}
+.top nav{margin-inline-start:auto;display:flex;gap:4px;white-space:nowrap}
+.top nav a{color:#cdd8ee;padding:6px 10px;border-radius:20px;font-size:.9rem}
+.top nav a.on{background:var(--navy2);color:#fff}
+main{max-width:760px;margin:auto;padding:22px 16px 60px}
+h1{font-size:1.6rem;margin:10px 0 6px;color:var(--navy)}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(15,42,82,.08);margin-bottom:16px}
+.btn{display:block;text-align:center;padding:15px 20px;border-radius:14px;font-weight:800;font-size:1.05rem;margin:10px 0;border:0;font-family:inherit;cursor:pointer}
+.btn.main{background:var(--o);color:#1b1000;box-shadow:0 8px 20px rgba(255,138,31,.35)}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy2)}
+.btn small{display:block;font-weight:600;font-size:.78rem;opacity:.8;margin-top:2px}
+.note{font-size:.86rem;color:var(--mut);text-align:center;margin:6px 0 0}
+h2{font-size:1.12rem;color:var(--navy);margin:0 0 10px}
+ol{padding-inline-start:22px;margin:0}
+ol li{margin:8px 0}
+.tag{display:inline-block;background:#eef3fb;color:var(--navy);border-radius:20px;padding:3px 12px;font-size:.8rem;margin-inline-end:6px}
+.hint{background:#fff7ec;border:1px solid #ffd9a8;border-radius:12px;padding:12px 14px;font-size:.9rem;color:#7a4a00}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:10px 16px 30px}
+footer a{color:var(--navy);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+<a class="logo" href="/"><b>ع</b> علم ببساطة</a>
+<nav><a href="/">الرئيسية</a><a href="/lessons/">الدروس</a><a class="on" href="/quiz/">تفاعل</a></nav>
+</div></div>
+
+<main>
+<h1>تفاعل — لعبة كيمياء</h1>
+<p class="sub">10 مراحل و106 مستوى و530 سؤال. مجانية، بدون إعلانات، وبدون تسجيل.</p>
+
+<div class="card">
+  <a class="btn main" href="/quiz/app/faal-1.0.0.apk" download>حمّل التطبيق (APK)<small>حجم الملف 2.4 ميجا — أندرويد 5 وأحدث</small></a>
+  <button class="btn alt" id="instBtn" type="button">ثبّت من المتصفح<small>من غير تحميل ملف — كروم على الأندرويد</small></button>
+  <p class="note">التطبيق بيفتح نفس اللعبة اللي على الموقع، فالتحديثات بتوصلك تلقائي.</p>
+</div>
+
+<div class="card">
+  <h2>تثبيت ملف APK في 5 خطوات</h2>
+  <ol>
+    <li>اضغط «حمّل التطبيق (APK)» فوق، واستنى التحميل يخلص.</li>
+    <li>افتح الملف من إشعار التحميل أو من تطبيق «الملفات ← التنزيلات».</li>
+    <li>لو ظهرت رسالة إن الهاتف مش مسموح له بالتثبيت من هذا المصدر، اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، وبعدها «تثبيت».</li>
+    <li>استنى ثانية لحد ما يكتب «تم التثبيت».</li>
+    <li>افتح «تفاعل» من الشاشة الرئيسية.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>أو ثبّتها من كروم بدون ملف</h2>
+  <ol>
+    <li>افتح <a href="/quiz/" style="color:var(--navy);font-weight:700">ilm-bebasata.github.io/quiz</a> في كروم.</li>
+    <li>اضغط الزرار البرتقالي «ثبّت التطبيق على شاشتك» اللي جوه الصفحة.</li>
+    <li>لو مش ظاهر: من قائمة كروم (٣ نقط) اختار «إضافة إلى الشاشة الرئيسية».</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>قبل ما تثبت</h2>
+  <p style="margin:0"><span class="tag">بدون إعلانات</span><span class="tag">بدون تسجيل</span><span class="tag">بيشتغل أوفلاين</span></p>
+  <p class="hint" style="margin-top:12px">الملف نازل من موقعنا مباشرة (GitHub Pages) — مفيش أي متجر وسيط. لو الأندرويد حذّرك إن المصدر غير معروف، ده طبيعي لأي ملف مش من جوجل بلاي.</p>
+</div>
+</main>
+
+<footer>علم ببساطة — <a href="/quiz/">العب دلوقتي</a> · <a href="/lessons/">الدروس</a></footer>
+
+<script>
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
+document.getElementById('instBtn').onclick=function(){
+  if(dp){ dp.prompt(); dp.userChoice.then(function(){dp=null;}); }
+  else { window.location.href='/quiz/'; }
+};
+</script>
+</body></html>
