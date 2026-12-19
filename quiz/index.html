@@ -42,6 +42,9 @@ main{max-width:760px;margin:auto;padding:14px}
 .score small{font-size:18px;color:var(--mut);font-weight:700}
 .rate{font-size:17px;font-weight:800;color:#b85c00;margin:4px 0 12px}
 .share{width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer}
+.acts{display:flex;gap:8px;margin:0 0 9px}
+.acts .share{flex:1;margin:0;font-size:14px;padding:12px 8px}
+.acts .wa{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;background:#25d366;color:#0b3d20;border-radius:12px;font-weight:800;font-size:14px;padding:12px 8px;text-decoration:none;line-height:1.35}
 .again{width:100%;background:#fff;color:var(--navy);border:2px solid #dbe4f4;border-radius:12px;padding:11px;font:inherit;font-weight:700;cursor:pointer;margin-top:9px}
 .buy{margin:16px 0 0;background:#fff8ef;border:1px solid #ffd9ae;border-radius:14px;padding:13px;font-size:14px}
 .buy a{font-weight:800;color:#a34d00}
@@ -124,11 +127,15 @@ function finish(){
   $('bar').style.width='100%';
   $('prog').textContent='خلصت الاختبار';
   var s=score;
+  var wa='https://wa.me/?text='+encodeURIComponent('حليت '+s+' من '+Q.length+' في اختبار كيمياء سريع — جرّب انت كمان: https://ilm-bebasata.github.io/quiz/');
   $('card').innerHTML='<div class="end">'
    +'<p class="q" style="text-align:center;margin-bottom:0">نتيجتك</p>'
    +'<div class="score">'+s+'<small> من '+Q.length+'</small></div>'
    +'<div class="rate">'+rate(s)+'</div>'
+   +'<div class="acts">'
    +'<button class="share" id="sh" type="button">شارك نتيجتك</button>'
+   +'<a class="wa" id="wa" target="_blank" rel="noopener" href="'+wa+'" aria-label="ابعتها لصاحبك على واتساب">ابعتها لصاحبك على واتساب</a>'
+   +'</div>'
    +'<button class="again" id="ag" type="button">جرّب تاني</button>'
    +'<div class="buy">الـ60 سؤال كاملين + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>'
    +'<p class="more">وعايز تراجع الشرح الأول؟ <a href="/lessons/">صفحات الدروس كلها هنا</a></p>'
