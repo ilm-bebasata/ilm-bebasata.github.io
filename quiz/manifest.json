@@ -1,0 +1,18 @@
+{
+  "name": "تفاعل — لعبة كيمياء",
+  "short_name": "تفاعل",
+  "description": "لعبة كيمياء: 10 مراحل و106 مستوى و530 سؤال، بنجوم ومساعدة. مجانية وبدون تسجيل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/quiz/",
+  "scope": "/quiz/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#16305a",
+  "theme_color": "#16305a",
+  "icons": [
+    {"src": "/quiz/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/quiz/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/quiz/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -4,6 +4,14 @@
 <title>تفاعل — لعبة كيمياء: 10 مراحل و88 مستوى | علم ببساطة</title>
 <meta name="description" content="تفاعل — لعبة كيمياء مجانية: 10 مراحل، 88 مستوى، 440 سؤال. كل مستوى 5 أسئلة من درس، ونجوم على كل مستوى. بدون تسجيل وبدون تتبع.">
 <link rel="canonical" href="https://ilm-bebasata.github.io/quiz/">
+<link rel="manifest" href="/quiz/manifest.json">
+<meta name="theme-color" content="#16305a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تفاعل">
+<link rel="apple-touch-icon" href="/quiz/icons/icon-192.png">
+<link rel="icon" href="/quiz/icons/icon-192.png">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#16305a;--navy2:#22406f;--o:#ff8a1f;--bg:#f4f7fc;--mut:#6b7a94;--line:#e3eaf6;--ok:#137a4a;--okbg:#e8f7ef;--bad:#a8261f;--badbg:#fdecea;--gold:#f5a623}
@@ -21,6 +29,8 @@ main{max-width:760px;margin:auto;padding:14px}
 .hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .hero h1{margin:0 0 4px;font-size:22px;color:var(--navy);line-height:1.4}
 .hero p{margin:0;color:var(--mut);font-size:13.5px}
+.inst{display:block;width:100%;margin-top:10px;background:linear-gradient(135deg,#ff9d3c,#ff7a00);color:#fff;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:0 4px 12px rgba(255,122,0,.32)}
+.inst:active{transform:scale(.985)}
 .prog{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
 .plabel{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:5px}
 .plabel span{color:var(--o)}
@@ -151,6 +161,7 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 <div class="prog">
 <div class="plabel"><div><span id="pDone">0</span> من <span id="pTotal">106</span> مستوى</div><div>النجوم: <span id="pStars">0</span> من <span id="pMax">318</span></div></div>
 <div class="bar"><i id="pBar"></i></div>
+<button id="installBtn" class="inst" style="display:none" type="button">ثبّت التطبيق على شاشتك</button>
 </div>
 <section id="s-stages">
 <div class="hero">
@@ -440,5 +451,16 @@ function applyHelp(){
 }
 
 renderStages();
+
+/* ---------- PWA ---------- */
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; var b=$('installBtn'); if(b) b.style.display='block'; });
+$('installBtn').onclick=function(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt=null; $('installBtn').style.display='none'; });
+};
+window.addEventListener('appinstalled',function(){ var b=$('installBtn'); if(b) b.style.display='none'; });
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/quiz/sw.js',{scope:'/quiz/'}).catch(function(){}); }
 </script>
 </body></html>
