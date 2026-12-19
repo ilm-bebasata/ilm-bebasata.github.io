@@ -533,6 +533,17 @@ footer{color:#8fa8c9}
 #s-room .p2res .sb{font-size:12px;color:#a9c1e2;margin-top:8px}
 #s-room .p2win{text-align:center;color:#fff;font-weight:900;font-size:20px;line-height:1.6}
 #s-room .p2win small{display:block;color:#a9c1e2;font-size:13px;font-weight:700;margin-top:6px}
+
+.mech{padding:3px 6px;display:inline-flex;align-items:center;justify-content:center}
+.mech svg{width:14px;height:14px;fill:currentColor;display:block}
+.mwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.mcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mcard{background:#1b2f4d;border:2px solid rgba(255,255,255,.14);border-radius:14px;padding:11px 9px;color:#fff;font:inherit;font-size:12.5px;line-height:1.6;text-align:right;cursor:pointer}
+.mcard.ma{text-align:center;font-weight:800;font-size:14px}
+.mcard.sel{border-color:#ffb45f;background:#24395c}
+.mcard.done{border-color:#34d399;background:#12351f;color:#bbf7d0}
+.mcard.bad{border-color:#f87171;background:#3b1a1a}
+.mhint{color:#a9c1e2;font-size:12px;margin-top:12px;text-align:center;line-height:1.7}
 </style></head><body>
 
 <div class="top"><div class="in">
@@ -860,7 +871,7 @@ function renderMap(){
       +(st==='done'?'<span class="chk">✓</span>':'')
       +(st==='locked'?'<span class="lk">🔒</span>':'')
       +'</span><div class="st3">'+starsHtml(stars,3)+'</div>'
-      +'<div class="mech">'+(['اختياري','تركيب','توصيل','سلسلة'][(l.n-1)%4]==='توصيل'?'اختياري':['اختياري','تركيب','توصيل','سلسلة'][(l.n-1)%4])+'</div></div>';
+      +'<div class="mech" title="'+MECH_NAME[(l.n-1)%6]+'" aria-label="'+MECH_NAME[(l.n-1)%6]+'">'+MECH_ICO[(l.n-1)%6]+'</div></div>';
   });
   h+='</div>';
   wrap.innerHTML=h;
@@ -897,18 +908,55 @@ function showMap(celeSi){
 }
 
 var CURG=-1, MECH_CUR='mcq', BT=null, GRIDLV=false;
+var MECH_NAME=['اختياري','تركيب','توصيل','سلسلة حروف','اختياري','سلسلة حروف'];
+var MECH_ICO=[
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><rect x="6.5" y="3" width="7.5" height="2" rx="1"/><circle cx="3" cy="8" r="1.5"/><rect x="6.5" y="7" width="7.5" height="2" rx="1"/><circle cx="3" cy="12" r="1.5"/><rect x="6.5" y="11" width="7.5" height="2" rx="1"/></svg>',
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="6.5" height="6.5" rx="1.6"/><rect x="7.5" y="7.5" width="6.5" height="6.5" rx="1.6"/></svg>',
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2.4"/><circle cx="12.5" cy="8" r="2.4"/><rect x="5" y="7" width="6" height="2" rx="1"/></svg>',
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4.6" height="4.6" rx="1"/><rect x="9.4" y="2" width="4.6" height="4.6" rx="1"/><rect x="5.7" y="9.4" width="4.6" height="4.6" rx="1"/></svg>',
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><rect x="6.5" y="3" width="7.5" height="2" rx="1"/><circle cx="3" cy="8" r="1.5"/><rect x="6.5" y="7" width="7.5" height="2" rx="1"/><circle cx="3" cy="12" r="1.5"/><rect x="6.5" y="11" width="7.5" height="2" rx="1"/></svg>',
+ '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="4.6" height="4.6" rx="1"/><rect x="9.4" y="2" width="4.6" height="4.6" rx="1"/><rect x="5.7" y="9.4" width="4.6" height="4.6" rx="1"/></svg>'
+];
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
   cur=g; GRIDLV=false; queue=FLAT[g].qs.slice().map(function(o){ var c={}; for(var k in o) c[k]=o[k]; return c; }); qi=0; score=0; helps=0; hints={};
-  var MECH=['mcq','build','match','chain'];
-  var lv=FLAT[g].n; MECH_CUR=MECH[(lv-1)%4];
-  if(MECH_CUR==='match') MECH_CUR='mcq';
+  var MECH=['mcq','build','match','chain','mcq','chain'];
+  var lv=FLAT[g].n; MECH_CUR=MECH[(lv-1)%6];
   var wantGrid=(MECH_CUR==='chain');
   var lq=-1;
   for(var z=queue.length-1; z>=0; z--){
     var a0=String(queue[z].o[queue[z].a]||'').trim();
     var okLen=(wantGrid? (a0.length>=4&&a0.length<=8) : (a0.length>=4&&a0.length<=12));
     if(/^[ء-ي]+$/.test(a0) && okLen){ lq=z; break; }
+  }
+  if(MECH_CUR==='match'){
+    var poolM=[], seenM={};
+    FLAT.forEach(function(f){
+      if(f.si!==FLAT[g].si) return;
+      f.qs.forEach(function(x){
+        var a=String(x.o[x.a]||'').trim();
+        if(!x.t && a.length>=2 && a.length<=22 && String(x.q).length<=95 && !seenM[a]){ seenM[a]=1; poolM.push({q:x.q,a:a}); }
+      });
+    });
+    shuffle(poolM);
+    var rounds=[];
+    for(var r0=0; r0<5 && (r0*3+3)<=poolM.length; r0++){
+      rounds.push({t:'match', pairs:poolM.slice(r0*3,r0*3+3), q:'وصّل كل سؤال بإجابته الصح', h:'ابدأ بالسؤال اللي متأكد من إجابته ووصّله الأول.', o:['—'], a:0});
+    }
+    if(rounds.length===5){ queue=rounds; }
+    else { MECH_CUR='mcq'; }
+  }
+  if(MECH_CUR==='chain'){
+    var poolG=[], seenG={};
+    FLAT.forEach(function(f){
+      if(f.si!==FLAT[g].si) return;
+      f.qs.forEach(function(x){
+        var a=String(x.o[x.a]||'').trim();
+        if(!x.t && /^[ء-ي]{4,10}$/.test(a) && !seenG[a]){ seenG[a]=1; poolG.push({t:'grid', q:x.q, o:x.o.slice(), a:x.a, w:x.w||'', ln:x.ln, lt:x.lt, lu:x.lu}); }
+      });
+    });
+    shuffle(poolG);
+    if(poolG.length>=5){ queue=poolG.slice(0,5); GRIDLV=true; }
   }
   if(MECH_CUR==='build'){
     queue.forEach(function(q){
@@ -917,7 +965,12 @@ function startLevel(g){
       if(n>=2 && n<=6 && a.indexOf('|')<0){ q.t='build'; }
     });
   } else if(wantGrid){
-    if(lq>=0 && queue.length>2){ queue[lq].t='grid'; GRIDLV=true; }
+    var anyG=false;
+    queue.forEach(function(qq){
+      var aa=String(qq.o[qq.a]||'').trim();
+      if(/^[ء-ي]{4,8}$/.test(aa)){ qq.t='grid'; anyG=true; }
+    });
+    GRIDLV=anyG;
   }
   $('s-stages').hidden=true; $('s-end').hidden=true; $('s-bonus').hidden=true; $('s-elem').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
@@ -995,6 +1048,17 @@ function renderQ(){
      +'<div class="bhint">دوس على القطع بالترتيب اللي تكوّن بيه الإجابة.</div>';
     $('opts').innerHTML=h;
     paintBuild();
+  } else if(q.t==='match'){
+    var cl='', an='';
+    var ord=q.pairs.map(function(_,i){ return i; }); shuffle(ord);
+    q.pairs.forEach(function(pp,i){ cl+='<button class="mcard mq" type="button" data-i="'+i+'">'+escH(pp.q)+'</button>'; });
+    ord.forEach(function(i){ an+='<button class="mcard ma" type="button" data-i="'+i+'">'+escH(q.pairs[i].a)+'</button>'; });
+    h='<div class="mwrap"><div class="mcol">'+cl+'</div><div class="mcol">'+an+'</div></div>'
+     +'<div class="mhint">دوس على السؤال وبعدين على إجابته. الوصلة الصح بتثبت مكانها.</div>';
+    $('opts').innerHTML=h;
+    MT={sel:-1, done:{}, n:0};
+    [].forEach.call($('opts').querySelectorAll('.mq'),function(b){ b.onclick=function(){ mPickQ(parseInt(b.getAttribute('data-i'),10)); }; });
+    [].forEach.call($('opts').querySelectorAll('.ma'),function(b){ b.onclick=function(){ mPickA(parseInt(b.getAttribute('data-i'),10)); }; });
   } else if(q.t==='letters'){
     h='<div class="lq"><div class="slot empty" id="slot"></div><div class="tiles" id="tiles"></div>'
       +'<div class="lqhint">دوس على الحروف بالترتيب. دوس على أي حرف في المستطيل فوق عشان تشيله.</div></div>';
@@ -1135,6 +1199,50 @@ function checkLetters(){
     setTimeout(function(){ if(LQ && !answered){ LQ.built=[]; paintLQ(); } },900);
   }
 }
+var MT=null;
+function escH(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function mCards(cls){ return $('opts').querySelectorAll(cls); }
+function mPickQ(i){
+  if(answered||!MT||MT.done[i]) return;
+  MT.sel=i;
+  [].forEach.call(mCards('.mq'),function(b){ b.classList.toggle('sel', parseInt(b.getAttribute('data-i'),10)===i); });
+}
+function mPickA(i){
+  if(answered||!MT) return;
+  if(MT.done[i]) return;
+  if(MT.sel<0){
+    [].forEach.call(mCards('.ma'),function(b){ b.classList.toggle('sel', parseInt(b.getAttribute('data-i'),10)===i); });
+    return;
+  }
+  var ok=(i===MT.sel);
+  var qb=null, ab=null;
+  [].forEach.call(mCards('.mq'),function(b){ if(parseInt(b.getAttribute('data-i'),10)===MT.sel) qb=b; });
+  [].forEach.call(mCards('.ma'),function(b){ if(parseInt(b.getAttribute('data-i'),10)===i) ab=b; });
+  if(ok){
+    MT.done[i]=1; MT.n++;
+    if(qb) qb.className='mcard mq done';
+    if(ab) ab.className='mcard ma done';
+    MT.sel=-1;
+    try{ playSnd('correct'); }catch(e){}
+    if(MT.n===queue[qi].pairs.length) matchDone();
+  } else {
+    if(qb) qb.classList.add('bad');
+    if(ab) ab.classList.add('bad');
+    try{ playSnd('wrong'); }catch(e){}
+    var q2=qb, a2=ab;
+    setTimeout(function(){ if(q2){ q2.classList.remove('bad'); q2.classList.remove('sel'); } if(a2){ a2.classList.remove('bad'); a2.classList.remove('sel'); } },450);
+    MT.sel=-1;
+  }
+}
+function matchDone(){
+  answered=true; score++;
+  try{ sayCorrect(); }catch(e){}
+  $('fb').className='fb show ok'; $('fbT').textContent='صح';
+  $('fbW').textContent='وصّلت التلاتة صح.';
+  $('les').className='les'; $('les').innerHTML='';
+  $('helpBtn').disabled=true;
+  $('next').className='next show';
+}
 function pick(i){
   if(answered) return;
   var q=queue[qi], btns=$('opts').children;
@@ -1232,6 +1340,15 @@ function grantHint(){
   var hb=$('hint');
   if(!q.t || q.t==='mcq'){
     hb.innerHTML='الإجابة: <b style="letter-spacing:0">'+String(q.o[q.a]||'').trim()+'</b>';
+    hb.classList.add('show'); paintHelp(); return;
+  }
+  if(q.t==='match'){
+    if(n===1){ hb.innerHTML='تلميح: '+(q.h||'ابدأ بالسؤال اللي متأكد من إجابته.'); }
+    else {
+      var firstM='';
+      for(var mi=0; mi<q.pairs.length; mi++){ if(!MT || !MT.done[mi]){ firstM=String(q.pairs[mi].a).charAt(0); break; } }
+      hb.innerHTML='أول حرف من إجابة أول سؤال فاضي: <b style="letter-spacing:0">'+(firstM||'—')+'</b>';
+    }
     hb.classList.add('show'); paintHelp(); return;
   }
   if(n===1){
