@@ -495,6 +495,24 @@ footer{color:#8fa8c9}
 #s-2p .p2res .sb{font-size:12px;color:#a9c1e2;margin-top:8px}
 #s-2p .p2win{text-align:center;color:#fff;font-weight:900;font-size:20px;line-height:1.6}
 #s-2p .p2win small{display:block;color:#a9c1e2;font-size:13px;font-weight:700;margin-top:6px}
+.p2cta2{margin:10px 0 0}
+.p2cta2 button{width:100%;background:#12233c;color:#fff;border:2px solid rgba(255,255,255,.16);border-radius:18px;padding:13px 16px;font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+#s-lb .p2head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+#s-lb .p2head .st{flex:1;color:#fff;font-weight:900;font-size:16px}
+#s-lb label{display:block;margin:6px 0 0;color:#fff;font-size:14px;font-weight:700}
+#s-lb input{width:100%;margin-top:8px;padding:13px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.16);background:#12233c;color:#fff;font:inherit;font-size:16px;box-sizing:border-box;-webkit-appearance:none;appearance:none}
+.lbnote{color:#a9c1e2;font-size:12px;line-height:1.8;margin-top:6px}
+.lblist{margin-top:10px}
+.lbrow{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#12233c;margin-top:8px;color:#fff}
+.lbrow .rk{width:30px;text-align:center;font-weight:900;color:#ffb45f;font-size:15px;flex:none}
+.lbrow .nm{flex:1;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbrow .vl{font-size:12px;color:#a9c1e2;text-align:left;flex:none}
+.lbrow.top{border:2px solid #f59e0b}
+.lbempty{color:#a9c1e2;font-size:13px;line-height:1.9;padding:8px 0}
+
+.lbrow .rk.m1{background:linear-gradient(180deg,#fbbf24,#d97706);color:#3b2401;border-radius:999px;width:30px;height:30px;line-height:30px;font-size:15px}
+.lbrow .rk.m2{background:linear-gradient(180deg,#e2e8f0,#94a3b8);color:#1f2937;border-radius:999px;width:30px;height:30px;line-height:30px;font-size:15px}
+.lbrow .rk.m3{background:linear-gradient(180deg,#f0b27a,#b45309);color:#2b1502;border-radius:999px;width:30px;height:30px;line-height:30px;font-size:15px}
 </style></head><body>
 
 <div class="top"><div class="in">
@@ -518,6 +536,7 @@ footer{color:#8fa8c9}
 </div>
 <div class="gradeSw" id="gradeSw"><button type="button" data-g="g2">تانية ثانوي</button><button type="button" data-g="g3">تالتة ثانوي</button></div>
 <div class="p2cta"><button id="p2open" type="button">تحدي لاعبين — نفس الجهاز</button><div class="p2sub">لاعبين بالتناوب على نفس الموبايل: 5 أسئلة لكل واحد، وللسؤال 25 ثانية. النقاط على الصحة والسرعة.</div></div>
+<div class="p2cta2"><button id="lbopen" type="button">🏆 المتصدرين</button></div>
 <h2 style="font-size:16px;color:var(--navy);margin:18px 0 8px">خريطة المراحل</h2>
 <div class="mapWrap" id="mapWrap"></div>
 </section>
@@ -550,6 +569,7 @@ footer{color:#8fa8c9}
 <button class="btn p" id="retry" style="display:none">جرّب المستوى تاني</button>
 <button class="btn w" id="waBtn">جرّب صاحبك على واتساب</button>
 <button class="btn s" id="bonusBtn" style="display:none">بونص: جمّع الكلمة (+1 ذرة)</button>
+<button class="btn s" id="shareRes" type="button">شارك النتيجة</button>
 <button class="btn s" id="toMap">ارجع للمسار</button>
 <div class="sample">عايز الشرح كامل؟ شوف <a href="/sample/">عيّنة مجانية من الملزمة</a></div>
 <div class="buy">عايز الأسئلة مكتوبة وتحلّها على الورق؟ أسئلة الفصل الأول كاملة + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>
@@ -576,7 +596,26 @@ footer{color:#8fa8c9}
 <div class="p2win" id="p2win"></div>
 <div class="p2res" id="p2res"></div>
 <button class="btn p" id="p2again" type="button">تحدي تاني</button>
+<button class="btn s" id="p2share" type="button">شارك النتيجة</button>
 <button class="btn s" id="p2map" type="button">ارجع للمسار</button>
+</div>
+</section>
+
+<section id="s-lb" hidden>
+<div class="p2head"><button class="back" id="lbBack" type="button">رجوع</button><div class="st">المتصدرين</div></div>
+<div class="card">
+<label>اسمك على القائمة<input id="lbName" type="text" maxlength="12" placeholder="اكتب اسمك"></label>
+<button class="btn s" id="lbSave" type="button" style="margin-top:12px">حفظ الاسم</button>
+</div>
+<div class="card">
+<div class="q" style="margin-bottom:2px">ترتيب النقاط</div>
+<div class="lbnote">النقاط الأول، وعند التساوي الأقل محاولات، وبعدها الأسرع.</div>
+<div id="lbTop" class="lblist"></div>
+</div>
+<div class="card">
+<div class="q" style="margin-bottom:2px">المتميزين</div>
+<div class="lbnote">اللي خلّصوا 3 مستويات بنجوم كاملة، أو دقة 90% على 20 سؤال أو أكتر.</div>
+<div id="lbExc" class="lblist"></div>
 </div>
 </section>
 
@@ -584,7 +623,7 @@ footer{color:#8fa8c9}
 
 <div class="sheet" id="sheet"><div class="box">
 <h3>محتاج مساعدة؟</h3>
-<p>كل مساعدة بتديك حرف زيادة من الإجابة (مش الإجابة كلها)، وبتنقص نجمة. 3 مساعدات كحد أقصى في المستوى.</p>
+<p id="hIntro">كل مساعدة بتنقص نجمة. 3 مساعدات كحد أقصى في المستوى.</p>
 <button class="opt2" id="hVideo"><b>مقطع من القناة</b><small>فيديو قصير من فيديوهاتنا، وبعدها أول حرف من الإجابة</small></button>
 <button class="close" id="hClose">إلغاء</button>
 </div></div>
@@ -1448,7 +1487,7 @@ function unlockSnd(){
 <script>
 (function(){
   var N=10, SECS=25;
-  var P={names:['لاعب 1','لاعب 2'], pool:[], qi:0, sc:[0,0], ok:[0,0], t0:0, left:SECS, tid:null, locked:true, live:false};
+  var P={names:['لاعب 1','لاعب 2'], pool:[], qi:0, sc:[0,0], ok:[0,0], ms:[0,0], t0:0, left:SECS, tid:null, locked:true, live:false};
   function q(id){ return document.getElementById(id); }
   function pickIdx(){ var v=parseInt(q('p2lv').value,10); return isNaN(v)?0:v; }
   function fillLevels(){
@@ -1487,7 +1526,7 @@ function unlockSnd(){
     P.names[1]=(q('p2n2').value||'').trim().slice(0,12)||'لاعب 2';
     P.pool=makePool(pickIdx());
     if(P.pool.length<N){ alert('مفيش أسئلة كفاية في المرحلة دي'); return; }
-    P.qi=0; P.sc=[0,0]; P.ok=[0,0]; P.live=true;
+    P.qi=0; P.sc=[0,0]; P.ok=[0,0]; P.ms=[0,0]; P.live=true;
     q('p2setup').hidden=true; q('p2end').hidden=true; q('p2game').hidden=false;
     showQ(); window.scrollTo(0,0);
   }
@@ -1526,6 +1565,7 @@ function unlockSnd(){
     if(P.locked) return;
     P.locked=true; stopT(); lockOpts();
     var p=P.qi%2, it=P.pool[P.qi], right=(i===it.a);
+    P.ms[p]+=Math.round((SECS-P.left)*1000);
     var btns=q('p2opts').children;
     if(btns[i]) btns[i].classList.add(right?'ok':'bad');
     if(right){
@@ -1543,6 +1583,7 @@ function unlockSnd(){
   }
   function timeout(){
     if(P.locked) return;
+    P.ms[P.qi%2]+=SECS*1000;
     P.locked=true; lockOpts();
     try{ playSnd('wrong'); }catch(e){}
     q('p2fb').className='fb show bad'; q('p2fbT').textContent='الوقت خلص';
@@ -1572,6 +1613,7 @@ function unlockSnd(){
         +'</div>';
     });
     q('p2res').innerHTML=h;
+    try{ if(window.LB){ LB.record(P.names[0],P.sc[0],P.ok[0],N/2,P.ms[0],0); LB.record(P.names[1],P.sc[1],P.ok[1],N/2,P.ms[1],0); } }catch(e){}
     try{ playSnd(w===0?'monster':(w>=0?'win':'lose')); }catch(e){}
     window.scrollTo(0,0);
   }
@@ -1589,6 +1631,160 @@ function unlockSnd(){
   var b3=q('p2start'); if(b3) b3.onclick=startMatch;
   var b4=q('p2again'); if(b4) b4.onclick=function(){ q('p2end').hidden=true; q('p2setup').hidden=false; window.scrollTo(0,0); };
   var b5=q('p2map'); if(b5) b5.onclick=backToMap;
+})();
+
+</script>
+<script>
+var LB=(function(){
+  var KEY='faal_lb_v1';
+  var D={dev:'', me:'', players:{}, log:[]};
+  function load(){
+    try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; D.dev=o.dev||''; D.me=o.me||''; D.players=o.players||{}; D.log=o.log||[]; }catch(e){}
+    if(!D.dev){ D.dev='dev-'+Math.random().toString(36).slice(2,10); save(); }
+  }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(D)); }catch(e){} }
+  function pl(n){ if(!D.players[n]) D.players[n]={pts:0,att:0,right:0,total:0,ms:0,full:0}; return D.players[n]; }
+  function record(name,pts,right,total,ms,full){
+    name=String(name||'').trim().slice(0,12)||'لاعب';
+    var p=pl(name);
+    p.pts+=Math.max(0,pts|0); p.att++; p.right+=Math.max(0,right|0); p.total+=Math.max(0,total|0);
+    p.ms+=Math.max(0,ms|0); p.full+=Math.max(0,full|0);
+    D.log.unshift({n:name,pts:pts|0,r:right|0,t:total|0,ms:ms|0,ts:Date.now()});
+    if(D.log.length>200) D.log.length=200;
+    save();
+  }
+  function rank(){
+    var a=[];
+    for(var k in D.players) a.push({n:k,v:D.players[k]});
+    a.sort(function(x,y){
+      if(y.v.pts!==x.v.pts) return y.v.pts-x.v.pts;
+      if(x.v.att!==y.v.att) return x.v.att-y.v.att;
+      return x.v.ms-y.v.ms;
+    });
+    return a;
+  }
+  function excel(){
+    var a=[];
+    for(var k in D.players){
+      var v=D.players[k], acc=v.total?Math.round(v.right*100/v.total):0;
+      if(v.full>=3 || (v.total>=20 && acc>=90)) a.push({n:k,v:v,acc:acc});
+    }
+    a.sort(function(x,y){ if(y.v.full!==x.v.full) return y.v.full-x.v.full; return y.acc-x.acc; });
+    return a;
+  }
+  function nAtt(n){ if(n===1) return 'محاولة واحدة'; if(n===2) return 'محاولتين'; if(n>=3&&n<=10) return n+' محاولات'; return n+' محاولة'; }
+  function nFull(n){ if(n===1) return 'مستوى كامل'; if(n===2) return 'مستويين كاملين'; if(n>=3&&n<=10) return n+' مستويات كاملة'; return n+' مستوى كامل'; }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function render(){
+    var top=rank().slice(0,10), h='';
+    if(!top.length){ h='<div class="lbempty">لسه مفيش نتايج. العب مستوى أو تحدي لاعبين، واسمك هيظهر هنا.</div>'; }
+    else {
+      top.forEach(function(o,i){
+        h+='<div class="lbrow'+(i<3?' top':'')+'">'
+          +'<div class="rk'+(i<3?' m'+(i+1):'')+'">'+(i+1)+'</div>'
+          +'<div class="nm">'+esc(o.n)+'</div>'
+          +'<div class="vl">'+o.v.pts+' نقطة · '+nAtt(o.v.att)+'</div>'
+          +'</div>';
+      });
+    }
+    var t=document.getElementById('lbTop'); if(t) t.innerHTML=h;
+    var ex=excel(), h2='';
+    if(!ex.length){ h2='<div class="lbempty">لسه محدش وصل. كمّل مستويات بنجوم كاملة أو خلّي دقتك فوق 90%.</div>'; }
+    else {
+      ex.forEach(function(o,i){
+        h2+='<div class="lbrow'+(i<3?' top':'')+'">'
+          +'<div class="rk'+(i<3?' m'+(i+1):'')+'">'+(i+1)+'</div>'
+          +'<div class="nm">'+esc(o.n)+'</div>'
+          +'<div class="vl">'+o.acc+'% دقة · '+nFull(o.v.full)+'</div>'
+          +'</div>';
+      });
+    }
+    var e2=document.getElementById('lbExc'); if(e2) e2.innerHTML=h2;
+  }
+  function open(){
+    ['s-stages','s-play','s-end','s-bonus','s-elem','s-2p'].forEach(function(id){ var e=document.getElementById(id); if(e) e.hidden=true; });
+    var s=document.getElementById('s-lb'); if(s) s.hidden=false;
+    var n=document.getElementById('lbName'); if(n) n.value=D.me||'';
+    render(); window.scrollTo(0,0);
+  }
+  function close(){
+    var s=document.getElementById('s-lb'); if(s) s.hidden=true;
+    try{ showMap(); }catch(e){ var m=document.getElementById('s-stages'); if(m) m.hidden=false; }
+    window.scrollTo(0,0);
+  }
+  load();
+  return {D:D,record:record,render:render,open:open,close:close,rank:rank,
+    get me(){ return D.me; }, set me(v){ D.me=String(v||'').slice(0,12); save(); }};
+})();
+window.LB=LB;
+
+</script>
+<script>
+(function(){
+  function q(id){ return document.getElementById(id); }
+  function shareText(t){
+    try{ if(navigator.share){ navigator.share({text:t}).catch(function(){}); return; } }catch(e){}
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+  }
+  var URL='https://ilm-bebasata.github.io/quiz/';
+  var hb=q('helpBtn');
+  if(hb){
+    var oldHb=hb.onclick;
+    hb.onclick=function(){
+      var it=null;
+      try{ it=queue[qi]; }catch(e){}
+      var intro=q('hIntro');
+      if(intro){
+        var mcq=!it || !it.t || it.t==='mcq';
+        intro.textContent = mcq
+          ? 'المساعدة بتكتبلك الإجابة كاملة، وبتنقص نجمة. 3 مساعدات كحد أقصى في المستوى.'
+          : 'المساعدة الأولى تلميح، والتانية أول حرف بس. كل مساعدة بتنقص نجمة، و3 مساعدات كحد أقصى في المستوى.';
+      }
+      if(oldHb) oldHb.call(hb);
+    };
+  }
+  var sh=q('shareRes');
+  if(sh) sh.onclick=function(){
+    var st=document.querySelectorAll('#endStars i.on').length;
+    var sc=(q('endScore')||{}).textContent||'';
+    var m=/^(\d+)\s*من\s+(\d+)/.exec(sc);
+    var txt='خلصت مستوى في «تفاعل» — لعبة كيمياء من علم ببساطة — بـ'+st+' نجوم'
+      +(m?(' و'+m[1]+' من '+m[2]+' صح'):'')+'. جرّبها: '+URL;
+    shareText(txt);
+  };
+  var sh2=q('p2share');
+  if(sh2) sh2.onclick=function(){
+    var t='تحدي «تفاعل» — لعبة كيمياء من علم ببساطة: '+(q('p2win')?q('p2win').textContent:'')+'. جرّبها: '+URL;
+    shareText(t);
+  };
+  var o=q('lbopen'); if(o) o.onclick=function(){ LB.open(); };
+  var b=q('lbBack'); if(b) b.onclick=function(){ LB.close(); };
+  var sv=q('lbSave');
+  if(sv) sv.onclick=function(){
+    LB.me=(q('lbName').value||'').trim();
+    LB.render();
+    sv.textContent='اتحفظ';
+    setTimeout(function(){ sv.textContent='حفظ الاسم'; },1600);
+  };
+  var t0=Date.now();
+  if(typeof startLevel==='function'){
+    var _sl=startLevel;
+    window.startLevel=function(){ t0=Date.now(); return _sl.apply(this,arguments); };
+  }
+  if(typeof endLevel==='function'){
+    var _el=endLevel;
+    window.endLevel=function(){
+      var r=_el.apply(this,arguments);
+      try{
+        var sc=(q('endScore')||{}).textContent||'';
+        var m=/^(\d+)\s*من\s+(\d+)/.exec(sc);
+        var right=m?parseInt(m[1],10):0, total=m?parseInt(m[2],10):5;
+        var st=document.querySelectorAll('#endStars i.on').length;
+        LB.record(LB.me||'أنا', right*20, right, total, Date.now()-t0, st===3?1:0);
+      }catch(e){}
+      return r;
+    };
+  }
 })();
 
 </script>
