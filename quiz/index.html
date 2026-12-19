@@ -71,20 +71,74 @@ svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-l
 .pbar .back{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;color:var(--navy);cursor:pointer}
 .pbar .st{font-size:13.5px;color:var(--navy);font-weight:800}
 .pbar .sm{font-size:12.5px;color:var(--mut);margin-inline-start:auto}
-.path{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 10px}
-.lvl{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 0;width:100%}
-.lvl::before{content:"";position:absolute;top:0;bottom:0;width:6px;background:#e1e9f7;left:50%;transform:translateX(-50%);border-radius:99px}
-.lvl.done::before{background:#cdd8ee}
-.lvl.open::before{background:linear-gradient(#cdd8ee,#ffd9ae)}
-.lvl:first-child::before{top:50%}
-.lvl:last-child::before{bottom:50%}
-.node{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;background:#e6edf9;color:#9fb0cc;border:3px solid #fff;box-shadow:0 0 0 2px #e6edf9;cursor:default}
-.lvl.open .node{background:var(--o);color:#fff;box-shadow:0 0 0 2px #ffd9ae;cursor:pointer}
-.lvl.done .node{background:var(--navy);color:var(--o);box-shadow:0 0 0 2px #cdd8ee}
-.lvl .cap{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px;margin-top:6px;text-align:center;font-size:12px;color:var(--mut);line-height:1.5;box-shadow:0 1px 2px rgba(22,48,90,.06)}
-.lvl .cap b{color:var(--navy);font-size:12.5px;margin-inline-end:4px}
-.lvl .cap .stars{font-size:12px}
-.lvl.locked .cap{opacity:.7}
+.mapWrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid #e2eaf7;
+  background:
+    radial-gradient(120% 55% at 88% 0%,rgba(255,138,31,.14),transparent 62%),
+    radial-gradient(110% 60% at 8% 100%,rgba(22,48,90,.11),transparent 62%),
+    linear-gradient(180deg,#ffffff 0%,#eef4fd 42%,#f8fbff 100%);
+  box-shadow:0 12px 30px rgba(22,48,90,.10),inset 0 1px 0 #fff}
+.mapWrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(22,48,90,.09) 1px,transparent 1px);background-size:20px 20px}
+.mapWrap::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-70px;top:26%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,138,31,.16),transparent 70%)}
+.trail{position:relative;z-index:1}
+.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seg{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.seg.base{stroke:#dde7f6;stroke-width:9;stroke-dasharray:2 13}
+.seg.glow{stroke:rgba(255,138,31,.22);stroke-width:19}
+.seg.done{stroke:url(#mg);stroke-width:9}
+.seg.next{stroke:#ffd0a0;stroke-width:9;stroke-dasharray:2 11}
+.gate{position:absolute;left:50%;transform:translateX(-50%);width:90%;max-width:340px;z-index:3;padding:10px 12px 9px;border-radius:18px;
+  background:linear-gradient(165deg,rgba(255,255,255,.99),rgba(232,240,252,.97));border:1px solid #fff;
+  box-shadow:0 10px 24px rgba(22,48,90,.15),inset 0 1px 0 #fff}
+.grow{display:flex;align-items:center;gap:9px}
+.grow .gt{flex:1;min-width:0}
+.gate b{display:block;font-size:13.5px;color:var(--navy);line-height:1.35}
+.gate small{display:block;font-size:11px;color:var(--mut);font-weight:700;margin-top:1px}
+.gate.locked{opacity:.66;filter:grayscale(.5)}
+.gate.locked .mic{filter:grayscale(1)}
+.gate .gst{font-size:15px;line-height:1}
+.gbar{height:8px;background:#e2eaf7;border-radius:99px;overflow:hidden;margin-top:8px;box-shadow:inset 0 1px 2px rgba(22,48,90,.10)}
+.gbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb45f,#ea6b02);transition:width .5s ease}
+.gcap{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:4px}
+.gcap b{display:inline;font-size:10.5px;color:#ea6b02}
+.gd{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(160deg,#33c67c,#128a4c);color:#fff;font-size:13px;font-weight:900;box-shadow:0 3px 9px rgba(18,138,76,.35)}
+.gl{font-size:13px;opacity:.75}
+.gate.celebrate{animation:gatepop 1.6s cubic-bezier(.2,.9,.25,1) 2}
+@keyframes gatepop{0%{transform:translateX(-50%) scale(.96)}45%{transform:translateX(-50%) scale(1.05);box-shadow:0 16px 36px rgba(255,138,31,.45),inset 0 1px 0 #fff}100%{transform:translateX(-50%) scale(1)}}
+.nd{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;z-index:2}
+.cw{position:relative;display:block}
+.coin{position:relative;width:64px;height:64px;border-radius:50%;border:2px solid #fff;padding:0;display:grid;place-items:center;
+  font:900 21px/1 inherit;cursor:pointer;color:#94a6c3;outline:2px solid #e3ebf8;outline-offset:-1px;
+  background:linear-gradient(165deg,#ffffff,#e6eefb 52%,#d2dff3);
+  box-shadow:0 8px 18px rgba(22,48,90,.17),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 13px rgba(22,48,90,.15);
+  transition:transform .18s ease,box-shadow .18s ease}
+.nd.done .coin{color:#ffb35c;outline-color:#ccd9f0;
+  background:linear-gradient(165deg,#2f5a9a,#183665 55%,#0e2344);
+  box-shadow:0 9px 20px rgba(22,48,90,.32),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -9px 15px rgba(0,0,0,.40)}
+.nd.open .coin{color:#fff;outline-color:#ffd7ac;
+  background:linear-gradient(165deg,#ffb45f,#ff8a1f 52%,#ea6b02);
+  box-shadow:0 12px 26px rgba(234,107,2,.42),inset 0 2px 0 rgba(255,255,255,.48),inset 0 -9px 15px rgba(160,68,0,.38);
+  animation:bob 2.8s ease-in-out infinite}
+.nd.open .coin::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,138,31,.55);
+  animation:halo 2.2s ease-out infinite;pointer-events:none}
+.nd.locked .coin{filter:grayscale(.85);opacity:.55;cursor:default}
+.nd:not(.locked) .coin:active{transform:scale(.94)}
+@keyframes halo{0%{transform:scale(.84);opacity:.8}70%{transform:scale(1.26);opacity:0}100%{opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chk,.lk{position:absolute;bottom:-2px;inset-inline-end:-3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 7px rgba(22,48,90,.28)}
+.chk{background:linear-gradient(160deg,#33c67c,#128a4c);color:#fff}
+.lk{background:#e7edf7;color:#8fa1bf;font-size:11px}
+.st3{display:flex;gap:2px;font-size:12.5px;line-height:1;color:#d3dfef}
+.st3 i{font-style:normal;text-shadow:0 1px 1px rgba(22,48,90,.10)}
+.st3 i.on{color:var(--gold)}
+.here{position:absolute;top:-21px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;color:#ea6b02;background:#fff;
+  border:1px solid #ffd9ae;border-radius:99px;padding:1px 8px;white-space:nowrap;box-shadow:0 2px 7px rgba(234,107,2,.20)}
+.cele{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;background:linear-gradient(160deg,#ffb45f,#ea6b02);color:#fff;
+  font-weight:800;font-size:14px;padding:9px 16px;border-radius:99px;box-shadow:0 12px 28px rgba(234,107,2,.42);
+  animation:celebob 3.6s ease both}
+@keyframes celebob{0%{opacity:0;transform:translateX(-50%) translateY(-14px)}12%{opacity:1;transform:translateX(-50%) translateY(0)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
 /* play */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(22,48,90,.06)}
 #s-end .card{animation:pop .3s ease both}
@@ -176,18 +230,10 @@ footer{max-width:760px;margin:18px auto 30px;padding:0 14px;font-size:12px;color
 <p id="heroP">10 مراحل، كل مرحلة موضوع كيمياء. جواها مستويات على مسار، وكل مستوى 5 أسئلة من درس واحد: 5 صح = 3 نجوم، 4 = نجمتين، 3 = نجمة. أقل من كده تعيد المستوى. المساعدة بتنقص نجمة.</p>
 </div>
 <div class="gradeSw" id="gradeSw"><button type="button" data-g="g2">تانية ثانوي</button><button type="button" data-g="g3">تالتة ثانوي</button></div>
-<h2 style="font-size:16px;color:var(--navy);margin:18px 0 8px">المراحل</h2>
-<div class="grid" id="stageList"></div>
+<h2 style="font-size:16px;color:var(--navy);margin:18px 0 8px">خريطة المراحل</h2>
+<div class="mapWrap" id="mapWrap"></div>
 </section>
 
-<section id="s-map" hidden>
-<div class="pbar">
-<button class="back" id="mapBack">رجوع</button>
-<div class="st" id="mapTitle"></div>
-<div class="sm" id="mapSub"></div>
-</div>
-<div class="path" id="pathList"></div>
-</section>
 
 <section id="s-play" hidden>
 <div class="pbar">
@@ -269,7 +315,20 @@ try{ prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ prog={}; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(prog)); }catch(e){} }
 function starsOf(k){ var p=prog[pk(k)]; return (p&&p.stars)||0; }
 function bestOf(k){ var p=prog[pk(k)]; return (p&&p.best)||0; }
-function unlocked(g){ if(g<=0) return true; return starsOf(FLAT[g-1].k)>0; }
+function stageNeed(s){ return Math.ceil(s.levels.length*3*0.6); }
+function stageStarsOf(s){ var st=0; s.levels.forEach(function(l){ st+=starsOf(l.k); }); return st; }
+function stageOpen(si){
+  if(si<=0) return true;
+  var prev=STAGES[si-1];
+  if(!prev||!prev.levels.length) return false;
+  return stageStarsOf(prev)>=stageNeed(prev);
+}
+function unlocked(g){
+  var l=FLAT[g]; if(!l) return false;
+  if(!stageOpen(l.si)) return false;
+  if(l.ix===0) return true;
+  return starsOf(FLAT[g-1].k)>0;
+}
 function $(id){ return document.getElementById(id); }
 function svg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||'')+'</svg>'; }
 function lifeSvg(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(LIFE[k]||'')+'</svg>'; }
@@ -288,67 +347,109 @@ function header(){
   $('pBar').style.width=pct+'%';
 }
 
-function renderStages(){
-  var h='';
+function stateOf(g){ if(starsOf(FLAT[g].k)>0) return 'done'; if(unlocked(g)) return 'open'; return 'locked'; }
+function currentG(){ for(var i=0;i<FLAT.length;i++){ if(starsOf(FLAT[i].k)===0 && unlocked(i)) return i; } return Math.max(0,FLAT.length-1); }
+
+var MAPW=0;
+function renderMap(){
+  var wrap=$('mapWrap'); if(!wrap) return;
+  var W=Math.min(wrap.clientWidth||360, 430); MAPW=W;
+  var pad=Math.max(44,Math.min(76,Math.round(W*0.175)));
+  var SP=112, GATEH=120, TOP=58, BOT=54, GAP=34;
+  var items=[], y=TOP, li=0;
   STAGES.forEach(function(s,si){
-    if(!s.levels.length){
-      h+='<button class="stage soon" data-si="'+si+'" style="background:'+s.tint+'" disabled>'
-        +'<span class="ico">'+svg(s.icon)+'<span class="life">'+lifeSvg(s.life)+'</span></span>'
-        +'<span class="t"><b>'+s.name+'</b><small>قريبًا — الأسئلة بتتجهز</small></span>'
-        +'<span class="stars">قريبًا</span>'
-        +'</button>';
+    items.push({t:'gate', si:si, s:s, y:y+GATEH/2, bot:y+GATEH});
+    y+=GATEH+GAP;
+    s.levels.forEach(function(l,i){ items.push({t:'lvl', si:si, l:l, y:y, x:((li%2===0)? (W-pad) : pad)}); y+=SP; li++; });
+    y+=6;
+  });
+  var H=y+BOT;
+  var pts=[];
+  items.forEach(function(o){
+    if(o.t==='gate'){ pts.push({k:'gate', x:W/2, y:o.bot, si:o.si}); }
+    else { pts.push({k:'lvl', x:o.x, y:o.y, l:o.l}); }
+  });
+  function seg(a,b){
+    if(a.k==='gate'){ return 'M'+a.x+' '+a.y+' Q'+a.x+' '+b.y+' '+b.x+' '+b.y; }
+    if(b.k==='gate'){ return 'M'+a.x+' '+a.y+' Q'+b.x+' '+a.y+' '+b.x+' '+b.y; }
+    var dy=(b.y-a.y); return 'M'+a.x+' '+a.y+' C'+a.x+' '+(a.y+dy*0.5)+' '+b.x+' '+(b.y-dy*0.5)+' '+b.x+' '+b.y;
+  }
+  var d='';
+  for(var i=1;i<pts.length;i++){ d+=seg(pts[i-1],pts[i])+' '; }
+  var svgH='<svg class="route" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'
+    +'<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#ea6b02"/></linearGradient></defs>'
+    +'<path class="seg base" d="'+d+'"/>';
+  for(var i=1;i<pts.length;i++){
+    var a=pts[i-1], b=pts[i], s2=seg(a,b), cls='';
+    var sa=(a.k==='lvl')? stateOf(a.l.g) : null;
+    var sb=(b.k==='lvl')? stateOf(b.l.g) : null;
+    if(sa==='done' || sb==='done'){ cls='done'; }
+    else if(sa==='open' || sb==='open'){ cls='next'; }
+    if(cls==='done'){ svgH+='<path class="seg glow" d="'+s2+'"/><path class="seg done" d="'+s2+'"/>'; }
+    else if(cls==='next'){ svgH+='<path class="seg next" d="'+s2+'"/>'; }
+  }
+  svgH+='</svg>';
+  var h='<div class="trail" style="height:'+H+'px;max-width:430px;margin:0 auto">'+svgH;
+  items.forEach(function(o){
+    if(o.t==='gate'){
+      var s=o.s, open=stageOpen(o.si), need=stageNeed(s), got=stageStarsOf(s);
+      var pct=need? Math.min(100,Math.round(got*100/need)) : 0;
+      var done=need>0 && got>=need;
+      h+='<div class="gate'+(open?'':' locked')+'" data-gate="'+o.si+'" style="top:'+Math.round(o.y-GATEH/2)+'px">'
+        +'<div class="grow"><span class="mic">'+svg(s.icon)+'</span>'
+        +'<span class="gt"><b>المرحلة '+s.n+': '+s.name+'</b><small>'+(s.levels.length? (s.levels.length+' مستوى · '+(s.levels.length*3)+' نجمة كاملة') : 'الأسئلة بتتجهز')+'</small></span>'
+        +'<span class="gst">'+(done?'<span class="gd">✓</span>':(open?'':'<span class="gl">🔒</span>'))+'</span></div>'
+        +(s.levels.length? '<div class="gbar"><i style="width:'+pct+'%"></i></div>'
+          +'<div class="gcap"><span>نجومك في المرحلة <b>'+got+'/'+need+'</b></span><span>'+(done?'الشرط خلص':'محتاج '+need+' تفتح اللي بعدها')+'</span></div>' : '')
+        +'</div>';
       return;
     }
-    var first=s.levels[0].g, open=unlocked(first);
-    var st=0, dn=0;
-    s.levels.forEach(function(l){ st+=starsOf(l.k); if(starsOf(l.k)>0) dn++; });
-    var cls='stage'+(open?'':' locked')+(dn===s.levels.length?' done':'');
-    h+='<button class="'+cls+'" data-si="'+si+'" style="background:'+s.tint+'" '+(open?'':'disabled')+'>'
-      +'<span class="ico">'+svg(s.icon)+'<span class="life">'+lifeSvg(s.life)+'</span></span>'
-      +'<span class="t"><b>'+s.name+'</b><small>المرحلة '+s.n+' · '+s.levels.length+' مستوى · '+st+' من '+(s.levels.length*3)+' نجمة</small></span>'
-      +'<span class="stars">'+(open?starsHtml(Math.min(3,Math.round(st/Math.max(1,s.levels.length))),3):'🔒')+'</span>'
-      +'</button>';
+    var l=o.l, st=stateOf(l.g), stars=starsOf(l.k);
+    h+='<div class="nd '+st+'" style="left:'+Math.round(o.x)+'px;top:'+Math.round(o.y-32)+'px">'
+      +'<span class="cw">'+(st==='open'?'<span class="here">أنت هنا</span>':'')
+      +'<button class="coin" type="button" data-g="'+l.g+'" aria-label="مستوى '+l.n+' — الدرس '+l.li+'"><span class="num">'+l.n+'</span></button>'
+      +(st==='done'?'<span class="chk">✓</span>':'')
+      +(st==='locked'?'<span class="lk">🔒</span>':'')
+      +'</span><div class="st3">'+starsHtml(stars,3)+'</div></div>';
   });
-  $('stageList').innerHTML=h;
-  [].forEach.call($('stageList').children,function(b){
-    b.onclick=function(){ if(b.disabled) return; openMap(parseInt(b.getAttribute('data-si'),10)); };
+  h+='</div>';
+  wrap.innerHTML=h;
+  [].forEach.call(wrap.querySelectorAll('.coin'),function(b){
+    var g=parseInt(b.getAttribute('data-g'),10);
+    b.onclick=function(){ if(stateOf(g)==='locked') return; startLevel(g); };
   });
   header();
 }
 
-var curStage=0;
-function openMap(si){
-  curStage=si;
+function scrollToEl(el){
+  if(!el) return;
+  setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'center'}); },90);
+}
+function celebrate(si){
+  var gate=document.querySelector('.gate[data-gate="'+si+'"]');
+  if(gate){ gate.classList.add('celebrate'); setTimeout(function(){ gate.classList.remove('celebrate'); },3400); }
   var s=STAGES[si];
-  $('mapTitle').innerHTML='<span class="mic">'+svg(s.icon)+'</span>المرحلة '+s.n+': '+s.name;
-  $('pathList').style.background=s.tint;
-  $('pathList').style.background=s.tint;
-  var dn=0, st=0;
-  s.levels.forEach(function(l){ if(starsOf(l.k)>0) dn++; st+=starsOf(l.k); });
-  $('mapSub').textContent=dn+' من '+s.levels.length+' مستوى · '+st+' من '+(s.levels.length*3)+' نجمة';
-  var h='';
-  s.levels.forEach(function(l){
-    var open=unlocked(l.g), done=starsOf(l.k)>0;
-    var cls='lvl'+(done?' done':(open?' open':' locked'));
-    h+='<div class="'+cls+'" data-g="'+l.g+'">'
-      +'<div class="node">'+(open?l.n:'🔒')+'</div>'
-      +'<div class="cap"><b>الدرس '+l.li+' · مستوى '+l.lv+'</b>'
-      +'<span class="stars">'+(open?starsHtml(starsOf(l.k)):'')+'</span></div>'
-      +'</div>';
-  });
-  $('pathList').innerHTML=h;
-  [].forEach.call($('pathList').children,function(el){
-    var g=parseInt(el.getAttribute('data-g'),10);
-    el.querySelector('.node').onclick=function(){ if(!unlocked(g)) return; startLevel(g); };
-  });
-  $('s-stages').hidden=true; $('s-map').hidden=false; $('s-play').hidden=true; $('s-end').hidden=true; header();
-  window.scrollTo(0,0);
+  var t=document.createElement('div'); t.className='cele'; t.textContent='فتحت مرحلة جديدة: '+s.name;
+  document.body.appendChild(t);
+  setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); },3700);
+}
+function goCurrent(){
+  if(doneCount()<=0) return;
+  var el=document.querySelector('.nd.open') || document.querySelector('.nd.done');
+  if(el) scrollToEl(el);
+}
+function showMap(celeSi){
+  $('s-stages').hidden=false; $('s-play').hidden=true; $('s-end').hidden=true;
+  renderMap(); header();
+  if(typeof celeSi==='number'){ scrollToEl(document.querySelector('.gate[data-gate="'+celeSi+'"]')); celebrate(celeSi); return; }
+  var g=currentG();
+  scrollToEl(document.querySelector('.nd.open') || document.querySelector('.coin[data-g="'+g+'"]'));
 }
 
 var cur=0, queue=[], qi=0, score=0, helps=0, answered=false, helpedThis=false;
 function startLevel(g){
   cur=g; queue=FLAT[g].qs.slice(); qi=0; score=0; helps=0;
-  $('s-stages').hidden=true; $('s-map').hidden=true; $('s-end').hidden=true; $('s-play').hidden=false;
+  $('s-stages').hidden=true; $('s-end').hidden=true; $('s-play').hidden=false;
   renderQ(); window.scrollTo(0,0);
 }
 function renderQ(){
@@ -393,11 +494,12 @@ $('next').onclick=function(){
   if(qi<queue.length){ renderQ(); window.scrollTo(0,0); }
   else endLevel();
 };
-$('playBack').onclick=function(){ openMap(curStage); };
-$('mapBack').onclick=function(){ $('s-map').hidden=true; $('s-stages').hidden=false; renderStages(); window.scrollTo(0,0); };
+$('playBack').onclick=function(){ showMap(pendingCele); pendingCele=null; };
 
+var pendingCele=null;
 function endLevel(){
   var l=FLAT[cur];
+  var beforeOpen=STAGES.map(function(s,i){ return stageOpen(i); });
   var stars = (score>=5)?3:(score===4?2:(score===3?1:0));
   if(stars>0 && helps>0) stars = Math.max(1, stars-1);
   var prev=starsOf(l.k), prevBest=bestOf(l.k);
@@ -409,16 +511,24 @@ function endLevel(){
   var hasNext=(cur+1<FLAT.length);
   $('nextLevel').style.display=(stars>0 && hasNext)?'block':'none';
   $('retry').style.display=(stars>0)?'none':'block';
-  $('nextLevel').textContent=(hasNext && FLAT[cur+1].si===l.si)?'المستوى اللي بعده':'المرحلة اللي بعدها';
+  $('nextLevel').textContent=(pendingCele!==null)?'شوف المرحلة الجديدة':((hasNext && FLAT[cur+1].si===l.si)?'المستوى اللي بعده':'المستوى اللي بعده');
+  pendingCele=null;
+  if(stars>0){
+    for(var si2=1;si2<STAGES.length;si2++){ if(!beforeOpen[si2] && stageOpen(si2) && STAGES[si2].levels.length){ pendingCele=si2; break; } }
+    var nxt=(cur+1<FLAT.length)? FLAT[cur+1] : null;
+    if(pendingCele===null && nxt && nxt.si!==l.si && STAGES[nxt.si].levels.length && stageOpen(nxt.si)){ pendingCele=nxt.si; }
+  }
+  $('nextLevel').textContent=(pendingCele!==null)?'شوف المرحلة الجديدة':(hasNext?'المستوى اللي بعده':'');
   $('s-play').hidden=true; $('s-end').hidden=false; header(); window.scrollTo(0,0);
 }
 $('nextLevel').onclick=function(){
   var n=cur+1;
   if(n>=FLAT.length) return;
-  if(FLAT[n].si!==FLAT[cur].si){ openMap(FLAT[n].si); } else { startLevel(n); }
+  if(pendingCele!==null){ var c=pendingCele; pendingCele=null; showMap(c); return; }
+  startLevel(n);
 };
 $('retry').onclick=function(){ startLevel(cur); };
-$('toMap').onclick=function(){ openMap(FLAT[cur].si); };
+$('toMap').onclick=function(){ showMap(pendingCele); pendingCele=null; };
 $('waBtn').onclick=function(){
   var l=FLAT[cur], s=STAGES[l.si], st=starsOf(l.k);
   var txt='خلصت مستوى في «تفاعل» — لعبة كيمياء علم ببساطة — بـ'+st+' نجوم. جرّبها: https://ilm-bebasata.github.io/quiz/';
@@ -478,8 +588,8 @@ function setGrade(g){
   try{ localStorage.setItem('faal_grade',g); }catch(e){}
   STAGES=DATA[g]||DATA.g2;
   buildFlat();
-  $('s-map').hidden=true; $('s-play').hidden=true; $('s-end').hidden=true; $('s-stages').hidden=false;
-  renderStages(); syncGrade(); window.scrollTo(0,0);
+  $('s-play').hidden=true; $('s-end').hidden=true; $('s-stages').hidden=false;
+  syncGrade(); renderMap(); window.scrollTo(0,0); goCurrent();
 }
 function syncGrade(){
   var bs=$('gradeSw').children;
@@ -498,7 +608,14 @@ function syncGrade(){
   }
 })();
 syncGrade();
-renderStages();
+renderMap();
+goCurrent();
+var lastW=0;
+window.addEventListener('resize',function(){
+  var w=document.getElementById('mapWrap'); if(!w) return;
+  if(Math.abs(w.clientWidth-lastW)>24){ lastW=w.clientWidth; if(!document.getElementById('s-stages').hidden) renderMap(); }
+});
+window.addEventListener('load',function(){ var w=document.getElementById('mapWrap'); lastW=w?w.clientWidth:0; });
 
 /* ---------- PWA ---------- */
 var deferredPrompt=null;
