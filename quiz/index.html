@@ -1434,7 +1434,12 @@ $('toMap').onclick=function(){ showMap(pendingCele); pendingCele=null; };
 $('waBtn').onclick=function(){
   var l=FLAT[cur], s=STAGES[l.si], st=starsOf(l.k);
   var txt='خلصت مستوى في «تفاعل» — لعبة كيمياء علم ببساطة — بـ'+st+' نجوم. جرّبها: https://ilm-bebasata.github.io/quiz/';
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  var u='https://wa.me/?text='+encodeURIComponent(txt);
+  var a=document.createElement('a');
+  a.href=u; a.target='_blank'; a.rel='noopener';
+  a.style.position='absolute'; a.style.left='-9999px';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ a.parentNode.removeChild(a); }catch(e){} }, 1500);
 };
 
 /* ---------- help ---------- */
@@ -2063,7 +2068,17 @@ window.LB=LB;
 (function(){
   function q(id){ return document.getElementById(id); }
   function waOpen(t){
-    try{ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener'); }catch(e){}
+    var u='https://wa.me/?text='+encodeURIComponent(t);
+    try{
+      var a=document.createElement('a');
+      a.href=u; a.target='_blank'; a.rel='noopener';
+      a.style.position='absolute'; a.style.left='-9999px';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try{ a.parentNode.removeChild(a); }catch(e){} }, 1500);
+    }catch(e){
+      try{ location.href=u; }catch(e2){}
+    }
   }
   function shareText(t){
     try{
