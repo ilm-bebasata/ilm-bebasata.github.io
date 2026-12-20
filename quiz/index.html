@@ -644,11 +644,11 @@ footer{color:#8fa8c9}
 <div class="big" id="endStars"></div>
 <div class="sc" id="endTitle"></div>
 <div class="sc" id="endScore"></div>
+<button class="btn w" id="shareRes" type="button" style="margin-top:4px">شارك نتيجتك</button>
 <button class="btn p" id="nextLevel">المستوى اللي بعده</button>
 <button class="btn p" id="retry" style="display:none">جرّب المستوى تاني</button>
-<button class="btn w" id="waBtn">جرّب صاحبك على واتساب</button>
+<button class="btn s" id="waBtn" type="button">جرّب صاحبك على واتساب</button>
 <button class="btn s" id="bonusBtn" style="display:none">بونص: جمّع الكلمة (+1 ذرة)</button>
-<button class="btn s" id="shareRes" type="button">شارك النتيجة</button>
 <button class="btn s" id="toMap">ارجع للمسار</button>
 <div class="sample">عايز الشرح كامل؟ شوف <a href="/sample/">عيّنة مجانية من الملزمة</a></div>
 <div class="buy">عايز الأسئلة مكتوبة وتحلّها على الورق؟ أسئلة الفصل الأول كاملة + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>
@@ -676,7 +676,7 @@ footer{color:#8fa8c9}
 <div class="p2win" id="p2win"></div>
 <div class="p2res" id="p2res"></div>
 <button class="btn p" id="p2again" type="button">تحدي تاني</button>
-<button class="btn s" id="p2share" type="button">شارك النتيجة</button>
+<button class="btn w" id="p2share" type="button">شارك نتيجتك</button>
 <button class="btn s" id="p2map" type="button">ارجع للمسار</button>
 </div>
 </section>
@@ -2062,9 +2062,20 @@ window.LB=LB;
 <script>
 (function(){
   function q(id){ return document.getElementById(id); }
+  function waOpen(t){
+    try{ window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener'); }catch(e){}
+  }
   function shareText(t){
-    try{ if(navigator.share){ navigator.share({text:t}).catch(function(){}); return; } }catch(e){}
-    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
+    try{
+      if(navigator.share){
+        navigator.share({text:t}).then(function(){}, function(err){
+          if(err && err.name==='AbortError') return;
+          waOpen(t);
+        });
+        return;
+      }
+    }catch(e){}
+    waOpen(t);
   }
   var URL='https://ilm-bebasata.github.io/quiz/';
   var hb=q('helpBtn');
@@ -2083,18 +2094,22 @@ window.LB=LB;
       if(oldHb) oldHb.call(hb);
     };
   }
+  function lvLabel(){
+    try{
+      var l=FLAT[cur];
+      if(l && l.n) return String(l.n);
+    }catch(e){}
+    return '';
+  }
   var sh=q('shareRes');
   if(sh) sh.onclick=function(){
-    var st=document.querySelectorAll('#endStars i.on').length;
-    var sc=(q('endScore')||{}).textContent||'';
-    var m=/^(\d+)\s*من\s+(\d+)/.exec(sc);
-    var txt='خلصت مستوى في «تفاعل» — لعبة كيمياء من علم ببساطة — بـ'+st+' نجوم'
-      +(m?(' و'+m[1]+' من '+m[2]+' صح'):'')+'. جرّبها: '+URL;
+    var n=lvLabel();
+    var txt='خلصت مستوى '+(n?n+' ':'')+'في لعبة أسئلة كيمياء — علم ببساطة. جرّبها: '+URL;
     shareText(txt);
   };
   var sh2=q('p2share');
   if(sh2) sh2.onclick=function(){
-    var t='تحدي «تفاعل» — لعبة كيمياء من علم ببساطة: '+(q('p2win')?q('p2win').textContent:'')+'. جرّبها: '+URL;
+    var t='خلصت تحدي لاعبين في لعبة أسئلة كيمياء — علم ببساطة. جرّبها: '+URL;
     shareText(t);
   };
   var o=q('lbopen'); if(o) o.onclick=function(){ LB.open(); };
