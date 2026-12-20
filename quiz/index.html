@@ -2080,18 +2080,7 @@ window.LB=LB;
       try{ location.href=u; }catch(e2){}
     }
   }
-  function shareText(t){
-    try{
-      if(navigator.share){
-        navigator.share({text:t}).then(function(){}, function(err){
-          if(err && err.name==='AbortError') return;
-          waOpen(t);
-        });
-        return;
-      }
-    }catch(e){}
-    waOpen(t);
-  }
+  function shareText(t){ waOpen(t); }
   var URL='https://ilm-bebasata.github.io/quiz/';
   var hb=q('helpBtn');
   if(hb){
