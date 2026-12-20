@@ -651,6 +651,7 @@ footer{color:#8fa8c9}
 <button class="btn s" id="bonusBtn" style="display:none">بونص: جمّع الكلمة (+1 ذرة)</button>
 <button class="btn s" id="toMap">ارجع للمسار</button>
 <div class="sample">عايز الشرح كامل؟ شوف <a href="/sample/">عيّنة مجانية من الملزمة</a></div>
+<div class="sample" id="prodLine">عايز أوراق تدريب على الفصل ده؟ <a id="prodLink" href="https://store-7b37b12b.basata.shop/p/chem-13-worksheets" rel="noopener">أوراق تدريب وإجابات — 13 درس كيمياء</a></div>
 <div class="buy">عايز الأسئلة مكتوبة وتحلّها على الورق؟ أسئلة الفصل الأول كاملة + الحلول في الملزمة: <a href="https://store-7b37b12b.basata.shop/p/chemistry-ch1-notes" rel="noopener">ملخصات ومسائل كيمياء، الفصل الأول كامل</a></div>
 <div class="buy">عايز تدريب على كل درس؟ 13 ورقة تدريب بإجاباتها الكاملة: <a href="https://store-7b37b12b.basata.shop/p/chem-13-worksheets" rel="noopener">أوراق تدريب وإجابات — 13 درس كيمياء (119 ج.م)</a></div>
 </div>
@@ -677,6 +678,7 @@ footer{color:#8fa8c9}
 <div class="p2res" id="p2res"></div>
 <button class="btn p" id="p2again" type="button">تحدي تاني</button>
 <button class="btn w" id="p2share" type="button">شارك نتيجتك</button>
+<div class="sample" id="prodLine2" style="margin-top:12px">عايز أوراق تدريب على الفصل ده؟ <a id="prodLink2" href="https://store-7b37b12b.basata.shop/p/chem-13-worksheets" rel="noopener">أوراق تدريب وإجابات — 13 درس كيمياء</a></div>
 <button class="btn s" id="p2map" type="button">ارجع للمسار</button>
 </div>
 </section>
@@ -1421,7 +1423,7 @@ function endLevel(){
   }
   $('nextLevel').textContent=(pendingCele!==null)?'شوف المرحلة الجديدة':(hasNext?'المستوى اللي بعده':'');
   try{ playSnd(stars===3?'monster':(stars>0?'win':'lose')); }catch(e){}
-  $('s-play').hidden=true; $('s-end').hidden=false; header(); window.scrollTo(0,0);
+  $('s-play').hidden=true; $('s-end').hidden=false; try{ window.setProdLinks&&window.setProdLinks(); }catch(e){} header(); window.scrollTo(0,0);
 }
 $('nextLevel').onclick=function(){
   var n=cur+1;
@@ -1942,7 +1944,7 @@ function unlockSnd(){
   }
   function endMatch(){
     P.live=false; stopT();
-    q('p2game').hidden=true; q('p2end').hidden=false;
+    q('p2game').hidden=true; q('p2end').hidden=false; try{ window.setProdLinks(); }catch(e){}
     var a=P.sc[0], b=P.sc[1], w=-1;
     if(a>b) w=0; else if(b>a) w=1;
     var head='';
@@ -2105,6 +2107,16 @@ window.LB=LB;
     }catch(e){}
     return '';
   }
+  function setProdLinks(){
+    var u='https://store-7b37b12b.basata.shop/p/chem-13-worksheets';
+    try{
+      if(typeof SECT!=='undefined' && SECT==='g1') u='https://store-7b37b12b.basata.shop';
+    }catch(e){}
+    ['prodLink','prodLink2'].forEach(function(id){
+      var a=q(id); if(a) a.href=u;
+    });
+  }
+  window.setProdLinks=setProdLinks;
   var sh=q('shareRes');
   if(sh) sh.onclick=function(){
     var n=lvLabel();
