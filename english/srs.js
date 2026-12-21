@@ -496,7 +496,8 @@
       txt(document.getElementById("hksTitle"), t("known"));
       txt(document.getElementById("hksSub"), n ? t("knownSub") : t("noWords"));
       var d = document.getElementById("hksDue");
-      if (d) { d.className = "hks-due" + (due ? "" : " off"); txt(d, n ? dueTxt : t("noWords")); }
+      /* n===0: #hksSub شايل رسالة «مكتبتك فاضية» — نسيب #hksDue فاضية بدل ما نكررها */
+      if (d) { d.className = "hks-due" + (due ? "" : " off"); txt(d, n ? dueTxt : ""); }
       var go = document.getElementById("hksGo");
       if (go) {
         go.disabled = !n;
