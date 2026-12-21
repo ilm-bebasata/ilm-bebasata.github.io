@@ -582,7 +582,7 @@ var STREET=[
     {
      "sp": "Sherif",
      "en": "I did. That's precisely why I raised it.",
-     "ar": "قريتها. وده بالظبط سبب إنني فتحت الموضوع.",
+     "ar": "قريتها. وده بالظبط سبب إني فتحت الموضوع.",
      "note": "raised it = فتحت الموضوع وطرحته."
     },
     {
@@ -637,8 +637,8 @@ var STREET=[
  ],
  "key": [
   {
-   "w": "I'd flag it",
-   "ar": "كنت هنبهك"
+   "w": "I'd flag the timeline",
+   "ar": "كنت هنبهك للموضوع ده"
   },
   {
    "w": "with the greatest respect",
@@ -653,8 +653,8 @@ var STREET=[
    "ar": "نراجع"
   },
   {
-   "w": "park it",
-   "ar": "أجله مؤقتًا"
+   "w": "park the timeline",
+   "ar": "نأجل الموضوع ده"
   },
   {
    "w": "heads in the sand",
@@ -957,7 +957,7 @@ var STREET=[
     {
      "sp": "Tarek",
      "en": "Sorry, I don't have small money.",
-     "ar": "معلش، معايايش فكة.",
+     "ar": "معلش، معاييش فكة.",
      "note": "small money = فلوس صغيرة/فكة."
     }
    ]
@@ -974,7 +974,7 @@ var STREET=[
     {
      "sp": "Tarek",
      "en": "Great. Here you go.",
-     "ar": "جامد. اتفضل.",
+     "ar": "تمام. اتفضل.",
      "note": ""
     },
     {
@@ -1095,7 +1095,7 @@ var STREET=[
     {
      "sp": "Bassem",
      "en": "Great. Thanks a lot.",
-     "ar": "جامد. شكرًا جدًا.",
+     "ar": "تمام. شكرًا جدًا.",
      "note": ""
     },
     {
@@ -1944,7 +1944,7 @@ var STREET=[
     {
      "sp": "Marwan",
      "en": "Three, actually. I extended it last week.",
-     "ar": "تلاتة بالظبط. مددته الأسبوع اللي فات.",
+     "ar": "تلاتة، أنا مددته الأسبوع اللي فات.",
      "note": ""
     },
     {
@@ -2110,7 +2110,7 @@ var STREET=[
     {
      "sp": "Gamal",
      "en": "You're a hard man. Fine, sixteen, but cash.",
-     "ar": "إنت راجل صعب. طيب، ستاشر، بس كاش.",
+     "ar": "إنت راجل جامد في الفصال. طيب، ستاشر، بس كاش.",
      "note": "hard man = راجل بيفاصل جامد."
     },
     {
@@ -2154,7 +2154,7 @@ var STREET=[
    "ar": "اتفاق"
   },
   {
-   "w": "pick out",
+   "w": "pick them out",
    "ar": "أختار"
   },
   {
@@ -2484,7 +2484,7 @@ var STREET=[
     {
      "sp": "Mostafa",
      "en": "Hang on, it's on the app.",
-     "ar": "استنى، موجود على الأب.",
+     "ar": "استنى، موجود على التطبيق.",
      "note": "Hang on = استنى لحظة."
     },
     {
@@ -2820,7 +2820,7 @@ var STREET=[
    "ar": "مش حاجة كبيرة"
   },
   {
-   "w": "rule out",
+   "w": "rule things out",
    "ar": "يستبعد"
   },
   {
@@ -2864,7 +2864,7 @@ var STREET=[
     {
      "sp": "Ziad",
      "en": "Tamer! You're a sight for sore eyes. How long's it been?",
-     "ar": "يا تمر! وحشتني. بقالنا قد إيه؟",
+     "ar": "يا تامر! وحشتني. بقالنا قد إيه؟",
      "note": "a sight for sore eyes = منظر يفرح القلب، بتتقال للي وحشنا."
     },
     {
