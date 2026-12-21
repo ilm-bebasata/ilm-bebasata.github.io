@@ -49,6 +49,7 @@ var STORIES=[
 {
  id:"train", level:"B1", levelAr:"متوسط", minutes:5, art:"train",
  title:"The Night Train to Alexandria", titleAr:"قطر الليل لإسكندرية",
+  key:[{w:"ticket",ar:"تذكرة"},{w:"station",ar:"محطة"},{w:"midnight",ar:"نص الليل"},{w:"desert",ar:"صحرا"},{w:"calm",ar:"هادية"},{w:"arrive",ar:"توصل"}],
  chapters:[
   {title:"الفصل الأول · التذكرة", sentences:[
    {en:"Rania had not seen her father for two years.", ar:"رانيا ماشافتش أبوها من سنتين."},
