@@ -649,6 +649,7 @@ body.reading #hkpFab{display:none!important}
 .ob-card .tt,.ob-card .dd{display:block}
 #rText .sent .w[data-gloss]::after{content:attr(data-gloss);display:block;font-size:11.5px;line-height:1.25;color:#9BB0BA;font-weight:800;margin-top:2px;white-space:nowrap;direction:rtl}
 #rText .sent .w.saved[data-gloss]::after{color:#B8F397}
+body.onb #hkFab{display:none!important}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>
@@ -894,6 +895,7 @@ body.reading #hkpFab{display:none!important}
 
 <script src="stories.js?v=11"></script>
 <script src="stories-a1-new.js?v=1"></script>
+<script src="stories-a2b1-new.js?v=1"></script>
 <script src="grammar.js?v=1"></script>
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
@@ -1168,7 +1170,12 @@ body.reading #hkpFab{display:none!important}
     }
   })();
   function sync(){
-    try{ var rd=document.getElementById('s-read'); document.body.classList.toggle('reading', !!(rd&&rd.classList.contains('on'))); }catch(e){}
+    try{
+      var rd=document.getElementById('s-read');
+      document.body.classList.toggle('reading', !!(rd&&rd.classList.contains('on')));
+      var onb=document.getElementById('onb');
+      document.body.classList.toggle('onb', !!(onb && !onb.classList.contains('hide')));
+    }catch(e){}
     var b=document.getElementById('rW2W');
     if(b && !b.dataset.wired){
       b.dataset.wired='1';
@@ -1193,6 +1200,10 @@ body.reading #hkpFab{display:none!important}
     if(typeof STORIES_A1_NEW!=='undefined'){
       var have={}; STORIES.forEach(function(s){have[s.id]=1;});
       STORIES_A1_NEW.forEach(function(s){ if(!have[s.id]) STORIES.push(s); });
+    }
+    if(typeof STORIES_A2B1_NEW!=='undefined'){
+      var have2={}; STORIES.forEach(function(s){have2[s.id]=1;});
+      STORIES_A2B1_NEW.forEach(function(s){ if(!have2[s.id]) STORIES.push(s); });
     }
     if(typeof GRAMMAR==='undefined') return;
     STORIES.forEach(function(s){
