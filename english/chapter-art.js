@@ -271,8 +271,8 @@ var CHAPTER_ART = (function () {
     if (sheer !== false) {
       out += '<g stroke="#fff" stroke-width="1" opacity=".24">';
       var i;
-      for (i = 1; i < 9; i++) out += '<path d="M' + n(x + (w / 9) * i) + ',' + y + ' V' + (y + h) + '"/>';
-      for (i = 1; i < 6; i++) out += '<path d="M' + x + ',' + n(y + (h / 6) * i) + ' H' + (x + w) + '"/>';
+      for (i = 1; i < 6; i++) out += '<path d="M' + n(x + (w / 6) * i) + ',' + y + ' V' + (y + h) + '"/>';
+      for (i = 1; i < 4; i++) out += '<path d="M' + x + ',' + n(y + (h / 4) * i) + ' H' + (x + w) + '"/>';
       out += '</g>';
     }
     out += '<g fill="none" stroke="' + p.ink + '" opacity=".72">' +
@@ -788,6 +788,11 @@ var CHAPTER_ART = (function () {
   }
 
   /* ---------- render ---------- */
+  function svgWrap(p, body) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" ' +
+      'style="width:100%;height:auto;display:block" aria-hidden="true" focusable="false">' +
+      defs(p) + body + vignette() + '</svg>';
+  }
   function render(story, chapterIndex, chapterTitle) {
     var idx = Math.floor(Number(chapterIndex));
     if (!(idx >= 0)) idx = 0;
@@ -803,9 +808,7 @@ var CHAPTER_ART = (function () {
     var body;
     try { body = sc.build(p, RNG(seed), seed % 3, L); }
     catch (e) { body = sky(p) + ground(p, HZ) + sunDisc(p, 300, 40, 12); }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" ' +
-      'style="width:100%;height:auto;display:block" aria-hidden="true" focusable="false">' +
-      defs(p) + body + vignette() + '</svg>';
+    return svgWrap(p, body);
   }
 
   render.debug = function (story, chapterIndex, chapterTitle) {
@@ -815,6 +818,436 @@ var CHAPTER_ART = (function () {
     var t = chapterText(story, idx, title) + ' ' + lower(title);
     var sc = SCENES[sceneIndex(story, idx, title)];
     return { scene: sc.id, light: sc.id === 'nightStars' ? 'night' : lightFor(t, idx, total), seed: hashStr(keyOf(story, idx, title)) };
+  };
+
+
+  /* ================= street scenes: shared props ================= */
+  function facade(p, x, y, w, h, cols, rows, tint) {
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + tint + '"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="3" fill="#fff" opacity=".1"/>';
+    var cw = w / (cols * 2 + 1), ch = h / (rows * 2 + 1), i, j;
+    for (j = 0; j < rows; j++) {
+      for (i = 0; i < cols; i++) {
+        out += '<rect x="' + n(x + cw * (i * 2 + 1)) + '" y="' + n(y + ch * (j * 2 + 1)) + '" width="' + n(cw) + '" height="' + n(ch * 1.3) + '" rx="1" fill="' +
+          (p.stars ? p.warm : '#CFE3EE') + '" opacity="' + (p.stars ? '.75' : '.5') + '"/>';
+      }
+    }
+    return out;
+  }
+  function trafficLight(p, x, baseY, s) {
+    return '<rect x="' + n(x - 1.6) + '" y="' + n(baseY - 34 * s) + '" width="3.2" height="' + n(34 * s) + '" fill="' + p.ink + '" opacity=".8"/>' +
+      '<rect x="' + n(x - 5 * s) + '" y="' + n(baseY - 50 * s) + '" width="' + n(10 * s) + '" height="' + n(18 * s) + '" rx="2.5" fill="#2C3446"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - 46 * s) + '" r="' + n(2.4 * s) + '" fill="#D8603A"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - 41 * s) + '" r="' + n(2.4 * s) + '" fill="#E8A24C" opacity=".55"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - 36 * s) + '" r="' + n(2.4 * s) + '" fill="#7FA36B"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - 36 * s) + '" r="' + n(4.6 * s) + '" fill="#7FA36B" opacity=".22"/>';
+  }
+  function crosswalk(p, y) {
+    var out = '<g fill="#FBF3E6" opacity=".62">', i;
+    for (i = 0; i < 6; i++) out += '<rect x="' + (14 + i * 58) + '" y="' + y + '" width="34" height="8" rx="1.5"/>';
+    return out + '</g>';
+  }
+  function counter(p, x, y, w, h) {
+    return shadow(x + w / 2, y + h + 20, w / 3, .1) +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#A9794E"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#20140C" opacity=".08"/>' +
+      '<g fill="#8A6440"><rect x="' + (x + 8) + '" y="' + (y + h * 0.35) + '" width="' + (w - 16) + '" height="2.4" opacity=".6"/></g>' +
+      '<rect x="' + (x - 4) + '" y="' + (y - 5) + '" width="' + (w + 8) + '" height="7" rx="2.5" fill="#C6A981"/>' +
+      '<rect x="' + (x - 4) + '" y="' + (y - 5) + '" width="' + (w + 8) + '" height="2.4" rx="1.2" fill="#fff" opacity=".35"/>';
+  }
+  function machine(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<rect x="-16" y="-22" width="32" height="20" rx="3" fill="#5E6A74"/>' +
+      '<rect x="-16" y="-22" width="32" height="4" rx="2" fill="#fff" opacity=".18"/>' +
+      '<rect x="-13" y="-18" width="12" height="9" rx="1.5" fill="#2C3446"/>' +
+      '<circle cx="8" cy="-13" r="3.4" fill="#C6CEDA"/><circle cx="8" cy="-13" r="1.6" fill="#7E8A94"/>' +
+      '<rect x="-11" y="-4" width="9" height="4" rx="1.5" fill="#3C4A54"/>' +
+      '<rect x="-13" y="-2" width="30" height="3" rx="1.5" fill="#3C4A54"/>' +
+      '<path d="M14,-16 q6,4 0,8" stroke="#8E9AA6" stroke-width="2" fill="none"/>' +
+      '<path d="M-8,-25 q3,-4 0,-8" stroke="#fff" stroke-width="1.4" fill="none" opacity=".35"/></g>';
+  }
+  function menuBoard(p, x, y, w, h) {
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#2C3446"/>' +
+      '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + (w - 6) + '" height="' + (h - 6) + '" rx="2" fill="#222A38"/>';
+    var i;
+    for (i = 0; i < 4; i++) {
+      out += '<rect x="' + (x + 9) + '" y="' + (y + 11 + i * 11) + '" width="' + (w * (0.42 + (i % 2) * 0.22)) + '" height="3" rx="1.5" fill="' + (i === 0 ? p.warm : '#FBF3E6') + '" opacity="' + (i === 0 ? '.9' : '.45') + '"/>';
+      out += '<rect x="' + (x + w - 26) + '" y="' + (y + 11 + i * 11) + '" width="14" height="3" rx="1.5" fill="' + p.warm + '" opacity=".5"/>';
+    }
+    return out;
+  }
+  function stool(p, x, baseY, s, col) {
+    col = col || '#8A6440';
+    return '<g transform="translate(' + x + ',' + baseY + ') scale(' + s + ')">' +
+      '<ellipse cx="0" cy="1" rx="9" ry="2.4" fill="#20140C" opacity=".18"/>' +
+      '<ellipse cx="0" cy="-20" rx="9" ry="3.4" fill="' + col + '"/>' +
+      '<ellipse cx="0" cy="-21" rx="9" ry="3" fill="#C6A981"/>' +
+      '<path d="M-6,-19 l-3,19" stroke="#6E5636" stroke-width="2.4"/><path d="M6,-19 l3,19" stroke="#6E5636" stroke-width="2.4"/>' +
+      '<path d="M0,-19 v19" stroke="#6E5636" stroke-width="2.2"/>' +
+      '<path d="M-7,-8 h14" stroke="#6E5636" stroke-width="1.8"/></g>';
+  }
+  function pendant(p, x, y, s) {
+    return '<path d="M' + x + ',0 v' + n(y) + '" stroke="' + p.ink + '" stroke-width="1.6" opacity=".55"/>' +
+      '<path d="M' + n(x - 11 * s) + ',' + n(y + 9 * s) + ' q' + n(11 * s) + ',-' + n(15 * s) + ' ' + n(22 * s) + ',0 z" fill="' + p.ink + '" opacity=".8"/>' +
+      '<ellipse cx="' + x + '" cy="' + n(y + 9 * s) + '" rx="' + n(9 * s) + '" ry="' + n(2.6 * s) + '" fill="' + p.warm + '"/>' +
+      '<circle cx="' + x + '" cy="' + n(y + 14 * s) + '" r="' + n(26 * s) + '" fill="' + p.warm + '" opacity=".09"/>' +
+      '<circle cx="' + x + '" cy="' + n(y + 14 * s) + '" r="' + n(14 * s) + '" fill="' + p.warm + '" opacity=".12"/>';
+  }
+  function tv(p, x, y, w, h) {
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#222A38"/>' +
+      '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + (w - 6) + '" height="' + (h - 6) + '" rx="2" fill="#4E8A55"/>';
+    out += '<g stroke="#fff" stroke-width="1.2" opacity=".7"><path d="M' + (x + 3) + ',' + (y + h / 2) + ' H' + (x + w - 3) + '"/>' +
+      '<circle cx="' + (x + w / 2) + '" cy="' + (y + h / 2) + '" r="' + n(h * 0.2) + '" fill="none"/>' +
+      '<rect x="' + (x + 6) + '" y="' + (y + 6) + '" width="' + n(w * 0.14) + '" height="' + n(h * 0.3) + '" fill="none"/>' +
+      '<rect x="' + (x + w - 6 - w * 0.14) + '" y="' + (y + h - 6 - h * 0.3) + '" width="' + n(w * 0.14) + '" height="' + n(h * 0.3) + '" fill="none"/></g>';
+    out += '<g fill="#FBF3E6" opacity=".85"><circle cx="' + (x + w * 0.4) + '" cy="' + (y + h * 0.62) + '" r="1.8"/>' +
+      '<circle cx="' + (x + w * 0.58) + '" cy="' + (y + h * 0.42) + '" r="1.8"/></g>';
+    return out;
+  }
+  function whiteboard(p, x, y, w, h) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#FBF3E6"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="none" stroke="#8E9AA6" stroke-width="2.4"/>' +
+      '<g stroke="#5E8FA0" stroke-width="2" fill="none"><path d="M' + (x + 12) + ',' + (y + 16) + ' h' + (w * 0.42) + '"/>' +
+      '<path d="M' + (x + 12) + ',' + (y + 28) + ' h' + (w * 0.3) + '"/></g>' +
+      '<g stroke="#D8603A" stroke-width="2" fill="none"><circle cx="' + (x + w * 0.7) + '" cy="' + (y + h * 0.45) + '" r="' + n(h * 0.2) + '"/>' +
+      '<path d="M' + (x + w * 0.5) + ',' + (y + h * 0.78) + ' h' + (w * 0.34) + '"/></g>' +
+      '<rect x="' + (x + w * 0.16) + '" y="' + (y + h * 0.62) + '" width="' + (w * 0.22) + '" height="' + (h * 0.16) + '" fill="#7FA36B" opacity=".55"/>';
+  }
+  function plate(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<ellipse cx="0" cy="0" rx="13" ry="4" fill="#FBF3E6"/>' +
+      '<ellipse cx="0" cy="-0.6" rx="9" ry="2.6" fill="#E8DCC8"/>' +
+      '<ellipse cx="0" cy="-1.4" rx="5.5" ry="1.8" fill="#D8603A" opacity=".8"/></g>';
+  }
+  function papers(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<rect x="-11" y="-3" width="22" height="6" rx="1" fill="#E8DCC8" transform="rotate(-6)"/>' +
+      '<rect x="-10" y="-4" width="20" height="6" rx="1" fill="#FBF3E6" transform="rotate(3)"/>' +
+      '<g stroke="#B9A98F" stroke-width=".7"><path d="M-6,-2 h11"/><path d="M-6,0 h8"/></g></g>';
+  }
+  function plantPot(p, x, baseY, s) {
+    return '<path d="M' + n(x - 13 * s) + ',' + baseY + ' h' + n(26 * s) + ' l-' + n(4 * s) + ',-' + n(17 * s) + ' h-' + n(18 * s) + ' z" fill="#B08050"/>' +
+      '<rect x="' + n(x - 13 * s) + '" y="' + n(baseY - 19 * s) + '" width="' + n(26 * s) + '" height="3" rx="1.5" fill="#C6A981"/>' +
+      bush(p, x, baseY - 16 * s, s, p.leaf2);
+  }
+  function plane(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')" fill="#B7C2CC" opacity=".9">' +
+      '<path d="M-34,0 q10,-7 34,-7 q26,0 34,7 q-8,7 -34,7 q-24,0 -34,-7 z"/>' +
+      '<path d="M-6,-4 l14,-16 h6 l-4,16 z"/><path d="M-6,4 l14,16 h6 l-4,-16 z"/>' +
+      '<path d="M-30,-1 l-10,-12 h5 l10,12 z"/></g>' +
+      '<circle cx="' + n(x - 20 * s) + '" cy="' + n(y + 4 * s) + '" r="' + n(2.4 * s) + '" fill="#8E9AA6"/>' +
+      '<circle cx="' + n(x + 26 * s) + '" cy="' + n(y + 4 * s) + '" r="' + n(2.4 * s) + '" fill="#8E9AA6"/>';
+  }
+  function suitcase(p, x, baseY, s, col) {
+    col = col || '#5E8FA0';
+    return shadow(x, baseY + 1, 9 * s, .16) +
+      '<g transform="translate(' + x + ',' + baseY + ') scale(' + s + ')">' +
+      '<rect x="-11" y="-24" width="22" height="24" rx="2.5" fill="' + col + '"/>' +
+      '<rect x="-11" y="-24" width="22" height="3" rx="1.5" fill="#fff" opacity=".2"/>' +
+      '<path d="M-5,-24 v-4 h10 v4" stroke="#3C4A54" stroke-width="2" fill="none"/>' +
+      '<rect x="-11" y="-14" width="22" height="2.4" fill="#20140C" opacity=".18"/>' +
+      '<circle cx="-7" cy="0" r="1.8" fill="#3C4A54"/><circle cx="7" cy="0" r="1.8" fill="#3C4A54"/></g>';
+  }
+  function boardRows(p, x, y, w, h, rows) {
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2.5" fill="#222A38"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2.5" fill="none" stroke="#3C4A54" stroke-width="1.6"/>', i;
+    for (i = 0; i < rows; i++) {
+      out += '<rect x="' + (x + 6) + '" y="' + (y + 7 + i * 9) + '" width="' + (w * 0.34) + '" height="2.6" rx="1.3" fill="' + (i % 3 === 0 ? p.warm : '#FBF3E6') + '" opacity="' + (i % 3 === 0 ? '.85' : '.4') + '"/>' +
+        '<rect x="' + (x + w * 0.46) + '" y="' + (y + 7 + i * 9) + '" width="' + (w * 0.2) + '" height="2.6" rx="1.3" fill="#7FA36B" opacity=".6"/>' +
+        '<rect x="' + (x + w - 24) + '" y="' + (y + 7 + i * 9) + '" width="16" height="2.6" rx="1.3" fill="#8E9AA6" opacity=".7"/>';
+    }
+    return out;
+  }
+  function tire(p, x, baseY, r) {
+    return '<circle cx="' + x + '" cy="' + n(baseY - r) + '" r="' + r + '" fill="#2C3446"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - r) + '" r="' + n(r * 0.55) + '" fill="#4E5A66"/>' +
+      '<circle cx="' + x + '" cy="' + n(baseY - r) + '" r="' + n(r * 0.2) + '" fill="#8E9AA6"/>';
+  }
+  function toolboard(p, x, y, w, h) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#6E5636"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="none" stroke="#8A6440" stroke-width="2"/>' +
+      '<g stroke="#C6CEDA" stroke-width="2.4" fill="none" stroke-linecap="round">' +
+      '<path d="M' + (x + 10) + ',' + (y + 12) + ' v' + (h - 22) + '"/>' +
+      '<path d="M' + (x + 26) + ',' + (y + 12) + ' v' + (h - 26) + '"/></g>' +
+      '<circle cx="' + (x + 10) + '" cy="' + (y + 10) + '" r="3.4" fill="none" stroke="#C6CEDA" stroke-width="2.2"/>' +
+      '<path d="M' + (x + 26) + ',' + (y + 12) + ' l4,-6 4,6" stroke="#C6CEDA" stroke-width="2" fill="none"/>' +
+      '<rect x="' + (x + w - 22) + '" y="' + (y + 12) + '" width="10" height="' + (h - 24) + '" rx="1.5" fill="#8E9AA6" opacity=".8"/>';
+  }
+  function dumbbell(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<rect x="-12" y="-1.6" width="24" height="3.2" rx="1.6" fill="#8E9AA6"/>' +
+      '<rect x="-16" y="-5" width="5" height="10" rx="1.6" fill="#3C4A54"/>' +
+      '<rect x="11" y="-5" width="5" height="10" rx="1.6" fill="#3C4A54"/></g>';
+  }
+  function gymBench(p, x, baseY, s) {
+    return '<g transform="translate(' + x + ',' + baseY + ') scale(' + s + ')">' +
+      '<rect x="-26" y="-22" width="52" height="6" rx="3" fill="#3C4A54"/>' +
+      '<rect x="-26" y="-22" width="52" height="2" rx="1" fill="#fff" opacity=".15"/>' +
+      '<path d="M-20,-16 v16" stroke="#5E6A74" stroke-width="3"/><path d="M20,-16 v16" stroke="#5E6A74" stroke-width="3"/>' +
+      '<path d="M-20,-16 h40" stroke="#5E6A74" stroke-width="2" opacity=".7"/></g>';
+  }
+  function treadmill(p, x, baseY, s) {
+    return '<g transform="translate(' + x + ',' + baseY + ') scale(' + s + ')">' +
+      '<path d="M-26,-8 h44 l6,-26" stroke="#5E6A74" stroke-width="4" fill="none"/>' +
+      '<rect x="-28" y="-10" width="46" height="5" rx="2.5" fill="#3C4A54"/>' +
+      '<rect x="18" y="-38" width="12" height="10" rx="2" fill="#222A38"/>' +
+      '<g stroke="#8E9AA6" stroke-width="1" opacity=".6"><path d="M-24,-6 h38"/><path d="M-22,-4 h34"/></g></g>';
+  }
+  function mirrorWall(p, x, y, w, h) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#B7D3DE"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="#fff" opacity=".22"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="none" stroke="#8E9AA6" stroke-width="2.4"/>' +
+      '<path d="M' + n(x + w * 0.12) + ',' + n(y + h * 0.85) + ' L' + n(x + w * 0.42) + ',' + n(y + h * 0.12) + '" stroke="#fff" stroke-width="4" opacity=".45"/>' +
+      '<path d="M' + n(x + w * 0.52) + ',' + n(y + h * 0.9) + ' L' + n(x + w * 0.7) + ',' + n(y + h * 0.45) + '" stroke="#fff" stroke-width="2.4" opacity=".3"/>';
+  }
+  function shelves(p, x, y, w, h, r) {
+    var cols = ['#D8603A', '#E8A24C', '#5E8FA0', '#7FA36B', '#B47FA8'], out = '', i, j, bw;
+    out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#8A6440" opacity=".18"/>';
+    for (j = 0; j < 3; j++) {
+      out += '<rect x="' + x + '" y="' + (y + (j + 1) * (h / 3) - 3) + '" width="' + w + '" height="3" rx="1.5" fill="#8A6440"/>';
+      for (i = 0; i < 6; i++) {
+        bw = 8 + ((i + j) % 3) * 2;
+        out += '<rect x="' + n(x + 5 + i * (w - 10) / 6) + '" y="' + n(y + (j + 1) * (h / 3) - 3 - (12 + ((i + j) % 2) * 4)) + '" width="' + bw + '" height="' + (12 + ((i + j) % 2) * 4) + '" rx="1" fill="' + cols[(i + j + (r ? 1 : 0)) % 5] + '"/>';
+      }
+    }
+    return out;
+  }
+  function crate(p, x, baseY, s, r) {
+    var out = '<g transform="translate(' + x + ',' + baseY + ') scale(' + s + ')">' +
+      '<rect x="-14" y="-12" width="28" height="12" rx="1.5" fill="#B08050"/>' +
+      '<g stroke="#8A6440" stroke-width="1.4"><path d="M-14,-8 h28"/><path d="M-14,-4 h28"/></g>';
+    var i, cols = ['#D8603A', '#E8A24C', '#7FA36B', '#B47FA8'];
+    for (i = 0; i < 4; i++) out += '<circle cx="' + (-9 + i * 6) + '" cy="-14" r="4" fill="' + cols[i % 4] + '"/>';
+    return out + '</g>';
+  }
+  function stall(p, x, baseY, w, r) {
+    var out = '<rect x="' + x + '" y="' + (baseY - 34) + '" width="' + w + '" height="4" rx="2" fill="#8A6440"/>';
+    out += '<rect x="' + (x + 3) + '" y="' + (baseY - 30) + '" width="4" height="30" fill="#8A6440"/>' +
+      '<rect x="' + (x + w - 7) + '" y="' + (baseY - 30) + '" width="4" height="30" fill="#8A6440"/>';
+    out += '<path d="M' + (x - 6) + ',' + (baseY - 46) + ' h' + (w + 12) + ' l-4,12 h-' + (w + 4) + ' z" fill="#D8603A"/>' +
+      '<path d="M' + (x - 6) + ',' + (baseY - 46) + ' h' + (w + 12) + ' l-2,5 h-' + (w + 8) + ' z" fill="#fff" opacity=".25"/>';
+    out += crate(p, x + w * 0.28, baseY - 30, 0.9, r) + crate(p, x + w * 0.7, baseY - 30, 0.8, r);
+    return out;
+  }
+  function tray(p, x, y, s) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<ellipse cx="0" cy="0" rx="14" ry="3.4" fill="#C6CEDA"/>' +
+      '<ellipse cx="0" cy="-1" rx="14" ry="3.2" fill="#E8EDF1"/>' +
+      '<circle cx="-5" cy="-4" r="3.4" fill="#FBF3E6"/><rect x="2" y="-8" width="4" height="7" rx="1" fill="#CFE3EE"/></g>';
+  }
+
+  /* ================= street scenes ================= */
+  function scCafe(p, r, v, L) {
+    var out = room(p, r);
+    out += glow(140, 56, 78, p.warm, .85);
+    out += menuBoard(p, 200, 24, 132, 60);
+    out += pendant(p, 156, 18, 1);
+    out += figure(p, 300, 150, 1, 'man', 'stand', '#5E8FA0');
+    out += counter(p, 52, 150, 240, 34);
+    out += machine(p, 122, 144, 1.1) + cup(p, 204, 144, 1.1, 1);
+    out += stool(p, 160, 196, 1.1);
+    out += figure(p, 74, 196, 1.05, 'man', 'stand', '#8A6440');
+    return out;
+  }
+  function scTaxi(p, r, v, L) {
+    var out = sky(p) + (p.stars ? starField(p, r, 8) + moonDisc(p, 300, 26, 10) : sunDisc(p, 296, 26, 12)) + cloud(p, 110, 30, .8, .8, p.cloud1);
+    out += facade(p, 0, 34, 96, 92, 2, 3, p.stars ? '#2E3A50' : '#B7A896') + facade(p, 268, 26, 92, 100, 2, 3, p.stars ? '#28344A' : '#C2B3A0');
+    out += '<rect x="0" y="126" width="360" height="10" fill="#B7C2CC"/>';
+    out += '<rect x="0" y="136" width="360" height="64" fill="#7E8A94"/>';
+    out += '<rect x="0" y="136" width="360" height="5" fill="#67737D"/>';
+    out += crosswalk(p, 158);
+    out += '<rect x="0" y="196" width="360" height="4" fill="#5E6A74" opacity=".6"/>';
+    out += trafficLight(p, 42, 136, 1) + lamp(p, 330, 136, 1.1, p.stars ? 1 : 0);
+    out += car(p, 190 + v * 20, 176, 1.15, '#E8A24C');
+    out += '<rect x="' + (170 + v * 20) + '" y="136" width="26" height="7" rx="2" fill="#FBF3E6"/>' +
+      '<rect x="' + (174 + v * 20) + '" y="138" width="18" height="3" rx="1.5" fill="' + p.ink + '"/>';
+    out += figure(p, 78, 196, 1.05, 'man', 'wave', '#4E7A8C');
+    return out;
+  }
+  function scLandlordDoor(p, r, v, L) {
+    var out = room(p, r);
+    out += glow(180, 54, 64, p.warm, .8);
+    out += '<rect x="18" y="30" width="88" height="' + (HZ - 28) + '" fill="' + p.wall2 + '" opacity=".5"/>' +
+      '<rect x="248" y="30" width="94" height="' + (HZ - 28) + '" fill="' + p.wall2 + '" opacity=".5"/>';
+    out += doorShape(p, 34, 122, 54, 84, 1) + doorShape(p, 262, 122, 54, 84, 0);
+    out += '<rect x="270" y="66" width="30" height="9" rx="2" fill="#FBF3E6" opacity=".85"/>' +
+      '<rect x="52" y="72" width="22" height="7" rx="2" fill="#FBF3E6" opacity=".7"/>';
+    out += '<ellipse cx="61" cy="128" rx="26" ry="4" fill="#B08F6A" opacity=".85"/>' +
+      '<ellipse cx="289" cy="128" rx="26" ry="4" fill="#B08F6A" opacity=".85"/>';
+    out += pendant(p, 180, 12, 1.05);
+    out += '<path d="M180,86 v14" stroke="' + p.ink + '" stroke-width="2" opacity=".6"/>' +
+      '<path d="M172,100 h16 l-3,7 h-10 z" fill="' + p.warm + '"/>' +
+      '<circle cx="180" cy="104" r="16" fill="' + p.warm + '" opacity=".12"/>';
+    out += figure(p, 150, 190, 1.08, 'man', 'stand', '#5E8FA0');
+    out += papers(p, 166, 158, .95);
+    out += figure(p, 208, 190, 1.08, 'man', 'wave', '#8A6440');
+    out += '<rect x="170" y="' + (HZ + 8) + '" width="160" height="4" rx="2" fill="#20140C" opacity=".1"/>';
+    return out;
+  }
+  function scInterview(p, r, v, L) {
+    var out = room(p, r);
+    out += windowView(p, 214, 24, 120, 76, sunDisc(p, 306, 46, 8) + '<path d="M214,84 h120 v16 h-120 z" fill="' + p.mid + '" opacity=".4"/>');
+    out += pendant(p, 120, 18, .9);
+    out += figure(p, 226, 152, 1.05, 'man', 'stand', '#3E4A63');
+    out += table(p, 78, 142, 196, 11);
+    out += papers(p, 132, 142, 1.1) + cup(p, 196, 142, .95, 0);
+    out += figure(p, 46, 196, 1.05, 'man', 'stand', '#8A6440');
+    out += chair(p, 292, 196, 1.1, '#7C6A96');
+    return out;
+  }
+  function scBoardroom(p, r, v, L) {
+    var out = room(p, r);
+    out += whiteboard(p, 214, 26, 132, 66);
+    out += pendant(p, 120, 16, .9) + pendant(p, 224, 16, .9);
+    out += figure(p, 304, 152, 1, 'man', 'wave', '#3E4A63');
+    out += table(p, 66, 142, 232, 11);
+    out += cup(p, 120, 142, .9, 1);
+    out += chair(p, 104, 194, 1.05, '#5E8FA0') + chair(p, 182, 194, 1.05, '#7C6A96');
+    out += figure(p, 250, 196, 1, 'man', 'stand', '#4E7A8C');
+    return out;
+  }
+  function scSportsCafe(p, r, v, L) {
+    var out = room(p, r);
+    out += glow(150, 62, 96, p.warm, .9);
+    out += tv(p, 74, 22, 136, 78);
+    out += '<rect x="66" y="100" width="152" height="4" rx="2" fill="' + p.ink + '" opacity=".35"/>';
+    out += pendant(p, 268, 20, .9);
+    out += '<rect x="236" y="34" width="104" height="56" rx="3" fill="' + p.wall2 + '" opacity=".7"/>' +
+      '<rect x="242" y="40" width="92" height="44" rx="2" fill="' + (p.stars ? p.warm : '#CFE3EE') + '" opacity=".35"/>';
+    out += table(p, 196, 140, 130, 10) + cup(p, 232, 140, 1.15, 1) + cup(p, 266, 140, 1.1, 0);
+    out += chair(p, 214, 194, 1.1, '#5E8FA0') + chair(p, 300, 194, 1.1, '#8A6440');
+    out += figure(p, 108, 194, 1.1, 'man', 'wave', '#D8603A');
+    return out;
+  }
+  function scPharmacy(p, r, v, L) {
+    var out = room(p, r);
+    out += glow(160, 46, 44, '#7FA36B', 1);
+    out += shelves(p, 12, 34, 116, 82, r);
+    out += '<rect x="152" y="42" width="34" height="10" rx="2" fill="#4E8A55"/>' +
+      '<rect x="164" y="30" width="10" height="34" rx="2" fill="#4E8A55"/>' +
+      '<rect x="152" y="42" width="34" height="10" rx="2" fill="#fff" opacity=".18"/>';
+    out += figure(p, 300, 150, 1, 'man', 'stand', '#EDEFEA');
+    out += counter(p, 188, 150, 148, 34);
+    out += '<rect x="212" y="140" width="20" height="12" rx="1.5" fill="#FBF3E6"/>' +
+      '<rect x="240" y="142" width="14" height="10" rx="1.5" fill="#CFE3EE"/>' +
+      '<rect x="262" y="140" width="18" height="12" rx="1.5" fill="#E8A24C" opacity=".85"/>';
+    out += figure(p, 112, 194, 1.05, 'man', 'stand', '#5E8FA0');
+    return out;
+  }
+  function scRestaurant(p, r, v, L) {
+    var out = room(p, r);
+    out += windowView(p, 232, 24, 112, 74, facade(p, 232, 24, 112, 74, 1, 2, p.stars ? '#2E3A50' : '#C6B7A4'));
+    out += pendant(p, 96, 18, .95);
+    out += table(p, 36, 138, 118, 10) + plate(p, 70, 137, 1.1) + cup(p, 108, 138, 1, 0) +
+      chair(p, 52, 192, 1.1, '#8A6440') + chair(p, 122, 192, 1.1, '#8A6440');
+    out += table(p, 196, 156, 100, 9) + plate(p, 226, 155, .9);
+    out += figure(p, 172, 192, 1.05, 'man', 'stand', '#3E4A63');
+    return out;
+  }
+  function scAirport(p, r, v, L) {
+    var out = '<rect width="360" height="200" fill="url(#wl' + ID + ')"/>';
+    out += '<rect x="0" y="0" width="360" height="' + HZ + '" fill="#fff" opacity=".05"/>';
+    out += windowView(p, 22, 18, 196, 86, sunDisc(p, 176, 44, 9) + plane(p, 104, 62, .85) + cloud(p, 60, 38, .5, .8));
+    out += boardRows(p, 236, 22, 112, 46, 3);
+    out += '<rect x="0" y="' + HZ + '" width="360" height="' + (200 - HZ) + '" fill="#B7C2CC"/>' +
+      '<rect x="0" y="' + HZ + '" width="360" height="5" fill="#fff" opacity=".4"/>' +
+      '<g stroke="#8E9AA6" stroke-width="2" opacity=".5"><path d="M0,' + (HZ + 30) + ' H360"/><path d="M0,' + (HZ + 56) + ' H360"/></g>';
+    out += chair(p, 60, 168, 1.05, '#5E8FA0') + chair(p, 112, 168, 1.05, '#5E8FA0');
+    out += figure(p, 250, 196, 1.05, 'man', 'stand', '#3E4A63') + suitcase(p, 282, 196, 1.1, '#5E8FA0');
+    out += glow(250, 40, 60, p.warm, .5);
+    return out;
+  }
+  function scGarage(p, r, v, L) {
+    var out = room(p, r);
+    out += toolboard(p, 18, 28, 96, 58);
+    out += tire(p, 38, 196, 13) + tire(p, 68, 196, 13) + tire(p, 53, 172, 13);
+    out += '<rect x="112" y="150" width="196" height="7" rx="3" fill="#5E6A74"/>' +
+      '<rect x="122" y="157" width="10" height="37" fill="#4E5A66"/><rect x="288" y="157" width="10" height="37" fill="#4E5A66"/>';
+    out += car(p, 206, 148, 1.12, '#5E8FA0');
+    out += glow(322, 52, 46, p.warm, .8) + lamp(p, 336, 194, 1.2, 1);
+    out += figure(p, 108, 194, 1.05, 'man', 'wave', '#3E4A63');
+    out += '<rect x="92" y="166" width="3.6" height="20" rx="1.6" fill="#C6CEDA" transform="rotate(18 94 176)"/>' +
+      '<circle cx="92" cy="166" r="4" fill="none" stroke="#C6CEDA" stroke-width="2.2"/>';
+    out += '<ellipse cx="200" cy="196" rx="34" ry="5" fill="#20140C" opacity=".1"/>';
+    return out;
+  }
+  function scMarket(p, r, v, L) {
+    var out = sky(p) + (p.stars ? starField(p, r, 7) + moonDisc(p, 300, 26, 10) : sunDisc(p, 300, 26, 12)) + cloud(p, 110, 28, .8, .8);
+    out += hills(p, 108) + ground(p, 118);
+    out += grassTufts(p, 150, 6, r);
+    out += stall(p, 14, 152, 108, r) + stall(p, 160, 158, 100, r);
+    out += figure(p, 66, 190, 1.05, 'man', 'stand', '#5E8FA0');
+    out += figure(p, 214, 194, 1.05, 'man', 'walk', '#8A6440');
+    return out;
+  }
+  function scGym(p, r, v, L) {
+    var out = room(p, r);
+    out += glow(300, 40, 54, p.warm, .6);
+    out += mirrorWall(p, 10, 22, 122, 88);
+    out += '<rect x="18" y="146" width="94" height="5" rx="2" fill="#5E6A74"/>' +
+      '<rect x="22" y="151" width="4" height="43" fill="#4E5A66"/><rect x="104" y="151" width="4" height="43" fill="#4E5A66"/>';
+    out += dumbbell(p, 34, 141, 1.5) + dumbbell(p, 66, 141, 1.5) + dumbbell(p, 98, 141, 1.5);
+    out += '<rect x="20" y="176" width="90" height="3" rx="1.5" fill="#8E9AA6"/>' +
+      '<circle cx="26" cy="177" r="7" fill="#3C4A54"/><circle cx="104" cy="177" r="7" fill="#3C4A54"/>';
+    out += gymBench(p, 190, 192, 1.25) + dumbbell(p, 190, 164, 1.1);
+    out += treadmill(p, 306, 194, 1.1);
+    out += figure(p, 146, 192, 1.12, 'man', 'wave', '#3E4A63');
+    return out;
+  }
+
+  /* ================= registry + named access ================= */
+  var STREET_SCENES = [
+    { id: 'cafe', build: scCafe, defLight: 'sunset' },
+    { id: 'taxi', build: scTaxi, defLight: 'noon' },
+    { id: 'landlordDoor', build: scLandlordDoor, defLight: 'noon' },
+    { id: 'interview', build: scInterview, defLight: 'noon' },
+    { id: 'boardroom', build: scBoardroom, defLight: 'noon' },
+    { id: 'sportsCafe', build: scSportsCafe, defLight: 'night' },
+    { id: 'pharmacy', build: scPharmacy, defLight: 'noon' },
+    { id: 'restaurant', build: scRestaurant, defLight: 'sunset' },
+    { id: 'airport', build: scAirport, defLight: 'morning' },
+    { id: 'garage', build: scGarage, defLight: 'noon' },
+    { id: 'market', build: scMarket, defLight: 'morning' },
+    { id: 'gym', build: scGym, defLight: 'noon' }
+  ];
+  var ALIAS = {
+    cafe: 'cafe', coffee: 'cafe', kiosk: 'cafe', barista: 'cafe', espresso: 'cafe', cake: 'cafe', shopfront: 'cafe',
+    taxi: 'taxi', cab: 'taxi', bus: 'busStreet', lastbus: 'busStreet', station: 'trainStation', metro: 'trainStation', train: 'trainStation',
+    landlord: 'landlordDoor', door: 'landlordDoor', keys: 'doorHome', delivery: 'landlordDoor', hotel: 'landlordDoor',
+    interview: 'interview', office: 'interview', raise: 'interview', bank: 'interview', doctor: 'pharmacy',
+    meeting: 'boardroom', boardroom: 'boardroom', decision: 'boardroom', classroom: 'boardroom',
+    football: 'sportsCafe', match: 'sportsCafe', tv: 'sportsCafe', sports: 'sportsCafe', seat: 'sportsCafe',
+    pharmacy: 'pharmacy', chemist: 'pharmacy', medicine: 'pharmacy',
+    restaurant: 'restaurant', diner: 'restaurant', complaint: 'restaurant',
+    airport: 'airport', flight: 'airport', plane: 'airport',
+    garage: 'garage', mechanic: 'garage', workshop: 'garage',
+    market: 'market', souk: 'market',
+    gym: 'gym', fitness: 'gym', workout: 'gym',
+    window: 'windowRoom', garden: 'gardenTree', bookshop: 'libraryBooks', phonetable: 'tableCup', wallet: 'shopCorner', sim: 'tableCup'
+  };
+  function findScene(id) {
+    var i;
+    for (i = 0; i < STREET_SCENES.length; i++) if (STREET_SCENES[i].id === id) return STREET_SCENES[i];
+    for (i = 0; i < SCENES.length; i++) if (SCENES[i].id === id) return SCENES[i];
+    return null;
+  }
+  render.named = function (key, seed, light) {
+    var id = ALIAS[String(key == null ? '' : key).toLowerCase()] || String(key == null ? '' : key);
+    var sc = findScene(id);
+    if (!sc) return render(null, 0, '');
+    var s = hashStr('n|' + id + '|' + (seed == null ? 0 : seed));
+    var L = (light && LIGHT[light]) ? light : (sc.defLight || 'noon');
+    var p = LIGHT[L];
+    ID = s.toString(36);
+    var body;
+    try { body = sc.build(p, RNG(s), s % 3, L); }
+    catch (e) { body = sky(p) + ground(p, HZ); }
+    return svgWrap(p, body);
+  };
+  render.keys = function () {
+    var a = [], i;
+    for (i = 0; i < STREET_SCENES.length; i++) a.push(STREET_SCENES[i].id);
+    return a;
   };
 
   return render;
