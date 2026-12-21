@@ -127,13 +127,13 @@ function renderLib(){
     html+='<button class="card story" onclick="openStory(\''+s.id+'\')">'+
       '<div class="cover">'+ART[s.art]+
         '<div class="chip">'+s.level+'</div>'+
-        (s.source?'<div class="srcchip">'+(s.source.audio?'🔊 ':'')+'VOA · ملك عام</div>':'')+
+        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+'VOA · ملك عام</div>':'')+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
         '<h3>'+s.title+'</h3>'+
         '<div class="sub">'+s.titleAr+'</div>'+
-        '<div class="meta"><span>⏱ '+s.minutes+' دقيقة</span><span>📖 '+tot+' فصول</span><span>💬 '+words+' جملة</span></div>'+
+        '<div class="meta"><span>⏱ '+s.minutes+' دقيقة</span><span><i class=ic-book></i> '+tot+' فصول</span><span><i class=ic-chat></i> '+words+' جملة</span></div>'+
         '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
       '</div></button>';
   });
@@ -208,18 +208,18 @@ function listenFirst(au,st,btn){
     try{ au.pause(); }catch(e){}
     au.currentTime=0;
     au.play().catch(function(){});
-    if(btn) btn.textContent="🎧 بسمّعك… ١٠ ثواني";
+    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… ١٠ ثواني";
     LF.timer=setTimeout(function(){
       try{ au.pause(); }catch(e){}
-      if(btn) btn.textContent="🎧 اسمع الأول · أول ١٠ ثواني";
+      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني";
       LF.timer=null;
     },10000);
     return;
   }
   // مفيش صوت أصلي: نسمّع أول جملتين بالـTTS
   var ch=st.chapters[R.ch], txt=ch.sentences.slice(0,2).map(function(s){return s.en;}).join(" ");
-  if(btn) btn.textContent="🎧 بسمّعك…";
-  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="🎧 اسمع الأول · أول ١٠ ثواني"; });
+  if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك…";
+  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني"; });
 }
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
@@ -230,7 +230,7 @@ function renderChapter(){
   var ab=document.getElementById("rAudio");
   if(ab){
     if(st.source&&st.source.audio){
-      ab.innerHTML='<div class="audwrap"><div class="audttl">🔊 صوت القصة الأصلي · VOA</div>'+
+      ab.innerHTML='<div class="audwrap"><div class="audttl"><i class=ic-spk></i> صوت القصة الأصلي · VOA</div>'+
         '<audio id="rAudioEl" controls preload="metadata" src="'+st.source.audio+'"></audio>'+
         '<div class="audsync" id="rSync">شغّل الصوت، والكلمة اللي بتتقال بتتظلل لوحدها</div>'+
         '<div class="audcred">'+st.source.name+' · '+st.source.license+'</div></div>';
@@ -239,12 +239,12 @@ function renderChapter(){
         au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
         au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
       }
-      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst">🎧 اسمع الأول · أول ١٠ ثواني</button>';
+      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني</button>';
       var lb=document.getElementById("listenFirst");
       if(lb) lb.onclick=function(){ listenFirst(au,st,lb); };
     } else {
-      ab.innerHTML='<div class="audwrap"><div class="audttl">🎧 اسمع الأول</div>'+
-        '<button class="listenb" id="listenFirst">🎧 اسمع الأول · أول جملتين</button>'+
+      ab.innerHTML='<div class="audwrap"><div class="audttl"><i class=ic-hp></i> اسمع الأول</div>'+
+        '<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول جملتين</button>'+
         '<div class="audsync">اسمع قبل ما تقرا، وبعدها اقرا وإنت فاهم.</div></div>';
       var lb2=document.getElementById("listenFirst");
       if(lb2) lb2.onclick=function(){ listenFirst(null,st,lb2); };
@@ -351,7 +351,7 @@ function onChapterFinished(){
   } else {
     S.read[st.id]=true; S.pos[st.id]=st.chapters.length; save();
     renderHome();
-    toast("خلصت القصة 🎉");
+    toast("خلصت القصة <i class=ic-conf></i>");
     setTimeout(function(){openWords(st.id);},700);
   }
 }
