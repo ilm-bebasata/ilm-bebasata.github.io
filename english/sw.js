@@ -1,6 +1,6 @@
-var CACHE='hakayat-v38';
-var SHELL=['./','./index.html','./grammar.js','./stories-a1-new.js','./stories-a2b1-new.js','./stories-diary.js','./celebrate.js','./ambience.js','./chapter-art.js','./app.v7.css','./stories.js','./vocab.js','./art.js','./app.v5.js','./extra.js','./progress.js','./stories-b2.js','./practice.js','./practice.css','./auth.js','./chat.css','./manifest.webmanifest','./icon.svg','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./adam-ok.svg','./adam-happy.svg'];
-var NET=['index.html','app.v7.css','app.v5.js','stories.js','stories-b2.js','vocab.js','art.js','practice.js','practice.css','auth.js','chat.css','manifest.webmanifest'];
+var CACHE='hakayat-v43';
+var SHELL=['./','./index.html','./grammar.js','./stories-a1-new.js','./stories-a2b1-new.js','./stories-diary.js','./stories-a1-core.js','./celebrate.js','./dashboard.js','./knowlearn.js','./srs.js','./ambience.js','./chapter-art.js','./app.v7.css','./stories.js','./vocab.js','./art.js','./app.v5.js','./extra.js','./progress.js','./stories-b2.js','./practice.js','./practice.css','./auth.js','./streakfreeze.js','./platform.js','./chat.css','./manifest.webmanifest','./icon.svg','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./adam-ok.svg','./adam-happy.svg'];
+var NET=['index.html','app.v7.css','app.v5.js','stories.js','stories-b2.js','vocab.js','art.js','practice.js','practice.css','auth.js','streakfreeze.js','platform.js','chat.css','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
@@ -34,5 +34,31 @@ self.addEventListener('fetch',function(e){
       if(e.request.mode==='navigate') return caches.match('./index.html');
       return Response.error();
     });
+  }));
+});
+
+/* ---- حكايات: تذكير الستريك (streakfreeze.js) ---- */
+self.addEventListener('message', function (e) {
+  var d = e.data || {};
+  if (d.type !== 'hk-reminder') return;
+  e.waitUntil(self.registration.showNotification(d.title || 'حكايات', {
+    body: d.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: 'hk-reminder',
+    renotify: false,
+    data: { url: './index.html' }
+  }));
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf('/english/') >= 0) { return list[i].focus(); }
+    }
+    return self.clients.openWindow('./index.html');
   }));
 });
