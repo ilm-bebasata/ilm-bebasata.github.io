@@ -28,7 +28,7 @@
   position: fixed;
   inset-inline-end: 14px;
   bottom: 96px;
-  z-index: 70;
+  z-index: 310;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -52,7 +52,7 @@
 #hkOverlay {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 400;
   background: rgba(13, 23, 64, .55);
   backdrop-filter: blur(2px);
   display: flex;
@@ -408,7 +408,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   margin: 0 auto;
   width: max-content;
   max-width: 84vw;
-  z-index: 120;
+  z-index: 420;
   background: #1b2145;
   color: #fff;
   font-size: 12.5px;
