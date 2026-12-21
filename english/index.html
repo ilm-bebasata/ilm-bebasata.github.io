@@ -479,6 +479,24 @@ body.light{--bg:#FFFFFF;--surface:#FFFFFF;--ink2:#3C3C3C;--navy:#3C3C3C}
 .pnode{margin-bottom:26px!important;overflow:visible!important}
 .pnode.cur .pn-lab{color:#EAF3F8!important}
 .pnode.locked .pn-lab{color:#7E8C93!important}
+/* v9: kill inherited light-theme ink on dark */
+body{background:#131F24!important;color:#F1F7FB!important}
+.ubar-t{color:#E6F0F5!important}
+.celmsg{color:#9BB0BA!important}
+.mascotbubble{background:#202F36!important;border-color:#37464F!important;color:#E6F0F5!important}
+#hkToast{background:#202F36!important;color:#F1F7FB!important;border:1px solid #37464F!important}
+.gnote,.gnote *,.wordar,.war,.tr,.trans{color:#C9D8E0!important}
+.gnote{background:#1B2A31!important;border-color:#37464F!important}
+/* v9b: grammar cards + Arabic translations readable on dark */
+.card.gram{background:#1B2A31!important;border-color:#37464F!important}
+.card.gram .gt{color:#F1F7FB!important}
+.card.gram .gb{color:#C9D8E0!important;font-size:14.5px!important;line-height:1.9!important}
+.card.gram .ar{color:#C9D8E0!important}
+.card.rowcard .ar,.vrow .ar{color:#C9D8E0!important;font-size:14px!important}
+.card.rowcard .en,.vrow .en{color:#FFFFFF!important}
+/* v9c: --navy becomes near-white in dark -> white-on-white buttons */
+.checkbtn{background:#58CC02!important;color:#0B1A10!important;box-shadow:0 4px 0 #58A700!important}
+.chapnav button.primary,.ctl button.on,.lvchip.on,.wod .go{background:#58CC02!important;color:#0B1A10!important;border-color:#58A700!important}
 
 </style>
 </head>
@@ -729,5 +747,26 @@ body.light{--bg:#FFFFFF;--surface:#FFFFFF;--ink2:#3C3C3C;--navy:#3C3C3C}
 <script src="progress.js?v=11"></script>
 <script src="lesson.js?v=11"></script>
 <script src="extra.js?v=11"></script>
+<script>
+(function(){
+  function wrap(el){
+    if(!el||el.nodeType!==1) return;
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n, list=[];
+    while(n=w.nextNode()){ if(/[A-Za-z]/.test(n.nodeValue)) list.push(n); }
+    list.forEach(function(node){
+      var t=node.nodeValue, re=/[()\[\]]?[A-Za-z][\x20-\x7E]*/g, frag=document.createDocumentFragment(), last=0, m;
+      while((m=re.exec(t))){
+        if(m.index>last) frag.appendChild(document.createTextNode(t.slice(last,m.index)));
+        var b=document.createElement('bdi'); b.setAttribute('dir','ltr'); b.textContent=m[0]; frag.appendChild(b);
+        last=m.index+m[0].length;
+      }
+      if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      node.parentNode.replaceChild(frag,node);
+    });
+  }
+  function run(){ document.querySelectorAll('.card.gram .gb,.card.gram .ar,.vrow .ar,.rowcard .ar').forEach(wrap); }
+  setTimeout(run,900); setInterval(run,1500);
+})();
+</script>
 </body>
 </html>
