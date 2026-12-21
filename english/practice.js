@@ -435,7 +435,7 @@
     var pct = Math.round((PL.i / PLQ.length) * 100);
     var h = '<div class="hkp-bar"><i style="width:' + pct + '%"></i></div>';
     h += '<div class="hkp-meta"><span>سؤال <b>' + (PL.i + 1) + "</b> من " + PLQ.length + '</span><span class="hkp-chip">' + esc(it.lv) + "</span></div>";
-    h += '<div class="hkp-q">' + esc(it.q) + "</div>";
+    h += '<div class="hkp-q">' + lat(it.q) + "</div>";
     h += '<div class="hkp-qsub">اختار الإجابة الصح</div>';
     it.o.forEach(function (o, i) {
       var txt = /[\u0600-\u06FF]/.test(o) ? esc(o) : lat(o);
