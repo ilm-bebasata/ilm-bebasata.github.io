@@ -260,7 +260,7 @@
 
   /* ---------- الستايل ---------- */
   var CSS = [
-    "#gcFab{position:fixed;z-index:310;inset-inline-start:14px;bottom:96px;display:inline-flex;align-items:center;gap:7px;",
+    "#gcFab{position:fixed;z-index:310;inset-inline-start:14px;bottom:calc(80px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;",
     "padding:11px 14px;border:1px solid rgba(255,157,85,.35);border-radius:999px;",
     "background-color:#f4701f;background-image:linear-gradient(160deg,#ff9d55,#f4701f);color:#20140a;font:inherit;font-weight:800;font-size:13px;",
     "font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;box-shadow:0 10px 24px rgba(244,112,31,.35);cursor:pointer;",
@@ -376,6 +376,21 @@
     fab.addEventListener("click", function () { open(); });
     document.body.appendChild(fab);
     U.fab = fab;
+
+    /* الزرار العايم كان بيغطي كروت المكتبة وزراير التنقل في القارئ.
+       نخفيه في الشاشات اللي مفيهاش ناف بار، ونرجّعه في الباقي. */
+    (function () {
+      var HIDE = { "s-read": 1, "s-lib": 1, "s-intro": 1, "s-ex": 1, "s-quiz": 1, "s-words": 1, "s-celebrate": 1, "s-result": 1 };
+      function sync() {
+        var cur = (typeof window.current === "string") ? window.current : "";
+        var hide = !!HIDE[cur] || document.documentElement.classList.contains("hk-lock");
+        var want = hide ? "none" : "inline-flex";
+        if (fab.style.display !== want) { fab.style.display = want; }
+      }
+      setInterval(sync, 400);
+      document.addEventListener("click", function () { setTimeout(sync, 120); }, true);
+      sync();
+    })();
 
     var wrap = document.createElement("div");
     wrap.id = "gcWrap";
