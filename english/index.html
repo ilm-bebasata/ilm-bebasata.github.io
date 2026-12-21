@@ -1644,27 +1644,8 @@ body.hk-en .aboutp{text-align:left}
 <link rel="stylesheet" href="practice.css?v=1">
 <script src="practice.js?v=1"></script>
 <script src="auth.js"></script>
-<script>
-(function(){
-  function wrap(el){
-    if(!el||el.nodeType!==1) return;
-    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null), n, list=[];
-    while(n=w.nextNode()){ if(/[A-Za-z]/.test(n.nodeValue)) list.push(n); }
-    list.forEach(function(node){
-      var t=node.nodeValue, re=/[()\[\]]?[A-Za-z][\x20-\x7E]*/g, frag=document.createDocumentFragment(), last=0, m;
-      while((m=re.exec(t))){
-        if(m.index>last) frag.appendChild(document.createTextNode(t.slice(last,m.index)));
-        var b=document.createElement('bdi'); b.setAttribute('dir','ltr'); b.textContent=m[0]; frag.appendChild(b);
-        last=m.index+m[0].length;
-      }
-      if(last<t.length) frag.appendChild(document.createTextNode(t.slice(last)));
-      node.parentNode.replaceChild(frag,node);
-    });
-  }
-  function run(){ document.querySelectorAll('.card.gram .gb,.card.gram .ar,.vrow .ar,.rowcard .ar').forEach(wrap); }
-  setTimeout(run,900); setInterval(run,1500);
-})();
-</script>
+<script src="groupchat.js?v=1"></script>
+<script src="bidi.js"></script>
 <script>
 (function(){
   var KEY='hk_cardbg_v1', LAST='hk_last_level';
@@ -2126,7 +2107,12 @@ body.hk-en .aboutp{text-align:left}
 <script src="platform.js?v=1"></script>
 <script src="leveltest.js?v=1" defer></script>
 <script src="streakfreeze.js?v=1" defer></script>
+<script src="cleanup.js"></script>
 <script src="reading.js?v=1"></script>
 <script src="explain.js?v=1"></script>
+<script src="talker.js?v=1"></script>
+<!-- azkar -->
+<script src="azkar.js?v=1" defer></script>
+<script src="listenbook.js?v=1"></script>
 </body>
 </html>
