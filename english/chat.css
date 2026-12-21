@@ -1,0 +1,423 @@
+/* ============================================================
+   حكايات — ستايل الدخول وغرف الشات
+   ملف مستقل: english/chat.css
+   نفس نظام التطبيق: كحلي #16265a + برتقالي #ff8a3c + كريمي #fdf8f1
+   كل الكلاسات مبدوءة بـ hk عشان ماتتعارضش مع ستايل التطبيق.
+   ============================================================ */
+#hkFab,
+#hkOverlay,
+#hkToast { font-family: "Cairo", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif; }
+
+:root {
+  --hk-navy: #16265a;
+  --hk-navy2: #0d1740;
+  --hk-org: #ff8a3c;
+  --hk-org2: #f4701f;
+  --hk-cream: #fdf8f1;
+  --hk-ink: #1b2145;
+  --hk-mut: #5c6590;
+  --hk-card: #ffffff;
+  --hk-line: #e7e1d4;
+  --hk-ok: #1f9d63;
+  --hk-bad: #c0392b;
+  --hk-shadow: 0 10px 30px rgba(22, 38, 90, .16);
+}
+
+/* ---------- الزرار العايم ---------- */
+#hkFab {
+  position: fixed;
+  inset-inline-end: 14px;
+  bottom: 96px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: linear-gradient(160deg, #1e3378, #0f1a45 75%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(22, 38, 90, .35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease;
+}
+#hkFab:active { transform: scale(.96); }
+#hkFab .hk-ic { font-size: 15px; line-height: 1; }
+#hkFab .hk-fab-txt { letter-spacing: .2px; }
+
+/* ---------- الطبقة واللوحة ---------- */
+#hkOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(13, 23, 64, .55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  animation: hkFade .16s ease;
+}
+#hkOverlay.hk-hide { display: none; }
+html.hk-lock, html.hk-lock body { overflow: hidden; }
+@keyframes hkFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes hkUp { from { transform: translateY(14px); opacity: .6 } to { transform: none; opacity: 1 } }
+
+#hkPanel {
+  width: 100%;
+  max-width: 540px;
+  height: 88vh;
+  max-height: 88vh;
+  background: var(--hk-cream);
+  color: var(--hk-ink);
+  border-radius: 24px 24px 0 0;
+  box-shadow: var(--hk-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: hkUp .2s ease;
+}
+@media (min-width: 640px) {
+  #hkOverlay { align-items: center; padding: 20px; }
+  #hkPanel { height: 78vh; border-radius: 24px; }
+}
+
+.hk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  background: linear-gradient(160deg, #1e3378, #0f1a45 72%);
+  color: #fff;
+  position: relative;
+  flex: 0 0 auto;
+}
+.hk-title { flex: 1; text-align: center; font-size: 15px; font-weight: 800; }
+.hk-x,
+.hk-acct {
+  width: 34px; height: 34px;
+  border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hk-x:active, .hk-acct:active { background: rgba(255, 255, 255, .26); }
+
+.hk-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- عناصر عامة ---------- */
+.hk-hero { text-align: center; padding: 10px 6px 2px; }
+.hk-hero-ic { font-size: 34px; line-height: 1; margin-bottom: 8px; }
+.hk-hero h3 { font-size: 17px; font-weight: 800; color: var(--hk-navy); margin-bottom: 6px; }
+.hk-hero p { font-size: 12.5px; color: var(--hk-mut); line-height: 1.65; }
+.hk-hero-sm { padding-top: 4px; }
+.hk-hero b { color: var(--hk-navy); word-break: break-all; }
+
+.hk-form { display: flex; flex-direction: column; gap: 8px; }
+.hk-lbl { font-size: 11.5px; font-weight: 700; color: var(--hk-navy); padding-inline-start: 4px; }
+
+.hk-input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--hk-line);
+  background: #fff;
+  color: var(--hk-ink);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.hk-input::placeholder { color: #9aa0bd; }
+.hk-input:focus { border-color: var(--hk-navy); box-shadow: 0 0 0 3px rgba(22, 38, 90, .1); }
+.hk-code { text-align: center; font-size: 22px; letter-spacing: 6px; font-weight: 800; }
+
+.hk-btn {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--hk-navy);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hk-btn:disabled { opacity: .65; }
+.hk-btn:active { transform: scale(.99); }
+.hk-btn.hk-ghost { background: #fff; color: var(--hk-navy); border: 1.5px solid var(--hk-line); }
+
+.hk-link {
+  background: none;
+  border: none;
+  color: var(--hk-navy);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px;
+  align-self: center;
+}
+
+.hk-note { font-size: 11px; color: var(--hk-mut); text-align: center; line-height: 1.7; padding: 2px 8px; }
+
+/* ---------- أزرار جوجل/فيسبوك ---------- */
+.hk-oauth-wrap { display: flex; flex-direction: column; gap: 8px; }
+.hk-oauth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid var(--hk-line);
+  color: var(--hk-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hk-oauth:active { background: #f7f4ee; }
+.hk-oauth-ic { display: grid; place-items: center; width: 20px; height: 20px; }
+.hk-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hk-mut);
+  font-size: 11px;
+  font-weight: 700;
+  margin: 2px 0;
+}
+.hk-or:before, .hk-or:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hk-line);
+}
+
+/* ---------- شرائح المستويات ---------- */
+.hk-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  flex: 0 0 auto;
+  scrollbar-width: none;
+}
+.hk-chips::-webkit-scrollbar { display: none; }
+.hk-chip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 56px;
+  padding: 7px 10px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1.5px solid var(--hk-line);
+  color: var(--hk-navy);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hk-chip small { font-size: 9px; font-weight: 700; color: var(--hk-mut); }
+.hk-chip.on {
+  background: var(--hk-navy);
+  border-color: var(--hk-navy);
+  color: #fff;
+}
+.hk-chip.on small { color: #c9d2f2; }
+
+/* ---------- الرسائل ---------- */
+.hk-msgs {
+  flex: 1 1 auto;
+  min-height: 140px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 2px 8px;
+}
+.hk-msg {
+  position: relative;
+  max-width: 84%;
+  align-self: flex-start;
+  background: #fff;
+  border: 1px solid var(--hk-line);
+  border-radius: 14px 14px 14px 4px;
+  padding: 8px 11px 9px;
+  box-shadow: 0 2px 6px rgba(22, 38, 90, .05);
+}
+.hk-msg.mine {
+  align-self: flex-end;
+  background: #eef2ff;
+  border-color: #d6ddf7;
+  border-radius: 14px 14px 4px 14px;
+}
+.hk-mhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  margin-bottom: 2px;
+}
+.hk-mhead b { color: var(--hk-navy); font-weight: 800; }
+.hk-mhead span { color: #9aa0bd; font-size: 10px; }
+.hk-mbody {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--hk-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.hk-rep {
+  display: block;
+  margin-top: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9aa0bd;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.hk-rep:active { color: var(--hk-bad); }
+
+.hk-empty {
+  margin: auto;
+  text-align: center;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hk-empty-ic { font-size: 30px; }
+.hk-empty b { font-size: 14px; color: var(--hk-navy); }
+.hk-empty span { font-size: 12px; color: var(--hk-mut); line-height: 1.7; }
+
+/* ---------- كتابة الرسالة ---------- */
+.hk-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 6px;
+}
+.hk-ta {
+  flex: 1;
+  resize: none;
+  min-height: 44px;
+  max-height: 110px;
+  padding: 11px 13px;
+  line-height: 1.5;
+}
+.hk-send {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: var(--hk-org);
+  color: var(--hk-navy2);
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hk-send:active { background: var(--hk-org2); }
+.hk-send.busy { opacity: .6; }
+.hk-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--hk-mut);
+  padding: 4px 4px 8px;
+  flex: 0 0 auto;
+}
+.hk-rule { margin-inline-start: auto; }
+
+/* ---------- حسابي ---------- */
+.hk-acct-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid var(--hk-line);
+  border-radius: 16px;
+  padding: 12px;
+}
+.hk-avatar {
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--hk-navy);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+.hk-acct-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hk-acct-info b { font-size: 14px; color: var(--hk-navy); }
+.hk-acct-info span { font-size: 11.5px; color: var(--hk-mut); word-break: break-all; }
+
+.hk-priv {
+  background: #fff;
+  border: 1px solid var(--hk-line);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hk-priv b { font-size: 12.5px; color: var(--hk-navy); }
+.hk-priv span { font-size: 11.5px; color: var(--hk-mut); line-height: 1.75; }
+
+/* ---------- توست ---------- */
+#hkToast {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 150px;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 84vw;
+  z-index: 120;
+  background: #1b2145;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+#hkToast.on { opacity: 1; transform: none; }
