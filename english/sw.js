@@ -1,4 +1,4 @@
-var CACHE='hakayat-v19';
+var CACHE='hakayat-v20';
 var SHELL=['./','./index.html','./app.css','./stories.js','./voa-stories.js','./vocab.js','./art.js','./app.js','./progress.js','./lesson.js','./extra.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));

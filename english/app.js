@@ -76,12 +76,12 @@ function renderHome(){
   var cel=document.getElementById("stCover");
   if(cel){
     if(dc){
-      cel.textContent="بتفهم "+dc.pct+"%";
+      cel.innerHTML="بتفهم <span dir=\"ltr\">"+dc.pct+"%</span>";
       var lab=cel.nextElementSibling;
       if(lab) lab.textContent="من الإنجليزي اليومي";
     } else {
       var cov=levelCoverage(libLevel);
-      cel.textContent=(cov.total?Math.round(cov.learned/cov.total*100):0)+"%";
+      cel.innerHTML='<span dir="ltr">'+(cov.total?Math.round(cov.learned/cov.total*100):0)+'%</span>';
     }
   }
   var w=WOD[dayIndex()%WOD.length];
@@ -401,7 +401,7 @@ function paintCoverage(){
   if(!el) return;
   var c=dailyCoverage();
   if(!c){ el.textContent="—"; return; }
-  el.textContent=c.pct+"%";
+  el.innerHTML='<span dir="ltr">'+c.pct+'%</span>';
   var lab=el.nextElementSibling;
   if(lab) lab.textContent="بتفهم "+c.pct+"% من الإنجليزي اليومي";
 }

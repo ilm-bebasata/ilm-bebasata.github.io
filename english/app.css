@@ -291,3 +291,8 @@ body{background:#fff;color:#4B4B4B}
 .opt.bad,.bad{border-color:var(--bad)!important;background:#FFEDED!important;color:#D33!important}
 .srcchip{background:#EAF9FF;color:#0B79AC}
 .streak{background:#FFF4E0;color:#B26A00}
+
+/* --- icons: sizes and colors --- */
+.wod .ic{background:#D7FFB8!important;color:#58A700!important;font-size:26px!important;box-shadow:0 3px 0 #A5ED6E}
+.streak .ic-fire{font-size:18px;width:1em;height:1em;color:#FF9600}
+.wod .go .ic-spk{font-size:14px;margin-inline-start:4px}
