@@ -245,6 +245,7 @@
     var h = "";
     h += '<div class="hkp-sub">التقدم كله محفوظ على جهازك. الاختبار 5 أسئلة من كلمات الدرس نفسه.</div>';
     h += tile("wordtest", "✎", "اختبار كلمات الدرس", "اختار درس واختبر 5 كلمات منه — تصحيح فوري ونتيجة");
+    h += tile("placement", "◎", "اختبار تحديد المستوى", PS.placement ? ("مستواك الحالي: " + PS.placement.level + " · تقدر تعيده") : "15 سؤال من A1 لـ B1 يقولك تبدأ منين");
     h += tile("review", "🔁", "المراجعة المتباعدة", due ? (due + " كلمة مستنية المراجعة دلوقتي") : "الكلمات اللي بتغلط فيها بترجع بعد 1 و3 و7 أيام");
     if (PS.stats.quizzes) {
       h += '<div class="hkp-card hkp-row"><div class="hkp-grow"><div class="hkp-en" style="font-size:13.5px">اختباراتك: ' + PS.stats.quizzes +
@@ -267,6 +268,7 @@
       b.addEventListener("click", function () {
         var a = b.getAttribute("data-act");
         if (a === "wordtest") renderPick();
+        else if (a === "placement") startPlacement();
         else if (a === "review") renderReview();
       });
     });
@@ -402,13 +404,186 @@
     });
   }
 
-  /* ---------- المراجعة (المرحلة الجاية) ---------- */
+  /* ---------- اختبار تحديد المستوى ---------- */
+  var PLQ = [
+    { lv: "A1", q: "She ___ a teacher.", o: ["is", "are", "am"], a: 0, why: "مع she / he / it بنستخدم is." },
+    { lv: "A1", q: "I have two ___.", o: ["brother", "brothers", "brother's"], a: 1, why: "بعد الأرقام الاسم بيبقى جمع: two brothers." },
+    { lv: "A1", q: "What does “hungry” mean?", o: ["جعان", "عطشان", "نايم"], a: 0, why: "hungry = جعان، thirsty = عطشان." },
+    { lv: "A1", q: "We ___ to school every day.", o: ["go", "goes", "going"], a: 0, why: "مع we بنستخدم الفعل زي ما هو: we go." },
+    { lv: "A1", q: "___ is your name?", o: ["What", "Who", "Where"], a: 0, why: "بنسأل عن الاسم بـ What." },
+    { lv: "A2", q: "I ___ in Cairo since 2019.", o: ["live", "have lived", "lived"], a: 1, why: "مع since بنستخدم المضارع التام: have lived." },
+    { lv: "A2", q: "If it rains, we ___ at home.", o: ["stay", "will stay", "stayed"], a: 1, why: "الشرط الأول: if + مضارع، والنتيجة will + فعل." },
+    { lv: "A2", q: "“Borrow” means:", o: ["يستلف", "يُقرض", "يشتري"], a: 0, why: "borrow = يستلف، lend = يُقرض." },
+    { lv: "A2", q: "She is ___ than her sister.", o: ["tall", "taller", "tallest"], a: 1, why: "مع than بنستخدم المقارنة: taller." },
+    { lv: "A2", q: "I'm looking ___ my keys.", o: ["for", "after", "at"], a: 0, why: "look for = يدوّر على حاجة." },
+    { lv: "B1", q: "By the time we arrived, the film ___.", o: ["started", "had started", "has started"], a: 1, why: "حدث قبل حدث ماضي تاني: had started." },
+    { lv: "B1", q: "He said he ___ finish the report by Friday.", o: ["will", "would", "would have"], a: 1, why: "كلام غير مباشر: will بتتحول would." },
+    { lv: "B1", q: "“Reliable” is closest in meaning to:", o: ["dependable", "expensive", "talkative"], a: 0, why: "reliable = dependable = تعتمد عليه." },
+    { lv: "B1", q: "The meeting was put ___ until Monday.", o: ["off", "out", "up"], a: 0, why: "put off = يأجّل." },
+    { lv: "B1", q: "Despite ___ hard, he didn't pass.", o: ["study", "studying", "studied"], a: 1, why: "بعد despite بنستخدم اسم/فعل + ing." }
+  ];
+  var PL = null;
+
+  function startPlacement() {
+    PL = { i: 0, correct: 0, band: { A1: 0, A2: 0, B1: 0 } };
+    renderPlQ();
+  }
+
+  function renderPlQ() {
+    head("اختبار تحديد المستوى", "15 سؤال من A1 لـ B1 — مش محتاج تجيب كل حاجة صح");
+    var it = PLQ[PL.i];
+    var pct = Math.round((PL.i / PLQ.length) * 100);
+    var h = '<div class="hkp-bar"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="hkp-meta"><span>سؤال <b>' + (PL.i + 1) + "</b> من " + PLQ.length + '</span><span class="hkp-chip">' + esc(it.lv) + "</span></div>";
+    h += '<div class="hkp-q">' + esc(it.q) + "</div>";
+    h += '<div class="hkp-qsub">اختار الإجابة الصح</div>';
+    it.o.forEach(function (o, i) {
+      var txt = /[\u0600-\u06FF]/.test(o) ? esc(o) : lat(o);
+      h += '<button type="button" class="hkp-opt" data-i="' + i + '"><span class="hkp-mark"></span><span class="hkp-grow">' + txt + "</span></button>";
+    });
+    h += '<div id="hkpFb"></div><div id="hkpNext"></div>';
+    body(h);
+    UI.body.querySelectorAll(".hkp-opt").forEach(function (b) {
+      b.addEventListener("click", function () { plAnswer(parseInt(b.getAttribute("data-i"), 10)); });
+    });
+  }
+
+  function plAnswer(i) {
+    var it = PLQ[PL.i];
+    var ok = i === it.a;
+    var opts = UI.body.querySelectorAll(".hkp-opt");
+    opts.forEach(function (b, idx) {
+      b.disabled = true;
+      if (idx === it.a) { b.classList.add("hkp-ok"); b.querySelector(".hkp-mark").textContent = "✓"; }
+      else if (idx === i) { b.classList.add("hkp-bad"); b.querySelector(".hkp-mark").textContent = "✕"; }
+      else b.classList.add("hkp-dim");
+    });
+    if (ok) { PL.correct++; PL.band[it.lv]++; }
+    var fb = document.getElementById("hkpFb");
+    if (fb) {
+      fb.innerHTML = '<div class="hkp-fb ' + (ok ? "hkp-good" : "hkp-bad") + '">' +
+        '<span class="hkp-fbt">' + (ok ? "✓ صح" : "✗ الإجابة الصح: " + esc(it.o[it.a])) + "</span>" +
+        '<span class="hkp-fbm">' + esc(it.why) + "</span></div>";
+    }
+    var last = PL.i >= PLQ.length - 1;
+    var nx = document.getElementById("hkpNext");
+    if (nx) {
+      nx.innerHTML = '<button type="button" class="hkp-btn" id="hkpGo">' + (last ? "شوف مستواك" : "السؤال اللي بعده") + "</button>";
+      document.getElementById("hkpGo").addEventListener("click", function () {
+        if (last) renderPlResult(); else { PL.i++; renderPlQ(); }
+      });
+    }
+  }
+
+  function suggestLevel(band) {
+    if (band.A1 >= 4 && band.A2 >= 3 && band.B1 >= 3) return "B1";
+    if (band.A1 >= 3 && band.A2 >= 3) return "A2";
+    return "A1";
+  }
+
+  function renderPlResult() {
+    var lv = suggestLevel(PL.band);
+    head("نتيجة تحديد المستوى", "المستوى اللي تبدأ منه");
+    var names = { A1: "مبتدئ", A2: "ما قبل المتوسط", B1: "متوسط" };
+    var h = '<div class="hkp-card hkp-score"><div class="n"><bdi dir="ltr">' + lv + "</bdi></div>" +
+      '<div class="t">' + esc(names[lv] || "") + " · " + PL.correct + " من " + PLQ.length + " صح</div></div>";
+    h += '<div class="hkp-sub">تفصيل الأسئلة</div>';
+    ["A1", "A2", "B1"].forEach(function (c) {
+      var n = PL.band[c];
+      h += '<div class="hkp-card hkp-row"><div class="hkp-grow"><div class="hkp-en" style="font-size:13.5px">أسئلة ' + c + '</div></div>' +
+        '<span class="hkp-chip' + (n >= 3 ? " g" : "") + '">' + n + " / 5</span></div>";
+    });
+    h += '<div class="hkp-sub">ابدأ من مستوى ' + lv + '، ولو حسّيته سهل جرّب اللي بعده.</div>';
+    h += '<button type="button" class="hkp-btn" id="hkpGoLv">افتح مستوى ' + lv + "</button>";
+    h += '<button type="button" class="hkp-btn2" id="hkpRetryPl">أعد الاختبار</button>';
+    h += '<button type="button" class="hkp-btn3" id="hkpHome">رجوع للتدريب</button>';
+    body(h);
+    PS.placement = { level: lv, score: PL.correct, total: PLQ.length, band: PL.band, at: Date.now() };
+    save();
+    try { window.libLevel = lv; if (typeof window.renderPath === "function") window.renderPath(); } catch (e) {}
+    document.getElementById("hkpGoLv").addEventListener("click", function () {
+      close();
+      try {
+        if (typeof window.openLevel === "function") window.openLevel(lv);
+        else if (typeof window.go === "function") window.go("s-lib");
+      } catch (e) {}
+    });
+    document.getElementById("hkpRetryPl").addEventListener("click", startPlacement);
+    document.getElementById("hkpHome").addEventListener("click", renderHome);
+  }
+
+  /* ---------- المراجعة المتباعدة ---------- */
+  var RV = null;
+
+  function fmtWhen(ts) {
+    var d = Math.round((ts - Date.now()) / DAY);
+    if (d <= 0) return "دلوقتي";
+    if (d === 1) return "بكرة";
+    return "بعد " + d + " يوم";
+  }
+
   function renderReview() {
     head("المراجعة المتباعدة", "الكلمات الصعبة ترجع بعد 1 و3 و7 أيام");
-    var due = dueNow().length, total = Object.keys(PS.srs).length;
-    var h = '<div class="hkp-card hkp-score"><div class="n">' + due + '</div><div class="t">كلمة مستنية المراجعة دلوقتي</div></div>';
-    h += '<div class="hkp-sub">إجمالي الكلمات المسجلة: ' + total + " · المراجعة نفسها هتتفتح في التحديث الجاي.</div>";
-    h += '<button type="button" class="hkp-btn2" id="hkpHome">رجوع</button>';
+    var due = dueNow();
+    var all = Object.keys(PS.srs).map(function (k) { return PS.srs[k]; });
+    if (!due.length) {
+      var h = '<div class="hkp-card hkp-score"><div class="n">0</div><div class="t">مفيش حاجة مستنية المراجعة دلوقتي</div></div>';
+      if (!all.length) {
+        h += '<div class="hkp-empty">لسه مفيش كلمات مسجلة. اعمل اختبار كلمات، وأي كلمة تغلط فيها هتتسجل هنا وتجيلك للمراجعة.</div>';
+      } else {
+        var soon = all.slice().sort(function (a, b) { return a.due - b.due; }).slice(0, 6);
+        h += '<div class="hkp-sub">أقرب كلمات جاية</div>';
+        soon.forEach(function (w) {
+          h += '<div class="hkp-card hkp-row"><div class="hkp-grow"><div class="hkp-en">' + lat(w.en) + '</div><div class="hkp-ar">' + esc(w.ar) + "</div></div>" +
+            '<span class="hkp-due">' + fmtWhen(w.due) + "</span></div>";
+        });
+      }
+      h += '<button type="button" class="hkp-btn2" id="hkpHome">رجوع</button>';
+      body(h);
+      document.getElementById("hkpHome").addEventListener("click", renderHome);
+      return;
+    }
+    RV = { list: due, i: 0, known: 0, again: 0 };
+    renderRevCard();
+  }
+
+  function renderRevCard() {
+    if (RV.i >= RV.list.length) return revDone();
+    var w = RV.list[RV.i];
+    head("المراجعة", "كارت " + (RV.i + 1) + " من " + RV.list.length);
+    var pct = Math.round((RV.i / RV.list.length) * 100);
+    var h = '<div class="hkp-bar"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="hkp-meta"><span>✓ عرفتها <b>' + RV.known + "</b></span><span>لسه صعبة <b>" + RV.again + "</b></span></div>";
+    h += '<div class="hkp-rev"><div class="w">' + lat(w.en) + '</div><div id="hkpMean" class="hint">اضغط "شوف المعنى" الأول</div>' +
+      '<div style="margin-top:12px"><button type="button" class="hkp-spk" id="hkpSay">🔊</button></div></div>';
+    h += '<div id="hkpRevBtns"><button type="button" class="hkp-btn" id="hkpReveal">شوف المعنى</button></div>';
+    body(h);
+    document.getElementById("hkpSay").addEventListener("click", function () { say(w.en); });
+    document.getElementById("hkpReveal").addEventListener("click", function () { revealRev(w); });
+    say(w.en);
+  }
+
+  function revealRev(w) {
+    var m = document.getElementById("hkpMean");
+    if (m) { m.className = "m"; m.textContent = w.ar || "—"; }
+    var box = document.getElementById("hkpRevBtns");
+    if (box) {
+      box.innerHTML = '<button type="button" class="hkp-btn" id="hkpKnown">أعرفها ✓</button>' +
+        '<button type="button" class="hkp-btn2" id="hkpAgain">لسه صعبة</button>';
+      document.getElementById("hkpKnown").addEventListener("click", function () { srsRight(w.en); RV.known++; RV.i++; renderRevCard(); });
+      document.getElementById("hkpAgain").addEventListener("click", function () { srsWrong(w.en, w.ar); RV.again++; RV.i++; renderRevCard(); });
+    }
+  }
+
+  function revDone() {
+    head("خلصت المراجعة", "النتيجة");
+    PS.stats.reviews += RV.list.length;
+    save();
+    paintBadge();
+    var h = '<div class="hkp-card hkp-score"><div class="n"><bdi dir="ltr">' + RV.known + " / " + RV.list.length + "</bdi></div>" +
+      '<div class="t">عرفت ' + RV.known + " كلمة، و" + RV.again + " هترجعلك بكرة</div></div>";
+    h += '<div class="hkp-sub">اللي عرفتها هترجع بعد 3 أيام، وبعدها 7 أيام.</div>';
+    h += '<button type="button" class="hkp-btn2" id="hkpHome">رجوع للتدريب</button>';
     body(h);
     document.getElementById("hkpHome").addEventListener("click", renderHome);
   }
@@ -425,6 +600,8 @@
     open: open,
     close: close,
     start: startQuiz,
+    placement: startPlacement,
+    review: renderReview,
     pick: renderPick,
     state: PS,
     due: dueNow,
