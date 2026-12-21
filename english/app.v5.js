@@ -129,7 +129,7 @@ function renderLib(){
     html+='<button class="card story" onclick="openStory(\''+s.id+'\')">'+
       '<div class="cover">'+ART[s.art]+
         '<div class="chip">'+s.level+'</div>'+
-        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+'VOA · ملك عام</div>':'')+
+        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+((s.source.name||'VOA')+' · ملك عام')+'</div>':'')+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
