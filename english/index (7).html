@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16265a">
+<title>حكايات | تعلّم الإنجليزية بالقصص — علم ببساطة</title>
+<meta name="description" content="تعلّم الإنجليزية بقراءة قصص متدرجة حسب مستواك: صوت يمشي مع الكلمة، اضغط أي كلمة يبان معناها وتسمع نطقها، حصيلة كلمات لكل مستوى، ومكتبة وفلاش كاردز. مجاني بالكامل بدون إعلانات ولا اشتراك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316265a'/%3E%3Cpath d='M16 20h14a6 6 0 0 1 6 6v20a6 6 0 0 0-6-6H16z' fill='%23ff8a3c'/%3E%3Cpath d='M48 20H34a6 6 0 0 0-6 6v20a6 6 0 0 1 6-6h14z' fill='%23fff' opacity='.85'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.v11.css">
+</head>
+<body>
+<div class="app">
+
+  <section id="s-levels" class="screen">
+    <div class="top">
+      <div class="streak"><i class=ic-fire></i> <b id="streakN">0</b> يوم</div>
+      <div class="brand"><i></i> علم ببساطة</div>
+      <div class="appname">حكايات <small>اتعلم إنجليزي بالقصص — مستوى بمستوى</small></div>
+    </div>
+    <div class="wrap">
+      <div class="card wod" id="wodCard">
+        <div class="ic"><i class=ic-book></i></div>
+        <div style="min-width:0">
+          <div style="font-size:10.5px;font-weight:800;color:var(--org)">كلمة اليوم</div>
+          <div class="en" id="wodEn">—</div>
+          <div class="ar" id="wodAr">—</div>
+          <div class="ex" id="wodEx"></div>
+        </div>
+        <button class="go" id="wodPlay">نطق <i class=ic-spk></i></button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="stWords">0</b><span>كلمة اتعلمتها</span></div>
+        <div class="stat"><b id="stStories">0</b><span>قصة خلصتها</span></div>
+        <div class="stat"><b id="stCover">—</b><span>تغطية حصيلتك</span></div>
+      </div>
+
+      <div class="sec-title">اختار مستواك <span>كل مستوى له حصيلته وقصصه</span></div>
+      <div id="levelsList"></div>
+
+      <p class="hintline"><span class="free">✓ مجاني بالكامل</span><br>من غير اشتراك ولا حد يومي ولا إعلانات. القصص والصوت والمكتبة كلها مفتوحة.</p>
+      <div class="quietlinks">
+        <div class="ql-title">من نفس اللي عمل التطبيق</div>
+        <a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg" target="_blank" rel="noopener">قناة علم ببساطة على يوتيوب ↗</a>
+        <a href="https://ilm-bebasata.github.io/" target="_blank" rel="noopener">موقع علم ببساطة ↗</a>
+        <a href="https://ilm-bebasata.github.io/review/chem-2-2027/" target="_blank" rel="noopener">مراجعة كيمياء تانية ثانوي ↗</a>
+        <a href="https://ilm-bebasata.github.io/lessons/" target="_blank" rel="noopener">ملفات ملخصة لكل درس ↗</a>
+        <button class="ql-about" onclick="go('s-about')">عن التطبيق</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="s-path" class="screen on">
+    <div class="top">
+      <div class="streak"><i class=ic-fire></i> <b id="pStreak">0</b> يوم</div>
+      <div class="brand"><i></i> علم ببساطة</div>
+      <div class="appname">المسار <small id="pLevel">A1 · مبتدئ</small></div>
+    </div>
+    <div class="wrap">
+      <div class="card unitbar">
+        <div class="ubar-t"><b id="pUnit">الوحدة ١ · البداية</b><span id="pProg">٠/٥</span></div>
+        <div class="ubar"><i id="pFill"></i></div>
+      </div>
+      <div id="pathList" class="pathlist"></div>
+      <button class="linkline" onclick="go('s-levels')">كل المستويات والمكتبة ‹</button>
+    </div>
+  </section>
+
+  <section id="s-lib" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <button class="iconbtn light" onclick="go('s-levels')">‹</button>
+      <div class="appname" style="font-size:20px;margin-top:10px" id="libTitle">المكتبة</div>
+      <div class="brand" style="margin-top:4px" id="libSub"></div>
+    </div>
+    <div class="wrap" id="libList"></div>
+  </section>
+
+  <section id="s-read" class="screen">
+    <div class="rhead">
+      <div class="row">
+        <button class="iconbtn" onclick="closeReader()">‹</button>
+        <div class="ttl" id="rTitle"></div>
+        <div class="chap" id="rChap"></div>
+      </div>
+      <div class="rbar"><i id="rProg" style="width:0%"></i></div>
+    </div>
+    <div class="reader-art" id="rArt"></div>
+    <div id="rAudio"></div>
+    <div class="text" id="rText"></div>
+    <div class="chapnav">
+      <button id="rPrev">‹ الفصل اللي فات</button>
+      <button class="primary" id="rNext">الفصل اللي بعده ›</button>
+    </div>
+    <div class="controls">
+      <button class="play" id="rPlay">▶ اتكلم</button>
+      <div class="ctl">
+        <button id="rSpeed">سرعة 1×</button>
+        <button id="rAr">الترجمة</button>
+        <button id="rWords">كلمات القصة</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-words" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <button class="iconbtn light" onclick="backFromWords()">‹</button>
+      <div class="appname" style="font-size:20px;margin-top:10px">كلمات القصة</div>
+      <div class="brand" style="margin-top:4px" id="wordsSub"></div>
+    </div>
+    <div class="wrap" id="wordsList"></div>
+  </section>
+
+
+
+  <section id="s-intro" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <button class="iconbtn light" onclick="go('s-lib')">‹</button>
+      <div class="appname" style="font-size:20px;margin-top:10px" id="introTitle">الدرس</div>
+      <div class="brand" style="margin-top:4px">مقدمة الدرس قبل القصة</div>
+    </div>
+    <div class="wrap" id="introBody"></div>
+  </section>
+
+  <section id="s-ex" class="screen">
+    <div class="top" style="padding-bottom:14px">
+      <button class="iconbtn light" onclick="go('s-intro')">‹</button>
+      <div class="appname" style="font-size:20px;margin-top:10px">تمارين الدرس</div>
+      <div class="brand" style="margin-top:4px">جاوب وشوف النتيجة على طول</div>
+    </div>
+    <div class="wrap" id="exArea"></div>
+  </section>
+
+  <section id="s-quiz" class="screen">
+    <div class="top" style="padding-bottom:14px">
+      <div class="appname" style="font-size:20px;margin-top:6px">كويز القصة</div>
+      <div class="brand" style="margin-top:4px" id="quizSub">على كلمات القصة وقواعدها</div>
+    </div>
+    <div class="wrap" id="quizArea"></div>
+  </section>
+
+  <section id="s-result" class="screen">
+    <div class="top" style="padding-bottom:14px">
+      <div class="appname" style="font-size:20px;margin-top:6px">نتيجة الدرس</div>
+    </div>
+    <div class="wrap" id="resultArea"></div>
+  </section>
+
+  <section id="s-celebrate" class="screen">
+    <div class="wrap celwrap">
+      <div class="celchar"><img id="celImg" src="mascot/fox-cheer.svg" alt=""></div>
+      <h2 class="celtitle" id="celTitle">شغل عظيم!</h2>
+      <div class="celxp"><b id="celXp">+20</b><span>XP</span></div>
+      <div class="celstars" id="celStars"><i></i><i></i><i></i></div>
+      <p class="celmsg" id="celMsg">خلصت الدرس — جاي أحسن</p>
+      <button class="celbtn" onclick="go('s-path')">كمّل ›</button>
+    </div>
+  </section>
+
+  <section id="s-about" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <button class="iconbtn light" onclick="go('s-levels')">‹</button>
+      <div class="appname" style="font-size:22px;margin-top:10px">عن التطبيق</div>
+      <div class="brand" style="margin-top:4px">حكايات · علم ببساطة</div>
+    </div>
+    <div class="wrap">
+      <div class="card" style="padding:18px">
+        <p class="aboutp">حكايات تطبيق صغير عمله فريق <b>علم ببساطة</b> عشان تتعلم إنجليزي بالطريقة اللي بتعلّم فعلاً: تقرا قصة على مقاس مستواك، تسمعها، وتضغط على أي كلمة صعبة تفهمها وتسمع نطقها.</p>
+        <p class="aboutp">القصص كلها مكتوبة عندنا، مش من كتب محمية، وكل مستوى له حصيلة كلمات واضحة تعرف منها إنت فين.</p>
+        <p class="aboutp">التطبيق مجاني بالكامل: مفيش اشتراك، ولا حد يومي، ولا إعلانات، ولا تسجيل حساب. كل حاجة (كلماتك وتقدمك) متخزنة على جهازك، ويعمل من غير إنترنت بعد أول زيارة.</p>
+        <p class="aboutp">لو حابب تتابعنا أو تسأل عن حاجة:</p>
+      </div>
+      <div class="quietlinks" style="margin-top:14px">
+        <a href="https://www.youtube.com/channel/UCBEDYjiVG8zaeQUxx0h9KBg" target="_blank" rel="noopener">قناة علم ببساطة على يوتيوب ↗</a>
+        <a href="https://ilm-bebasata.github.io/" target="_blank" rel="noopener">موقع علم ببساطة ↗</a>
+<a href="https://ilm-bebasata.github.io/review/chem-2-2027/" target="_blank" rel="noopener">مراجعة كيمياء تانية ثانوي ↗</a>
+        <a href="https://ilm-bebasata.github.io/lessons/" target="_blank" rel="noopener">ملفات ملخصة لكل درس ↗</a>
+      </div>
+      <p class="hintline" style="margin-top:16px">مفيش إعلانات ومفيش تتبع. التطبيق هدية من علم ببساطة.</p>
+    </div>
+  </section>
+
+  <section id="s-vocab" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <div class="brand"><i></i> حصيلتي</div>
+      <div class="appname" style="font-size:22px;margin-top:8px">حصيلة كلمات المستوى</div>
+      <div class="brand" style="margin-top:4px" id="vocabSub">كام كلمة اتعلمتها من حصيلة مستواك</div>
+    </div>
+    <div class="wrap">
+      <div class="lvchips" id="vocabLevels"></div>
+      <div class="card cover-card" id="vocabCard"></div>
+      <div class="search" style="margin-top:14px"><span><i class=ic-search></i></span><input id="vocabSearch" placeholder="دوّر على كلمة في الحصيلة..." oninput="renderVocabList()"></div>
+      <div id="vocabList"></div>
+    </div>
+  </section>
+
+  <section id="s-mine" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <div class="brand"><i></i> مكتبتي</div>
+      <div class="appname" style="font-size:22px;margin-top:8px">الكلمات اللي جمعتها</div>
+      <div class="brand" style="margin-top:4px" id="mineSub">لسه مفيش كلمات</div>
+    </div>
+    <div class="wrap">
+      <div class="search"><span><i class=ic-search></i></span><input id="mineSearch" placeholder="دوّر على كلمة..." oninput="renderMine()"></div>
+      <div id="mineList"></div>
+    </div>
+  </section>
+
+  <section id="s-cards" class="screen">
+    <div class="top" style="padding-bottom:16px">
+      <div class="brand"><i></i> مراجعة</div>
+      <div class="appname" style="font-size:22px;margin-top:8px">فلاش كاردز</div>
+      <div class="brand" style="margin-top:4px" id="cardsSub">راجع كلماتك واحدة واحدة</div>
+    </div>
+    <div class="wrap">
+      <div id="cardsArea"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <button class="close" onclick="closeSheet()">✕</button>
+  <div class="word" id="shWord">word</div>
+  <div class="mean" id="shMean">المعنى</div>
+  <div class="ctx" id="shCtx"></div>
+  <div class="accents">
+    <button onclick="speakCurrent('en-US')">🇺🇸 نطق أمريكي<span>American</span></button>
+    <button onclick="speakCurrent('en-GB')">🇬🇧 نطق بريطاني<span>British</span></button>
+  </div>
+  <button class="add" id="shAdd">＋ أضف الكلمة للمكتبة</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<nav class="nav">
+  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>المسار</button>
+  <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>حصيلتي</button>
+  <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>مكتبتي</button>
+  <button data-nav="s-cards" onclick="go('s-cards')"><i>🃏</i>مراجعة</button>
+</nav>
+
+<script src="stories.js?v=11"></script>
+<script src="voa-stories.js?v=11"></script>
+<script src="vocab.js?v=11"></script>
+<script src="art.js?v=11"></script>
+<div id="mascot" class="mascotwrap"><div id="mascotMsg" class="mascotbubble">أهلاً! نبدأ درس النهاردة؟</div><img id="mascotImg" src="mascot/fox-happy.svg" alt=""></div>
+<script src="app.v10.js"></script>
+<script src="progress.js?v=11"></script>
+<script src="lesson.js?v=11"></script>
+<script src="extra.js?v=11"></script>
+</body>
+</html>
