@@ -377,7 +377,7 @@
     var pct = Math.round((c / total) * 100);
     head("نتيجة الاختبار", Q.titleAr || Q.title);
     var msg = c === total ? "ممتاز! كل الإجابات صح." : (c >= Math.ceil(total * 0.6) ? "كويس، شوية مراجعة وتثبت." : "محتاج مراجعة، والكلمات الصعبة اتسجلت.");
-    var h = '<div class="hkp-card hkp-score"><div class="n">' + c + ' <small>/ ' + total + "</small></div>" +
+    var h = '<div class="hkp-card hkp-score"><div class="n"><bdi dir="ltr">' + c + " / " + total + "</bdi></div>" +
       '<div class="t">' + pct + "% · " + esc(msg) + "</div></div>";
     if (Q.wrong.length) {
       h += '<div class="hkp-sub" style="margin-top:6px">الكلمات اللي غلطت فيها</div>';
