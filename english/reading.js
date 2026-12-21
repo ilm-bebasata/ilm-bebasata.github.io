@@ -221,7 +221,7 @@
     + ".hkr-card .hkr-ttl{color:#F1F7FB;font-size:15px;font-weight:800}"
     + ".hkr-card .hkr-sub{color:#B7C6CE;font-size:12px;font-weight:600;margin-top:4px;line-height:1.7}"
     + ".hkr-card .hkr-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}"
-    + ".hkr-card .hkr-go{background:#93D333;color:#0B1A10;border-radius:13px;padding:11px 15px;font-weight:800;font-size:13.5px;line-height:1;font-family:inherit}"
+    + ".hkr-card .hkr-go{background:#93D333;color:#0B1A10;border-radius:13px;padding:11px 15px;font-weight:800;font-size:13.5px;line-height:1;font-family:inherit;min-height:40px;display:inline-flex;align-items:center}"
     + ".hkr-card .hkr-score{color:#C7F79A;font-size:12px;font-weight:800}"
     + ".hkr-card .hkr-score b{font-size:15px}"
     + ".hkr-card .hkr-dots{display:flex;gap:5px;margin-inline-start:auto}"
