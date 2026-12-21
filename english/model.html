@@ -117,6 +117,31 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .gopt.bad{background:#fdeaea;border-color:#e2574c;color:#8f2b23}
 .foot{text-align:center;font-size:11px;color:var(--mut);margin-top:18px;line-height:1.8}
 .pill{display:inline-block;background:#fff3e6;color:#b4622a;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
+
+/* ===== تحفيز ===== */
+.statbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.statbar .stat{background:#fff;border-radius:14px;padding:9px 6px;text-align:center;border:1px solid rgba(22,38,90,.07);box-shadow:0 4px 12px rgba(22,38,90,.05)}
+.statbar .stat b{display:block;font-size:16px;color:var(--navy);line-height:1.3}
+.statbar .stat span{font-size:10px;color:var(--mut);font-weight:700}
+.mascot{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid rgba(22,38,90,.05)}
+.mascotart{width:46px;height:46px;flex:0 0 auto}
+.mascotart svg{width:100%;height:100%}
+.mascotmsg{font-size:12.5px;font-weight:700;color:#3c4468;line-height:1.8}
+.goalbox{background:#fff;border-radius:16px;padding:11px 13px;margin-bottom:10px;border:1px solid rgba(22,38,90,.05);box-shadow:0 4px 12px rgba(22,38,90,.05)}
+.gtxt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.quickrow{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap;align-items:center}
+.qbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;color:var(--navy);box-shadow:0 2px 0 rgba(22,38,90,.05)}
+.qpick{font-size:11.5px;font-weight:800;color:var(--mut)}
+#celebrate{position:fixed;inset:0;background:rgba(13,23,64,.72);display:none;z-index:80;align-items:center;justify-content:center;padding:18px}
+#celebrate.on{display:flex}
+.cfcanvas{position:fixed;inset:0;pointer-events:none;z-index:81}
+.celebrate{background:#fff;border-radius:26px;padding:24px 20px;max-width:400px;width:100%;text-align:center;position:relative;z-index:82;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.celemo{font-size:44px}
+.celetitle{font-size:20px;font-weight:800;color:var(--navy);margin-top:6px}
+.celexp{font-size:30px;font-weight:800;color:var(--org);margin:6px 0 12px}
+.celerows{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.celerow{display:flex;justify-content:space-between;font-size:13px;background:#f6f8fd;border-radius:12px;padding:9px 12px;color:#3c4468}
+.celerow b{color:var(--navy)}
 </style>
 </head>
 <body>
@@ -131,6 +156,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="artbox" id="iArt"></div>
     </div>
     <div class="wrap">
+      <div id="statbar" class="statbar"></div>
+      <div class="mascot"><div class="mascotart"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#16265a"/><path d="M11 15 9 4l9 6h12l9-6-2 11" fill="#16265a"/><circle cx="18.5" cy="25" r="2.6" fill="#ffc94d"/><circle cx="29.5" cy="25" r="2.6" fill="#ffc94d"/><path d="M21 32h6l-3 3z" fill="#ff8a3c"/><path d="M6 26h6M6 30h6M36 26h6M36 30h6" stroke="#c9d2f2" stroke-width="1.4"/></svg></div><div class="mascotmsg" id="mascotMsg">أهلاً بيك!</div></div>
+      <div id="goalbar" class="goalbox"></div>
+      <div class="quickrow">
+        <button class="qbtn" onclick="G.board()">لوحة الترتيب</button>
+        <button class="qbtn" onclick="G.badges()">الشارات</button>
+        <button class="qbtn" onclick="startDailyGame()">لعبة أخطاء النهاردة</button>
+      </div>
+      <div class="quickrow">
+        <span class="qpick">هدفك اليومي:</span>
+        <button class="qbtn" onclick="G.setGoal(5)">5 د</button>
+        <button class="qbtn" onclick="G.setGoal(10)">10 د</button>
+        <button class="qbtn" onclick="G.setGoal(20)">20 د</button>
+      </div>
       <div class="step">الخطوة ١ من ٤ · الوحدة الصغيرة</div>
       <div class="sec-title">كلمات الدرس <span id="iWordCount"></span></div>
       <div class="card" style="padding:12px 14px;margin-bottom:10px;font-size:12.5px;color:#4a5170;line-height:1.9" id="iHint"></div>
@@ -200,8 +239,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
     <div class="wrap" id="gameArea"></div>
   </section>
+
+  <section id="badges" class="screen">
+    <div class="top"><div class="brand"><i></i>حكايات · الشارات</div><div class="appname" style="font-size:21px">إنجازاتك</div></div>
+    <div class="wrap" id="badgesArea"></div>
+  </section>
+
+  <section id="board" class="screen">
+    <div class="top"><div class="brand"><i></i>حكايات · الترتيب</div><div class="appname" style="font-size:21px">لوحة الأسبوع</div></div>
+    <div class="wrap" id="boardArea"></div>
+  </section>
 </div>
 
+<div id="celebrate"></div>
 <div class="sheet" id="sheet"><div class="sheetin" id="sheetin"></div></div>
 
 <script>
@@ -327,7 +377,7 @@ function renderEx(){
       var ans = picked.join(" ").replace(/\s+/g," ").trim().toLowerCase();
       var ok = ans === it.answer.toLowerCase().replace(/\s+/g," ").trim();
       feedback(ok, it.explain || "");
-      if(ok) EX.correct++; else { EX.wrong.push({ word: it.answer, why: "ترتيب الجملة" }); }
+      if(ok){ EX.correct++; G.addXp(10); } else { EX.wrong.push({ word: it.answer, why: "ترتيب الجملة" }); G.wrong(); }
       setTimeout(nextEx, ok ? 800 : 2200);
     };
   }
@@ -338,7 +388,7 @@ function answerMcq(it, i, box){
   opts[i].classList.add(ok ? "ok" : "bad");
   if(!ok) opts[it.answer].classList.add("ok");
   if(it.say) speak(it.say, "en-US");
-  if(ok) EX.correct++; else { EX.wrong.push({ word: it.word || it.q, why: it.explain || it.why || "" }); if(it.word) srsMark(it.word); }
+  if(ok){ EX.correct++; G.addXp(10); } else { EX.wrong.push({ word: it.word || it.q, why: it.explain || it.why || "" }); if(it.word) srsMark(it.word); G.wrong(); }
   feedback(ok, it.explain || it.why || "");
   setTimeout(nextEx, ok ? 700 : 2400);
 }
@@ -351,6 +401,7 @@ function feedback(ok, why){
 function nextEx(){ EX.i++; renderEx(); }
 function finishEx(){
   if(EX.phase === "ex"){ R.ch = 0; renderRead(); go("read"); return; }
+  if(window.G) G.completeLesson(EX.correct, EX.items.length);
   renderResult();
 }
 
@@ -574,8 +625,8 @@ function answerGame(k, btn){
   var ok = btn.dataset.w === k.w;
   var bs = document.querySelectorAll(".gopt");
   for(var i=0;i<bs.length;i++){ bs[i].disabled = true; if(bs[i].dataset.w === k.w) bs[i].classList.add("ok"); }
-  if(ok){ GM.score += 10; btn.classList.add("ok"); speak(k.w, "en-US"); }
-  else { btn.classList.add("bad"); GM.items.push(k); S.review[k.w] = (S.review[k.w] || 0) + 1; save(); }
+  if(ok){ GM.score += 10; btn.classList.add("ok"); speak(k.w, "en-US"); G.addXp(5); }
+  else { btn.classList.add("bad"); GM.items.push(k); S.review[k.w] = (S.review[k.w] || 0) + 1; save(); G.wrong(); }
   setTimeout(function(){ GM.i++; renderGame(); }, ok ? 700 : 1400);
 }
 function timeUp(k){
@@ -609,6 +660,259 @@ document.getElementById("goEx").onclick = function(){ startEx("ex"); };
   else if(q === "result"){ EX.items = LES.quiz.slice(); EX.i = EX.items.length; EX.correct = 4; EX.wrong = [{ word:"wet", why:"wet = مبلول، مش ناشف" }, { word:"guest", why:"guest = ضيف" }]; renderResult(); }
   else if(q === "cards"){ S.review = { wet: 2, guest: 1 }; startCards(); }
   else if(q === "game"){ EX.wrong = [{ word:"wet" }, { word:"guest" }]; startGame(); }
+})();
+
+function startDailyGame(){
+  var rev = S.review || {};
+  var words = Object.keys(rev).sort(function(a,b){ return rev[b]-rev[a]; }).slice(0,8);
+  EX.wrong = words.map(function(w){ return { word: w }; });
+  if(!EX.wrong.length) EX.wrong = LES.keywords.slice(0,4).map(function(k){ return { word: k.w }; });
+  startGame();
+}
+/* ================== طبقة التحفيز (XP · Streak · قلوب · شارات · احتفال) ================== */
+var G = (function(){
+  var K = "mdl_game";
+  function def(){ return { xp:0, streak:0, last:"", freezes:1, freezeAt:0, goal:10, hearts:5, heartsAt:Date.now(), badges:[], day:"", minToday:0, weekXp:0, weekStart:"", lessons:0, sound:true }; }
+  var d = load(K, def());
+  for(var k in def()) if(d[k] === undefined) d[k] = def()[k];
+  function save(){ try{ localStorage.setItem(K, JSON.stringify(d)); }catch(e){} }
+  function today(){ var t = new Date(); return t.getFullYear() + "-" + (t.getMonth()+1) + "-" + t.getDate(); }
+  function daysBetween(a, b){
+    function p(s){ var x = s.split("-"); return new Date(+x[0], +x[1]-1, +x[2]).getTime(); }
+    return Math.round((p(b) - p(a)) / 86400000);
+  }
+  function regen(){
+    if(d.hearts < 5){
+      var n = Math.floor((Date.now() - d.heartsAt) / 900000);
+      if(n > 0){ d.hearts = Math.min(5, d.hearts + n); d.heartsAt = Date.now(); save(); }
+    }
+    if(!d.freezeAt || Date.now() - d.freezeAt > 7*86400000){ if(d.freezes < 1){ d.freezes = 1; save(); } }
+  }
+  function weekStart(){ var t = new Date(); var day = (t.getDay() + 6) % 7; t.setDate(t.getDate() - day); return t.getFullYear() + "-" + (t.getMonth()+1) + "-" + t.getDate(); }
+  function arNum(n){ return String(n); }
+  function level(){ return Math.floor(d.xp / 100) + 1; }
+  function levelTitle(l){ var t = ["مبتدئ","متعلّم","قارئ","مستكشف","متمكّن","بطل الحكايات"]; return t[Math.min(t.length-1, l-1)]; }
+
+  /* أصوات قصيرة مولّدة */
+  var AC = null;
+  function tone(freqs, dur, type){
+    if(!d.sound) return;
+    try{
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if(AC.state === "suspended") AC.resume();
+      var t0 = AC.currentTime;
+      freqs.forEach(function(f, i){
+        var o = AC.createOscillator(), g = AC.createGain();
+        o.type = type || "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + i*dur);
+        g.gain.exponentialRampToValueAtTime(0.16, t0 + i*dur + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i*dur + dur*0.95);
+        o.connect(g); g.connect(AC.destination);
+        o.start(t0 + i*dur); o.stop(t0 + i*dur + dur);
+      });
+    }catch(e){}
+  }
+  function sound(ok){ if(ok) tone([660, 990], 0.11); else tone([240, 190], 0.13, "triangle"); }
+
+  /* كونفيتي */
+  function confetti(){
+    var cv = document.getElementById("confetti");
+    if(!cv) return;
+    var ctx = cv.getContext("2d");
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    var cols = ["#ff8a3c","#ffc94d","#2bc48a","#4a7bd8","#e2574c","#16265a"];
+    var ps = [];
+    for(var i=0;i<110;i++) ps.push({ x:Math.random()*cv.width, y:-20-Math.random()*cv.height*0.4, r:4+Math.random()*6, vy:2+Math.random()*3.5, vx:-1.5+Math.random()*3, a:Math.random()*6, c:cols[i%cols.length] });
+    var frames = 0;
+    (function loop(){
+      frames++;
+      ctx.clearRect(0,0,cv.width,cv.height);
+      ps.forEach(function(p){
+        p.x += p.vx; p.y += p.vy; p.a += 0.1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6); ctx.restore();
+      });
+      if(frames < 170) requestAnimationFrame(loop); else ctx.clearRect(0,0,cv.width,cv.height);
+    })();
+  }
+
+  /* شريط الإحصائيات */
+  function renderStats(){
+    regen();
+    var bar = document.getElementById("statbar");
+    if(bar){
+      var lv = level(), need = lv*100, prev = (lv-1)*100;
+      var pct = Math.round((d.xp - prev) / 100 * 100);
+      bar.innerHTML =
+        '<div class="stat"><b>' + arNum(d.streak) + '</b><span>يوم متتالي</span></div>' +
+        '<div class="stat"><b>' + arNum(d.xp) + ' XP</b><span>مستوى ' + arNum(lv) + ' · ' + levelTitle(lv) + '</span></div>' +
+        '<div class="stat"><b>' + arNum(d.hearts) + ' / 5</b><span>قلوب</span></div>';
+      var gb = document.getElementById("goalbar");
+      if(gb){
+        var gp = Math.min(100, Math.round(d.minToday / d.goal * 100));
+        gb.innerHTML = '<div class="gtxt"><span>هدف النهاردة ' + arNum(d.goal) + ' دقايق</span><span>' + arNum(d.minToday) + ' من ' + arNum(d.goal) + '</span></div><div class="exbar"><i style="width:' + gp + '%"></i></div>';
+      }
+    }
+    var hb = document.getElementById("hearts");
+    if(hb) hb.textContent = d.hearts + " ❤";
+  }
+  function mascotMsg(){
+    var m = document.getElementById("mascotMsg");
+    if(!m) return;
+    var msg;
+    if(!d.last) msg = "أهلاً بيك! خلّينا نبدأ أول درس.";
+    else if(d.last === today()) msg = "عاش! كمّل النهاردة كمان درس.";
+    else if(daysBetween(d.last, today()) === 1) msg = "لسه سلسلتك شغالة (" + d.streak + " يوم). كمّلها النهاردة!";
+    else msg = "وحشتني! سلسلتك اتكسرت، بس مش مشكلة — نبدأ من جديد النهاردة.";
+    m.textContent = msg;
+  }
+
+  /* شارات */
+  var BADGES = [
+    { id:"first",  name:"أول خطوة",   ic:"★", test:function(){ return d.lessons >= 1; } },
+    { id:"words10",name:"١٠ كلمات",   ic:"📚", test:function(){ return Object.keys(S.words).length >= 10; } },
+    { id:"streak3",name:"٣ أيام",     ic:"🔥", test:function(){ return d.streak >= 3; } },
+    { id:"streak7",name:"٧ أيام",     ic:"🏆", test:function(){ return d.streak >= 7; } },
+    { id:"perfect",name:"كويز كامل",  ic:"✓", test:function(){ return (d.perfect||0) >= 1; } },
+    { id:"xp500",  name:"٥٠٠ XP",     ic:"⚡", test:function(){ return d.xp >= 500; } }
+  ];
+  function checkBadges(){
+    var got = [];
+    BADGES.forEach(function(b){
+      if(d.badges.indexOf(b.id) < 0 && b.test()){ d.badges.push(b.id); got.push(b); }
+    });
+    if(got.length) save();
+    return got;
+  }
+
+  /* لوحة الترتيب الأسبوعية (محلية) */
+  function board(){
+    var ws = weekStart();
+    if(d.weekStart !== ws){ d.weekStart = ws; d.weekXp = 0; save(); }
+    var names = ["سلمى", "يوسف", "مريم", "كريم"];
+    var seed = 0; for(var i=0;i<ws.length;i++) seed += ws.charCodeAt(i);
+    var rows = names.map(function(n, i){
+      var base = 120 + ((seed * (i+3)) % 380);
+      return { n:n, xp: base };
+    });
+    rows.push({ n:"إنت", xp: d.weekXp, me:true });
+    rows.sort(function(a,b){ return b.xp - a.xp; });
+    var html = '<div class="sec-title">لوحة الترتيب · الأسبوع ده</div>';
+    rows.forEach(function(r, i){
+      html += '<div class="wrongrow" style="' + (r.me ? 'background:#fff3e6;border-color:#ffcfa8' : '') + '"><span class="we" style="font-family:Cairo">' + arNum(i+1) + '. ' + r.n + '</span><span class="wa">' + arNum(r.xp) + ' XP</span></div>';
+    });
+    html += '<div class="foot">لوحة محلية على جهازك — بتتصفّر كل أسبوع. مفيش حسابات ولا سيرفر.</div>';
+    html += '<button class="primary" onclick="renderIntro();go(\'intro\')">رجوع</button>';
+    document.getElementById("boardArea").innerHTML = html;
+    go("board");
+  }
+  function badges(){
+    var html = '<div class="sec-title">الشارات <span>' + arNum(d.badges.length) + ' من ' + arNum(BADGES.length) + '</span></div>';
+    BADGES.forEach(function(b){
+      var on = d.badges.indexOf(b.id) >= 0;
+      html += '<div class="wrongrow" style="' + (on ? '' : 'opacity:.45') + '"><span class="we" style="font-family:Cairo">' + b.ic + ' ' + b.name + '</span><span class="wa">' + (on ? "مفتوحة" : "لسه") + '</span></div>';
+    });
+    html += '<button class="primary" onclick="renderIntro();go(\'intro\')">رجوع</button>';
+    document.getElementById("badgesArea").innerHTML = html;
+    go("badges");
+  }
+
+  /* احتفال نهاية الدرس */
+  function celebrate(xpGain, extra){
+    var lv = level();
+    var html =
+      '<canvas id="confetti" class="cfcanvas"></canvas>' +
+      '<div class="celebrate">' +
+      '<div class="celemo"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="18" fill="#ffc94d"/><g stroke="#ff8a3c" stroke-width="4" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M18 46l-6 6"/></g><circle cx="26" cy="29" r="2.6" fill="#16265a"/><circle cx="38" cy="29" r="2.6" fill="#16265a"/><path d="M24 37c4 5 12 5 16 0" stroke="#16265a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>' +
+      '<div class="celetitle">خلصت الدرس!</div>' +
+      '<div class="celexp"><span class="num">+' + arNum(xpGain) + ' XP</span></div>' +
+      '<div class="celerows">' +
+      '<div class="celerow"><span>المستوى</span><b>' + arNum(lv) + ' · ' + levelTitle(lv) + '</b></div>' +
+      '<div class="celerow"><span>السلسلة</span><b>' + arNum(d.streak) + ' يوم</b></div>' +
+      '<div class="celerow"><span>هدف النهاردة</span><b>' + arNum(d.minToday) + ' من ' + arNum(d.goal) + ' دقايق</b></div>' +
+      (extra && extra.length ? '<div class="celerow"><span>شارة جديدة</span><b>' + extra.map(function(b){ return b.ic + " " + b.name; }).join(" · ") + '</b></div>' : '') +
+      '</div>' +
+      '<button class="primary" id="celebGo">كمّل</button>' +
+      '</div>';
+    var el = document.getElementById("celebrate");
+    el.innerHTML = html;
+    el.classList.add("on");
+    sound(true); confetti();
+    document.getElementById("celebGo").onclick = function(){ el.classList.remove("on"); renderStats(); };
+  }
+
+  /* الأحداث */
+  function addXp(n){
+    d.xp += n; d.weekXp += n; d.weekStart = d.weekStart || weekStart();
+    save(); renderStats();
+  }
+  function wrongAnswer(){
+    regen();
+    d.hearts = Math.max(0, d.hearts - 1);
+    save(); sound(false); renderStats();
+    if(d.hearts === 0) setTimeout(outOfHearts, 900);
+  }
+  function outOfHearts(){
+    var el = document.getElementById("celebrate");
+    el.innerHTML = '<div class="celebrate"><div class="celemo">💙</div><div class="celetitle">خلصت القلوب</div>' +
+      '<div class="celerows"><div class="celerow"><span>القلوب بترجع</span><b>قلب كل 15 دقيقة</b></div>' +
+      '<div class="celerow"><span>أو</span><b>راجع كلماتك وتاخد قلب</b></div></div>' +
+      '<button class="primary" id="refill">راجع كلماتي (قلب مجاني)</button>' +
+      '<button class="ghost" id="keepGoing">كمّل عادي</button></div>';
+    el.classList.add("on");
+    document.getElementById("refill").onclick = function(){ el.classList.remove("on"); d.hearts = Math.min(5, d.hearts+1); d.heartsAt = Date.now(); save(); startCards(); };
+    document.getElementById("keepGoing").onclick = function(){ el.classList.remove("on"); d.hearts = 1; d.heartsAt = Date.now(); save(); renderStats(); };
+  }
+  function completeLesson(correct, total){
+    var xpGain = 25 + correct * 5;
+    addXp(xpGain);
+    var t = today();
+    if(d.last !== t){
+      if(!d.last) d.streak = 1;
+      else {
+        var gap = daysBetween(d.last, t);
+        if(gap === 1) d.streak++;
+        else if(gap === 2 && d.freezes > 0){ d.freezes--; d.freezeAt = Date.now(); d.streak++; }
+        else d.streak = 1;
+      }
+      d.last = t;
+    }
+    if(correct === total) d.perfect = (d.perfect||0) + 1;
+    d.lessons = (d.lessons||0) + 1;
+    save();
+    var got = checkBadges();
+    celebrate(xpGain, got);
+    return xpGain;
+  }
+  /* هدف يومي: دقيقة كل ٦٠ ثانية على شاشة الدرس */
+  var tick = null;
+  function trackTime(){
+    if(tick) return;
+    tick = setInterval(function(){
+      if(document.hidden) return;
+      var onLesson = ["ex","read","quiz","cards","game"].some(function(id){ var e=document.getElementById(id); return e && e.classList.contains("on"); });
+      if(!onLesson) return;
+      if(d.day !== today()){ d.day = today(); d.minToday = 0; }
+      d.minToday += 1; save();
+      var gb = document.getElementById("goalbar");
+      if(gb) renderStats();
+    }, 60000);
+  }
+  function setGoal(min){ d.goal = min; save(); renderStats(); }
+  function init(){
+    regen();
+    if(d.day !== today()){ d.day = today(); d.minToday = 0; }
+    if(d.weekStart !== weekStart()){ d.weekStart = weekStart(); d.weekXp = 0; }
+    save(); renderStats(); mascotMsg(); trackTime();
+  }
+  return { init:init, addXp:addXp, wrong:wrongAnswer, completeLesson:completeLesson, renderStats:renderStats, sound:sound, setGoal:setGoal, board:board, badges:badges, celebrate:celebrate, data:d, checkBadges:checkBadges, mascotMsg:mascotMsg };
+})();
+
+G.init();
+(function(){ var q=""; try{ q=new URLSearchParams(location.search).get("screen")||""; }catch(e){}
+  if(q==="celebrate"){ G.data.xp=340; G.data.streak=4; G.data.minToday=7; G.completeLesson(4,5); }
+  else if(q==="board"){ G.data.weekXp=210; G.board(); }
+  else if(q==="badges"){ G.data.lessons=2; G.data.streak=7; G.checkBadges(); G.badges(); }
 })();
 </script>
 </body>
