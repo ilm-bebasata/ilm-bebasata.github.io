@@ -955,9 +955,11 @@ body.onb #hkFab{display:none!important}
 <script src="stories-a1-new.js?v=1"></script>
 <script src="stories-a2b1-new.js?v=1"></script>
 <script src="stories-diary.js?v=1"></script>
+<script src="stories-a1-core.js?v=1"></script>
 <script src="chapter-art.js?v=1"></script>
 <script src="ambience.js?v=1"></script>
 <script src="celebrate.js?v=1"></script>
+<script src="dashboard.js?v=1"></script>
 <script src="grammar.js?v=1"></script>
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
@@ -967,6 +969,7 @@ body.onb #hkFab{display:none!important}
 <script src="progress.js?v=11"></script>
 <script src="lesson.js?v=11"></script>
 <script src="extra.js?v=11"></script>
+<script src="knowlearn.js?v=1"></script>
 <link rel="stylesheet" href="practice.css?v=1">
 <script src="practice.js?v=1"></script>
 <script src="auth.js"></script>
@@ -1270,6 +1273,10 @@ body.onb #hkFab{display:none!important}
     if(typeof STORIES_DIARY!=='undefined'){
       var have3={}; STORIES.forEach(function(s){have3[s.id]=1;});
       STORIES_DIARY.forEach(function(s){ if(!have3[s.id]) STORIES.push(s); });
+    }
+    if(typeof STORIES_A1_CORE!=='undefined'){
+      var have4={}; STORIES.forEach(function(s){have4[s.id]=1;});
+      STORIES_A1_CORE.forEach(function(s){ if(!have4[s.id]) STORIES.push(s); });
     }
     if(typeof GRAMMAR==='undefined') return;
     STORIES.forEach(function(s){
