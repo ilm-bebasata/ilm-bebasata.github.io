@@ -122,6 +122,7 @@ function answerMcq(it, i, box){
   setTimeout(nextExercise, ok?700:1700);
 }
 function feedback(ok, why, box){
+  try{ if(window.CELEBRATE){ ok?CELEBRATE.correct():CELEBRATE.wrong(); } }catch(e){}
   var f=document.getElementById("fb"); if(!f)return;
   f.className="fb on "+(ok?"good":"bad");
   f.innerHTML=(ok?"✓ صح. ":"✗ مش صح. ")+(why||"");
@@ -129,8 +130,10 @@ function feedback(ok, why, box){
 function nextExercise(){ LES.qi++; renderExercise(); }
 function finishExercises(){
   if(LES.phase==="ex"){
+    try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){}
     go("s-read"); startStory(LES.story.id); return;
   }
+  try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){}
   // نتيجة الكويز
   var total=LES.ex.length;
   document.getElementById("resultArea").innerHTML=
