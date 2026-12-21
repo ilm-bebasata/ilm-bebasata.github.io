@@ -393,6 +393,7 @@ body,#s-path{font-family:"Nunito","Cairo",system-ui,sans-serif;background:var(--
 .pchip-heart{background:#FFECEC;color:var(--cardinal)}
 .pchip b{font-size:14px}
 .pathwrap{padding-top:6px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#s-path .mascotrow{margin-bottom:calc(84px + env(safe-area-inset-bottom))}
 .unitbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#58CC02,#46A302);border-bottom:4px solid #3F8F02;border-radius:var(--r-lg);padding:12px 14px;color:#fff}
 .ubtxt b{display:block;font-size:15.5px;font-weight:900;line-height:1.25}
 .ubtxt span{display:block;font-size:11.5px;font-weight:700;opacity:.92;margin-top:3px}
@@ -620,7 +621,7 @@ body{font-size:16px}
 
 
 /* v17: level chips scroll instead of overflowing */
-#vocabLevels{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden;padding:2px 2px 8px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#vocabLevels{display:flex!important;flex-wrap:wrap!important;gap:8px!important;overflow-x:visible!important;overflow-y:visible;padding:2px 2px 8px!important;-webkit-overflow-scrolling:touch}
 #vocabLevels::-webkit-scrollbar{display:none}
 #vocabLevels>*{flex:0 0 auto!important}
 .lvchip{white-space:nowrap}
@@ -850,7 +851,6 @@ body.hk-en .aboutp{text-align:left}
         <button id="rAr">الترجمة</button>
         <button id="rWords">كلمات القصة</button>
         <button id="rW2W">كلمة بكلمة</button>
-        <button id="rAmb">موسيقى</button>
         <button id="rListen">اسمع الأول</button>
       </div>
     </div>
@@ -991,10 +991,10 @@ body.hk-en .aboutp{text-align:left}
 <div class="toast" id="toast"></div>
 
 <nav class="nav">
-  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>Path</button>
-  <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>Library</button>
-  <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>My words</button>
-  <button data-nav="s-cards" onclick="HK_SRS.open()"><i><i class=ic-cards></i></i>Review</button>
+  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>المسار</button>
+  <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>المكتبة</button>
+  <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>كلماتي</button>
+  <button data-nav="s-cards" onclick="HK_SRS.open()"><i><i class=ic-cards></i></i>مراجعة</button>
 </nav>
 
 <script id="hkLangJS">
@@ -1194,6 +1194,13 @@ body.hk-en .aboutp{text-align:left}
 "متقدم جدًا": "Very advanced",
 "متوسط": "Intermediate",
 "محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك.": "You need another review. The hard words were added to your library.",
+"المسار": "Path",
+"المكتبة": "Library",
+"كلماتي": "My words",
+"الكلمات": "Words",
+"القصة · الجزء 1": "Story · Part 1",
+"اختبار الكلمات": "Word test",
+"الفهم": "Comprehension",
 "مراجعة": "Review",
 "مراجعة تانية": "Review again",
 "مراجعة كيمياء تانية ثانوي ↗": "Grade 11 chemistry revision ↗",
@@ -1635,7 +1642,6 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-diary.js?v=1"></script>
 <script src="stories-a1-core.js?v=1"></script>
 <script src="chapter-art.js?v=1"></script>
-<script src="ambience.js?v=1"></script>
 <script src="celebrate.js?v=1"></script>
 <script src="dashboard.js?v=1"></script>
 <script src="grammar.js?v=1"></script>
@@ -1976,19 +1982,13 @@ body.hk-en .aboutp{text-align:left}
     if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ var f=document.getElementById('hkFab'); if(f) f.click(); }; }
     if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ var f=document.getElementById('hkpFab'); if(f) f.click(); }; }
   }
-  // ambience: start on first interaction
-  var started=false;
-  function kick(){ if(started) return; started=true; try{ if(window.AMBIENCE) AMBIENCE.start(); }catch(e){} }
-  document.addEventListener('pointerdown', kick, {passive:true});
-  document.addEventListener('keydown', kick);
+  /* الموسيقى اتشالت من التطبيق (طلب محمد): مفيش ambience ولا زرار موسيقى.
+     الأصوات التانية (صح/غلط/XP/ترقية) شغالة زي ما هي من celebrate.js. */
   // mute button
   function wireAmb(){
     var l=document.getElementById('rListen');
     if(l && !l.dataset.w){ l.dataset.w='1'; l.onclick=function(){ var x=document.getElementById('listenFirst'); if(x) x.click(); }; }
-    var b=document.getElementById('rAmb'); if(!b||b.dataset.w) return; b.dataset.w='1';
-    b.onclick=function(){
-      try{ if(!window.AMBIENCE) return; AMBIENCE.toggle(); b.classList.toggle('on', AMBIENCE.isOn && !AMBIENCE.isMuted()); }catch(e){}
-    };
+    /* زرار الموسيقى اتشال */
   }
   // chapter art + page sound + streak
   var _rc=window.renderChapter;
