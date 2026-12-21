@@ -356,7 +356,7 @@
 
     var fb = document.getElementById("hkpFb");
     if (fb) {
-      fb.innerHTML = '<div class="hkp-fb ' + (ok ? "good" : "bad") + '">' +
+      fb.innerHTML = '<div class="hkp-fb ' + (ok ? "hkp-good" : "hkp-bad") + '">' +
         '<span class="hkp-fbt">' + (ok ? "✓ صح" : "✗ مش صح") + "</span>" +
         "<span>" + lat(it.en) + " = " + esc(it.ar) + "</span>" +
         (ok ? "" : '<span class="hkp-fbm"><br>اتضافت للمراجعة — هترجعلك بكرة.</span>') + "</div>";
