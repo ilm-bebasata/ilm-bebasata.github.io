@@ -228,3 +228,34 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 .listenb{width:100%;margin-top:9px;background:linear-gradient(135deg,#ff9a4d,#f4701f);color:#fff;border-radius:14px;padding:12px;font-weight:800;font-size:13.5px;box-shadow:0 4px 12px rgba(244,112,31,.25)}
 .listenb:active{transform:translateY(2px)}
+
+/* ===== هوية حكايات v2 — تعميم على التطبيق ===== */
+:root{
+ --navy:#3B3B4F;--navy2:#2F2F40;--org:#FF7A1A;--org2:#C4550C;
+ --cream:#FFFDF8;--ink:#3B3B4F;--mut:#7C7C8C;--card:#fff;--line:#E9E4D9;
+ --ok:#33B074;--gold:#FFC800;--shadow:0 6px 0 rgba(59,59,79,.06);
+ --blue:#2D7FF9;--bad:#FF4B4B;
+}
+body{background:var(--cream);color:var(--ink)}
+.top{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);border-radius:0 0 22px 22px;box-shadow:0 2px 0 rgba(59,59,79,.04)}
+.top:after{display:none}
+.brand{color:var(--mut)}
+.brand i{background:var(--org);border-radius:7px}
+.appname{color:var(--ink)}
+.appname small{color:var(--mut)}
+.streak{background:#FFF1E2;color:#A9520F;border-radius:12px;box-shadow:0 3px 0 #F3D3B4}
+.card,.stat,.story,.chap,.wc,.sheetin,.fcard{box-shadow:0 6px 0 rgba(59,59,79,.06)}
+button{transition:transform .08s ease,box-shadow .08s ease}
+.btn,.primary,.go,.bigbtn,.cta{border-radius:18px;box-shadow:0 5px 0 var(--org2);background:var(--org);color:#fff}
+.btn:active,.primary:active,.go:active,.bigbtn:active,.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--org2)}
+.opt,.chip,.chip2,.choice{border-radius:16px;box-shadow:0 4px 0 #E7E2D8;border:2px solid var(--line);background:#fff}
+.opt:active,.chip:active,.chip2:active,.choice:active{transform:translateY(3px);box-shadow:0 1px 0 #E7E2D8}
+.opt.ok,.ok{border-color:var(--ok)!important;background:#E9F9EE!important;color:#1F7A4D!important}
+.opt.bad,.bad{border-color:var(--bad)!important;background:#FFEDED!important;color:#C42F2F!important}
+.iconbtn{background:#F4F1E9;color:var(--ink);border-radius:14px;box-shadow:0 4px 0 #E7E2D8}
+.iconbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #E7E2D8}
+.srcchip{background:#FFF1E2;color:#A9520F;border-radius:99px}
+.audwrap,.listenb{border-radius:18px}
+.listenb{background:var(--org);box-shadow:0 5px 0 var(--org2)}
+.listenb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--org2)}
+.wod{border-radius:20px}
