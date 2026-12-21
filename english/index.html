@@ -12,12 +12,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316265a'/%3E%3Cpath d='M16 20h14a6 6 0 0 1 6 6v20a6 6 0 0 0-6-6H16z' fill='%23ff8a3c'/%3E%3Cpath d='M48 20H34a6 6 0 0 0-6 6v20a6 6 0 0 1 6-6h14z' fill='%23fff' opacity='.85'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.css?v=11">
+<link rel="stylesheet" href="app.css?v=21">
 </head>
 <body>
 <div class="app">
 
-  <section id="s-levels" class="screen on">
+  <section id="s-levels" class="screen">
     <div class="top">
       <div class="streak"><i class=ic-fire></i> <b id="streakN">0</b> يوم</div>
       <div class="brand"><i></i> علم ببساطة</div>
@@ -54,6 +54,22 @@
         <button class="ql-about" onclick="go('s-about')">عن التطبيق</button>
       </div>
 
+    </div>
+  </section>
+
+  <section id="s-path" class="screen on">
+    <div class="top">
+      <div class="streak"><i class=ic-fire></i> <b id="pStreak">0</b> يوم</div>
+      <div class="brand"><i></i> علم ببساطة</div>
+      <div class="appname">المسار <small id="pLevel">A1 · مبتدئ</small></div>
+    </div>
+    <div class="wrap">
+      <div class="card unitbar">
+        <div class="ubar-t"><b id="pUnit">الوحدة ١ · البداية</b><span id="pProg">٠/٥</span></div>
+        <div class="ubar"><i id="pFill"></i></div>
+      </div>
+      <div id="pathList" class="pathlist"></div>
+      <button class="linkline" onclick="go('s-levels')">كل المستويات والمكتبة ‹</button>
     </div>
   </section>
 
@@ -215,7 +231,7 @@
 <div class="toast" id="toast"></div>
 
 <nav class="nav">
-  <button class="on" data-nav="s-levels" onclick="go('s-levels')"><i><i class=ic-home></i></i>الرئيسية</button>
+  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>المسار</button>
   <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>حصيلتي</button>
   <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>مكتبتي</button>
   <button data-nav="s-cards" onclick="go('s-cards')"><i>🃏</i>مراجعة</button>
@@ -225,7 +241,7 @@
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
 <script src="art.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=21"></script>
 <script src="progress.js?v=11"></script>
 <script src="lesson.js?v=11"></script>
 <script src="extra.js?v=11"></script>

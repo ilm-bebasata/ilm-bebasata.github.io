@@ -22,21 +22,22 @@ function touchStreak(){
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},1900);}
 
 /* ============ التنقل ============ */
-var SCREENS=["s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
-var NAVMAP={"s-levels":"s-levels","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
+var SCREENS=["s-path","s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
+var NAVMAP={"s-path":"s-path","s-levels":"s-path","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
 function go(id){
   if(current==="s-read" && id!=="s-read") stopPlay();
   SCREENS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle("on",s===id);});
   current=id;
-  var nav=NAVMAP[id]||"s-levels";
+  var nav=NAVMAP[id]||"s-path";
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
   var hideNav=(id==="s-read"||id==="s-words"||id==="s-lib"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
   var nb=document.querySelector(".nav");
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";
+  if(id==="s-path") renderPath();
   window.scrollTo(0,0);
 }
-var current="s-levels";
+var current="s-path";
 
 /* ============ الأصوات ============ */
 var synth=window.speechSynthesis||null;
@@ -142,6 +143,53 @@ function renderLib(){
 
 /* ============ القارئ ============ */
 var R={story:null,ch:0,playing:false,rate:1,showAr:false,cur:null};
+
+/* ============ المسار (Duolingo path) ============ */
+var PER_UNIT=5;
+function pathList(){var c=libLevel||"A1";return STORIES.filter(function(s){return s.level===c;});}
+function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return i;}return L.length;}
+function toastMsg(msg){
+  var d=document.getElementById("hkToast");
+  if(!d){d=document.createElement("div");d.id="hkToast";document.body.appendChild(d);}
+  d.textContent=msg;d.className="on";
+  clearTimeout(d._t);d._t=setTimeout(function(){d.className="";},1600);
+}
+function renderPath(){
+  var box=document.getElementById("pathList"); if(!box) return;
+  var code=libLevel||"A1";
+  var L=pathList();
+  var lv=LEVELS.filter(function(x){return x.code===code;})[0]||{code:code,name:""};
+  var el=document.getElementById("pLevel"); if(el) el.textContent=code+" · "+lv.name;
+  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
+  if(!L.length){box.innerHTML="";return;}
+  var fo=pathFirstOpen(L);
+  var ui=Math.floor((fo>=L.length?L.length-1:fo)/PER_UNIT);
+  var unit=L.slice(ui*PER_UNIT,(ui+1)*PER_UNIT);
+  var done=unit.filter(function(s){return S.read[s.id];}).length;
+  var uT=document.getElementById("pUnit"); if(uT) uT.textContent="الوحدة "+(ui+1)+" · "+unit[0].titleAr;
+  var pT=document.getElementById("pProg"); if(pT) pT.textContent=done+"/"+unit.length;
+  var fT=document.getElementById("pFill"); if(fT) fT.style.width=Math.round(done/unit.length*100)+"%";
+  var html="";
+  unit.forEach(function(s,i){
+    var gi=ui*PER_UNIT+i;
+    var isDone=!!S.read[s.id];
+    var isOpen=gi===fo;
+    var locked=gi>fo;
+    var cls="pnode"+(isDone?" done":"")+(isOpen?" cur":"")+(locked?" locked":"");
+    var inner=isDone?'<i class="ic-check"></i>':(locked?'<i class="ic-lock"></i>':'<span class="num">'+(gi+1)+'</span>');
+    html+='<button class="'+cls+'" data-sid="'+s.id+'" onclick="pathTap(this.dataset.sid)">'+inner+
+          '<span class="pn-lab">'+s.titleAr+'</span></button>';
+  });
+  box.innerHTML=html;
+}
+function pathTap(id){
+  var L=pathList(); var gi=-1;
+  for(var i=0;i<L.length;i++){if(L[i].id===id){gi=i;break;}}
+  if(gi<0) return;
+  if(gi>pathFirstOpen(L)){toastMsg("خلّص الدرس اللي قبله الأول");return;}
+  openStory(id);
+}
+
 function openStory(id){
   R.story=STORIES.filter(function(s){return s.id===id;})[0];
   R.ch=Math.min(S.pos[id]||0,R.story.chapters.length-1);
