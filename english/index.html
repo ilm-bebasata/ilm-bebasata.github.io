@@ -634,6 +634,21 @@ body.w2w .sent{line-height:1.5}
 #rText .sent .ar{direction:rtl;text-align:right;display:block}
 #rText .sent .w{direction:ltr}
 
+
+/* v23: keep the practice FAB off the reader so it stops covering the chat button */
+body.reading #hkpFab{display:none!important}
+.sent .w{margin:0 3px 8px}
+
+/* ===== v26 QA fixes ===== */
+.cover .chip{background:#1B2A31;color:#F1F7FB;border:1px solid #37464F}
+.accents button{background:#1B2A31;border-color:#37464F;color:#F1F7FB}
+.accents button small,.accents small{color:#9BB0BA}
+.opt,.iconbtn.light{box-shadow:0 4px 0 #0B1A16}
+.qtext,.opt,#quizArea{direction:ltr;text-align:left}
+.exmeta span{direction:ltr;unicode-bidi:isolate}
+.ob-card .tt,.ob-card .dd{display:block}
+#rText .sent .w[data-gloss]::after{content:attr(data-gloss);display:block;font-size:11.5px;line-height:1.25;color:#9BB0BA;font-weight:800;margin-top:2px;white-space:nowrap;direction:rtl}
+#rText .sent .w.saved[data-gloss]::after{color:#B8F397}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>
@@ -731,6 +746,7 @@ body.w2w .sent{line-height:1.5}
         <button id="rSpeed">سرعة 1×</button>
         <button id="rAr">الترجمة</button>
         <button id="rWords">كلمات القصة</button>
+        <button id="rW2W">كلمة بكلمة</button>
       </div>
     </div>
   </section>
@@ -877,6 +893,8 @@ body.w2w .sent{line-height:1.5}
 </nav>
 
 <script src="stories.js?v=11"></script>
+<script src="stories-a1-new.js?v=1"></script>
+<script src="grammar.js?v=1"></script>
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
 <script src="art.js?v=11"></script>
@@ -1101,44 +1119,88 @@ body.w2w .sent{line-height:1.5}
     var sents=document.querySelectorAll('#rText .sent');
     sents.forEach(function(s){
       if(!s.hasAttribute('dir')) s.setAttribute('dir','ltr');
+      s.childNodes.forEach(function(n){
+        if(n.nodeType===3 && !n.nodeValue.trim() && n.parentNode) n.parentNode.removeChild(n);
+      });
       s.querySelectorAll('.w').forEach(function(w){
-        if(w.querySelector('.wg')) return;
-        var g=glossFor(w.textContent);
+        if(w.hasAttribute('data-gloss')) return;
+        var g=glossFor(w.firstChild?w.firstChild.nodeValue:w.textContent);
         if(!g) return;
-        var i=document.createElement('i'); i.className='wg'; i.textContent=g;
-        w.appendChild(i);
+        w.setAttribute('data-gloss', g);
       });
     });
   }
   function remove(){
-    document.querySelectorAll('#rText .wg').forEach(function(e){ e.remove(); });
+    document.querySelectorAll('#rText .w[data-gloss]').forEach(function(e){ e.removeAttribute('data-gloss'); });
     document.querySelectorAll('#rText .sent[dir]').forEach(function(e){ e.removeAttribute('dir'); });
+    try{ if(document.getElementById('s-read').classList.contains('on')) renderChapter(); }catch(e){}
   }
-  function enabled(){ try{ return localStorage.getItem(KEY)!=='0'; }catch(e){ return true; } }
+  function enabled(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
   function apply(){
     var on=enabled() && document.getElementById('s-read').classList.contains('on');
     document.body.classList.toggle('w2w', on);
     if(on) add(); else remove();
-    var b=document.getElementById('w2wBtn');
+    var b=document.getElementById('rW2W');
     if(b) b.classList.toggle('on', enabled());
   }
+  (function(){
+    var _start=window.startStory;
+    if(typeof _start==='function'){
+      window.startStory=function(id){
+        try{ cur=(typeof STORIES!=='undefined')?STORIES.filter(function(s){return s.id===id;})[0]:null; }catch(e){}
+        var r=_start.apply(this,arguments);
+        setTimeout(apply,60);
+        return r;
+      };
+    }
+    var _rc=window.renderChapter;
+    var ART_MAP={rooster:'garden',rice:'cake',doctor:'office',coffee:'shopfront',school:'school',car:'bus',football:'garden',fish:'sea',baker:'cake',library:'bookshop',shoes:'shopfront',haircut:'office',boat:'sea',icecream:'cake',saving:'wallet',lamp:'window'};
+    if(typeof _rc==='function'){
+      window.renderChapter=function(){
+        try{
+          var st=R.story;
+          if(st && typeof ART!=='undefined' && !ART[st.art]) st.art=ART_MAP[st.art]||'cat';
+        }catch(e){}
+        var r=_rc.apply(this,arguments);
+        if(enabled()) add();
+        return r;
+      };
+    }
+  })();
   function sync(){
-    var b=document.getElementById('w2wBtn');
-    if(!b){
-      b=document.createElement('button'); b.id='w2wBtn';
-      b.innerHTML='<span>عربي كلمة بكلمة</span>';
+    try{ var rd=document.getElementById('s-read'); document.body.classList.toggle('reading', !!(rd&&rd.classList.contains('on'))); }catch(e){}
+    var b=document.getElementById('rW2W');
+    if(b && !b.dataset.wired){
+      b.dataset.wired='1';
       b.onclick=function(){
-        var v=localStorage.getItem(KEY)==='0'?'1':'0';
+        var v=enabled()?'0':'1';
         localStorage.setItem(KEY,v);
         apply();
       };
-      document.body.appendChild(b);
     }
-    b.classList.toggle('show', !!document.getElementById('s-read').classList.contains('on'));
     apply();
   }
   setInterval(sync, 1200);
-  document.addEventListener('click', function(){ setTimeout(apply,150); }, true);
+  document.addEventListener('click', function(){ setTimeout(sync,150); }, true);
+})();
+</script>
+
+<script>
+/* v21: merge Arabic grammar notes into stories that lack them */
+(function(){
+  try{
+    if(typeof STORIES==='undefined') return;
+    if(typeof STORIES_A1_NEW!=='undefined'){
+      var have={}; STORIES.forEach(function(s){have[s.id]=1;});
+      STORIES_A1_NEW.forEach(function(s){ if(!have[s.id]) STORIES.push(s); });
+    }
+    if(typeof GRAMMAR==='undefined') return;
+    STORIES.forEach(function(s){
+      var g=GRAMMAR[s.id]; if(!g) return;
+      s.lesson=s.lesson||{};
+      if(!s.lesson.grammar||!s.lesson.grammar.length){ s.lesson.grammar=[{t:g.rule,b:g.explain}]; }
+    });
+  }catch(e){}
 })();
 </script>
 </body>
