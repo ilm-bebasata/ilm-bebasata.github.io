@@ -76,9 +76,9 @@ function renderHome(){
   var cel=document.getElementById("stCover");
   if(cel){
     if(dc){
-      cel.textContent=dc.pct+"%";
+      cel.textContent="بتفهم "+dc.pct+"%";
       var lab=cel.nextElementSibling;
-      if(lab) lab.textContent="بتفهم "+dc.pct+"% من الإنجليزي اليومي";
+      if(lab) lab.textContent="من الإنجليزي اليومي";
     } else {
       var cov=levelCoverage(libLevel);
       cel.textContent=(cov.total?Math.round(cov.learned/cov.total*100):0)+"%";
