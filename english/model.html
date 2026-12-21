@@ -168,6 +168,52 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .celerow{display:flex;justify-content:space-between;font-size:13px;background:#f6f8fd;border-radius:12px;padding:9px 12px;color:#3c4468}
 .celerow b{color:var(--navy)}
 .foot{text-align:center;font-size:11px;color:var(--mut);margin-top:12px;line-height:1.8}
+
+/* ===== هوية حكايات البصرية v2 (مستوحاة من فلسفة دولينجو، بألواننا) ===== */
+:root{
+  --navy:#3B3B4F; --ink:#3B3B4F; --cream:#FFFDF8; --card:#FFFFFF;
+  --org:#FF7A1A; --orgLip:#C4550C;
+  --blue:#2D7FF9; --blueLip:#1B56B4;
+  --ok:#33B074; --okLip:#1F7A4D;
+  --bad:#FF4B4B; --badLip:#C42F2F;
+  --gold:#FFC800; --line:#E9E4D9; --mut:#7C7C8C;
+  --shadow:0 6px 0 rgba(59,59,79,.06);
+}
+body{background:var(--cream);color:var(--ink)}
+#topbar{background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
+#xbtn{background:#F4F1E9;color:var(--ink)}
+.pbar{background:#EDEAE2}
+.pbar i{background:linear-gradient(90deg,var(--gold),var(--org))}
+.hud .pillx{background:#F4F1E9;color:var(--ink)}
+.kick{color:var(--org)}
+.primary{background:var(--org);box-shadow:0 5px 0 var(--orgLip);border-radius:18px;transition:transform .08s,box-shadow .08s}
+.primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--orgLip)}
+.primary:disabled{background:#E6E3DA;color:#A9A6A0;box-shadow:0 5px 0 #D8D4CA}
+.primary.org{background:var(--org);box-shadow:0 5px 0 var(--orgLip)}
+.ghost{background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 5px 0 #E7E2D8}
+.ghost:active{transform:translateY(4px);box-shadow:0 1px 0 #E7E2D8}
+.opt{box-shadow:0 5px 0 #E7E2D8;border-radius:18px;border:2px solid var(--line)}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #E7E2D8}
+.opt.sel{border-color:var(--org);background:#FFF6EC}
+.opt.ok{background:#E9F9EE;border-color:var(--ok);color:#1F7A4D;box-shadow:0 5px 0 #BFE9CE}
+.opt.bad{background:#FFEDED;border-color:var(--bad);color:#C42F2F;box-shadow:0 5px 0 #F7C7C7}
+.chip2,.slot{border-radius:14px;box-shadow:0 4px 0 #E7E2D8}
+.chip2:active{transform:translateY(3px);box-shadow:0 1px 0 #E7E2D8}
+.slot.locked{border:2px solid #FFC79A;background:#FFF1E2;color:#A9520F;box-shadow:0 4px 0 #F3D3B4}
+.fb.good{background:#E9F9EE;color:#1F7A4D}
+.fb.bad{background:#FFEDED;color:#C42F2F}
+.fb.bad .why{color:#6B5A5A}
+.swipe,.fcard,.sent,.card{border-radius:22px}
+.wslide .icbig{background:#F4F1E9;border-radius:26px}
+.wbtn{background:#FFF1E2;color:#A9520F;border-radius:14px;box-shadow:0 3px 0 #F3D3B4}
+.wbtn.blue{background:#EAF2FF;color:#1B56B4;box-shadow:0 3px 0 #C6DBFB}
+.mini{background:#F4F1E9;border-radius:12px;box-shadow:0 3px 0 #E7E2D8}
+.ring{background:conic-gradient(var(--ok) var(--pc),#EDEAE2 0)}
+.mleft.ok,.mright.ok{background:#E9F9EE;border-color:var(--ok);color:#1F7A4D}
+.mright.bad{background:#FFEDED;border-color:var(--bad)}
+@keyframes pop2{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop2{animation:pop2 .28s ease}
+
 </style>
 </head>
 <body>
