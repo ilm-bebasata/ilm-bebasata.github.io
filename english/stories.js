@@ -72,7 +72,7 @@ var STORIES=[
    {en:"He smiled and opened his arms.", ar:"ابتسم وفتح دراعاته."}
   ]}
  ],
- gloss:{rania:"رانيا (اسم)",had:"كان (فعل مساعد للماضي التام)",not:"مش",seen:"شافت",her:"بتاعها / ـها",father:"أبوها",for:"لمدة",two:"اتنين",years:"سنين",when:"لما",she:"هي",finally:"أخيرًا",got:"خدت",ticket:"تذكرة",the:"أداة تعريف (الـ)",night:"ليلي",train:"قطر",packed:"حزمت",a:"أداة نكرة",small:"صغير",bag:"شنطة",and:"و",left:"سابت / غادرت",office:"مكتب",early:"بدري",station:"محطة",was:"كان",crowded:"زحمة",air:"هوا",smelled:"ريحته",of:"من",coffee:"قهوة",diesel:"سولار",found:"لقيت",seat:"مكان / كرسي",beside:"جنب",an:"أداة نكرة",old:"كبير في السن",man:"راجل",who:"اللي",reading:"بيقرأ",newspaper:"جريدة",asked:"سأل",where:"فين",going:"رايحة",to:"إلى",alexandria:"إسكندرية",my:"بتاعي",sick:"عيان / مريض",nodded:"يومأ براسه",nothing:"ولا حاجة",more:"أكتر",at:"في / الساعة",midnight:"نص الليل",stopped:"وقف",in:"في",middle:"وسط",desert:"صحرا",everyone:"كل الناس",woke:"صحّوا",up:"فوق",looked:"بصّوا",out:"برا",windows:"شبابيك",lights:"أنوار",village:"قرية",were:"كانوا",shining:"بتنوّر / لامعة",far:"بعيد",away:"بعيد",felt:"حسّت",calm:"هادية",been:"كان (had been)",afraid:"خايفة",this:"ده / دي",trip:"رحلة",months:"شهور",but:"بس / لكن",now:"دلوقتي",only:"بس / فقط",wanted:"عايزة",arrive:"توصل",morning:"صبح",sea:"بحر",appeared:"ظهر",waiting:"مستني",gate:"بوابة",thinner:"أرفع / أنحف",than:"من",remembered:"فاكرة",smiled:"ابتسم",opened:"فتح",arms:"دراعاته",he:"هو",said:"قال"}
+ gloss:{rania:"رانيا (اسم)",is:"يكون",his:"بتاعه",had:"كان (فعل مساعد للماضي التام)",not:"مش",seen:"شافت",her:"بتاعها / ـها",father:"أبوها",for:"لمدة",two:"اتنين",years:"سنين",when:"لما",she:"هي",finally:"أخيرًا",got:"خدت",ticket:"تذكرة",the:"أداة تعريف (الـ)",night:"ليلي",train:"قطر",packed:"حزمت",a:"أداة نكرة",small:"صغير",bag:"شنطة",and:"و",left:"سابت / غادرت",office:"مكتب",early:"بدري",station:"محطة",was:"كان",crowded:"زحمة",air:"هوا",smelled:"ريحته",of:"من",coffee:"قهوة",diesel:"سولار",found:"لقيت",seat:"مكان / كرسي",beside:"جنب",an:"أداة نكرة",old:"كبير في السن",man:"راجل",who:"اللي",reading:"بيقرأ",newspaper:"جريدة",asked:"سأل",where:"فين",going:"رايحة",to:"إلى",alexandria:"إسكندرية",my:"بتاعي",sick:"عيان / مريض",nodded:"يومأ براسه",nothing:"ولا حاجة",more:"أكتر",at:"في / الساعة",midnight:"نص الليل",stopped:"وقف",in:"في",middle:"وسط",desert:"صحرا",everyone:"كل الناس",woke:"صحّوا",up:"فوق",looked:"بصّوا",out:"برا",windows:"شبابيك",lights:"أنوار",village:"قرية",were:"كانوا",shining:"بتنوّر / لامعة",far:"بعيد",away:"بعيد",felt:"حسّت",calm:"هادية",been:"كان (had been)",afraid:"خايفة",this:"ده / دي",trip:"رحلة",months:"شهور",but:"بس / لكن",now:"دلوقتي",only:"بس / فقط",wanted:"عايزة",arrive:"توصل",morning:"صبح",sea:"بحر",appeared:"ظهر",waiting:"مستني",gate:"بوابة",thinner:"أرفع / أنحف",than:"من",remembered:"فاكرة",smiled:"ابتسم",opened:"فتح",arms:"دراعاته",he:"هو",said:"قال"}
 },
 
 {
@@ -113,6 +113,129 @@ var STORIES=[
  ],
  gloss:{sara:"سارة (اسم)",is:"يكون",on:"على / في",the:"أداة تعريف (الـ)",bus:"أتوبيس",when:"لما",an:"أداة نكرة",old:"كبير في السن",woman:"ست",gets:"تطلع / توصل",full:"مليان",and:"و",has:"عنده",no:"لا / مفيش",seat:"مكان / كرسي",stands:"تقف",up:"فوق",gives:"تدي",her:"بتاعها / ـها",a:"أداة نكرة",place:"مكان",smiles:"تبتسم",says:"تقول",thank:"شكرًا",you:"أنت",tired:"تعبانة",but:"بس",she:"هي",feels:"تحس",good:"كويس",boy:"ولد",sees:"يشوف",his:"بتاعه",to:"لـ",another:"تاني",man:"راجل",small:"صغير",things:"حاجات",change:"تغيّر",day:"يوم"},
  key:[{w:"seat",ar:"مكان / كرسي"},{w:"full",ar:"مليان"},{w:"kindness",ar:"طِيبة"},{w:"change",ar:"يغيّر"},{w:"tired",ar:"تعبان"}]
+}
+,
+{
+ id:"neighbor", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ title:"Tea with the Neighbor", titleAr:"شاي مع الجار",
+ chapters:[
+  {title:"الفصل الأول · الراجل اللي جنبنا", sentences:[
+   {en:"The man next door is old and quiet.", ar:"الراجل اللي جنبنا كبير في السن وهادي."},
+   {en:"Every evening, he sits alone by the window.", ar:"كل مسا، بيقعد لوحده جنب الشباك."},
+   {en:"One day, Sara knocks on his door with a cake.", ar:"في يوم، سارة خبطت على بابه بكيكة."}
+  ]},
+  {title:"الفصل التاني · شاي", sentences:[
+   {en:"He opens the door and smiles.", ar:"فتح الباب وابتسم."},
+   {en:"They drink tea and talk about the city.", ar:"شربوا شاي واتكلموا عن المدينة."},
+   {en:"Now he is not alone anymore.", ar:"دلوقتي هو مش لوحده خلاص."},
+   {en:"A small visit can change a week.", ar:"زيارة صغيرة تقدر تغيّر أسبوع."}
+  ]}
+ ],
+ gloss:{the:"أداة تعريف (الـ)",man:"راجل",next:"اللي جنب",door:"باب",is:"يكون",old:"كبير في السن",and:"و",quiet:"هادي",every:"كل",evening:"مسا",he:"هو",sits:"يقعد",alone:"لوحده",by:"جنب",window:"شباك",one:"واحد",day:"يوم",sara:"سارة (اسم)",knocks:"يخبط",on:"على",his:"بتاعه",with:"مع",a:"أداة نكرة",cake:"كيكة",opens:"يفتح",smiles:"يبتسم",they:"هم",drink:"يشربوا",tea:"شاي",talk:"يتكلموا",about:"عن",city:"مدينة",now:"دلوقتي",not:"مش",anymore:"خلاص",small:"صغير",visit:"زيارة",can:"تقدر",change:"تغيّر",week:"أسبوع"},
+ key:[{w:"neighbor",ar:"جار"},{w:"quiet",ar:"هادي"},{w:"alone",ar:"لوحده"},{w:"visit",ar:"زيارة"},{w:"change",ar:"يغيّر"}]
+},
+{
+ id:"lastbus", level:"A1", levelAr:"مبتدئ", minutes:2, art:"bus",
+ title:"The Last Bus Home", titleAr:"آخر أتوبيس",
+ chapters:[
+  {title:"الفصل الأول · في الشارع", sentences:[
+   {en:"Ali works late and runs to the bus stop.", ar:"علي بيشتغل لحد متأخر وبيركض على موقف الأتوبيس."},
+   {en:"The street is dark and quiet.", ar:"الشارع ضلمة وهادي."},
+   {en:"The last bus is waiting, but the door is closed.", ar:"آخر أتوبيس مستني، بس الباب مقفول."}
+  ]},
+  {title:"الفصل التاني · السواق", sentences:[
+   {en:"He knocks, and the driver opens it.", ar:"خبط، والسواق فتحله."},
+   {en:"Ali has no money for a ticket.", ar:"علي معاه فلوس قليلة، مش كفاية لتذكرة."},
+   {en:"The driver smiles and says: sit down.", ar:"السواق ابتسم وقال: اقعد."},
+   {en:"Ali says thank you and sits near the window.", ar:"علي قال شكرًا وقعد جنب الشباك."}
+  ]}
+ ],
+ gloss:{ali:"علي (اسم)",works:"يشتغل",late:"متأخر",and:"و",runs:"يجري",to:"على / لـ",the:"أداة تعريف (الـ)",bus:"أتوبيس",stop:"موقف / يقف",street:"شارع",is:"يكون",dark:"ضلمة",quiet:"هادي",last:"آخر",waiting:"مستني",but:"بس",door:"باب",closed:"مقفول",he:"هو",knocks:"يخبط",driver:"سواق",opens:"يفتح",it:"ـه",has:"عنده",no:"مفيش",money:"فلوس",for:"عشان / لـ",a:"أداة نكرة",ticket:"تذكرة",smiles:"يبتسم",says:"يقول",sit:"يقعد",down:"تحت",says2:"يقول",thank:"شكرًا",you:"أنت",sits:"يقعد",near:"جنب",window:"شباك"},
+ key:[{w:"last",ar:"آخر"},{w:"waiting",ar:"مستني"},{w:"closed",ar:"مقفول"},{w:"driver",ar:"سواق"},{w:"ticket",ar:"تذكرة"}]
+}
+,
+{
+ id:"rain", level:"A1", levelAr:"مبتدئ", minutes:2, art:"cat",
+ title:"Rain on the Window", titleAr:"مطر على الشباك",
+ chapters:[
+  {title:"الفصل الأول · يوم مطر", sentences:[
+   {en:"It rains all day, and Sara stays at home.", ar:"الدنيا بتمطر طول اليوم، وسارة قاعدة في البيت."},
+   {en:"She sits by the window with a book and a cup of tea.", ar:"بتقعد جنب الشباك بكتاب وكوباية شاي."},
+   {en:"The cat sleeps on the chair, and the room is quiet.", ar:"القطة نايمة على الكرسي، والأوضة هادية."}
+  ]},
+  {title:"الفصل التاني · الشمس", sentences:[
+   {en:"At six, the rain stops and the sun comes out.", ar:"الساعة ستة، المطر وقف والشمس طلعت."},
+   {en:"Sara opens the window and feels the cold air.", ar:"سارة فتحت الشباك وحسّت بالهوا البارد."},
+   {en:"She smiles and says: a good day.", ar:"ابتسمت وقالت: يوم كويس."}
+  ]}
+ ],
+ gloss:{it:"هو (للجو)",rains:"بتمطر",rain:"مطر",all:"كل",day:"يوم",and:"و",sara:"سارة (اسم)",stays:"تقعد / تفضل",at:"في",home:"بيت",she:"هي",sits:"تقعد",by:"جنب",the:"أداة تعريف (الـ)",window:"شباك",with:"مع",a:"أداة نكرة",book:"كتاب",cup:"كوباية",of:"من / بتاع",tea:"شاي",cat:"قطة",sleeps:"بتنام",on:"على",chair:"كرسي",room:"أوضة",is:"يكون",quiet:"هادي",six:"ستة",stops:"يقف",sun:"شمس",comes:"تطلع / تيجي",out:"برا",opens:"تفتح",feels:"تحس",cold:"بارد",air:"هوا",smiles:"تبتسم",says:"تقول",good:"كويس"},
+ key:[{w:"rains",ar:"بتمطر"},{w:"quiet",ar:"هادي"},{w:"stops",ar:"يقف"},{w:"cold",ar:"بارد"},{w:"air",ar:"هوا"}]
+},
+{
+ id:"shop", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ title:"The Shop on the Corner", titleAr:"المحل اللي على الناصية",
+ chapters:[
+  {title:"الفصل الأول · كل يوم", sentences:[
+   {en:"There is a small shop on the corner of our street.", ar:"فيه محل صغير على ناصية شارعنا."},
+   {en:"The old man sells bread, milk and fruit.", ar:"الراجل الكبير بيبيع عيش ولبن وفاكهة."},
+   {en:"He knows every child and every name.", ar:"بيعرف كل طفل وكل اسم."}
+  ]},
+  {title:"الفصل التاني · الباب المقفول", sentences:[
+   {en:"One morning, the shop is closed.", ar:"في صباح، المحل كان مقفول."},
+   {en:"The people wait outside and talk.", ar:"الناس استنت برا واتكلموا."},
+   {en:"At nine, the man opens the door and says sorry.", ar:"الساعة تسعة، الراجل فتح الباب وقال آسف."},
+   {en:"He was sick, but now he is well.", ar:"كان عيان، بس دلوقتي بقى كويس."}
+  ]}
+ ],
+ gloss:{there:"فيه",is:"يكون",a:"أداة نكرة",small:"صغير",shop:"محل",on:"على",corner:"ناصية",of:"من / بتاع",our:"بتاعنا",street:"شارع",the:"أداة تعريف (الـ)",old:"كبير في السن",man:"راجل",sells:"يبيع",bread:"عيش",milk:"لبن",and:"و",fruit:"فاكهة",he:"هو",knows:"يعرف",every:"كل",child:"طفل",name:"اسم",one:"واحد",morning:"صباح",closed:"مقفول",people:"ناس",wait:"يستنوا",outside:"برا",talk:"يتكلموا",at:"الساعة",nine:"تسعة",opens:"يفتح",door:"باب",says:"يقول",sorry:"آسف",was:"كان",sick:"عيان",but:"بس",now:"دلوقتي",well:"كويس"},
+ key:[{w:"shop",ar:"محل"},{w:"corner",ar:"ناصية"},{w:"sells",ar:"يبيع"},{w:"closed",ar:"مقفول"},{w:"sick",ar:"عيان"}]
+},
+{
+ id:"letter", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ title:"A Letter for Sara", titleAr:"جواب لسارة",
+ chapters:[
+  {title:"الفصل الأول · تحت الباب", sentences:[
+   {en:"Sara finds a letter under her door.", ar:"سارة لقت جواب تحت بابها."},
+   {en:"The letter is from her friend in another city.", ar:"الجواب من صاحبتها في مدينة تانية."},
+   {en:"She opens it and reads the words slowly.", ar:"فتحته وقرت الكلام ببطء."}
+  ]},
+  {title:"الفصل التاني · زيارة", sentences:[
+   {en:"Her friend writes: I miss you and I want to visit.", ar:"صاحبتها كتبت: وحشتيني وعايزة أزورك."},
+   {en:"Sara answers with a short letter and a photo.", ar:"سارة ردت بجواب قصير وصورة."},
+   {en:"Two weeks later, her friend comes to the door.", ar:"بعد أسبوعين، صاحبتها جت على الباب."},
+   {en:"They drink tea and talk for hours.", ar:"شربوا شاي واتكلموا لساعات."}
+  ]}
+ ],
+ gloss:{sara:"سارة (اسم)",finds:"تلاقي",a:"أداة نكرة",letter:"جواب",under:"تحت",her:"بتاعها",door:"باب",the:"أداة تعريف (الـ)",is:"يكون",from:"من",friend:"صاحب / صاحبة",in:"في",another:"تاني",city:"مدينة",she:"هي",opens:"تفتح",it:"ـه",and:"و",reads:"تقرأ",words:"كلام / كلمات",slowly:"ببطء",writes:"تكتب",i:"أنا",miss:"أفتقد",you:"أنت",want:"عايزة",to:"عشان",visit:"أزور",answers:"ترد",with:"بـ",short:"قصير",photo:"صورة",two:"اتنين",weeks:"أسابيع",later:"بعد كده",comes:"تيجي",they:"هم",drink:"يشربوا",tea:"شاي",talk:"يتكلموا",for:"لمدة",hours:"ساعات"},
+ key:[{w:"letter",ar:"جواب"},{w:"finds",ar:"تلاقي"},{w:"under",ar:"تحت"},{w:"slowly",ar:"ببطء"},{w:"visit",ar:"يزور"}]
+}
+,
+{
+ id:"interview", level:"B1", levelAr:"متوسط", minutes:4, art:"door",
+ title:"The Interview", titleAr:"المقابلة",
+ chapters:[
+  {title:"الفصل الأول · الصبح", sentences:[
+   {en:"Hana had prepared for the interview for two weeks.", ar:"هنا كانت جهزت للمقابلة لمدة أسبوعين."},
+   {en:"She woke up early, but she still felt nervous.", ar:"صحيت بدري، بس لسه كانت حاسة بالتوتر."},
+   {en:"Her mother made breakfast and told her to be confident.", ar:"مامتها عملتلها فطار وقالتلها خليكي واثقة."},
+   {en:"Hana took a deep breath and left the house.", ar:"هنا خدت نفس عميق وخرجت من البيت."}
+  ]},
+  {title:"الفصل التاني · المكتب", sentences:[
+   {en:"The office was small, but the people were kind.", ar:"المكتب كان صغير، بس الناس كانوا طيبين."},
+   {en:"The manager asked about her experience and her goals.", ar:"المدير سأل عن خبرتها وأهدافها."},
+   {en:"She explained her work slowly and clearly.", ar:"شرحت شغلها بهدوء ووضوح."},
+   {en:"She did not pretend to know everything.", ar:"وهي ماتظاهرتش إنها عارفة كل حاجة."}
+  ]},
+  {title:"الفصل التالت · القرار", sentences:[
+   {en:"Two days later, the phone rang.", ar:"بعد يومين، التليفون رن."},
+   {en:"They offered her the job, and she accepted it immediately.", ar:"عرضوا عليها الشغل، وهي وافقت فورًا."},
+   {en:"She felt proud, but also a little afraid.", ar:"حسّت بالفخر، بس كمان بخوف شوية."},
+   {en:"Her mother smiled and said: you deserve it.", ar:"مامتها ابتسمت وقالت: إنتِ تستاهلي."}
+  ]}
+ ],
+ gloss:{hana:"هنا (اسم)",had:"كان (فعل مساعد)",prepared:"جهّزت",for:"لمدة",the:"أداة تعريف (الـ)",interview:"مقابلة",two:"اتنين",weeks:"أسابيع",she:"هي",woke:"صحيت",up:"فوق",early:"بدري",but:"بس",still:"لسه",felt:"حسّت",nervous:"متوترة",her:"بتاعها / ـها",mother:"مامتها",made:"عملت",breakfast:"فطار",and:"و",told:"قالتلها",to:"إنها",be:"تكون",confident:"واثقة",took:"خدت",a:"أداة نكرة",deep:"عميق",breath:"نفس",left:"خرجت / سابت",house:"بيت",office:"مكتب",was:"كان",small:"صغير",people:"ناس",were:"كانوا",kind:"طيبين",manager:"مدير",asked:"سأل",about:"عن",experience:"خبرة",goals:"أهداف",explained:"شرحت",work:"شغل",slowly:"بهدوء",clearly:"بوضوح",did:"فعل مساعد للنفي",not:"مش",pretend:"تتظاهر",know:"تعرف",everything:"كل حاجة",days:"أيام",later:"بعد كده",phone:"تليفون",rang:"رن",they:"هم",offered:"عرضوا",job:"شغل",accepted:"وافقت",it:"ـه",immediately:"فورًا",proud:"فخورة",also:"كمان",little:"شوية",afraid:"خايفة",smiled:"ابتسمت",said:"قالت",you:"إنتِ",deserve:"تستاهلي"},
+ key:[{w:"interview",ar:"مقابلة"},{w:"nervous",ar:"متوتر"},{w:"confident",ar:"واثق"},{w:"experience",ar:"خبرة"},{w:"accept",ar:"يوافق / يقبل"},{w:"deserve",ar:"يستحق"}]
 }
 ];
 
