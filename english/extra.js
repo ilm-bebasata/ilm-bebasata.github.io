@@ -1,0 +1,139 @@
+/* ============ شيت الكلمة ============ */
+var SH={word:"",ar:"",ctx:"",key:""};
+function norm(w){return w.replace(/[\u2019]/g,"'").toLowerCase();}
+function openSheet(word,si,sentence){
+  SH.word=word; SH.key=norm(word);
+  SH.ar=R.story?(R.story.gloss[SH.key]||""):"";
+  if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
+  SH.ctx=sentence||"";
+  document.getElementById("shWord").textContent=word;
+  document.getElementById("shMean").textContent=SH.ar||"المعنى مش متسجل — أضفها لمكتبتك";
+  document.getElementById("shCtx").textContent=SH.ctx;
+  var btn=document.getElementById("shAdd");
+  if(S.words[SH.key]){btn.textContent="✓ محفوظة في مكتبتك — اضغط للحذف";btn.classList.add("saved");}
+  else{btn.textContent="＋ أضف الكلمة للمكتبة";btn.classList.remove("saved");}
+  document.getElementById("sheetBg").classList.add("on");
+  document.getElementById("sheet").classList.add("on");
+  speak(word,"en-US",0.85);
+}
+function closeSheet(){
+  document.getElementById("sheetBg").classList.remove("on");
+  document.getElementById("sheet").classList.remove("on");
+}
+function speakCurrent(accent){ if(SH.word) speak(SH.word,accent,0.8); }
+document.getElementById("shAdd").addEventListener("click",function(){
+  if(!SH.key)return;
+  if(S.words[SH.key]){
+    delete S.words[SH.key]; save(); toast("اتشالت من المكتبة");
+    this.textContent="＋ أضف الكلمة للمكتبة"; this.classList.remove("saved");
+    document.querySelectorAll("#rText .w.saved").forEach(function(el){if(norm(el.textContent)===SH.key)el.classList.remove("saved");});
+  } else {
+    S.words[SH.key]={en:SH.word,ar:SH.ar,story:R.story?R.story.id:"",ctx:SH.ctx,ts:Date.now()};
+    save(); toast("اتضافت لمكتبتك ✓");
+    this.textContent="✓ محفوظة في مكتبتك — اضغط للحذف"; this.classList.add("saved");
+    document.querySelectorAll("#rText .w").forEach(function(el){if(norm(el.textContent)===SH.key)el.classList.add("saved");});
+  }
+  renderHome(); renderMine();
+});
+
+/* ============ كلمات القصة ============ */
+var wordsStory=null;
+function openWords(id){
+  wordsStory=STORIES.filter(function(s){return s.id===id;})[0];
+  stopPlay();
+  document.getElementById("wordsSub").textContent=wordsStory.titleAr+" · "+wordsStory.key.length+" كلمة";
+  var html="";
+  wordsStory.key.forEach(function(k){
+    var key=norm(k.w), saved=!!S.words[key];
+    html+='<div class="card rowcard">'+
+      '<div style="flex:1;min-width:0"><div class="en">'+k.w+'</div><div class="ar">'+k.ar+'</div></div>'+
+      '<button class="spk" onclick="speak(\''+k.w+'\',\'en-US\',0.8)">🔊</button>'+
+      '<button class="spk" style="'+(saved?'background:#eef7f1;color:#1f9d63':'')+'" onclick="toggleKey(\''+key+'\',\''+k.w+'\',\''+k.ar.replace(/'/g,"")+'\',this)">'+(saved?'✓':'＋')+'</button>'+
+    '</div>';
+  });
+  html+='<div class="chapnav" style="padding:14px 0 6px"><button class="primary" onclick="go(\'s-levels\');renderLib()">رجوع للمكتبة</button><button onclick="startCards()">راجع كلماتك 🃏</button></div>';
+  document.getElementById("wordsList").innerHTML=html;
+  go("s-words");
+}
+function backFromWords(){ go(R.story?"s-read":"s-lib"); }
+function toggleKey(key,en,ar,btn){
+  if(S.words[key]){delete S.words[key];btn.textContent="＋";btn.style.background="";toast("اتشالت");}
+  else{S.words[key]={en:en,ar:ar,story:wordsStory?wordsStory.id:"",ctx:"",ts:Date.now()};btn.textContent="✓";btn.style.background="#eef7f1";btn.style.color="#1f9d63";toast("اتضافت لمكتبتك ✓");}
+  save(); renderHome(); renderMine();
+}
+
+/* ============ مكتبتي ============ */
+function renderMine(){
+  var keys=Object.keys(S.words);
+  document.getElementById("mineSub").textContent=keys.length?keys.length+" كلمة محفوظة":'لسه مفيش كلمات — اضغط أي كلمة في القصة وأضفها';
+  var q=(document.getElementById("mineSearch").value||"").trim().toLowerCase();
+  var list=keys.filter(function(k){return !q||k.indexOf(q)>-1||(S.words[k].ar||"").indexOf(q)>-1;});
+  var box=document.getElementById("mineList");
+  if(!keys.length){box.innerHTML='<div class="card empty"><span class="big">📚</span>مكتبتك فاضية. افتح قصة، اضغط أي كلمة صعبة، واضغط «أضف الكلمة».</div>';return;}
+  if(!list.length){box.innerHTML='<div class="card empty">مفيش كلمة بالبحث ده</div>';return;}
+  var html="";
+  list.sort().forEach(function(k){
+    var w=S.words[k];
+    html+='<div class="card rowcard">'+
+      '<div style="flex:1;min-width:0"><div class="en">'+(w.en||k)+'</div><div class="ar">'+(w.ar||"—")+'</div></div>'+
+      '<button class="spk" onclick="speak(\''+(w.en||k).replace(/'/g,"")+'\',\'en-US\',0.8)">🔊</button>'+
+      '<button class="del" onclick="delWord(\''+k.replace(/'/g,"\\'")+'\')">🗑</button>'+
+    '</div>';
+  });
+  box.innerHTML=html;
+}
+function delWord(k){delete S.words[k];save();renderMine();renderHome();toast("اتشالت من المكتبة");}
+
+/* ============ فلاش كاردز ============ */
+var FC={deck:[],i:0,known:0,total:0,flip:false};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startCards(){
+  var keys=Object.keys(S.words);
+  FC={deck:shuffle(keys.slice()),i:0,known:0,total:keys.length,flip:false};
+  if(current!=="s-cards"){go("s-cards");}else{renderCards();}
+}
+function renderCards(){
+  var area=document.getElementById("cardsArea");
+  document.getElementById("cardsSub").textContent=FC.total?("مراجعة "+FC.total+" كلمة"):"مكتبتك فاضية";
+  if(!FC.total){
+    area.innerHTML='<div class="card empty"><span class="big">🃏</span>مفيش كلمات للمراجعة لسه.<br>اقرأ قصة وأضف الكلمات الصعبة، وهتلاقيها هنا فلاش كاردز.</div>';
+    return;
+  }
+  if(FC.i>=FC.deck.length){
+    area.innerHTML='<div class="card" style="padding:26px 18px;text-align:center">'+
+      '<div style="font-size:38px">🎉</div>'+
+      '<div style="font-size:18px;font-weight:800;color:var(--navy);margin-top:8px">خلصت المراجعة</div>'+
+      '<div style="font-size:13px;color:var(--mut);margin-top:6px">عرفت '+FC.known+' من '+FC.total+' كلمة</div>'+
+      '<button class="play" style="margin:18px auto 0;justify-content:center;display:inline-flex" onclick="startCards()">مراجعة تانية</button>'+
+    '</div>';
+    return;
+  }
+  var w=S.words[FC.deck[FC.i]];
+  var pct=Math.round(FC.i/FC.deck.length*100);
+  area.innerHTML=
+    '<div class="fcmeta"><span>كارت '+(FC.i+1)+' من '+FC.deck.length+'</span><span>✓ '+FC.known+' عرفتها</span></div>'+
+    '<div class="rbar" style="border-radius:99px;overflow:hidden;margin-bottom:14px"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="fc'+(FC.flip?" flip":"")+'" id="fcCard" onclick="flipCard()">'+
+      '<div class="fc-in">'+
+        '<div class="face front"><div class="en">'+(w.en||FC.deck[FC.i])+'</div><div class="hint">اضغط الكارت تشوف المعنى</div></div>'+
+        '<div class="face back"><div class="ar">'+(w.ar||"—")+'</div>'+(w.ctx?'<div class="ex">'+w.ctx+'</div>':'')+
+          '<button class="spk" style="margin-top:14px;width:44px;height:44px" onclick="event.stopPropagation();speak(\''+(w.en||FC.deck[FC.i]).replace(/'/g,"")+'\',\'en-US\',0.8)">🔊</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="fcbtns"><button class="again" onclick="cardAgain()">راجعها تاني</button><button class="known" onclick="cardKnown()">أعرفها ✓</button></div>'+
+    '<p class="hintline">النطق بيشتغل لوحده مع كل كارت جديد.</p>';
+  speak(w.en||FC.deck[FC.i],"en-US",0.85);
+}
+function flipCard(){FC.flip=!FC.flip;var c=document.getElementById("fcCard");if(c)c.classList.toggle("flip",FC.flip);}
+function cardKnown(){FC.known++;FC.i++;FC.flip=false;renderCards();}
+function cardAgain(){var k=FC.deck.splice(FC.i,1)[0];FC.deck.push(k);FC.flip=false;renderCards();}
+
+/* ============ تشغيل ============ */
+var _go=go;
+go=function(id){_go(id);if(id==="s-vocab")renderVocab();if(id==="s-mine")renderMine();if(id==="s-cards"){if(!FC.deck.length){startCards();}else{renderCards();}}if(id==="s-levels")renderHome();if(id==="s-lib")renderLib();};
+touchStreak();
+renderHome();renderLib();renderMine();renderVocab();
+document.getElementById("sheetBg").addEventListener("click",closeSheet);
+window.addEventListener("beforeunload",function(){if(synth){try{synth.cancel();}catch(e){}}});
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
