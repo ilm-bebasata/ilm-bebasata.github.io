@@ -183,6 +183,28 @@ function syncAudio(au,st){
   var idx=Math.min(ws.length-1,Math.max(0,Math.floor(local*ws.length)));
   ws[idx].classList.add("speaking");
 }
+/* ===== اسمع الأول: مشهد صوتي قصير قبل القراءة ===== */
+var LF={timer:null};
+function listenFirst(au,st,btn){
+  if(LF.timer){ clearTimeout(LF.timer); LF.timer=null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(au){
+    try{ au.pause(); }catch(e){}
+    au.currentTime=0;
+    au.play().catch(function(){});
+    if(btn) btn.textContent="🎧 بسمّعك… ١٠ ثواني";
+    LF.timer=setTimeout(function(){
+      try{ au.pause(); }catch(e){}
+      if(btn) btn.textContent="🎧 اسمع الأول · أول ١٠ ثواني";
+      LF.timer=null;
+    },10000);
+    return;
+  }
+  // مفيش صوت أصلي: نسمّع أول جملتين بالـTTS
+  var ch=st.chapters[R.ch], txt=ch.sentences.slice(0,2).map(function(s){return s.en;}).join(" ");
+  if(btn) btn.textContent="🎧 بسمّعك…";
+  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="🎧 اسمع الأول · أول ١٠ ثواني"; });
+}
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
   document.getElementById("rTitle").textContent=st.title;
@@ -201,7 +223,16 @@ function renderChapter(){
         au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
         au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
       }
-    } else ab.innerHTML="";
+      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst">🎧 اسمع الأول · أول ١٠ ثواني</button>';
+      var lb=document.getElementById("listenFirst");
+      if(lb) lb.onclick=function(){ listenFirst(au,st,lb); };
+    } else {
+      ab.innerHTML='<div class="audwrap"><div class="audttl">🎧 اسمع الأول</div>'+
+        '<button class="listenb" id="listenFirst">🎧 اسمع الأول · أول جملتين</button>'+
+        '<div class="audsync">اسمع قبل ما تقرا، وبعدها اقرا وإنت فاهم.</div></div>';
+      var lb2=document.getElementById("listenFirst");
+      if(lb2) lb2.onclick=function(){ listenFirst(null,st,lb2); };
+    }
   }
   var html="",si=0;
   ch.sentences.forEach(function(sen){
