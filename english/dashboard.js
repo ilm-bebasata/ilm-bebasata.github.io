@@ -522,12 +522,12 @@ var DASHBOARD = (function () {
     '.hkd-legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-left:4px}' +
     /* badges */
     '.hkd-badges{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}' +
-    '.hkd-badge{background:' + C.card2 + ';border:1px solid ' + C.line + ';border-radius:14px;padding:9px 4px;text-align:center;opacity:.45}' +
-    '.hkd-badge.on{opacity:1;border-color:' + C.goldD + ';background:#2A2417}' +
-    '.hkd-badge .ic{height:24px;display:flex;align-items:center;justify-content:center;color:' + C.soft + '}' +
-    '.hkd-badge.on .ic{color:' + C.gold + '}' +
-    '.hkd-badge .nm{font-size:9.5px;font-weight:800;margin-top:3px;line-height:1.25;color:' + C.text + '}' +
-    '.hkd-badge .pr{font-size:9px;color:' + C.soft + ';margin-top:2px;direction:ltr}' +
+    '.hkd-badge{background:' + C.card2 + ';border:1px solid ' + C.line + ';border-radius:14px;padding:9px 4px;text-align:center}' +
+    '.hkd-badge.on{border-color:' + C.goldD + ';background:#2A2417}' +
+    '.hkd-badge .ic{height:24px;display:flex;align-items:center;justify-content:center;color:' + C.soft + ';opacity:.6}' +
+    '.hkd-badge.on .ic{color:' + C.gold + ';opacity:1}' +
+    '.hkd-badge .nm{font-size:11px;font-weight:800;margin-top:3px;line-height:1.25;color:' + C.text + '}' +
+    '.hkd-badge .pr{font-size:11px;font-weight:700;color:' + C.soft + ';margin-top:2px;direction:ltr}' +
     /* day off */
     '.hkd-offrow{display:flex;gap:6px;flex-wrap:wrap}' +
     '.hkd-offrow button{background:' + C.card2 + ';border:1px solid ' + C.line + ';color:' + C.text + ';border-radius:11px;' +
