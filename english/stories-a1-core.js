@@ -17,8 +17,8 @@ var STORIES_A1_CORE=[
     "ar": "مستوى"
    },
    {
-    "w": "subject",
-    "ar": "مادة دراسية"
+    "w": "subjects",
+    "ar": "مواد"
    },
    {
     "w": "practice",
@@ -190,19 +190,17 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "Adam does his practice at home.",
-     "fixed": [
-      3
-     ],
      "words": [
       "Adam",
       "does",
       "his",
+      "practice",
       "at",
-      "home"
+      "home."
      ],
-     "why": "الترتيب: الفاعل + الفعل + المفعول + المكان، وكلمة practice محجوزة."
+     "why": "الترتيب: الفاعل + الفعل + المفعول + المكان."
     },
     {
      "type": "fill",
@@ -431,7 +429,7 @@ var STORIES_A1_CORE=[
      },
      {
       "en": "Ali does not allow that, because the cover is not new, and that is the only issue.",
-      "ar": "علي مش سامح بكده، لأن الجراب مش جديد، ودي المشكلة الوحيدة."
+      "ar": "علي مش بيسمح بكده، لأن الجراب مش جديد، ودي المشكلة الوحيدة."
      },
      {
       "en": "But he offers a new one for a bit less than half the price, and the man says yes.",
@@ -558,18 +556,16 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "The man pays in cash.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "The",
       "man",
       "pays",
       "in",
-      "cash"
+      "cash."
      ],
-     "why": "الفاعل + الفعل + طريقة الدفع، وكلمة The محجوزة."
+     "why": "الترتيب: الفاعل + الفعل + طريقة الدفع."
     },
     {
      "type": "mcq",
@@ -908,18 +904,16 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "Adam designs a simple site.",
-     "fixed": [
-      2
-     ],
      "words": [
       "Adam",
       "designs",
+      "a",
       "simple",
-      "site"
+      "site."
      ],
-     "why": "الفاعل + الفعل + a + الصفة + الاسم، وكلمة a محجوزة."
+     "why": "الترتيب: الفاعل + الفعل + a + الصفة + الاسم."
     },
     {
      "type": "mcq",
@@ -1082,8 +1076,8 @@ var STORIES_A1_CORE=[
     "ar": "تأثير / مفعول"
    },
    {
-    "w": "rate",
-    "ar": "معدل / نبض"
+    "w": "pulse",
+    "ar": "نبض"
    }
   ],
   "chapters": [
@@ -1116,8 +1110,8 @@ var STORIES_A1_CORE=[
       "ar": "قال: «حالته واضحة، وهي مش سهلة.»"
      },
      {
-      "en": "His rate is low, and he must rest in bed.",
-      "ar": "معدله واطي، ولازم يستريح في السرير."
+      "en": "His pulse is low, and he must rest in bed.",
+      "ar": "نبضه ضعيف، ولازم يستريح في السرير."
      },
      {
       "en": "The doctor gives him a pill and says, \"Do not be afraid. People do not die from this.\"",
@@ -1137,8 +1131,8 @@ var STORIES_A1_CORE=[
       "ar": "الحبة مفعولها سريع، والوجع بيقل."
      },
      {
-      "en": "It is hard for him to bear the pain, but he does not mind.",
-      "ar": "صعب عليه يستحمل الوجع، بس مش متضايق."
+      "en": "It is hard for him to bear the pain, but he does not complain.",
+      "ar": "صعب عليه يستحمل الوجع، بس مش بيشتكي."
      },
      {
       "en": "Adam sits with him and talks about easy things.",
@@ -1150,8 +1144,8 @@ var STORIES_A1_CORE=[
     "title": "الفصل الرابع · يوم تالت",
     "sentences": [
      {
-      "en": "On the third day, his body is cool, and his rate begins to rise.",
-      "ar": "في اليوم التالت، جسمه برد، ومعدله بدأ يعلى."
+      "en": "On the third day, his body is cool, and his pulse begins to rise.",
+      "ar": "في اليوم التالت، جسمه برد، ونبضه بدأ يعلى."
      },
      {
       "en": "The old man himself says, \"I am strong.\"",
@@ -1188,12 +1182,6 @@ var STORIES_A1_CORE=[
     ],
     "afraid": [
      "scared"
-    ],
-    "cool": [
-     "cold"
-    ],
-    "strong": [
-     "well"
     ]
    },
    "ex": [
@@ -1225,7 +1213,7 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
       [
        "hard",
@@ -1240,26 +1228,24 @@ var STORIES_A1_CORE=[
        "scared"
       ],
       [
-       "strong",
-       "well"
+       "pulse",
+       "نبض"
       ]
      ],
-     "why": "hard = difficult، easy = simple، afraid = scared، strong = well."
+     "why": "hard = difficult، easy = simple، afraid = scared، pulse = نبض."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "His body is cool again.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "His",
       "body",
       "is",
       "cool",
-      "again"
+      "again."
      ],
-     "why": "His محجوزة، وبعدها الاسم + is + الصفة + again."
+     "why": "الترتيب: الفاعل + is + الصفة + again."
     },
     {
      "type": "mcq",
@@ -1295,7 +1281,7 @@ var STORIES_A1_CORE=[
       "After a month"
      ],
      "answer": 0,
-     "why": "في اليوم التالت جسمه برد ومعدله بدأ يعلى."
+     "why": "في اليوم التالت جسمه برد ونبضه بدأ يعلى."
     },
     {
      "type": "mcq",
@@ -1376,7 +1362,6 @@ var STORIES_A1_CORE=[
    "pain": "وجع",
    "people": "ناس",
    "pill": "حبة دواء",
-   "rate": "معدل / نبض",
    "real": "حقيقي",
    "rest": "يستريح",
    "rise": "يعلى",
@@ -1396,7 +1381,8 @@ var STORIES_A1_CORE=[
    "to": "لـ / عشان",
    "two": "اتنين",
    "up": "فوق",
-   "with": "مع"
+   "with": "مع",
+   "pulse": "نبض"
   },
   "words": 160
  },
@@ -1485,8 +1471,8 @@ var STORIES_A1_CORE=[
       "ar": "الكابتن خد الكورة وراح لقدام."
      },
      {
-      "en": "One good action from Adam gives the team a second goal in the last part of the game.",
-      "ar": "حركة كويسة من آدم إدت الفريق جون تاني في آخر جزء من الماتش."
+      "en": "One good action from Adam gives the team the equaliser in the last part of the game.",
+      "ar": "حركة كويسة من آدم إدت الفريق جون التعادل في آخر جزء من الماتش."
      }
     ]
    },
@@ -1524,9 +1510,6 @@ var STORIES_A1_CORE=[
     }
    ],
    "synonyms": {
-    "win": [
-     "beat"
-    ],
     "game": [
      "match"
     ],
@@ -1569,12 +1552,8 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
-      [
-       "win",
-       "beat"
-      ],
       [
        "game",
        "match"
@@ -1586,23 +1565,25 @@ var STORIES_A1_CORE=[
       [
        "small",
        "little"
+      ],
+      [
+       "captain",
+       "كابتن"
       ]
      ],
-     "why": "win = beat، game = match، happy = glad، small = little."
+     "why": "game = match، happy = glad، small = little، captain = كابتن."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "The captain goes forward.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "The",
       "captain",
       "goes",
-      "forward"
+      "forward."
      ],
-     "why": "The محجوزة، وبعدها الفاعل + الفعل + الاتجاه."
+     "why": "الترتيب: الفاعل + الفعل + الاتجاه."
     },
     {
      "type": "mcq",
@@ -1823,7 +1804,7 @@ var STORIES_A1_CORE=[
     "title": "الفصل الثالث · فوايد",
     "sentences": [
      {
-      "en": "The government says the road is good for the social life of the town.",
+      "en": "The government says the road is good for life in the town.",
       "ar": "الحكومة بتقول إن الطريق كويس لحياة الناس الاجتماعية في البلد."
      },
      {
@@ -1862,7 +1843,7 @@ var STORIES_A1_CORE=[
    "grammar": [
     {
      "t": "will للمستقبل",
-     "b": "will + الفعل زي ما هو، ومش بيتغير مع he / it: The road will bring more cars. It will help the economic life."
+     "b": "will + الفعل زي ما هو، ومش بيتغير مع he / it: The road will bring more cars. It will help the local economy."
     },
     {
      "t": "some / some ... not",
@@ -1885,9 +1866,6 @@ var STORIES_A1_CORE=[
     ],
     "small": [
      "little"
-    ],
-    "open": [
-     "free"
     ]
    },
    "ex": [
@@ -1942,18 +1920,16 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "The town will grow fast.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "The",
       "town",
       "will",
       "grow",
-      "fast"
+      "fast."
      ],
-     "why": "The محجوزة، وبعدها الفاعل + will + الفعل + الصفة."
+     "why": "الترتيب: الفاعل + will + الفعل + الصفة."
     },
     {
      "type": "mcq",
@@ -2287,19 +2263,17 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "He sends a letter every month.",
-     "fixed": [
-      2
-     ],
      "words": [
       "He",
       "sends",
+      "a",
       "letter",
       "every",
-      "month"
+      "month."
      ],
-     "why": "a محجوزة، وبعدها الاسم + every + month."
+     "why": "الترتيب: الفاعل + الفعل + a + الاسم + every + month."
     },
     {
      "type": "mcq",
@@ -2640,19 +2614,17 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "Adam reads about a new position.",
-     "fixed": [
-      2
-     ],
      "words": [
       "Adam",
       "reads",
+      "about",
       "a",
       "new",
-      "position"
+      "position."
      ],
-     "why": "about محجوزة، وبعدها a + الصفة + الاسم."
+     "why": "الترتيب: الفاعل + الفعل + about + a + الصفة + الاسم."
     },
     {
      "type": "mcq",
@@ -2799,16 +2771,16 @@ var STORIES_A1_CORE=[
   "titleAr": "الكتاب القديم",
   "key": [
    {
-    "w": "describe",
-    "ar": "يوصف / يحكي"
+    "w": "describes",
+    "ar": "يوصف"
    },
    {
-    "w": "consider",
-    "ar": "يفكر في / يعتبر"
+    "w": "considers",
+    "ar": "يفكر في"
    },
    {
-    "w": "seem",
-    "ar": "يبدو / يبان"
+    "w": "seems",
+    "ar": "يبان"
    },
    {
     "w": "view",
@@ -2913,9 +2885,6 @@ var STORIES_A1_CORE=[
     }
    ],
    "synonyms": {
-    "quite": [
-     "very"
-    ],
     "real": [
      "true"
     ],
@@ -2958,12 +2927,8 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
-      [
-       "quite",
-       "very"
-      ],
       [
        "real",
        "true"
@@ -2975,24 +2940,26 @@ var STORIES_A1_CORE=[
       [
        "famous",
        "known"
+      ],
+      [
+       "book",
+       "كتاب"
       ]
      ],
-     "why": "quite = very، real = true، view = opinion، famous = known."
+     "why": "real = true، view = opinion، famous = known، book = كتاب."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "Adam finds an old book.",
-     "fixed": [
-      2
-     ],
      "words": [
       "Adam",
       "finds",
+      "an",
       "old",
-      "book"
+      "book."
      ],
-     "why": "an محجوزة، وبعدها الصفة + الاسم."
+     "why": "الترتيب: الفاعل + الفعل + an + الصفة + الاسم."
     },
     {
      "type": "mcq",
@@ -3155,7 +3122,7 @@ var STORIES_A1_CORE=[
     "ar": "قرار"
    },
    {
-    "w": "choose",
+    "w": "chooses",
     "ar": "يختار"
    },
    {
@@ -3257,9 +3224,6 @@ var STORIES_A1_CORE=[
     }
    ],
    "synonyms": {
-    "special": [
-     "different"
-    ],
     "idea": [
      "plan"
     ],
@@ -3302,7 +3266,7 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
       [
        "certain",
@@ -3317,25 +3281,23 @@ var STORIES_A1_CORE=[
        "plan"
       ],
       [
-       "special",
-       "different"
+       "cake",
+       "تورتة / كيك"
       ]
      ],
-     "why": "certain = sure، choose = pick، idea = plan، special = different."
+     "why": "certain = sure، choose = pick، idea = plan، cake = تورتة / كيك."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "He calls the shop.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "He",
       "calls",
       "the",
-      "shop"
+      "shop."
      ],
-     "why": "He محجوزة، وبعدها الفعل + المفعول."
+     "why": "الترتيب: الفاعل + الفعل + المفعول."
     },
     {
      "type": "mcq",
@@ -3540,7 +3502,7 @@ var STORIES_A1_CORE=[
      },
      {
       "en": "Adam shows him his bag, and the man puts it in the right part of the boat.",
-      "ar": "آدم وراه شنطته، والراجل حطها في الجزء الصح من القارب."
+      "ar": "آدم ورّاه شنطته، والراجل حطها في الجزء الصح من القارب."
      },
      {
       "en": "There is not any wind at first, so the boat is slow.",
@@ -3586,7 +3548,7 @@ var STORIES_A1_CORE=[
      },
      {
       "en": "The man says, \"It means we come again next week, and that includes you.\"",
-      "ar": "الراجل قال: «معناه إننا نيجي تاني الأسبوع الجاي، وده بيشملك انت كمان.»"
+      "ar": "الراجل قال: «معناه إننا نيجي تاني الأسبوع الجاي، وده بيشملك إنت كمان.»"
      }
     ]
    }
@@ -3607,9 +3569,6 @@ var STORIES_A1_CORE=[
     }
    ],
    "synonyms": {
-    "great": [
-     "big"
-    ],
     "meet": [
      "see"
     ],
@@ -3652,12 +3611,8 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
-      [
-       "great",
-       "big"
-      ],
       [
        "meet",
        "see"
@@ -3669,25 +3624,27 @@ var STORIES_A1_CORE=[
       [
        "fast",
        "quick"
+      ],
+      [
+       "wave",
+       "موجة"
       ]
      ],
-     "why": "great = big، meet = see، quiet = calm، fast = quick."
+     "why": "meet = see، quiet = calm، fast = quick، wave = موجة."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "They go on a boat trip.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "They",
       "go",
       "on",
       "a",
       "boat",
-      "trip"
+      "trip."
      ],
-     "why": "They محجوزة، وبعدها الفعل + on + a + boat trip."
+     "why": "الترتيب: الفاعل + الفعل + on + a + boat trip."
     },
     {
      "type": "mcq",
@@ -3834,7 +3791,7 @@ var STORIES_A1_CORE=[
    "wind": "هوا",
    "with": "مع",
    "worse": "أسوأ",
-   "you": "انت",
+   "you": "إنت",
    "yours": "بتاعك"
   },
   "words": 164
@@ -3865,7 +3822,7 @@ var STORIES_A1_CORE=[
     "ar": "ممكن"
    },
    {
-    "w": "cause",
+    "w": "causes",
     "ar": "يسبب"
    }
   ],
@@ -3966,9 +3923,6 @@ var STORIES_A1_CORE=[
     "bad": [
      "poor"
     ],
-    "cold": [
-     "cool"
-    ],
     "happy": [
      "glad"
     ],
@@ -4008,7 +3962,7 @@ var STORIES_A1_CORE=[
     },
     {
      "type": "match",
-     "q": "Match each word with a word that means the same.",
+     "q": "Match each word with its meaning or with a word that means the same.",
      "pairs": [
       [
        "reach",
@@ -4019,31 +3973,29 @@ var STORIES_A1_CORE=[
        "aid"
       ],
       [
-       "cold",
-       "cool"
-      ],
-      [
        "happy",
        "glad"
+      ],
+      [
+       "driver",
+       "سواق"
       ]
      ],
-     "why": "reach = arrive، help = aid، cold = cool، happy = glad."
+     "why": "reach = arrive، help = aid، happy = glad، driver = سواق."
     },
     {
      "type": "order",
-     "q": "Put the words in order. One word is already in place.",
+     "q": "Put the words in order.",
      "answer": "The bus moves against the wind.",
-     "fixed": [
-      0
-     ],
      "words": [
+      "The",
       "bus",
       "moves",
       "against",
       "the",
-      "wind"
+      "wind."
      ],
-     "why": "The محجوزة، وبعدها الفاعل + الفعل + against + the wind."
+     "why": "الترتيب: الفاعل + الفعل + against + the wind."
     },
     {
      "type": "mcq",
