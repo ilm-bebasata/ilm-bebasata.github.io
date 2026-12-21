@@ -315,7 +315,7 @@ function stepIntro(){
     '<div class="mascot"><div class="mascotart"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#16265a"/><path d="M11 15 9 4l9 6h12l9-6-2 11" fill="#16265a"/><circle cx="18.5" cy="25" r="2.6" fill="#ffc94d"/><circle cx="29.5" cy="25" r="2.6" fill="#ffc94d"/><path d="M21 32h6l-3 3z" fill="#ff8a3c"/></svg></div><div class="mascotmsg" id="mascotMsg">أهلاً بيك!</div></div>' +
     '<div id="goalbar" class="goalbox"></div>' +
     '<div class="quickrow"><button class="qbtn" onclick="G.board()">لوحة الترتيب</button><button class="qbtn" onclick="G.badges()">الشارات</button><button class="qbtn" onclick="G.setGoal(5)">هدف ٥ د</button><button class="qbtn" onclick="G.setGoal(10)">١٠ د</button><button class="qbtn" onclick="G.setGoal(20)">٢٠ د</button></div>' +
-    '<div class="foot">' + LES.keywords.length + ' كلمة · ' + LES.ex.length + ' تمرين · قصة في فصلين · ' + LES.quiz.length + ' سؤال كويز</div>';
+    '<div class="foot">' + LES.keywords.length + ' كلمة · ' + LES.ex.length + ' تمرين · قصة في <span class="num">' + D.chapters.length + '</span> فصول · <span class="num">' + LES.quiz.length + '</span> سؤال كويز</div>';
   setBar('<button class="primary org" onclick="next()">يلا نبدأ ›</button>');
   if(window.G){ G.renderStats(); G.mascotMsg(); }
 }
@@ -465,7 +465,7 @@ function stepEx(st){
         srsMark(it.pairs[+st.sel.dataset.i][0]);
         G.wrong(); mascot(false);
         document.getElementById("fb").className = "fb bad";
-        document.getElementById("fb").innerHTML = '✗ Not quite.<span class="why">' + isolate(it.explain || "") + '</span>';
+        document.getElementById("fb").innerHTML = '<span class="ltr">✗ Not quite.</span><span class="why">' + isolate(it.explain || "") + '</span>';
       }
     }; })(rs[r]);
     setBar('<button class="primary" disabled>Match all the pairs</button>');
@@ -497,12 +497,12 @@ function finishItem(st, ok, why, word){
   var fb = document.getElementById("fb");
   if(ok){
     SESS.correct++; G.addXp(10); G.sound(true); mascot(true);
-    fb.className = "fb good"; fb.innerHTML = "✓ Correct.";
+    fb.className = "fb good"; fb.innerHTML = '<span class="ltr">✓ Correct.</span>';
   } else {
     G.wrong(); mascot(false);
     SESS.wrong.push({ word: word || (st.it && st.it.word) || (st.it && st.it.q) || "سؤال", why: why || "" });
     if(word) srsMark(word);
-    fb.className = "fb bad"; fb.innerHTML = '✗ Not quite.<span class="why">' + isolate(why || "") + '</span>';
+    fb.className = "fb bad"; fb.innerHTML = '<span class="ltr">✗ Not quite.</span><span class="why">' + isolate(why || "") + '</span>';
   }
   setBar('<button class="primary" onclick="next()">Continue ›</button>');
   document.getElementById("stage").scrollIntoView({block:"start"});
@@ -582,6 +582,12 @@ function boot(){
       step().pick = ans === "wrong" ? (it.answer + 1) % it.options.length : it.answer;
       checkMcq();
     }
+  }
+  var sess = ""; try{ sess = new URLSearchParams(location.search).get("sess") || ""; }catch(e){}
+  if(sess){
+    var p = sess.split(","), c = +p[0] || 0, tt = +p[1] || 0;
+    SESS = { correct:c, total:tt, wrong:(LES.ex.slice(0, Math.max(0, tt - c)) || []).map(function(e){ return { word:e.word || "question", why:e.explain || e.why || "" }; }) };
+    cur = SEQ.length - 1; renderStep();
   }
   if(q === "celebrate"){ G.data.xp = 340; G.data.streak = 4; G.data.minToday = 7; G.completeLesson(4,5); }
   else if(q === "board"){ G.data.weekXp = 210; G.board(); }
