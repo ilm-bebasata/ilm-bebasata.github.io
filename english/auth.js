@@ -233,9 +233,9 @@
       '</div>';
     document.body.appendChild(ov);
 
-    var t = document.createElement("div");
-    t.id = "hkToast";
-    document.body.appendChild(t);
+    /* app.v5.js بيعمل #hkToast عند أول رسالة — نستخدمه بدل ما نعمل واحد تاني بنفس الـid */
+    var t = document.getElementById("hkToast");
+    if (!t) { t = document.createElement("div"); t.id = "hkToast"; document.body.appendChild(t); }
 
     UI.fab = fab; UI.overlay = ov; UI.body = $("#hkBody", ov); UI.title = $("#hkTitle", ov);
     $("#hkClose", ov).addEventListener("click", closePanel);
