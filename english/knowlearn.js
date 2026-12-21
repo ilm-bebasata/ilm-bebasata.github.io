@@ -141,10 +141,10 @@
       "width:100%;margin-top:9px}" +
     "#introBody .hkkl-btn{font-family:inherit!important;font-size:12.5px!important;font-weight:800!important;" +
       "line-height:1!important;letter-spacing:0!important;padding:8px 12px!important;margin:0!important;" +
-      "width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;" +
+      "width:auto!important;height:auto!important;min-width:0!important;min-height:40px!important;" +
       "border-radius:11px!important;border:1px solid #37464F!important;background:#1B2A31!important;" +
       "color:#F1F7FB!important;cursor:pointer!important;white-space:nowrap!important;box-shadow:none!important;" +
-      "display:inline-block!important;text-align:center!important;vertical-align:middle!important}" +
+      "display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;vertical-align:middle!important}" +
     "#introBody .hkkl-btn:active{background:#26363E!important}" +
     "#introBody .hkkl-know.hkkl-on{background:#58CC02!important;border-color:#58CC02!important;color:#0E1A12!important}" +
     "#introBody .hkkl-learn.hkkl-on{background:#1E3A2B!important;border-color:#58CC02!important;color:#58CC02!important}" +
