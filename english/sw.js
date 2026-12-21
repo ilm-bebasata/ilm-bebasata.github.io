@@ -1,6 +1,6 @@
-var CACHE='hakayat-v29';
-var SHELL=['./','./index.html','./app.v7.css','./stories.js','./vocab.js','./art.js','./app.v5.js','./extra.js','./progress.js','./manifest.webmanifest','./icon.svg','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./adam-ok.svg','./adam-happy.svg'];
-var NET=['index.html','app.v7.css','app.v5.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
+var CACHE='hakayat-v30';
+var SHELL=['./','./index.html','./app.v7.css','./stories.js','./vocab.js','./art.js','./app.v5.js','./extra.js','./progress.js','./stories-b2.js','./practice.js','./practice.css','./auth.js','./chat.css','./manifest.webmanifest','./icon.svg','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./adam-ok.svg','./adam-happy.svg'];
+var NET=['index.html','app.v7.css','app.v5.js','stories.js','stories-b2.js','vocab.js','art.js','practice.js','practice.css','auth.js','chat.css','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
