@@ -634,8 +634,8 @@ body.w2w .sent{line-height:1.5}
 #rText .sent .ar{direction:rtl;text-align:right;display:block}
 #rText .sent .w{direction:ltr}
 /* v42: no space before punctuation in the reader */
-#rText .sent .w.punct{margin-left:0!important;margin-right:3px!important}
-#rText .sent .w.punct.qopen{margin-left:3px!important;margin-right:0!important}
+#rText .sent .punct{display:inline-block;margin-left:-3px!important;margin-right:0!important}
+#rText .sent .punct.qopen{margin-left:0!important;margin-right:0!important}
 
 
 /* v23: keep the practice FAB off the reader so it stops covering the chat button */
@@ -1640,6 +1640,7 @@ body.hk-en .aboutp{text-align:left}
 <script src="lesson.js?v=11"></script>
 <script src="extra.js?v=11"></script>
 <script src="knowlearn.js?v=1"></script>
+<script src="guide.js?v=1"></script>
 <link rel="stylesheet" href="practice.css?v=1">
 <script src="practice.js?v=1"></script>
 <script src="auth.js"></script>
@@ -2086,16 +2087,35 @@ body.hk-en .aboutp{text-align:left}
 <script src="srs.js?v=1"></script>
 
 <script>
-/* v42: every word span carries a 3px gap, so punctuation drifted away from the word */
+/* v43: punctuation is a bare text node between word spans; wrap it so it tucks against the word */
 (function(){
-  function fixPunct(){
-    var ws=document.querySelectorAll('#rText .sent .w');
-    for(var i=0;i<ws.length;i++){
-      var t=(ws[i].textContent||'').trim();
-      if(!t) continue;
-      if(/^[,.!?;:\u061F\u060C'"\u201D\u2019\u00BB)\]]+$/.test(t)){ ws[i].classList.add('punct'); ws[i].classList.remove('qopen'); }
-      else if(/^["\u201C\u2018\u00AB(\[]+$/.test(t)){ ws[i].classList.add('punct','qopen'); }
+  var CLOSE=/^[,.!?;:\u061F\u060C'"\u201D\u2019\u00BB)\]]+/;
+  var OPEN=/^["\u201C\u2018\u00AB(\[]+$/;
+  function wrapSent(sent){
+    var kids=[].slice.call(sent.childNodes);
+    for(var i=0;i<kids.length;i++){
+      var n=kids[i];
+      if(n.nodeType===3){
+        var t=n.nodeValue||'';
+        var m=t.match(CLOSE);
+        if(m && m[0]){
+          var sp=document.createElement('span');
+          sp.className='punct';
+          sp.textContent=m[0];
+          var rest=t.slice(m[0].length);
+          sent.insertBefore(sp,n);
+          if(rest) n.nodeValue=rest; else sent.removeChild(n);
+        }
+      } else if(n.nodeType===1 && n.classList && n.classList.contains('w')){
+        var wt=(n.textContent||'').trim();
+        if(wt && wt.length<=2 && CLOSE.test(wt)){ n.classList.add('punct'); }
+        else if(wt && OPEN.test(wt)){ n.classList.add('punct','qopen'); }
+      }
     }
+  }
+  function fixPunct(){
+    var sents=document.querySelectorAll('#rText .sent');
+    for(var i=0;i<sents.length;i++) wrapSent(sents[i]);
   }
   var el=document.getElementById('rText');
   if(el && window.MutationObserver){ new MutationObserver(fixPunct).observe(el,{childList:true,subtree:true}); }
