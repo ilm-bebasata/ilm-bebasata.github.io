@@ -409,11 +409,11 @@ var STORIES_B2 = [
      },
      {
       "en": "She asked him if he knew anyone in the area, and he said almost nobody.",
-      "ar": "سألته إذا كان يعرف حد في المنطقة، فقال تقريبًا محدش."
+      "ar": "سألته لو يعرف حد في المنطقة، قال ميعرفش حد تقريبًا."
      },
      {
       "en": "She asked if he knew anything about her aunt, and he said only her name.",
-      "ar": "سألته إذا كان يعرف حاجة عن عمتها، فقال بس اسمها."
+      "ar": "سألته لو يعرف حاجة عن عمتها، قال ميعرفش غير اسمها."
      },
      {
       "en": "Vera smiled and said that her aunt had a great tragedy three years ago.",
@@ -463,7 +463,7 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "The aunt talked about shooting and about birds, and he listened politely.",
-      "ar": "عمتها اتكلمت عن الصيد وعن الطيور، وهو سمع بأدب."
+      "ar": "عمتها اتكلمت عن الصيد وعن الطيور، وهو سمعها بأدب من غير ما يقاطعها."
      },
      {
       "en": "He tried to change the subject to something less sad.",
@@ -524,7 +524,7 @@ var STORIES_B2 = [
      },
      {
       "en": "Her aunt asked her what she was saying, and she said nothing at all.",
-      "ar": "عمتها سألتها بتقول إيه، فقالت ولا حاجة."
+      "ar": "عمتها سألتها بتقول إيه، قالت مفيش حاجة خالص."
      },
      {
       "en": "Framton never learned that the tragedy had been invented in one minute.",
@@ -1505,7 +1505,7 @@ var STORIES_B2 = [
    "took": "خدت",
    "i": "أنا",
    "lent": "سلّف",
-   "you": "أنت",
+   "you": "إنت",
    "false": "مضروب / مش أصلي",
    "worth": "يستحق (قيمة)",
    "stood": "وقف",
@@ -1625,7 +1625,7 @@ var STORIES_B2 = [
      },
      {
       "en": "Herbert had been caught in a machine, and he was dead.",
-      "ar": "هربرت اتمسك في ماكينة، ومات."
+      "ar": "هربرت اتشد في ماكينة، ومات."
      },
      {
       "en": "The company did not accept responsibility, but they sent two hundred pounds.",
@@ -2047,7 +2047,7 @@ var STORIES_B2 = [
      },
      {
       "en": "The girl asked her to tell a story, and she said she knew none.",
-      "ar": "البنت طلبت منها تحكيلهم حكاية، فقالت إنها مش عارفة حكايات."
+      "ar": "البنت طلبت منها تحكيلهم حكاية، قالت إنها مابتعرفش حكايات."
      },
      {
       "en": "Then she told them about a fox she had seen when she was a child.",
@@ -2117,7 +2117,7 @@ var STORIES_B2 = [
      },
      {
       "en": "For forty years she had been busy, and busy had been enough.",
-      "ar": "أربعين سنة كانت مشغولة، والمشغولية كانت كفاية."
+      "ar": "أربعين سنة كانت مشغولة، والانشغال كان كفاية."
      },
      {
       "en": "Now she knew the name of the thing that was missing.",
@@ -2281,7 +2281,7 @@ var STORIES_B2 = [
    "cheek": "خد",
    "boy": "ولد",
    "thank": "يشكر",
-   "you": "أنت",
+   "you": "إنت",
    "turned": "لفّ / بقى",
    "went": "مشي",
    "down": "تحت",
@@ -2387,7 +2387,7 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "It was a dark autumn night, and the banker was giving a small party in his study.",
-      "ar": "كانت ليلة خريف ضلمة، والبنكر كان عامل عَزومة صغيرة في مكتبه."
+      "ar": "كانت ليلة خريف ضلمة، والبنكر كان عامل عزومة صغيرة في مكتبه."
      },
      {
       "en": "Among his guests was a young lawyer with quick eyes and a quiet voice.",
@@ -2428,7 +2428,7 @@ var STORIES_B2 = [
      },
      {
       "en": "He was given a piano, books, wine, and permission to write letters.",
-      "ar": "اتدا له بيانو وكتب ونبيت وإذن يكتب جوابات."
+      "ar": "اتداله بيانو وكتب ونبيت وإذن يكتب جوابات."
      },
      {
       "en": "In the first year he asked for books on languages, and he learned six of them.",
@@ -2534,7 +2534,7 @@ var STORIES_B2 = [
      },
      {
       "en": "“You may think I am mad,” the letter said, “but I am free of wanting anything.”",
-      "ar": "«ممكن تفتكر إني مجنون،» الخطاب قال، «بس أنا حر من إني أعوز حاجة.»"
+      "ar": "«ممكن تفتكر إني مجنون،» الخطاب قال، «بس أنا حر، ومش عايز حاجة.»"
      },
      {
       "en": "The banker put the letter down and walked out of the lodge into the cold.",
@@ -2603,7 +2603,7 @@ var STORIES_B2 = [
    "i": "أنا",
    "will": "هـ (مستقبل)",
    "bet": "يراهن",
-   "you": "أنت",
+   "you": "إنت",
    "two": "اتنين",
    "million": "مليون",
    "cannot": "مش قادر",
@@ -3327,7 +3327,7 @@ var STORIES_B2 = [
      },
      {
       "en": "The princess had her father's blood, and she had one thing the law did not expect.",
-      "ar": "الأميرة كان فيها دم أبوها، وكان عندها حاجة القانون مكانش متوقعها."
+      "ar": "الأميرة كانت فيها دم أبوها، وكان عندها حاجة القانون مكانش متوقعها."
      },
      {
       "en": "She knew which door held the tiger, because she had paid for the information.",
@@ -3606,7 +3606,7 @@ var STORIES_B2 = [
    "is": "يكون",
    "happened": "حصل",
    "tell": "يحكي / يقول",
-   "you": "أنت",
+   "you": "إنت",
    "chose": "اختارت",
    "love": "يحب",
    "enough": "كفاية",
