@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316265a'/%3E%3Cpath d='M16 20h14a6 6 0 0 1 6 6v20a6 6 0 0 0-6-6H16z' fill='%23ff8a3c'/%3E%3Cpath d='M48 20H34a6 6 0 0 0-6 6v20a6 6 0 0 1 6-6h14z' fill='%23fff' opacity='.85'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="app.v3.css">
+<link rel="stylesheet" href="app.v5.css">
 </head>
 <body>
 <div class="app">
@@ -152,6 +152,17 @@
     <div class="wrap" id="resultArea"></div>
   </section>
 
+  <section id="s-celebrate" class="screen">
+    <div class="wrap celwrap">
+      <div class="celchar"><img id="celImg" src="peeps/nour-cheer.svg" alt=""></div>
+      <h2 class="celtitle" id="celTitle">شغل عظيم!</h2>
+      <div class="celxp"><b id="celXp">+20</b><span>XP</span></div>
+      <div class="celstars" id="celStars"><i></i><i></i><i></i></div>
+      <p class="celmsg" id="celMsg">خلصت الدرس — جاي أحسن</p>
+      <button class="celbtn" onclick="go('s-path')">كمّل ›</button>
+    </div>
+  </section>
+
   <section id="s-about" class="screen">
     <div class="top" style="padding-bottom:16px">
       <button class="iconbtn light" onclick="go('s-levels')">‹</button>
@@ -241,7 +252,8 @@
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
 <script src="art.js?v=11"></script>
-<script src="app.v3.js"></script>
+<div id="mascot" class="mascotwrap"><div id="mascotMsg" class="mascotbubble">أهلاً! نبدأ درس النهاردة؟</div><img id="mascotImg" src="peeps/nour-happy.svg" alt=""></div>
+<script src="app.v5.js"></script>
 <script src="progress.js?v=11"></script>
 <script src="lesson.js?v=11"></script>
 <script src="extra.js?v=11"></script>
