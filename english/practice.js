@@ -491,7 +491,7 @@
     ["A1", "A2", "B1"].forEach(function (c) {
       var n = PL.band[c];
       h += '<div class="hkp-card hkp-row"><div class="hkp-grow"><div class="hkp-en" style="font-size:13.5px">أسئلة ' + c + '</div></div>' +
-        '<span class="hkp-chip' + (n >= 3 ? " g" : "") + '">' + n + " / 5</span></div>";
+        '<span class="hkp-chip' + (n >= 3 ? " g" : "") + '"><bdi dir="ltr">' + n + " / 5</bdi></span></div>";
     });
     h += '<div class="hkp-sub">ابدأ من مستوى ' + lv + '، ولو حسّيته سهل جرّب اللي بعده.</div>';
     h += '<button type="button" class="hkp-btn" id="hkpGoLv">افتح مستوى ' + lv + "</button>";
