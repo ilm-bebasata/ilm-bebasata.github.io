@@ -129,7 +129,7 @@ function renderLib(){
     html+='<button class="card story" onclick="openStory(\''+s.id+'\')">'+
       '<div class="cover">'+ART[s.art]+
         '<div class="chip">'+s.level+'</div>'+
-        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+'VOA · ملك عام</div>':'')+
+        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+((s.source.name||'VOA')+' · ملك عام')+'</div>':'')+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
@@ -206,31 +206,41 @@ function toastMsg(msg){
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
-  var code=libLevel||"A1";
-  var L=pathList();
-  var lv=LEVELS.filter(function(x){return x.code===code;})[0]||{code:code,name:""};
-  var el=document.getElementById("pLevel"); if(el) el.textContent=code+" · "+lv.name;
-  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
-  if(!L.length){box.innerHTML="";return;}
+  var L=pathList(); if(!L.length){box.innerHTML="";return;}
+  var st=L[0];
   var fo=pathFirstOpen(L);
-  var ui=Math.floor((fo>=L.length?L.length-1:fo)/PER_UNIT);
-  var unit=L.slice(ui*PER_UNIT,(ui+1)*PER_UNIT);
-  var done=unit.filter(function(s){return S.read[s.id];}).length;
-  var uT=document.getElementById("pUnit"); if(uT) uT.textContent="الوحدة "+(ui+1)+" · "+unit[0].titleAr;
-  var pT=document.getElementById("pProg"); if(pT) pT.textContent=done+"/"+unit.length;
-  var fT=document.getElementById("pFill"); if(fT) fT.style.width=Math.round(done/unit.length*100)+"%";
+  var el=document.getElementById("pUnit"); if(el) el.textContent="Unit 1 · "+st.title;
+  var mt=document.getElementById("pMeta");
+  if(mt) mt.textContent=(st.level||"A1")+" · "+(st.chapters.length+3)+" lessons · "+Object.keys(st.gloss||{}).length+" words";
+  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
+  var steps=[
+    {k:"words", label:"الكلمات", open:true},
+    {k:"story", label:"القصة · الجزء 1", open:true},
+    {k:"test",  label:"اختبار الكلمات", open:false},
+    {k:"quiz",  label:"الفهم", open:false}
+  ];
+  var doneSteps=S.read[st.id]?1:0;
   var html="";
-  unit.forEach(function(s,i){
-    var gi=ui*PER_UNIT+i;
-    var isDone=!!S.read[s.id];
-    var isOpen=gi===fo;
-    var locked=gi>fo;
-    var cls="pnode"+(isDone?" done":"")+(isOpen?" cur":"")+(locked?" locked":"");
-    var inner=isDone?'<i class="ic-check"></i>':(locked?'<i class="ic-lock"></i>':'<span class="num">'+(gi+1)+'</span>');
-    html+='<button class="'+cls+'" data-sid="'+s.id+'" onclick="pathTap(this.dataset.sid)">'+inner+
-          '<span class="pn-lab">'+s.titleAr+'</span></button>';
+  steps.forEach(function(s,i){
+    var done=(i<doneSteps);
+    var cur=(i===doneSteps);
+    var locked=!done&&!cur;
+    var cls="pnode"+(done?" done":"")+(cur?" cur":"")+(locked?" locked":"");
+    var inner=done?'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>'
+             :(locked?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B9B9B9" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+             :'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" stroke="none"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>');
+    html+='<button class="'+cls+'" onclick="pathTapStep('+i+')">'+inner+'<span class="pn-lab">'+s.label+'</span></button>';
   });
   box.innerHTML=html;
+  var fm=document.getElementById("foxMsg");
+  if(fm) fm.textContent=(doneSteps?"Keep going! ":"Let us start! ")+Object.keys(st.gloss||{}).length+" new words in "+(st.minutes||5)+" minutes.";
+}
+function pathStart(){ pathTapStep(1); }
+function pathTapStep(i){
+  var L=pathList(); if(!L.length) return;
+  var st=L[0];
+  if(i===0){ go("s-lib"); return; }
+  openStory(st.id);
 }
 function pathTap(id){
   var L=pathList(); var gi=-1;
@@ -372,6 +382,7 @@ function renderChapter(){
   document.getElementById("rPrev").disabled=R.ch===0;
   document.getElementById("rPrev").style.opacity=R.ch===0?".4":"1";
   document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"كويز القصة ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
+  mediaSetup();
   R.sent=0;
 }
 function wordsOf(si){
@@ -399,11 +410,45 @@ function stopPlay(){
   if(synth){try{synth.cancel();}catch(e){}}
   clearHL();
   var b=document.getElementById("rPlay"); if(b)b.textContent="▶ اتكلم";
+  wakeOff(); mediaState(false);
 }
+/* ===== الشاشة بتقفل والصوت شغال =====
+   mediaSession: زراير تشغيل/إيقاف/التالي على شاشة القفل والسماعة.
+   Wake Lock: يمنع الشاشة إنها تنام وإحنا بنسمع. لو المتصفح مش داعم، بترجع بهدوء. */
+var _wake=null;
+function wakeOn(){
+  try{
+    if(!navigator.wakeLock||!navigator.wakeLock.request) return;
+    if(_wake) return;
+    navigator.wakeLock.request("screen").then(function(s){
+      _wake=s;
+      s.addEventListener("release",function(){ _wake=null; });
+    })["catch"](function(){});
+  }catch(e){}
+}
+function wakeOff(){ try{ if(_wake){ _wake.release(); _wake=null; } }catch(e){} }
+function mediaState(on){ try{ if(navigator.mediaSession) navigator.mediaSession.playbackState=on?"playing":"paused"; }catch(e){} }
+function mediaSetup(){
+  try{
+    if(!navigator.mediaSession) return;
+    var st=R.story, m=navigator.mediaSession;
+    if(window.MediaMetadata && st){
+      m.metadata=new MediaMetadata({title:st.title||"",artist:st.titleAr||"حكايات",album:"حكايات · علم ببساطة"});
+    }
+    try{ m.setActionHandler("play",function(){ if(!R.playing) startPlay(); }); }catch(e){}
+    try{ m.setActionHandler("pause",function(){ if(R.playing) stopPlay(); }); }catch(e){}
+    try{ m.setActionHandler("nexttrack",function(){ nextChapter(); }); }catch(e){}
+    try{ m.setActionHandler("previoustrack",function(){ var b=document.getElementById("rPrev"); if(b&&!b.disabled) b.click(); }); }catch(e){}
+  }catch(e){}
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible" && R.playing) wakeOn();
+});
 function startPlay(){
   if(R.playing){stopPlay();return;}
   R.playing=true;
   document.getElementById("rPlay").textContent="⏸ وقف";
+  wakeOn(); mediaSetup(); mediaState(true);
   speakSentence(R.sent||0);
 }
 function speakSentence(i){
@@ -468,7 +513,8 @@ document.getElementById("rWords").addEventListener("click",function(){openWords(
 document.getElementById("rPrev").addEventListener("click",function(){
   if(R.ch===0)return; stopPlay(); R.ch--; renderChapter(); window.scrollTo(0,0);
 });
-document.getElementById("rNext").addEventListener("click",function(){
+function nextChapter(){
+  if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
     if(lessonOf(R.story.id)){startQuiz();}else{openWords(R.story.id);}
@@ -476,7 +522,8 @@ document.getElementById("rNext").addEventListener("click",function(){
   }
   R.ch++; S.pos[R.story.id]=Math.max(S.pos[R.story.id]||0,R.ch); save();
   renderChapter(); window.scrollTo(0,0);
-});
+}
+document.getElementById("rNext").addEventListener("click",nextChapter);
 document.getElementById("rText").addEventListener("click",function(e){
   var el=e.target.closest(".w"); if(!el)return;
   var si=+el.dataset.s, wi=+el.dataset.w;
