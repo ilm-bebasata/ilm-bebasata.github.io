@@ -1,5 +1,5 @@
-var CACHE='hakayat-v1';
-var SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+var CACHE='hakayat-v2';
+var SHELL=['./','./index.html','./stories.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
