@@ -64,7 +64,6 @@ function renderHome(){
     var hasB1=STORIES.some(function(st){return st.level==="B1"&&(S.read[st.id]||S.pos[st.id]>0);});
     lv=hasB1?"B1":"A1";
   }
-  document.getElementById("stLevel").textContent=lv;
   renderLevels();
   var cov=levelCoverage(libLevel);
   var cel=document.getElementById("stCover");
