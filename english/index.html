@@ -653,6 +653,23 @@ body.onb #hkFab{display:none!important}
 
 #hkFab{left:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #hkpFab{left:12px!important;bottom:calc(140px + env(safe-area-inset-bottom))!important}
+
+/* v32: one screen, one job — no floating buttons over content */
+#hkFab,#hkpFab{display:none!important}
+.quickrow{display:flex;gap:8px;margin:0 16px 12px}
+.quickrow button{flex:1;background:#1B2A31;border:1px solid #37464F;color:#F1F7FB;border-radius:14px;padding:11px;font:800 13.5px/1.2 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px}
+.quickrow button:active{transform:scale(.98)}
+#rAmb.on{background:#16301E;border-color:#58CC02;color:#B8F397}
+
+/* v33: chapter art fits, controls dark + wrap */
+#rArt svg{width:100%!important;height:100%!important;display:block}
+#rArt{overflow:hidden}
+#s-read .controls{background:rgba(19,31,36,.96);border-top-color:#37464F}
+#s-read .controls .ctl{flex-wrap:wrap;justify-content:flex-end}
+#s-read .controls button{font-size:12.5px}
+
+/* v34: reader = read. listening card moves to a compact control */
+#rAudio{display:none!important}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>
@@ -665,6 +682,7 @@ body.onb #hkFab{display:none!important}
       <div class="brand"><i></i> علم ببساطة</div>
       <div class="appname">حكايات <small>اتعلم إنجليزي بالقصص — مستوى بمستوى</small></div>
     </div>
+    <div class="quickrow"><button id="goChat">الشات</button><button id="goPractice">التدريب</button></div>
     <div class="wrap">
       <div class="card wod" id="wodCard">
         <div class="ic"><i class=ic-book></i></div>
@@ -751,6 +769,8 @@ body.onb #hkFab{display:none!important}
         <button id="rAr">الترجمة</button>
         <button id="rWords">كلمات القصة</button>
         <button id="rW2W">كلمة بكلمة</button>
+        <button id="rAmb">موسيقى</button>
+        <button id="rListen">اسمع الأول</button>
       </div>
     </div>
   </section>
@@ -900,6 +920,9 @@ body.onb #hkFab{display:none!important}
 <script src="stories-a1-new.js?v=1"></script>
 <script src="stories-a2b1-new.js?v=1"></script>
 <script src="stories-diary.js?v=1"></script>
+<script src="chapter-art.js?v=1"></script>
+<script src="ambience.js?v=1"></script>
+<script src="celebrate.js?v=1"></script>
 <script src="grammar.js?v=1"></script>
 <script src="voa-stories.js?v=11"></script>
 <script src="vocab.js?v=11"></script>
@@ -1232,6 +1255,103 @@ body.onb #hkFab{display:none!important}
     var have={}; LEVELS.forEach(function(l){have[l.code]=1;});
     extra.forEach(function(x){ if(!have[x[0]]) LEVELS.push({code:x[0],name:x[1],desc:x[2]}); });
   }catch(e){}
+})();
+</script>
+
+<script>
+/* v32: chapter art, ambience, celebrations */
+(function(){
+  function $(s){ return document.querySelector(s); }
+  // quick row -> hidden FABs
+  function wireQuick(){
+    var c=document.getElementById('goChat'), p=document.getElementById('goPractice');
+    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ var f=document.getElementById('hkFab'); if(f) f.click(); }; }
+    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ var f=document.getElementById('hkpFab'); if(f) f.click(); }; }
+  }
+  // ambience: start on first interaction
+  var started=false;
+  function kick(){ if(started) return; started=true; try{ if(window.AMBIENCE) AMBIENCE.start(); }catch(e){} }
+  document.addEventListener('pointerdown', kick, {passive:true});
+  document.addEventListener('keydown', kick);
+  // mute button
+  function wireAmb(){
+    var l=document.getElementById('rListen');
+    if(l && !l.dataset.w){ l.dataset.w='1'; l.onclick=function(){ var x=document.getElementById('listenFirst'); if(x) x.click(); }; }
+    var b=document.getElementById('rAmb'); if(!b||b.dataset.w) return; b.dataset.w='1';
+    b.onclick=function(){
+      try{ if(!window.AMBIENCE) return; AMBIENCE.toggle(); b.classList.toggle('on', AMBIENCE.isOn && !AMBIENCE.isMuted()); }catch(e){}
+    };
+  }
+  // chapter art + page sound + streak
+  var _rc=window.renderChapter;
+  if(typeof _rc==='function'){
+    window.renderChapter=function(){
+      var r=_rc.apply(this,arguments);
+      try{
+        var st=R.story, ch=st.chapters[R.ch], el=document.getElementById('rArt');
+        if(el && typeof CHAPTER_ART==='function') el.innerHTML=CHAPTER_ART(st,R.ch,ch.title);
+      }catch(e){}
+      wireAmb();
+      return r;
+    };
+  }
+  // page sound on chapter nav + celebration on finishing a story
+  document.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('#rNext,#rPrev');
+    if(!t) return;
+    try{
+      if(window.AMBIENCE) AMBIENCE.sfx('page');
+      if(t.id==='rNext'){
+        var last = R && R.story && R.ch===R.story.chapters.length-1;
+        if(last && window.CELEBRATE){ CELEBRATE.done({xp:20}); CELEBRATE.addMinutes(4); }
+      }
+    }catch(err){}
+  }, true);
+  // streak + daily
+  function paintStreak(){
+    try{
+      if(!window.CELEBRATE) return;
+      var n=CELEBRATE.touchStreak();
+      var el=document.getElementById('streakN'); if(el) el.textContent=n;
+    }catch(e){}
+  }
+  setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
+  setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
+})();
+</script>
+
+<script>
+/* v35: tap a sentence to hear it; higher levels start with Arabic hidden */
+(function(){
+  document.addEventListener('click', function(e){
+    var s=e.target.closest && e.target.closest('#rText .sent');
+    if(!s) return;
+    if(e.target.closest('.w')) return;
+    try{
+      var i=+s.getAttribute('data-s');
+      var st=R&&R.story, ch=st&&st.chapters[R.ch];
+      if(!ch||!ch.sentences[i]) return;
+      var txt=ch.sentences[i].en;
+      if(window.AMBIENCE) AMBIENCE.sfx('cup');
+      if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(txt);
+        u.lang='en-US'; u.rate=R.rate||1;
+        speechSynthesis.speak(u);
+      }
+    }catch(err){}
+  }, true);
+  var _start=window.startStory;
+  if(typeof _start==='function'){
+    window.startStory=function(id){
+      var r=_start.apply(this,arguments);
+      try{
+        var st=R&&R.story;
+        if(st && ['B2','C1','C2'].indexOf(st.level)>=0){ R.showAr=false; renderChapter(); }
+      }catch(e){}
+      return r;
+    };
+  }
 })();
 </script>
 </body>
