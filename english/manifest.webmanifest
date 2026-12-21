@@ -1,0 +1,17 @@
+{
+  "name": "حكايات | تعلّم الإنجليزية بالقصص",
+  "short_name": "حكايات",
+  "description": "قصص إنجليزية متدرجة بالصوت والمترجم، ومكتبة كلمات وفلاش كاردز — مجاني بالكامل ويعمل أوفلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdf8f1",
+  "theme_color": "#16265a",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
