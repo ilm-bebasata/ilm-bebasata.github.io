@@ -49,7 +49,6 @@ var STORIES=[
 {
  id:"train", level:"B1", levelAr:"متوسط", minutes:5, art:"train",
  title:"The Night Train to Alexandria", titleAr:"قطر الليل لإسكندرية",
-  key:[{w:"ticket",ar:"تذكرة"},{w:"station",ar:"محطة"},{w:"midnight",ar:"نص الليل"},{w:"desert",ar:"صحرا"},{w:"calm",ar:"هادية"},{w:"arrive",ar:"توصل"}],
  chapters:[
   {title:"الفصل الأول · التذكرة", sentences:[
    {en:"Rania had not seen her father for two years.", ar:"رانيا ماشافتش أبوها من سنتين."},
@@ -77,7 +76,7 @@ var STORIES=[
 },
 
 {
- id:"key", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ id:"key", level:"A1", levelAr:"مبتدئ", minutes:2, art:"keys",
  title:"The Missing Key", titleAr:"المفتاح الضايع",
  chapters:[
   {title:"الفصل الأول · عند الباب", sentences:[
@@ -97,7 +96,7 @@ var STORIES=[
  key:[{w:"missing",ar:"ضايع / ناقص"},{w:"remembers",ar:"يفتكر"},{w:"waits",ar:"يستنى"},{w:"outside",ar:"برا"},{w:"tired",ar:"تعبان"}]
 },
 {
- id:"seat", level:"A1", levelAr:"مبتدئ", minutes:2, art:"bus",
+ id:"seat", level:"A1", levelAr:"مبتدئ", minutes:2, art:"seat",
  title:"A Small Kindness", titleAr:"طِيبة صغيرة",
  chapters:[
   {title:"الفصل الأول · في الأتوبيس", sentences:[
@@ -117,7 +116,7 @@ var STORIES=[
 }
 ,
 {
- id:"neighbor", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ id:"neighbor", level:"A1", levelAr:"مبتدئ", minutes:2, art:"cake",
  title:"Tea with the Neighbor", titleAr:"شاي مع الجار",
  chapters:[
   {title:"الفصل الأول · الراجل اللي جنبنا", sentences:[
@@ -136,7 +135,7 @@ var STORIES=[
  key:[{w:"neighbor",ar:"جار"},{w:"quiet",ar:"هادي"},{w:"alone",ar:"لوحده"},{w:"visit",ar:"زيارة"},{w:"change",ar:"يغيّر"}]
 },
 {
- id:"lastbus", level:"A1", levelAr:"مبتدئ", minutes:2, art:"bus",
+ id:"lastbus", level:"A1", levelAr:"مبتدئ", minutes:2, art:"lastbus",
  title:"The Last Bus Home", titleAr:"آخر أتوبيس",
  chapters:[
   {title:"الفصل الأول · في الشارع", sentences:[
@@ -156,7 +155,7 @@ var STORIES=[
 }
 ,
 {
- id:"rain", level:"A1", levelAr:"مبتدئ", minutes:2, art:"cat",
+ id:"rain", level:"A1", levelAr:"مبتدئ", minutes:2, art:"window",
  title:"Rain on the Window", titleAr:"مطر على الشباك",
  chapters:[
   {title:"الفصل الأول · يوم مطر", sentences:[
@@ -174,7 +173,7 @@ var STORIES=[
  key:[{w:"rains",ar:"بتمطر"},{w:"quiet",ar:"هادي"},{w:"stops",ar:"يقف"},{w:"cold",ar:"بارد"},{w:"air",ar:"هوا"}]
 },
 {
- id:"shop", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ id:"shop", level:"A1", levelAr:"مبتدئ", minutes:2, art:"shopfront",
  title:"The Shop on the Corner", titleAr:"المحل اللي على الناصية",
  chapters:[
   {title:"الفصل الأول · كل يوم", sentences:[
@@ -193,7 +192,7 @@ var STORIES=[
  key:[{w:"shop",ar:"محل"},{w:"corner",ar:"ناصية"},{w:"sells",ar:"يبيع"},{w:"closed",ar:"مقفول"},{w:"sick",ar:"عيان"}]
 },
 {
- id:"letter", level:"A1", levelAr:"مبتدئ", minutes:2, art:"door",
+ id:"letter", level:"A1", levelAr:"مبتدئ", minutes:2, art:"envelope",
  title:"A Letter for Sara", titleAr:"جواب لسارة",
  chapters:[
   {title:"الفصل الأول · تحت الباب", sentences:[
@@ -213,7 +212,7 @@ var STORIES=[
 }
 ,
 {
- id:"interview", level:"B1", levelAr:"متوسط", minutes:4, art:"door",
+ id:"interview", level:"B1", levelAr:"متوسط", minutes:4, art:"office",
  title:"The Interview", titleAr:"المقابلة",
  chapters:[
   {title:"الفصل الأول · الصبح", sentences:[
@@ -233,10 +232,312 @@ var STORIES=[
    {en:"They offered her the job, and she accepted it immediately.", ar:"عرضوا عليها الشغل، وهي وافقت فورًا."},
    {en:"She felt proud, but also a little afraid.", ar:"حسّت بالفخر، بس كمان بخوف شوية."},
    {en:"Her mother smiled and said: you deserve it.", ar:"مامتها ابتسمت وقالت: إنتِ تستاهلي."}
+  ]},
+  {title:"الفصل الرابع · بعد شهور", sentences:[
+   {en:"After six months, she had developed new skills and made friends.", ar:"بعد ست شهور، طوّرت مهارات جديدة وعملت صحاب."},
+   {en:"Her manager said she could achieve more if she studied at night.", ar:"مديرها قال إنها تقدر تحقق أكتر لو درست بالليل."},
+   {en:"She did not want to lose the chance, so she applied for a course.", ar:"مكانتش عايزة تخسر الفرصة، فقدمت في كورس."},
+   {en:"It was difficult, but she believed the effort was worth it.", ar:"كان صعب، بس كانت مصدقة إن المجهود يستاهل."}
   ]}
  ],
- gloss:{hana:"هنا (اسم)",had:"كان (فعل مساعد)",prepared:"جهّزت",for:"لمدة",the:"أداة تعريف (الـ)",interview:"مقابلة",two:"اتنين",weeks:"أسابيع",she:"هي",woke:"صحيت",up:"فوق",early:"بدري",but:"بس",still:"لسه",felt:"حسّت",nervous:"متوترة",her:"بتاعها / ـها",mother:"مامتها",made:"عملت",breakfast:"فطار",and:"و",told:"قالتلها",to:"إنها",be:"تكون",confident:"واثقة",took:"خدت",a:"أداة نكرة",deep:"عميق",breath:"نفس",left:"خرجت / سابت",house:"بيت",office:"مكتب",was:"كان",small:"صغير",people:"ناس",were:"كانوا",kind:"طيبين",manager:"مدير",asked:"سأل",about:"عن",experience:"خبرة",goals:"أهداف",explained:"شرحت",work:"شغل",slowly:"بهدوء",clearly:"بوضوح",did:"فعل مساعد للنفي",not:"مش",pretend:"تتظاهر",know:"تعرف",everything:"كل حاجة",days:"أيام",later:"بعد كده",phone:"تليفون",rang:"رن",they:"هم",offered:"عرضوا",job:"شغل",accepted:"وافقت",it:"ـه",immediately:"فورًا",proud:"فخورة",also:"كمان",little:"شوية",afraid:"خايفة",smiled:"ابتسمت",said:"قالت",you:"إنتِ",deserve:"تستاهلي"},
+ gloss:{new:"جديدة",at:"في",after:"بعد",six:"ستة",months:"شهور",developed:"طوّرت",skills:"مهارات",made:"عملت",friends:"صحاب",manager:"مديرها",could:"تقدر",achieve:"تحقق",more:"أكتر",if:"لو",studied:"درست",night:"بالليل",want:"عايزة",lose:"تخسر",chance:"الفرصة",so:"فـ",applied:"قدمت",course:"كورس",difficult:"صعب",believed:"مصدقة",effort:"مجهود",worth:"يستاهل",hana:"هنا (اسم)",had:"كان (فعل مساعد)",prepared:"جهّزت",for:"لمدة",the:"أداة تعريف (الـ)",interview:"مقابلة",two:"اتنين",weeks:"أسابيع",she:"هي",woke:"صحيت",up:"فوق",early:"بدري",but:"بس",still:"لسه",felt:"حسّت",nervous:"متوترة",her:"بتاعها / ـها",mother:"مامتها",made:"عملت",breakfast:"فطار",and:"و",told:"قالتلها",to:"إنها",be:"تكون",confident:"واثقة",took:"خدت",a:"أداة نكرة",deep:"عميق",breath:"نفس",left:"خرجت / سابت",house:"بيت",office:"مكتب",was:"كان",small:"صغير",people:"ناس",were:"كانوا",kind:"طيبين",manager:"مدير",asked:"سأل",about:"عن",experience:"خبرة",goals:"أهداف",explained:"شرحت",work:"شغل",slowly:"بهدوء",clearly:"بوضوح",did:"فعل مساعد للنفي",not:"مش",pretend:"تتظاهر",know:"تعرف",everything:"كل حاجة",days:"أيام",later:"بعد كده",phone:"تليفون",rang:"رن",they:"هم",offered:"عرضوا",job:"شغل",accepted:"وافقت",it:"ـه",immediately:"فورًا",proud:"فخورة",also:"كمان",little:"شوية",afraid:"خايفة",smiled:"ابتسمت",said:"قالت",you:"إنتِ",deserve:"تستاهلي"},
  key:[{w:"interview",ar:"مقابلة"},{w:"nervous",ar:"متوتر"},{w:"confident",ar:"واثق"},{w:"experience",ar:"خبرة"},{w:"accept",ar:"يوافق / يقبل"},{w:"deserve",ar:"يستحق"}]
+}
+,
+{
+ id:"market", level:"A1", levelAr:"مبتدئ", minutes:2, art:"market",
+ title:"At the Market", titleAr:"في السوق",
+ chapters:[
+  {title:"الفصل الأول · الصبح", sentences:[
+   {en:"On Friday, Mona goes to the market early.", ar:"يوم الجمعة، منى بتروح السوق بدري."},
+   {en:"She wants to buy bread, eggs and fruit for the week.", ar:"عايزة تشتري عيش وبيض وفاكهة للأسبوع."},
+   {en:"The apples are cheap today, so she takes six.", ar:"التفاح رخيص النهاردة، فخدت ستة."},
+   {en:"An old woman sells milk and juice near the door.", ar:"ست كبيرة بتشتغل بتبيع لبن وعصير جنب الباب."}
+  ]},
+  {title:"الفصل التاني · البيت", sentences:[
+   {en:"Mona pays and puts everything in her bag.", ar:"منى دفعت وحطت كل حاجة في شنطتها."},
+   {en:"The bag is heavy, but she is happy.", ar:"الشنطة تقيلة، بس هي مبسوطة."},
+   {en:"At home, she makes breakfast for her family.", ar:"في البيت، عملت فطار لعيلتها."},
+   {en:"Fresh food makes a good morning.", ar:"الأكل الطازة بيعمل صباح حلو."}
+  ]}
+ ],
+ gloss:{on:"في (يوم)",friday:"الجمعة",mona:"منى (اسم)",goes:"تروح",to:"لـ",the:"أداة تعريف (الـ)",market:"سوق",early:"بدري",she:"هي",wants:"عايزة",buy:"تشتري",bread:"عيش",eggs:"بيض",and:"و",fruit:"فاكهة",for:"عشان / لـ",week:"أسبوع",apples:"تفاح",are:"بيكونوا",cheap:"رخيص",today:"النهاردة",so:"فـ",takes:"تاخد",six:"ستة",an:"أداة نكرة",old:"كبيرة في السن",woman:"ست",sells:"تبيع",milk:"لبن",juice:"عصير",near:"جنب",door:"باب",pays:"تدفع",puts:"تحط",everything:"كل حاجة",in:"في",her:"بتاعتها",bag:"شنطة",is:"يكون",heavy:"تقيل",but:"بس",happy:"مبسوطة",at:"في",home:"بيت",makes:"تعمل",breakfast:"فطار",family:"عيلة",fresh:"طازة",food:"أكل",a:"أداة نكرة",good:"حلو / كويس",morning:"صباح"},
+ key:[{w:"market",ar:"سوق"},{w:"cheap",ar:"رخيص"},{w:"heavy",ar:"تقيل"},{w:"fresh",ar:"طازة"},{w:"pays",ar:"يدفع"}]
+},
+{
+ id:"sea", level:"A1", levelAr:"مبتدئ", minutes:3, art:"sea",
+ title:"The Train to the Sea", titleAr:"القطر للبحر",
+ chapters:[
+  {title:"الفصل الأول · الرحلة", sentences:[
+   {en:"Last summer, we took a train to the sea.", ar:"الصيف اللي فات، خدنا قطر للبحر."},
+   {en:"The journey was long, but the weather was beautiful.", ar:"الرحلة كانت طويلة، بس الجو كان جميل."},
+   {en:"From the window, we saw mountains, rivers and small villages.", ar:"من الشباك شفنا جبال وأنهار وقرى صغيرة."}
+  ]},
+  {title:"الفصل التاني · الشط", sentences:[
+   {en:"At the beach, the sand was hot and the water was cold.", ar:"على الشط، الرملة كانت سخنة والمية ساقعة."},
+   {en:"My brother swam, and I read a book under a tree.", ar:"أخويا عوّم، وأنا قريت كتاب تحت شجرة."},
+   {en:"In the evening, we ate fish in a small restaurant.", ar:"بالليل، أكلنا سمك في مطعم صغير."},
+   {en:"My sister danced to the music, and everyone laughed.", ar:"أختي رقصت على الموسيقى، وكل الناس ضحكوا."},
+   {en:"We came home tired, but very happy.", ar:"رجعنا البيت تعبانين، بس مبسوطين جدًا."}
+  ]}
+ ],
+ gloss:{last:"اللي فات",summer:"صيف",we:"احنا",took:"خدنا",a:"أداة نكرة",train:"قطر",to:"لـ",the:"أداة تعريف (الـ)",sea:"بحر",journey:"رحلة",was:"كان",long:"طويل",but:"بس",weather:"جو",beautiful:"جميل",from:"من",window:"شباك",saw:"شفنا",mountains:"جبال",rivers:"أنهار",and:"و",small:"صغير",villages:"قرى",at:"على",beach:"شط",sand:"رملة",hot:"سخن",water:"مية",cold:"ساقع",my:"بتاعي",brother:"أخويا",swam:"عوّم",i:"أنا",read:"قريت",book:"كتاب",under:"تحت",tree:"شجرة",in:"في",evening:"بالليل",ate:"أكلنا",fish:"سمك",restaurant:"مطعم",sister:"أختي",danced:"رقصت",music:"موسيقى",everyone:"كل الناس",laughed:"ضحكوا",came:"رجعنا",home:"بيت",tired:"تعبانين",very:"جدًا",happy:"مبسوطين"},
+ key:[{w:"journey",ar:"رحلة"},{w:"weather",ar:"جو"},{w:"beach",ar:"شط"},{w:"sand",ar:"رملة"},{w:"swam",ar:"يعوم"},{w:"restaurant",ar:"مطعم"}]
+},
+{
+ id:"garden", level:"A1", levelAr:"مبتدئ", minutes:2, art:"garden",
+ title:"The Neighbor's Garden", titleAr:"جنينة الجيران",
+ chapters:[
+  {title:"الفصل الأول · الجنينة", sentences:[
+   {en:"Our neighbor has a small garden behind the house.", ar:"جارنا عنده جنينة صغيرة ورا البيت."},
+   {en:"Every morning, she waters the flowers before work.", ar:"كل صباح، بتروي الزرع قبل الشغل."},
+   {en:"In spring, the garden is full of green leaves and birds.", ar:"في الربيع، الجنينة مليانة ورق أخضر وعصافير."}
+  ]},
+  {title:"الفصل التاني · الطماطم", sentences:[
+   {en:"She grows tomatoes, and she gives some to us.", ar:"بتزرع طماطم، وبتدينا منها شوية."},
+   {en:"My mother says her garden is the most beautiful on our street.", ar:"مامتي بتقول جنينتها أحلى واحدة في شارعنا."},
+   {en:"Last week, I helped her plant a small tree.", ar:"الأسبوع اللي فات، ساعدتها تزرع شجرة صغيرة."},
+   {en:"Now I understand why she loves this place.", ar:"دلوقتي فهمت ليه هي بتحب المكان ده."},
+   {en:"A garden is hard work, but it is also fun.", ar:"الجنينة شغل صعب، بس كمان ممتعة."}
+  ]}
+ ],
+ gloss:{our:"بتاعنا",neighbor:"جار",has:"عنده",a:"أداة نكرة",small:"صغير",garden:"جنينة",behind:"ورا",the:"أداة تعريف (الـ)",house:"بيت",every:"كل",morning:"صباح",she:"هي",waters:"تروي",flowers:"زرع / زهور",before:"قبل",work:"شغل",in:"في",spring:"ربيع",is:"يكون",full:"مليان",of:"من",green:"أخضر",leaves:"ورق شجر",and:"و",birds:"عصافير",grows:"تزرع",tomatoes:"طماطم",gives:"تدي",some:"شوية",to:"لـ",us:"احنا",my:"بتاعتي",mother:"مامتي",says:"بتقول",her:"بتاعتها",most:"أكتر",beautiful:"جميل / حلو",on:"في",street:"شارع",last:"اللي فات",week:"أسبوع",i:"أنا",helped:"ساعدت",plant:"تزرع",tree:"شجرة",now:"دلوقتي",understand:"فهمت",why:"ليه",loves:"بتحب",this:"ده",place:"مكان",hard:"صعب",but:"بس",it:"هو",also:"كمان",fun:"ممتع"},
+ key:[{w:"garden",ar:"جنينة"},{w:"neighbor",ar:"جار"},{w:"waters",ar:"يروي"},{w:"grows",ar:"يزرع"},{w:"leaves",ar:"ورق شجر"}]
+}
+,
+{
+ id:"lesson", level:"A1", levelAr:"مبتدئ", minutes:2, art:"classroom",
+ title:"The English Lesson", titleAr:"درس الإنجليزي",
+ chapters:[
+  {title:"الفصل الأول · الدرس", sentences:[
+   {en:"Every Monday, Karim goes to an English lesson after work.", ar:"كل يوم اتنين، كريم بيروح درس إنجليزي بعد الشغل."},
+   {en:"His teacher writes new words on the board and explains them.", ar:"مدرسه بيكتب كلمات جديدة على السبورة ويشرحها."},
+   {en:"Karim keeps a small notebook in his bag.", ar:"كريم بيحتفظ بنوتة صغيرة في شنطته."},
+   {en:"He draws a picture next to every difficult word.", ar:"بيرسم صورة جنب كل كلمة صعبة."}
+  ]},
+  {title:"الفصل التاني · الأحد", sentences:[
+   {en:"On Sunday, he studies at the library for two hours.", ar:"يوم الحد، بيدرس في المكتبة لمدة ساعتين."},
+   {en:"He reads short stories and answers the questions.", ar:"بيقرأ قصص قصيرة ويجاوب على الأسئلة."},
+   {en:"His English is better now, and his job is easier.", ar:"إنجليزيته بقت أحسن، وشغله بقى أسهل."},
+   {en:"Learning a language takes time, but it is possible.", ar:"تعلم لغة بياخد وقت، بس ممكن."}
+  ]}
+ ],
+ gloss:{every:"كل",monday:"الاتنين",karim:"كريم (اسم)",goes:"يروح",to:"لـ",an:"أداة نكرة",english:"إنجليزي",lesson:"درس",after:"بعد",work:"شغل",his:"بتاعه",teacher:"مدرس",writes:"يكتب",new:"جديد",words:"كلمات",on:"على",the:"أداة تعريف (الـ)",board:"سبورة",and:"و",explains:"يشرح",them:"هم / ـهم",keeps:"يحتفظ",a:"أداة نكرة",small:"صغير",notebook:"نوتة",in:"في",bag:"شنطة",he:"هو",draws:"يرسم",picture:"صورة",next:"جنب",difficult:"صعب",word:"كلمة",sunday:"الحد",studies:"يدرس",at:"في",library:"مكتبة",for:"لمدة",two:"اتنين",hours:"ساعات",reads:"يقرأ",short:"قصير",stories:"قصص",answers:"يجاوب",questions:"أسئلة",is:"يكون",better:"أحسن",now:"دلوقتي",job:"شغل",easier:"أسهل",learning:"تعلم",language:"لغة",takes:"ياخد",time:"وقت",but:"بس",it:"هو",possible:"ممكن"},
+ key:[{w:"lesson",ar:"درس"},{w:"teacher",ar:"مدرس"},{w:"library",ar:"مكتبة"},{w:"difficult",ar:"صعب"},{w:"language",ar:"لغة"},{w:"possible",ar:"ممكن"}]
+}
+,
+{
+ id:"cold", level:"A1", levelAr:"مبتدئ", minutes:2, art:"winter",
+ title:"A Cold Morning", titleAr:"صباح بارد",
+ chapters:[
+  {title:"الفصل الأول · قبل الشغل", sentences:[
+   {en:"The morning is cold, so Ahmed wears a coat and a hat.", ar:"الصبح بارد، فأحمد لبس بالطو وطاقية."},
+   {en:"His sister puts on her new clothes and a red dress.", ar:"أخته لبست هدومها الجديدة وفستان أحمر."},
+   {en:"They drink coffee and wait for the bus.", ar:"شربوا قهوة واستنوا الأتوبيس."},
+   {en:"The sky is grey, and a cloud covers the sun.", ar:"السما رمادي، وسحابة غطت الشمس."}
+  ]},
+  {title:"الفصل التاني · المكتب", sentences:[
+   {en:"At the office, the room is warm and the light is good.", ar:"في المكتب، الأوضة دافية والنور كويس."},
+   {en:"Ahmed is busy, but he is not angry.", ar:"أحمد مشغول، بس مش غضبان."},
+   {en:"He finishes his work early and goes home.", ar:"خلص شغله بدري وراح البيت."}
+  ]}
+ ],
+ gloss:{the:"أداة تعريف (الـ)",morning:"صباح",is:"يكون",cold:"بارد",so:"فـ",ahmed:"أحمد (اسم)",wears:"يلبس",a:"أداة نكرة",coat:"بالطو",and:"و",hat:"طاقية",his:"بتاعه",sister:"أخته",puts:"تلبس",on:"على",her:"بتاعتها",new:"جديد",clothes:"هدوم",red:"أحمر",dress:"فستان",they:"هم",drink:"يشربوا",coffee:"قهوة",wait:"يستنوا",for:"على",bus:"أتوبيس",sky:"سما",grey:"رمادي",cloud:"سحابة",covers:"تغطي",sun:"شمس",at:"في",office:"مكتب",room:"أوضة",warm:"دافي",light:"نور",good:"كويس",busy:"مشغول",but:"بس",he:"هو",not:"مش",angry:"غضبان",finishes:"يخلص",work:"شغل",early:"بدري",goes:"يروح",home:"بيت"},
+ key:[{w:"cold",ar:"بارد"},{w:"coat",ar:"بالطو"},{w:"cloud",ar:"سحابة"},{w:"busy",ar:"مشغول"},{w:"angry",ar:"غضبان"}]
+}
+,
+{
+ id:"wallet", level:"B1", levelAr:"متوسط", minutes:4, art:"wallet",
+ title:"The Lost Wallet", titleAr:"المحفظة الضايعة",
+ chapters:[
+  {title:"الفصل الأول · في الأتوبيس", sentences:[
+   {en:"On his way to work, Tarek found a wallet on the bus.", ar:"في طريقه للشغل، طارق لاقى محفظة في الأتوبيس."},
+   {en:"There was money inside, and a photo of a small girl.", ar:"كان فيها فلوس، وصورة بنت صغيرة."},
+   {en:"He could keep the money, but he knew it was wrong.", ar:"كان يقدر ياخد الفلوس، بس عارف إن ده غلط."},
+   {en:"He searched for a name or an address.", ar:"دوّر على اسم أو عنوان."}
+  ]},
+  {title:"الفصل التاني · صاحب المحفظة", sentences:[
+   {en:"Finally, he found a card with a phone number.", ar:"أخيرًا لاقى كارت فيه رقم تليفون."},
+   {en:"The owner answered and sounded worried.", ar:"صاحبها رد وصوته كان قلقان."},
+   {en:"They met at the station, and the man thanked him.", ar:"اتقابلوا في المحطة، والراجل شكره."},
+   {en:"Tarek was late for work, but he felt calm.", ar:"طارق اتأخر على الشغل، بس حسّ براحة."}
+  ]},
+  {title:"الفصل التالت · المكافأة", sentences:[
+   {en:"The man wanted to give him a reward, but Tarek refused.", ar:"الراجل كان عايز يديه مكافأة، بس طارق رفض."},
+   {en:"He said he only did his duty and did not expect anything.", ar:"قال إنه عمل واجبه بس ومكانش متوقع حاجة."},
+   {en:"The man respected that and asked for his address.", ar:"الراجل احترم ده وطلب عنوانه."},
+   {en:"A week later, a letter arrived with a short thank-you note.", ar:"بعد أسبوع، وصل جواب فيه كلمة شكر قصيرة."}
+  ]}
+ ],
+ gloss:{wanted:"عايز",give:"يديه",said:"قال",did:"فعل مساعد",not:"مش",anything:"حاجة",that:"ده",asked:"طلب",week:"أسبوع",later:"بعد",you:"شكرًا لك",reward:"مكافأة",refused:"رفض",only:"بس",did2:"فعل مساعد",duty:"واجب",expect:"يتوقع",respected:"احترم",asked2:"طلب",address2:"عنوانه",letter:"جواب",arrived:"وصل",short:"قصيرة",thank:"شكر",note:"كلمة / ملاحظة",an:"أداة نكرة",on:"في",his:"بتاعه",way:"طريق",to:"لـ",work:"شغل",tarek:"طارق (اسم)",found:"لاقى",a:"أداة نكرة",wallet:"محفظة",the:"أداة تعريف (الـ)",bus:"أتوبيس",there:"فيه",was:"كان",money:"فلوس",inside:"جوه",and:"و",photo:"صورة",of:"بتاع",small:"صغيرة",girl:"بنت",he:"هو",could:"كان يقدر",keep:"ياخد / يحتفظ",but:"بس",knew:"عارف",it:"ده",wrong:"غلط",searched:"دوّر",for:"على",name:"اسم",or:"أو",address:"عنوان",finally:"أخيرًا",card:"كارت",with:"فيه",phone:"تليفون",number:"رقم",owner:"صاحبها",answered:"رد",sounded:"صوته بان",worried:"قلقان",they:"هم",met:"اتقابلوا",at:"في",station:"محطة",man:"راجل",thanked:"شكره",him:"ـه",late:"متأخر",felt:"حسّ",calm:"راحة / هدوء"},
+ key:[{w:"wallet",ar:"محفظة"},{w:"owner",ar:"صاحب"},{w:"searched",ar:"يبحث"},{w:"worried",ar:"قلقان"},{w:"calm",ar:"هادي"}]
+},
+{
+ id:"plans", level:"B1", levelAr:"متوسط", minutes:4, art:"station",
+ title:"A Change of Plans", titleAr:"تغيير في الخطة",
+ chapters:[
+  {title:"الفصل الأول · المحطة", sentences:[
+   {en:"Nour had planned to travel on Friday morning.", ar:"نور كانت خططت إنها تسافر صباح الجمعة."},
+   {en:"At the station, she discovered that her train was cancelled.", ar:"في المحطة اكتشفت إن قطرها اتلغى."},
+   {en:"She had an important meeting in the afternoon.", ar:"كان عندها اجتماع مهم بعد الظهر."},
+   {en:"She asked the staff for another way.", ar:"سألت الموظفين عن طريقة تانية."}
+  ]},
+  {title:"الفصل التاني · في العربية", sentences:[
+   {en:"A man offered her a seat in his car.", ar:"راجل عرض عليها مكان في عربيته."},
+   {en:"She hesitated, then accepted.", ar:"ترددت، بعدها وافقت."},
+   {en:"They arrived on time, and the meeting went well.", ar:"وصلوا في الوقت، والاجتماع مشي كويس."},
+   {en:"Sometimes a problem brings a new friend.", ar:"أحيانًا المشكلة بتجيب صاحب جديد."}
+  ]},
+  {title:"الفصل التالت · درس", sentences:[
+   {en:"Later, she learned that the delay was caused by an emergency.", ar:"بعد كده عرفت إن التأخير كان سببه حالة طارئة."},
+   {en:"She decided to leave earlier next time and to check the news.", ar:"قررت تسافر بدري المرة الجاية وتتابع الأخبار."},
+   {en:"She also prepared a plan B, just in case.", ar:"وكمان جهزت خطة بديلة، احتياطي."},
+   {en:"It was a small lesson, but she would not forget it.", ar:"كان درس صغير، بس مش هتنساه."}
+  ]}
+ ],
+ gloss:{by:"بسبب",b:"ب (خطة ب)",it:"ـه",small:"صغير",lesson:"درس",but:"بس",not:"مش",later:"بعد كده",learned:"عرفت",delay:"التأخير",caused:"سببه",emergency:"حالة طارئة",decided:"قررت",leave:"تسافر",earlier:"بدري",next:"الجاية",check:"تتابع",news:"الأخبار",also:"كمان",prepared:"جهزت",plan:"خطة",just:"احتياطي",case:"حالة",would:"كانت هـ",forget:"تنساه",nour:"نور (اسم)",had:"كان (فعل مساعد)",planned:"خططت",to:"إنها",travel:"تسافر",on:"في",friday:"الجمعة",morning:"صباح",at:"في",the:"أداة تعريف (الـ)",station:"محطة",she:"هي",discovered:"اكتشفت",that:"إن",her:"بتاعها",train:"قطر",was:"كان",cancelled:"اتلغى",an:"أداة نكرة",important:"مهم",meeting:"اجتماع",in:"في",afternoon:"بعد الظهر",asked:"سألت",staff:"الموظفين",for:"عن",another:"تانية",way:"طريقة",a:"أداة نكرة",man:"راجل",offered:"عرض",seat:"مكان",his:"بتاعته",car:"عربية",hesitated:"ترددت",then:"بعدها",accepted:"وافقت",they:"هم",arrived:"وصلوا",time:"وقت",and:"و",went:"مشي",well:"كويس",sometimes:"أحيانًا",problem:"مشكلة",brings:"بتجيب",new:"جديد",friend:"صاحب"},
+ key:[{w:"planned",ar:"خطط"},{w:"discovered",ar:"اكتشف"},{w:"cancelled",ar:"ملغي"},{w:"hesitated",ar:"تردد"},{w:"accepted",ar:"وافق"}]
+}
+,
+{
+ id:"phone", level:"B1", levelAr:"متوسط", minutes:4, art:"phonetable",
+ title:"A Phone Call at Midnight", titleAr:"مكالمة نص الليل",
+ chapters:[
+  {title:"الفصل الأول · الرنة", sentences:[
+   {en:"The phone rang at midnight, and Salma woke up immediately.", ar:"التليفون رن نص الليل، وسلمى صحيت فورًا."},
+   {en:"Her brother was calling from the hospital.", ar:"أخوها كان بيتصل من المستشفى."},
+   {en:"Their father had fallen, but he was not in danger.", ar:"أبوهم وقع، بس مكانش في خطر."},
+   {en:"She listened carefully and wrote down the room number.", ar:"سمعت بتركيز وكتبت رقم الأوضة."}
+  ]},
+  {title:"الفصل التاني · الطريق", sentences:[
+   {en:"She could not find a taxi at that hour.", ar:"معرفتش تلاقي تاكسي في الوقت ده."},
+   {en:"She called her neighbour, who drove her to the hospital.", ar:"كلمت جارها، وهو وصّلها المستشفى."},
+   {en:"Her father was sitting up and smiling.", ar:"أبوها كان قاعد ومبتسم."},
+   {en:"She stayed with him until morning, then went to work.", ar:"فضلت معاه لحد الصبح، وبعدها راحت الشغل."}
+  ]},
+  {title:"الفصل التالت · بعد كام يوم", sentences:[
+   {en:"A few days later, the doctor allowed him to go home.", ar:"بعد كام يوم، الدكتور سمح له يروح البيت."},
+   {en:"Salma arranged the medicine and asked her brother to stay with him.", ar:"سلمى رتبت الدوا وطلبت من أخوها يفضل معاه."},
+   {en:"She felt tired, but also grateful for the help she received.", ar:"حست إنها تعبانة، بس ممتنة للمساعدة اللي وصلتها."},
+   {en:"She promised herself to visit more often.", ar:"وعدت نفسها إنها تزورهم أكتر."}
+  ]}
+ ],
+ gloss:{days:"أيام",later:"بعد كده",go:"يروح",home:"بيت",asked:"طلبت",stay:"يفضل",felt:"حست",tired:"تعبانة",also:"كمان",for:"على",visit:"يزور",few:"كام",doctor:"الدكتور",allowed:"سمح",arranged:"رتبت",medicine:"الدوا",grateful:"ممتنة",help:"مساعدة",received:"وصلتها",promised:"وعدت",herself:"نفسها",more:"أكتر",often:"كتير",the:"أداة تعريف (الـ)",phone:"تليفون",rang:"رن",at:"في",midnight:"نص الليل",and:"و",salma:"سلمى (اسم)",woke:"صحيت",up:"فوق",immediately:"فورًا",her:"بتاعها",brother:"أخوها",was:"كان",calling:"بيتصل",from:"من",hospital:"مستشفى",their:"بتاعهم",father:"أبوهم",had:"كان (مساعد)",fallen:"وقع",but:"بس",he:"هو",not:"مش",in:"في",danger:"خطر",she:"هي",listened:"سمعت",carefully:"بتركيز",wrote:"كتبت",down:"ـ",room:"أوضة",number:"رقم",could:"كانت تقدر",find:"تلاقي",a:"أداة نكرة",taxi:"تاكسي",that:"ده",hour:"ساعة",called:"كلمت",neighbour:"جارها",who:"اللي",drove:"وصّلها",to:"لـ",sitting:"قاعد",smiling:"مبتسم",stayed:"فضلت",with:"مع",him:"ـه",until:"لحد",morning:"الصبح",then:"بعدها",went:"راحت",work:"شغل"},
+ key:[{w:"midnight",ar:"نص الليل"},{w:"hospital",ar:"مستشفى"},{w:"danger",ar:"خطر"},{w:"carefully",ar:"بتركيز"},{w:"neighbour",ar:"جار"}]
+},
+{
+ id:"exam", level:"B1", levelAr:"متوسط", minutes:4, art:"exampaper",
+ title:"The Exam She Failed", titleAr:"الامتحان اللي سقطت فيه",
+ chapters:[
+  {title:"الفصل الأول · النتيجة", sentences:[
+   {en:"Layla checked the results online and saw that she had failed.", ar:"ليلى شافت النتيجة أونلاين ولقت إنها سقطت."},
+   {en:"She had studied for months, and she felt terrible.", ar:"كانت درست لشهور، وحست إنها في حالة وحشة."},
+   {en:"For two days, she did not want to talk to anyone.", ar:"لمدة يومين، مكانتش عايزة تكلم حد."},
+   {en:"Her friend told her: one exam does not decide your life.", ar:"صاحبتها قالتلها: امتحان واحد مش بيقرر حياتك."}
+  ]},
+  {title:"الفصل التاني · المحاولة التانية", sentences:[
+   {en:"Layla asked her teacher for advice.", ar:"ليلى سألت مدرسها عن نصيحة."},
+   {en:"He explained what went wrong and helped her plan again.", ar:"شرحلها إيه اللي غلط وساعدها تخطط تاني."},
+   {en:"She practised every day and learned from her mistakes.", ar:"اتمرنت كل يوم واتعلمت من غلطها."},
+   {en:"Three months later, she passed with a good result.", ar:"بعد تلات شهور، نجحت بنتيجة كويسة."}
+  ]},
+  {title:"الفصل التالت · السنة الجديدة", sentences:[
+   {en:"The next year, she chose a different subject.", ar:"السنة اللي بعدها، اختارت تخصص تاني."},
+   {en:"She became more confident and less afraid of failure.", ar:"بقت أكتر ثقة وأقل خوف من الفشل."},
+   {en:"Her teacher said she had improved a lot.", ar:"مدرسها قال إنها اتقدمت كتير."},
+   {en:"She understood that one bad day does not decide a whole life.", ar:"فهمت إن يوم وحش مش بيقرر حياة كاملة."}
+  ]}
+ ],
+ gloss:{year:"سنة",more:"أكتر",afraid:"خوف",of:"من",said:"قال",next:"اللي بعدها",chose:"اختارت",different:"تاني",subject:"تخصص",became:"بقت",confident:"ثقة",less:"أقل",failure:"الفشل",improved:"اتقدمت",lot:"كتير",understood:"فهمت",bad:"وحش",whole:"كاملة",a:"أداة نكرة",with:"مع",for:"لمدة",layla:"ليلى (اسم)",checked:"شافت / راجعت",the:"أداة تعريف (الـ)",results:"النتيجة",online:"أونلاين",and:"و",saw:"شافت",that:"إن",she:"هي",had:"كان",failed:"سقطت",studied:"درست",for:"لمدة",months:"شهور",felt:"حست",terrible:"وحش جدًا",two:"اتنين",days:"أيام",did:"فعل مساعد",not:"مش",want:"عايزة",to:"إنها",talk:"تكلم",anyone:"حد",her:"بتاعتها",friend:"صاحبتها",told:"قالتلها",one:"واحد",exam:"امتحان",does:"فعل مساعد",decide:"يقرر",your:"بتاعتك",life:"حياة",asked:"سألت",teacher:"مدرسها",advice:"نصيحة",he:"هو",explained:"شرحلها",what:"إيه",went:"مشي",wrong:"غلط",helped:"ساعدها",plan:"تخطط",again:"تاني",practised:"اتمرنت",every:"كل",day:"يوم",learned:"اتعلمت",from:"من",mistakes:"غلطها",three:"تلاتة",later:"بعد",passed:"نجحت",good:"كويسة",result:"نتيجة"},
+ key:[{w:"failed",ar:"سقط / فشل"},{w:"terrible",ar:"فظيع"},{w:"advice",ar:"نصيحة"},{w:"mistakes",ar:"أخطاء"},{w:"practised",ar:"تمرن"}]
+}
+,
+{
+ id:"shopkeeper", level:"B1", levelAr:"متوسط", minutes:4, art:"bookshop",
+ title:"The Shopkeeper's Promise", titleAr:"وعد صاحب المحل",
+ chapters:[
+  {title:"الفصل الأول · الطلب", sentences:[
+   {en:"The shopkeeper promised to keep a book for Yara until Friday.", ar:"صاحب المحل وعد يحتفظ بكتاب ليارة لحد الجمعة."},
+   {en:"She came on Friday, but the book was already sold.", ar:"جت يوم الجمعة، بس الكتاب كان اتباع خلاص."},
+   {en:"She was disappointed, but she did not complain.", ar:"اتضايقت، بس ماشتكيتش."},
+   {en:"The shopkeeper felt bad and offered to order another copy.", ar:"صاحب المحل حسّ وحش وعرض يطلب نسخة تانية."}
+  ]},
+  {title:"الفصل التاني · بعد أسبوع", sentences:[
+   {en:"A week later, the book arrived, and he called her.", ar:"بعد أسبوع، الكتاب وصل، فكلمها."},
+   {en:"He did not charge her for the delivery.", ar:"ماخدش منها فلوس التوصيل."},
+   {en:"Yara was surprised and told her friends about the shop.", ar:"يارا اتفاجئت وحكت لصحابها عن المحل."},
+   {en:"A small promise can build trust for years.", ar:"وعد صغير يبني ثقة لسنين."}
+  ]},
+  {title:"الفصل التالت · المحل بيكبر", sentences:[
+   {en:"More people started to visit the shop after that.", ar:"ناس أكتر بدأت تزور المحل بعد كده."},
+   {en:"The owner decided to add a small corner for children's books.", ar:"صاحب المحل قرر يضيف ركن صغير لكتب الأطفال."},
+   {en:"He also offered a discount for students.", ar:"وكمان عمل خصم للطلبة."},
+   {en:"He said the profit was less, but the shop had become a place people love.", ar:"قال إن المكسب قل، بس المحل بقى مكان الناس بتحبه."}
+  ]}
+ ],
+ gloss:{"children's":"الأطفال",more:"أكتر",people:"ناس",visit:"يزور",after:"بعد",that:"ده",owner:"صاحب",decided:"قرر",corner:"ركن",children:"الأطفال",books:"كتب",also:"كمان",said:"قال",less:"قل",had:"بقى",place:"مكان",started:"بدأت",visit2:"تزور",decided2:"قرر",add:"يضيف",corner2:"ركن",children:"الأطفال",discount:"خصم",students:"الطلبة",profit:"المكسب",less2:"قل",become:"بقى",love:"بتحبه",the:"أداة تعريف (الـ)",shopkeeper:"صاحب المحل",promised:"وعد",to:"إنه",keep:"يحتفظ",a:"أداة نكرة",book:"كتاب",for:"لـ",yara:"يارا (اسم)",until:"لحد",friday:"الجمعة",she:"هي",came:"جت",on:"في",but:"بس",was:"كان",already:"خلاص",sold:"اتباع",disappointed:"متضايقة",did:"فعل مساعد",not:"مش",complain:"تشتكي",felt:"حسّ",bad:"وحش",and:"و",offered:"عرض",order:"يطلب",another:"تانية",copy:"نسخة",week:"أسبوع",later:"بعد",arrived:"وصل",he:"هو",called:"كلمها",her:"ـها",charge:"يحاسب",delivery:"توصيل",surprised:"متفاجئة",told:"حكت",friends:"صحابها",about:"عن",shop:"محل",small:"صغير",promise:"وعد",can:"يقدر",build:"يبني",trust:"ثقة",years:"سنين"},
+ key:[{w:"promised",ar:"وعد"},{w:"disappointed",ar:"متضايق"},{w:"complain",ar:"يشتكي"},{w:"delivery",ar:"توصيل"},{w:"trust",ar:"ثقة"}]
+},
+{
+ id:"power", level:"B1", levelAr:"متوسط", minutes:4, art:"candle",
+ title:"The Night the Power Went Out", titleAr:"ليلة ما النور قطع",
+ chapters:[
+  {title:"الفصل الأول · الضلمة", sentences:[
+   {en:"The power went out at eight, and the whole street became dark.", ar:"النور قطع الساعة تمانية، والشارع كله بقى ضلمة."},
+   {en:"Hana looked for candles in the kitchen.", ar:"هنا دورت على شمع في المطبخ."},
+   {en:"Her children were afraid of the silence.", ar:"عيالها كانوا خايفين من السكوت."},
+   {en:"She sat with them and told them a funny story.", ar:"قعدت معاهم وحكتلهم قصة مضحكة."}
+  ]},
+  {title:"الفصل التاني · الجيران", sentences:[
+   {en:"The neighbours came outside with chairs and tea.", ar:"الجيران نزلوا برا بكراسي وشاي."},
+   {en:"Everyone talked and laughed in the street.", ar:"كل الناس اتكلموا وضحكوا في الشارع."},
+   {en:"When the lights returned, nobody wanted to go home.", ar:"لما النور رجع، محدش كان عايز يروح."},
+   {en:"Sometimes a difficult night brings people together.", ar:"أحيانًا الليلة الصعبة بتجمع الناس."}
+  ]}
+ ],
+ gloss:{to:"إنه",the:"أداة تعريف (الـ)",power:"نور / كهربا",went:"راح / قطع",out:"برا",at:"الساعة",eight:"تمانية",and:"و",whole:"كله",street:"شارع",became:"بقى",dark:"ضلمة",hana:"هنا (اسم)",looked:"دورت",for:"على",candles:"شمع",in:"في",kitchen:"مطبخ",her:"بتاعتها",children:"عيالها",were:"كانوا",afraid:"خايفين",of:"من",silence:"سكوت",she:"هي",sat:"قعدت",with:"مع",them:"هم",told:"حكتلهم",a:"أداة نكرة",funny:"مضحكة",story:"قصة",neighbours:"الجيران",came:"نزلوا",outside:"برا",chairs:"كراسي",tea:"شاي",everyone:"كل الناس",talked:"اتكلموا",laughed:"ضحكوا",when:"لما",lights:"النور",returned:"رجع",nobody:"محدش",wanted:"عايز",go:"يروح",home:"بيت",sometimes:"أحيانًا",difficult:"صعبة",night:"ليلة",brings:"بتجمع",people:"ناس",together:"مع بعض"},
+ key:[{w:"power",ar:"كهربا / نور"},{w:"candles",ar:"شمع"},{w:"silence",ar:"سكوت"},{w:"neighbours",ar:"جيران"},{w:"together",ar:"مع بعض"}]
+}
+,
+{
+ id:"offer", level:"B1", levelAr:"متوسط", minutes:4, art:"decision",
+ title:"A Difficult Decision", titleAr:"قرار صعب",
+ chapters:[
+  {title:"الفصل الأول · العرض", sentences:[
+   {en:"When the company offered Omar a new position, he did not answer at once.", ar:"لما الشركة عرضت على عمر وظيفة جديدة، مردش على طول."},
+   {en:"The salary was better, but the office was in another city.", ar:"المرتب كان أحسن، بس المكتب في مدينة تانية."},
+   {en:"He had to consider his family and the cost of moving.", ar:"كان لازم يفكر في عيلته وتكلفة الانتقال."},
+   {en:"His boss told him to take his time.", ar:"مديره قاله خد وقتك."}
+  ]},
+  {title:"الفصل التاني · القرار", sentences:[
+   {en:"That evening, he discussed it with his wife.", ar:"بالليل، ناقش الموضوع مع مراته."},
+   {en:"She said the decision belonged to him, but she looked worried.", ar:"قالت إن القرار قراره، بس شكلها كان قلقان."},
+   {en:"In the end, he refused the offer and stayed.", ar:"في الآخر، رفض العرض وفضل مكانه."},
+   {en:"He knew it was the honest choice for his family.", ar:"كان عارف إن ده الاختيار الأمين لعيلته."}
+  ]}
+ ],
+ gloss:{when:"لما",the:"أداة تعريف (الـ)",company:"شركة",offered:"عرضت",omar:"عمر (اسم)",a:"أداة نكرة",new:"جديدة",position:"وظيفة / منصب",he:"هو",did:"فعل مساعد",not:"مش",answer:"يرد",at:"في",once:"على طول",salary:"مرتب",was:"كان",better:"أحسن",but:"بس",office:"مكتب",in:"في",another:"تانية",city:"مدينة",had:"كان",to:"إنه",consider:"يفكر في",his:"بتاعه",family:"عيلة",and:"و",cost:"تكلفة",of:"بتاع",moving:"الانتقال",boss:"مدير",told:"قاله",him:"ـه",take:"خد",time:"وقت",that:"ده",evening:"بالليل",discussed:"ناقش",it:"الموضوع",with:"مع",wife:"مراته",she:"هي",said:"قالت",decision:"قرار",belonged:"ملك",looked:"شكلها كان",worried:"قلقان",end:"الآخر",refused:"رفض",offer:"العرض",stayed:"فضل",knew:"عارف",honest:"أمين",choice:"اختيار",for:"لـ"},
+ key:[{w:"position",ar:"وظيفة / منصب"},{w:"salary",ar:"مرتب"},{w:"consider",ar:"يفكر في"},{w:"refused",ar:"رفض"},{w:"honest",ar:"أمين"}]
+},
+{
+ id:"broken", level:"B1", levelAr:"متوسط", minutes:4, art:"school",
+ title:"The Broken Window", titleAr:"الشباك المكسور",
+ chapters:[
+  {title:"الفصل الأول · الصبح", sentences:[
+   {en:"Someone broke a window in the old school during the night.", ar:"حد كسر شباك في المدرسة القديمة بالليل."},
+   {en:"In the morning, the head teacher called the police.", ar:"الصبح، الناظر كلم الشرطة."},
+   {en:"Nobody had seen anything, and nobody wanted to speak.", ar:"محدش كان شاف حاجة، ومحدش كان عايز يتكلم."},
+   {en:"A boy from the last class finally admitted it.", ar:"ولد من الفصل الأخير اعترف في الآخر."}
+  ]},
+  {title:"الفصل التاني · الإصلاح", sentences:[
+   {en:"He said he had been playing and did not mean to damage anything.", ar:"قال إنه كان بيلعب ومكانش قصده يبوّظ حاجة."},
+   {en:"The school did not punish him; they asked him to repair it.", ar:"المدرسة ماعاقبتوش؛ طلبوا منه يصلّحه."},
+   {en:"He worked with the workers for a week and learned a skill.", ar:"اشتغل مع الصنايعية أسبوع واتعلم مهارة."},
+   {en:"The teacher said: a mistake can teach more than a rule.", ar:"المدرس قال: الغلطة تقدر تعلّم أكتر من القاعدة."}
+  ]}
+ ],
+ gloss:{someone:"حد",broke:"كسر",a:"أداة نكرة",window:"شباك",in:"في",the:"أداة تعريف (الـ)",old:"قديمة",school:"مدرسة",during:"خلال",night:"الليل",morning:"الصبح",head:"رئيس",teacher:"مدرس",called:"كلم",police:"شرطة",nobody:"محدش",had:"كان",seen:"شاف",anything:"أي حاجة",and:"و",wanted:"عايز",to:"إنه",speak:"يتكلم",boy:"ولد",from:"من",last:"الأخير",class:"فصل",finally:"في الآخر",admitted:"اعترف",it:"بيه",he:"هو",said:"قال",been:"كان",playing:"بيلعب",did:"فعل مساعد",not:"مش",mean:"قصده",damage:"يبوّظ",punish:"يعاقب",him:"ـه",they:"هم",asked:"طلبوا",repair:"يصلّح",worked:"اشتغل",with:"مع",workers:"الصنايعية",for:"لمدة",week:"أسبوع",learned:"اتعلم",skill:"مهارة",mistake:"غلطة",can:"تقدر",teach:"تعلّم",more:"أكتر",than:"من",rule:"قاعدة"},
+ key:[{w:"broke",ar:"كسر"},{w:"admitted",ar:"اعترف"},{w:"punish",ar:"يعاقب"},{w:"repair",ar:"يصلح"},{w:"skill",ar:"مهارة"},{w:"mistake",ar:"غلطة"}]
 }
 ];
 
@@ -264,10 +565,4 @@ var WOD=[
  {en:"worry",ar:"يقلق",ex:"Do not worry, there is still time."}
 ];
 
-/* ============ رسومات القصص (SVG) ============ */
-var ART={
- cat:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3b8"/><stop offset="0.45" stop-color="#ffc48d"/><stop offset="1" stop-color="#f79f6b"/></linearGradient><linearGradient id="flr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a63"/><stop offset="1" stop-color="#a86a48"/></linearGradient><radialGradient id="sun1"><stop offset="0" stop-color="#fff7e0"/><stop offset="1" stop-color="#ffe1a8" stop-opacity="0.1"/></radialGradient></defs><rect width="400" height="200" fill="url(#sky1)"/><circle cx="300" cy="62" r="52" fill="url(#sun1)"/><circle cx="300" cy="62" r="22" fill="#fff8e6"/><g fill="#e98d63" opacity="0.35"><rect x="0" y="118" width="52" height="82"/><rect x="58" y="98" width="38" height="102"/><rect x="102" y="128" width="44" height="72"/><rect x="152" y="110" width="30" height="90"/></g><g fill="#d8794f" opacity="0.45"><rect x="330" y="104" width="40" height="96"/><rect x="374" y="126" width="26" height="74"/></g><g fill="#f7d9a8" opacity="0.55"><rect x="64" y="108" width="9" height="11"/><rect x="80" y="108" width="9" height="11"/><rect x="64" y="128" width="9" height="11"/><rect x="80" y="128" width="9" height="11"/><rect x="340" y="116" width="9" height="11"/><rect x="356" y="116" width="9" height="11"/><rect x="340" y="136" width="9" height="11"/></g><rect x="0" y="150" width="400" height="50" fill="url(#flr1)"/><g stroke="#8d573a" stroke-width="1" opacity="0.5"><line x1="0" y1="168" x2="400" y2="168"/><line x1="60" y1="150" x2="60" y2="200"/><line x1="140" y1="150" x2="140" y2="200"/><line x1="220" y1="150" x2="220" y2="200"/><line x1="300" y1="150" x2="300" y2="200"/></g><ellipse cx="205" cy="158" rx="70" ry="12" fill="#7d4a33" opacity="0.28"/><rect x="0" y="150" width="400" height="9" fill="#b57a55"/><g stroke="#7d4a33" stroke-width="6" stroke-linecap="round"><line x1="18" y1="96" x2="18" y2="152"/><line x1="72" y1="96" x2="72" y2="152"/><line x1="126" y1="96" x2="126" y2="152"/><line x1="180" y1="96" x2="180" y2="152"/><line x1="234" y1="96" x2="234" y2="152"/><line x1="288" y1="96" x2="288" y2="152"/><line x1="342" y1="96" x2="342" y2="152"/><line x1="392" y1="96" x2="392" y2="152"/></g><rect x="0" y="92" width="400" height="10" rx="5" fill="#8d573a"/><g><rect x="150" y="120" width="42" height="32" rx="5" fill="#fdf3e4"/><path d="M192,126 q13,6 0,14" stroke="#fdf3e4" stroke-width="5" fill="none"/><ellipse cx="171" cy="120" rx="21" ry="5" fill="#e9d3b6"/><path d="M164,112 q4,-8 9,0 M176,112 q4,-8 9,0" stroke="#fff" stroke-width="2" fill="none" opacity="0.7"/></g><ellipse cx="238" cy="152" rx="20" ry="5" fill="#e9d3b6"/><ellipse cx="238" cy="150" rx="15" ry="4" fill="#fffaf0"/><g transform="translate(215,104)"><ellipse cx="0" cy="34" rx="26" ry="18" fill="#4a3b52"/><circle cx="-2" cy="12" r="15" fill="#4a3b52"/><path d="M-15,3 L-12,-14 L-3,-2 Z" fill="#4a3b52"/><path d="M11,3 L8,-14 L-1,-2 Z" fill="#4a3b52"/><path d="M-15,3 L-12,-9 L-6,-1 Z" fill="#e88f9a"/><path d="M11,3 L8,-9 L2,-1 Z" fill="#e88f9a"/><circle cx="-7" cy="9" r="2.2" fill="#ffe9a8"/><circle cx="3" cy="9" r="2.2" fill="#ffe9a8"/><path d="M-2,15 q3,2 6,0" stroke="#e8b3b8" stroke-width="1.6" fill="none"/><path d="M24,40 q22,-4 18,-24" stroke="#4a3b52" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="-14" cy="50" rx="7" ry="4" fill="#5d4b66"/><ellipse cx="10" cy="50" rx="7" ry="4" fill="#5d4b66"/></g><g stroke="#e9b06f" stroke-width="3" stroke-linecap="round" opacity="0.8"><path d="M160,104 q6,-10 0,-18"/><path d="M172,102 q6,-10 0,-18"/></g></svg>',
- bus:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a3f"/><stop offset="0.65" stop-color="#26336e"/><stop offset="1" stop-color="#3a4478"/></linearGradient><linearGradient id="road2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2148"/><stop offset="1" stop-color="#0d1330"/></linearGradient><linearGradient id="lamp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.5"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><rect width="400" height="200" fill="url(#sky2)"/><g fill="#fff" opacity="0.75"><circle cx="34" cy="26" r="1.6"/><circle cx="86" cy="44" r="1.3"/><circle cx="140" cy="18" r="1.7"/><circle cx="196" cy="36" r="1.2"/><circle cx="250" cy="22" r="1.5"/><circle cx="330" cy="34" r="1.4"/><circle cx="372" cy="60" r="1.2"/></g><circle cx="322" cy="44" r="15" fill="#f4e7c3"/><circle cx="322" cy="44" r="26" fill="#f4e7c3" opacity="0.12"/><g fill="#141c40"><rect x="0" y="104" width="46" height="52"/><rect x="52" y="88" width="34" height="68"/><rect x="92" y="110" width="30" height="46"/></g><g fill="#ffe08a" opacity="0.75"><rect x="10" y="116" width="7" height="8"/><rect x="24" y="116" width="7" height="8"/><rect x="60" y="100" width="7" height="8"/><rect x="74" y="100" width="7" height="8"/><rect x="60" y="118" width="7" height="8"/></g><rect x="0" y="156" width="400" height="44" fill="url(#road2)"/><rect x="0" y="156" width="400" height="3" fill="#39406e"/><g fill="#ffe9a8" opacity="0.18"><rect x="30" y="170" width="44" height="4" rx="2"/><rect x="120" y="176" width="60" height="4" rx="2"/><rect x="240" y="172" width="52" height="4" rx="2"/></g><polygon points="76,54 160,156 20,156 0,60 0,54" fill="url(#lamp2)"/><rect x="72" y="52" width="5" height="104" fill="#2c3559"/><circle cx="74" cy="50" r="8" fill="#ffe9a8"/><circle cx="74" cy="50" r="15" fill="#ffe9a8" opacity="0.22"/><g transform="translate(214,92)"><rect x="0" y="0" width="152" height="64" rx="11" fill="#f0a03c"/><rect x="0" y="30" width="152" height="34" rx="9" fill="#dd8b27"/><rect x="4" y="6" width="144" height="26" rx="6" fill="#f7b658"/><g fill="#ffeec2"><rect x="12" y="11" width="26" height="17" rx="3"/><rect x="46" y="11" width="26" height="17" rx="3"/><rect x="80" y="11" width="26" height="17" rx="3"/><rect x="114" y="11" width="26" height="17" rx="3"/></g><rect x="0" y="46" width="152" height="4" fill="#c97c1f"/><circle cx="32" cy="66" r="11" fill="#141c40"/><circle cx="32" cy="66" r="4" fill="#6a739f"/><circle cx="120" cy="66" r="11" fill="#141c40"/><circle cx="120" cy="66" r="4" fill="#6a739f"/><rect x="150" y="34" width="7" height="11" rx="3" fill="#fff6cc"/><polygon points="157,34 196,24 196,52 157,44" fill="#fff6cc" opacity="0.16"/></g><g transform="translate(126,96)"><ellipse cx="0" cy="58" rx="17" ry="4" fill="#0b1130" opacity="0.5"/><path d="M-9,-6 h18 l4,40 h-26 z" fill="#1b2450"/><path d="M-9,-6 l-7,22" stroke="#1b2450" stroke-width="6" stroke-linecap="round"/><path d="M9,-6 l8,18" stroke="#1b2450" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-18" r="10" fill="#1b2450"/><circle cx="-14" cy="18" r="5" fill="#ffe0a8"/><path d="M-22,58 h16 M4,58 h16" stroke="#1b2450" stroke-width="6" stroke-linecap="round"/></g></svg>',
- door:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2452"/><stop offset="1" stop-color="#3d3f74"/></linearGradient><linearGradient id="door4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4b32"/><stop offset="1" stop-color="#5c3623"/></linearGradient><radialGradient id="glow4"><stop offset="0" stop-color="#ffe3a6" stop-opacity="0.9"/><stop offset="1" stop-color="#ffe3a6" stop-opacity="0"/></radialGradient></defs><rect width="400" height="200" fill="url(#sky4)"/><g fill="#fff" opacity="0.6"><circle cx="40" cy="26" r="1.5"/><circle cx="120" cy="18" r="1.2"/><circle cx="300" cy="30" r="1.4"/><circle cx="356" cy="52" r="1.1"/></g><rect x="0" y="150" width="400" height="50" fill="#2a2b52"/><rect x="96" y="60" width="120" height="102" rx="6" fill="#4a2f1f"/><rect x="104" y="68" width="104" height="94" rx="4" fill="url(#door4)"/><rect x="112" y="78" width="88" height="34" rx="3" fill="#3f2517" opacity="0.6"/><circle cx="196" cy="120" r="5" fill="#ffcf6b"/><circle cx="196" cy="120" r="11" fill="url(#glow4)" opacity="0.6"/><rect x="86" y="52" width="140" height="10" rx="4" fill="#3b2415"/><circle cx="120" cy="52" r="9" fill="#ffe3a6" opacity="0.55"/><ellipse cx="272" cy="160" rx="40" ry="6" fill="#171a3a" opacity="0.5"/><g transform="translate(272,96)"><circle cx="0" cy="-6" r="12" fill="#20264a"/><path d="M-12,6 h24 l4,48 h-32 z" fill="#20264a"/><path d="M-12,8 l-10,26" stroke="#20264a" stroke-width="7" stroke-linecap="round"/><path d="M12,8 l12,22" stroke="#20264a" stroke-width="7" stroke-linecap="round"/><rect x="18" y="18" width="26" height="20" rx="4" fill="#8a5a3a"/><path d="M18,24 h-6" stroke="#8a5a3a" stroke-width="4"/><path d="M-24,54 h14 M8,54 h14" stroke="#20264a" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(150,120)"><ellipse cx="0" cy="16" rx="18" ry="4" fill="#171a3a" opacity="0.4"/><ellipse cx="0" cy="10" rx="16" ry="6" fill="#fdf3e4"/><rect x="-9" y="-2" width="18" height="12" rx="3" fill="#fdf3e4"/><path d="M9,2 q8,4 0,8" stroke="#fdf3e4" stroke-width="4" fill="none"/><path d="M-4,-6 q4,-8 8,0" stroke="#fff" stroke-width="2" fill="none" opacity="0.7"/></g><g transform="translate(226,120)"><circle cx="0" cy="0" r="9" fill="none" stroke="#ffcf6b" stroke-width="4"/><path d="M7,7 l14,14" stroke="#ffcf6b" stroke-width="4" stroke-linecap="round"/><path d="M17,20 l5,-4 M21,24 l5,-4" stroke="#ffcf6b" stroke-width="3" stroke-linecap="round"/></g></svg>',
-train:'<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset="0.6" stop-color="#1b2551"/><stop offset="1" stop-color="#2a3468"/></linearGradient><linearGradient id="warm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc35c"/></linearGradient><radialGradient id="glow3"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><rect width="400" height="200" fill="url(#sky3)"/><circle cx="318" cy="44" r="18" fill="#f4e7c3"/><circle cx="318" cy="44" r="30" fill="#f4e7c3" opacity="0.12"/><g fill="#fff" opacity="0.8"><circle cx="36" cy="28" r="1.7"/><circle cx="92" cy="46" r="1.4"/><circle cx="146" cy="22" r="1.6"/><circle cx="204" cy="38" r="1.3"/><circle cx="262" cy="26" r="1.5"/><circle cx="372" cy="92" r="1.4"/><circle cx="60" cy="66" r="1.2"/></g><path d="M0,150 q60,-24 140,-8 q80,16 150,-6 q60,-18 110,-2 v66 H0 Z" fill="#161f45"/><path d="M0,164 q90,-12 180,2 q100,14 220,-6 v40 H0 Z" fill="#101736"/><rect x="0" y="168" width="400" height="4" fill="#3b4675"/><rect x="0" y="176" width="400" height="3" fill="#2c3559"/><g fill="#2c3559"><rect x="14" y="168" width="5" height="10"/><rect x="44" y="168" width="5" height="10"/><rect x="74" y="168" width="5" height="10"/><rect x="104" y="168" width="5" height="10"/><rect x="134" y="168" width="5" height="10"/><rect x="164" y="168" width="5" height="10"/><rect x="194" y="168" width="5" height="10"/><rect x="224" y="168" width="5" height="10"/><rect x="254" y="168" width="5" height="10"/><rect x="284" y="168" width="5" height="10"/><rect x="314" y="168" width="5" height="10"/><rect x="344" y="168" width="5" height="10"/><rect x="374" y="168" width="5" height="10"/></g><ellipse cx="150" cy="150" rx="120" ry="26" fill="url(#glow3)"/><g><rect x="18" y="112" width="196" height="48" rx="9" fill="#2f6ea8"/><rect x="18" y="112" width="196" height="10" rx="5" fill="#3b81c1"/><rect x="24" y="146" width="184" height="10" rx="4" fill="#255a8d"/><g fill="url(#warm3)"><rect x="32" y="124" width="26" height="18" rx="3"/><rect x="66" y="124" width="26" height="18" rx="3"/><rect x="100" y="124" width="26" height="18" rx="3"/><rect x="134" y="124" width="26" height="18" rx="3"/><rect x="168" y="124" width="26" height="18" rx="3"/></g><rect x="14" y="118" width="6" height="40" rx="3" fill="#1d3f63"/><circle cx="52" cy="162" r="9" fill="#0d1430"/><circle cx="52" cy="162" r="3" fill="#5a6499"/><circle cx="112" cy="162" r="9" fill="#0d1430"/><circle cx="112" cy="162" r="3" fill="#5a6499"/><circle cx="172" cy="162" r="9" fill="#0d1430"/><circle cx="172" cy="162" r="3" fill="#5a6499"/></g><g><rect x="222" y="100" width="122" height="60" rx="8" fill="#356f9f"/><rect x="222" y="100" width="122" height="9" rx="4" fill="#4587bd"/><rect x="252" y="78" width="52" height="26" rx="5" fill="#2f6ea8"/><rect x="258" y="84" width="40" height="14" rx="3" fill="url(#warm3)"/><rect x="300" y="66" width="14" height="36" rx="4" fill="#1d3f63"/><rect x="296" y="62" width="22" height="8" rx="3" fill="#1d3f63"/><circle cx="352" cy="120" r="10" fill="#ffe9a8" opacity="0.95"/><circle cx="352" cy="120" r="18" fill="#ffe9a8" opacity="0.25"/><polygon points="362,112 400,96 400,146 362,128" fill="#ffe9a8" opacity="0.22"/><rect x="330" y="140" width="16" height="10" rx="2" fill="#1d3f63"/><circle cx="248" cy="162" r="10" fill="#0d1430"/><circle cx="248" cy="162" r="3.5" fill="#5a6499"/><circle cx="296" cy="162" r="10" fill="#0d1430"/><circle cx="296" cy="162" r="3.5" fill="#5a6499"/><circle cx="336" cy="162" r="10" fill="#0d1430"/><circle cx="336" cy="162" r="3.5" fill="#5a6499"/></g><g fill="#ffd98a"><circle cx="120" cy="104" r="1.6" opacity="0.7"/><circle cx="200" cy="96" r="1.3" opacity="0.6"/></g></svg>'
-};
+/* الرسومات في art.js */
