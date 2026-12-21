@@ -1,5 +1,6 @@
-var CACHE='hakayat-v23';
-var SHELL=['./','./index.html','./app.css','./stories.js','./voa-stories.js','./vocab.js','./art.js','./app.js','./progress.js','./lesson.js','./extra.js','./manifest.webmanifest','./icon.svg'];
+var CACHE='hakayat-v26';
+var SHELL=['./','./index.html','./app.v4.css','./stories.js','./vocab.js','./art.js','./app.v4.js','./manifest.webmanifest','./icon.svg'];
+var NET=['index.html','app.v4.css','app.v4.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });
@@ -10,19 +11,28 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET') return;
-  e.respondWith(
-    caches.match(e.request).then(function(hit){
-      if(hit) return hit;
-      return fetch(e.request).then(function(resp){
-        if(resp && (resp.ok||resp.type==='opaque')){
-          var copy=resp.clone();
-          caches.open(CACHE).then(function(c){c.put(e.request,copy);});
-        }
-        return resp;
-      }).catch(function(){
-        if(e.request.mode==='navigate') return caches.match('./index.html');
-        return Response.error();
-      });
-    })
-  );
+  var url=new URL(e.request.url);
+  var same=url.origin===location.origin;
+  var net=same&&NET.some(function(f){return url.pathname.endsWith(f);});
+  if(net){
+    e.respondWith(fetch(e.request).then(function(resp){
+      var copy=resp.clone();
+      caches.open(CACHE).then(function(c){c.put(e.request,copy);});
+      return resp;
+    }).catch(function(){return caches.match(e.request);}));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then(function(hit){
+    if(hit) return hit;
+    return fetch(e.request).then(function(resp){
+      if(resp && (resp.ok||resp.type==='opaque')){
+        var copy=resp.clone();
+        caches.open(CACHE).then(function(c){c.put(e.request,copy);});
+      }
+      return resp;
+    }).catch(function(){
+      if(e.request.mode==='navigate') return caches.match('./index.html');
+      return Response.error();
+    });
+  }));
 });
