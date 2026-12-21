@@ -1,5 +1,5 @@
-var CACHE='hakayat-v10';
-var SHELL=['./','./index.html','./app.css','./stories.js','./vocab.js','./art.js','./app.js','./progress.js','./extra.js','./manifest.webmanifest','./icon.svg'];
+var CACHE='hakayat-v12';
+var SHELL=['./','./index.html','./app.css','./stories.js','./voa-stories.js','./vocab.js','./art.js','./app.js','./progress.js','./lesson.js','./extra.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

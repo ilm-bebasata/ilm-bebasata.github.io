@@ -15,7 +15,7 @@ function touchStreak(){
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},1900);}
 
 /* ============ التنقل ============ */
-var SCREENS=["s-levels","s-lib","s-read","s-words","s-vocab","s-mine","s-cards","s-about"];
+var SCREENS=["s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
 var NAVMAP={"s-levels":"s-levels","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
 function go(id){
   if(current==="s-read" && id!=="s-read") stopPlay();
@@ -23,7 +23,7 @@ function go(id){
   current=id;
   var nav=NAVMAP[id]||"s-levels";
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
-  var hideNav=(id==="s-read"||id==="s-words"||id==="s-lib");
+  var hideNav=(id==="s-read"||id==="s-words"||id==="s-lib"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
   var nb=document.querySelector(".nav");
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";
@@ -100,9 +100,9 @@ function renderLevels(){
 function openLevel(code){libLevel=code;renderLib();go("s-lib");}
 function renderLib(){
   var arr=STORIES.filter(function(s){return s.level===libLevel;});
-  var L=libLevel==="A1"?"مبتدئ · A1":"متوسط · B1";
-  document.getElementById("libTitle").textContent=libLevel==="A1"?"قصص المبتدئ":"قصص المتوسط";
-  document.getElementById("libSub").textContent=L+" · "+arr.length+" قصة";
+  var LV=LEVELS.filter(function(x){return x.code===libLevel;})[0]||{name:"",desc:""};
+  document.getElementById("libTitle").textContent="قصص "+LV.name;
+  document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+arr.length+" قصة";
   var html="";
   arr.forEach(function(s){
     var pos=S.pos[s.id]||0, tot=s.chapters.length;
@@ -111,6 +111,7 @@ function renderLib(){
     html+='<button class="card story" onclick="openStory(\''+s.id+'\')">'+
       '<div class="cover">'+ART[s.art]+
         '<div class="chip">'+s.level+'</div>'+
+        (s.source?'<div class="srcchip">'+(s.source.audio?'🔊 ':'')+'VOA · ملك عام</div>':'')+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
@@ -142,12 +143,66 @@ function tokenize(text){
   if(last<text.length) out.push({t:text.slice(last),word:false});
   return out;
 }
+/* ===== مزامنة الكلمة مع صوت القصة الحقيقي =====
+   التوقيت تقديري: بنقسم مدة الـMP3 على الجمل بنسبة طول كل جملة،
+   وبعدين على الكلمات جوه الجملة. مش محاذاة صوتية دقيقة كلمة بكلمة. */
+var AUDM={};
+function audMap(st){
+  if(AUDM[st.id]) return AUDM[st.id];
+  var list=[],total=0;
+  st.chapters.forEach(function(c,ci){
+    c.sentences.forEach(function(s,si){
+      var len=Math.max(10,s.en.replace(/\s+/g," ").length+(/[.!?]$/.test(s.en)?14:0));
+      list.push({ch:ci,si:si,len:len});
+      total+=len;
+    });
+  });
+  var acc=0;
+  list.forEach(function(x){ x.a=acc/total; acc+=x.len; x.b=acc/total; });
+  AUDM[st.id]={list:list,total:total};
+  return AUDM[st.id];
+}
+function syncAudio(au,st){
+  var hint=document.getElementById("rSync");
+  if(!au.duration||!isFinite(au.duration)) return;
+  var m=audMap(st),p=au.currentTime/au.duration,cur=null;
+  for(var i=0;i<m.list.length;i++){ if(p>=m.list[i].a&&p<m.list[i].b){ cur=m.list[i]; break; } }
+  var all=document.querySelectorAll("#rText .w.speaking");
+  for(var z=0;z<all.length;z++) all[z].classList.remove("speaking");
+  if(!cur) return;
+  if(cur.ch!==R.ch){
+    if(hint) hint.textContent="الصوت دلوقتي في الفصل "+(cur.ch+1)+" — تقدر تتنقل له من زرار «الفصل اللي بعده»";
+    return;
+  }
+  if(hint) hint.textContent="الكلمة اللي بتتقال بتتظلل مع الصوت";
+  var el=document.querySelector('#rText .sent[data-s="'+cur.si+'"]');
+  if(!el) return;
+  var ws=el.querySelectorAll(".w");
+  if(!ws.length) return;
+  var local=(p-cur.a)/Math.max(0.0001,cur.b-cur.a);
+  var idx=Math.min(ws.length-1,Math.max(0,Math.floor(local*ws.length)));
+  ws[idx].classList.add("speaking");
+}
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
   document.getElementById("rTitle").textContent=st.title;
   document.getElementById("rChap").textContent=ch.title;
   document.getElementById("rProg").style.width=Math.round((R.ch+1)/st.chapters.length*100)+"%";
   document.getElementById("rArt").innerHTML=ART[st.art];
+  var ab=document.getElementById("rAudio");
+  if(ab){
+    if(st.source&&st.source.audio){
+      ab.innerHTML='<div class="audwrap"><div class="audttl">🔊 صوت القصة الأصلي · VOA</div>'+
+        '<audio id="rAudioEl" controls preload="metadata" src="'+st.source.audio+'"></audio>'+
+        '<div class="audsync" id="rSync">شغّل الصوت، والكلمة اللي بتتقال بتتظلل لوحدها</div>'+
+        '<div class="audcred">'+st.source.name+' · '+st.source.license+'</div></div>';
+      var au=document.getElementById("rAudioEl");
+      if(au){
+        au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
+        au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
+      }
+    } else ab.innerHTML="";
+  }
   var html="",si=0;
   ch.sentences.forEach(function(sen){
     html+='<span class="sent" data-s="'+si+'">';
@@ -171,7 +226,7 @@ function renderChapter(){
   document.getElementById("rPlay").textContent="▶ اتكلم";
   document.getElementById("rPrev").disabled=R.ch===0;
   document.getElementById("rPrev").style.opacity=R.ch===0?".4":"1";
-  document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?"كلمات القصة ›":"الفصل اللي بعده ›";
+  document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"كويز القصة ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
   R.sent=0;
 }
 function wordsOf(si){
@@ -270,7 +325,10 @@ document.getElementById("rPrev").addEventListener("click",function(){
 });
 document.getElementById("rNext").addEventListener("click",function(){
   stopPlay();
-  if(R.ch===R.story.chapters.length-1){openWords(R.story.id);return;}
+  if(R.ch===R.story.chapters.length-1){
+    if(lessonOf(R.story.id)){startQuiz();}else{openWords(R.story.id);}
+    return;
+  }
   R.ch++; S.pos[R.story.id]=Math.max(S.pos[R.story.id]||0,R.ch); save();
   renderChapter(); window.scrollTo(0,0);
 });

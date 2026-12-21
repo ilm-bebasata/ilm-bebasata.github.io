@@ -181,3 +181,47 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .ql-about{align-self:flex-start;font-size:12px;color:var(--mut);font-weight:700;padding:2px 0}
 .aboutp{font-size:13.5px;line-height:1.95;color:#3b4266;margin-bottom:12px}
 .aboutp b{color:var(--navy)}
+
+/* ===== الدرس والتمارين ===== */
+.lessonstep{font-size:11.5px;font-weight:800;color:var(--org);margin:2px 4px 6px}
+.syn{color:#8a90ad;font-size:11.5px}
+.gram{padding:13px 14px;margin-bottom:9px}
+.gram .gt{font-size:13.5px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.gram .gb{font-size:12.5px;line-height:1.9;color:#4a5170}
+.exbar{height:8px;border-radius:99px;background:#eef0f7;overflow:hidden;margin:6px 0 6px}
+.exbar i{display:block;height:100%;background:linear-gradient(90deg,var(--org),var(--gold));transition:width .3s}
+.exmeta{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-bottom:14px;font-weight:700}
+.qtext{font-size:16px;font-weight:800;color:var(--navy);line-height:1.7;margin:4px 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15px;font-weight:700;color:var(--ink);text-align:right;box-shadow:0 3px 0 rgba(22,38,90,.06)}
+.opt:active{transform:translateY(2px)}
+.opt.ok{background:#e6f7ee;border-color:#2bc48a;color:#12734e}
+.opt.bad{background:#fdeaea;border-color:#e2574c;color:#8f2b23}
+.fb{min-height:20px;margin-top:14px;font-size:13px;font-weight:700;line-height:1.7;opacity:0;transition:.2s}
+.fb.on{opacity:1}
+.fb.good{color:#12734e}.fb.bad{color:#b03a30}
+.match{display:flex;gap:10px}
+.mcol{flex:1;display:flex;flex-direction:column;gap:9px}
+.mleft,.mright{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 8px;font-size:14px;font-weight:800;color:var(--navy);box-shadow:0 3px 0 rgba(22,38,90,.06)}
+.mleft{font-family:"Lora",Georgia,serif;direction:ltr}
+.mleft.sel{border-color:var(--org);background:#fff3e6}
+.mleft.ok,.mright.ok{background:#e6f7ee;border-color:#2bc48a;color:#12734e}
+.mright.bad{background:#fdeaea;border-color:#e2574c}
+.line{min-height:44px;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:11px;font-family:"Lora",Georgia,serif;direction:ltr;text-align:left;font-size:15px;color:var(--navy);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip2{background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--navy);font-family:"Lora",Georgia,serif}
+.chip2.used{opacity:.35}
+.checkbtn{width:100%;background:var(--navy);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:14.5px}
+.result{padding:22px;text-align:center}
+.result .rnum{font-size:34px;font-weight:800;color:var(--navy)}
+.result .rtxt{font-size:13.5px;color:#4a5170;margin-top:8px;line-height:1.8}
+
+/* ===== مصدر القصة والصوت ===== */
+.srcchip{position:absolute;bottom:8px;left:8px;background:rgba(255,255,255,.92);color:#16265a;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.audwrap{margin:0 14px 12px;background:#fff;border-radius:16px;padding:11px 12px;border:1px solid rgba(22,38,90,.07);box-shadow:0 4px 14px rgba(22,38,90,.06)}
+.audttl{font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.audwrap audio{width:100%;height:34px}
+.audcred{font-size:10.5px;color:var(--mut);margin-top:7px;line-height:1.7}
+
+.text .w.speaking{background:#ffe0b8;box-shadow:0 0 0 2px #ffd39b;border-radius:6px;color:#7a3c0c}
+.audsync{font-size:11.5px;font-weight:700;color:#737b9d;margin-top:7px;line-height:1.7}
