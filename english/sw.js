@@ -1,6 +1,6 @@
-var CACHE='hakayat-v27';
-var SHELL=['./','./index.html','./app.v5.css','./stories.js','./vocab.js','./art.js','./app.v5.js','./manifest.webmanifest','./icon.svg','./peeps/nour-happy.svg','./peeps/nour-sad.svg','./peeps/nour-cheer.svg','./peeps/adam-ok.svg','./peeps/adam-happy.svg'];
-var NET=['index.html','app.v5.css','app.v5.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
+var CACHE='hakayat-v38';
+var SHELL=['./','./index.html','./app.v5.js','./stories.js','./vocab.js','./art.js','./app.v6.css','./manifest.webmanifest','./icon.svg','./mascot/fox-happy.svg','./mascot/fox-sad.svg','./mascot/fox-cheer.svg','./mascot/fox-think.svg'];
+var NET=['index.html','app.v6.css','app.v5.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

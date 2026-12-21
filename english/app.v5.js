@@ -170,14 +170,17 @@ function hydrateIcons(root){
     if(!m) continue;
     var d=ICON[m[2]];
     if(!d) continue;
-    el.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+d+'</svg>';
+    el.style.background='none';
+    el.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;fill:none!important;stroke:currentColor">'+d+'</svg>';
+    var sv=el.firstChild; if(sv){sv.style.fill='none';sv.style.stroke='currentColor';}
   }
 }
 
 
 /* ============ الشخصيات (Open Peeps — CC0) ============ */
-var PEEP={happy:"peeps/nour-happy.svg",sad:"peeps/nour-sad.svg",cheer:"peeps/nour-cheer.svg",boy:"peeps/adam-ok.svg",boyHappy:"peeps/adam-happy.svg"};
+var PEEP={happy:"mascot/fox-happy.svg",sad:"mascot/fox-sad.svg",cheer:"mascot/fox-cheer.svg",think:"mascot/fox-think.svg",boy:"mascot/fox-happy.svg",boySad:"mascot/fox-sad.svg",boyCheer:"mascot/fox-cheer.svg",boyThink:"mascot/fox-think.svg"};
 function mascotSet(state,msg){
+  var im0=document.getElementById("mascotImg"); if(im0&&!im0._err){im0._err=1;im0.onerror=function(){this.style.visibility="hidden";};}
   var im=document.getElementById("mascotImg"), b=document.getElementById("mascotMsg"), w=document.getElementById("mascot");
   if(im&&PEEP[state]) im.src=PEEP[state];
   if(b&&msg) b.textContent=msg;
@@ -203,31 +206,41 @@ function toastMsg(msg){
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
-  var code=libLevel||"A1";
-  var L=pathList();
-  var lv=LEVELS.filter(function(x){return x.code===code;})[0]||{code:code,name:""};
-  var el=document.getElementById("pLevel"); if(el) el.textContent=code+" · "+lv.name;
-  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
-  if(!L.length){box.innerHTML="";return;}
+  var L=pathList(); if(!L.length){box.innerHTML="";return;}
+  var st=L[0];
   var fo=pathFirstOpen(L);
-  var ui=Math.floor((fo>=L.length?L.length-1:fo)/PER_UNIT);
-  var unit=L.slice(ui*PER_UNIT,(ui+1)*PER_UNIT);
-  var done=unit.filter(function(s){return S.read[s.id];}).length;
-  var uT=document.getElementById("pUnit"); if(uT) uT.textContent="الوحدة "+(ui+1)+" · "+unit[0].titleAr;
-  var pT=document.getElementById("pProg"); if(pT) pT.textContent=done+"/"+unit.length;
-  var fT=document.getElementById("pFill"); if(fT) fT.style.width=Math.round(done/unit.length*100)+"%";
+  var el=document.getElementById("pUnit"); if(el) el.textContent="Unit 1 · "+st.title;
+  var mt=document.getElementById("pMeta");
+  if(mt) mt.textContent=(st.level||"A1")+" · "+(st.chapters.length+3)+" lessons · "+Object.keys(st.gloss||{}).length+" words";
+  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
+  var steps=[
+    {k:"words", label:"Words", open:true},
+    {k:"story", label:"Story · Part 1", open:true},
+    {k:"test",  label:"Word test", open:false},
+    {k:"quiz",  label:"Comprehension", open:false}
+  ];
+  var doneSteps=S.read[st.id]?1:0;
   var html="";
-  unit.forEach(function(s,i){
-    var gi=ui*PER_UNIT+i;
-    var isDone=!!S.read[s.id];
-    var isOpen=gi===fo;
-    var locked=gi>fo;
-    var cls="pnode"+(isDone?" done":"")+(isOpen?" cur":"")+(locked?" locked":"");
-    var inner=isDone?'<i class="ic-check"></i>':(locked?'<i class="ic-lock"></i>':'<span class="num">'+(gi+1)+'</span>');
-    html+='<button class="'+cls+'" data-sid="'+s.id+'" onclick="pathTap(this.dataset.sid)">'+inner+
-          '<span class="pn-lab">'+s.titleAr+'</span></button>';
+  steps.forEach(function(s,i){
+    var done=(i<doneSteps);
+    var cur=(i===doneSteps);
+    var locked=!done&&!cur;
+    var cls="pnode"+(done?" done":"")+(cur?" cur":"")+(locked?" locked":"");
+    var inner=done?'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>'
+             :(locked?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B9B9B9" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+             :'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" stroke="none"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>');
+    html+='<button class="'+cls+'" onclick="pathTapStep('+i+')">'+inner+'<span class="pn-lab">'+s.label+'</span></button>';
   });
   box.innerHTML=html;
+  var fm=document.getElementById("foxMsg");
+  if(fm) fm.textContent=(doneSteps?"Keep going! ":"Let us start! ")+Object.keys(st.gloss||{}).length+" new words in "+(st.minutes||5)+" minutes.";
+}
+function pathStart(){ pathTapStep(1); }
+function pathTapStep(i){
+  var L=pathList(); if(!L.length) return;
+  var st=L[0];
+  if(i===0){ go("s-lib"); return; }
+  openStory(st.id);
 }
 function pathTap(id){
   var L=pathList(); var gi=-1;

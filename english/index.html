@@ -8,7 +8,7 @@
 <meta name="description" content="تعلّم الإنجليزية بقراءة قصص متدرجة حسب مستواك: صوت يمشي مع الكلمة، اضغط أي كلمة يبان معناها وتسمع نطقها، حصيلة كلمات لكل مستوى، ومكتبة وفلاش كاردز. مجاني بالكامل بدون إعلانات ولا اشتراك.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lora:wght@400;600&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316265a'/%3E%3Cpath d='M16 20h14a6 6 0 0 1 6 6v20a6 6 0 0 0-6-6H16z' fill='%23ff8a3c'/%3E%3Cpath d='M48 20H34a6 6 0 0 0-6 6v20a6 6 0 0 1 6-6h14z' fill='%23fff' opacity='.85'/%3E%3C/svg%3E">
@@ -57,19 +57,23 @@
     </div>
   </section>
 
-  <section id="s-path" class="screen on">
-    <div class="top">
-      <div class="streak"><i class=ic-fire></i> <b id="pStreak">0</b> يوم</div>
-      <div class="brand"><i></i> علم ببساطة</div>
-      <div class="appname">المسار <small id="pLevel">A1 · مبتدئ</small></div>
+  <section id="s-path" class="screen on" dir="ltr">
+    <div class="ptop">
+      <span class="pchip pchip-fire"><svg viewBox="0 0 24 24" width="15" height="15" fill="#FF9600" stroke="none"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.5.7-2.7 1.6-3.8C9.4 9.6 10 8.6 10 7c1 .8 1.6 1.8 1.8 3 .4-1.2.4-3 .2-7z"/></svg><b id="pStreak">0</b></span>
+      <span class="pchip pchip-gem"><svg viewBox="0 0 24 24" width="15" height="15" fill="#1CB0F6" stroke="none"><path d="M12 3l8 6-8 12L4 9z"/></svg><b id="pGems">120</b></span>
+      <span class="pchip pchip-heart"><b id="pHearts">5</b><svg viewBox="0 0 24 24" width="15" height="15" fill="#FF4B4B" stroke="none"><path d="M12 21s-7-4.6-7-9.4A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7 3.6C19 16.4 12 21 12 21z"/></svg></span>
     </div>
-    <div class="wrap">
-      <div class="card unitbar">
-        <div class="ubar-t"><b id="pUnit">الوحدة ١ · البداية</b><span id="pProg">٠/٥</span></div>
-        <div class="ubar"><i id="pFill"></i></div>
+    <div class="wrap pathwrap">
+      <div class="unitbanner">
+        <div class="ubtxt"><b id="pUnit">Unit 1 · The Cat on the Balcony</b><span id="pMeta">A1 · 5 lessons · 12 words</span></div>
+        <button class="guidebtn" onclick="go('s-levels')">Guide</button>
       </div>
       <div id="pathList" class="pathlist"></div>
-      <button class="linkline" onclick="go('s-levels')">كل المستويات والمكتبة ‹</button>
+      <button class="startbtn" onclick="pathStart()">Start lesson</button>
+      <div class="mascotrow">
+        <img src="mascot/fox-happy.svg" alt="" id="pathFox">
+        <div class="foxbubble" id="foxMsg">Let us start! 12 new words in 10 minutes.</div>
+      </div>
     </div>
   </section>
 
@@ -242,10 +246,10 @@
 <div class="toast" id="toast"></div>
 
 <nav class="nav">
-  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>المسار</button>
-  <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>حصيلتي</button>
-  <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>مكتبتي</button>
-  <button data-nav="s-cards" onclick="go('s-cards')"><i>🃏</i>مراجعة</button>
+  <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>Path</button>
+  <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>Library</button>
+  <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>My words</button>
+  <button data-nav="s-cards" onclick="go('s-cards')"><i>🃏</i>Review</button>
 </nav>
 
 <script src="stories.js?v=11"></script>
