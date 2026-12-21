@@ -272,3 +272,22 @@ button{transition:transform .08s ease,box-shadow .08s ease}
 .ic-home{-webkit-mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg>");mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/></svg>")}
 .ic-target{-webkit-mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>");mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>")}
 .ic-search{-webkit-mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>");mask-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>")}
+
+/* ===== لوحة دولينجو (٢١ ديسمبر) ===== */
+:root{
+ --org:#58CC02;--org2:#58A700;
+ --ok:#58CC02;--gold:#FFC800;
+ --blue:#1CB0F6;--blue2:#1899D6;
+ --orange2:#FF9600;--purple:#CE82FF;
+ --bad:#FF4B4B;--bad2:#E53838;
+ --cream:#FFFFFF;--ink:#4B4B4B;--navy:#4B4B4B;--line:#E5E5E5;
+ --pastel1:#D7FFB8;--pastel2:#A5ED6E;
+}
+body{background:#fff;color:#4B4B4B}
+.btn,.primary,.go,.bigbtn,.cta{background:var(--org);box-shadow:0 5px 0 var(--org2);color:#fff}
+.btn:active,.primary:active,.go:active,.bigbtn:active,.cta:active{box-shadow:0 1px 0 var(--org2)}
+.listenb{background:var(--org);box-shadow:0 5px 0 var(--org2)}
+.opt.ok,.ok{border-color:var(--org)!important;background:#E8FFD6!important;color:#3E8A00!important}
+.opt.bad,.bad{border-color:var(--bad)!important;background:#FFEDED!important;color:#D33!important}
+.srcchip{background:#EAF9FF;color:#0B79AC}
+.streak{background:#FFF4E0;color:#B26A00}
