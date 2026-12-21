@@ -1,6 +1,6 @@
-var CACHE='hakayat-v26';
-var SHELL=['./','./index.html','./app.v4.css','./stories.js','./vocab.js','./art.js','./app.v4.js','./manifest.webmanifest','./icon.svg'];
-var NET=['index.html','app.v4.css','app.v4.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
+var CACHE='hakayat-v28';
+var SHELL=['./','./index.html','./app.v6.css','./stories.js','./vocab.js','./art.js','./app.v6.js','./manifest.webmanifest','./icon.svg','./nour-happy.svg','./nour-sad.svg','./nour-cheer.svg','./adam-ok.svg','./adam-happy.svg'];
+var NET=['index.html','app.v6.css','app.v6.js','stories.js','vocab.js','art.js','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
 });

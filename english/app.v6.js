@@ -1,0 +1,511 @@
+/* ===== NGSL 1.01 (top 2000) =====
+   المصدر: New General Service List — Browne, Culligan & Phillips (2013), newgeneralservicelist.org
+   ملف البيانات: github.com/koba-ninkigumi/ngsl — NGSL-1.01.csv
+   الترخيص: مجاني للاستخدام غير التجاري مع ذكر المصدر.
+   بنستخدمه في: «بتفهم X% من الإنجليزي اليومي» = نسبة كلمات القائمة اللي المستخدم عارفها. */
+var NGSL={name:"NGSL 1.01",size:2000,source:"newgeneralservicelist.org",license:"free for non-commercial use with attribution",
+ w:"the be and of to a in have it you he for they not that we on with this i do as at she but from by will or say go so all if one would about can which there know more get who like when think make time see what up some other out good people year take no well because very just come could work use than now then also into only look want give first new way find over any after day where thing most should need much right how back mean even may here many such last child tell really call before company through down show life man change place long between feel too still problem write same lot great try leave number both own part point little help ask meet start talk something put another become interest country old each school late high different off next end live why while world week play might must home never include course house report group case woman around book family seem let again kind keep hear system every question during always big set small study follow begin important since run under turn few bring early hand state move money fact however area provide name read friend month large business without information open order government word issue market pay build hold service against believe second though yes love increase job plan result away example happen offer young close program lead buy understand thank far today hour student face hope idea cost less room until reason form spend head car learn level person experience once member enough bad city night able support whether line present side quite although sure term least age low speak within process public often train possible actually rather view together consider price parent hard party local control already concern product lose story almost continue stand whole yet rate care expect effect sort ever anything cause fall deal water send allow soon watch base probably suggest past power test visit center grow nothing return mother walk matter mind value office record stay force stop several light develop remember bit share real answer sit figure letter decide language subject class development town half minute food break clear future either ago per remain top among win color involve reach social period across note history create drive along type sound eye music game political free receive moment sale policy further body require wait general appear toward team easy individual full black sense perhaps add rule pass produce sell short agree law everything research cover paper position near human computer situation staff activity film morning war account shop major someone above design event special sometimes condition carry choose father decision table certain forward main die bear cut describe himself available especially strong rise girl maybe community else particular role join difficult please detail difference action health eat step true phone themselves draw white date practice model raise customer front explain door outside behind economic site approach teacher land charge finally sign claim relationship travel enjoy death nice amount improve picture boy regard organization happy couple act range quality project round opportunity road accord list wish therefore wear fund rest kid industry education measure kill serve likely certainly national itself teach field security air benefit trade risk news standard vote percent focus stage space instead realize usually data single address performance chance accept society technology mention choice save common culture total demand material limit listen due wrong foot effort attention upon check complete lie pick reduce personal ground animal arrive patient current century evidence exist similar fight leader fine street former contact particularly wife sport prepare discuss response voice piece finish suppose apply president fire compare court police store poor knowledge laugh arm heart source employee manage simply bank firm cell article fast attack foreign surprise feature factor pretty recently affect drop recent relate official financial miss art campaign private pause everyone forget page worry summer drink opinion park represent key inside manager international contain notice wonder nature structure section myself exactly plant paint worker press whatever necessary region growth evening influence respect various catch thus skill attempt son simple medium average stock management character bed hit establish indeed final economy fit guy function yesterday image size behavior addition determine station population fail environment production contract player comment enter occur alone significant drug wall series direct success tomorrow director clearly lack review depend race recognize window purpose department gain tree college argue board holiday mark church machine achieve item prove cent season floor stuff wide anyone method analysis election military hotel club below movie doctor discussion sorry challenge nation nearly statement link despite introduce advantage ready marry strike mile seek ability unit card hospital quickly interview agreement release tax solution capital popular specific beautiful fear aim television serious target degree pull red husband access movement treat identify loss shall modern pressure bus treatment yourself supply village worth natural express indicate attend brother investment score organize trip beyond sleep fish promise potential energy trouble relation touch file middle bar suffer strategy deep except clean tend advance fill star network generally operation match avoid seat throw task normal goal associate blue positive option box huge message instance style refer cold push quarter assume baby successful sing doubt competition theory propose reference argument adult fly document pattern application hot obviously unclear bill search separate central career anyway speech dog officer throughout oil dress profit guess fun protect resource science disease balance damage basis author basic encourage hair male operate reflect exercise useful restaurant income property previous dark imagine okay earn daughter post newspaper define conclusion clock everybody weekend perform professional mine debate memory green song object maintain credit ring discover dead afternoon prefer extend possibility direction facility variety daily clothes screen track dance completely female responsibility original sister rock dream nor university easily agency dollar garden fix ahead cross yeah weight legal proposal version conversation somebody pound magazine shape sea immediately welcome smile communication agent traditional replace judge herself suddenly generation estimate favorite difficulty purchase shoot announce unless independent recommend survey majority stick request rich wind none exchange budget famous blood appropriate block warm count scene writer content prevent safe invite mix element effective correct medical admit beat telephone copy committee aware advice handle glass trial stress radio administration complex text context ride directly heavy remove conduct equipment otherwise title extra executive chair expensive sample sex deliver video connection primary weather collect inform principle straight appeal highly trust wonderful flat absolutely flow fair additional responsible farm collection hang negative band relative tour alternative software pair ship attitude cheap double leg observe sentence print progress truth nobody examine lay speed politics reply display transfer perfect slightly overall intend user respond dinner slow regular physical apart suit federal reveal percentage peace status crime decline decade launch warn consumer favor dry partner institution spot horse eventually heat excite reader importance distance guide grant taxi feed pain sector mistake ensure satisfy chief cool expert wave south labor surface library excellent edge camp audience lift procedure email global struggle advertise select surround extent river annual fully contrast roll reality photograph artist conflict entire presence crowd corner gas shift net category secretary defense quick cook spread nuclear scale driver ball cry introduction requirement north confirm senior photo refuse transport emerge map concept island reform neither football survive flight left solve neighbor background technique traffic improvement tool consequence circumstance smoke reaction rain busy lesson brain mass funny contribute failure schedule speaker bottom adopt combine mountain waste hide marriage ticket meal colleague bag repeat equal expression plus extremely owner plane commercial lady duty strength connect cultural arrange scheme payment unfortunately brief bird demonstrate contribution appreciate chapter secret apparently novel union burn trend initial pleasure suggestion critical gather mostly earth pop essential desire promote currently employ path topic beach attract engage powerful flower crisis settle boat aid fan kitchen twice fresh delay safety engineer quiet insurance nurse divide length investigation package somewhere expand commit obvious jump weapon relatively host winter district broad tire spring spirit lunch actual pool battle tradition cash hardly award coach experiment consideration strange code possibly threat accident impossible revenue enable afraid active conclude religious cancer convince vary environmental sun healthy blow volume location invest proceed wash actor glad tape whereas opposite stone sum murder monitor soldier finance hate egg concert shock comfortable usual carefully pack recall wine camera swim manufacture theater cycle coffee totally museum visitor freedom construction dear objective moreover onto historical oppose branch vehicle scientist route bind belong taste tonight fashion danger bomb army dangerous decrease hurt council editor normally sight generate gift delivery deny guest anybody bedroom quote climb basically violence minister mainly mouth noise manner gun square occasion familiar ignore destroy affair civil locate citizen temperature gold domestic load belief troop technical remind arrangement skin prison switch acquire corporate fairly wood participate tough tear representative capacity border shake assessment shoe ought ad fee hall regulation escape studio proper relax tourist component afford lawyer suspect cup description confidence industrial complain perspective error arrest assess register asset signal finger relevant explore leadership commitment wake necessarily bright frame slowly bond hire hole tie internal chain literature victim threaten division secure amaze device birth forest label root factory expense channel investigate recommendation rank typical west friendly resident provision concentrate plenty export entirely strongly bridge consist graduate brand moral insist combination abuse ice principal master definitely session grade nevertheless predict previously protection largely wed rent shot appearance reasonable guarantee till theme judgment odd approve loan definition elect atmosphere farmer comparison characteristic license rely narrow succeed identity desk permit seriously wild empty commission unique association instrument investor practical tea lovely soft row youth lock fuel expectation employment celebrate sexual shoulder breath increasingly import bottle ourselves sheet engine cast notion conservative journey opposition relief debt honor outcome blame explanation arise musical recover dad stretch declare retire tiny careful suitable native fruit analyze witness mail terrible researcher ordinary selection anywhere mental participant vision personality specifically fat entry fellow chemical capture tip discount peak chairman proportion ear disappear shout yard constant significantly hill considerable instruction intelligence ideal folk surely guard cat somewhat kiss presentation joint compete poll weak faith reduction reserve complaint bore mission somehow tone neighborhood passenger justice phase thin rush formal religion employer reject latter plate ban steal protest index sad frequently circle helpful command attractive sick impression unable joke sky column electronic impose criminal besides properly ancient coast ill kick closely multiple yield via legislation county unlike mobile assistant implement chart attach hell everywhere advise household acknowledge reward east hat academic voter meanwhile furthermore accuse scientific wage absence construct remark medicine professor rare intention dozen settlement gap widely minimum northern estate equally expose alive shut victory resolve critic variable enormous sweet permanent emotion pursue tall urge enemy appoint milk talent smell prior priority online phrase pilot stable merely resolution communicate injury vast exhibition producer regional immediate incident childhood draft slip accompany politician angry knock seed salary illustrate imply breakfast temporary liberal lake qualify competitive truly hi yellow habit disk core emotional aircraft self metal existence bone panel prime appointment emphasize maximum effectively elsewhere bother initiative sharp diet motion gray plastic complicate discipline disappoint boss assumption freeze extreme passage reputation forth negotiation mechanism coat democracy pocket lucky crash observation meat concentration implication deserve unusual defend classic king interaction repair collapse borrow fundamental dish abroad soul capable defeat presidential perfectly enhance proud emergency educational distinguish substantial nearby manufacturer slide valuable personally breast cope approximately accommodation highlight reporter climate shirt exception corporation chip winner encounter brown breathe excuse partly tennis urban confuse southern output beauty massive install calculate mouse mathematics upper creation occupy outline sufficient update luck preserve split swing illness journalist sudden advertisement consistent originally aside comfort secondly severe gene prospect snow plot neck criterion primarily integrate criticism convention bet retain sequence plain volunteer rural calm abandon examination silence rapidly efficient revolution delight spell premise lean dramatic differ grateful protein bike distribute intellectual derive crucial unemployment wheel crop minority origin interpretation gentleman drama landscape educate toy fault exhibit minor hunt storm thick achievement negotiate"};
+
+/* ============ الحالة والتخزين ============ */
+var LS="ilm_hakayat_v1";
+function loadState(){var d={words:{},read:{},pos:{},streak:{last:"",n:0}};try{var o=JSON.parse(localStorage.getItem(LS)||"{}");for(var k in d){if(!(k in o))o[k]=d[k];}return o;}catch(e){return d;}}
+var S=loadState();
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function pad(n){return n<10?"0"+n:""+n;}
+function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function touchStreak(){
+  var today=new Date(), t=dstr(today), y=new Date(today.getTime()-86400000), ys=dstr(y);
+  if(S.streak.last===t) return;
+  S.streak.n = (S.streak.last===ys) ? (S.streak.n||0)+1 : 1;
+  S.streak.last=t; save();
+}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},1900);}
+
+/* ============ التنقل ============ */
+var SCREENS=["s-celebrate","s-path","s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
+var NAVMAP={"s-celebrate":"s-path","s-path":"s-path","s-levels":"s-path","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
+function go(id){
+  if(current==="s-read" && id!=="s-read") stopPlay();
+  SCREENS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle("on",s===id);});
+  current=id;
+  var nav=NAVMAP[id]||"s-path";
+  document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
+  var hideNav=(id==="s-celebrate"||id==="s-read"||id==="s-words"||id==="s-lib"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
+  var nb=document.querySelector(".nav");
+  if(nb)nb.style.display=hideNav?"none":"flex";
+  document.body.style.paddingBottom=hideNav?"0px":"86px";
+  if(id==="s-path") renderPath();
+  window.scrollTo(0,0);
+}
+var current="s-path";
+
+/* ============ الأصوات ============ */
+var synth=window.speechSynthesis||null;
+var voiceUS=null,voiceGB=null;
+function pickVoices(){
+  if(!synth) return;
+  var vs=synth.getVoices()||[];
+  voiceUS=vs.filter(function(v){return /en[-_]US/i.test(v.lang);})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;
+  voiceGB=vs.filter(function(v){return /en[-_]GB/i.test(v.lang);})[0]||voiceUS;
+}
+if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
+function speak(text,accent,rate,cb){
+  if(!synth){toast("الصوت مش مدعوم في المتصفح ده");return;}
+  try{synth.cancel();}catch(e){}
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang=(accent||"en-US");
+  u.voice=(accent==="en-GB"?voiceGB:voiceUS);
+  u.rate=rate||1; u.pitch=1;
+  if(cb)u.onend=cb;
+  synth.speak(u);
+}
+
+/* ============ الرئيسية ============ */
+function dayIndex(){var n=new Date();var start=new Date(n.getFullYear(),0,0);return Math.floor((n-start)/86400000);}
+function renderHome(){
+  document.getElementById("streakN").textContent=S.streak.n||0;
+  var nw=Object.keys(S.words).length, nr=Object.keys(S.read).length;
+  document.getElementById("stWords").textContent=nw;
+  document.getElementById("stStories").textContent=nr;
+  var lv="—";
+  if(nr>0||Object.keys(S.pos).length>0){
+    var hasB1=STORIES.some(function(st){return st.level==="B1"&&(S.read[st.id]||S.pos[st.id]>0);});
+    lv=hasB1?"B1":"A1";
+  }
+  renderLevels();
+  var dc=dailyCoverage();
+  var cel=document.getElementById("stCover");
+  if(cel){
+    if(dc){
+      cel.innerHTML="بتفهم <span dir=\"ltr\">"+dc.pct+"%</span>";
+      var lab=cel.nextElementSibling;
+      if(lab) lab.textContent="من الإنجليزي اليومي";
+    } else {
+      var cov=levelCoverage(libLevel);
+      cel.innerHTML='<span dir="ltr">'+(cov.total?Math.round(cov.learned/cov.total*100):0)+'%</span>';
+    }
+  }
+  var w=WOD[dayIndex()%WOD.length];
+  document.getElementById("wodEn").textContent=w.en;
+  document.getElementById("wodAr").textContent=w.ar;
+  document.getElementById("wodEx").textContent=w.ex;
+  document.getElementById("wodPlay").onclick=function(){speak(w.en,"en-US",0.9);};
+}
+
+/* ============ المكتبة ============ */
+var libLevel="A1";
+function renderLevels(){
+  var box=document.getElementById("levelsList");
+  if(!box) return;
+  var html="";
+  LEVELS.forEach(function(L){
+    var arr=STORIES.filter(function(s){return s.level===L.code;});
+    var cov=levelCoverage(L.code);
+    var pct=cov.total?Math.round(cov.learned/cov.total*100):0;
+    html+='<button class="card lvl '+L.code.toLowerCase()+'" onclick="openLevel(\''+L.code+'\')">'+
+      '<div class="badge">'+L.code+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<h3>'+L.name+'</h3>'+
+        '<p>'+L.desc+' · '+arr.length+' قصة</p>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+        '<div class="lvlmeta">'+cov.learned+' من '+cov.total+' كلمة · '+pct+'%</div>'+
+      '</div>'+
+      '<div class="arrow">›</div></button>';
+  });
+  box.innerHTML=html;
+  hydrateIcons(box);
+}
+function openLevel(code){libLevel=code;renderLib();go("s-lib");}
+function renderLib(){
+  var arr=STORIES.filter(function(s){return s.level===libLevel;});
+  var LV=LEVELS.filter(function(x){return x.code===libLevel;})[0]||{name:"",desc:""};
+  document.getElementById("libTitle").textContent="قصص "+LV.name;
+  document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+arr.length+" قصة";
+  var html="";
+  arr.forEach(function(s){
+    var pos=S.pos[s.id]||0, tot=s.chapters.length;
+    var pct=S.read[s.id]?100:Math.round(pos/tot*100);
+    var words=s.chapters.reduce(function(a,c){return a+c.sentences.length;},0);
+    html+='<button class="card story" onclick="openStory(\''+s.id+'\')">'+
+      '<div class="cover">'+ART[s.art]+
+        '<div class="chip">'+s.level+'</div>'+
+        (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+'VOA · ملك عام</div>':'')+
+        (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
+      '</div>'+
+      '<div class="body">'+
+        '<h3>'+s.title+'</h3>'+
+        '<div class="sub">'+s.titleAr+'</div>'+
+        '<div class="meta"><span>⏱ '+s.minutes+' دقيقة</span><span><i class=ic-book></i> '+tot+' فصول</span><span><i class=ic-chat></i> '+words+' جملة</span></div>'+
+        '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+      '</div></button>';
+  });
+  document.getElementById("libList").innerHTML=html;
+}
+
+/* ============ القارئ ============ */
+var R={story:null,ch:0,playing:false,rate:1,showAr:false,cur:null};
+
+/* ============ المسار (Duolingo path) ============ */
+var PER_UNIT=5;
+
+/* ============ أيقونات SVG داخلية (بدون إيموجي) ============ */
+var ICON={
+ fire:'<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.5.7-2.7 1.6-3.8C9.4 9.6 10 8.6 10 7c1 .8 1.6 1.8 1.8 3 .4-1.2.4-3 .2-7z"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 1 20 23z"/>',
+ books:'<path d="M4 4h5v16H4z"/><path d="M9 4h5v16H9z"/><path d="M14.2 4.6l4.6-1 3.2 15.6-4.6 1z"/>',
+ home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+ spk:'<path d="M4 9v6h3l5 4V5L7 9z"/><path d="M16 8.5a5 5 0 0 1 0 7"/>',
+ hp:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/>',
+ chat:'<path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>',
+ conf:'<path d="M4 20l6-14 8 8z"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ check:'<path d="M5 13l4 4L19 7"/>'
+};
+function hydrateIcons(root){
+  var list=(root||document).querySelectorAll("i[class*='ic-']");
+  for(var i=0;i<list.length;i++){
+    var el=list[i], m=/(^|\s)ic-([a-z]+)/.exec(el.className);
+    if(!m) continue;
+    var d=ICON[m[2]];
+    if(!d) continue;
+    el.style.background='none';
+    el.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">'+d+'</svg>';
+  }
+}
+
+
+/* ============ الشخصيات (Open Peeps — CC0) ============ */
+var PEEP={happy:"nour-happy.svg",sad:"nour-sad.svg",cheer:"nour-cheer.svg",boy:"adam-ok.svg",boyHappy:"adam-happy.svg"};
+function mascotSet(state,msg){
+  var im=document.getElementById("mascotImg"), b=document.getElementById("mascotMsg"), w=document.getElementById("mascot");
+  if(im&&PEEP[state]) im.src=PEEP[state];
+  if(b&&msg) b.textContent=msg;
+  if(w){w.classList.remove("pop");void w.offsetWidth;w.classList.add("pop");}
+}
+function celebrate(xp,msg,stars){
+  var im=document.getElementById("celImg"); if(im) im.src=PEEP.cheer;
+  var x=document.getElementById("celXp"); if(x) x.textContent="+"+xp;
+  var m=document.getElementById("celMsg"); if(m) m.textContent=msg||"خلصت الدرس — جاي أحسن";
+  var st=document.getElementById("celStars");
+  if(st){var n=stars==null?3:stars;var cs=st.children;for(var i=0;i<cs.length;i++)cs[i].className=i<n?"on":"";}
+  go("s-celebrate");
+}
+
+function pathList(){var c=libLevel||"A1";return STORIES.filter(function(s){return s.level===c;});}
+function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return i;}return L.length;}
+function toastMsg(msg){
+  var d=document.getElementById("hkToast");
+  if(!d){d=document.createElement("div");d.id="hkToast";document.body.appendChild(d);}
+  d.textContent=msg;d.className="on";
+  clearTimeout(d._t);d._t=setTimeout(function(){d.className="";},1600);
+}
+function renderPath(){
+  var box=document.getElementById("pathList"); if(!box) return;
+  if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
+  var code=libLevel||"A1";
+  var L=pathList();
+  var lv=LEVELS.filter(function(x){return x.code===code;})[0]||{code:code,name:""};
+  var el=document.getElementById("pLevel"); if(el) el.textContent=code+" · "+lv.name;
+  var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
+  if(!L.length){box.innerHTML="";return;}
+  var fo=pathFirstOpen(L);
+  var ui=Math.floor((fo>=L.length?L.length-1:fo)/PER_UNIT);
+  var unit=L.slice(ui*PER_UNIT,(ui+1)*PER_UNIT);
+  var done=unit.filter(function(s){return S.read[s.id];}).length;
+  var uT=document.getElementById("pUnit"); if(uT) uT.textContent="الوحدة "+(ui+1)+" · "+unit[0].titleAr;
+  var pT=document.getElementById("pProg"); if(pT) pT.textContent=done+"/"+unit.length;
+  var fT=document.getElementById("pFill"); if(fT) fT.style.width=Math.round(done/unit.length*100)+"%";
+  var html="";
+  unit.forEach(function(s,i){
+    var gi=ui*PER_UNIT+i;
+    var isDone=!!S.read[s.id];
+    var isOpen=gi===fo;
+    var locked=gi>fo;
+    var cls="pnode"+(isDone?" done":"")+(isOpen?" cur":"")+(locked?" locked":"");
+    var inner=isDone?'<i class="ic-check"></i>':(locked?'<i class="ic-lock"></i>':'<span class="num">'+(gi+1)+'</span>');
+    html+='<button class="'+cls+'" data-sid="'+s.id+'" onclick="pathTap(this.dataset.sid)">'+inner+
+          '<span class="pn-lab">'+s.titleAr+'</span></button>';
+  });
+  box.innerHTML=html;
+}
+function pathTap(id){
+  var L=pathList(); var gi=-1;
+  for(var i=0;i<L.length;i++){if(L[i].id===id){gi=i;break;}}
+  if(gi<0) return;
+  if(gi>pathFirstOpen(L)){toastMsg("خلّص الدرس اللي قبله الأول");return;}
+  openStory(id);
+}
+
+function openStory(id){
+  R.story=STORIES.filter(function(s){return s.id===id;})[0];
+  R.ch=Math.min(S.pos[id]||0,R.story.chapters.length-1);
+  R.showAr=false; R.rate=1; R.playing=false;
+  renderChapter(); go("s-read");
+}
+function closeReader(){stopPlay(); if(R.story)renderLib(); go("s-lib");}
+function tokenize(text){
+  var out=[],re=/[A-Za-z]+(?:['\u2019-][A-Za-z]+)*/g,m,last=0;
+  while((m=re.exec(text))){
+    if(m.index>last) out.push({t:text.slice(last,m.index),word:false});
+    out.push({t:m[0],word:true,start:m.index,end:m.index+m[0].length});
+    last=m.index+m[0].length;
+  }
+  if(last<text.length) out.push({t:text.slice(last),word:false});
+  return out;
+}
+/* ===== مزامنة الكلمة مع صوت القصة الحقيقي =====
+   التوقيت تقديري: بنقسم مدة الـMP3 على الجمل بنسبة طول كل جملة،
+   وبعدين على الكلمات جوه الجملة. مش محاذاة صوتية دقيقة كلمة بكلمة. */
+var AUDM={};
+function audMap(st){
+  if(AUDM[st.id]) return AUDM[st.id];
+  var list=[],total=0;
+  st.chapters.forEach(function(c,ci){
+    c.sentences.forEach(function(s,si){
+      var len=Math.max(10,s.en.replace(/\s+/g," ").length+(/[.!?]$/.test(s.en)?14:0));
+      list.push({ch:ci,si:si,len:len});
+      total+=len;
+    });
+  });
+  var acc=0;
+  list.forEach(function(x){ x.a=acc/total; acc+=x.len; x.b=acc/total; });
+  AUDM[st.id]={list:list,total:total};
+  return AUDM[st.id];
+}
+function syncAudio(au,st){
+  var hint=document.getElementById("rSync");
+  if(!au.duration||!isFinite(au.duration)) return;
+  var m=audMap(st),p=au.currentTime/au.duration,cur=null;
+  for(var i=0;i<m.list.length;i++){ if(p>=m.list[i].a&&p<m.list[i].b){ cur=m.list[i]; break; } }
+  var all=document.querySelectorAll("#rText .w.speaking");
+  for(var z=0;z<all.length;z++) all[z].classList.remove("speaking");
+  if(!cur) return;
+  if(cur.ch!==R.ch){
+    if(hint) hint.textContent="الصوت دلوقتي في الفصل "+(cur.ch+1)+" — تقدر تتنقل له من زرار «الفصل اللي بعده»";
+    return;
+  }
+  if(hint) hint.textContent="الكلمة اللي بتتقال بتتظلل مع الصوت";
+  var el=document.querySelector('#rText .sent[data-s="'+cur.si+'"]');
+  if(!el) return;
+  var ws=el.querySelectorAll(".w");
+  if(!ws.length) return;
+  var local=(p-cur.a)/Math.max(0.0001,cur.b-cur.a);
+  var idx=Math.min(ws.length-1,Math.max(0,Math.floor(local*ws.length)));
+  ws[idx].classList.add("speaking");
+}
+/* ===== اسمع الأول: مشهد صوتي قصير قبل القراءة ===== */
+var LF={timer:null};
+function listenFirst(au,st,btn){
+  if(LF.timer){ clearTimeout(LF.timer); LF.timer=null; }
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  if(au){
+    try{ au.pause(); }catch(e){}
+    au.currentTime=0;
+    au.play().catch(function(){});
+    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… ١٠ ثواني";
+    LF.timer=setTimeout(function(){
+      try{ au.pause(); }catch(e){}
+      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني";
+      LF.timer=null;
+    },10000);
+    return;
+  }
+  // مفيش صوت أصلي: نسمّع أول جملتين بالـTTS
+  var ch=st.chapters[R.ch], txt=ch.sentences.slice(0,2).map(function(s){return s.en;}).join(" ");
+  if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك…";
+  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني"; });
+}
+function renderChapter(){
+  var st=R.story,ch=st.chapters[R.ch];
+  document.getElementById("rTitle").textContent=st.title;
+  document.getElementById("rChap").textContent=ch.title;
+  document.getElementById("rProg").style.width=Math.round((R.ch+1)/st.chapters.length*100)+"%";
+  document.getElementById("rArt").innerHTML=ART[st.art];
+  var ab=document.getElementById("rAudio");
+  if(ab){
+    if(st.source&&st.source.audio){
+      ab.innerHTML='<div class="audwrap"><div class="audttl"><i class=ic-spk></i> صوت القصة الأصلي · VOA</div>'+
+        '<audio id="rAudioEl" controls preload="metadata" src="'+st.source.audio+'"></audio>'+
+        '<div class="audsync" id="rSync">شغّل الصوت، والكلمة اللي بتتقال بتتظلل لوحدها</div>'+
+        '<div class="audcred">'+st.source.name+' · '+st.source.license+'</div></div>';
+      var au=document.getElementById("rAudioEl");
+      if(au){
+        au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
+        au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
+      }
+      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني</button>';
+      var lb=document.getElementById("listenFirst");
+      if(lb) lb.onclick=function(){ listenFirst(au,st,lb); };
+    } else {
+      ab.innerHTML='<div class="audwrap"><div class="audttl"><i class=ic-hp></i> اسمع الأول</div>'+
+        '<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول جملتين</button>'+
+        '<div class="audsync">اسمع قبل ما تقرا، وبعدها اقرا وإنت فاهم.</div></div>';
+      var lb2=document.getElementById("listenFirst");
+      if(lb2) lb2.onclick=function(){ listenFirst(null,st,lb2); };
+    }
+  }
+  var html="",si=0;
+  ch.sentences.forEach(function(sen){
+    html+='<span class="sent" data-s="'+si+'">';
+    tokenize(sen.en).forEach(function(tk,wi){
+      if(tk.word){
+        var key=tk.t.replace(/[\u2019]/g,"'").toLowerCase();
+        var saved=S.words[key]?' saved':'';
+        html+='<span class="w'+saved+'" data-s="'+si+'" data-w="'+wi+'">'+tk.t+'</span>';
+      } else {
+        html+=tk.t;
+      }
+    });
+    html+='<span class="ar">'+sen.ar+'</span></span>';
+    si++;
+  });
+  var box=document.getElementById("rText");
+  box.innerHTML=html;
+  box.classList.toggle("showar",R.showAr);
+  document.getElementById("rAr").classList.toggle("on",R.showAr);
+  document.getElementById("rSpeed").textContent="سرعة "+R.rate+"×";
+  document.getElementById("rPlay").textContent="▶ اتكلم";
+  document.getElementById("rPrev").disabled=R.ch===0;
+  document.getElementById("rPrev").style.opacity=R.ch===0?".4":"1";
+  document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"كويز القصة ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
+  R.sent=0;
+}
+function wordsOf(si){
+  var els=document.querySelectorAll('#rText .w[data-s="'+si+'"]');
+  var sen=R.story.chapters[R.ch].sentences[si].en;
+  var toks=tokenize(sen).filter(function(t){return t.word;});
+  var out=[];
+  els.forEach(function(el,i){out.push({el:el,start:toks[i].start,len:toks[i].t.length,text:toks[i].t});});
+  return out;
+}
+function clearHL(){document.querySelectorAll("#rText .w.on").forEach(function(e){e.classList.remove("on");});}
+function setActive(words,i){
+  clearHL();
+  if(!words[i])return;
+  words[i].el.classList.add("on");
+  var r=words[i].el.getBoundingClientRect();
+  if(r.top<120||r.bottom>window.innerHeight-140){words[i].el.scrollIntoView({block:"center",behavior:"smooth"});}
+}
+function durOf(t){return (105+58*t.length)/R.rate;}
+var playTimers=[];
+function clearTimers(){playTimers.forEach(clearTimeout);playTimers=[];}
+function stopPlay(){
+  R.playing=false;
+  clearTimers();
+  if(synth){try{synth.cancel();}catch(e){}}
+  clearHL();
+  var b=document.getElementById("rPlay"); if(b)b.textContent="▶ اتكلم";
+}
+function startPlay(){
+  if(R.playing){stopPlay();return;}
+  R.playing=true;
+  document.getElementById("rPlay").textContent="⏸ وقف";
+  speakSentence(R.sent||0);
+}
+function speakSentence(i){
+  var ch=R.story.chapters[R.ch];
+  if(i>=ch.sentences.length){stopPlay();onChapterFinished();return;}
+  R.sent=i;
+  var sen=ch.sentences[i].en;
+  var words=wordsOf(i);
+  if(!synth){ // بدون صوت: امشي بالكلمات بالتوقيت
+    runTimers(words,i); return;
+  }
+  var u=new SpeechSynthesisUtterance(sen);
+  u.lang="en-US"; u.voice=voiceUS; u.rate=R.rate;
+  var usedB=false;
+  u.onboundary=function(e){
+    if(e.name&&e.name!=="word")return;
+    usedB=true; clearTimers();
+    var ci=e.charIndex||0,idx=0;
+    for(var k=0;k<words.length;k++){if(words[k].start<=ci)idx=k;}
+    setActive(words,idx);
+  };
+  u.onstart=function(){if(!usedB)runTimers(words,i);};
+  u.onend=function(){clearTimers();if(R.playing)speakSentence(i+1);};
+  u.onerror=function(){clearTimers();if(R.playing){stopPlay();}};
+  try{synth.cancel();}catch(e){}
+  synth.speak(u);
+}
+function runTimers(words,i){
+  clearTimers();
+  var t=0;
+  words.forEach(function(w,k){
+    playTimers.push(setTimeout(function(){setActive(words,k);},t));
+    t+=durOf(w.text);
+  });
+  playTimers.push(setTimeout(function(){ if(R.playing && !synth) speakSentence(i+1); },t+250));
+}
+function onChapterFinished(){
+  var st=R.story;
+  if(R.ch<st.chapters.length-1){
+    S.pos[st.id]=R.ch+1; save();
+    R.ch++; renderChapter(); toast("الفصل خلص ✓");
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else {
+    S.read[st.id]=true; S.pos[st.id]=st.chapters.length; save();
+    renderHome();
+    celebrate(20,"خلصت «"+st.titleAr+"» — كلمة جديدة كل يوم",3);
+    setTimeout(function(){openWords(st.id);},3000);
+  }
+}
+document.getElementById("rPlay").addEventListener("click",startPlay);
+document.getElementById("rSpeed").addEventListener("click",function(){
+  R.rate=R.rate===1?0.8:(R.rate===0.8?1.2:1);
+  this.textContent="سرعة "+R.rate+"×";
+  if(R.playing){stopPlay();startPlay();}
+});
+document.getElementById("rAr").addEventListener("click",function(){
+  R.showAr=!R.showAr;
+  document.getElementById("rText").classList.toggle("showar",R.showAr);
+  this.classList.toggle("on",R.showAr);
+});
+document.getElementById("rWords").addEventListener("click",function(){openWords(R.story.id);});
+document.getElementById("rPrev").addEventListener("click",function(){
+  if(R.ch===0)return; stopPlay(); R.ch--; renderChapter(); window.scrollTo(0,0);
+});
+document.getElementById("rNext").addEventListener("click",function(){
+  stopPlay();
+  if(R.ch===R.story.chapters.length-1){
+    if(lessonOf(R.story.id)){startQuiz();}else{openWords(R.story.id);}
+    return;
+  }
+  R.ch++; S.pos[R.story.id]=Math.max(S.pos[R.story.id]||0,R.ch); save();
+  renderChapter(); window.scrollTo(0,0);
+});
+document.getElementById("rText").addEventListener("click",function(e){
+  var el=e.target.closest(".w"); if(!el)return;
+  var si=+el.dataset.s, wi=+el.dataset.w;
+  var sen=R.story.chapters[R.ch].sentences[si].en;
+  openSheet(el.textContent,si,sen);
+});
+
+/* ===== «بتفهم X% من الإنجليزي اليومي» ===== */
+function dailyCoverage(){
+  if(!window.NGSL||!NGSL.w) return null;
+  var list=NGSL.w.split(" "),known=0;
+  for(var i=0;i<list.length;i++){
+    var w=list[i];
+    if(S.words[w]||S.words[w.toLowerCase()]) known++;
+  }
+  return {known:known,total:list.length,pct:Math.round(known/list.length*100)};
+}
+function paintCoverage(){
+  var el=document.getElementById("stCover");
+  if(!el) return;
+  var c=dailyCoverage();
+  if(!c){ el.textContent="—"; return; }
+  el.innerHTML='<span dir="ltr">'+c.pct+'%</span>';
+  var lab=el.nextElementSibling;
+  if(lab) lab.textContent="بتفهم "+c.pct+"% من الإنجليزي اليومي";
+}
+
+/* boot */
+document.addEventListener("DOMContentLoaded",function(){
+  hydrateIcons();
+  try{renderPath();}catch(e){}
+  setTimeout(function(){hydrateIcons();try{renderPath();}catch(e){}},400);
+});
+if(document.readyState!=="loading"){setTimeout(function(){hydrateIcons();try{renderPath();}catch(e){}},0);}
