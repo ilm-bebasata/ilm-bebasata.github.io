@@ -429,6 +429,10 @@ function setLevel(code, why){
   if (p.history.length > 30) p.history.length = 30;
   saveProg(p);
   if (typeof window.libLevel !== "undefined") window.libLevel = code;
+  /* المستوى اتغيّر فعلًا: نطلع كارت المستوى الجديد */
+  if (from && from !== code) {
+    try { if (window.CELEBRATE && CELEBRATE.levelUp) { CELEBRATE.levelUp(ORDER.indexOf(code) + 1); } } catch (e) {}
+  }
   return kept;
 }
 
@@ -508,7 +512,7 @@ var CSS = [
 ".hkl-entry h3{margin:0 0 4px;font-size:16px;font-weight:800;color:#F1F7FB;}",
 ".hkl-entry p{margin:0;font-size:12.5px;color:#9BB0BA;}",
 ".hkl-entry .hkl-ebtn{display:block;width:100%;min-height:48px;margin-top:12px;border:none;border-radius:14px;background:#58CC02;color:#0B1A10;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #58A700;}",
-".hkl-entry .hkl-elink{display:inline-block;margin-top:10px;background:none;border:none;color:#9BB0BA;font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer;}",
+".hkl-entry .hkl-elink{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;background:none;border:none;color:#9BB0BA;font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer;}",
 ".hkl-entry .hkl-elvl{display:inline-block;margin-top:10px;font-size:12.5px;color:#FFC800;font-weight:700;}",
 "@media (max-width:360px){#hklRoot{font-size:15px;}#hklRoot .hkl-q{font-size:17px;}}"
 ].join("");
