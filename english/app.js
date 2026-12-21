@@ -15,8 +15,8 @@ function touchStreak(){
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},1900);}
 
 /* ============ التنقل ============ */
-var SCREENS=["s-levels","s-lib","s-read","s-words","s-vocab","s-mine","s-cards"];
-var NAVMAP={"s-levels":"s-levels","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards"};
+var SCREENS=["s-levels","s-lib","s-read","s-words","s-vocab","s-mine","s-cards","s-about"];
+var NAVMAP={"s-levels":"s-levels","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
 function go(id){
   if(current==="s-read" && id!=="s-read") stopPlay();
   SCREENS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle("on",s===id);});
