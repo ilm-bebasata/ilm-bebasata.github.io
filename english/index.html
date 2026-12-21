@@ -681,6 +681,26 @@ body.onb #hkFab{display:none!important}
 #rText,#rText .w{color:#D6DFE7!important}
 #rText .w.saved{color:#B8F397!important}
 #rText .sent .ar{color:#8B99A8!important}
+
+/* ===== v39: contrast fixes measured across 22 screens ===== */
+#s-about p.aboutp{color:#C9D8E0!important;opacity:1!important}
+#libList .cover{color:#131F24}
+#listenFirst,#rPlay,#vocabCard .covbtns button.play{color:#0B1A10!important}
+#shAdd{color:#F1F7FB!important}
+.pnode.done .pn-lab,.pnode .pn-lab.on{color:#0B1A10!important}
+.lvl .badge{color:#0B1A10!important}
+#vocabLevels .lvchip.on b{color:#0B1A10!important}
+#cardsArea button.known{color:#0B1A10!important}
+.quietlinks a{color:#9BB0BA!important}
+#pathList .pnode.locked .pn-lab{color:#9BB0BA!important}
+#vocabCard .covline b{color:#5C6486!important}
+#vocabCard .ring span{color:#5C6486!important}
+#s-levels .streak{color:#9E5E00!important}
+#s-levels p.hintline .free{color:#187B4E!important}
+#rAudio .audsync{color:#8B92AE!important}
+#rText .sent .ar{color:#9BB0BA!important}
+#rPrev{opacity:1!important}
+#pGems{color:#4CC3F0!important}
 </style>
 <link rel="stylesheet" href="chat.css">
 </head>
@@ -1365,5 +1385,21 @@ body.onb #hkFab{display:none!important}
   }
 })();
 </script>
+
+<script>
+(function(){
+  try{
+    if(typeof STORIES==='undefined'||typeof ART==='undefined') return;
+    var M={rooster:'garden',rice:'cake',doctor:'office',coffee:'shopfront',school:'school',car:'bus',football:'garden',fish:'sea',baker:'cake',library:'bookshop',shoes:'shopfront',haircut:'office',boat:'sea',icecream:'cake',saving:'wallet',lamp:'window',street:'bus',farm:'garden',clinic:'office',airport:'station',bicycle:'bus',museum:'bookshop',park:'garden',gift:'cake',lostphone:'phonetable',village:'garden',dog:'garden'};
+    var first=Object.keys(ART)[0];
+    STORIES.forEach(function(s){ if(!ART[s.art]) s.art=M[s.art]||first; });
+  }catch(e){}
+})();
+</script>
+<style>
+.pnode.done .pn-lab,.pnode.cur .pn-lab,.pnode .pn-lab.on{color:#0B1A10!important}
+.pnode.locked .pn-lab{color:#9BB0BA!important}
+#shAdd{color:#F1F7FB!important}
+</style>
 </body>
 </html>
