@@ -633,6 +633,9 @@ body.w2w .sent{line-height:1.5}
 #rText .sent{direction:ltr;text-align:left}
 #rText .sent .ar{direction:rtl;text-align:right;display:block}
 #rText .sent .w{direction:ltr}
+/* v42: no space before punctuation in the reader */
+#rText .sent .w.punct{margin-left:0!important;margin-right:3px!important}
+#rText .sent .w.punct.qopen{margin-left:3px!important;margin-right:0!important}
 
 
 /* v23: keep the practice FAB off the reader so it stops covering the chat button */
@@ -682,10 +685,6 @@ body.onb #hkFab{display:none!important}
 #rText .w.saved{color:#B8F397!important}
 #rText .sent .ar{color:#8B99A8!important}
 
-/* v41: last sentence could hide behind the sticky reader control bar */
-#s-read .text{padding-bottom:132px}
-#s-read .chapnav{margin-top:4px}
-
 /* ===== v39: contrast fixes measured across 22 screens ===== */
 #s-about p.aboutp{color:#C9D8E0!important;opacity:1!important}
 #libList .cover{color:#131F24}
@@ -707,6 +706,44 @@ body.onb #hkFab{display:none!important}
 #pGems{color:#4CC3F0!important}
 </style>
 <link rel="stylesheet" href="chat.css">
+<style id="hkLangCSS">
+/* ===== v39: شاشة اختيار اللغة + ستايل الواجهة الإنجليزية ===== */
+#hkLang{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:26px 18px;background:radial-gradient(130% 90% at 50% 0%,#22397e,#13204f 55%,#0b1338);opacity:0;transition:opacity .22s ease;overflow:auto}
+#hkLang.on{opacity:1}
+#hkLang.hide{opacity:0;pointer-events:none}
+#hkLang .hk-in{width:100%;max-width:400px;text-align:center;color:#fff;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;margin:auto}
+#hkLang .hk-brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#c9d2f2;font-weight:700;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
+#hkLang .hk-brand i{width:14px;height:14px;border-radius:5px;background:#ff8a3c;display:inline-block}
+#hkLang .hk-foxwrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 0 4px}
+#hkLang .hk-bubble{background:#fff;color:#16265a;font-size:20px;font-weight:800;padding:14px 18px;border-radius:18px;position:relative;box-shadow:0 12px 26px rgba(0,0,0,.2)}
+#hkLang .hk-bubble:after{content:"";position:absolute;bottom:-7px;left:50%;margin-left:-8px;width:16px;height:16px;background:#fff;border-radius:3px;transform:rotate(45deg)}
+#hkLang .hk-bubble bdi{color:#f4701f;font-weight:900}
+#hkLang img{width:132px;height:auto;display:block;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
+#hkLang .hk-sub{font-size:13px;color:#c9d2f2;margin:16px 0 16px}
+#hkLang .hk-btn{display:block;width:100%;padding:17px 18px;border-radius:16px;font-size:19px;font-weight:800;margin-top:12px;font-family:inherit;transition:transform .12s ease;letter-spacing:.2px}
+#hkLang .hk-btn:active{transform:scale(.98)}
+#hkLang .hk-ar{background:linear-gradient(160deg,#ff9d55,#f4701f);color:#fff;box-shadow:0 12px 24px rgba(244,112,31,.34)}
+#hkLang .hk-en{background:#fff;color:#16265a;box-shadow:0 12px 24px rgba(0,0,0,.18)}
+#hkLang .hk-note{font-size:11.5px;color:#9fabd6;margin-top:18px;line-height:1.8}
+body.hk-picking{overflow:hidden}
+body.hk-en .streak{left:auto;right:14px}
+body.hk-en .story .sub{display:none}
+body.hk-en .hkp-sheet{direction:ltr;text-align:left}
+body.hk-en .hkp-sheet .hkp-ar,body.hk-en .hkp-sheet .hkp-big{text-align:right}
+body.hk-en .brand{justify-content:flex-start}
+
+/* الواجهة الإنجليزية */
+body.hk-en{font-family:"Nunito","Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+.hk-langcard{padding:16px;margin-top:14px}
+.hk-langttl{font-size:13px;font-weight:800;color:var(--ink2,#16265a)}
+.hk-langrow{display:flex;gap:8px;margin-top:10px}
+.hk-langrow button{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--border2,#ece6da);background:var(--field,#fff);font-weight:800;font-size:14px;color:var(--ink2,#16265a);font-family:inherit}
+.hk-langrow button.on{background:var(--primary2,#16265a);border-color:var(--primary2,#16265a);color:#0B1A10}
+/* محتوى عربي يفضل من اليمين للشمال في الواجهة الإنجليزية */
+body.hk-en .ar,body.hk-en .hkp-ar,body.hk-en .hkp-big,body.hk-en #shMean,body.hk-en .gb,body.hk-en .syn{direction:rtl}
+body.hk-en .aboutp{text-align:left}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -948,9 +985,641 @@ body.onb #hkFab{display:none!important}
   <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>Path</button>
   <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>Library</button>
   <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>My words</button>
-  <button data-nav="s-cards" onclick="go('s-cards')"><i><i class=ic-cards></i></i>Review</button>
+  <button data-nav="s-cards" onclick="HK_SRS.open()"><i><i class=ic-cards></i></i>Review</button>
 </nav>
 
+<script id="hkLangJS">
+/* ================= Hakayat UI language layer (v39) =================
+   شاشة اختيار اللغة + قاموس عربي→إنجليزي للواجهة + تمرير دوري خفيف.
+   لا يلمس محتوى القصص (نص إنجليزي/ترجمات/معاني كلمات/شرح قواعد).
+   المفتاح: hk_lang_v1 = "ar" | "en"   (الافتراضي عربي)
+==================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'hk_lang_v1';
+  var AR = /[\u0600-\u06FF]/;
+  var LANG = 'ar';
+  try { LANG = localStorage.getItem(KEY) === 'en' ? 'en' : 'ar'; } catch (e) {}
+  var CHOSEN = false;
+  try { CHOSEN = localStorage.getItem(KEY) !== null; } catch (e) {}
+
+  /* ---------------- القاموس ---------------- */
+  var DICT = {
+"15 سؤال من A1 لـ B1 يقولك تبدأ منين": "15 questions from A1 to B1 show you where to start",
+"15 سؤال من A1 لـ B1 — مش محتاج تجيب كل حاجة صح": "15 questions from A1 to B1 — you don't need every one right",
+"5 أسئلة من كلمات الدرس نفسه": "5 questions from the lesson's own words",
+"أعرفها ✓": "I know it ✓",
+"أفلام ومسلسلات": "Films and series",
+"أقرأ كتب": "Reading books",
+"أو بالإيميل": "Or with email",
+"إتقان": "Mastery",
+"إغلاق": "Close",
+"إنت فين في الإنجليزي؟": "Where are you in English?",
+"ابدأ التمارين ›": "Start exercises ›",
+"اتشالت": "Removed",
+"اتشالت من المكتبة": "Removed from your library",
+"اتضافت لمكتبتك ✓": "Added to your library ✓",
+"اتعلم إنجليزي بالقصص — مستوى بمستوى": "Learn English with stories — level by level",
+"اتعلم إنجليزي بحكايات حقيقية": "Learn English with real stories",
+"اتكلم مع اللي في مستواك": "Talk with people at your level",
+"اختار الإجابة الصح": "Choose the right answer",
+"اختار درس واختبر 5 كلمات منه — تصحيح فوري ونتيجة": "Pick a lesson and test 5 of its words — instant marking and a score",
+"اختار مستواك": "Choose your level",
+"اختبار تحديد المستوى": "Placement test",
+"اختبار كلمات الدرس": "Lesson word test",
+"اختبار كلمات لكل درس": "A word test for every lesson",
+"اختبر كلمات الدرس، وحدّد مستواك، وراجع اللي غلطت فيه": "Test lesson words, find your level, and review what you got wrong",
+"اسمع الأول": "Listen first",
+"اسمع الأول · أول جملتين": "Listen first · first two sentences",
+"اسمع الأول · أول ١٠ ثواني": "Listen first · first 10 seconds",
+"اسمع قبل ما تقرا، وبعدها اقرا وإنت فاهم.": "Listen before you read, then read with understanding.",
+"اضغط الكارت تشوف المعنى": "Tap the card to see the meaning",
+"اقرأ قصة": "Read a story",
+"اقرأ قصة وأضف الكلمات الصعبة، وهتلاقيها هنا فلاش كاردز.": "Read a story and add the hard words: they'll show up here as flashcards.",
+"الأخطاء": "Mistakes",
+"الأول": "1",
+"الإيميل": "Email",
+"التاسع": "9",
+"التالت": "3",
+"التاني": "2",
+"التدريب": "Practice",
+"التدريب: اختبار كلمات ومراجعة": "Practice: word tests and review",
+"الترجمة": "Translation",
+"التطبيق مجاني بالكامل: مفيش اشتراك، ولا حد يومي، ولا إعلانات، ولا تسجيل حساب. كل حاجة (كلماتك وتقدمك) متخزنة على جهازك، ويعمل من غير إنترنت بعد أول زيارة.": "The app is completely free: no subscription, no daily limit, no ads, no sign-up. Everything (your words and your progress) is stored on your device, and it works offline after the first visit.",
+"التقدم كله محفوظ على جهازك. الاختبار 5 أسئلة من كلمات الدرس نفسه.": "All progress is saved on your device. A test is 5 questions from the lesson's own words.",
+"الثالث": "3",
+"الثامن": "8",
+"الثاني": "2",
+"الحساب بيتجهز — كمّل من غير حساب دلوقتي": "Accounts are being set up — continue without one for now",
+"الخامس": "5",
+"الخطوة 1 من 3 · قبل القصة": "Step 1 of 3 · before the story",
+"الخطوة 3 من 3 · نتيجة الدرس": "Step 3 of 3 · lesson result",
+"الدخول بجوجل": "Sign in with Google",
+"الرابع": "4",
+"السابع": "7",
+"السادس": "6",
+"الشات": "Chat",
+"الصباح": "Morning",
+"الصبح": "Morning",
+"الصوت مش مدعوم في المتصفح ده": "Audio isn't supported in this browser",
+"الضهر": "Noon",
+"الظهر": "Noon",
+"العاشر": "10",
+"العتمة": "Dusk",
+"العصر": "Afternoon",
+"الغروب": "Sunset",
+"الفجر": "Dawn",
+"الفصل اللي بعده ›": "Next chapter ›",
+"الفصل خلص ✓": "Chapter finished ✓",
+"القصص كلها مكتوبة عندنا، مش من كتب محمية، وكل مستوى له حصيلة كلمات واضحة تعرف منها إنت فين.": "All the stories are written by us, not taken from copyrighted books, and every level has a clear word list so you know where you stand.",
+"الكلمات اللي بتغلط فيها بترجع بعد 1 و3 و7 أيام": "Words you get wrong come back after 1, 3 and 7 days",
+"الكلمات اللي جمعتها": "The words you've collected",
+"الكلمة اللي بتتقال بتتظلل مع الصوت": "The word being spoken is highlighted as the audio plays",
+"الليل": "Night",
+"المراجعة المتباعدة": "Spaced review",
+"المساء": "Evening",
+"المغرب": "Sunset",
+"النطق بيشتغل لوحده مع كل كارت جديد.": "Pronunciation plays by itself on every new card.",
+"النهار": "Daytime",
+"امتحان": "Exams",
+"بالإيميل": "With email",
+"بالليل": "Night",
+"بتفهم": "You understand",
+"بسمّعك…": "Playing…",
+"بعد الضهر": "Afternoon",
+"بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف. مفيش اسم حقيقي ولا رقم تليفون ولا صورة.": "We store your email (for signing in), a nickname you choose, and your room messages. No real name, no phone number, no photo.",
+"تحب نعمل حساب؟": "Want an account?",
+"تحقق": "Check",
+"تحكي عن يومك وحاجاتك": "Talk about your day and your things",
+"ترتيب الجملة": "word order",
+"تفهم النصوص الطويلة والمعاني الدقيقة": "Understand long texts and fine shades of meaning",
+"تفهم وتتكلم في مواضيع يومية": "Understand and talk about everyday topics",
+"تقرأ مقالات وتتناقش": "Read articles and discuss them",
+"تمارين الدرس": "Lesson exercises",
+"تمام": "OK",
+"تمام، وريني أول قصة": "Done, show me my first story",
+"توصيل غلط": "wrong match",
+"جاوب وشوف النتيجة على طول": "Answer and see your score right away",
+"جمل أطول وحوارات بسيطة": "Longer sentences and simple dialogues",
+"جمل قصيرة وكلمات أساسية": "Short sentences and basic words",
+"حدده بعدين": "Decide later",
+"حسابي": "My account",
+"حصيلة كلمات المستوى": "Level vocabulary",
+"حصيلتي": "My vocabulary",
+"حكايات": "Hakayat",
+"حكايات · علم ببساطة": "Hakayat · Ilm Bebasata",
+"حكايات تطبيق صغير عمله فريق": "Hakayat is a small app made by the",
+"خطوة كمان وتبقى أقرب من هدفك": "One more step and you're closer to your goal",
+"خلصت أول قصة 🎉": "You finished your first story 🎉",
+"خلصت الدرس — جاي أحسن": "Lesson done — it gets better",
+"خلصت الفصل!": "Chapter finished!",
+"خلصت المراجعة": "Review finished",
+"خلصت هدف اليوم": "Daily goal done",
+"خلفية الكروت": "Card background",
+"خلّص الدرس اللي قبله الأول": "Finish the previous lesson first",
+"دخول": "Sign in",
+"ده أول يوم في السلسلة. كل يوم قصة، وهتلاقي نفسك بتقرأ أسرع.": "This is day one of the streak. One story a day, and you'll find yourself reading faster.",
+"دوّر على كلمة في الحصيلة...": "Search the vocabulary...",
+"دوّر على كلمة...": "Search for a word...",
+"راجع كلماتك": "Review your words",
+"راجع كلماتك 🃏": "Review your words 🃏",
+"راجعها تاني": "Review again",
+"رتّب الكلمات جملة صحيحة": "Put the words in the right order",
+"رجوع للرئيسية": "Back to home",
+"رجوع للمكتبة": "Back to the library",
+"زي الناطق الأصلي": "Like a native speaker",
+"سؤال": "questions",
+"سرعة 1×": "Speed 1×",
+"سفر": "Travel",
+"شغل": "Work",
+"شغل عظيم!": "Great work!",
+"شغّل الصوت، والكلمة اللي بتتقال بتتظلل لوحدها": "Press play: each word is highlighted as it's spoken",
+"صوت القصة الأصلي · VOA": "The story's original audio · VOA",
+"عشان تتعلم إنجليزي بالطريقة اللي بتعلّم فعلاً: تقرا قصة على مقاس مستواك، تسمعها، وتضغط على أي كلمة صعبة تفهمها وتسمع نطقها.": "team so you can learn English the way that actually works: read a story sized to your level, listen to it, and tap any hard word to see what it means and hear it said.",
+"علم ببساطة": "Ilm Bebasata",
+"على كلمات القصة وقواعدها": "On the story's words and grammar",
+"عن التطبيق": "About the app",
+"عندي حساب — دخول": "I have an account — sign in",
+"غرف الشات": "Chat rooms",
+"غرف الشات محتاجة حساب. القصص والكروت والقواميس مش محتاجة.": "Chat rooms need an account. Stories, cards and dictionaries don't.",
+"غرفة لكل مستوى (A1 → C2). مفيش اسم حقيقي ولا رقم تليفون — الإيميل للدخول بس.": "One room per level (A1 → C2). No real names and no phone numbers — email is only for signing in.",
+"فلاش كاردز": "Flashcards",
+"فوق المتوسط": "Upper intermediate",
+"قبل القصة": "before the story",
+"قصة أطول وجمل مركبة": "A longer story and compound sentences",
+"قصة خلصتها": "stories finished",
+"قصص أطول بلغة طبيعية": "Longer stories in natural language",
+"قصص قصيرة، كل جملة مترجمة، وكل كلمة لها معنى. من أول دقيقة هتقرأ مش بس تحفظ.": "Short stories, every sentence translated, a meaning for every word. You start reading from the first minute, not just memorising.",
+"قصص مبتدئ": "Beginner stories",
+"قفل": "Lock",
+"قناة علم ببساطة على يوتيوب ↗": "Ilm Bebasata on YouTube ↗",
+"قواعد الدرس": "Lesson grammar",
+"كام دقيقة في اليوم؟": "How many minutes a day?",
+"كام كلمة اتعلمتها من حصيلة مستواك": "How many words you've learned from your level's list",
+"كل المستويات": "All levels",
+"كل مستوى بيخلي القصص أسهل عليك": "Every level makes the stories easier",
+"كل مستوى له حصيلته وقصصه": "Each level has its own words and stories",
+"كلمات الدرس": "Lesson words",
+"كلمات القصة": "Story words",
+"كلمات القصة ›": "Story words ›",
+"كلمات بسيطة وجمل قصيرة": "Simple words and short sentences",
+"كلمة اتعلمتها": "words learned",
+"كلمة السر": "Password",
+"كلمة اليوم": "Word of the day",
+"كلمة بكلمة": "Word by word",
+"كلمة من الحصيلة": "words of the list",
+"كمّل": "Continue",
+"كمّل بجوجل": "Continue with Google",
+"كمّل من غير حساب": "Continue without an account",
+"كمّل ›": "Continue ›",
+"كويز القصة": "Story quiz",
+"كويز القصة ›": "Story quiz ›",
+"كويس جدًا، شوية مراجعة وتوصل.": "Nice work. A little review and you'll get there.",
+"لسه مفيش كلمات — اضغط أي كلمة في القصة وأضفها": "No words yet — tap any word in a story and add it",
+"لغة أدبية وتعبيرات": "Literary language and expressions",
+"لو حابب تتابعنا أو تسأل عن حاجة:": "If you'd like to follow us or ask something:",
+"ما قبل المتوسط": "Pre-intermediate",
+"مبتدئ": "Beginner",
+"مبتدئ خالص": "Complete beginner",
+"متقدم": "Advanced",
+"متقدم جدًا": "Very advanced",
+"متوسط": "Intermediate",
+"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك.": "You need another review. The hard words were added to your library.",
+"مراجعة": "Review",
+"مراجعة تانية": "Review again",
+"مراجعة كيمياء تانية ثانوي ↗": "Grade 11 chemistry revision ↗",
+"مرادفات:": "synonyms:",
+"مش عارف؟ كمّل بأول مستوى": "Not sure? Start at the first level",
+"معندكش حساب؟ اعمل واحد": "No account? Create one",
+"مفيش إعلانات ومفيش تتبع. التطبيق هدية من علم ببساطة.": "No ads and no tracking. The app is a gift from Ilm Bebasata.",
+"مفيش كلمات للمراجعة لسه.": "No words to review yet.",
+"مفيش كلمة بالبحث ده": "No word matches that search",
+"مقدمة الدرس قبل القصة": "Lesson intro before the story",
+"مكتبتك فاضية": "Your library is empty",
+"مكتبتك فاضية. افتح قصة، اضغط أي كلمة صعبة، واضغط «أضف الكلمة».": "Your library is empty. Open a story, tap a hard word and press “Add word”.",
+"مكتبتي": "My library",
+"ملفات ملخصة لكل درس ↗": "Summary sheets for every lesson ↗",
+"ملك عام": "public domain",
+"ممتاز! كل الإجابات صح.": "Excellent! Every answer is right.",
+"من 15": "of 15",
+"من الإنجليزي اليومي": "of everyday English",
+"من غير اشتراك ولا حد يومي ولا إعلانات. القصص والصوت والمكتبة كلها مفتوحة.": "No subscription, no daily limit, no ads. Every story, every audio track and the whole library is open.",
+"من غير حساب شغال عادي، وتقدمك بيتحفظ على جهازك. الحساب بس لو عايز تشترك في غرف الشات وتلاقي تقدمك على أي جهاز.": "It works fine without an account, and your progress is saved on this device. An account is only for the chat rooms and for your progress on any device.",
+"من نفس اللي عمل التطبيق": "More from the maker of this app",
+"منتصف الليل": "Midnight",
+"موسيقى": "Music",
+"موقع علم ببساطة ↗": "Ilm Bebasata website ↗",
+"نتيجة الدرس": "Lesson result",
+"نصوص أصلية كاملة": "Full authentic texts",
+"نطق": "Say it",
+"هدف اليوم": "Today's goal",
+"هدفك إيه؟": "What's your goal?",
+"وصّل الكلمة بمعناها": "Match each word to its meaning",
+"يلا بينا": "Let's go",
+"يلا نبدأ": "Let's start",
+"يوم": "day streak",
+"‹ الفصل اللي فات": "‹ Previous chapter",
+"⏸ وقف": "⏸ Stop",
+"▶ اتكلم": "▶ Read to me",
+"✓ تمت": "✓ Done",
+"✓ مجاني بالكامل": "✓ Completely free",
+"✓ محفوظة في مكتبتك — اضغط للحذف": "✓ Saved in your library — tap to remove",
+"＋ أضف الكلمة للمكتبة": "＋ Add word to library",
+"🇬🇧 نطق بريطاني": "🇬🇧 British",
+"🇺🇸 نطق أمريكي": "🇺🇸 American"
+};
+
+  var LEVEL_EN = {
+    'مبتدئ خالص': 'Complete beginner', 'مبتدئ': 'Beginner', 'ما قبل المتوسط': 'Pre-intermediate',
+    'متوسط': 'Intermediate', 'فوق المتوسط': 'Upper intermediate', 'متقدم': 'Advanced',
+    'متقدم جدًا': 'Very advanced', 'إتقان': 'Mastery'
+  };
+
+  function lvl(x) { return LEVEL_EN[norm(x)] || norm(x); }
+
+  var PAT = [
+    [/^خلفية (\d+)$/, function (m) { return 'Background ' + m[1]; }],
+    [/^(\d+) (?:دقيقة|دقايق|دقيقه)$/, function (m) { return m[1] + ' min'; }],
+    [/^(\d+) (?:قصة|قصص)$/, function (m) { return m[1] + (m[1] === '1' ? ' story' : ' stories'); }],
+    [/^(\d+) (?:جملة|جمل)$/, function (m) { return m[1] + (m[1] === '1' ? ' sentence' : ' sentences'); }],
+    [/^(\d+) (?:فصول|فصل)$/, function (m) { return m[1] + (m[1] === '1' ? ' chapter' : ' chapters'); }],
+    [/^(\d+) (?:كلمة|كلمات)$/, function (m) { return m[1] + (m[1] === '1' ? ' word' : ' words'); }],
+    [/^(\d+) (?:يوم|أيام)$/, function (m) { return m[1] + (m[1] === '1' ? ' day' : ' days'); }],
+    [/^(\d+) (?:سؤال|أسئلة)$/, function (m) { return m[1] + (m[1] === '1' ? ' question' : ' questions'); }],
+    [/^(\d+) درس متاح$/, function (m) { return m[1] + ' lessons available'; }],
+    [/^قصص ([^·]+)$/, function (m) { return (tr(m[1]) || m[1]) + ' stories'; }],
+    [/^⏱\s*(.+)$/, function (m) { return '⏱ ' + (tr(m[1]) || m[1]); }],
+    [/^([A-C][12]) · (.+)$/, function (m) { return m[1] + ' · ' + (tr(m[2]) || m[2]); }],
+    [/^حصيلة ([A-C][12]) · (.+)$/, function (m) { return m[1] + ' vocabulary · ' + (tr(m[2]) || m[2]); }],
+    [/^(.+?) · (\d+) (?:كلمة|كلمات)$/, function (m) { return (tr(m[1]) || m[1]) + ' · ' + m[2] + ' words'; }],
+    [/^(.+?) · (\d+) (?:قصة|قصص)$/, function (m) { return (tr(m[1]) || m[1]) + ' · ' + m[2] + ' stories'; }],
+    [/^(.+?) من (\d+) كلمة · (\d+)%$/, function (m) { return (tr(m[1]) || m[1]) + ' of ' + m[2] + ' words · ' + m[3] + '%'; }],
+    [/^(.+?) من (\d+) كلمة اتعلمتها$/, function (m) { return (tr(m[1]) || m[1]) + ' of ' + m[2] + ' words learned'; }],
+    [/^فاضل (\d+) كلمة توصل لتغطية كاملة$/, function (m) { return m[1] + ' words left for full coverage'; }],
+    [/^📚 قصص المستوى \((\d+) قصة\) بتغطي$/, function (m) { return '📚 Level stories (' + m[1] + ') cover'; }],
+    [/^من (\d+)$/, function (m) { return 'of ' + m[1]; }],
+    [/^✓ صح\. (.*)$/, function (m) { return '✓ Correct. ' + (tr(m[1]) || m[1]); }],
+    [/^✗ مش صح\. (.*)$/, function (m) { return '✗ Not right. ' + (tr(m[1]) || m[1]); }],
+    [/^سرعة ([\d.]+)×$/, function (m) { return 'Speed ' + m[1] + '×'; }],
+    [/^مراجعة (\d+) كلمة$/, function (m) { return 'Review ' + m[1] + ' words'; }],
+    [/^كارت (\d+) من (\d+)$/, function (m) { return 'Card ' + m[1] + ' of ' + m[2]; }],
+    [/^عرفت (\d+) من (\d+) كلمة$/, function (m) { return 'You knew ' + m[1] + ' of ' + m[2] + ' words'; }],
+    [/^✓ (\d+) عرفتها$/, function (m) { return '✓ ' + m[1] + ' known'; }],
+    [/^باقي (\d+) (?:دقيقة|دقايق)$/, function (m) { return m[1] + ' min left'; }],
+    [/^الصوت دلوقتي في الفصل (\d+)$/, function (m) { return 'Audio is now in chapter ' + m[1]; }],
+    [/^بسمّعك… (\d+) ثواني$/, function (m) { return 'Playing… ' + m[1] + ' seconds'; }],
+    [/^خلصت «(.+)»$/, function (m) { return 'Finished “' + (tr(m[1]) || m[1]) + '”'; }],
+    [/^(\d+) دقايق = قصة قصيرة كل يوم ≈ (\d+) كلمة جديدة في الأسبوع$/, function (m) { return m[1] + ' min = a short story a day ≈ ' + m[2] + ' new words a week'; }],
+    [/^وصلت للمستوى (.+)$/, function (m) { return 'You reached level ' + (tr(m[1]) || m[1]); }],
+    [/^الخطوة (\d+) من (\d+) · (.+)$/, function (m) { return 'Step ' + m[1] + ' of ' + m[2] + ' · ' + (tr(m[3]) || m[3]); }],
+    [/^الفصل (.+?)(?: · (.+))?$/, function (m) {
+      var n = tr(m[1]) || m[1];
+      var sub = m[2] ? tr(m[2]) : null;
+      return 'Chapter ' + n + (sub ? ' · ' + sub : '');
+    }],
+    [/^(\d+) كلمة أساسية$/, function (m) { return m[1] + ' core words'; }],
+    [/^من (\d+) كلمة اتعلمتها$/, function (m) { return 'of ' + m[1] + ' words learned'; }],
+    [/^(\d+) كلمة محفوظة$/, function (m) { return m[1] + (m[1] === '1' ? ' saved word' : ' saved words'); }],
+    [/^(.+) · ملك عام$/, function (m) { return m[1] + ' · public domain'; }],
+    [/^باقي (\d+) كلمة على هدف اليوم$/, function (m) { return m[1] + ' words left for today\u2019s goal'; }]
+  ];
+
+  var TITLES = null;
+  function norm(t) { return (t || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  function buildTitles() {
+    if (TITLES) return;
+    TITLES = {};
+    try {
+      (window.STORIES || []).forEach(function (s) {
+        if (s && s.titleAr && s.title) TITLES[norm(s.titleAr)] = s.title;
+      });
+    } catch (e) {}
+  }
+
+  function tr(s) {
+    var k = norm(s);
+    if (!k) return null;
+    if (Object.prototype.hasOwnProperty.call(DICT, k)) return DICT[k];
+    for (var i = 0; i < PAT.length; i++) {
+      var m = k.match(PAT[i][0]);
+      if (m) { var r = PAT[i][1](m); if (r) return r; }
+    }
+    buildTitles();
+    if (TITLES[k]) return TITLES[k];
+    return null;
+  }
+
+  /* ---------------- ما لا يُترجم ---------------- */
+  var SKIP_IDS = { rText: 1, shMean: 1, shCtx: 1, hkLang: 1, introBody: 0 };
+  var SKIP_CLASS = { ar: 1, syn: 1, gb: 1, gt: 1, gram: 1, 'hkp-ar': 1, 'hkp-big': 1, w2w: 1, 'hk-keep': 1, ex: 0 };
+
+  function skipped(el) {
+    var n = el;
+    while (n && n.nodeType === 1) {
+      if (n.hasAttribute && n.hasAttribute('data-hk-keep')) return true;
+      if (n.id && SKIP_IDS[n.id]) return true;
+      var c = n.classList;
+      if (c && c.length) {
+        for (var i = 0; i < c.length; i++) { if (SKIP_CLASS[c[i]]) return true; }
+      }
+      n = n.parentElement;
+    }
+    return false;
+  }
+
+  /* ---------------- التطبيق ---------------- */
+  function fixNode(node) {
+    var v = node.nodeValue;
+    if (!v || !AR.test(v)) return false;
+    var en = tr(v);
+    if (en == null) return false;
+    if (node.__hkAr == null) node.__hkAr = v;
+    var lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
+    node.nodeValue = lead + en + trail;
+    return true;
+  }
+
+  function fixAttrs(root) {
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label],[alt]') : [];
+    var n = 0;
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (skipped(el)) continue;
+      for (var a = 0; a < 4; a++) {
+        var at = ['placeholder', 'title', 'aria-label', 'alt'][a];
+        var v = el.getAttribute(at);
+        if (!v || !AR.test(v)) continue;
+        var en = tr(v);
+        if (en == null) continue;
+        el.__hkAr = el.__hkAr || {};
+        if (!(at in el.__hkAr)) el.__hkAr[at] = v;
+        el.setAttribute(at, en);
+        n++;
+      }
+    }
+    return n;
+  }
+
+  /* جملة عربية مختلطة بالإنجليزي اتقسمت bdi: نترجم العنصر كله مرة واحدة */
+  function elementPass(root) {
+    var bdis = root.querySelectorAll ? root.querySelectorAll('bdi') : [];
+    var n = 0;
+    for (var i = 0; i < bdis.length; i++) {
+      var el = bdis[i].parentElement, hops = 0;
+      while (el && hops < 4) {
+        if (el === document.body) break;
+        if (skipped(el)) break;
+        if (el.querySelector && el.querySelector('button,img,a,svg,input,select')) { el = el.parentElement; hops++; continue; }
+        var t = el.textContent;
+        if (AR.test(t)) {
+          var en = tr(t);
+          if (en != null) { el.textContent = en; n++; break; }
+        }
+        el = el.parentElement; hops++;
+      }
+    }
+    return n;
+  }
+
+  function apply(root) {
+    if (LANG !== 'en') return 0;
+    root = root || document.body;
+    if (!root) return 0;
+    var n = elementPass(root);
+    if (root.nodeType === 3) {
+      if (!skipped(root.parentElement) && fixNode(root)) n++;
+      return n;
+    }
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var t;
+    while ((t = walker.nextNode())) {
+      var pe = t.parentElement;
+      if (!pe) continue;
+      if (!AR.test(t.nodeValue)) continue;
+      if (skipped(pe)) continue;
+      if (fixNode(t)) n++;
+    }
+    if (root.querySelectorAll) n += fixAttrs(root);
+    fixCoverage();
+    return n;
+  }
+
+  function restore() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var t;
+    while ((t = walker.nextNode())) {
+      if (t.__hkAr != null) { t.nodeValue = t.__hkAr; t.__hkAr = null; }
+    }
+    document.querySelectorAll('[data-hk-ar-attrs]').forEach(function () {});
+    var els = document.querySelectorAll('*');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], o = el.__hkAr;
+      if (!o) continue;
+      for (var k in o) if (o.hasOwnProperty(k)) el.setAttribute(k, o[k]);
+      el.__hkAr = null;
+    }
+  }
+
+  var TITLE_AR = null;
+  function setDocLang() {
+    var de = document.documentElement;
+    de.lang = LANG === 'en' ? 'en' : 'ar';
+    de.dir = LANG === 'en' ? 'ltr' : 'rtl';
+    if (LANG === 'en') {
+      if (TITLE_AR == null) TITLE_AR = document.title;
+      document.title = 'Hakayat | Learn English with stories — Ilm Bebasata';
+      var md = document.querySelector('meta[name="description"]');
+      if (md) {
+        if (!md.__hkAr) md.__hkAr = md.getAttribute('content');
+        md.setAttribute('content', 'Learn English by reading stories graded to your level: audio that follows each word, tap any word for its meaning and pronunciation, a word list per level, and a library with flashcards. Free, no ads, no subscription.');
+      }
+    } else {
+      if (TITLE_AR) document.title = TITLE_AR;
+      var md2 = document.querySelector('meta[name="description"]');
+      if (md2 && md2.__hkAr) md2.setAttribute('content', md2.__hkAr);
+    }
+  }
+
+  function setLang(next, persist) {
+    LANG = next === 'en' ? 'en' : 'ar';
+    if (persist !== false) { try { localStorage.setItem(KEY, LANG); } catch (e) {} }
+    document.body.classList.toggle('hk-en', LANG === 'en');
+    setDocLang();
+    paintSwitch();
+    if (LANG === 'en') { apply(document.body); fixCoverage(); }
+    else { restore(); try { if (_paintCoverage) _paintCoverage(); } catch (e) {} }
+  }
+
+  /* ---------------- شاشة الاختيار ---------------- */
+  var PICKER = null;
+  function buildPicker() {
+    if (PICKER) return PICKER;
+    var d = document.createElement('div');
+    d.id = 'hkLang';
+    d.setAttribute('dir', 'rtl');
+    d.innerHTML =
+      '<div class="hk-in">' +
+        '<div class="hk-brand"><i></i> علم ببساطة</div>' +
+        '<div class="hk-foxwrap">' +
+          '<div class="hk-bubble">عربي ولا <bdi dir="ltr">English</bdi>؟</div>' +
+          '<img src="mascot/fox-happy.svg" alt="">' +
+        '</div>' +
+        '<div class="hk-sub">اختار لغة الواجهة · Choose your language</div>' +
+        '<button class="hk-btn hk-ar" data-lang="ar">عربي</button>' +
+        '<button class="hk-btn hk-en" data-lang="en"><bdi dir="ltr">English</bdi></button>' +
+        '<div class="hk-note">تقدر تغيّرها في أي وقت من «عن التطبيق» · You can change it anytime in About</div>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-lang]') : null;
+      if (!b) return;
+      chooseLang(b.getAttribute('data-lang'));
+    });
+    PICKER = d;
+    return d;
+  }
+
+  function openPicker() {
+    var p = buildPicker();
+    p.classList.remove('hide');
+    document.body.classList.add('hk-picking');
+    setTimeout(function () { p.classList.add('on'); }, 10);
+  }
+
+  function closePicker() {
+    if (!PICKER) return;
+    PICKER.classList.add('hide');
+    document.body.classList.remove('hk-picking');
+    setTimeout(function () { if (PICKER) PICKER.style.display = 'none'; }, 240);
+  }
+
+  function chooseLang(l) {
+    setLang(l, true);
+    closePicker();
+    // الأونبوردنغ بيتبني لوحده؛ بعد الاختيار نطبّق الترجمة عليه فورًا
+    setTimeout(function () { apply(document.body); }, 60);
+    setTimeout(function () { apply(document.body); }, 400);
+    setTimeout(function () { apply(document.body); }, 1200);
+  }
+
+  /* ---------------- زر تغيير اللغة في «عن التطبيق» ---------------- */
+  function buildSwitch() {
+    var about = document.getElementById('s-about');
+    if (!about || about.querySelector('.hk-langcard')) return;
+    var wrap = about.querySelector('.wrap');
+    if (!wrap) return;
+    var card = document.createElement('div');
+    card.className = 'card hk-langcard';
+    card.innerHTML =
+      '<div class="hk-langttl" data-hk-keep>لغة الواجهة · <bdi dir="ltr">Interface language</bdi></div>' +
+      '<div class="hk-langrow">' +
+        '<button data-hklang="ar" data-hk-keep>عربي</button>' +
+        '<button data-hklang="en"><bdi dir="ltr">English</bdi></button>' +
+      '</div>';
+    var firstCard = wrap.querySelector('.card');
+    var hint = wrap.querySelector('.hintline');
+    if (firstCard && firstCard.parentNode === wrap) wrap.insertBefore(card, firstCard.nextSibling);
+    else if (hint) wrap.insertBefore(card, hint);
+    else wrap.appendChild(card);
+    card.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-hklang]') : null;
+      if (!b) return;
+      setLang(b.getAttribute('data-hklang'), true);
+      apply(document.body);
+    });
+  }
+
+  function paintSwitch() {
+    var card = document.querySelector('.hk-langcard');
+    if (!card) return;
+    card.querySelectorAll('[data-hklang]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-hklang') === LANG);
+    });
+  }
+
+  /* ---------------- بطاقة «بتفهم X%» ---------------- */
+  function fixCoverage() {
+    var b = document.getElementById('stCover');
+    if (!b) return;
+    var sp = b.querySelector('span[dir="ltr"]');
+    if (!sp) return;
+    var pct = sp.textContent;
+    if (b.textContent.replace(/\s+/g, ' ').trim() === pct.replace(/\s+/g, ' ').trim()) return;
+    b.innerHTML = '<span dir="ltr">' + pct + '</span>';
+    var lab = b.nextElementSibling;
+    if (lab) lab.textContent = 'You understand ' + pct + ' of everyday English';
+  }
+  var _paintCoverage = null;
+  function hookCoverage() {
+    if (_paintCoverage) return;
+    if (typeof window.paintCoverage !== 'function') return;
+    _paintCoverage = window.paintCoverage;
+    window.paintCoverage = function () {
+      var r = _paintCoverage.apply(this, arguments);
+      if (LANG === 'en') fixCoverage();
+      return r;
+    };
+  }
+
+  /* ---------------- المراقبة ---------------- */
+  var pending = null, busy = false;
+
+  function schedule(nodes) {
+    if (LANG !== 'en') return;
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      if (busy) { schedule(); return; }
+      busy = true;
+      try { apply(document.body); } finally { busy = false; }
+    }, 120);
+  }
+
+  function observe() {
+    if (!window.MutationObserver) return;
+    var mo = new MutationObserver(function (muts) {
+      if (LANG !== 'en') return;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length)) { schedule(); return; }
+        if (m.type === 'characterData') { schedule(); return; }
+      }
+    });
+    mo.observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title', 'alt']
+    });
+  }
+
+  function boot() {
+    hookCoverage();
+    document.body.classList.toggle('hk-en', LANG === 'en');
+    setDocLang();
+    buildSwitch();
+    paintSwitch();
+    if (LANG === 'en') { apply(document.body); fixCoverage(); }
+    observe();
+    // مرور دوري خفيف: يلتقط أي نص عربي ظهر من غير mutation
+    setInterval(function () { if (LANG === 'en' && !busy) { busy = true; try { apply(document.body); } finally { busy = false; } } }, 800);
+    if (!CHOSEN) openPicker();
+    // بعض الشاشات تُبنى متأخرة (شات/تدريب) — نضيف زر اللغة بعد ما تظهر
+    setInterval(function () { hookCoverage(); buildSwitch(); paintSwitch(); if (LANG === 'en') fixCoverage(); }, 2500);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.HKLang = {
+    get: function () { return LANG; },
+    set: function (l) { setLang(l, true); },
+    pick: openPicker,
+    tr: tr,
+    apply: function () { return apply(document.body); }
+  };
+})();
+
+</script>
 <script src="stories.js?v=11"></script>
 <script src="stories-a1-new.js?v=1"></script>
 <script src="stories-a2b1-new.js?v=1"></script>
@@ -1093,6 +1762,7 @@ body.onb #hkFab{display:none!important}
                '<span class="code">'+x[0]+'</span><span><span class="tt">'+x[1]+'</span><span class="dd">'+x[2]+'</span></span></button>';
       });
       body='<h1>إنت فين في الإنجليزي؟</h1>'+cards+
+           (state.level?'<button class="ob-big" data-act="next" style="margin-top:8px">كمّل</button>':'')+
            '<button class="ob-ghost" data-act="next">مش عارف؟ كمّل بأول مستوى</button>'+
            '<button class="ob-link" data-act="next">حدده بعدين</button>';
     } else if(state.step===3){
@@ -1412,5 +2082,28 @@ body.onb #hkFab{display:none!important}
 .pnode.locked .pn-lab{color:#9BB0BA!important}
 #shAdd{color:#F1F7FB!important}
 </style>
+<script src="srs.js?v=1"></script>
+
+<script>
+/* v42: every word span carries a 3px gap, so punctuation drifted away from the word */
+(function(){
+  function fixPunct(){
+    var ws=document.querySelectorAll('#rText .sent .w');
+    for(var i=0;i<ws.length;i++){
+      var t=(ws[i].textContent||'').trim();
+      if(!t) continue;
+      if(/^[,.!?;:\u061F\u060C'"\u201D\u2019\u00BB)\]]+$/.test(t)){ ws[i].classList.add('punct'); ws[i].classList.remove('qopen'); }
+      else if(/^["\u201C\u2018\u00AB(\[]+$/.test(t)){ ws[i].classList.add('punct','qopen'); }
+    }
+  }
+  var el=document.getElementById('rText');
+  if(el && window.MutationObserver){ new MutationObserver(fixPunct).observe(el,{childList:true,subtree:true}); }
+  window.addEventListener('load',function(){ setTimeout(fixPunct,300); });
+  setTimeout(fixPunct,1200);
+})();
+</script>
+<script src="platform.js?v=1"></script>
+<script src="leveltest.js?v=1" defer></script>
+<script src="streakfreeze.js?v=1" defer></script>
 </body>
 </html>
