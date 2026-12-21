@@ -207,7 +207,7 @@
     + "#hkxToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:900;background:#202F36;color:#F1F7FB;border:1px solid #37464F;border-radius:12px;padding:10px 16px;font:800 13px/1.4 'Cairo','Segoe UI',Tahoma,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s ease;max-width:86vw;text-align:center}"
     + "#hkxToast.on{opacity:1}"
     + ".hkx-card{background:#1B2A31;border:1px solid #37464F;border-radius:16px;padding:12px 14px}"
-    + ".hkx-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#58CC02;color:#0B1A10;border:1px solid #58A700;border-radius:12px;padding:9px 12px;font:800 12.5px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}"
+    + ".hkx-act{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#58CC02;color:#0B1A10;border:1px solid #58A700;border-radius:12px;padding:9px 12px;min-height:40px;font:800 12.5px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}"
     + ".hkx-act:active{transform:scale(.98)}"
     + ".hkx-act.hkx-ghost{background:#16301E;color:#B8F397;border-color:#58CC02}"
     + ".hkx-act.off{background:#1B2A31;color:#9BB0BA;border-color:#37464F}"
@@ -223,7 +223,7 @@
     + ".hkx-bar .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}"
     + ".hkx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}"
     + ".hkx-chips::-webkit-scrollbar{display:none}"
-    + ".hkx-chip{flex:0 0 auto;background:#1B2A31;border:1px solid #37464F;color:#F1F7FB;border-radius:999px;padding:8px 14px;font:800 12.5px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer}"
+    + ".hkx-chip{flex:0 0 auto;background:#1B2A31;border:1px solid #37464F;color:#F1F7FB;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;font:800 12.5px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer}"
     + ".hkx-chip.on{background:#16301E;border-color:#58CC02;color:#B8F397}"
     + ".hkx-topic{margin-bottom:12px}"
     + ".hkx-topic .hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}"
@@ -233,7 +233,7 @@
     + ".hkx-q{display:flex;gap:8px;align-items:flex-start;background:#131F24;border:1px solid #2B3A42;border-radius:12px;padding:9px 10px;margin-top:8px}"
     + ".hkx-q .t{flex:1 1 auto;min-width:0;direction:ltr;text-align:left;unicode-bidi:isolate;font:600 13.5px/1.6 'Lora',Georgia,serif;color:#EAF3F8}"
     + ".hkx-q .b{display:flex;gap:6px;flex:0 0 auto}"
-    + ".hkx-mini{background:#1B2A31;border:1px solid #37464F;color:#B8F397;border-radius:10px;padding:7px 9px;font:800 11px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer;white-space:nowrap}"
+    + ".hkx-mini{background:#1B2A31;border:1px solid #37464F;color:#B8F397;border-radius:10px;padding:7px 9px;font:800 11px/1 'Cairo','Segoe UI',Tahoma,sans-serif;cursor:pointer;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;justify-content:center}"
     + ".hkx-mini.copy{color:#9BB0BA}"
     + ".hkx-prompt{margin-bottom:12px}"
     + ".hkx-prompt .lab{font:800 11px/1 'Cairo','Segoe UI',Tahoma,sans-serif;color:#FF9600;letter-spacing:.3px}"
@@ -250,8 +250,9 @@
     + ".hkx-note{font:700 11.5px/1.75 'Cairo','Segoe UI',Tahoma,sans-serif;color:#9BB0BA;background:#1B2A31;border:1px solid #37464F;border-radius:12px;padding:9px 11px;margin-top:12px}"
     + ".hkx-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}"
     + ".hkx-days{display:flex;gap:6px;margin-top:10px}"
-    + ".hkx-day{width:22px;height:22px;border-radius:7px;background:#1B2A31;border:1px solid #37464F}"
-    + ".hkx-day.on{background:#58CC02;border-color:#58A700}"
+    + ".hkx-day{width:26px;height:26px;border-radius:8px;background:#1B2A31;border:1px solid #37464F;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#9BB0BA}"
+    + ".hkx-day i{font-style:normal;line-height:1}"
+    + ".hkx-day.on{background:#58CC02;border-color:#58A700;color:#0B1A10}"
     + "@media (min-width:768px){"
     +   ".app{max-width:880px}"
     +   ".wrap{padding:18px 20px 40px}"
@@ -708,11 +709,12 @@
     var box = document.getElementById("hkxDays");
     if (!box) return;
     var html = "", i, d, k;
+    var WD = ["ح", "ن", "ث", "ر", "خ", "ج", "س"];   /* أحد … سبت */
     for (i = 6; i >= 0; i--) {
       d = new Date();
       d.setDate(d.getDate() - i);
       k = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-      html += '<span class="hkx-day' + (ST.byDay[k] ? " on" : "") + '" title="' + k + '"></span>';
+      html += '<span class="hkx-day' + (ST.byDay[k] ? " on" : "") + '" title="' + k + '" aria-label="' + k + '"><i>' + WD[d.getDay()] + '</i></span>';
     }
     box.innerHTML = html;
     var n = 0;
