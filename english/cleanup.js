@@ -256,24 +256,24 @@
 }catch(e){} })();
 
 
-/* v69: سطر المصدر/الترخيص في شاشة الدرس وشاشة القراءة (مش على الكارت) */
+/* v69: سطر المصدر/الترخيص جوه هيدر شاشة الدرس وشاشة القراءة (مش على الكارت) */
 (function(){ try{
   var css=document.createElement('style');
-  css.textContent='#hkSrc{font-size:12px;line-height:1.7;margin:6px 2px 12px;opacity:.72;text-align:start}#hkSrc b{font-weight:600;opacity:.95}';
+  css.textContent='#hkSrc{font-size:12px;line-height:1.6;margin:8px 2px 2px;opacity:.75;text-align:start}#hkSrc b{font-weight:600;opacity:.95}';
   document.head.appendChild(css);
 
-  function nameOf(s){
-    if(!s||!s.source) return '';
-    var src=s.source;
+  function nameOf(st){
+    if(!st||!st.source) return '';
+    var src=st.source;
     if(typeof src==='string') return src;
     return src.name||'';
   }
-  function srcOf(s){
-    if(!s) return '';
-    var n=nameOf(s);
+  function srcOf(st){
+    if(!st) return '';
+    var n=nameOf(st);
     if(n) return /ملك/.test(n)?n:(n+' — ملك عام');
-    if(s.isBook) return 'تأليف حكايات';
-    var id=String(s.id||'');
+    if(st.isBook) return 'تأليف حكايات';
+    var id=String(st.id||'');
     if(/^voa-/.test(id)) return 'VOA Learning English — ملك عام';
     if(/^cl-/.test(id)) return 'Project Gutenberg — ملك عام';
     if(/^hk-/.test(id)) return 'تأليف حكايات';
@@ -283,31 +283,12 @@
     var el=document.getElementById(id);
     return !!(el&&el.className&&(' '+el.className+' ').indexOf(' on ')>-1);
   }
-  function place(anchor,after){
+  function paint(host,st){
+    if(!host) return;
     var el=document.getElementById('hkSrc');
     if(!el){ el=document.createElement('div'); el.id='hkSrc'; }
-    if(anchor && anchor.parentNode){
-      var want=after?anchor.nextSibling:anchor;
-      if(el.parentNode!==anchor.parentNode||el.previousSibling!==(after?anchor:null)||el.nextSibling!==(after?null:anchor)){
-        anchor.parentNode.insertBefore(el,after?anchor.nextSibling:anchor);
-      }
-    }
-    return el;
-  }
-  function fix(){
-    var st=(window.R&&window.R.story)||null;
-    var les=(window.LES&&window.LES.story)||null;
-    var anchor=null,after=false,s=null;
-    if(isOn('s-read')){
-      var read=document.getElementById('s-read');
-      anchor=read.querySelector('.rhead'); after=true; s=st||les;
-    } else if(isOn('s-intro')){
-      var intro=document.getElementById('s-intro');
-      anchor=intro.querySelector('.top'); after=true; s=les||st;
-    }
-    if(!anchor) return;
-    var el=place(anchor,after);
-    var t=srcOf(s);
+    if(el.parentNode!==host) host.appendChild(el);
+    var t=srcOf(st);
     var want=t?('المصدر: '+t):'';
     if(el.getAttribute('data-src')===want) return;
     el.setAttribute('data-src',want);
@@ -317,6 +298,17 @@
       var b=document.createElement('b');
       b.textContent=t;
       el.appendChild(b);
+    }
+  }
+  function fix(){
+    var st=(window.R&&window.R.story)||null;
+    var les=(window.LES&&window.LES.story)||null;
+    if(isOn('s-read')){
+      var read=document.getElementById('s-read');
+      paint(read.querySelector('.rhead'),st||les);
+    } else if(isOn('s-intro')){
+      var intro=document.getElementById('s-intro');
+      paint(intro.querySelector('.top'),les||st);
     }
   }
   document.addEventListener('DOMContentLoaded',fix);
