@@ -241,3 +241,51 @@
   var out=STORIES.filter(function(s,i){ return !s||!s.id||last[s.id]===i; });
   if(out.length!==STORIES.length){ STORIES.length=0; out.forEach(function(s){ STORIES.push(s); }); }
 }catch(e){} })();
+
+
+/* v67: سطر المصدر/الترخيص جوه صفحة القصة */
+(function(){ try{
+  var css=document.createElement('style');
+  css.textContent='#hkSrc{font-size:12px;line-height:1.7;margin:6px 2px 12px;opacity:.72;text-align:start}#hkSrc b{font-weight:600;opacity:.95}';
+  document.head.appendChild(css);
+
+  function srcOf(s){
+    if(!s) return '';
+    if(s.source) return String(s.source);
+    if(s.isBook) return 'تأليف حكايات';
+    var id=String(s.id||'');
+    if(/^voa-/.test(id)) return 'VOA Learning English — ملك عام';
+    if(/^cl-/.test(id)) return 'Project Gutenberg — ملك عام';
+    if(/^hk-/.test(id)) return 'تأليف حكايات';
+    return '';
+  }
+
+  function fix(){
+    var rd=document.getElementById('s-read');
+    if(!rd||!rd.className||(' '+rd.className+' ').indexOf(' on ')<0) return;
+    var st=(window.R&&window.R.story)||null;
+    if(!st) return;
+    var head=rd.querySelector('.rhead');
+    if(!head||!head.parentNode) return;
+    var el=document.getElementById('hkSrc');
+    if(!el){
+      el=document.createElement('div');
+      el.id='hkSrc';
+      head.parentNode.insertBefore(el,head.nextSibling);
+    }
+    var t=srcOf(st);
+    var want=t?('المصدر: '+t):'';
+    if(el.getAttribute('data-src')===want) return;
+    el.setAttribute('data-src',want);
+    el.innerHTML='';
+    if(want){
+      el.appendChild(document.createTextNode('المصدر: '));
+      var b=document.createElement('b');
+      b.textContent=t;
+      el.appendChild(b);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded',fix);
+  setInterval(fix,900);
+}catch(e){} })();
