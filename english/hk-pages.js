@@ -41,7 +41,8 @@
       'body:has(#s-read.hk-paged) #hkpFab{display:none!important}',
       'body:has(#s-read.hk-paged) #s-read.hk-paged{padding-bottom:0!important}',
       '#s-read.hk-paged #hktfBar{flex:0 0 auto;margin:0 12px}',
-      '#s-read.hk-paged .chapnav{display:none}',
+      /* شريط الفصول لازم يفضل ظاهر: التنقل بين الصفحات جوه الفصل بس، والقصة ممكن يكون فيها 3 فصول */
+      '#s-read.hk-paged .chapnav{display:flex!important;flex:0 0 auto}',
       '#s-read.hk-paged .controls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}',
       '#s-read.hk-paged .controls .ctl{flex-wrap:nowrap;flex:0 0 auto}',
       '#s-read.hk-paged .controls button{flex:0 0 auto;white-space:nowrap}',

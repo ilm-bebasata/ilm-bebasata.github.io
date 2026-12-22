@@ -208,8 +208,15 @@
 
   /* ---------- 5) أول قصة ---------- */
   function pickStory() {
+    var hasEx = function (s) {
+      try {
+        var les = (typeof lessonOf === 'function') ? lessonOf(s.id) : null;
+        return !!(les && les.ex && les.ex.length);
+      } catch (e) { return false; }
+    };
     var list = (window.STORIES || []).filter(function (s) {
-      return s && s.level === 'A1' && s.kind !== 'dialogue' && !s.isBook && !s.book && s.chapters && s.chapters.length <= 3;
+      return s && s.level === 'A1' && s.kind !== 'dialogue' && !s.isBook && !s.book &&
+        s.chapters && s.chapters.length <= 3 && hasEx(s);
     });
     list.sort(function (a, b) { return (a.minutes || 9) - (b.minutes || 9); });
     return list[0] || (window.STORIES || [])[0];
