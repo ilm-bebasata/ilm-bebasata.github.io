@@ -28,10 +28,14 @@
     s.textContent = [
       /* القارئ بقى شاشة واحدة مقفولة: مفيش سكرول */
       '#s-read.hk-paged{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-bottom:0}',
-      '#s-read.hk-paged .reader-art{max-height:17vh;overflow:hidden;flex:0 0 auto}',
+      '#s-read.hk-paged .reader-art{display:none}',
       '#s-read.hk-paged #rAudio .audsync,#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
-      '#s-read.hk-paged #rAudio{flex:0 0 auto;margin:0}',
-      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:0!important}',
+      '#s-read.hk-paged #rAudio{display:none}',
+      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
+      '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
+      '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
+      '#s-read.hk-paged .controls{padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;gap:8px}',
+      '#s-read.hk-paged #hktfBar{flex:0 0 auto;margin:0 12px}',
       '#s-read.hk-paged .chapnav{display:none}',
       '#s-read.hk-paged .controls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}',
       '#s-read.hk-paged .controls .ctl{flex-wrap:nowrap;flex:0 0 auto}',
