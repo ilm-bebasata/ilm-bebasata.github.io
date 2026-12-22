@@ -407,12 +407,19 @@
 
   function brand(){
     var ptop=document.querySelector('#s-path .ptop');
-    if(!ptop||document.getElementById('hkBrand')) return;
-    var b=document.createElement('div'); b.id='hkBrand';
-    var img=document.createElement('img'); img.src='hk-icon-32.png'; img.alt='';
-    var sp=document.createElement('span'); sp.textContent='حكايات';
+    var have=document.getElementById('hkBrand');
+    if(have){
+      var sp0=have.querySelector('span');
+      if(sp0 && sp0.textContent!=='حكايات') sp0.textContent='حكايات';
+      return;
+    }
+    if(!ptop) return;
+    var b=document.createElement('div'); b.id='hkBrand'; b.className='hk-keep';
+    var img=document.createElement('img'); img.src='hk-icon-32.png'; img.alt=''; img.className='hk-keep';
+    var sp=document.createElement('span'); sp.className='hk-keep'; sp.setAttribute('dir','rtl'); sp.textContent='حكايات';
     b.appendChild(img); b.appendChild(sp);
     ptop.insertBefore(b,ptop.firstChild);
+    return;
   }
 
   function bumpTouch(){
