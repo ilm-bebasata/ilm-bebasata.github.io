@@ -701,24 +701,3 @@
   }
   setInterval(paint,1200); paint();
 }catch(e){}})();
-
-/* ===== v101: إظهار زرار الحساب وزرار الغرفة =====
-   hkFab (auth.js) و gcFab (groupchat.js) كانوا display:none على اللايف،
-   فالمستخدم مش شايف طريق للحساب ولا للغرفة. بنظهرهم لو موجودين ومخفيين. */
-;(function(){try{
-  function show(){
-    var ids=['hkFab','gcFab'], i;
-    for(i=0;i<ids.length;i++){
-      var b=document.getElementById(ids[i]);
-      if(!b) continue;
-      var s=window.getComputedStyle(b);
-      if(s.display==='none'){
-        b.style.setProperty('display','flex','important');
-        b.style.setProperty('visibility','visible','important');
-        b.style.setProperty('opacity','1','important');
-      }
-    }
-  }
-  setInterval(show,900); show();
-  document.addEventListener('DOMContentLoaded',show);
-}catch(e){}})();
