@@ -1662,6 +1662,9 @@ body.hk-en .aboutp{text-align:left}
 <script src="art.js?v=11"></script>
 <script src="stories-b2.js?v=12"></script>
 <script src="street.js?v=1"></script>
+<script src="book-a1.js?v=1"></script>
+<script src="book-a2.js?v=1"></script>
+<script src="book-b1.js?v=1"></script>
 <script src="app.v5.js"></script>
 <script src="progress.js?v=11"></script>
 <script src="lesson.js?v=11"></script>
@@ -1962,6 +1965,10 @@ body.hk-en .aboutp{text-align:left}
       var have4={}; STORIES.forEach(function(s){have4[s.id]=1;});
       STORIES_A1_CORE.forEach(function(s){ if(!have4[s.id]) STORIES.push(s); });
     }
+    [typeof BOOKS_A1!=='undefined'?BOOKS_A1:[],typeof BOOKS_A2!=='undefined'?BOOKS_A2:[],typeof BOOKS_B1!=='undefined'?BOOKS_B1:[]].forEach(function(list){
+      var haveB={}; STORIES.forEach(function(s){haveB[s.id]=1;});
+      list.forEach(function(s){ s.isBook=1; s.book=1; if(!haveB[s.id]) STORIES.push(s); });
+    });
     if(typeof GRAMMAR==='undefined') return;
     STORIES.forEach(function(s){
       var g=GRAMMAR[s.id]; if(!g) return;
