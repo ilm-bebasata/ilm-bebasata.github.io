@@ -595,6 +595,15 @@
         }
       }
     }
+    var ql=document.querySelector('.quietlinks');
+    if(ql&&!ql.querySelector('.hk-priv')){
+      var pa=document.createElement('a');
+      pa.className='ql-about hk-priv';
+      pa.href='https://ilm-bebasata.github.io/privacy/';
+      pa.target='_blank'; pa.rel='noopener';
+      pa.textContent='\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629';
+      ql.appendChild(pa);
+    }
     var mine=document.getElementById('s-mine');
     var onMine=mine&&(' '+mine.className+' ').indexOf(' on ')>-1;
     if(onMine) document.documentElement.classList.add('hk-nowords');
