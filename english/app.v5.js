@@ -233,6 +233,31 @@ function toastMsg(msg){
     try{ if(typeof renderPath==='function') renderPath(); }catch(e){}
   },900);
 })();
+/* خط المسار: بيمشي على مراكز العُقد نفسها (سواء متزحلقة أو على عمود واحد) */
+function drawPathLink(box){
+  if(!box) return;
+  box.classList.remove('has-plink');
+  var old=box.querySelector('.plink'); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var nodes=[].slice.call(box.querySelectorAll('.pnode'));
+  if(nodes.length<2) return;
+  var br=box.getBoundingClientRect();
+  if(!br.width||!br.height) return;
+  var pts=nodes.map(function(n){
+    var r=n.getBoundingClientRect();
+    return [Math.round(r.left-br.left+r.width/2), Math.round(r.top-br.top+r.height/2)];
+  });
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('class','plink');
+  svg.setAttribute('viewBox','0 0 '+Math.round(br.width)+' '+Math.round(br.height));
+  svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+  svg.setAttribute('aria-hidden','true');
+  var pl=document.createElementNS(NS,'polyline');
+  pl.setAttribute('points', pts.map(function(p){ return p[0]+','+p[1]; }).join(' '));
+  svg.appendChild(pl);
+  box.insertBefore(svg, box.firstChild);
+  box.classList.add('has-plink');
+}
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
@@ -268,6 +293,8 @@ function renderPath(){
     html+='<button class="'+cls+'" onclick="pathTapStep('+i+')">'+inner+'<span class="pn-lab">'+s.label+'</span></button>';
   });
   box.innerHTML=html;
+  requestAnimationFrame(function(){ drawPathLink(box); });
+  setTimeout(function(){ drawPathLink(box); },350);
   var fm=document.getElementById("foxMsg");
   if(fm){
     var nw=Object.keys(st.gloss||{}).length, nm=Number(st.minutes)||5;

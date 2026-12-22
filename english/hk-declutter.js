@@ -93,6 +93,17 @@
       more.onclick = openSheet;
       ptop.appendChild(more);
     }
+    if (!q('#hkUnitLabel', ptop)) {
+      var lab = mk('span', null, 'hkUnitLabel');
+      lab.setAttribute('aria-hidden', 'true');
+      ptop.insertBefore(lab, q('#hkMore', ptop));
+    }
+    var src = document.getElementById('pUnit');
+    var dst = q('#hkUnitLabel', ptop);
+    if (src && dst) {
+      var t = src.textContent.replace(/\s+/g, ' ').trim();
+      if (dst.textContent !== t) { dst.textContent = t; }
+    }
     buildSheet();
     var list = q('#hkDeclList');
     if (!list) { return; }

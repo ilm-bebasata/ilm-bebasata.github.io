@@ -59,7 +59,7 @@ function startExercises(items,phase){
 function exBar(){
   var n=LES.ex.length, i=LES.qi;
   return '<div class="exbar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>'+
-         '<div class="exmeta"><span>'+(i+1)+' / '+n+'</span><span>✓ '+LES.correct+'</span></div>';
+         '<div class="exmeta"><span><bdi dir="ltr">'+(i+1)+' / '+n+'</bdi></span><span>✓ '+LES.correct+'</span></div>';
 }
 function renderExercise(){
   if(LES.qi>=LES.ex.length){ finishExercises(); return; }
