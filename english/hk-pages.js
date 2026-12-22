@@ -165,14 +165,16 @@
     if (nx) { nx.disabled = P.cur >= n - 1; }
 
     /* مؤشر جنب عنوان الفصل */
+    /* مؤشر الصفحات في شريط التنقّل بس (#hkPageCnt). كان فيه بادج تاني جنب عنوان الفصل
+       وbidi.js بيحوّله لـbdi فيضيع، وكل إعادة رسم كانت بتضيف واحد جديد = "1 / 21 / 21 / 2".
+       مفيش داعي لمؤشرين. */
     var chap = el('rChap');
     if (chap) {
-      var badges = chap.querySelectorAll('.hk-pgcount');
-      /* لو فيه أكتر من واحد (من نسخة قديمة أو إعادة رسم) نشيل الزيادة */
-      for (var bi = 1; bi < badges.length; bi++) { badges[bi].parentNode.removeChild(badges[bi]); }
-      var badge = badges[0];
-      if (!badge) { badge = document.createElement('span'); badge.className = 'hk-pgcount'; chap.appendChild(badge); }
-      badge.textContent = n > 1 ? (P.cur + 1) + ' / ' + n : '';
+      var stale = chap.querySelectorAll('.hk-pgcount, bdi.hkb');
+      for (var bi = 0; bi < stale.length; bi++) {
+        var t = (stale[bi].textContent || '').trim();
+        if (/^[0-9]+\s*\/\s*[0-9]+$/.test(t)) { stale[bi].parentNode.removeChild(stale[bi]); }
+      }
     }
 
     /* زرار «الفصل اللي بعده» يبان بس في آخر صفحة */
