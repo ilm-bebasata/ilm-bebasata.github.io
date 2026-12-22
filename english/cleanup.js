@@ -673,3 +673,15 @@
     }
   },true);
 }catch(e){}})();
+
+/* ===== v98: تباين أشرطة التقدم =====
+   .hkd-dots i (شُرط هدف اليوم) و.rbar (شريط تقدم القارئ) كانوا #2B3B43/#223C45
+   على خلفية #17292F = تباين 1.29:1 (المطلوب 3:1 للعناصر غير النصية).
+   بقوا #4E7A88 = 3.19:1 . الشُرط الممتلية (on/some/off) زي ما هي. */
+;(function(){try{
+  if(document.getElementById('hk-fix-bars')) return;
+  var st=document.createElement('style'); st.id='hk-fix-bars';
+  st.textContent='.hkd-dots i:not(.on):not(.some):not(.off){background:#4E7A88!important}'+
+                 '.rbar{background:#4E7A88!important}';
+  (document.head||document.documentElement).appendChild(st);
+}catch(e){}})();
