@@ -120,8 +120,8 @@
       '<p class="sub">' + T('قصص على مستواك، صوت بيمشي مع الكلمة، واضغط أي كلمة تعرف معناها.', 'Stories at your level, audio that follows the words, and tap any word to see what it means.') + '</p>' +
       '<button class="obbtn" id="obGo">' + T('ابدأ', 'Start') + '</button>' +
       '<button class="obbtn ghost" id="obHave">' + T('عندي حساب', 'I have an account') + '</button>',
-      7, 0);
-    document.getElementById('obGo').onclick = step2;
+      3, 0);
+    document.getElementById('obGo').onclick = step4b;
     document.getElementById('obHave').onclick = function () {
       try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
     };
@@ -183,18 +183,19 @@
 
   function step4b() {
     ask(T('مستواك إيه؟', "What's your level?"),
-        T('سؤال 2 من 3 — لو مش متأكد خد A1، ونطلعك بعد أول قصة.', "Question 2 of 3 - if you're not sure pick A1, we'll move you up after the first story."),
-        LEVELS.map(function (l) { return '<button data-lv="' + l[0] + '"><b>' + l[0] + '</b> <small>' + T(l[1], l[2]) + '</small></button>'; }).join(''),
-        function (b) { ST.level = b.getAttribute('data-lv'); },
-        step4c, 4);
+        T('سؤال 1 من 2 — مش امتحان، تقدر تغيّره بعدين.', 'Question 1 of 2 - not a test, you can change it later.'),
+        LEVELS.map(function (l) { return '<button data-lv="' + l[0] + '"><b>' + l[0] + '</b> <small>' + T(l[1], l[2]) + '</small></button>'; }).join('') +
+        '<button data-lv="A1" data-unsure="1"><b>؟</b> <small>' + T('مش عارف — ابدأ من الأول', "Not sure - start from the beginning") + '</small></button>',
+        function (b) { ST.level = b.getAttribute('data-lv'); ST.unsure = b.getAttribute('data-unsure') === '1'; },
+        step4c, 1);
   }
 
   function step4c() {
     ask(T('هدفك اليومي؟', 'Your daily goal?'),
-        T('سؤال 3 من 3 — تقدر تغيّره في أي وقت.', 'Question 3 of 3 - you can change it any time.'),
+        T('سؤال 2 من 2 — تقدر تغيّره في أي وقت.', 'Question 2 of 2 - you can change it any time.'),
         MINS.map(function (m) { return '<button data-mins="' + m + '"><b>' + m + ' ' + T('دقيقة', 'min') + '</b> <small>' + T('في اليوم', 'a day') + '</small></button>'; }).join(''),
         function (b) { ST.mins = Number(b.getAttribute('data-mins')) || 20; },
-        step5, 5);
+        step5, 2);
   }
 
   /* ---------- 5) أول قصة ---------- */
