@@ -511,3 +511,29 @@
   setInterval(soon,700);
   soon();
 }catch(e){} })();
+
+
+/* v87: 360px header density, intro bottom padding, azkar chip bidi */
+(function(){ try{
+  var css=document.createElement('style');
+  css.textContent=[
+    '#introBody{padding-bottom:100px!important}',
+    '@media (max-width:430px){',
+    ' .ptop{gap:5px!important;padding:8px 8px 4px!important;flex-wrap:nowrap!important}',
+    ' #hkBrand{font-size:13px!important;gap:5px!important}',
+    ' #hkBrand img{width:22px!important;height:22px!important}',
+    ' .ptop .pchip{padding:4px 7px!important;font-size:12px!important;gap:3px!important}',
+    ' .ptop .pchip b{font-size:12px!important}',
+    '}'
+  ].join('\n');
+  document.head.appendChild(css);
+  function fixAzkar(){
+    var els=document.querySelectorAll('.pchip,button');
+    for(var i=0;i<els.length;i++){
+      var t=(els[i].textContent||'').trim();
+      if(/^(Azkar|أذكار)/.test(t)){ els[i].style.direction='rtl'; els[i].style.unicodeBidi='isolate'; }
+    }
+  }
+  document.addEventListener('DOMContentLoaded',fixAzkar);
+  setInterval(fixAzkar,900);
+}catch(e){} })();
