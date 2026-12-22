@@ -612,3 +612,14 @@
   document.addEventListener('DOMContentLoaded',fixAll);
   setInterval(fixAll,900);
 }catch(e){} })();
+
+/* ===== v96: زر «الترجمة» في القارئ =====
+   #rText .sent .ar كان فيه display:block بمحدد (id) أقوى من .showar،
+   فالعربي كان ظاهر دايمًا وزر «الترجمة» مبيعملش أي حاجة.
+   القاعدة دي بترجّع التحكم للزرار: مخفي، ويظهر لما تتضغط «الترجمة». */
+;(function(){try{
+  if(document.getElementById('hk-fix-tr')) return;
+  var st=document.createElement('style'); st.id='hk-fix-tr';
+  st.textContent='#rText .sent .ar{display:none!important}#rText.showar .sent .ar{display:block!important}';
+  (document.head||document.documentElement).appendChild(st);
+}catch(e){}})();
