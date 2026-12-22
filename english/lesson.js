@@ -156,7 +156,7 @@ function finishExercises(){
   var onbOn = false;
   try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
   if(LES.phase==="ex"){
-    if(!onbOn){ try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){} }
+    /* الـXP يتسجل في المسار بصمت — مفيش بوب-أب على شاشات الدرس */
     go("s-read"); startStory(LES.story.id); return;
   }
   /* كويز النهاية: النتيجة نفسها فيها الأرقام، مفيش داعي لبوپ-أب فوقها */
