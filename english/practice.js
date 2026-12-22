@@ -194,6 +194,24 @@
     document.body.appendChild(bg);
     document.body.appendChild(sheet);
     document.body.appendChild(fab);
+    /* نسخة ثابتة جوه المسار: المسار طويل والزرار العايم كان بيقعد فوق آخر كارت */
+    (function mountPathButton(){
+      function put(){
+        try{
+          var wrap=document.querySelector('#s-path .pathwrap');
+          if(!wrap || document.getElementById('hkpPathBtn')) return;
+          var b=document.createElement('button');
+          b.type='button'; b.id='hkpPathBtn'; b.className='hkp-pathbtn';
+          b.innerHTML='<span class="hkp-ic">✎</span><span>تدريب: اختبار كلمات ومراجعة</span>';
+          b.addEventListener('click', open);
+          var mascot=wrap.querySelector('.mascotrow');
+          if(mascot) wrap.insertBefore(b, mascot); else wrap.appendChild(b);
+        }catch(e){}
+      }
+      put();
+      setTimeout(put, 1200);
+      setTimeout(put, 3000);
+    })();
 
     sheet.querySelector("#hkpX").addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
