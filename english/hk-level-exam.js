@@ -758,7 +758,7 @@
     h += '<div class="hkex-big ' + (r.pass ? 'hkex-ok' : 'hkex-no') + '"><span dir="ltr">' + r.score + ' / ' + r.total + '</span></div>';
     h += '<p class="hkex-sub" style="margin:0">' + (r.pass
       ? (isUnit ? ('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.')
-        : ('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح.') : 'ده آخر مستوى في التطبيق.')))
+        : ('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح بالكامل.') : 'ده آخر مستوى في التطبيق.')))
       : ('محتاج ' + (isUnit ? CP_PASS : LV_PASS) + ' عشان تعدّي. جرب تاني على طول، مفيش انتظار.')) + '</p>';
     h += '</div>';
     if (!r.pass) {
@@ -830,18 +830,21 @@
       /* Level exam */
       h += '<div class="row"><div class="tx">';
       h += '<b>اختبار ' + lv + '</b>';
-      h += '<span>' + (lp ? ('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20') : ('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx) : ''))) + '</span>';
+      h += '<span>' + (lp ? ('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20') : ('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx + ' كله') : ''))) + '</span>';
       h += '</div>';
       h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo">' + (lp ? 'أعد' : 'ابدأ') + '</button>';
       h += '</div>';
       /* كارت المستوى اللي بعده (بيتعرض بس لو مفيش كارت من إيجنت القفل) */
-      if (nx) {
-        var nStories = levelStories(nx), first = nStories[0];
+      if (nx && !document.getElementById('hklNextCard')) {
+        var nStories = levelStories(nx), first = nStories[0], second = nStories[1];
         h += '<div class="hkex-next">';
         h += '<div class="k">الجاي بعد ' + lv + '</div>';
         h += '<div class="t">' + nx + ' · ' + (LNAME[nx] || '') + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#8FA6B0" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>';
-        if (first) { h += '<div class="l">أول درس: ' + esc(first.titleAr || first.title) + '</div>'; }
-        h += '<div class="l" style="margin-top:4px">تفتح لما تخلص ' + lv + '</div>';
+        if (first) {
+          var two = (first.titleAr || first.title) + (second ? (' · ' + (second.titleAr || second.title)) : '');
+          h += '<div class="l">أول قصتين: ' + esc(two) + '</div>';
+        }
+        h += '<div class="l" style="margin-top:4px">الباقي بيفتح لما تخلص ' + lv + '</div>';
         h += '<div class="hkex-chips">';
         for (i = ORDER.indexOf(nx); i < ORDER.length; i++) {
           h += '<span class="' + (ORDER[i] === nx ? 'on' : '') + '">' + ORDER[i] + '</span>';

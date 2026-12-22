@@ -1,73 +1,120 @@
 /* ============================================================================
-   حكايات · hk-levels-lock.js · v1
-   قاعدة فتح/قفل المستويات — ملف مستقل، مفيش أي تعديل على index.html ولا على
-   أي ملف تاني في التطبيق.
+   حكايات · hk-levels-lock.js · v4
+   قاعدة فتح/قفل المستويات — مصدر واحد للحالة، والحارس بيشتغل في المسار
+   والمكتبة والقارئ (مش بصري بس).
 
-   اللي بيعمله:
-   1) المسار بيوري مستوى المستخدم بس + كارت واحد مقفول للمستوى اللي بعده.
-   2) المستوى اللي بعده: كارت واحد فيه اسم المستوى وتحته أول درس — الاتنين مقفولين.
-   3) أي مستوى أعلى من كده مخفي تمامًا.
-   4) المستويات الأقل: مش في المسار. سطر نصي صغير فوق «راجع مستوى أقدم» بيفتح
-      شيت فيهم كلهم مفتوحين بالكامل.
-   5) شاشة اختيار المستوى: مستواه + اللي قبله + اللي بعده بس.
+   القاعدة (طلب محمد):
+   1) كل المستويات الأقل من مستوى المستخدم: مفتوحة بالكامل.
+   2) المستوى اللي بعده بس: أول قصتين مفتوحين، والباقي مقفول.
+   3) كل المستويات الأعلى من كده: مقفولة.
 
-   بيقرا: hk_level_v1 (أو hk_last_level) — و HKLevel.get() لو موجود.
-   بيكتب: مفيش. الحالة كلها متحسبة من مستوى المستخدم.
+   الحارس:
+   - openStory / openLevel بيتلفّوا وبيتحققوا من الحالة لحظة الفتح (مفيش
+     فلاج متخزن على الكارت، فمفيش طريقة تفتح قصة مقفولة بعدين).
+   - ضغطة على كارت مقفول بتتقفل في مرحلة capture قبل أي onclick، فمفيش
+     onclick ولا أي listener تاني بيوصلها.
+   - شاشة القارئ (s-intro / s-read) بتتقفل لو القصة اللي فيها مش مسموحة،
+     حتى لو الفتح حصل من الكونسول أو من رابط/كود برّه.
+   - الحالة بتتحسب من HKLevel.get() (hk_level_v1) مش من libLevel ولا من DOM.
+
+   بيقرا: hk_level_v1 · HKLevel.get() · STORIES
+   بيكتب: مفيش (القفل بيحسب الحالة، مش بيحفظها)
    ES5 · بدون مكتبات · بدون شبكة.
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.HKLevelsLock && window.HKLevelsLock.v >= 1) { return; }
+  if (window.HKLevelsLock && window.HKLevelsLock.v >= 4) { return; }
 
   var ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var NAME = {
     A1: 'مبتدئ', A2: 'ما قبل المتوسط', B1: 'متوسط',
     B2: 'فوق المتوسط', C1: 'متقدم', C2: 'إتقان'
   };
+  var NAME_EN = {
+    A1: 'Beginner', A2: 'Pre-intermediate', B1: 'Intermediate',
+    B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery'
+  };
   var K_LVL = 'hk_level_v1', K_LAST = 'hk_last_level';
+  var TEASER = 2;              /* أول كام قصة في المستوى اللي بعده */
 
-  /* نصوص الواجهة — بتتبع لغة التطبيق hk_lang_v1 زي باقي الملفات */
+  /* ---------------- النصوص ---------------- */
   var STR = {
     ar: {
       oldLink: 'راجع مستوى أقدم',
-      oldLinkN: 'راجع مستويات أقدم ({a})',
       sheetTitle: 'مستويات أقدم',
       sheetSub: 'كلها مفتوحة. اختار اللي تحب تراجعه.',
-      sheetMeta: '{a} قصة · مفتوح بالكامل',
+      sheetMeta: '{a} · مفتوح بالكامل',
       nextKicker: 'الجاي بعد {a}',
-      lesson: 'أول درس:',
-      nextFoot: 'تفتح لما تخلص {a}',
+      lessons: 'متاحين دلوقتي:',
+      nextFoot: 'الباقي ({a}) بيفتح لما تخلص {b}',
+      seeLib: 'شوف مكتبة {a}',
       lockToast: 'المستوى ده لسه مقفول — كمّل {a} الأول',
+      storyLockToast: 'القصة دي في مستوى لسه مقفول — كمّل {a} الأول',
       chipOwn: 'مستواك',
       chipLock: 'مقفول',
+      chipTeaser: 'أول قصتين',
       noteTitle: 'المستوى ده لسه مقفول',
-      noteBody: 'بتشوف أول درس في {a} بس. افتحه لما تخلص {b}.'
+      noteBody: 'بيفتح لما تخلص {b}.',
+      noteTitleTeaser: 'أول قصتين في {a}',
+      noteBodyTeaser: 'الباقي ({b}) بيفتح لما تخلص {c}.',
+      backOwn: 'رجّعني لمستواي',
+      lockedStory: 'مقفول',
+      noStories: 'لسه بيتجهز',
+      testLink: 'مش عارف مستواك؟ اعمل اختبار تحديد المستوى'
     },
     en: {
       oldLink: 'Review an older level',
-      oldLinkN: 'Review older levels ({a})',
       sheetTitle: 'Older levels',
       sheetSub: 'All of them are open. Pick one to review.',
-      sheetMeta: '{a} stories · fully open',
+      sheetMeta: '{a} · fully open',
       nextKicker: 'Next after {a}',
-      lesson: 'First lesson:',
-      nextFoot: 'Unlocks when you finish {a}',
+      lessons: 'Open now:',
+      nextFoot: 'The rest ({a}) open when you finish {b}',
+      seeLib: 'See the {a} library',
       lockToast: 'This level is still locked — finish {a} first',
+      storyLockToast: 'This story is in a locked level — finish {a} first',
       chipOwn: 'Your level',
       chipLock: 'Locked',
+      chipTeaser: 'First 2 open',
       noteTitle: 'This level is still locked',
-      noteBody: 'You can see the first lesson in {a} only. It opens when you finish {b}.'
+      noteBody: 'It opens when you finish {b}.',
+      noteTitleTeaser: 'The first two stories in {a}',
+      noteBodyTeaser: 'The other {b} open when you finish {c}.',
+      backOwn: 'Back to my level',
+      lockedStory: 'Locked',
+      noStories: 'Coming soon',
+      testLink: 'Not sure of your level? Take the placement test'
     }
   };
+
   function isEn() {
     try { if (String(localStorage.getItem('hk_lang_v1') || '').toLowerCase().indexOf('en') === 0) { return true; } } catch (e) {}
     try { if (document.body && document.body.classList.contains('hk-en')) { return true; } } catch (e2) {}
     return false;
   }
-  function t(k, a, b) {
+  function t(k, a, b, c) {
     var m = isEn() ? STR.en : STR.ar, s = m[k] || STR.ar[k] || '';
-    return s.replace('{a}', a == null ? '' : String(a)).replace('{b}', b == null ? '' : String(b));
+    return s.replace('{a}', a == null ? '' : String(a))
+            .replace('{b}', b == null ? '' : String(b))
+            .replace('{c}', c == null ? '' : String(c));
   }
+
+  /* عدّ عربي واحد لكل عدد قصص: 0 · 1 · 2 · 3–10 · 11+ */
+  function arStories(n) {
+    n = Math.round(Number(n) || 0);
+    if (n === 1) { return 'قصة واحدة'; }
+    if (n === 2) { return 'قصتين'; }
+    if (n >= 3 && n <= 10) { return n + ' قصص'; }
+    return n + ' قصة';
+  }
+  function enStories(n) {
+    n = Math.round(Number(n) || 0);
+    return n + (n === 1 ? ' story' : ' stories');
+  }
+  /* الدالة الوحيدة اللي كل الملفات بتستخدمها لعدد القصص */
+  function storyCount(n) { return isEn() ? enStories(n) : arStories(n); }
+  window.hkStoryCount = storyCount;
+
   var ID_CSS = 'hklk-css', ID_SHEET = 'hklOldSheet', ID_BG = 'hklOldBg';
   var ID_LINK = 'hklOldLink', ID_NEXT = 'hklNextCard', ID_NOTE = 'hklLibNote';
 
@@ -103,15 +150,16 @@
     } catch (e2) {}
   }
 
-  /* ---------------- مستوى المستخدم ---------------- */
-  function userLevel() {
+  /* ---------------- المستوى ---------------- */
+  /* المستوى اللي المستخدم اختاره/وصله فعلاً - null يعني لسه مفيش مستوى */
+  function chosenLevel() {
     var c = null;
     try { if (window.HKLevel && typeof window.HKLevel.get === 'function') { c = norm(window.HKLevel.get()); } } catch (e) {}
     if (!c) { c = norm(ls(K_LVL)); }
     if (!c) { c = norm(ls(K_LAST)); }
-    if (!c) { c = norm(window.libLevel); }
-    return c || 'A1';
+    return c || null;
   }
+  function userLevel() { return chosenLevel() || 'A1'; }
   function nextLevel() {
     var i = idx(userLevel());
     return (i >= 0 && i < ORDER.length - 1) ? ORDER[i + 1] : null;
@@ -125,12 +173,14 @@
   function stateOf(code) {
     var c = norm(code);
     if (!c) { return 'unknown'; }
+    if (!chosenLevel()) { return 'own'; }   /* لسه مختارش مستوى: كل الكروت مفتوحة للاختيار */
     var u = idx(userLevel()), i = idx(c);
     if (i < u) { return 'lower'; }
     if (i === u) { return 'own'; }
     if (i === u + 1) { return 'next'; }
     return 'above';
   }
+
   /* قصص المستوى الحقيقية بس — الحوارات في تاب «محادثات» والكتب ليها عدّاد لوحده */
   function storiesOf(code) {
     var all = window.STORIES || [], out = [], i, s;
@@ -147,58 +197,89 @@
     for (i = 0; i < all.length; i++) { if (all[i] && all[i].id === id) { return all[i]; } }
     return null;
   }
+  /* أسماء المسموح في المستوى: null = كله مسموح · [] = مفيش حاجة */
+  function allowedIds(code) {
+    var st = stateOf(code);
+    if (st === 'lower' || st === 'own') { return null; }
+    if (st === 'above') { return []; }
+    var list = storiesOf(code), out = [], i;
+    for (i = 0; i < list.length && i < TEASER; i++) { out.push(list[i].id); }
+    return out;
+  }
+  function storyAllowed(id) {
+    var s = storyById(id);
+    if (!s) { return true; }                     /* قصة مش معروفة: التطبيق بيتصرف */
+    var code = norm(s.level);
+    if (!code) { return true; }
+    var allow = allowedIds(code);
+    return allow === null || allow.indexOf(s.id) >= 0;
+  }
+  function levelOpen(code) { return stateOf(code) !== 'above'; }
+  function teaserCount(code) {
+    var allow = allowedIds(code);
+    return allow === null ? storiesOf(code).length : allow.length;
+  }
 
   /* ---------------- ستايل ---------------- */
   var CSS = [
-    /* سطر «راجع مستوى أقدم» — نص صغير في أول الشاشة */
-    '#hklOldLink{display:block;width:100%;margin:0 0 10px;padding:6px 2px;background:none;border:0;',
+    '#hklOldLink{display:block;width:100%;margin:0 0 10px;padding:8px 2px;min-height:44px;background:none;border:0;',
     'text-align:right;font-family:inherit;font-size:12.5px;font-weight:700;color:#9BB0BA;',
     'cursor:pointer;-webkit-tap-highlight-color:transparent}',
     '#hklOldLink:active{color:#EAF3F8}',
     '#hklOldLink .hkl-ico{display:inline-block;vertical-align:-2px;margin-left:5px}',
 
-    /* كارت المستوى الجاي — آخر المسار */
-    '#hklNextCard{margin:18px 0 4px;padding:14px 15px 13px;border-radius:16px;background:#202F36;',
+    /* كارت المستوى الجاي */
+    '#hklNextCard{margin:18px 0 4px;padding:14px 15px 12px;border-radius:16px;background:#202F36;',
     'border:1px solid #37464F;text-align:right;direction:rtl;position:relative;overflow:hidden}',
     '#hklNextCard .hkl-nc-kicker{font-size:11.5px;font-weight:800;color:#9BB0BA;letter-spacing:.2px}',
-    '#hklNextCard .hkl-nc-row{display:flex;align-items:center;gap:7px;margin-top:5px}',
+    '#hklNextCard .hkl-nc-row{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}',
     '#hklNextCard .hkl-nc-lv{font-size:16px;font-weight:900;color:#F1F7FB}',
-    '#hklNextCard .hkl-nc-lock{display:inline-flex;align-items:center;justify-content:center;',
-    'width:22px;height:22px;border-radius:7px;background:#2A3B43;color:#8FA3AD;flex:0 0 auto}',
-    '#hklNextCard .hkl-nc-lock svg{width:13px;height:13px;display:block}',
-    '#hklNextCard .hkl-nc-lesson svg{width:12px;height:12px;display:block}',
-    '#hklNextCard .hkl-nc-lesson{margin-top:9px;padding:9px 11px;border-radius:11px;background:#1B2A31;',
-    'border:1px dashed #37464F;font-size:13px;font-weight:700;color:#7E8C93;line-height:1.45;',
-    'display:flex;align-items:center;gap:8px}',
-    '#hklNextCard .hkl-nc-lesson b{font-weight:800;color:#8FA3AD}',
-    '#hklNextCard .hkl-nc-lesson>span{flex:1;min-width:0}',
-    '#hklNextCard .hkl-nc-lesson .hkl-mini{width:12px;height:12px;flex:0 0 auto;color:#6E7F88;display:block}',
-    '#hklNextCard .hkl-nc-foot{margin-top:10px;padding-top:9px;border-top:1px solid #2A3B43;',
-    'font-size:11.5px;font-weight:700;color:#8FA3AD;border-radius:0}',
-    '#hklNextCard .hkl-nc-ladder{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}',
-    '#hklNextCard .hkl-lad{display:inline-flex;align-items:center;justify-content:center;min-width:34px;',
-    'height:24px;padding:0 7px;border-radius:8px;font-size:10.5px;font-weight:900;letter-spacing:.2px;',
-    'background:transparent;border:1px solid #37464F;color:#6E7F88}',
-    '#hklNextCard .hkl-lad.on{border:0;color:#0B1A10}',
-    '#hklNextCard:active{background:#1F2D34}',
+    '#hklNextCard .hkl-nc-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;',
+    'font-size:10.5px;font-weight:900;background:rgba(147,211,51,.16);color:#BFF08A;border:1px solid rgba(147,211,51,.38)}',
+    '#hklNextCard .hkl-nc-chip svg{width:10px;height:10px;display:block}',
+    '#hklNextCard .hkl-nc-lab{margin-top:11px;font-size:11.5px;font-weight:800;color:#9BB0BA}',
+    '#hklNextCard .hkl-nc-lessons{display:flex;flex-direction:column;gap:8px;margin-top:7px}',
+    '#hklNextCard .hkl-nc-lesson{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;',
+    'padding:8px 11px;border-radius:12px;background:#1B2A31;border:1px solid #37464F;text-align:right;',
+    'font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+    '#hklNextCard .hkl-nc-lesson:active{background:#26373F}',
+    '#hklNextCard .hkl-nc-n{width:22px;height:22px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;',
+    'background:rgba(147,211,51,.16);color:#BFF08A;font-size:11px;font-weight:900}',
+    '#hklNextCard .hkl-nc-lt{flex:1;min-width:0;font-size:13px;font-weight:800;color:#EAF3F8;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}',
+    '#hklNextCard .hkl-nc-go{font-size:16px;color:#8FA3AD;flex:0 0 auto}',
+    '#hklNextCard .hkl-nc-foot{margin-top:11px;padding-top:9px;border-top:1px solid #2A3B43;',
+    'font-size:11.5px;font-weight:700;color:#8FA3AD}',
+    '#hklNextCard .hkl-nc-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;',
+    'min-height:44px;margin-top:9px;padding:0 12px;border-radius:12px;background:#243540;border:1px solid #37464F;',
+    'color:#BFF08A;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}',
+    '#hklNextCard .hkl-nc-more:active{background:#2A3D48}',
 
-    /* شيبس على كارت المستوى في شاشة الاختيار — جوّه سطر اسم المستوى */
+    /* شيبس على كارت المستوى */
     '.hkl-chip{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;',
     'margin-right:8px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;line-height:1.6}',
-    /* إصلاح تمرير أفقي موجود قبل الملف ده: hk-declutter.css:283 بتخلي كل نقطة 44px */
     '#s-levels .hkd-dots i{min-width:14px!important;min-height:6px!important}',
     '.hkl-chip svg{width:10px;height:10px;display:block}',
     '.hkl-chip-cur{background:rgba(147,211,51,.16);color:#BFF08A;border:1px solid rgba(147,211,51,.38)}',
     '.hkl-chip-lock{background:rgba(143,163,173,.14);color:#9BB0BA;border:1px solid rgba(143,163,173,.30)}',
-    '.lvl.hkl-locked-lv .badge{filter:grayscale(1);opacity:.55}',
-    '.lvl.hkl-locked-lv h3,.lvl.hkl-locked-lv p,.lvl.hkl-locked-lv .lvlmeta{color:#8FA3AD!important}',
+    '.hkl-chip-part{background:rgba(147,211,51,.10);color:#A9D98B;border:1px solid rgba(147,211,51,.26)}',
+
+    /* كارت المستوى المقفول */
+    '.lvl.hkl-locked-lv{cursor:default}',
+    '.lvl.hkl-locked-lv .badge{filter:grayscale(1);opacity:.5}',
+    '.lvl.hkl-locked-lv h3{color:#8FA3AD!important}',
+    '.lvl.hkl-locked-lv p,.lvl.hkl-locked-lv .lvlmeta{color:#7E8C93!important}',
     '.lvl.hkl-locked-lv .bar i{background:#4A5C66!important}',
     '.lvl.hkl-locked-lv .arrow{color:#6B7B84}',
+    '.lvl.hkl-locked-lv .hkl-lv-lock{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:7px;',
+    'display:grid;place-items:center;background:#2A3B43;color:#8FA3AD}',
+    '.lvl.hkl-locked-lv .hkl-lv-lock svg{width:12px;height:12px;display:block}',
     '.lvl.hkl-cur-lv{border-color:rgba(147,211,51,.5)!important;box-shadow:0 0 0 1px rgba(147,211,51,.25) inset!important}',
 
-    /* سطر «مستويات أقدم» في شاشة الاختيار */
-    '#hklLvOld{display:block;width:100%;margin:2px 0 14px;padding:10px 2px;background:none;border:0;',
-    'text-align:right;font-family:inherit;font-size:12.5px;font-weight:700;color:#9BB0BA;cursor:pointer}',
+    '#hklTestLink{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;',
+    'margin:2px 0 6px;padding:8px 12px;background:none;border:0;border-radius:12px;',
+    'font-family:inherit;font-size:12.5px;font-weight:800;color:#9BB0BA;cursor:pointer}',
+    '#hklTestLink:active{color:#EAF3F8}',
 
     /* الشيت */
     '#hklOldBg{position:fixed;inset:0;background:rgba(4,10,13,.62);opacity:0;pointer-events:none;',
@@ -210,7 +291,7 @@
     'transform:translateY(102%);transition:transform .22s cubic-bezier(.22,.7,.3,1);',
     'font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}',
     '#hklOldSheet.on{transform:translateY(0)}',
-    '#hklOldSheet .hkl-sh-t{font-size:17px;font-weight:900;color:#F1F7FB;padding-left:38px}',
+    '#hklOldSheet .hkl-sh-t{font-size:17px;font-weight:900;color:#F1F7FB;padding-left:52px}',
     '#hklOldSheet .hkl-sh-s{font-size:12.5px;font-weight:700;color:#9BB0BA;margin-top:4px;line-height:1.5}',
     '#hklOldSheet .hkl-sh-x{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:12px;',
     'border:1px solid #37464F;background:#1B2A31;color:#EAF3F8;font-size:17px;font-weight:800;',
@@ -228,18 +309,20 @@
     '#hklOldSheet .hkl-sh-go{font-size:18px;color:#8FA3AD;flex:0 0 auto}',
     'html.hklk-lock,html.hklk-lock body{overflow:hidden}',
 
-    /* المكتبة لما تكون على مستوى مقفول (حماية) */
-    '#hklLibNote{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#1B2A31;',
+    /* المكتبة: نوت + قصص مقفولة */
+    '#hklLibNote{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#1B2A31;',
     'border:1px solid #37464F;direction:rtl;text-align:right}',
     '#hklLibNote b{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:900;color:#EAF3F8}',
     '#hklLibNote b svg{width:13px;height:13px;flex:0 0 auto}',
     '#hklLibNote span{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#9BB0BA;line-height:1.5}',
+    '#hklLibNote .hkl-note-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;',
+    'margin-top:10px;padding:0 12px;border-radius:12px;background:#243540;border:1px solid #37464F;',
+    'color:#BFF08A;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}',
     '#libList.hkl-teaser>*:not(.story):not(#hklLibNote){display:none!important}',
-    '#libList.hkl-teaser .story~.story{display:none!important}',
-    '.story.hkl-locked{cursor:default;filter:saturate(.35);opacity:.72}',
-    '.story.hkl-locked .cover:after{content:"";position:absolute;inset:0;background:rgba(11,22,26,.45)}',
-    '.story.hkl-locked .hkl-story-lock{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;',
-    'align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:rgba(11,22,26,.82);',
+    '.story.hkl-locked{position:relative;cursor:default;filter:saturate(.3);opacity:.7}',
+    '.story.hkl-locked .cover:after{content:"";position:absolute;inset:0;background:rgba(11,22,26,.5)}',
+    '.story.hkl-locked .hkl-story-lock{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;',
+    'align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgba(11,22,26,.86);',
     'color:#C7D4DA;font-size:10.5px;font-weight:900}',
     '.story.hkl-locked .hkl-story-lock svg{width:10px;height:10px;display:block}'
   ].join('');
@@ -252,29 +335,35 @@
     (document.head || document.documentElement).appendChild(s);
   }
 
-  var LV_BG = {
-    A1: 'linear-gradient(140deg,#37b6ff,#1f7ae0)',
-    A2: 'linear-gradient(140deg,#5ddc8a,#1f9d63)',
-    B1: 'linear-gradient(140deg,#ffa34d,#f4701f)',
-    B2: 'linear-gradient(140deg,#b18cff,#7a5cf0)',
-    C1: 'linear-gradient(140deg,#ff9db1,#e0506e)',
-    C2: 'linear-gradient(140deg,#ffd166,#e0a020)'
-  };
-
   var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/>' +
     '<path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23z"/>' +
+    '<path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 1 20 23z"/></svg>';
   var BACK_SVG = '<svg class="hkl-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" ' +
     'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/></svg>';
+
+  function levelName(c) { return isEn() ? (NAME_EN[c] || c) : (NAME[c] || c); }
+  function storyTitle(s) {
+    if (!s) { return t('noStories'); }
+    var ar = !isEn() && s.titleAr;
+    return ar ? s.titleAr : s.title;
+  }
 
   /* ---------------- المسار ---------------- */
   function paintPath() {
     var wrap = q('#s-path .pathwrap');
     if (!wrap) { return; }
+    var card0 = document.getElementById(ID_NEXT);
+    if (!chosenLevel()) {
+      if (card0 && card0.parentNode) { card0.parentNode.removeChild(card0); }
+      return;
+    }
     var u = userLevel(), nx = nextLevel(), lows = lowerLevels();
 
-    /* المستوى اتغيّر (من شاشة تغيير المستوى) والعقد لسه على القديم: نعيد رسم المسار */
+    /* المستوى اتغيّر والعقد لسه على القديم: نعيد رسم المسار */
     if (norm(window.libLevel) !== u && !paintPath._re) {
       paintPath._re = 1;
       try { if (typeof window.renderPath === 'function') { window.renderPath(); } } catch (e) {}
@@ -282,7 +371,7 @@
       return;
     }
 
-    /* سطر «راجع مستوى أقدم» في أول الشاشة */
+    /* سطر «راجع مستوى أقدم» */
     var link = document.getElementById(ID_LINK);
     if (!lows.length) {
       if (link && link.parentNode) { link.parentNode.removeChild(link); }
@@ -292,85 +381,138 @@
       link.innerHTML = BACK_SVG + esc(t('oldLink'));
       link.setAttribute('aria-haspopup', 'dialog');
       link.onclick = openOldSheet;
-      var first = wrap.firstChild;
-      if (first) { wrap.insertBefore(link, first); } else { wrap.appendChild(link); }
+      if (wrap.firstChild) { wrap.insertBefore(link, wrap.firstChild); } else { wrap.appendChild(link); }
     } else if (link.parentNode !== wrap) {
       wrap.insertBefore(link, wrap.firstChild);
     }
 
-    /* كارت المستوى الجاي */
     var card = document.getElementById(ID_NEXT);
     if (!nx) {
       if (card && card.parentNode) { card.parentNode.removeChild(card); }
       return;
     }
-    var firstStory = storiesOf(nx)[0];
-    var lesson = firstStory ? firstStory.title : 'لسه بيتجهز';
-    /* سلم المستويات: من الجاي لحد C2، أول واحد مضيء بلون مستواه */
-    var ladder = '', i;
-    for (i = idx(nx); i < ORDER.length; i++) {
-      var c = ORDER[i];
-      if (i === idx(nx)) {
-        ladder += '<span class="hkl-lad on" style="background:' + LV_BG[c] + '">' + esc(c) + '</span>';
-      } else {
-        ladder += '<span class="hkl-lad">' + esc(c) + '</span>';
-      }
-    }
+
+    var list = storiesOf(nx), open = list.slice(0, TEASER), rest = list.length - open.length;
+    var sig = [u, nx, open.map(function (s) { return s.id; }).join(','), list.length, isEn() ? 'en' : 'ar'].join('|');
+    if (card && card.getAttribute('data-hkl-sig') === sig) { return; }
+
     var html = '<div class="hkl-nc-kicker">' + esc(t('nextKicker', u)) + '</div>' +
-      '<div class="hkl-nc-row"><span class="hkl-nc-lv">' + esc(nx) + ' · ' + esc(NAME[nx] || '') + '</span>' +
-      '<span class="hkl-nc-lock">' + LOCK_SVG + '</span></div>' +
-      '<div class="hkl-nc-lesson"><span class="hkl-mini">' + LOCK_SVG + '</span>' +
-      '<span><b>' + esc(t('lesson')) + '</b> <span dir="ltr" style="unicode-bidi:isolate">' + esc(lesson) + '</span></span></div>' +
-      '<div class="hkl-nc-foot">' + esc(t('nextFoot', u)) + '</div>' +
-      '<div class="hkl-nc-ladder">' + ladder + '</div>';
-    if (!card) {
-      card = mk('div', null, ID_NEXT);
+      '<div class="hkl-nc-row"><span class="hkl-nc-lv">' + esc(nx) + ' · ' + esc(levelName(nx)) + '</span>' +
+      '<span class="hkl-nc-chip">' + OPEN_SVG + esc(t('chipTeaser')) + '</span></div>';
+
+    if (open.length) {
+      html += '<div class="hkl-nc-lab">' + esc(t('lessons')) + '</div><div class="hkl-nc-lessons">';
+      for (var i = 0; i < open.length; i++) {
+        html += '<button class="hkl-nc-lesson" type="button" data-sid="' + esc(open[i].id) + '">' +
+          '<span class="hkl-nc-n">' + (i + 1) + '</span>' +
+          '<span class="hkl-nc-lt">' + esc(storyTitle(open[i])) + '</span>' +
+          '<span class="hkl-nc-go">›</span></button>';
+      }
+      html += '</div>';
     }
+    if (rest > 0) {
+      html += '<div class="hkl-nc-foot">' + esc(t('nextFoot', storyCount(rest), u)) + '</div>';
+    }
+    html += '<button class="hkl-nc-more" type="button" data-lv="' + esc(nx) + '">' +
+      esc(t('seeLib', nx)) + ' ›</button>';
+
+    if (!card) { card = mk('div', null, ID_NEXT); }
     card.innerHTML = html;
-    card.setAttribute('aria-label', nx + ' — ' + t('chipLock'));
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    if (!card.__hklkTap) {
-      card.__hklkTap = 1;
-      card.onclick = function () { say(t('lockToast', userLevel())); };
-      card.onkeydown = function (e) {
-        if (e && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          say(t('lockToast', userLevel()));
-        }
+    card.setAttribute('data-hkl-sig', sig);
+    card.setAttribute('aria-label', nx + ' — ' + t('chipTeaser'));
+    card.removeAttribute('role');
+    card.removeAttribute('tabindex');
+    card.onclick = null;
+
+    var btns = qa('button', card);
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].onclick = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        var sid = this.getAttribute('data-sid');
+        if (sid) { openStoryGuarded(sid); return; }
+        var lv = this.getAttribute('data-lv');
+        if (lv) { previewLevel(lv); }
       };
     }
+
     var mascot = q('#s-path .mascotrow');
     if (mascot && mascot.parentNode === wrap) { wrap.insertBefore(card, mascot); }
     else if (card.parentNode !== wrap) { wrap.appendChild(card); }
-    else if (!card.parentNode) { wrap.appendChild(card); }
   }
 
   /* ---------------- شاشة اختيار المستوى ---------------- */
+  function codeOfLevelCard(card) {
+    var b = card.querySelector('.badge');
+    return norm(b ? b.textContent : '');
+  }
   function paintLevels() {
     var list = document.getElementById('levelsList');
     if (!list) { return; }
-    var u = userLevel(), nx = nextLevel(), lows = lowerLevels();
+    if (!chosenLevel()) {
+      qa('.lvl', list).forEach(function (c) {
+        c.classList.remove('hkl-locked-lv', 'hkl-cur-lv');
+        c.removeAttribute('aria-disabled');
+        var ch = c.querySelector('.hkl-chip');
+        if (ch && ch.parentNode) { ch.parentNode.removeChild(ch); }
+        var lk = c.querySelector('.hkl-lv-lock');
+        if (lk && lk.parentNode) { lk.parentNode.removeChild(lk); }
+        if (c.getAttribute('data-hkl-onclick') !== null) {
+          c.setAttribute('onclick', c.getAttribute('data-hkl-onclick'));
+          c.removeAttribute('data-hkl-onclick');
+        }
+        c.removeAttribute('data-hkl-state');
+      });
+      return;
+    }
+    var u = userLevel();
     var cards = qa('.lvl', list), i;
     for (i = 0; i < cards.length; i++) {
-      var card = cards[i];
-      var badge = card.querySelector('.badge');
-      var code = norm(badge ? badge.textContent : '');
+      var card = cards[i], code = codeOfLevelCard(card);
       if (!code) { continue; }
       var st = stateOf(code);
-      /* المكتبة بتعرض كل المستويات للتصفح — القفل بقى في المسار بس. */
-      card.classList.remove('hkl-locked-lv');
-      if (card.getAttribute('data-hkl-lock') === '1') {
-        card.removeAttribute('data-hkl-lock');
-        card.removeAttribute('aria-disabled');
-        if (card.getAttribute('data-hkl-onclick')) {
-          card.setAttribute('onclick', card.getAttribute('data-hkl-onclick'));
-          card.removeAttribute('data-hkl-onclick');
-        }
+      var want = st + '|' + (isEn() ? 'en' : 'ar');
+      if (card.getAttribute('data-hkl-state') === want) { continue; }
+      card.setAttribute('data-hkl-state', want);
+
+      /* إعادة الضبط */
+      card.classList.remove('hkl-locked-lv', 'hkl-cur-lv');
+      card.removeAttribute('aria-disabled');
+      var old = card.querySelector('.hkl-lv-lock');
+      if (old && old.parentNode) { old.parentNode.removeChild(old); }
+      if (card.getAttribute('data-hkl-onclick') !== null) {
+        card.setAttribute('onclick', card.getAttribute('data-hkl-onclick'));
+        card.removeAttribute('data-hkl-onclick');
       }
       var chip = card.querySelector('.hkl-chip');
       var h3 = card.querySelector('h3');
-      if (st === 'own') {
+
+      if (st === 'above') {
+        /* مقفول: شكل مقفول + تعطيل الضغط */
+        card.classList.add('hkl-locked-lv');
+        card.setAttribute('aria-disabled', 'true');
+        var oc = card.getAttribute('onclick');
+        if (oc !== null) {
+          card.setAttribute('data-hkl-onclick', oc);
+          card.removeAttribute('onclick');
+        }
+        var badge = mk('span', 'hkl-lv-lock');
+        badge.innerHTML = LOCK_SVG;
+        badge.setAttribute('aria-hidden', 'true');
+        card.appendChild(badge);
+        if (!chip) {
+          chip = mk('span', 'hkl-chip hkl-chip-lock');
+          if (h3) { h3.appendChild(chip); } else { card.appendChild(chip); }
+        }
+        chip.className = 'hkl-chip hkl-chip-lock';
+        chip.innerHTML = LOCK_SVG + esc(t('chipLock'));
+      } else if (st === 'next') {
+        if (!chip) {
+          chip = mk('span', 'hkl-chip hkl-chip-part');
+          if (h3) { h3.appendChild(chip); } else { card.appendChild(chip); }
+        }
+        chip.className = 'hkl-chip hkl-chip-part';
+        chip.innerHTML = esc(t('chipTeaser'));
+      } else if (st === 'own') {
         card.classList.add('hkl-cur-lv');
         if (!chip) {
           chip = mk('span', 'hkl-chip hkl-chip-cur');
@@ -379,25 +521,29 @@
         chip.className = 'hkl-chip hkl-chip-cur';
         chip.innerHTML = esc(t('chipOwn'));
       } else {
-        card.classList.remove('hkl-locked-lv', 'hkl-cur-lv');
         if (chip && chip.parentNode) { chip.parentNode.removeChild(chip); }
       }
     }
+    paintTestLink(list);
+  }
 
-    /* سطر «مستويات أقدم» لما يكون فيه مستوى أقدم من اللي ظاهر */
-    var old = document.getElementById('hklLvOld');
-    var needOld = false;
-    if (!needOld) {
-      if (old && old.parentNode) { old.parentNode.removeChild(old); }
+  /* طريق شرعي لتغيير المستوى بعد أول اختيار: اختبار تحديد المستوى */
+  function paintTestLink(list) {
+    var btn = document.getElementById('hklTestLink');
+    if (typeof window.HKLevelTest === 'undefined' || !window.HKLevelTest || typeof window.HKLevelTest.open !== 'function') {
+      if (btn && btn.parentNode) { btn.parentNode.removeChild(btn); }
       return;
     }
-    if (!old) {
-      old = mk('button', null, 'hklLvOld');
-      old.type = 'button';
-      old.innerHTML = BACK_SVG + esc(t('oldLinkN', lows.length - 1));
-      old.onclick = openOldSheet;
-      if (list.parentNode) { list.parentNode.insertBefore(old, list.nextSibling); }
+    if (!btn) {
+      btn = mk('button', null, 'hklTestLink');
+      btn.type = 'button';
+      btn.onclick = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        try { window.HKLevelTest.open(); } catch (err) {}
+      };
+      if (list.parentNode) { list.parentNode.insertBefore(btn, list.nextSibling); }
     }
+    if (btn.textContent !== t('testLink')) { btn.textContent = t('testLink'); }
   }
 
   /* ---------------- شيت المستويات الأقدم ---------------- */
@@ -417,7 +563,7 @@
   function renderSheet() {
     var sh = document.getElementById(ID_SHEET);
     if (!sh) { return; }
-    var lows = lowerLevels(), u = userLevel();
+    var lows = lowerLevels();
     var html = '<button class="hkl-sh-x" type="button" aria-label="إغلاق">✕</button>' +
       '<div class="hkl-sh-t">' + esc(t('sheetTitle')) + '</div>' +
       '<div class="hkl-sh-s">' + esc(t('sheetSub')) + '</div>' +
@@ -426,8 +572,8 @@
       var c = lows[i], n = storiesOf(c).length;
       html += '<button class="hkl-sh-row" type="button" data-lv="' + esc(c) + '">' +
         '<span class="hkl-sh-b">' + esc(c) + '</span>' +
-        '<span class="hkl-sh-n"><b>' + esc(NAME[c] || c) + '</b>' +
-        '<span>' + esc(t('sheetMeta', n)) + '</span></span>' +
+        '<span class="hkl-sh-n"><b>' + esc(levelName(c)) + '</b>' +
+        '<span>' + esc(t('sheetMeta', storyCount(n))) + '</span></span>' +
         '<span class="hkl-sh-go">›</span></button>';
     }
     html += '</div>';
@@ -439,7 +585,7 @@
       rows[j].onclick = function () {
         var code = norm(this.getAttribute('data-lv'));
         closeOldSheet();
-        if (code && typeof window.openLevel === 'function') { window.openLevel(code); }
+        if (code) { previewLevel(code); }
       };
     }
   }
@@ -458,74 +604,114 @@
     document.documentElement.classList.remove('hklk-lock');
   }
 
-  /* ---------------- حماية المكتبة ---------------- */
+  /* ---------------- المكتبة ---------------- */
+  function idOfStoryCard(card) {
+    var m = /openStory\('([^']+)'\)/.exec(card.getAttribute('onclick') || '');
+    if (m) { return m[1]; }
+    return card.getAttribute('data-hkl-sid');
+  }
   function paintLib() {
     var list = document.getElementById('libList');
     if (!list) { return; }
     var code = norm(window.libLevel) || userLevel();
     var st = stateOf(code);
+    var allow = allowedIds(code);
+    var cards = qa('.story', list), i, locked = 0;
 
+    for (i = 0; i < cards.length; i++) {
+      var card = cards[i], id = idOfStoryCard(card);
+      if (!id) { continue; }
+      if (!card.getAttribute('data-hkl-sid')) { card.setAttribute('data-hkl-sid', id); }
+      var isLocked = !(allow === null || allow.indexOf(id) >= 0);
+      if (isLocked) {
+        locked++;
+        if (!card.classList.contains('hkl-locked')) {
+          card.classList.add('hkl-locked');
+          card.setAttribute('aria-disabled', 'true');
+          var oc = card.getAttribute('onclick');
+          if (oc !== null) {
+            card.setAttribute('data-hkl-onclick', oc);
+            card.removeAttribute('onclick');
+          }
+          if (!card.querySelector('.hkl-story-lock')) {
+            var tag = mk('span', 'hkl-story-lock');
+            tag.innerHTML = LOCK_SVG + esc(t('lockedStory'));
+            card.appendChild(tag);
+          }
+        }
+      } else if (card.classList.contains('hkl-locked')) {
+        card.classList.remove('hkl-locked');
+        card.removeAttribute('aria-disabled');
+        var l = card.querySelector('.hkl-story-lock');
+        if (l && l.parentNode) { l.parentNode.removeChild(l); }
+        if (card.getAttribute('data-hkl-onclick') !== null) {
+          card.setAttribute('onclick', card.getAttribute('data-hkl-onclick'));
+          card.removeAttribute('data-hkl-onclick');
+        }
+      }
+    }
+
+    /* النوت */
     var note = document.getElementById(ID_NOTE);
-    if (st !== 'next') {
+    var sig = [code, st, locked, isEn() ? 'en' : 'ar'].join('|');
+    if (note && note.getAttribute('data-hkl-sig') === sig) { return; }
+
+    if (st === 'next') {
+      list.classList.add('hkl-teaser');
+      var rest = storiesOf(code).length - TEASER;
+      if (rest < 0) { rest = 0; }
+      if (!note) { note = mk('div', null, ID_NOTE); }
+      if (note.parentNode !== list) { list.insertBefore(note, list.firstChild); }
+      note.innerHTML = '<b>' + OPEN_SVG + esc(t('noteTitleTeaser', code)) + '</b>' +
+        '<span>' + esc(t('noteBodyTeaser', code, storyCount(rest), userLevel())) + '</span>';
+      note.setAttribute('data-hkl-sig', sig);
+    } else if (st === 'above') {
+      list.classList.add('hkl-teaser');
+      if (!note) { note = mk('div', null, ID_NOTE); }
+      if (note.parentNode !== list) { list.insertBefore(note, list.firstChild); }
+      note.innerHTML = '<b>' + LOCK_SVG + esc(t('noteTitle')) + '</b>' +
+        '<span>' + esc(t('noteBody', code, userLevel())) + '</span>' +
+        '<button class="hkl-note-btn" type="button" id="hklNoteBack">' + esc(t('backOwn')) + '</button>';
+      note.setAttribute('data-hkl-sig', sig);
+      var back = document.getElementById('hklNoteBack');
+      if (back) { back.onclick = function (e) { if (e) { e.stopPropagation(); } previewLevel(userLevel()); }; }
+    } else {
       list.classList.remove('hkl-teaser');
       if (note && note.parentNode) { note.parentNode.removeChild(note); }
-      qa('.story.hkl-locked', list).forEach(function (c) {
-        c.classList.remove('hkl-locked');
-        c.removeAttribute('aria-disabled');
-        var l = c.querySelector('.hkl-story-lock');
-        if (l && l.parentNode) { l.parentNode.removeChild(l); }
-        if (c.getAttribute('data-hkl-onclick')) {
-          c.setAttribute('onclick', c.getAttribute('data-hkl-onclick'));
-          c.removeAttribute('data-hkl-onclick');
-        }
-      });
-      return;
-    }
-
-    /* المكتبة مفتوحة للتصفح: مفيش قفل على القصص */
-    list.classList.remove('hkl-teaser');
-    if (note && note.parentNode) { note.parentNode.removeChild(note); }
-    qa('.story.hkl-locked', list).forEach(function (c) {
-      c.classList.remove('hkl-locked');
-      c.removeAttribute('aria-disabled');
-      var l = c.querySelector('.hkl-story-lock');
-      if (l && l.parentNode) { l.parentNode.removeChild(l); }
-      if (c.getAttribute('data-hkl-onclick')) {
-        c.setAttribute('onclick', c.getAttribute('data-hkl-onclick'));
-        c.removeAttribute('data-hkl-onclick');
-      }
-    });
-    if (true) { return; }
-    list.classList.add('hkl-teaser');
-    if (!note) {
-      note = mk('div', null, ID_NOTE);
-      list.insertBefore(note, list.firstChild);
-    } else if (note.parentNode !== list) {
-      list.insertBefore(note, list.firstChild);
-    }
-    note.innerHTML = '<b>' + LOCK_SVG + esc(t('noteTitle')) + '</b>' +
-      '<span>' + esc(t('noteBody', code, userLevel())) + '</span>';
-
-    var first = q('.story', list);
-    if (first && first.getAttribute('data-hkl-onclick') === null) {
-      var oc = first.getAttribute('onclick');
-      if (oc) { first.setAttribute('data-hkl-onclick', oc); }
-      first.removeAttribute('onclick');
-      first.classList.add('hkl-locked');
-      first.setAttribute('aria-disabled', 'true');
-      if (!first.querySelector('.hkl-story-lock')) {
-        var tag = mk('span', 'hkl-story-lock');
-        tag.innerHTML = LOCK_SVG + esc(t('chipLock'));
-        first.appendChild(tag);
-      }
     }
   }
 
-  /* ---------------- حراسة الفتح ---------------- */
+  /* ---------------- الحراسة ---------------- */
+  function openStoryGuarded(id) {
+    if (!storyAllowed(id)) {
+      say(t('storyLockToast', userLevel()));
+      return false;
+    }
+    if (typeof window.openStory === 'function') { window.openStory(id); return true; }
+    return false;
+  }
+  /* معاينة مستوى: بتفتح مكتبته من غير ما تغيّر مستوى المستخدم */
+  function previewLevel(code) {
+    var c = norm(code);
+    if (!c) { return false; }
+    if (!levelOpen(c)) {
+      say(t('lockToast', userLevel()));
+      return false;
+    }
+    try { window.libLevel = c; } catch (e) {}
+    try { if (typeof window.renderLib === 'function') { window.renderLib(); } } catch (e2) {}
+    try { if (typeof window.go === 'function') { window.go('s-lib'); } } catch (e3) {}
+    return true;
+  }
+
   function wrapOpenStory() {
     if (typeof window.openStory !== 'function' || window.openStory.__hklk) { return; }
     var orig = window.openStory;
     var w = function (id) {
+      if (!storyAllowed(id)) {
+        say(t('storyLockToast', userLevel()));
+        return;
+      }
       return orig.apply(this, arguments);
     };
     w.__hklk = 1;
@@ -535,6 +721,10 @@
     if (typeof window.openLevel !== 'function' || window.openLevel.__hklk) { return; }
     var orig = window.openLevel;
     var w = function (code) {
+      if (!levelOpen(code)) {
+        say(t('lockToast', userLevel()));
+        return;
+      }
       return orig.apply(this, arguments);
     };
     w.__hklk = 1;
@@ -575,6 +765,56 @@
     window.renderLib = w;
   }
 
+  /* ضغطة على كارت مقفول: بتتقفل قبل أي onclick أو أي listener تاني */
+  function onCaptureClick(e) {
+    var tgt = e.target;
+    if (!tgt || !tgt.closest) { return; }
+
+    var card = tgt.closest('#levelsList .card.lvl');
+    if (card && chosenLevel()) {
+      var code = codeOfLevelCard(card);
+      if (code) {
+        /* الضغط على كارت مستوى بيفتح مكتبته (مراجعة/معاينة) ومش بيغيّر
+           مستوى المستخدم - المستوى بيطلع باختبار المستوى بس. */
+        e.preventDefault();
+        if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
+        if (!levelOpen(code)) { say(t('lockToast', userLevel())); return; }
+        previewLevel(code);
+        return;
+      }
+    }
+
+    var story = tgt.closest('#libList .story');
+    if (story) {
+      var sid = idOfStoryCard(story);
+      if (sid && !storyAllowed(sid)) {
+        e.preventDefault();
+        if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
+        say(t('storyLockToast', userLevel()));
+        return;
+      }
+    }
+  }
+
+  /* القارئ: أي قصة مش مسموحة بتتقفل الشاشة بتاعتها */
+  function enforceReader() {
+    var sRead = document.getElementById('s-read'), sIntro = document.getElementById('s-intro');
+    var onRead = sRead && sRead.classList.contains('on');
+    var onIntro = sIntro && sIntro.classList.contains('on');
+    if (!onRead && !onIntro) { return; }
+    var st = null;
+    try { st = (window.R && window.R.story) || (window.LES && window.LES.story); } catch (e) {}
+    if (!st || !st.id || !st.level) { return; }
+    if (storyAllowed(st.id)) { return; }
+    try { if (typeof window.stopPlay === 'function') { window.stopPlay(); } } catch (e2) {}
+    say(t('storyLockToast', userLevel()));
+    try {
+      window.libLevel = userLevel();
+      if (typeof window.renderLib === 'function') { window.renderLib(); }
+      if (typeof window.go === 'function') { window.go('s-lib'); } else { return; }
+    } catch (e3) {}
+  }
+
   /* ---------------- تشغيل ---------------- */
   function tick() {
     injectCSS();
@@ -583,14 +823,20 @@
     wrapPath();
     wrapLevels();
     wrapLib();
-    try { if (document.getElementById('s-path') && document.getElementById('s-path').classList.contains('on')) { paintPath(); } } catch (e) {}
-    try { if (document.getElementById('s-levels') && document.getElementById('s-levels').classList.contains('on')) { paintLevels(); } } catch (e) {}
-    try { if (document.getElementById('s-lib') && document.getElementById('s-lib').classList.contains('on')) { paintLib(); } } catch (e) {}
+    try { enforceReader(); } catch (e) {}
+    try { if (document.getElementById('s-path') && document.getElementById('s-path').classList.contains('on')) { paintPath(); } } catch (e2) {}
+    try { if (document.getElementById('s-levels') && document.getElementById('s-levels').classList.contains('on')) { paintLevels(); } } catch (e3) {}
+    try { if (document.getElementById('s-lib') && document.getElementById('s-lib').classList.contains('on')) { paintLib(); } } catch (e4) {}
   }
 
+  document.addEventListener('click', onCaptureClick, true);
   document.addEventListener('keydown', function (e) {
     if (e && e.key === 'Escape') { closeOldSheet(); }
   }, false);
+  try {
+    window.addEventListener('hk:level', function () { try { tick(); } catch (e) {} }, false);
+    window.addEventListener('hk:level-change', function () { try { tick(); } catch (e) {} }, false);
+  } catch (e5) {}
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', tick);
@@ -600,11 +846,18 @@
   setInterval(function () { try { tick(); } catch (e) {} }, 900);
 
   window.HKLevelsLock = {
-    v: 1,
+    v: 4,
     userLevel: userLevel,
     nextLevel: nextLevel,
     lowerLevels: lowerLevels,
     stateOf: stateOf,
+    storyAllowed: storyAllowed,
+    levelOpen: levelOpen,
+    allowedIds: allowedIds,
+    storiesOf: storiesOf,
+    previewLevel: previewLevel,
+    storyCount: storyCount,
     refresh: tick
   };
+  window.hkLevelLockRefresh = tick;
 })();

@@ -444,6 +444,16 @@
     return out;
   }
 
+  /* عدّ عربي واحد لكل عدد قصص (بيجي من hk-levels-lock.js لو موجود) */
+  function storyCount(n) {
+    if (typeof window.hkStoryCount === "function") return window.hkStoryCount(n);
+    n = Math.round(Number(n) || 0);
+    if (n === 1) return "قصة واحدة";
+    if (n === 2) return "قصتين";
+    if (n >= 3 && n <= 10) return n + " قصص";
+    return n + " قصة";
+  }
+
   /* ---------- شريط المستوى ---------- */
   function paintBar(bar, code) {
     if (bar.getAttribute("data-lvl") !== code) {
@@ -460,7 +470,7 @@
       f = storyFile(stories[j].id);
       perFile[f] = (perFile[f] || 0) + 1;
     }
-    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + nSt + " قصة";
+    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + storyCount(nSt);
     bar.querySelector("p").textContent = "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إن قصص المستوى متخزنة على جهازك ويحمّل اللي ناقص.";
     var sz = bar.querySelector("[data-s]");
     sz.textContent = "≈ " + kb(est);
@@ -478,7 +488,8 @@
       var n = doneStories(), full = known >= files.length && n >= nSt;
       pill.className = "hkx-pill" + (full ? " hkx-ok" : "");
       if (!known) { pill.textContent = "بيفحص…"; return; }
-      pill.textContent = (full ? "✓ متخزن " : "متخزن ") + n + "/" + nSt + " قصة";
+      pill.textContent = full ? ("✓ متخزن " + storyCount(nSt))
+        : ("متخزن " + n + " من " + storyCount(nSt));
       act.textContent = full ? "متخزن ✓" : "حمّل المستوى";
       act.className = "hkx-act" + (full ? " hkx-ghost" : "");
     }

@@ -62,6 +62,8 @@
   };
 
   function count(n, kind) {
+    /* عدد القصص من الدالة الوحيدة في hk-levels-lock.js */
+    if (kind === "story" && typeof window.hkStoryCount === "function") return window.hkStoryCount(n);
     var f = FORMS[kind] || FORMS.story;
     if (n === 1) return f[0];
     if (n === 2) return f[1];
