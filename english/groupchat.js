@@ -140,6 +140,16 @@
     return s;
   }
   function uidOf(s) { return (s && (s.user_id || jwt(s.access_token).sub)) || null; }
+  function ageOf() {
+    try {
+      var s = sess(); if (!s || !s.access_token) return null;
+      var p = jwt(s.access_token) || {};
+      var m = p.user_metadata || {};
+      if (m.age == null) return null;
+      var a = parseInt(m.age, 10);
+      return isNaN(a) ? null : a;
+    } catch (e) { return null; }
+  }
 
   function refresh() {
     var s = sess();
@@ -556,7 +566,7 @@
     if (U.cta) U.cta.hidden = true;
     if (U.compose) U.compose.hidden = true;
     try { setMode(""); } catch (e) {}
-    U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641\u0629 \u0644\u0644\u0645\u0633\u062c\u0644\u064a\u0646 \u0628\u0633</b>' +
+    U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641\u0629 \u0628\u062a\u0641\u062a\u062d \u0628\u0639\u062f \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644</b>' +
       '<span>\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0634\u0627\u0646 \u062a\u0642\u0631\u0627 \u0648\u062a\u0643\u062a\u0628 \u0641\u064a \u063a\u0631\u0641\u0629 \u0645\u0633\u062a\u0648\u0627\u0643. \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0643\u0631\u0648\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0645\u064a\u0633 \u0634\u063a\u0627\u0644\u0629 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628 \u0639\u0627\u062f\u064a.</span>' +
       '<button type="button" class="hk-keep" data-act="signin">\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644</button>' +
       '<button type="button" class="hk-keep" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628</button></div>';
@@ -570,9 +580,30 @@
     }
   }
 
+  function gateAge() {
+    S.open = true;
+    S.level = detectLevel();
+    U.wrap.classList.remove("gc-hide");
+    document.documentElement.classList.add("gc-lock");
+    paintHead();
+    paintCompose();
+    if (U.cta) U.cta.hidden = true;
+    if (U.compose) U.compose.hidden = true;
+    try { setMode(""); } catch (e) {}
+    U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641 \u0645\u062a\u0627\u062d\u0629 \u0645\u0646 13 \u0633\u0646\u0629</b>' +
+      '<span>\u063a\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u0648\u064a\u0627\u062a \u0641\u064a\u0647\u0627 \u0645\u062d\u0627\u062f\u062b\u0629 \u0645\u0639 \u0645\u062a\u0639\u0644\u0645\u064a\u0646 \u062a\u0627\u0646\u064a\u064a\u0646\u060c \u0639\u0634\u0627\u0646 \u0643\u062f\u0647 \u0645\u062a\u0627\u062d\u0629 \u0645\u0646 13 \u0633\u0646\u0629 \u0623\u0648 \u0623\u0643\u062a\u0631. \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0643\u0631\u0648\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0645\u064a\u0633 \u0634\u063a\u0627\u0644\u0629 \u0639\u0627\u062f\u064a.</span>' +
+      '<button type="button" class="hk-keep" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u063a\u0631\u0641\u0629</button></div>';
+    var bs = U.list.querySelectorAll("[data-act]"), i;
+    for (i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () { close(); };
+    }
+  }
+
   function open() {
     build();
     if (!sess()) { gate(); return; }
+    var _age = ageOf();
+    if (_age === null || _age < 13) { gateAge(); return; }
     S.level = detectLevel();
     S.nick = nick();
     S.uid = uidOf(sess());
