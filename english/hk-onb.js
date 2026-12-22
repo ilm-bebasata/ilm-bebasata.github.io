@@ -248,12 +248,16 @@
     }
     /* القارئ بيتقفل بأكتر من طريقة (زرار الرجوع بيغيّر الكلاس مش بينده go) — نراقب الحالة نفسها */
     var rd = document.getElementById('s-read');
+    var check = function () {
+      if (!rd || ST.step !== 5) { return; }
+      if (rd.classList.contains('on')) { ST.readerSeen = true; return; }
+      /* بس لو القارئ كان مفتوح فعلاً — مش في اللحظة اللي بينزل فيها */
+      if (ST.readerSeen) { abandon(); }
+    };
     if (rd && window.MutationObserver) {
-      var mo = new MutationObserver(function () {
-        if (ST.step === 5 && !rd.classList.contains('on')) { abandon(); }
-      });
-      mo.observe(rd, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(check).observe(rd, { attributes: true, attributeFilter: ['class'] });
     }
+    setInterval(check, 800);
     /* قفل التطبيق من الـrecents أو تبديل التطبيق */
     var onHide = function () { if (ST.step === 5) { abandon(); } };
     window.addEventListener('pagehide', onHide);

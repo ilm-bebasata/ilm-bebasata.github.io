@@ -15,7 +15,7 @@
   width:100%; margin:14px 0 8px; padding:14px;
   border:0; border-radius:16px; cursor:pointer;
   background:var(--hkp-green,#58CC02); color:var(--hkp-green-ink,#0B1A10);
-  font:inherit; font-weight:900; font-size:14.5px; line-height:1.2;
+  font:inherit; font-weight:900; font-size:16px; line-height:1.2;
   font-family:"Nunito","Cairo",system-ui,sans-serif;
 }
 .hkp-pathbtn:active{transform:translateY(1px)}
@@ -27,7 +27,7 @@ body:has(#s-path.on) .hkp-fab{display:none!important}
   display:inline-flex; align-items:center; gap:7px;
   background:var(--hkp-green,#58CC02); color:var(--hkp-green-ink,#0B1A10);
   border:0; border-radius:999px; padding:11px 15px;
-  font:inherit; font-weight:900; font-size:14px; line-height:1;
+  font:inherit; font-weight:900; font-size:16px; line-height:1;
   box-shadow:0 6px 18px rgba(0,0,0,.45); cursor:pointer;
   font-family:"Nunito","Cairo",system-ui,sans-serif;
 }

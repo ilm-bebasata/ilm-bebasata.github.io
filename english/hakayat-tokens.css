@@ -47,7 +47,7 @@
   --ds-ar:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
   --ds-lat:"Nunito","Cairo",system-ui,sans-serif;
 
-  --ds-fs-xs:12px;   /* meta, chips, captions          */
+  --ds-fs-xs:14px;   /* meta, chips, captions          */
   --ds-fs-sm:14px;   /* secondary body, labels         */
   --ds-fs-md:16px;   /* default body                   */
   --ds-fs-lg:18px;   /* answer options, Arabic gloss   */
@@ -262,7 +262,7 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 }
 .ubtxt b{color:var(--ds-ink)!important;font-size:var(--ds-fs-md);font-weight:800}
 .ubtxt span{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-xs);opacity:1}
-.guidebtn{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm);font-size:var(--ds-fs-xs)}
+.guidebtn{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm);font-size:16px}
 .pathlist::before{background:var(--ds-raised)!important;width:4px}
 .pnode{
   background:var(--ds-accent)!important;color:var(--ds-on-accent)!important;
@@ -477,7 +477,7 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 .hkd-dots i.on{background:var(--ds-accent)!important}
 .hkd-dots i.some{background:var(--ds-warm)!important}
 .hkd-dots i.off{background:var(--ds-ink-24)!important}
-.hkd-go{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm);font-size:var(--ds-fs-xs)}
+.hkd-go{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm);font-size:16px}
 .hkd-fire{background:var(--ds-warm-08)!important;border:1px solid var(--ds-warm-32)!important;color:var(--ds-warm)!important;border-radius:var(--ds-r-pill)!important}
 .hkd-big{color:var(--ds-ink)}
 .hkd-bin{background:var(--ds-raised)!important;color:var(--ds-ink-2)!important}
@@ -619,7 +619,7 @@ button,.chip,.opt,.pnode,.card{transition:background var(--ds-dur-1) var(--ds-ea
 .sheet .mean{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-lg)!important}
 .sheet .ctx{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-sm)!important}
 .sheet .close{color:var(--ds-ink)!important;font-size:var(--ds-fs-lg)!important;min-width:44px;min-height:44px}
-.sheet .add{background:var(--ds-accent)!important;color:var(--ds-on-accent)!important;font-size:var(--ds-fs-sm)!important;min-height:44px;border-radius:var(--ds-r-sm)!important}
+.sheet .add{background:var(--ds-accent)!important;color:var(--ds-on-accent)!important;font-size:16px!important;min-height:44px;border-radius:var(--ds-r-sm)!important}
 .sheet .add.saved{background:var(--ds-raised)!important;color:var(--ds-accent)!important}
 .sheet .grab{background:var(--ds-raised)!important;border-radius:var(--ds-r-pill)!important}
 
@@ -633,7 +633,7 @@ a,button{-webkit-tap-highlight-color:transparent}
    Elements that carry no class of their own (module children styled through
    their parent, or by id) need naming explicitly so they land on the scale.
    ========================================================================== */
-.accents button{font-size:var(--ds-fs-xs)!important}
+.accents button{font-size:16px!important}
 .accents button small,.accents small{font-size:var(--ds-fs-xs)!important;color:var(--ds-ink-2)!important}
 .accents button{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm)!important;min-height:44px}
 #hkpSubTitle{font-size:var(--ds-fs-xs)!important;color:var(--ds-ink-2)!important}

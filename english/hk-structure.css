@@ -512,3 +512,14 @@ body.reading #toast{
   font-size:13px!important;
   text-align:center!important;
 }
+
+/* ===== قواعد العربي: مقاسات اللمس والتباعد (23/12) =====
+   كل حاجة بتتداس 16px · البادجات 14px · line-height 1.6 للنصوص العربية */
+.nav button{font-size:16px!important}
+#s-path .hkb-rtl{line-height:1.6!important}
+.hkl-nc-lesson,.hkl-nc-more{font-size:16px!important}
+.hkbs-ar{font-size:14px!important;line-height:1.6!important}
+.hkpl-eta{line-height:1.6!important}
+#hksf-card .hksf-top{font-size:14px!important;line-height:1.6!important}
+#hksf-card .hksf-note{line-height:1.6!important}
+.hkf-xp{font-size:14px!important}
