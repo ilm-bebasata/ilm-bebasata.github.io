@@ -1,0 +1,312 @@
+/* ============================================================
+   حكايات · hk-plan.css · v1  (الستايل بتاع hk-plan.js)
+   كل الألوان من توكنز التطبيق (hakayat-tokens.css) وليها fallback.
+   مفيش صور ولا خطوط خارجية. RTL.
+   ============================================================ */
+
+/* ---------- الحاوية ---------- */
+#hkplHome {
+  display: block;
+  margin: 14px 0 4px;
+  direction: rtl;
+  text-align: right;
+  font-family: Cairo, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: var(--ds-ink, #EAF2F5);
+  -webkit-tap-highlight-color: transparent;
+}
+#hkplHome *,
+#hkplHome *::before,
+#hkplHome *::after { box-sizing: border-box; }
+
+/* ---------- كارت الخطة ---------- */
+#hkplHome .hkpl-card {
+  background: var(--ds-surface, #17292F);
+  border: 1px solid var(--ds-raised, #223C45);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+}
+#hkplHome .hkpl-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hkplHome .hkpl-t { font-size: 14.5px; font-weight: 800; }
+#hkplHome .hkpl-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ds-ink-2, #A9BDC4);
+  background: rgba(169, 189, 196, .12);
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+#hkplHome .hkpl-basis {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ds-ink-2, #A9BDC4);
+  margin-top: 3px;
+}
+
+/* ---------- التلات خانات ---------- */
+#hkplHome .hkpl-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 11px;
+}
+#hkplHome .hkpl-s {
+  background: rgba(63, 212, 192, .08);
+  border: 1px solid rgba(63, 212, 192, .16);
+  border-radius: 13px;
+  padding: 9px 6px 8px;
+  text-align: center;
+  min-width: 0;
+}
+#hkplHome .hkpl-s b {
+  display: block;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ds-ink, #EAF2F5);
+  font-variant-numeric: tabular-nums;
+}
+#hkplHome .hkpl-s span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ds-ink-2, #A9BDC4);
+  margin-top: 2px;
+}
+#hkplHome .hkpl-bar {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(34, 60, 69, .9);
+  margin: 7px 2px 5px;
+  overflow: hidden;
+}
+#hkplHome .hkpl-bar u {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: var(--ds-accent, #3FD4C0);
+  transition: width .35s ease;
+}
+#hkplHome .hkpl-s em {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ds-ink-2, #A9BDC4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- سطر التاريخ المتوقع ---------- */
+#hkplHome .hkpl-eta {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(34, 60, 69, .8);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ds-ink, #EAF2F5);
+}
+#hkplHome .hkpl-eta.ok { color: var(--ds-accent, #3FD4C0); }
+#hkplHome .hkpl-eta.soft { color: var(--ds-ink-2, #A9BDC4); font-weight: 700; }
+
+/* ---------- الشارات ---------- */
+#hkplHome .hkpl-badges {
+  background: var(--ds-surface, #17292F);
+  border: 1px solid var(--ds-raised, #223C45);
+  border-radius: 18px;
+  padding: 13px 12px 12px;
+  margin-top: 10px;
+}
+#hkplHome .hkpl-bh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#hkplHome .hkpl-bh b { font-size: 14px; font-weight: 800; }
+#hkplHome .hkpl-bh span { font-size: 11px; font-weight: 800; color: var(--ds-ink-2, #A9BDC4); }
+#hkplHome .hkpl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+#hkplHome .hkpl-b {
+  border: 1px solid rgba(34, 60, 69, .9);
+  border-radius: 13px;
+  padding: 8px 3px 7px;
+  text-align: center;
+  min-width: 0;
+  background: rgba(11, 22, 26, .35);
+}
+#hkplHome .hkpl-b .hkpl-ic {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-ink-2, #A9BDC4);
+  opacity: .45;
+}
+#hkplHome .hkpl-b .hkpl-n {
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 4px;
+  color: var(--ds-ink-2, #A9BDC4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#hkplHome .hkpl-b .hkpl-p {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--ds-ink-2, #A9BDC4);
+  opacity: .7;
+  margin-top: 2px;
+  direction: ltr;
+}
+#hkplHome .hkpl-b.on {
+  border-color: rgba(63, 212, 192, .34);
+  background: rgba(63, 212, 192, .10);
+}
+#hkplHome .hkpl-b.on .hkpl-ic { color: var(--ds-accent, #3FD4C0); opacity: 1; }
+#hkplHome .hkpl-b.on .hkpl-n { color: var(--ds-ink, #EAF2F5); }
+#hkplHome .hkpl-b.on .hkpl-p { color: var(--ds-accent, #3FD4C0); opacity: 1; }
+
+/* ---------- مراجعة الأسبوع ---------- */
+#hkplHome .hkpl-rev {
+  background: rgba(242, 160, 61, .10);
+  border: 1px solid rgba(242, 160, 61, .30);
+  border-radius: 18px;
+  padding: 12px 13px 12px;
+  margin-bottom: 10px;
+}
+#hkplHome .hkpl-rh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#hkplHome .hkpl-rt { font-size: 13.5px; font-weight: 900; color: var(--ds-warm, #F2A03D); }
+#hkplHome .hkpl-x {
+  width: 44px;
+  height: 44px;
+  margin: -10px -8px -10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink-2, #A9BDC4);
+  font-size: 15px;
+  font-family: inherit;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#hkplHome .hkpl-x:active { background: rgba(255, 255, 255, .07); }
+#hkplHome .hkpl-rl {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 4px;
+  color: var(--ds-ink, #EAF2F5);
+}
+#hkplHome .hkpl-rd {
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-top: 4px;
+  color: var(--ds-warm, #F2A03D);
+}
+#hkplHome .hkpl-rn {
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-top: 6px;
+  color: var(--ds-ink-2, #A9BDC4);
+}
+#hkplHome .hkpl-rok {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(242, 160, 61, .34);
+  background: rgba(242, 160, 61, .14);
+  color: var(--ds-warm, #F2A03D);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#hkplHome .hkpl-rok:active { background: rgba(242, 160, 61, .22); }
+
+/* ---------- سطر المسار ---------- */
+.hkpl-path {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 10px 2px 14px;
+  padding: 0 2px;
+  font-family: Cairo, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ds-ink-2, #A9BDC4);
+}
+.hkpl-path .hkpl-pdot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ds-accent, #3FD4C0);
+  margin-top: 7px;
+}
+.hkpl-path .hkpl-ptxt { flex: 1; min-width: 0; }
+.hkpl-path .hkpl-ptxt b {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--ds-ink, #EAF2F5);
+}
+.hkpl-path .hkpl-ptxt em {
+  display: block;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-top: 1px;
+  color: var(--ds-ink-2, #A9BDC4);
+}
+.hkpl-path.ok .hkpl-ptxt b { color: var(--ds-accent, #3FD4C0); }
+
+/* ---------- موبايل صغير ---------- */
+@media (max-width: 340px) {
+  #hkplHome .hkpl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  #hkplHome .hkpl-b { padding: 7px 2px 6px; }
+  #hkplHome .hkpl-b .hkpl-n {
+    font-size: 9px;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: clip;
+    line-height: 1.2;
+    min-height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #hkplHome .hkpl-s b { font-size: 17px; }
+  #hkplHome .hkpl-s em { font-size: 9px; }
+}
+
+/* ---------- حركة أقل ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #hkplHome .hkpl-bar u { transition: none; }
+}

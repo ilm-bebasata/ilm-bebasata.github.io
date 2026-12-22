@@ -1,0 +1,147 @@
+/* ==========================================================================
+   hk-reader-header.css  ·  v1
+   شاشة القراءة (#s-read) — هيدر القارئ: عنوان القصة + عنوان الفصل.
+
+   المشاكل اللي بيحلها:
+   1) عنوان الفصل كان بيتقطع/يتداخل مع عنوان القصة على 360.
+   2) الهيدر مزنوق: العنوان + اللي جنبه + زرار الرجوع بيتزاحموا.
+   3) عربي RTL وإنجليزي LTR في نفس السطر كانوا بيتلخبطوا.
+   4) شريط التقدم كان لازق في سطر المصدر.
+   5) .chap كان واخد ستايل كارت من hakayat-tokens.css (بوردر + ظل + راديوس).
+
+   لازم يتحمّل بعد hakayat-tokens.css و hk-declutter.css.
+   ========================================================================== */
+
+/* --- الإطار العام ------------------------------------------------------- */
+#s-read .rhead{
+  padding:6px 10px 0!important;
+  overflow:hidden;
+}
+
+/* --- الصف: جريد [زرار الرجوع] [العنوان / الفصل] ------------------------- */
+#s-read .rhead .row{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr)!important;
+  grid-template-areas:"bk tt" "bk ch";
+  align-items:center!important;
+  column-gap:10px!important;
+  row-gap:3px!important;
+  padding:7px 2px 8px!important;
+  min-height:60px;
+}
+
+/* --- زرار الرجوع: 44×44 والسهم مرسوم بالـCSS عشان ينعكس مع الاتجاه --- */
+#s-read .rhead .iconbtn{
+  grid-area:bk;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px;
+  min-height:44px;
+  padding:0!important;
+  font-size:0!important;          /* نخفي «‹» ونرسم سهم نضيف */
+  display:grid!important;
+  place-items:center;
+  border-radius:14px;
+  touch-action:manipulation;
+}
+#s-read .rhead .iconbtn::before{
+  content:"";
+  width:9px;height:9px;
+  border-left:2.5px solid currentColor;
+  border-bottom:2.5px solid currentColor;
+  border-radius:1px;
+  transform:translateX(-2px) rotate(45deg);   /* سهم لشمال (LTR) */
+}
+html[dir="rtl"] #s-read .rhead .iconbtn::before{
+  transform:translateX(2px) rotate(225deg);   /* سهم ليمين (RTL) */
+}
+
+/* --- عنوان القصة (إنجليزي) --------------------------------------------- */
+#s-read .rhead .ttl{
+  grid-area:tt;
+  min-width:0;
+  max-width:100%;
+  max-height:none!important;         /* كان 36px = قص في نص السطر التاني */
+  display:block;
+  padding:0;
+  margin:0;
+  font-size:14.5px!important;
+  line-height:1.3!important;
+  font-weight:800;
+  white-space:normal!important;
+  word-break:normal;
+  overflow-wrap:break-word;          /* بس للكلمة الطويلة اللي ملهاش مسافة */
+  hyphens:none;
+  overflow:hidden;
+  text-overflow:ellipsis;            /* احتياطي لو الـJS اتأخر لحظة */
+  text-align:right;
+  unicode-bidi:isolate;
+}
+
+/* --- عنوان الفصل (عربي) ------------------------------------------------- */
+#s-read .rhead .chap{
+  grid-area:ch;
+  min-width:0;
+  max-width:100%;
+  display:block;
+  margin:0;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  font-size:11.5px!important;
+  line-height:1.35!important;
+  font-weight:600;
+  white-space:normal!important;
+  word-break:normal;
+  overflow-wrap:break-word;
+  hyphens:none;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:right;
+  unicode-bidi:isolate;
+}
+
+/* في الإنجليزي نبدأ من الشمال */
+body.hk-en #s-read .rhead .ttl,
+body.hk-en #s-read .rhead .chap{text-align:left}
+
+/* --- وضع السطر الواحد: لما العنوانين يدخلوا جنب الزرار ------------------ */
+#s-read .rhead .row.hk-rh-one{
+  grid-template-columns:44px max-content max-content!important;
+  grid-template-areas:"bk tt ch";
+  justify-content:start;
+  column-gap:9px!important;
+  row-gap:0;
+}
+#s-read .rhead .row.hk-rh-one .ttl,
+#s-read .rhead .row.hk-rh-one .chap{
+  white-space:nowrap!important;
+  align-self:center;
+}
+
+/* --- المسافات تحت الهيدر: شريط التقدم مش لازق في سطر المصدر ------------- */
+#s-read .rbar{
+  margin-top:8px!important;
+  height:4px!important;
+  border-radius:99px;
+  overflow:hidden;
+}
+#s-read .rhead #hkSrc{
+  margin:6px 2px 8px!important;
+  padding:0;
+  font-size:10.5px!important;
+  line-height:1.35!important;
+  opacity:.8;
+  text-align:right;
+  max-height:2.7em;          /* سطرين بحد أقصى: اسم مصدر طويل مايزحّمش الهيدر */
+  overflow:hidden;
+}
+body.hk-en #s-read .rhead #hkSrc{text-align:left}
+
+/* --- 320px: خط أصغر شوية عشان السطرين يبقوا مقروئين -------------------- */
+@media (max-width:339px){
+  #s-read .rhead .ttl{font-size:13.5px!important}
+  #s-read .rhead .chap{font-size:11px!important}
+}

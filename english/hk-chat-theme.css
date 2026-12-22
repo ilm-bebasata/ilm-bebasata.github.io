@@ -1,0 +1,484 @@
+/* ============================================================================
+   حكايات — ثيم غرفة الشات + شرايب التقدم في المكتبة
+   ملف مستقل: english/hk-chat-theme.css
+
+   يحمّل بعد hakayat-tokens.css (آخر ستايل في index.html) عشان يكمّل عليه.
+   مفيش لون جديد هنا: كل لون من باليتة التطبيق في hakayat-tokens.css
+   (--ds-bg / --ds-surface / --ds-raised / --ds-ink / --ds-ink-2 /
+    --ds-accent / --ds-warm / --ds-danger)، وكل مقاس من سلّم المسافات
+   ونصف القطر والخط في نفس الملف.
+
+   الجزء 1: غرفة المجموعة (#gcWrap) — كانت جاية بثيم كحلي/برتقالي خاص بيها
+           (#131f4a / #24305e / #ff9d55) وخط Nunito على العربي كله،
+           وصندوق جوه البابل بيدّي شكل "بوكس جوه بوكس".
+   الجزء 2: شريط التقدم — كان 4px في كروت القصص و6px في كروت المستويات
+           و3px في القارئ، والمسافة فوقه 10px / 8px.
+   ========================================================================== */
+
+/* ==========================================================================
+   1) غرفة الشات — نفس سطح التطبيق، نفس الخط، نفس نصف القطر
+   ========================================================================== */
+
+/* ---------- 1.1 السطح ---------- */
+html #gcWrap{
+  background:var(--ds-bg)!important;
+  color:var(--ds-ink)!important;
+  font-family:var(--ds-ar)!important;
+  font-size:var(--ds-fs-md)!important;
+  line-height:var(--ds-lh-body)!important;
+}
+#gcWrap#gcWrap .gc-in{
+  background:var(--ds-bg)!important;
+  max-width:640px;
+}
+
+/* ---------- 1.2 الهيدر ---------- */
+#gcWrap#gcWrap .gc-head{
+  background:var(--ds-surface)!important;
+  border-bottom:1px solid var(--ds-border)!important;
+  padding:calc(var(--ds-s2) + env(safe-area-inset-top)) var(--ds-s3) var(--ds-s2)!important;
+  gap:var(--ds-s2)!important;
+}
+#gcWrap#gcWrap .gc-x{
+  width:44px!important;height:44px!important;min-width:44px;
+  background:var(--ds-raised)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-size:var(--ds-fs-lg)!important;
+}
+#gcWrap#gcWrap .gc-title{
+  font-family:var(--ds-ar)!important;
+  font-size:var(--ds-fs-md)!important;
+  font-weight:800!important;
+  color:var(--ds-ink)!important;
+  gap:var(--ds-s2)!important;
+  line-height:var(--ds-lh-tight)!important;
+}
+#gcWrap#gcWrap .gc-title b{color:var(--ds-ink)!important;font-weight:800!important}
+#gcWrap#gcWrap .gc-sub{
+  font-size:var(--ds-fs-xs)!important;
+  color:var(--ds-ink-2)!important;
+  margin-top:2px!important;
+  line-height:var(--ds-lh-tight)!important;
+}
+#gcWrap#gcWrap .gc-me{
+  min-height:44px;
+  padding:0 var(--ds-s3)!important;
+  background:var(--ds-raised)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-pill)!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:700!important;
+  max-width:42%;
+}
+#gcWrap#gcWrap .gc-me i{color:var(--ds-warm)!important;font-style:normal;font-weight:800}
+
+/* ---------- 1.3 سطر القواعد + وضع الاتصال ---------- */
+#gcWrap#gcWrap .gc-rule{
+  background:var(--ds-surface)!important;
+  border-bottom:1px solid var(--ds-border)!important;
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-xs)!important;
+  line-height:var(--ds-lh-body)!important;
+  padding:var(--ds-s2) var(--ds-s4)!important;
+}
+#gcWrap#gcWrap .gc-mode{
+  background:var(--ds-surface)!important;
+  border-bottom:1px solid var(--ds-border)!important;
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-xs)!important;
+}
+
+/* ---------- 1.4 قائمة الرسايل ---------- */
+#gcWrap#gcWrap .gc-list{
+  padding:var(--ds-s4) var(--ds-s3) var(--ds-s2)!important;
+  background:var(--ds-bg)!important;
+}
+
+/* البابل: سطح واحد + حدود. مفيش صندوق جوه صندوق. */
+#gcWrap#gcWrap .gc-m{
+  max-width:84%;
+  margin:0 0 var(--ds-s3)!important;
+  padding:var(--ds-s2) var(--ds-s3) calc(var(--ds-s2) + 2px)!important;
+  background:var(--ds-surface)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-md) var(--ds-r-md) var(--ds-r-md) 6px!important;
+  box-shadow:none!important;
+}
+/* رسايلي: الأكسنت نفسه — أوضح فرق بيني وبين غيري */
+#gcWrap#gcWrap .gc-m.gc-mine{
+  background:var(--ds-accent)!important;
+  border-color:var(--ds-accent)!important;
+  color:var(--ds-on-accent)!important;
+  border-radius:var(--ds-r-md) var(--ds-r-md) 6px var(--ds-r-md)!important;
+}
+/* البوت: سطح مرفوع + اسم دافي، عشان يبان إنه مش حد من الناس */
+#gcWrap#gcWrap .gc-m.gc-bot{
+  background:var(--ds-raised)!important;
+  border-color:var(--ds-border)!important;
+}
+
+/* سطر الاسم + المستوى + الوقت */
+#gcWrap#gcWrap .gc-mh{
+  display:flex!important;
+  align-items:center!important;
+  gap:var(--ds-s2)!important;
+  margin-bottom:2px!important;
+  min-height:20px;
+}
+#gcWrap#gcWrap .gc-nk{
+  font-family:var(--ds-ar)!important;
+  font-size:var(--ds-fs-xs)!important;
+  font-weight:800!important;
+  color:var(--ds-ink)!important;
+  max-width:62%;
+  line-height:1.4!important;
+}
+#gcWrap#gcWrap .gc-m.gc-bot .gc-nk{color:var(--ds-warm)!important}
+#gcWrap#gcWrap .gc-m.gc-mine .gc-nk{color:var(--ds-on-accent)!important}
+
+#gcWrap#gcWrap .gc-bd{
+  background:var(--ds-raised)!important;
+  color:var(--ds-ink-2)!important;
+  border-radius:var(--ds-r-pill)!important;
+  font-family:var(--ds-lat)!important;
+  font-size:11px!important;
+  font-weight:800!important;
+  padding:1px 7px!important;
+  letter-spacing:.2px;
+  line-height:1.5!important;
+}
+#gcWrap#gcWrap .gc-m.gc-mine .gc-bd{
+  background:rgba(7,32,29,.14)!important;
+  color:var(--ds-on-accent)!important;
+}
+
+#gcWrap#gcWrap .gc-tm{
+  font-family:var(--ds-lat)!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+  color:var(--ds-ink-2)!important;
+  margin-inline-start:auto!important;
+  font-variant-numeric:tabular-nums;
+}
+#gcWrap#gcWrap .gc-m.gc-mine .gc-tm{color:rgba(7,32,29,.72)!important}
+
+/* نص الرسالة */
+#gcWrap#gcWrap .gc-b2{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  color:inherit!important;
+  font-family:var(--ds-lat)!important;   /* إنجليزي Nunito، عربي بيرجع Cairo */
+  font-size:var(--ds-fs-md)!important;
+  line-height:var(--ds-lh-body)!important;
+  white-space:pre-wrap;
+  word-wrap:break-word;
+  overflow-wrap:anywhere;
+}
+
+/* إبلاغ/حظر */
+#gcWrap#gcWrap .gc-acts{margin-top:var(--ds-s1)!important;gap:0!important}
+#gcWrap#gcWrap .gc-acts button{
+  min-height:44px!important;
+  padding:0 var(--ds-s2)!important;
+  border-radius:var(--ds-r-sm)!important;
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-xs)!important;
+  font-weight:700!important;
+}
+#gcWrap#gcWrap .gc-acts button:active{background:var(--ds-raised)!important}
+#gcWrap#gcWrap .gc-acts button[data-blk]{color:var(--ds-danger)!important}
+
+/* فاصل "رسايل جديدة" */
+#gcWrap#gcWrap .gc-div{
+  color:var(--ds-warm)!important;
+  font-size:var(--ds-fs-xs)!important;
+  font-weight:800!important;
+}
+#gcWrap#gcWrap .gc-div:before,#gcWrap#gcWrap .gc-div:after{background:var(--ds-border)!important}
+
+/* ملاحظة المحظورين */
+#gcWrap#gcWrap .gc-hidden-note{
+  background:var(--ds-surface)!important;
+  border:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-sm)!important;
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-xs)!important;
+}
+#gcWrap#gcWrap .gc-hidden-note button{color:var(--ds-accent)!important}
+
+/* ---------- 1.5 حالة الغرفة (تحميل/فاضي/خطأ) ---------- */
+#gcWrap#gcWrap .gc-state{
+  background:var(--ds-surface)!important;
+  border:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-md)!important;
+  padding:var(--ds-s5) var(--ds-s4)!important;
+}
+#gcWrap#gcWrap .gc-state .gc-sic{font-size:var(--ds-fs-2xl)!important;line-height:1}
+#gcWrap#gcWrap .gc-state b{
+  color:var(--ds-ink)!important;
+  font-size:var(--ds-fs-md)!important;
+  font-weight:800!important;
+  line-height:var(--ds-lh-tight)!important;
+}
+#gcWrap#gcWrap .gc-state span{
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-sm)!important;
+  line-height:var(--ds-lh-body)!important;
+}
+#gcWrap#gcWrap .gc-state button{
+  display:block!important;
+  width:100%!important;
+  margin-top:var(--ds-s2)!important;
+  background:var(--ds-accent)!important;
+  color:var(--ds-on-accent)!important;
+  border:0!important;
+  border-radius:var(--ds-r-sm)!important;
+  min-height:48px!important;
+  padding:0 var(--ds-s4)!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:800!important;
+}
+/* "كمّل من غير حساب" زر ثانوي، مش أكسنت تاني */
+#gcWrap#gcWrap .gc-state button[data-act="later"]{
+  background:var(--ds-raised)!important;
+  color:var(--ds-ink)!important;
+  border:1px solid var(--ds-border)!important;
+}
+
+/* ---------- 1.6 الكتابة + الفوتر ---------- */
+#gcWrap#gcWrap .gc-compose{
+  background:var(--ds-surface)!important;
+  border-top:1px solid var(--ds-border)!important;
+  padding:var(--ds-s3) var(--ds-s3) var(--ds-s2)!important;
+  gap:var(--ds-s2)!important;
+}
+#gcWrap#gcWrap .gc-ta{
+  background:var(--ds-bg)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-family:var(--ds-ar)!important;
+  font-size:var(--ds-fs-md)!important;
+  line-height:1.5!important;
+  min-height:44px!important;
+  padding:var(--ds-s2) var(--ds-s3)!important;
+}
+#gcWrap#gcWrap .gc-ta::placeholder{color:var(--ds-ink-2)!important;opacity:1}
+#gcWrap#gcWrap .gc-ta:focus{border-color:var(--ds-accent)!important;box-shadow:0 0 0 3px var(--ds-accent-16)!important;outline:none}
+#gcWrap#gcWrap .gc-send{
+  width:48px!important;height:48px!important;min-width:48px;
+  background:var(--ds-accent)!important;
+  background-image:none!important;
+  color:var(--ds-on-accent)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-size:var(--ds-fs-lg)!important;
+}
+#gcWrap#gcWrap .gc-send:disabled{opacity:.45}
+#gcWrap#gcWrap .gc-foot{
+  background:var(--ds-surface)!important;
+  border-top:0!important;
+  color:var(--ds-ink-2)!important;
+  font-size:var(--ds-fs-xs)!important;
+  padding:0 var(--ds-s4) calc(var(--ds-s2) + env(safe-area-inset-bottom))!important;
+}
+#gcWrap#gcWrap .gc-cta{
+  background:var(--ds-surface)!important;
+  border-top:1px solid var(--ds-border)!important;
+  padding:var(--ds-s3) var(--ds-s3) calc(var(--ds-s4) + env(safe-area-inset-bottom))!important;
+}
+#gcWrap#gcWrap .gc-cta button{
+  background:var(--ds-accent)!important;
+  background-image:none!important;
+  color:var(--ds-on-accent)!important;
+  border:0!important;
+  border-radius:var(--ds-r-sm)!important;
+  min-height:48px!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:800!important;
+}
+#gcWrap#gcWrap .gc-cta span{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-xs)!important}
+
+/* زرار "رسايل جديدة" */
+#gcWrap#gcWrap .gc-pill{
+  background:var(--ds-raised)!important;
+  color:var(--ds-ink)!important;
+  border:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-pill)!important;
+  font-size:var(--ds-fs-xs)!important;
+  font-weight:800!important;
+  box-shadow:var(--ds-e2)!important;
+}
+
+/* ---------- 1.7 شيت اسمك ---------- */
+#gcWrap#gcWrap .gc-sheetwrap{background:rgba(4,10,12,.72)!important}
+#gcWrap#gcWrap .gc-sheet{
+  background:var(--ds-surface)!important;
+  border-top:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-md) var(--ds-r-md) 0 0!important;
+  color:var(--ds-ink)!important;
+}
+#gcWrap#gcWrap .gc-sheet h3,#gcWrap#gcWrap .gc-sheet b{color:var(--ds-ink)!important}
+#gcWrap#gcWrap .gc-sheet p,#gcWrap#gcWrap .gc-sheet small{color:var(--ds-ink-2)!important}
+#gcWrap#gcWrap .gc-sheet input{
+  background:var(--ds-bg)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-size:var(--ds-fs-md)!important;
+  min-height:48px;
+}
+#gcWrap#gcWrap .gc-sh-t{
+  font-size:var(--ds-fs-md)!important;
+  font-weight:800!important;
+  color:var(--ds-ink)!important;
+}
+#gcWrap#gcWrap .gc-sh-s{
+  font-size:var(--ds-fs-xs)!important;
+  color:var(--ds-ink-2)!important;
+  line-height:var(--ds-lh-body)!important;
+}
+/* اقتراحات الاسم: شرايب هادية، والمختار هو اللي بياخد الأكسنت */
+#gcWrap#gcWrap .gc-chip{
+  background:var(--ds-raised)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-sm)!important;
+  min-height:44px!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:700!important;
+}
+#gcWrap#gcWrap .gc-chip.on{
+  background:var(--ds-accent-16)!important;
+  border-color:var(--ds-accent-32)!important;
+  color:var(--ds-accent)!important;
+}
+#gcWrap#gcWrap .gc-input{
+  background:var(--ds-bg)!important;
+  border:1px solid var(--ds-border)!important;
+  color:var(--ds-ink)!important;
+  border-radius:var(--ds-r-sm)!important;
+  font-size:var(--ds-fs-md)!important;
+  min-height:48px!important;
+}
+/* زر أساسي واحد في الورقة */
+#gcWrap#gcWrap .gc-sheet button{
+  background:var(--ds-raised)!important;
+  color:var(--ds-ink)!important;
+  border:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-sm)!important;
+  min-height:48px!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:800!important;
+}
+#gcWrap#gcWrap .gc-sheet .gc-sh-btn{
+  background:var(--ds-accent)!important;
+  color:var(--ds-on-accent)!important;
+  border:0!important;
+}
+#gcWrap#gcWrap .gc-sheet .gc-sh-alt{
+  background:transparent!important;
+  border:0!important;
+  color:var(--ds-ink-2)!important;
+  min-height:44px!important;
+}
+
+/* توست الغرفة */
+#gcWrap#gcWrap .gc-toast{
+  background:var(--ds-raised)!important;
+  color:var(--ds-ink)!important;
+  border:1px solid var(--ds-border)!important;
+  border-radius:var(--ds-r-pill)!important;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:700!important;
+}
+
+/* ---------- 1.8 زرار الغرفة العايم ---------- */
+#gcFab#gcFab{
+  background:var(--ds-accent)!important;
+  background-image:none!important;
+  color:var(--ds-on-accent)!important;
+  border:0!important;
+  border-radius:var(--ds-r-pill)!important;
+  min-height:44px;
+  font-size:var(--ds-fs-sm)!important;
+  font-weight:800!important;
+  box-shadow:var(--ds-e2)!important;
+}
+#gcFab#gcFab .gc-fic{background:var(--ds-on-accent)!important;border-radius:4px!important}
+#gcFab#gcFab .gc-fic:after{background:var(--ds-on-accent)!important}
+#gcFab#gcFab .gc-fbd{
+  background:rgba(7,32,29,.16)!important;
+  color:var(--ds-on-accent)!important;
+  border-radius:var(--ds-r-pill)!important;
+  font-size:var(--ds-fs-xs)!important;
+  font-weight:800!important;
+}
+
+/* ==========================================================================
+   2) لوحة الدخول/الشات المدمجة (.hk-*) — نفس السطح ونفس البابل
+   (chat.css بيجي قبل التوكنز، وده بيكمّل عليه: نص أكبر، بابل واحد، رسايلي أكسنت)
+   ========================================================================== */
+html #hkPanel .hk-msg{
+  border-radius:var(--ds-r-md) var(--ds-r-md) var(--ds-r-md) 6px!important;
+  background:var(--ds-surface)!important;
+  border:1px solid var(--ds-border)!important;
+}
+html #hkPanel .hk-msg.mine{
+  background:var(--ds-accent)!important;
+  border-color:var(--ds-accent)!important;
+  border-radius:var(--ds-r-md) var(--ds-r-md) 6px var(--ds-r-md)!important;
+}
+html #hkPanel .hk-mbody{
+  font-size:var(--ds-fs-md)!important;
+  line-height:var(--ds-lh-body)!important;
+  color:var(--ds-ink)!important;
+}
+html #hkPanel .hk-msg.mine .hk-mbody{color:var(--ds-on-accent)!important}
+html #hkPanel .hk-mhead{font-size:var(--ds-fs-xs)!important;gap:var(--ds-s2)!important}
+html #hkPanel .hk-mhead b{color:var(--ds-ink)!important}
+html #hkPanel .hk-msg.mine .hk-mhead b{color:var(--ds-on-accent)!important}
+html #hkPanel .hk-mhead span{color:var(--ds-ink-2)!important;font-size:11.5px!important}
+html #hkPanel .hk-msg.mine .hk-mhead span{color:rgba(7,32,29,.72)!important}
+html #hkPanel .hk-rep{color:var(--ds-ink-2)!important;font-size:11.5px!important;min-height:44px;display:inline-flex;align-items:center}
+html #hkPanel .hk-send{border-radius:var(--ds-r-sm)!important;width:48px!important;height:48px!important}
+html #hkPanel .hk-ta{border-radius:var(--ds-r-sm)!important;font-size:var(--ds-fs-md)!important}
+
+/* ==========================================================================
+   3) شرايب التقدم — مقاس واحد في المكتبة والمستويات
+   ارتفاع 6px، مسافة 10px فوقه، تِرَك --ds-raised، تعبئة --ds-accent،
+   نص قطر كامل. نفس الأرقام في كل مكان.
+   ========================================================================== */
+#libList .story .pbar,
+#libList .pbar,
+.lvl .bar,
+#s-levels .bar{
+  height:6px!important;
+  margin-top:10px!important;
+  margin-bottom:0!important;
+  background:var(--ds-raised)!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:var(--ds-r-pill)!important;
+  overflow:hidden!important;
+  display:block;
+}
+#libList .story .pbar i,
+#libList .pbar i,
+.lvl .bar i,
+#s-levels .bar i{
+  display:block;
+  height:100%!important;
+  background:var(--ds-accent)!important;
+  background-image:none!important;
+  border-radius:var(--ds-r-pill)!important;
+  box-shadow:none!important;
+  transition:width var(--ds-dur-3) var(--ds-ease);
+}
+/* الشريط آخر حاجة في الكارت: مسافة واحدة تحته في الكروت كلها */
+#libList .story .pbar{margin-bottom:0!important}
+#libList .story .body{padding-bottom:14px!important}

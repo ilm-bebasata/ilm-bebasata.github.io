@@ -1,0 +1,920 @@
+/*!
+ * حكايات — hk-level-exam.js v1
+ * اختبار نهاية الجزء (Checkpoint · 5 أسئلة) + اختبار نهاية المستوى (20 سؤال).
+ * ملف مستقل · ES5 · من غير مكتبات ولا شبكة · كل الحالة في مفتاح واحد hk_exam_v1.
+ * مش بيكتب في أي مفتاح تاني غير hk_level_v1 (لما المستخدم يعدّي المستوى).
+ */
+(function () {
+  'use strict';
+  if (window.HKExam && window.HKExam.__v === 1) { return; }
+
+  var VERSION = 1;
+  var ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  var LNAME = { A1: 'مبتدئ', A2: 'ما قبل المتوسط', B1: 'متوسط', B2: 'فوق المتوسط', C1: 'متقدم', C2: 'إتقان' };
+  var K_EXAM = 'hk_exam_v1';
+  var K_LEVEL = 'hk_level_v1';
+  var K_LAST = 'hk_last_level';
+
+  var UNIT_SIZE = 5;     /* كل 5 قصص = جزء (Unit) */
+  var CP_TOTAL = 5, CP_PASS = 4;    /* Checkpoint: 5 أسئلة، النجاح 4 */
+  var LV_TOTAL = 20, LV_PASS = 14;  /* اختبار المستوى: 20 سؤال، النجاح 14 = 70% */
+
+  /* ---------- أدوات ---------- */
+  function rd(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function wr(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function pickOne(a) { return a.length ? a[rnd(a.length)] : null; }
+  function shuffle(a) {
+    var b = a.slice(), i, j, t;
+    for (i = b.length - 1; i > 0; i--) { j = rnd(i + 1); t = b[i]; b[i] = b[j]; b[j] = t; }
+    return b;
+  }
+  function uniq(a) { var o = {}, r = [], i; for (i = 0; i < a.length; i++) { var k = String(a[i]); if (!o[k]) { o[k] = 1; r.push(a[i]); } } return r; }
+  function words(en) { return String(en || '').match(/[A-Za-z]+(?:['\u2019-][A-Za-z]+)*/g) || []; }
+  function normWord(w) { return String(w || '').toLowerCase().replace(/[\u2019]/g, "'"); }
+  function cleanSent(s) { return String(s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+
+  /* ---------- حالة المستوى ---------- */
+  function currentLevel() {
+    var v = lsGet(K_LEVEL);
+    if (v && ORDER.indexOf(v) >= 0) { return v; }
+    v = lsGet(K_LAST);
+    if (v && ORDER.indexOf(v) >= 0) { return v; }
+    return 'A1';
+  }
+  function nextLevel(lv) { var i = ORDER.indexOf(lv); return (i >= 0 && i < ORDER.length - 1) ? ORDER[i + 1] : null; }
+
+  /* ---------- بيانات المستوى ---------- */
+  var POOLC = {};
+  function levelStories(lv) {
+    var all = window.STORIES || [], out = [], i;
+    for (i = 0; i < all.length; i++) { if (all[i] && all[i].level === lv) { out.push(all[i]); } }
+    return out;
+  }
+  function levelVocab(lv) {
+    var v = window.VOCAB, b = window.VOCAB_B2, list = null;
+    if (v && v[lv] && v[lv].length) { list = v[lv]; }
+    else if (b && b[lv] && b[lv].length) { list = b[lv]; }
+    if (!list) { return []; }
+    var out = [], i, seen = {};
+    for (i = 0; i < list.length; i++) {
+      if (!list[i] || !list[i][0] || !list[i][1]) { continue; }
+      var w = normWord(list[i][0]);
+      if (seen[w]) { continue; }
+      seen[w] = 1;
+      out.push([w, String(list[i][1])]);
+    }
+    return out;
+  }
+  function pool(lv, stories) {
+    var st = stories || levelStories(lv);
+    var key = lv + '|' + (stories ? st.length + ':' + (st[0] ? st[0].id : '') : 'all');
+    if (POOLC[key]) { return POOLC[key]; }
+    var vocab = levelVocab(lv), vmap = {}, i, j, k;
+    for (i = 0; i < vocab.length; i++) { vmap[vocab[i][0]] = vocab[i][1]; }
+    var sents = [];
+    for (i = 0; i < st.length; i++) {
+      var chs = st[i].chapters || [];
+      for (j = 0; j < chs.length; j++) {
+        var ss = chs[j].sentences || [];
+        for (k = 0; k < ss.length; k++) {
+          if (!ss[k] || !ss[k].en) { continue; }
+          var en = cleanSent(ss[k].en);
+          if (words(en).length < 4) { continue; }
+          sents.push({ en: en, ar: cleanSent(ss[k].ar || ''), sid: st[i].id, title: st[i].title, titleAr: st[i].titleAr || st[i].title, ch: j, si: k });
+        }
+      }
+    }
+    var p = { lv: lv, stories: st, vocab: vocab, vmap: vmap, sents: sents };
+    POOLC[key] = p;
+    return p;
+  }
+  function unitStories(lv, unitIdx) {
+    var st = levelStories(lv), from = unitIdx * UNIT_SIZE;
+    return st.slice(from, from + UNIT_SIZE);
+  }
+  function unitCount(lv) {
+    var n = levelStories(lv).length;
+    return Math.max(1, Math.ceil(n / UNIT_SIZE));
+  }
+  function readMap() {
+    var s = window.S, m = {};
+    if (s && s.read) { return s.read; }
+    var raw = rd('ilm_hakayat_v1');
+    return (raw && raw.read) ? raw.read : m;
+  }
+  function unitProgress(lv, unitIdx) {
+    var st = unitStories(lv, unitIdx), read = readMap(), done = 0, i;
+    for (i = 0; i < st.length; i++) { if (read[st[i].id]) { done++; } }
+    return { done: done, total: st.length, complete: st.length > 0 && done >= st.length };
+  }
+  function checkpointUnit(lv) {
+    var u = currentUnit(lv);
+    if (unitProgress(lv, u).complete) { return u; }
+    if (u > 0) {
+      var pv = unitProgress(lv, u - 1);
+      if (pv.complete && !unitPassed(lv, u - 1)) { return u - 1; }
+    }
+    return u;
+  }
+  function currentUnit(lv) {
+    var st = levelStories(lv), read = readMap(), i;
+    for (i = 0; i < st.length; i++) { if (!read[st[i].id]) { return Math.floor(i / UNIT_SIZE); } }
+    return Math.max(0, Math.ceil(st.length / UNIT_SIZE) - 1);
+  }
+
+  /* ---------- حالة الاختبارات (hk_exam_v1) ---------- */
+  function examState() {
+    var s = rd(K_EXAM);
+    if (!s || typeof s !== 'object' || s.v !== 1) { s = { v: 1, levels: {}, lastIds: {} }; }
+    if (!s.levels) { s.levels = {}; }
+    if (!s.lastIds) { s.lastIds = {}; }
+    return s;
+  }
+  function levelRec(s, lv) {
+    if (!s.levels[lv]) { s.levels[lv] = { passed: false, at: 0, score: 0, total: LV_TOTAL, best: 0, tries: 0, checkpoints: {} }; }
+    var r = s.levels[lv];
+    if (!r.checkpoints) { r.checkpoints = {}; }
+    if (r.total == null) { r.total = LV_TOTAL; }
+    return r;
+  }
+  function levelPassed(lv) {
+    var s = examState(), r = s.levels[lv];
+    return !!(r && r.passed);
+  }
+  function unitPassed(lv, unitIdx) {
+    var s = examState(), r = s.levels[lv];
+    if (!r || !r.checkpoints) { return false; }
+    var c = r.checkpoints[String(unitIdx)];
+    return !!(c && c.passed);
+  }
+  function saveExam(s) { wr(K_EXAM, s); }
+  function nowISO() { return new Date().toISOString(); }
+
+  function recordLevel(lv, score) {
+    var s = examState(), r = levelRec(s, lv);
+    r.tries = (r.tries || 0) + 1;
+    r.score = score;
+    r.total = LV_TOTAL;
+    r.at = nowISO();
+    if (score > (r.best || 0)) { r.best = score; }
+    if (score >= LV_PASS) { r.passed = true; }
+    saveExam(s);
+    return r;
+  }
+  function recordUnit(lv, unitIdx, score) {
+    var s = examState(), r = levelRec(s, lv);
+    var k = String(unitIdx), c = r.checkpoints[k] || { passed: false, at: 0, score: 0, total: CP_TOTAL, tries: 0, best: 0 };
+    c.tries = (c.tries || 0) + 1;
+    c.score = score;
+    c.total = CP_TOTAL;
+    c.at = nowISO();
+    if (score > (c.best || 0)) { c.best = score; }
+    if (score >= CP_PASS) { c.passed = true; }
+    r.checkpoints[k] = c;
+    saveExam(s);
+    return c;
+  }
+  function rememberIds(lv, scope, ids) {
+    var s = examState();
+    s.lastIds[scope === 'unit' ? lv + '#u' + ids.unit : lv] = ids.list;
+    saveExam(s);
+  }
+  function lastIdsFor(lv, scope, unitIdx) {
+    var s = examState();
+    return s.lastIds[scope === 'unit' ? lv + '#u' + unitIdx : lv] || [];
+  }
+
+  /* ---------- بناء الأسئلة ---------- */
+  function vocabWordsIn(p, sentence) {
+    var ws = words(sentence), out = [], i, seen = {};
+    for (i = 0; i < ws.length; i++) {
+      var w = normWord(ws[i]);
+      if (p.vmap[w] && !seen[w] && w.length >= 3 && !STOP[w]) { seen[w] = 1; out.push(w); }
+    }
+    return out;
+  }
+
+  var STOP = {a:1,an:1,the:1,and:1,or:1,but:1,is:1,are:1,was:1,were:1,be:1,been:1,to:1,of:1,in:1,on:1,at:1,it:1,he:1,she:1,they:1,we:1,you:1,i:1,this:1,that:1,these:1,those:1,his:1,her:1,their:1,my:1,your:1,our:1,its:1,do:1,does:1,did:1,have:1,has:1,had:1,not:1,no:1,yes:1,so:1,if:1,as:1,by:1,with:1,for:1,from:1,how:1,what:1,when:1,where:1,who:1,why:1,which:1,there:1,here:1,some:1,any:1,all:1,very:1,too:1,just:1,also:1,then:1,than:1,more:1,most:1,one:1,two:1,three:1,will:1,would:1,can:1,could:1,should:1,must:1,may:1,might:1,about:1,up:1,out:1,over:1,under:1,after:1,before:1,now:1,only:1,same:1,other:1,each:1,every:1,into:1,through:1,because:1,while:1,during:1,again:1,still:1,yet:1,ever:1,never:1,always:1,often:1,sometimes:1,soon:1,such:1,own:1,both:1,another:1,many:1,much:1,few:1,little:1,long:1,good:1,big:1,new:1,old:1,last:1,next:1,first:1,well:1,back:1,down:1,off:1,away:1,get:1,got:1,go:1,goes:1,went:1,come:1,came:1,say:1,said:1,make:1,made:1,take:1,took:1,see:1,saw:1,know:1,knew:1,think:1,thought:1,thing:1,time:1,day:1,way:1,man:1,woman:1,people:1,year:1,work:1,life:1,hand:1,part:1,place:1,week:1,case:1,point:1,number:1,world:1,lot:1,kind:1,sort:1,bit:1,end:1,home:1,house:1,room:1,side:1,put:1,tell:1,told:1,ask:1,asked:1,let:1,keep:1,kept:1,seem:1,feel:1,felt:1,try:1,tried:1,use:1,used:1,find:1,found:1,give:1,gave:1,want:1,wanted:1,need:1,look:1,looked:1,help:1,turn:1,start:1,show:1,hear:1,play:1,run:1,move:1,live:1,believe:1,bring:1,happen:1,sit:1,stand:1,lose:1,pay:1,meet:1,include:1,continue:1,set:1,learn:1,change:1,lead:1,understand:1,watch:1,follow:1,stop:1,create:1,speak:1,read:1,spend:1,grow:1,open:1,walk:1,win:1,offer:1,remember:1,love:1,consider:1,appear:1,buy:1,wait:1,serve:1,die:1,send:1,expect:1,build:1,stay:1,fall:1,cut:1,reach:1,kill:1,remain:1};
+  function makeMeaning(p, used) {
+    var tries = 0, s, cands, w;
+    while (tries++ < 70) {
+      s = pickOne(p.sents);
+      if (!s) { return null; }
+      cands = vocabWordsIn(p, s.en);
+      if (!cands.length) { continue; }
+      w = pickOne(cands);
+      if (used['m:' + w]) { continue; }
+      used['m:' + w] = 1;
+      var right = p.vmap[w];
+      var others = [], i;
+      for (i = 0; i < p.vocab.length; i++) {
+        if (p.vocab[i][0] !== w && p.vocab[i][1] !== right) { others.push(p.vocab[i][1]); }
+      }
+      others = uniq(shuffle(others)).slice(0, 3);
+      if (others.length < 3) { return null; }
+      var opts = shuffle([right].concat(others));
+      return {
+        key: 'm:' + w, type: 'meaning', kicker: 'كلمة في جملة',
+        prompt: 'إيه معنى «' + w + '» في الجملة دي؟',
+        passage: s.en, ltr: true,
+        options: opts, answer: opts.indexOf(right),
+        explain: '«' + w + '» = ' + right,
+        sid: s.sid, word: w
+      };
+    }
+    return null;
+  }
+
+  function makeCloze(p, used) {
+    var tries = 0, s, ws, idx, w;
+    while (tries++ < 70) {
+      s = pickOne(p.sents);
+      if (!s) { return null; }
+      ws = words(s.en);
+      idx = rnd(ws.length);
+      w = normWord(ws[idx]);
+      if (w.length < 3 || !p.vmap[w]) { continue; }
+      var count = 0, i;
+      for (i = 0; i < ws.length; i++) { if (normWord(ws[i]) === w) { count++; } }
+      if (count !== 1) { continue; }
+      if (used['c:' + w]) { continue; }
+      used['c:' + w] = 1;
+      var blanked = s.en.replace(new RegExp('\\b' + ws[idx].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b'), '____');
+      var others = [], j;
+      for (j = 0; j < p.vocab.length; j++) {
+        var cw = p.vocab[j][0];
+        if (cw === w) { continue; }
+        if (new RegExp('\\b' + cw + '\\b', 'i').test(s.en)) { continue; }
+        if (Math.abs(cw.length - w.length) > 3) { continue; }
+        others.push(cw);
+      }
+      others = uniq(shuffle(others)).slice(0, 3);
+      if (others.length < 3) { continue; }
+      var opts = shuffle([w].concat(others));
+      return {
+        key: 'c:' + w + ':' + s.sid, type: 'cloze', kicker: 'الكلمة الناقصة',
+        prompt: 'اختار الكلمة اللي تكمّل الجملة',
+        passage: blanked, ltr: true,
+        options: opts, answer: opts.indexOf(w), ltrOpts: true,
+        explain: 'الجملة: ' + s.en,
+        sid: s.sid, word: w
+      };
+    }
+    return null;
+  }
+
+  function makeOrder(p, used) {
+    var tries = 0, s, ws;
+    while (tries++ < 70) {
+      s = pickOne(p.sents);
+      if (!s) { return null; }
+      ws = words(s.en);
+      if (ws.length < 5 || ws.length > 10) { continue; }
+      if (used['o:' + s.sid + ':' + s.ch + ':' + s.si]) { continue; }
+      used['o:' + s.sid + ':' + s.ch + ':' + s.si] = 1;
+      return {
+        key: 'o:' + s.sid + ':' + s.si, type: 'order', kicker: 'رتّب الجملة',
+        prompt: 'دوس على الكلمات بالترتيب الصح',
+        tokens: ws, answerTokens: ws.slice(),
+        explain: s.en, ar: s.ar, sid: s.sid, word: ''
+      };
+    }
+    return null;
+  }
+
+  function makeNext(p, used) {
+    var tries = 0, i, s, next, opts;
+    while (tries++ < 70) {
+      i = rnd(Math.max(0, p.sents.length - 1));
+      s = p.sents[i];
+      if (!s || used['n:' + s.sid + ':' + s.ch + ':' + s.si]) { continue; }
+      /* الجملة اللي بعدها لازم تكون من نفس القصة والفصل */
+      next = null;
+      for (var j = i + 1; j < p.sents.length && j < i + 3; j++) {
+        if (p.sents[j].sid === s.sid && p.sents[j].ch === s.ch && p.sents[j].si === s.si + 1) { next = p.sents[j]; break; }
+      }
+      if (!next || !next.ar) { continue; }
+      used['n:' + s.sid + ':' + s.ch + ':' + s.si] = 1;
+      var wrong = [];
+      for (var k = 0; k < p.sents.length && wrong.length < 3; k++) {
+        var c = p.sents[k];
+        if (!c.ar || c.sid === s.sid) { continue; }
+        if (Math.abs(c.ar.length - next.ar.length) > 26) { continue; }
+        wrong.push(c.ar);
+      }
+      wrong = uniq(shuffle(wrong)).slice(0, 3);
+      if (wrong.length < 3) { continue; }
+      opts = shuffle([next.ar].concat(wrong));
+      return {
+        key: 'n:' + s.sid + ':' + s.si, type: 'next', kicker: 'فهم من القصة',
+        prompt: 'بعد الجملتين دول، إيه اللي جاي في القصة؟',
+        passage: s.en + ' ' + (p.sents[i + 1] && p.sents[i + 1].sid === s.sid ? p.sents[i + 1].en : ''),
+        ltr: true,
+        options: opts, answer: opts.indexOf(next.ar),
+        explain: 'الجملة اللي بعدها: ' + next.en,
+        sid: s.sid, word: ''
+      };
+    }
+    return null;
+  }
+
+  function makeStoryQ(p, used) {
+    if (p.stories.length < 4) { return null; }
+    var tries = 0, s, title, opts, others;
+    while (tries++ < 50) {
+      s = pickOne(p.sents);
+      if (!s || used['q:' + s.sid]) { continue; }
+      title = s.titleAr || s.title;
+      if (!title) { continue; }
+      used['q:' + s.sid] = 1;
+      others = [];
+      for (var i = 0; i < p.stories.length; i++) {
+        if (p.stories[i].id !== s.sid) { others.push(p.stories[i].titleAr || p.stories[i].title); }
+      }
+      others = uniq(shuffle(others)).slice(0, 3);
+      if (others.length < 3) { return null; }
+      opts = shuffle([title].concat(others));
+      return {
+        key: 'q:' + s.sid, type: 'story', kicker: 'فهم من القصة',
+        prompt: 'الجملة دي من أنهي قصة؟',
+        passage: s.en, ltr: true,
+        options: opts, answer: opts.indexOf(title),
+        explain: 'من قصة: ' + title,
+        sid: s.sid, word: ''
+      };
+    }
+    return null;
+  }
+
+  var MAKERS = { meaning: makeMeaning, cloze: makeCloze, order: makeOrder, next: makeNext, story: makeStoryQ };
+  var FALLBACK = ['meaning', 'cloze', 'order', 'next', 'story'];
+
+  function buildQuestions(p, plan) {
+    var used = {}, out = [], i, j, q, guard;
+    for (i = 0; i < plan.length; i++) {
+      q = null; guard = 0;
+      q = MAKERS[plan[i]](p, used);
+      while (!q && guard++ < 5) {
+        var alt = FALLBACK[(i + guard) % FALLBACK.length];
+        q = MAKERS[alt](p, used);
+      }
+      if (q) { out.push(q); }
+    }
+    return out;
+  }
+  function planFor(total, scope) {
+    if (total === CP_TOTAL) { return ['meaning', 'meaning', 'cloze', 'order', 'next']; }
+    return ['meaning', 'meaning', 'meaning', 'meaning', 'meaning', 'meaning', 'meaning',
+      'cloze', 'cloze', 'cloze', 'cloze', 'cloze',
+      'order', 'order', 'order', 'order',
+      'next', 'next', 'story', 'story'].slice(0, total);
+  }
+
+  /* ---------- CSS ---------- */
+  var CSS = [
+    '#hkexRoot{position:fixed;inset:0;z-index:999999;display:none;background:var(--ds-bg,#0B161A);color:var(--ds-ink,#EAF2F5);font-family:var(--ds-ar,Cairo,"Segoe UI",Tahoma,sans-serif);direction:rtl;overflow-y:auto;-webkit-overflow-scrolling:touch;}',
+    '#hkexRoot.on{display:block;}',
+    '#hkexRoot *{box-sizing:border-box;}',
+    '.hkex-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ds-bg,#0B161A);border-bottom:1px solid var(--ds-border,#223C45);}',
+    '.hkex-x{width:44px;height:44px;flex:0 0 auto;border-radius:12px;border:1px solid var(--ds-border,#223C45);background:var(--ds-surface,#17292F);color:var(--ds-ink,#EAF2F5);font-size:20px;line-height:1;display:grid;place-items:center;font-family:inherit;cursor:pointer;}',
+    '.hkex-ttl{flex:1;min-width:0;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+    '.hkex-pad{padding:16px 14px 30px;max-width:620px;margin:0 auto;}',
+    '.hkex-card{background:var(--ds-surface,#17292F);border:1px solid var(--ds-border,#223C45);border-radius:16px;padding:16px;margin:0 0 12px;}',
+    '.hkex-kick{font-size:12px;font-weight:800;color:var(--ds-accent,#3FD4C0);margin:0 0 8px;}',
+    '.hkex-h1{font-size:21px;font-weight:800;margin:0 0 6px;line-height:1.4;}',
+    '.hkex-sub{font-size:14px;color:#A9BEC7;margin:0 0 14px;line-height:1.7;}',
+    '.hkex-bar{height:8px;border-radius:999px;background:var(--ds-raised,#223C45);overflow:hidden;margin:0 0 8px;}',
+    '.hkex-bar i{display:block;height:100%;background:var(--ds-accent,#3FD4C0);width:0;transition:width .25s ease;}',
+    '.hkex-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#A9BEC7;margin:0 0 14px;}',
+    '.hkex-pass{background:#0F2429;border:1px solid #24555A;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;margin:0 0 12px;direction:ltr;text-align:left;font-family:Lora,Georgia,serif;color:#EAF2F5;}',
+    '.hkex-pass b{color:var(--ds-accent,#3FD4C0);}',
+    '.hkex-q{font-size:16px;font-weight:800;line-height:1.6;margin:0 0 12px;}',
+    '.hkex-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;background:var(--ds-bg,#0B161A);border:1.5px solid var(--ds-border,#223C45);border-radius:14px;color:var(--ds-ink,#EAF2F5);font-family:inherit;font-size:16px;font-weight:700;padding:10px 14px;margin:0 0 10px;text-align:start;cursor:pointer;}',
+    '.hkex-opt .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--ds-raised,#223C45);color:#A9BEC7;display:grid;place-items:center;font-size:13px;font-weight:800;}',
+    '.hkex-opt .tx{flex:1;min-width:0;}',
+    '.hkex-opt.ltr .tx{font-family:Lora,Georgia,serif;direction:ltr;unicode-bidi:isolate;text-align:left;}',
+    '.hkex-opt.good{border-color:#58CC02;background:#12281A;}',
+    '.hkex-opt.bad{border-color:#FF7B72;background:#2A1618;}',
+    '.hkex-opt.good .n{background:#58CC02;color:#08210A;}',
+    '.hkex-opt.bad .n{background:#FF7B72;color:#2A0B09;}',
+    '.hkex-opt[disabled]{cursor:default;}',
+    '.hkex-fb{min-height:22px;font-size:14px;font-weight:800;margin:4px 0 0;line-height:1.6;}',
+    '.hkex-fb.good{color:#7DE04A;}',
+    '.hkex-fb.bad{color:#FF9A93;}',
+    '.hkex-slot{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1.5px dashed var(--ds-border,#223C45);border-radius:14px;margin:0 0 12px;background:var(--ds-bg,#0B161A);}',
+    '.hkex-bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}',
+    '.hkex-chip{min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--ds-border,#223C45);background:var(--ds-surface,#17292F);color:var(--ds-ink,#EAF2F5);font-family:Lora,Georgia,serif;font-size:16px;font-weight:700;cursor:pointer;direction:ltr;}',
+    '.hkex-chip.on{background:var(--ds-raised,#223C45);border-color:var(--ds-accent,#3FD4C0);}',
+    '.hkex-chip.used{opacity:.35;}',
+    '.hkex-btn{display:block;width:100%;min-height:52px;border:none;border-radius:14px;background:var(--ds-accent,#3FD4C0);color:#062723;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;margin:0 0 10px;box-shadow:0 4px 0 #2AA697;}',
+    '.hkex-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2AA697;}',
+    '.hkex-btn.ghost{background:transparent;border:1.5px solid var(--ds-border,#223C45);color:var(--ds-ink,#EAF2F5);box-shadow:none;}',
+    '.hkex-btn[disabled]{opacity:.45;box-shadow:none;cursor:default;}',
+    '.hkex-note{font-size:12.5px;color:#8FA6B0;margin:10px 0 0;line-height:1.7;}',
+    '.hkex-big{font-size:44px;font-weight:800;line-height:1;margin:6px 0 6px;letter-spacing:.5px;}',
+    '.hkex-ok{color:#7DE04A;}.hkex-no{color:#FF9A93;}',
+    '.hkex-wrong{list-style:none;margin:10px 0 0;padding:0;}',
+    '.hkex-wrong li{border-top:1px solid var(--ds-border,#223C45);padding:10px 0;font-size:14px;line-height:1.7;}',
+    '.hkex-wrong li:first-child{border-top:0;}',
+    '.hkex-wrong .k{display:block;font-size:11.5px;font-weight:800;color:#FF9A93;margin:0 0 2px;}',
+    '.hkex-wrong .q{display:block;color:#DCEAEF;font-weight:700;}',
+    '.hkex-wrong .a{display:block;color:#7DE04A;font-weight:800;margin-top:2px;}',
+    /* كارت آخر المسار */
+    '.hkex-card-path{direction:rtl;background:var(--ds-surface,#17292F);border:1px solid var(--ds-border,#223C45);border-radius:18px;padding:16px;margin:16px 0 6px;color:var(--ds-ink,#EAF2F5);font-family:var(--ds-ar,Cairo,"Segoe UI",Tahoma,sans-serif);}',
+    '.hkex-card-path .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ds-border,#223C45);}',
+    '.hkex-card-path .row:first-of-type{border-top:0;padding-top:2px;}',
+    '.hkex-card-path .row .tx{flex:1;min-width:0;}',
+    '.hkex-card-path .row b{display:block;font-size:15px;font-weight:800;}',
+    '.hkex-card-path .row span{display:block;font-size:12.5px;color:#8FA6B0;line-height:1.6;margin-top:2px;}',
+    '.hkex-card-path .go{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:12px;border:none;background:var(--ds-accent,#3FD4C0);color:#062723;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;}',
+    '.hkex-card-path .go[disabled]{background:transparent;border:1.5px solid var(--ds-border,#223C45);color:#7B909A;cursor:default;}',
+    '.hkex-card-path .go.done{background:transparent;border:1.5px solid #58CC02;color:#7DE04A;}',
+    '.hkex-next{border-top:1px solid var(--ds-border,#223C45);margin-top:6px;padding-top:12px;}',
+    '.hkex-next .k{font-size:12px;color:#8FA6B0;font-weight:700;}',
+    '.hkex-next .t{font-size:15px;font-weight:800;margin:4px 0 2px;}',
+    '.hkex-next .l{font-size:12.5px;color:#8FA6B0;}',
+    '.hkex-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}',
+    '.hkex-chips span{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--ds-border,#223C45);color:#6E858F;}',
+    '.hkex-chips span.on{color:#062723;background:var(--ds-accent,#3FD4C0);border-color:var(--ds-accent,#3FD4C0);}',
+    '.hkex-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ds-raised,#223C45);color:var(--ds-ink,#EAF2F5);border:1px solid var(--ds-border,#223C45);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;z-index:9995;max-width:90%;text-align:center;direction:rtl;}',
+    '@media (max-width:360px){.hkex-h1{font-size:19px;}.hkex-q{font-size:15px;}.hkex-opt{font-size:15px;}.hkex-big{font-size:38px;}}'
+  ].join('');
+
+  function injectCSS() {
+    if (document.getElementById('hkexCSS')) { return; }
+    var s = document.createElement('style');
+    s.id = 'hkexCSS';
+    s.appendChild(document.createTextNode(CSS));
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ---------- DOM ---------- */
+  var UI = { root: null, body: null, title: null, view: 'intro', ex: null, answered: false, timer: null, order: null, prevOverflow: '' };
+
+  function mk(tag, cls, html) {
+    var d = document.createElement(tag);
+    if (cls) { d.className = cls; }
+    if (html != null) { d.innerHTML = html; }
+    return d;
+  }
+  function ensureRoot() {
+    if (UI.root) { return UI.root; }
+    var r = mk('div', '');
+    r.id = 'hkexRoot';
+    r.setAttribute('role', 'dialog');
+    r.setAttribute('aria-modal', 'true');
+    r.setAttribute('dir', 'rtl');
+    var top = mk('div', 'hkex-top');
+    var x = mk('button', 'hkex-x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'إغلاق');
+    x.onclick = closeExam;
+    var t = mk('div', 'hkex-ttl', 'اختبار');
+    top.appendChild(x); top.appendChild(t);
+    var pad = mk('div', 'hkex-pad');
+    r.appendChild(top); r.appendChild(pad);
+    document.body.appendChild(r);
+    UI.root = r; UI.body = pad; UI.title = t;
+    return r;
+  }
+  function openRoot() {
+    ensureRoot();
+    UI.prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    UI.root.classList.add('on');
+  }
+  function closeExam() {
+    if (UI.timer) { clearTimeout(UI.timer); UI.timer = null; }
+    if (UI.root) { UI.root.classList.remove('on'); }
+    document.body.style.overflow = UI.prevOverflow || '';
+    UI.answered = false;
+    UI.ex = null;
+  }
+  function toast(msg) {
+    var d = mk('div', 'hkex-toast', esc(msg));
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) { d.parentNode.removeChild(d); } }, 2200);
+  }
+
+  /* ---------- تشغيل اختبار ---------- */
+  function startExam(scope, unitIdx) {
+    var lv = currentLevel();
+    var stories = (scope === 'unit') ? unitStories(lv, unitIdx) : levelStories(lv);
+    var p = pool(lv, stories);
+    if (!p.sents.length) { toast('محتوى المستوى ده لسه مش جاهز'); return false; }
+    var total = (scope === 'unit') ? CP_TOTAL : LV_TOTAL;
+    var qs = buildQuestions(p, planFor(total, scope));
+    if (qs.length < 3) { toast('محتوى المستوى ده لسه مش جاهز'); return false; }
+    var prev = lastIdsFor(lv, scope, unitIdx);
+    var ids = qs.map(function (q) { return q.key; }).join('|');
+    if (prev === ids && qs.length === prev.split('|').length) { qs = buildQuestions(p, planFor(total, scope)); }
+    UI.ex = { lv: lv, scope: scope, unit: unitIdx, qs: qs, i: 0, answers: [], done: false, result: null };
+    UI.view = 'intro';
+    UI.answered = false;
+    UI.order = null;
+    openRoot();
+    render();
+    return true;
+  }
+
+  function render() {
+    if (!UI.root) { return; }
+    if (UI.timer) { clearTimeout(UI.timer); UI.timer = null; }
+    UI.root.scrollTop = 0;
+    if (UI.view === 'intro') { viewIntro(); }
+    else if (UI.view === 'q') { viewQ(); }
+    else if (UI.view === 'result') { viewResult(); }
+  }
+
+  function viewIntro() {
+    var ex = UI.ex;
+    var lv = ex.lv, isUnit = ex.scope === 'unit';
+    var passN = isUnit ? CP_PASS : LV_PASS, total = isUnit ? CP_TOTAL : LV_TOTAL;
+    UI.title.textContent = isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + lv);
+    var h = '';
+    h += '<div class="hkex-card">';
+    h += '<p class="hkex-kick">' + (isUnit ? 'Checkpoint · آخر الجزء' : 'آخر المستوى') + '</p>';
+    h += '<h1 class="hkex-h1">' + (isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + lv + ' · ' + LNAME[lv])) + '</h1>';
+    h += '<p class="hkex-sub">' + (isUnit
+      ? ('5 أسئلة من اللي قريته في الجزء ده بس. تعدّي ' + passN + ' من ' + total + ' وتفتح الجزء اللي بعده.')
+      : (total + ' سؤال من كل اللي في ' + lv + '. تعدّي ' + passN + ' من ' + total + ' (70%) وتفتح ' + (nextLevel(lv) || 'آخر مستوى') + '.')) + '</p>';
+    h += '<p class="hkex-note" style="margin-top:0">مفيش قلوب · مفيش انتظار · تعدّي أو تغلط تقدر تعيد على طول</p>';
+    h += '</div>';
+    h += '<button class="hkex-btn" id="hkexStart">ابدأ</button>';
+    h += '<button class="hkex-btn ghost" id="hkexLater">مش دلوقتي</button>';
+    UI.body.innerHTML = h;
+    document.getElementById('hkexStart').onclick = function () { UI.view = 'q'; UI.i = 0; UI.answered = false; render(); };
+    document.getElementById('hkexLater').onclick = closeExam;
+  }
+
+  function viewQ() {
+    var ex = UI.ex;
+    if (!ex) { return; }
+    if (ex.i >= ex.qs.length) { finish(); return; }
+    var q = ex.qs[ex.i];
+    var total = ex.qs.length;
+    var pct = Math.round(ex.i / total * 100);
+    UI.title.textContent = q.kicker;
+    var h = '';
+    h += '<div class="hkex-bar"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="hkex-meta"><span>سؤال ' + (ex.i + 1) + ' من ' + total + '</span><span>' + esc(ex.lv) + '</span></div>';
+    h += '<div class="hkex-card">';
+    h += '<p class="hkex-kick">' + esc(q.kicker) + '</p>';
+    if (q.passage) { h += '<div class="hkex-pass">' + esc(q.passage).replace(/____/g, '<b>____</b>') + '</div>'; }
+    h += '<p class="hkex-q">' + esc(q.prompt) + '</p>';
+    if (q.type === 'order') {
+      h += '<div class="hkex-slot" id="hkexSlot"></div>';
+      h += '<div class="hkex-bank" id="hkexBank"></div>';
+      h += '<button class="hkex-btn" id="hkexCheck" disabled>تحقق</button>';
+    } else {
+      for (var i = 0; i < q.options.length; i++) {
+        h += '<button class="hkex-opt' + (q.ltrOpts ? ' ltr' : '') + '" data-i="' + i + '">' +
+          '<span class="n">' + (i + 1) + '</span><span class="tx">' + esc(q.options[i]) + '</span></button>';
+      }
+    }
+    h += '<p class="hkex-fb" id="hkexFb" aria-live="polite"></p>';
+    h += '</div>';
+    UI.body.innerHTML = h;
+    if (q.type === 'order') { setupOrder(q); }
+    else {
+      var opts = UI.body.querySelectorAll('.hkex-opt');
+      for (var k = 0; k < opts.length; k++) {
+        opts[k].onclick = (function (idx) { return function () { onPick(idx); }; })(k);
+      }
+    }
+  }
+
+  function setupOrder(q) {
+    UI.order = { placed: [], bank: q.tokens.map(function (t, i) { return { t: t, id: i }; }) };
+    UI.order.bank = shuffle(UI.order.bank);
+    drawOrder();
+  }
+  function drawOrder() {
+    var q = UI.ex.qs[UI.ex.i], o = UI.order;
+    var slot = document.getElementById('hkexSlot'), bank = document.getElementById('hkexBank'), chk = document.getElementById('hkexCheck');
+    if (!slot || !bank) { return; }
+    var i, html = '';
+    for (i = 0; i < o.placed.length; i++) {
+      html += '<button class="hkex-chip on" data-p="' + i + '">' + esc(o.placed[i].t) + '</button>';
+    }
+    slot.innerHTML = html;
+    html = '';
+    for (i = 0; i < o.bank.length; i++) {
+      if (o.bank[i].used) { continue; }
+      html += '<button class="hkex-chip" data-b="' + i + '">' + esc(o.bank[i].t) + '</button>';
+    }
+    bank.innerHTML = html;
+    var pb = slot.querySelectorAll('[data-p]');
+    for (i = 0; i < pb.length; i++) {
+      pb[i].onclick = (function (idx) { return function () {
+        if (UI.answered) { return; }
+        var it = UI.order.placed.splice(idx, 1)[0];
+        for (var z = 0; z < UI.order.bank.length; z++) { if (UI.order.bank[z].id === it.id) { UI.order.bank[z].used = false; } }
+        drawOrder();
+      }; })(i);
+    }
+    var bb = bank.querySelectorAll('[data-b]');
+    for (i = 0; i < bb.length; i++) {
+      bb[i].onclick = (function (btn) { return function () {
+        if (UI.answered) { return; }
+        var idx = parseInt(btn.getAttribute('data-b'), 10);
+        var it = UI.order.bank[idx];
+        if (!it || it.used) { return; }
+        it.used = true;
+        UI.order.placed.push(it);
+        drawOrder();
+      }; })(bb[i]);
+    }
+    if (chk) {
+      chk.disabled = UI.answered || UI.order.placed.length !== q.tokens.length;
+      chk.onclick = checkOrder;
+    }
+  }
+
+  function checkOrder() {
+    if (UI.answered) { return; }
+    var q = UI.ex.qs[UI.ex.i], o = UI.order;
+    var mine = o.placed.map(function (x) { return normWord(x.t); }).join(' ');
+    var right = q.answerTokens.map(normWord).join(' ');
+    var ok = mine === right;
+    UI.answered = true;
+    var fb = document.getElementById('hkexFb');
+    if (fb) {
+      fb.className = 'hkex-fb ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = ok ? '✓ تمام، كده صح' : ('✗ الترتيب الصح: ' + esc(q.explain));
+    }
+    UI.ex.answers.push({ q: q, ok: ok, mine: o.placed.map(function (x) { return x.t; }).join(' '), right: q.explain });
+    var chk = document.getElementById('hkexCheck');
+    if (chk) { chk.disabled = true; }
+    UI.timer = setTimeout(function () { UI.timer = null; UI.ex.i++; UI.answered = false; render(); }, ok ? 900 : 1900);
+  }
+
+  function onPick(i) {
+    var ex = UI.ex;
+    if (!ex || UI.answered) { return; }
+    var q = ex.qs[ex.i];
+    var ok = (i === q.answer);
+    UI.answered = true;
+    var opts = UI.body.querySelectorAll('.hkex-opt');
+    for (var k = 0; k < opts.length; k++) {
+      opts[k].disabled = true;
+      if (k === q.answer) { opts[k].className += ' good'; }
+      if (k === i && !ok) { opts[k].className += ' bad'; }
+    }
+    var fb = document.getElementById('hkexFb');
+    if (fb) {
+      fb.className = 'hkex-fb ' + (ok ? 'good' : 'bad');
+      fb.innerHTML = ok ? '✓ صح' : ('✗ الصح: ' + esc(q.options[q.answer]));
+    }
+    ex.answers.push({ q: q, ok: ok, mine: q.options[i], right: q.options[q.answer] });
+    UI.timer = setTimeout(function () { UI.timer = null; ex.i++; UI.answered = false; render(); }, ok ? 850 : 1700);
+  }
+
+  /* ---------- النتيجة ---------- */
+  function finish() {
+    var ex = UI.ex;
+    if (!ex || ex.done) { return; }
+    var score = 0, i;
+    for (i = 0; i < ex.answers.length; i++) { if (ex.answers[i].ok) { score++; } }
+    var total = ex.qs.length;
+    var pass = (ex.scope === 'unit') ? (score >= CP_PASS) : (score >= LV_PASS);
+    ex.result = { score: score, total: total, pass: pass };
+    ex.done = true;
+    if (ex.scope === 'unit') { recordUnit(ex.lv, ex.unit, score); }
+    else { recordLevel(ex.lv, score); }
+    rememberIds(ex.lv, ex.scope, { unit: ex.unit, list: ex.qs.map(function (q) { return q.key; }) });
+    if (pass && ex.scope === 'level') {
+      var nx = nextLevel(ex.lv);
+      if (nx) { applyLevel(nx); }
+    }
+    UI.view = 'result';
+    render();
+    refreshCard(true);
+  }
+
+  function applyLevel(next) {
+    lsSet(K_LEVEL, next);
+    try { window.libLevel = next; } catch (e) {}
+    try { if (typeof window.renderPath === 'function') { window.renderPath(); } } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('hk:level-change', { detail: { level: next } })); } catch (e) {}
+    try { if (typeof window.hkLevelLockRefresh === 'function') { window.hkLevelLockRefresh(); } } catch (e) {}
+  }
+
+  function wrongList(ex) {
+    var h = '', i, a, n = 0, shown = 0;
+    for (i = 0; i < ex.answers.length; i++) {
+      a = ex.answers[i];
+      if (a.ok) { continue; }
+      n++;
+      if (shown >= 8) { continue; }
+      shown++;
+      h += '<li>';
+      h += '<span class="k">' + esc(a.q.kicker) + '</span>';
+      h += '<span class="q">' + esc(a.q.prompt) + '</span>';
+      h += '<span class="a">الصح: ' + esc(a.right) + '</span>';
+      h += '</li>';
+    }
+    if (!n) { return ''; }
+    if (n > shown) { h += '<li style="color:#8FA6B0;font-weight:700">وكمان ' + (n - shown) + ' سؤال تاني</li>'; }
+    return '<ul class="hkex-wrong">' + h + '</ul>';
+  }
+  function firstWrongSid(ex) {
+    var i;
+    for (i = 0; i < ex.answers.length; i++) { if (!ex.answers[i].ok && ex.answers[i].q.sid) { return ex.answers[i].q.sid; } }
+    return null;
+  }
+
+  function viewResult() {
+    var ex = UI.ex;
+    if (!ex || !ex.result) { UI.view = 'intro'; render(); return; }
+    var r = ex.result, isUnit = ex.scope === 'unit';
+    var nx = nextLevel(ex.lv);
+    UI.title.textContent = isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + ex.lv);
+    var h = '';
+    h += '<div class="hkex-card" style="text-align:center">';
+    h += '<p class="hkex-kick">' + (r.pass ? (isUnit ? 'الجزء خلص' : 'المستوى خلص') : 'لسه') + '</p>';
+    h += '<div class="hkex-big ' + (r.pass ? 'hkex-ok' : 'hkex-no') + '"><span dir="ltr">' + r.score + ' / ' + r.total + '</span></div>';
+    h += '<p class="hkex-sub" style="margin:0">' + (r.pass
+      ? (isUnit ? ('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.')
+        : ('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح.') : 'ده آخر مستوى في التطبيق.')))
+      : ('محتاج ' + (isUnit ? CP_PASS : LV_PASS) + ' عشان تعدّي. جرب تاني على طول، مفيش انتظار.')) + '</p>';
+    h += '</div>';
+    if (!r.pass) {
+      var wl = wrongList(ex);
+      if (wl) {
+        h += '<div class="hkex-card"><p class="hkex-kick" style="color:#FF9A93">اللي غلطت فيه بس</p>' + wl + '</div>';
+      }
+    }
+    if (r.pass) {
+      h += '<button class="hkex-btn" id="hkexGo">' + (isUnit ? 'كمّل المسار' : (nx ? ('يلا على ' + nx) : 'تمام')) + '</button>';
+    } else {
+      h += '<button class="hkex-btn" id="hkexAgain">جرب تاني</button>';
+      if (firstWrongSid(ex)) { h += '<button class="hkex-btn ghost" id="hkexReview">راجع اللي ضعيف فيه</button>'; }
+    }
+    h += '<button class="hkex-btn ghost" id="hkexBack">رجّعني للمسار</button>';
+    UI.body.innerHTML = h;
+    if (r.pass) {
+      document.getElementById('hkexGo').onclick = function () { closeExam(); try { go('s-path'); } catch (e) {} };
+    } else {
+      document.getElementById('hkexAgain').onclick = function () { startExam(ex.scope, ex.unit); };
+      var rv = document.getElementById('hkexReview');
+      if (rv) {
+        rv.onclick = function () {
+          var sid = firstWrongSid(ex);
+          closeExam();
+          try { if (typeof window.openStory === 'function') { window.openStory(sid); } } catch (e) {}
+        };
+      }
+    }
+    document.getElementById('hkexBack').onclick = function () { closeExam(); try { go('s-path'); } catch (e) {} };
+  }
+
+  /* ---------- كارت آخر المسار ---------- */
+  function lockNextCard() {
+    return document.querySelector('#hkNextLevelCard,#hkNextCard,#hkNextLvlCard,#hkLevelFixNext,[data-hk-next-level],.hk-next-level');
+  }
+  var cardSig = '';
+  function refreshCard(force) {
+    try {
+      var host = document.querySelector('#s-path .pathwrap');
+      if (!host) { return; }
+      var lv = currentLevel();
+      var st = levelStories(lv);
+      if (!st.length) { return; }
+      var read = readMap(), readCount = 0, i;
+      for (i = 0; i < st.length; i++) { if (read[st[i].id]) { readCount++; } }
+      var u = checkpointUnit(lv), up = unitProgress(lv, u), cp = unitPassed(lv, u), lp = levelPassed(lv);
+      var sig = [lv, u, up.done, up.total, cp, lp, readCount, st.length, !!lockNextCard()].join('|');
+      if (!force && sig === cardSig && document.getElementById('hkExamCard')) { return; }
+      cardSig = sig;
+      var old = document.getElementById('hkExamCard');
+      if (old && old.parentNode) { old.parentNode.removeChild(old); }
+      var lock = lockNextCard();
+      if (lock) {
+        mountIn(lock);
+        return;
+      }
+      var nx = nextLevel(lv);
+      var h = '';
+      h += '<div id="hkExamCard" class="hkex-card-path">';
+      h += '<div style="font-size:12px;font-weight:800;color:#8FA6B0;margin:0 0 6px">آخر المسار · قرأت ' + readCount + ' من ' + st.length + ' قصة في ' + lv + '</div>';
+      /* Checkpoint */
+      h += '<div class="row"><div class="tx">';
+      h += '<b>اختبار الجزء ' + (u + 1) + ' <span style="font-size:11px;color:#3FD4C0;font-weight:800">Checkpoint</span></b>';
+      h += '<span>' + (cp ? 'عدّيته ✓' : (up.complete ? '5 أسئلة من الجزء ده · دقيقة واحدة · يفتح الجزء اللي بعده' : ('لسه فاضل ' + (up.total - up.done) + ' قصص في الجزء ده'))) + '</span>';
+      h += '</div>';
+      h += '<button class="go' + (cp ? ' done' : '') + '" id="hkexCpGo"' + ((!cp && !up.complete) ? ' disabled' : '') + '>' + (cp ? 'أعد' : (up.complete ? 'ابدأ' : 'مقفول')) + '</button>';
+      h += '</div>';
+      /* Level exam */
+      h += '<div class="row"><div class="tx">';
+      h += '<b>اختبار ' + lv + '</b>';
+      h += '<span>' + (lp ? ('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20') : ('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx) : ''))) + '</span>';
+      h += '</div>';
+      h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo">' + (lp ? 'أعد' : 'ابدأ') + '</button>';
+      h += '</div>';
+      /* كارت المستوى اللي بعده (بيتعرض بس لو مفيش كارت من إيجنت القفل) */
+      if (nx) {
+        var nStories = levelStories(nx), first = nStories[0];
+        h += '<div class="hkex-next">';
+        h += '<div class="k">الجاي بعد ' + lv + '</div>';
+        h += '<div class="t">' + nx + ' · ' + (LNAME[nx] || '') + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#8FA6B0" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>';
+        if (first) { h += '<div class="l">أول درس: ' + esc(first.titleAr || first.title) + '</div>'; }
+        h += '<div class="l" style="margin-top:4px">تفتح لما تخلص ' + lv + '</div>';
+        h += '<div class="hkex-chips">';
+        for (i = ORDER.indexOf(nx); i < ORDER.length; i++) {
+          h += '<span class="' + (ORDER[i] === nx ? 'on' : '') + '">' + ORDER[i] + '</span>';
+        }
+        h += '</div></div>';
+      }
+      h += '</div>';
+      var anchor = document.getElementById('pathList');
+      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(mk('div', '', h), anchor.nextSibling); }
+      else { host.insertAdjacentHTML('beforeend', h); }
+      var cpBtn = document.getElementById('hkexCpGo');
+      if (cpBtn) { cpBtn.onclick = function () { startExam('unit', u); }; }
+      var lvBtn = document.getElementById('hkexLvGo');
+      if (lvBtn) { lvBtn.onclick = function () { startExam('level'); }; }
+    } catch (e) {}
+  }
+
+  function mountIn(el) {
+    try {
+      if (!el || el.querySelector('#hkexLockBtn')) { return; }
+      var lv = currentLevel();
+      var b = mk('button', 'go', 'اعمل اختبار ' + lv);
+      b.id = 'hkexLockBtn';
+      b.type = 'button';
+      b.style.marginTop = '10px';
+      b.style.width = '100%';
+      b.onclick = function (ev) { if (ev && ev.stopPropagation) { ev.stopPropagation(); } startExam('level'); };
+      el.appendChild(b);
+    } catch (e) {}
+  }
+
+  /* ---------- تشغيل ---------- */
+  function hookPath() {
+    if (typeof window.renderPath === 'function' && !window.renderPath.__hkex) {
+      var orig = window.renderPath;
+      var w = function () {
+        var r = orig.apply(this, arguments);
+        setTimeout(function () { refreshCard(true); }, 0);
+        return r;
+      };
+      w.__hkex = 1;
+      window.renderPath = w;
+    }
+  }
+  function boot() {
+    injectCSS();
+    hookPath();
+    refreshCard(true);
+    var n = 0;
+    var iv = setInterval(function () {
+      n++;
+      hookPath();
+      refreshCard(false);
+      if (n > 40) { clearInterval(iv); }
+    }, 500);
+    if (window.MutationObserver) {
+      var t = null;
+      var mo = new MutationObserver(function () {
+        if (t) { return; }
+        t = setTimeout(function () { t = null; hookPath(); refreshCard(false); }, 200);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener('storage', function (e) {
+      if (e && (e.key === K_LEVEL || e.key === K_EXAM)) { refreshCard(true); }
+    }, false);
+    document.addEventListener('keydown', function (e) {
+      if (e && e.key === 'Escape' && UI.root && UI.root.classList.contains('on')) { closeExam(); }
+    }, false);
+  }
+
+  window.HKExam = {
+    __v: VERSION,
+    open: function () { return startExam('level'); },
+    openLevel: function () { return startExam('level'); },
+    openUnit: function (u) { return startExam('unit', (u == null) ? currentUnit(currentLevel()) : u); },
+    mount: mountIn,
+    passed: levelPassed,
+    unitPassed: unitPassed,
+    state: examState,
+    level: currentLevel,
+    next: nextLevel,
+    refresh: function () { refreshCard(true); },
+    _dbg: { pool: pool, build: buildQuestions, plan: planFor, ui: UI }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, false);
+  } else {
+    boot();
+  }
+})();
