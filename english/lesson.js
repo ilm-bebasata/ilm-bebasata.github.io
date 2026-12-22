@@ -173,7 +173,8 @@ function startQuiz(){
   if(!les){ go("s-levels"); return; }
   /* كويز القصة لو موجود، وإلا تمارين الدرس — مش نرجع لشاشة المستويات ونسيب المستخدم في نص الطريق */
   if(les.quiz && les.quiz.length){ startExercises(les.quiz,"quiz"); return; }
-  if(les.ex && les.ex.length){ startExercises(les.ex,"ex"); return; }
+  /* من غير كويز: نعمل التمارين بطور "quiz" عشان تنتهي بشاشة النتيجة، مش ترجع للقصة تاني */
+  if(les.ex && les.ex.length){ startExercises(les.ex,"quiz"); return; }
   go("s-levels");
 }
 /* ---------- SRS بسيط ---------- */
