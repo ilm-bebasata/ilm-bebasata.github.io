@@ -144,6 +144,10 @@ function feedback(ok, why, box){
   try{ if(window.CELEBRATE){ ok?CELEBRATE.correct():CELEBRATE.wrong(); } }catch(e){}
   var f=document.getElementById("fb"); if(!f)return;
   f.className="fb on "+(ok?"good":"bad");
+  f.style.padding="12px 14px";
+  f.style.borderRadius="14px";
+  f.style.height="auto";
+  f.style.overflow="visible";
   f.innerHTML=(ok?"✓ صح. ":"✗ مش صح. ")+(why||"");
 }
 function nextExercise(){ LES.qi++; renderExercise(); }
