@@ -1,8 +1,18 @@
 /* ============================================================
    حكايات — تسجيل الدخول وغرف الشات لكل مستوى
    ملف مستقل: english/auth.js  (+ english/chat.css)
-   مفيش أي مكتبات خارجية — fetch بس، عشان يفضل خفيف على الباقة.
+   مفيش أي مكتبات خارجية على الصفحة — fetch بس.
+   supabase-js بيتحمّل بس لما حد يدوس «كمّل بحساب جوجل»،
+   عشان نستخدم supabase.auth.signInWithOAuth الرسمي من غير تقل الصفحة.
    البيانات: Supabase (Auth + Postgres REST).
+
+   v2 (22/12):
+   - زرار الحساب بقى عنصر جوه .nav (مش FAB عايم): مش بيغطي محتوى،
+     وبيظهر في المسار/المكتبة/كلماتي بس (نفس شاشات الـnav)،
+     وبيختفي لوحده في القارئ والاختبارات.
+   - مش متسجل: «سجّل دخول». متسجل: صورته الأولى + اسمه.
+   - جوه اللوحة: «كمّل بحساب جوجل» + «كمّل من غير حساب».
+   - بوابة 13+ للغرف شغالة زي ما هي (وبتسأل السن لو الحساب جاي من جوجل).
    ============================================================ */
 (function () {
   "use strict";
@@ -12,6 +22,7 @@
     url: "https://ejsupkzkhelutmaumpqr.supabase.co",
     key: "sb_publishable_rzrj97-rxbYATDgQX4x_kg_BmW3Q2Y0",
     google: true,     /* زرار جوجل */
+    supabaseCdn: "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
     facebook: false,  /* زرار فيسبوك — بيتشغّل بس لو الـprovider متفعّل في Supabase */
     pollMs: 6000,     /* تحديث الشات كل 6 ثواني وهو مفتوح بس */
     maxLen: 300,
@@ -31,7 +42,8 @@
     timer: null,
     sending: false,
     lastSendAt: 0,
-    reports: {}
+    reports: {},
+    sbLoading: null
   };
 
   /* ---------- أدوات صغيرة ---------- */
@@ -210,14 +222,134 @@
   /* ---------- الواجهة ---------- */
   var UI = {};
 
+  /* ---------- زرار الحساب ---------- */
+  var ACCT_ID = "hkFab";   /* نفس الـid القديم: أي كود في التطبيق بيدوس عليه يفضل شغال */
+  var PERSON_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="12" cy="8.4" r="3.5"/><path d="M4.9 20c1.4-3.5 4.1-5.3 7.1-5.3s5.7 1.8 7.1 5.3"/></svg>';
+
+  function imp(el, prop, val) {
+    try { el.style.setProperty(prop, val, "important"); } catch (e) { el.style[prop] = val; }
+  }
+
+  function buildAcctBtn() {
+    var b = document.createElement("button");
+    b.id = ACCT_ID;
+    b.type = "button";
+    b.className = "hk-navacct";
+    b.setAttribute("data-hk-acct", "1");
+    b.innerHTML = '<span class="hk-navacct-av" id="hkAcctAv"></span>' +
+                  '<span class="hk-navacct-t" id="hkAcctT">سجّل دخول</span>';
+    b.addEventListener("click", openPanel);
+
+    /* جوه الـnav = نفس مكان بقية التبويبات: مش بيغطي محتوى ومش بيتعارض معاها
+       (وgo() بيخفي الـnav كله في القارئ والاختبارات فالزرار بيختفي معاه) */
+    var nav = document.querySelector(".nav");
+    if (nav) {
+      nav.appendChild(b);
+    } else {
+      document.body.appendChild(b);
+      imp(b, "position", "fixed");
+      imp(b, "inset-inline-end", "12px");
+      imp(b, "bottom", "calc(84px + env(safe-area-inset-bottom))");
+      imp(b, "z-index", "310");
+      imp(b, "border-radius", "999px");
+      imp(b, "padding", "10px 14px");
+      imp(b, "background", "linear-gradient(160deg,#ff9d55,#f4701f)");
+      imp(b, "color", "#20140a");
+      imp(b, "box-shadow", "0 10px 24px rgba(244,112,31,.35)");
+    }
+
+    /* index.html بيخفي #hkFab بـdisplay:none!important — الإنلاين أهم من الورقة */
+    imp(b, "display", "flex");
+    imp(b, "flex", "1 1 0");
+    imp(b, "min-width", "0");
+    imp(b, "flex-direction", "column");
+    imp(b, "align-items", "center");
+    imp(b, "justify-content", "center");
+    imp(b, "gap", "2px");
+    imp(b, "padding", "4px 0");
+    imp(b, "border", "0");
+    imp(b, "background", "transparent");
+    imp(b, "font-family", "inherit");
+    imp(b, "font-size", "10.5px");
+    imp(b, "font-weight", "800");
+    imp(b, "line-height", "1.1");
+    imp(b, "border-radius", "12px");
+    imp(b, "cursor", "pointer");
+    imp(b, "-webkit-tap-highlight-color", "transparent");
+    imp(b, "position", "relative");
+    imp(b, "left", "auto");
+    imp(b, "bottom", "auto");
+    imp(b, "inset-inline-end", "auto");
+    imp(b, "z-index", "auto");
+    imp(b, "box-shadow", "none");
+
+    var av = document.getElementById("hkAcctAv");
+    imp(av, "display", "grid");
+    imp(av, "place-items", "center");
+    imp(av, "width", "22px");
+    imp(av, "height", "22px");
+    imp(av, "border-radius", "50%");
+    imp(av, "font-size", "11.5px");
+    imp(av, "font-weight", "900");
+    imp(av, "line-height", "1");
+    imp(av, "overflow", "hidden");
+
+    var tx = document.getElementById("hkAcctT");
+    imp(tx, "max-width", "100%");
+    imp(tx, "overflow", "hidden");
+    imp(tx, "text-overflow", "ellipsis");
+    imp(tx, "white-space", "nowrap");
+
+    UI.acct = b;
+    syncAcct();
+  }
+
+  function syncAcct() {
+    var b = UI.acct || document.getElementById(ACCT_ID);
+    if (!b) return;
+    var av = document.getElementById("hkAcctAv");
+    var tx = document.getElementById("hkAcctT");
+    if (!av || !tx) return;
+    var signed = !!ST.session;
+    /* الشاشات اللي التطبيق نفسه بيعتبرها "شاشة واحدة، شغل واحد":
+       الأونبوردنج — الزرار يستخبى معاه */
+    var busy = document.body.classList.contains("onb");
+    imp(b, "display", busy ? "none" : "flex");
+
+    var label = "سجّل دخول";
+    if (signed) {
+      var nm = ((ST.profile && ST.profile.nick) || "").replace(/^\s+|\s+$/g, "");
+      label = nm || "حسابي";
+      var initial = esc((nm || userEmail() || "?").charAt(0).toUpperCase());
+      if (av.getAttribute("data-kind") !== "letter") {
+        av.innerHTML = "<b>" + initial + "</b>";
+        av.setAttribute("data-kind", "letter");
+      } else {
+        var bb = av.firstChild;
+        if (bb && bb.textContent !== initial) bb.textContent = initial;
+      }
+      imp(av, "background", "linear-gradient(160deg,#ff9d55,#f4701f)");
+      imp(av, "color", "#20140a");
+      imp(tx, "color", "#F1F7FB");
+    } else {
+      if (av.getAttribute("data-kind") !== "icon") {
+        av.innerHTML = PERSON_SVG;
+        av.setAttribute("data-kind", "icon");
+      }
+      imp(av, "background", "transparent");
+      imp(av, "color", "#f4701f");
+      imp(tx, "color", "#f4701f");
+    }
+    if (tx.textContent !== label) tx.textContent = label;
+    av.setAttribute("aria-hidden", "true");
+    b.setAttribute("aria-label", signed ? ("حسابي — " + label) : "سجّل دخول أو اعمل حساب");
+    b.setAttribute("data-signed", signed ? "1" : "0");
+  }
+
   function buildShell() {
-    var fab = document.createElement("button");
-    fab.id = "hkFab";
-    fab.type = "button";
-    fab.setAttribute("aria-label", "غرف الشات");
-    fab.innerHTML = '<span class="hk-ic">💬</span><span class="hk-fab-txt">شات</span>';
-    fab.addEventListener("click", openPanel);
-    document.body.appendChild(fab);
+    buildAcctBtn();
 
     var ov = document.createElement("div");
     ov.id = "hkOverlay";
@@ -227,7 +359,7 @@
         '<div class="hk-head">' +
           '<button class="hk-x" id="hkClose" type="button" aria-label="قفل">✕</button>' +
           '<div class="hk-title" id="hkTitle">غرف الشات</div>' +
-          '<button class="hk-acct" id="hkAcct" type="button" aria-label="حسابي">👤</button>' +
+          '<button class="hk-acct" id="hkAcct" type="button" aria-label="حسابي">' + PERSON_SVG + '</button>' +
         '</div>' +
         '<div class="hk-body" id="hkBody"></div>' +
       '</div>';
@@ -237,7 +369,9 @@
     var t = document.getElementById("hkToast");
     if (!t) { t = document.createElement("div"); t.id = "hkToast"; document.body.appendChild(t); }
 
-    UI.fab = fab; UI.overlay = ov; UI.body = $("#hkBody", ov); UI.title = $("#hkTitle", ov);
+    /* اللوحة مودال: لازم تبقى فوق أي زرار عايم في التطبيق (#hkgFab z-index:700) */
+    imp(ov, "z-index", "900");
+    UI.overlay = ov; UI.body = $("#hkBody", ov); UI.title = $("#hkTitle", ov);
     $("#hkClose", ov).addEventListener("click", closePanel);
     $("#hkAcct", ov).addEventListener("click", function () {
       if (!ST.session) return render();
@@ -250,13 +384,35 @@
   function openPanel() {
     UI.overlay.classList.remove("hk-hide");
     document.documentElement.classList.add("hk-lock");
-    if (ST.session) { ST.view = "chat"; loadAll(); } else if (ST.view === "chat" || ST.view === "account") { ST.view = "login"; }
+    if (ST.session) { ST.view = "chat"; loadAll(); } else if (ST.view === "chat" || ST.view === "account" || ST.view === "age") { ST.view = "login"; }
+    render();
+  }
+  /* فتح ورقة الحساب على طول (من جوه الغرفة) */
+  function openAccount() {
+    UI.overlay.classList.remove("hk-hide");
+    document.documentElement.classList.add("hk-lock");
+    ST.view = "account";
     render();
   }
   function closePanel() {
     UI.overlay.classList.add("hk-hide");
     document.documentElement.classList.remove("hk-lock");
     stopPoll();
+    syncAcct();
+  }
+
+  /* ---- السن من الـJWT (نفس اللي groupchat.js بيقراه) ---- */
+  function metaOf(tok) {
+    var p = jwtPayload(tok || "");
+    return (p && p.user_metadata) || {};
+  }
+  function myAge() {
+    if (!ST.session) return null;
+    var a = metaOf(ST.session.access_token).age;
+    if (a == null) a = (ST.session.meta && ST.session.meta.age);
+    if (a == null) return null;
+    var n = parseInt(a, 10);
+    return isNaN(n) ? null : n;
   }
 
   function render() {
@@ -265,17 +421,42 @@
       UI.title.textContent = ST.view === "signup" ? "حساب جديد" : "دخول";
       UI.body.innerHTML = viewAuth();
       bindAuth();
+      syncAcct();
+      return;
+    }
+    var age = myAge();
+    if (ST.view !== "account" && age === null) {
+      UI.title.textContent = "قبل ما ندخل";
+      UI.body.innerHTML = viewAge();
+      bindAge();
+      syncAcct();
+      return;
+    }
+    /* أقل من 13: الحساب شغال والتعلم شغال، الغرف لأ — من غير ما نقفل اللوحة عليهم */
+    if (ST.view !== "account" && age < 13) {
+      UI.title.textContent = "حسابي";
+      UI.body.innerHTML = viewAccount();
+      bindAccount();
+      syncAcct();
       return;
     }
     if (ST.view === "account") {
       UI.title.textContent = "حسابي";
       UI.body.innerHTML = viewAccount();
       bindAccount();
+      syncAcct();
+      return;
+    }
+    /* الغرفة نفسها بقت في groupchat.js — نسلّمها ونقفل لوحتنا */
+    if (window.GROUPCHAT && typeof window.GROUPCHAT.open === "function") {
+      closePanel();
+      window.GROUPCHAT.open();
       return;
     }
     UI.title.textContent = "غرف الشات";
     UI.body.innerHTML = viewChat();
     bindChat();
+    syncAcct();
   }
 
   /* ---- شاشة الدخول / حساب جديد ---- */
@@ -285,7 +466,7 @@
       ? '<button class="hk-oauth hk-g" type="button" data-act="google">' +
           '<span class="hk-oauth-ic" aria-hidden="true">' +
             '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2.1 1.4-4.9 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>' +
-          '</span>الدخول بجوجل</button>'
+          '</span>كمّل بحساب جوجل</button>'
       : "";
     var f = CFG.facebook
       ? '<button class="hk-oauth hk-f" type="button" data-act="facebook">' +
@@ -293,10 +474,9 @@
           'الدخول بفيسبوك</button>'
       : "";
     return '' +
-      '<div class="hk-hero">' +
-        '<div class="hk-hero-ic">💬</div>' +
-        '<h3>اتكلم مع اللي في مستواك</h3>' +
-        '<p>غرفة لكل مستوى (A1 → C2). مفيش اسم حقيقي ولا رقم تليفون — الإيميل للدخول بس.</p>' +
+      '<div class="hk-hero hk-hero-sm">' +
+        '<h3>دخول الحساب</h3>' +
+        '<p>الحساب بيفتح غرفة مستواك (A1 → C2). مفيش اسم حقيقي ولا رقم تليفون — الإيميل للدخول بس.</p>' +
       '</div>' +
       (g || f ? '<div class="hk-oauth-wrap">' + g + f + '</div><div class="hk-or"><span>أو بالإيميل</span></div>' : '') +
       '<form id="hkAuthForm" class="hk-form">' +
@@ -310,9 +490,27 @@
           '<input id="hkAge" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' : '') +
         '<button class="hk-btn" type="submit" id="hkGo">' + (isSignup ? "اعمل حساب" : "دخول") + '</button>' +
       '</form>' +
+      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">كمّل من غير حساب</button>' +
       '<button class="hk-link" type="button" data-act="' + (isSignup ? "toLogin" : "toSignup") + '">' +
         (isSignup ? "عندك حساب؟ ادخل" : "معندكش حساب؟ اعمل واحد") + '</button>' +
-      '<p class="hk-note">بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف. مفيش اسم حقيقي ولا رقم تليفون ولا صورة.</p>';
+      '<p class="hk-note">القصص والكروت والقواميس شغالة من غير حساب خالص. الحساب بس لو عايز غرفة مستواك. بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف — مفيش اسم حقيقي ولا رقم تليفون ولا صورة.</p>';
+  }
+
+  /* ---- خطوة السن (لحساب جاي من جوجل، مفيش معاه سن) ---- */
+  function viewAge() {
+    return '' +
+      '<div class="hk-hero hk-hero-sm">' +
+        '<div class="hk-hero-ic">🔒</div>' +
+        '<h3>الغرف من 13 سنة</h3>' +
+        '<p>حسابك اتفعّل. قولنا سنك مرة واحدة بس، عشان نفتح غرفة مستواك — والباقي شغال عادي من غير أي حاجة.</p>' +
+      '</div>' +
+      '<form id="hkAgeForm" class="hk-form">' +
+        '<label class="hk-lbl" for="hkAgeOnly">سنك</label>' +
+        '<input id="hkAgeOnly" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' +
+        '<button class="hk-btn" type="submit" id="hkAgeGo">كمّل</button>' +
+      '</form>' +
+      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">كمّل من غير غرف</button>' +
+      '<p class="hk-note">القصص والكروت والقواميس مش محتاجة سن ولا حساب — بتفتح عادي.</p>';
   }
 
   /* ---- الشات ---- */
@@ -358,15 +556,21 @@
 
   function viewAccount() {
     var p = ST.profile || { nick: randomNick(), level: ST.level || detectLevel() };
+    var age = myAge();
+    var lv = ST.level || detectLevel();
+    var roomBtn = (age !== null && age >= 13)
+      ? '<button class="hk-btn" type="button" data-act="room">ادخل غرفة مستواك (' + esc(lv) + ')</button>'
+      : '<p class="hk-note">الغرف متاحة من 13 سنة. القصص والكروت والقواميس شغالة عادي.</p>';
     return '' +
       '<div class="hk-acct-card">' +
         '<div class="hk-avatar">' + esc((p.nick || "م").trim().charAt(0)) + '</div>' +
         '<div class="hk-acct-info"><b>' + esc(p.nick) + '</b><span dir="ltr">' + esc(userEmail()) + '</span></div>' +
       '</div>' +
+      roomBtn +
       '<form id="hkNickForm" class="hk-form">' +
         '<label class="hk-lbl" for="hkNick">اسمك في الشات (اسم مستعار، اختياري)</label>' +
         '<input id="hkNick" class="hk-input" maxlength="20" value="' + esc(p.nick) + '">' +
-        '<button class="hk-btn" type="submit">احفظ</button>' +
+        '<button class="hk-btn hk-ghost" type="submit">احفظ الاسم</button>' +
       '</form>' +
       '<div class="hk-priv">' +
         '<b>اللي بنحفظه عنك</b>' +
@@ -403,7 +607,7 @@
         saveSession(makeSession(j));
         ST.view = "chat";
         return loadAll();
-      }).then(function () { render(); toast("أهلاً بيك 👋"); })
+      }).then(function () { render(); syncAcct(); toast("أهلاً بيك 👋"); })
         .catch(function (err) {
           b.disabled = false; b.textContent = isSignup ? "اعمل حساب" : "دخول";
           toast(authError(err, isSignup));
@@ -415,8 +619,56 @@
         var act = btn.getAttribute("data-act");
         if (act === "google") oauth("google");
         else if (act === "facebook") oauth("facebook");
+        else if (act === "skip") { closePanel(); }
         else if (act === "toSignup") { ST.view = "signup"; render(); }
         else if (act === "toLogin") { ST.view = "login"; render(); }
+      });
+    });
+  }
+
+  /* ---- خطوة السن: بنحفظ السن في user_metadata ونحدّث التوكن ---- */
+  function bindAge() {
+    var f = $("#hkAgeForm");
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = parseInt(($("#hkAgeOnly").value || "").trim(), 10);
+      if (!n || n < 1 || n > 99) { toast("اكتب سنك"); return; }
+      var b = $("#hkAgeGo");
+      if (b) { b.disabled = true; b.textContent = "بنحفظ…"; }
+      saveAge(n).then(function () {
+        ST.view = n >= 13 ? "chat" : "account";
+        if (n < 13) toast("التعلم شغال عادي — الغرف من 13 سنة.");
+        render();
+      }).catch(function (err) {
+        if (b) { b.disabled = false; b.textContent = "كمّل"; }
+        toast("مش قادر أحفظ السن: " + ((err && err.message) || "جرّب تاني"));
+      });
+    });
+    UI.body.querySelectorAll("[data-act]").forEach(function (btn) {
+      if (btn.getAttribute("data-act") === "skip") btn.addEventListener("click", closePanel);
+    });
+  }
+
+  function saveAge(n) {
+    return ensureToken().then(function (s) {
+      return fetch(CFG.url + "/auth/v1/user", {
+        method: "PUT",
+        headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { age: n } })
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          var j = null;
+          try { j = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) {
+            var err = new Error((j && (j.msg || j.message || j.error_description)) || ("HTTP " + r.status));
+            err.status = r.status; throw err;
+          }
+          ST.session.meta = (j && j.user_metadata) || { age: n };
+          try { localStorage.setItem(LS_KEY, JSON.stringify(ST.session)); } catch (e) {}
+          /* التوكن القديم مش فيه السن — بنجدده عشان groupchat.js يقدر يقراه */
+          return refreshSession().catch(function () { return ST.session; });
+        });
       });
     });
   }
@@ -473,14 +725,70 @@
         .catch(function (err) { toast("مش قادر أحفظ: " + err.message); });
     });
     UI.body.querySelectorAll("[data-act]").forEach(function (b) {
-      if (b.getAttribute("data-act") === "logout") b.addEventListener("click", doLogout);
+      var act = b.getAttribute("data-act");
+      if (act === "logout") b.addEventListener("click", doLogout);
+      if (act === "room") b.addEventListener("click", function () {
+        closePanel();
+        if (window.GROUPCHAT && typeof window.GROUPCHAT.open === "function") window.GROUPCHAT.open();
+        else toast("الغرفة مش متاحة دلوقتي");
+      });
     });
   }
 
   function oauth(provider) {
     var back = location.origin + location.pathname;
+    var btn = UI.body && UI.body.querySelector('[data-act="' + provider + '"]');
+    if (btn) { btn.disabled = true; btn.classList.add("hk-busy"); }
+
+    /* supabase-js الرسمي بيتحمّل وقت الضغط بس، وبنادي signInWithOAuth زي أي
+       Supabase app. لو الـCDN مقطوع/بطيء بنرجع للـauthorize URL المباشر
+       (نفس اللي المكتبة بتعمله جوّه). */
+    var done = false;
+    var watchdog = setTimeout(function () { if (!done) { done = true; legacyOauth(provider, back); } }, 6000);
+
+    loadSupabase().then(function (sb) {
+      if (!sb || typeof sb.createClient !== "function") throw new Error("no supabase-js");
+      var client = sb.createClient(CFG.url, CFG.key, {
+        auth: { flowType: "implicit", detectSessionInUrl: false, persistSession: true, autoRefreshToken: true }
+      });
+      return client.auth.signInWithOAuth({ provider: provider, options: { redirectTo: back } })
+        .then(function (res) {
+          done = true;
+          clearTimeout(watchdog);
+          if (res && res.error) throw res.error;
+          /* لو ماحصلش تحويل (متصفح مانع النافذة مثلًا) نرجّع الزرار شغال */
+          setTimeout(function () {
+            if (btn) { btn.disabled = false; btn.classList.remove("hk-busy"); }
+          }, 1500);
+        });
+    }).catch(function () {
+      if (done) return;
+      done = true;
+      clearTimeout(watchdog);
+      legacyOauth(provider, back);
+    });
+  }
+
+  function legacyOauth(provider, back) {
     location.href = CFG.url + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
       "&redirect_to=" + encodeURIComponent(back);
+  }
+
+  function loadSupabase() {
+    if (window.supabase && typeof window.supabase.createClient === "function") return Promise.resolve(window.supabase);
+    if (ST.sbLoading) return ST.sbLoading;
+    ST.sbLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = CFG.supabaseCdn;
+      s.async = true;
+      s.onload = function () {
+        if (window.supabase && typeof window.supabase.createClient === "function") resolve(window.supabase);
+        else reject(new Error("supabase-js مش محمّل"));
+      };
+      s.onerror = function () { ST.sbLoading = null; reject(new Error("CDN")); };
+      document.head.appendChild(s);
+    });
+    return ST.sbLoading;
   }
 
   function doLogout() {
@@ -489,6 +797,7 @@
     ST.view = "login";
     render();
     stopPoll();
+    syncAcct();
     if (s && s.access_token) {
       fetch(CFG.url + "/auth/v1/logout", {
         method: "POST",
@@ -637,7 +946,7 @@
     saveSession(makeSession({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: p.expires_in }));
     ST.view = "chat";
     openPanel();
-    loadAll().then(render).catch(function () {});
+    loadAll().then(function () { render(); syncAcct(); }).catch(function () { syncAcct(); });
     return true;
   }
 
@@ -649,13 +958,27 @@
     if (!hadOAuth && loadSession()) {
       loadAll().catch(function () {});
     }
+    /* شبكة أمان: لو الجلسة اتغيرت من ملف تاني (groupchat/خروج) أو خلص الأونبوردنج */
+    setInterval(syncAcct, 1200);
+    try {
+      new MutationObserver(syncAcct).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {}
   });
 
   window.HKAuth = {
     open: openPanel,
+    account: openAccount,
     close: closePanel,
     signOut: doLogout,
     session: function () { return ST.session; },
+    signedIn: function () { return !!ST.session; },
+    age: myAge,
+    setAge: function (n) {
+      var a = parseInt(n, 10);
+      if (!a || a < 1 || a > 99) return Promise.reject(new Error("سن غير مقبول"));
+      return saveAge(a);
+    },
+    sync: syncAcct,
     check: checkMessage
   };
 })();
