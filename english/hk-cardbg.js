@@ -332,7 +332,26 @@
     if (old && old.parentNode) { old.parentNode.removeChild(old); }
   }
 
+  /* أي تغيير في الدرس/المستوى وإحنا على شاشة الكروت: نرسم الخلفية على طول */
+  function syncSoon() {
+    try {
+      var sec = document.getElementById("s-cards");
+      if (!sec || (" " + sec.className + " ").indexOf(" on ") < 0) { return; }
+      var want = String(themeByN(resolveN()).n);
+      if (sec.getAttribute("data-fcbg") !== want) { paint(resolveN()); }
+    } catch (e) {}
+  }
+
   function hook() {
+    try {
+      document.addEventListener("click", function () { setTimeout(syncSoon, 40); setTimeout(syncSoon, 220); }, true);
+    } catch (e) {}
+    try {
+      if (window.MutationObserver) {
+        new MutationObserver(function () { setTimeout(syncSoon, 40); })
+          .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      }
+    } catch (e) {}
     /* تتبّع القصة/المستوى اللي بيتفتح (نفس اللي كان بيعمله البلوك القديم) */
     try {
       if (typeof window.openStory === "function" && !window.__hkCardbgStoryHook) {
@@ -349,7 +368,16 @@
             }
             lsSet(K_STORY, String(id));
           } catch (e) {}
-          return _open.apply(this, arguments);
+          var r = _open.apply(this, arguments);
+          /* الخلفية تتغير فورًا لو إحنا على شاشة الكروت (مش بعد ~800ms) */
+          try {
+            var sec = document.getElementById("s-cards");
+            if (sec && (" " + sec.className + " ").indexOf(" on ") > -1) {
+              paint(resolveN());
+              setTimeout(function () { try { paint(resolveN()); } catch (e) {} }, 60);
+            }
+          } catch (e) {}
+          return r;
         };
         window.__hkCardbgStoryHook = true;
       }

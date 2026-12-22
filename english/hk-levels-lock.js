@@ -363,7 +363,7 @@
     if (!s || (!s.title && !s.titleAr)) { return '<b class="hkl-nc-en">' + esc(t('noStories')) + '</b>'; }
     var enT = s.title || '', arT = s.titleAr || '';
     var out = '<b class="hkl-nc-en" dir="ltr">' + esc(enT || arT) + '</b>';
-    if (arT && enT && arT !== enT) out += '<i class="hkl-nc-ar" dir="rtl">' + esc(arT) + '</i>';
+    if (arT && enT && arT !== enT) out += '<i class="hkl-nc-ar" dir="rtl" data-hk-keep="1">' + esc(arT) + '</i>';
     return out;
   }
 
