@@ -986,7 +986,7 @@
             'Passed ' + lv + ' ✓ ' + '<span dir="ltr" style="unicode-bidi:isolate">' + (examState().levels[lv].best || '') + ' / 20</span>')
         : (!unlocked
           ? T('مقفول لحد ما تخلص قصص المستوى · لسه فاضل ' + arCount(left, F_STORY),
-              'Locked until you finish the level stories · ' + left + (left === 1 ? ' story' : ' stories') + ' left')
+              '\u2066Locked until you finish the level stories · ' + left + (left === 1 ? ' story' : ' stories') + ' left\u2069')
           : T(of20 + ' سؤال من كل المستوى · تعدّي ' + passTxt + (nx ? (' لتفتح ' + nx) : ''),
               of20 + ' questions from the whole level · pass ' + passTxt + (nx ? (' to open ' + nx) : '')))) + '</span>';
       h += '</div>';
