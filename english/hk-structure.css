@@ -1,0 +1,469 @@
+/* ============================================================================
+   حكايات · hk-structure.css · v1
+   ضبط الشكل والتسلسل البصري — ملف إضافي فقط، مش بيعيد تصميم ولا بيغيّر هوية.
+   بيشتغل على 4 حاجات:
+     1) مقياس مسافات واحد: 4 / 8 / 12 / 16 / 24 / 32 بس.
+     2) كل مجموعة جوه بلوك واحد: نفس الحد + نفس الخلفية + نفس الـradius.
+     3) تسلسل واضح: عنوان قسم موحّد + مسافة أكبر فوقه من تحته + خطوات مرقّمة.
+     4) تقليل المفتوح: مفرد اليوم مخفي، وأزرار الرئيسية متجمّعة في بلوك واحد.
+   الترتيب: بيتحمّل بعد hakayat-tokens / hk-declutter / hk-chat-theme / hk-reader-header.
+   مفيش أي لمس للمحتوى التعليمي ولا للمنطق (قفل/تمارين/خلفيات/XP).
+   ========================================================================== */
+
+:root{
+  /* 1 · مقياس المسافات الوحيد */
+  --hks-1:4px;  --hks-2:8px;  --hks-3:12px; --hks-4:16px; --hks-5:24px; --hks-6:32px;
+
+  /* 2 · البلوك الواحد */
+  --hks-r:16px; --hks-r-sm:12px;
+  --hks-line:#223C45;
+  --hks-surface:#17292F;
+  --hks-surface-2:#1B3138;
+  --hks-ink:#EAF2F5;
+  --hks-ink2:#A9BDC4;
+  --hks-accent:#3FD4C0;
+  --hks-warm:#F2A03D;
+  --hks-page:#0B161A;
+}
+
+/* ==========================================================================
+   1 · إيقاع واحد لكل الشاشات
+   كل بلوك بيتفصل عن اللي بعده بـ16، وكل قسم بيتفصل عن القسم اللي بعده بـ24.
+   ========================================================================== */
+.wrap{
+  padding:var(--hks-4) var(--hks-4) var(--hks-6)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+}
+.wrap > *{margin:0!important}
+/* 16 بين بلوك وبلوك */
+.wrap > * + *{margin-top:var(--hks-4)!important}
+/* عنوان القسم: 24 فوقه (أكبر من 16 اللي جوه القسم) و8 تحته */
+.wrap > .sec-title,
+.wrap > .hkbs-sec,
+.wrap > .hkpl-path{margin-top:var(--hks-5)!important}
+.wrap > .sec-title + *,
+.wrap > .hkbs-sec + *,
+.wrap > .hkpl-path + *{margin-top:var(--hks-2)!important}
+
+/* ==========================================================================
+   2 · عنوان القسم: مقاس واحد ووزن واحد في كل الشاشات
+   ========================================================================== */
+.sec-title,
+.hkbs-sec,
+.hkpl-path,
+.hkpl > h3,
+.hks-card > h3{
+  font-size:13px!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+  color:var(--hks-ink2)!important;
+  letter-spacing:.2px;
+  margin:var(--hks-5) 0 var(--hks-2)!important;
+  display:flex;align-items:baseline;justify-content:space-between;gap:var(--hks-2);
+}
+.sec-title span,.hkbs-sec span{font-size:11px!important;font-weight:700!important;color:var(--hks-ink2)!important;opacity:.75}
+.sec-title:first-child,.hkbs-sec:first-child,.hkpl-path:first-child{margin-top:0!important}
+
+/* ==========================================================================
+   3 · البلوك: حاوية واحدة بحد واحد وخلفية واحدة
+   ========================================================================== */
+.card,
+.stat,
+.rowcard,
+.lvl,
+.story,
+.hkd-card,
+.hksf,
+.hks-card,
+.hkl-entry,
+.hkx-bar,
+.audwrap,
+.search,
+.hkpl,
+.hklb-entry,
+.hkr-card,
+.hkr-bar,
+.hktf-bar,
+.hkf-card{
+  border-radius:var(--hks-r)!important;
+  border:1px solid var(--hks-line)!important;
+  background:var(--hks-surface)!important;
+  box-shadow:none!important;
+}
+/* البلوكات اللي جوه بلوك: حد أخف عشان مايبقاش صندوق جوه صندوق */
+.card .card,.card .rowcard,.hks-card .card,.hkpl .card{border-color:#1E353D!important;background:var(--hks-surface-2)!important}
+
+/* صف الإحصائيات: بلوك واحد بـ3 خانات بدل 3 كروت سايبة */
+.stats{
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  gap:0!important;
+  background:var(--hks-surface)!important;
+  border:1px solid var(--hks-line)!important;
+  border-radius:var(--hks-r)!important;
+  overflow:hidden;
+  padding:0!important;
+}
+.stat{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:var(--hks-3) var(--hks-2)!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--hks-1);
+  min-width:0;overflow:hidden;
+}
+.stat b{max-width:100%;font-size:17px;line-height:1.25;white-space:normal;text-align:center}
+.stats .stat:last-child b{font-size:15px}
+.stat span{max-width:100%}
+.stat + .stat{border-inline-start:1px solid var(--hks-line)!important}
+.stat b{font-size:18px!important;line-height:1.2}
+.stat span{font-size:11px!important;line-height:1.3;text-align:center}
+
+/* ==========================================================================
+   4 · الرئيسية: 4 بلوكات واضحة في أول شاشة
+   ========================================================================== */
+/* (أ) مفرد اليوم اتشال — الطلب الصريح */
+#wodCard,
+.card.wod{display:none!important}
+
+/* (ب) أزرار الرئيسية: بلوك واحد بدل صفين سايبين */
+#s-levels > .quickrow{
+  margin:0 var(--hks-4)!important;
+  padding:var(--hks-2)!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,1fr)!important;
+  gap:var(--hks-2)!important;
+  background:var(--hks-surface)!important;
+  border:1px solid var(--hks-line)!important;
+  border-radius:var(--hks-r)!important;
+}
+#s-levels > .quickrow + .quickrow{
+  margin-top:0!important;
+  padding-top:0!important;
+  border-top:0!important;
+  border-radius:0 0 var(--hks-r) var(--hks-r)!important;
+  grid-template-columns:repeat(2,1fr)!important;
+}
+#s-levels > .quickrow:first-of-type{border-radius:var(--hks-r) var(--hks-r) 0 0!important}
+#s-levels > .top + .quickrow{margin-top:var(--hks-4)!important}
+#s-levels > .quickrow button{
+  min-height:44px;
+  border-radius:var(--hks-r-sm)!important;
+  font-size:13px!important;
+  font-weight:800!important;
+  padding:var(--hks-2) var(--hks-1)!important;
+}
+#s-levels > .wrap{margin-top:0!important}
+
+/* (ج) الهيدر: نفس مقياس المسافات */
+#s-levels .top{padding:var(--hks-4)!important}
+#s-levels .top .appname{margin-top:var(--hks-2)!important}
+
+/* ==========================================================================
+   5 · المسار: بلوكات + خطوات مرقّمة متوصّلة
+   ========================================================================== */
+.pathwrap{padding-top:var(--hks-2)!important}
+#s-path .hkb-rtl{
+  min-height:56px;
+  border-radius:var(--hks-r)!important;
+  font-size:17px!important;font-weight:900!important;
+  margin:0!important;
+}
+.unitbanner{border-radius:var(--hks-r)!important;padding:var(--hks-3) var(--hks-4)!important}
+.unitbanner .guidebtn{min-height:44px;min-width:44px;border-radius:var(--hks-r-sm)!important}
+#s-path .hkd-card{margin:0!important;padding:var(--hks-3)!important}
+#s-path .hksf{margin:0!important;padding:var(--hks-1) var(--hks-3)!important;min-height:44px}
+#s-path .hkpl-path{margin-top:var(--hks-2)!important}
+
+/* المسار نفسه: خط واحد متصل + رقم على كل خطوة */
+.pathlist{
+  position:relative;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  gap:var(--hks-5)!important;         /* 24 بدل 32 — أقل فراغ بين العقد من غير ازدحام */
+  padding:var(--hks-5) 0 var(--hks-2)!important;
+  counter-reset:hks-step;
+}
+.pathlist::before{
+  content:"";position:absolute;top:var(--hks-5);bottom:var(--hks-5);
+  width:4px;border-radius:var(--hks-1);
+  background:#2E4A55;
+  inset-inline-start:50%;transform:translateX(-50%);
+}
+.pnode{
+  counter-increment:hks-step;
+  width:72px!important;height:72px!important;
+  border-radius:50%!important;
+  position:relative;z-index:1;
+  transform:none!important;          /* الخطوات على عمود واحد فوق بعضها */
+  box-shadow:0 4px 0 rgba(0,0,0,.35)!important;
+}
+#pathList .pnode .pn-lab{
+  position:absolute!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex-wrap:nowrap!important;
+  height:auto!important;
+  min-height:0!important;
+  top:76px!important;                        /* 72 ديرة + 4 مسافة (المسافة بين العقد بقت 24) */
+  white-space:nowrap!important;              /* سطر واحد — مايتغطاش على العقدة اللي بعدها */
+  width:auto!important;
+  max-width:min(210px,68vw)!important;
+  overflow:hidden;text-overflow:ellipsis;
+  padding:0 18px 0 6px;              /* 18 يمين = مكان الرقم */
+  background:var(--hks-page);
+  border-radius:var(--hks-1);
+  z-index:2;
+  inset-inline:auto!important;
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  font-size:11.5px!important;font-weight:800!important;line-height:1.4;
+  text-align:center;
+}
+/* العقدة الحالية عندها بوردر أتخن، فبنعوّضه عشان المسافة تفضل 9px زي الباقي */
+#pathList .pnode.cur .pn-lab{top:72px!important}
+/* الرقم جوه اللابل عشان التسلسل يبان من غير ما نلمس المحتوى */
+/* الرقم مثبّت على يمين اللابل (physical right) عشان يبان قبل النص في القراءة العربية */
+.pnode .pn-lab::after{
+  content:counter(hks-step) ".";
+  position:absolute!important;
+  right:6px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  opacity:.65;
+  font-size:11px!important;
+  line-height:1!important;
+  pointer-events:none;
+}
+
+/* 5ب · تنظيف: hk-level-exam.js بيلزق <div> فاضي بعد #pathList مع كل رسمة ومش بيشيله.
+   القاعدة دي بتقفلهم وبيتفتحوا لوحدهم أول ما يتحط فيهم محتوى. */
+#s-path .pathwrap > div:empty{
+  display:none!important;
+  margin:0!important;padding:0!important;border:0!important;min-height:0!important;
+}
+
+/* 5ج · hk-declutter.css بيحط mask-image على #pathList بيخفّي آخر 26%،
+   فالعقدة الأخيرة ولابلها كانوا بيختفوا. بنلغيه هنا (الملف التاني مش بنلمسه). */
+#s-path .pathwrap,#pathList{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+#pathList{padding-bottom:20px!important}
+
+/* ==========================================================================
+   6 · المكتبة: نفس البلوك ونفس المسافة
+   ========================================================================== */
+#s-lib .wrap,#s-words .wrap{gap:var(--hks-3)!important}
+#s-lib .card.story{margin:0!important}
+#s-lib .story .body{padding:var(--hks-3) var(--hks-3) var(--hks-3)!important}
+#s-lib .story .meta{gap:var(--hks-2)!important;margin-top:var(--hks-2)!important}
+#s-lib .hkbs-sec{margin:var(--hks-4) 0 var(--hks-2)!important}
+#s-lib .hkx-bar{padding:var(--hks-3) var(--hks-4)!important}
+
+/* ==========================================================================
+   7 · القارئ: كل أداة في بلوك، والنص لوحده
+   ========================================================================== */
+#s-read .rhead{padding:0!important;border-bottom:1px solid var(--hks-line)}
+#s-read .rhead .row{padding:var(--hks-2) var(--hks-3)!important;gap:var(--hks-2)!important;min-height:56px}
+.reader-art{
+  margin:0!important;
+  border-radius:0 0 var(--hks-r) var(--hks-r)!important;
+  overflow:hidden;
+}
+#rAudio{margin:var(--hks-4) var(--hks-4) 0!important}
+.audwrap{margin:0!important;padding:var(--hks-3)!important}
+#s-read .hklb-entry{margin:var(--hks-4) var(--hks-4) 0!important;border-radius:var(--hks-r)!important}
+/* شريط الترجمة: كان سايب على الخلفية */
+.hktf-bar{
+  margin:var(--hks-4) var(--hks-4) 0!important;
+  padding:var(--hks-2)!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:var(--hks-2)!important;
+}
+.hktf-bar > *:first-child{margin-inline-end:auto}
+.hktf-bar button{min-height:44px;border-radius:var(--hks-r-sm)!important}
+#s-read .text{padding:var(--hks-4)!important;margin:var(--hks-4) 0 0!important}
+#s-read .hkr-card,#s-read .hks-card{margin:var(--hks-4) var(--hks-4) 0!important;padding:var(--hks-3) var(--hks-4)!important}
+#s-read .chapnav{margin:var(--hks-4) var(--hks-4) 0!important;padding:0!important;gap:var(--hks-2)!important}
+#s-read .chapnav button{min-height:52px;border-radius:var(--hks-r)!important}
+
+/* ==========================================================================
+   8 · تفاصيل صغيرة: أهداف اللمس والمحاذاة
+   ========================================================================== */
+.iconbtn{min-width:44px!important;min-height:44px!important}
+.search{min-height:48px;padding:var(--hks-2) var(--hks-3)!important}
+.rowcard{padding:var(--hks-3) var(--hks-4)!important}
+.lvl{padding:var(--hks-3) var(--hks-4)!important;margin:0!important}
+.hintline{margin:var(--hks-4) var(--hks-2) 0!important}
+.quietlinks{margin:var(--hks-5) 0 0!important;padding-top:var(--hks-3)!important;gap:var(--hks-1)!important}
+
+
+/* ==========================================================================
+   9 · كنس المقياس: كل بادنج/جاب/مارجن في الشاشات الرئيسية على 4/8/12/16/24/32
+   (الأرقام العشوائية اللي كانت جايّة من المكوّنات المحقونة)
+   ========================================================================== */
+/* بادنج البلوكات الداخلي: 12 فوق/تحت و16 يمين/شمال */
+.card,.rowcard,.lvl,.story .body,.hkd-card,.hks-card,.hkl-entry,.hkx-bar,
+.audwrap,.search,.hktf-bar,.hklb-entry,.hkr-card,.hkg-card,.hkg-cnt,.hkpl{
+  padding:var(--hks-3) var(--hks-4)!important;
+}
+/* المسافة بين العناصر جوه البلوك: 8 */
+.card,.rowcard,.lvl,.hkd-card,.hks-card,.hkl-entry,.hkx-bar,.audwrap,
+.hkg-card,.hkg-meta,.hkg-grid,.unitbanner,.hklb-entry,.hkf-xp,.brand,.streak{
+  gap:var(--hks-2)!important;
+}
+.streak{padding:var(--hks-1) var(--hks-2)!important}
+.appname{margin-top:var(--hks-2)!important}
+.hkf-xp{margin-top:var(--hks-2)!important}
+.unitbanner{gap:var(--hks-2)!important;padding:var(--hks-3) var(--hks-4)!important}
+.guidebtn{padding:var(--hks-2) var(--hks-3)!important}
+#hkCont.hkb-rtl{padding:0 var(--hks-4)!important}
+.hkg-grid{gap:var(--hks-3)!important}
+#s-read .rhead .row{gap:var(--hks-2)!important}
+.hintline,.quietlinks a,.ql-about{margin-inline:0!important}
+
+/* --- تفاصيل المكوّنات: نفس الخطوات --- */
+.brand i{margin-top:0!important}
+.appname small{margin-top:var(--hks-1)!important}
+#s-levels > .quickrow button{gap:var(--hks-1)!important}
+.hkd-ct{gap:var(--hks-1)!important}
+.hkd-cs{margin-top:0!important}
+.hkd-fire{padding:0 var(--hks-1)!important}
+.hkd-go{padding-inline:var(--hks-3)!important}
+.ubtxt span{margin-top:var(--hks-1)!important}
+.hkf-fox,.hkf-flow,.hksf-top,.hkbs-head{gap:var(--hks-2)!important}
+.hkf-foxin{padding:var(--hks-2)!important}
+.hkg-lv{padding-inline:var(--hks-2)!important}
+.hkbs-head{margin:0!important}
+#s-read .rhead .row,#s-read .rhead .row.hk-rh-one{gap:var(--hks-2)!important;column-gap:var(--hks-2)!important}
+#s-read .rhead small{margin-top:0!important}
+
+/* --- مكوّنات محقونة: نفس الخطوات بدل 7 و10 و26 --- */
+#hksCard > *{margin-top:0!important}
+#hksCard{gap:0!important}
+#hksCard .hks-top{margin-bottom:var(--hks-2)!important}
+#hksCard .hks-sub{margin-top:0!important}
+#hksCard .hks-go{margin-top:var(--hks-2)!important;padding:var(--hks-2) var(--hks-3)!important}
+#hksCard .hks-div{margin:var(--hks-2) 0!important}
+#hksCard .hks-wk{gap:var(--hks-1)!important}
+#hksCard .hks-wk span{margin-top:0!important}
+.hkd-dots{margin-top:var(--hks-1)!important}
+#hkplPath{padding-inline:0!important}
+.hkpl-pdot{margin-top:var(--hks-1)!important}
+.hkpl-ptxt em{margin-top:0!important}
+.pnode{margin-bottom:0!important}
+.pn-lab{margin-top:var(--hks-1)!important}
+#hkExamCard{margin-bottom:0!important}
+.hkbs-pill{padding:0 var(--hks-2)!important}
+.hkbs-book{padding:var(--hks-2)!important;margin-bottom:var(--hks-2)!important}
+.hkbs-tag{padding:0 var(--hks-2)!important}
+#s-read .rhead small{margin-top:0!important}
+.sent .ar{margin-top:var(--hks-2)!important}
+.hkr-card .hkr-row{gap:var(--hks-2)!important}
+.hkr-card .hkr-go{padding:var(--hks-2) var(--hks-4)!important}
+.hkr-card > *{margin-top:var(--hks-2)!important}
+.hkr-card > *:first-child{margin-top:0!important}
+
+/* --- آخر طبقة كنس: مكوّنات الخطة والاختبار والكتب وجلسة الفصل --- */
+.hkpl-card{padding:var(--hks-3) var(--hks-4)!important}
+.hkpl-pill{padding:0 var(--hks-2)!important}
+.hkpl-basis{margin-top:var(--hks-1)!important}
+.hkpl-3{margin-top:var(--hks-3)!important;gap:var(--hks-2)!important}
+.hkpl-s{padding:var(--hks-2) var(--hks-1)!important}
+.hkpl-s span{margin-top:0!important}
+.hkpl-bar{margin:var(--hks-1) 0 0!important}
+.hksf .hksf-top{gap:var(--hks-2)!important}
+.hkd-cmain .hkd-cs{margin-top:0!important}
+.hkex-card-path{padding:var(--hks-3) var(--hks-4)!important;margin-bottom:0!important}
+.hkex-card-path .row{gap:var(--hks-2)!important;padding:0!important}
+.hkex-card-path b,.hkex-card-path .tx{margin-top:0!important}
+.hkex-card-path .go{padding:var(--hks-2) var(--hks-3)!important}
+.hkbs-cv .hkbs-lv{padding:0 var(--hks-1)!important}
+.hkbs-foot{margin-top:0!important}
+#hksCard .hks-s{margin-bottom:var(--hks-2)!important}
+#hksCard .hks-row{gap:var(--hks-2)!important}
+#hksCard .hks-row button{padding:var(--hks-2) var(--hks-3)!important}
+.hkr-row .hkr-dots{gap:var(--hks-1)!important}
+#s-read .rhead span small{margin-top:0!important}
+#s-read .controls{padding:var(--hks-2) var(--hks-2) calc(var(--hks-2) + env(safe-area-inset-bottom))!important;margin-top:0!important}
+
+/* --- كارت الكتاب: العنوان فوق وشريط التقدم تحته، مش فوق بعض --- */
+.hkbs-foot{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:var(--hks-2)!important}
+.hkbs-foot .hkbs-bar{width:100%!important;flex:0 0 auto!important}
+.hkbs-foot .hkbs-st{text-align:start}
+
+/* --- كنس أخير: شارات الخطة، كارت الاختبار، شريط المكتبة، شريط تحكم القارئ --- */
+.hkpl-eta{padding:var(--hks-2) var(--hks-3)!important;margin-top:var(--hks-3)!important}
+.hkpl-badges{padding:var(--hks-3) 0 0!important;margin-top:var(--hks-2)!important}
+.hkpl-bh{margin-bottom:var(--hks-2)!important}
+.hkpl-grid{gap:var(--hks-2)!important}
+.hkpl-b{padding:var(--hks-2) var(--hks-1)!important}
+.hkpl-p{margin-top:0!important}
+#hklNextCard{padding:var(--hks-3) var(--hks-4)!important}
+.hkl-nc-row{margin-top:var(--hks-1)!important;gap:var(--hks-2)!important}
+.hkl-nc-chip{padding:0 var(--hks-2)!important}
+.hkx-bar .row{margin-top:var(--hks-2)!important}
+.hkx-pill{padding:var(--hks-1) var(--hks-2)!important}
+.hkx-act{padding:var(--hks-2)!important;gap:var(--hks-2)!important}
+.cover .chip{padding:var(--hks-1) var(--hks-2)!important}
+.story .sub{margin-top:0!important}
+.story .pbar{margin-top:var(--hks-2)!important}
+.play{padding:var(--hks-2) var(--hks-4)!important;gap:var(--hks-2)!important}
+.ctl{gap:var(--hks-2)!important}
+.ctl button{padding:var(--hks-2) var(--hks-3)!important}
+.hkex-card-path > div{margin-bottom:0!important}
+.hksf-top{gap:var(--hks-2)!important;row-gap:var(--hks-2)!important;column-gap:var(--hks-2)!important}
+#s-read small{margin-top:0!important}
+
+/* --- آخر 5 أرقام --- */
+#hksf-card .hksf-top{gap:var(--hks-2)!important}
+.hkd-card .hkd-cs{margin-top:0!important}
+.story .body .pbar{margin-top:var(--hks-2)!important}
+.lvl .bar{margin-top:var(--hks-2)!important}
+.lvl .lvlmeta{margin-top:var(--hks-1)!important}
+.lvl p{margin-top:0!important}
+.hkl-entry .hkl-elvl{margin-top:var(--hks-2)!important}
+.hkl-entry .hkl-elink{padding:var(--hks-1) var(--hks-2)!important;margin-top:var(--hks-2)!important}
+.hkl-entry .hkl-chip{padding:0 var(--hks-1)!important}
+.hkl-nc-lab{margin-top:var(--hks-2)!important}
+.hkl-nc-lessons{margin-top:var(--hks-2)!important}
+.hkl-nc-lesson{padding:var(--hks-2) var(--hks-3)!important;gap:var(--hks-2)!important}
+.hkl-nc-lt{gap:0!important}
+.hkl-nc-lesson b,.hkl-nc-lesson .tx{margin-top:0!important}
+
+/* --- آخر أرقام: محدّدة بالـid عشان تكسب الـ!important المحقون --- */
+#levelsList .lvl .bar{margin-top:var(--hks-2)!important}
+#levelsList .lvl h3 .hkl-chip{padding:0 var(--hks-1)!important}
+#libList .story .pbar{margin-top:var(--hks-2)!important}
+#hklNextCard .hkl-nc-foot{padding-top:var(--hks-2)!important;margin-top:var(--hks-2)!important}
+#hklNextCard .hkl-nc-more{margin-top:var(--hks-2)!important;gap:var(--hks-2)!important}
+#hklNextCard .hkl-nc-lesson span{margin-top:0!important}
+
+/* --- آخر تلاتة: فوتر الرئيسية --- */
+#s-path .hkd-card .hkd-cmain > *,
+#s-path .hkd-card .hkd-cs{margin-top:0!important}
+#s-path #hklNextCard .hkl-nc-lesson > *,
+#s-path #hklNextCard .hkl-nc-lt > *,
+#s-path #hklNextCard span > b,
+#s-path #hklNextCard span > div{margin-top:0!important}
+#s-levels #hklTestLink{gap:var(--hks-2)!important}
+#s-levels #hklTestLink > *{margin:0!important}
+.stats .stat:last-child b{font-size:14px!important;line-height:1.3}
+.stats .stat:last-child span{font-size:10.5px!important}
+.hkd-card .hkd-ct{flex-wrap:nowrap}
+.hintline .free{padding:var(--hks-1) var(--hks-2)!important;gap:var(--hks-1)!important}
+.quietlinks .ql-title{margin-bottom:0!important}
+.quietlinks > *{padding:0!important;gap:var(--hks-2)!important}
+#hklTestLink{gap:var(--hks-2)!important}
+#hkdCard .hkd-cs{margin-top:0!important}
+#hklNextCard .tx{margin-top:0!important}
+
+/* الموبايل الضيق: نفس المقاسات، مسافات أقل بدرجة واحدة */
+@media (max-width:359px){
+  .wrap{padding:var(--hks-3)!important;gap:var(--hks-3)!important}
+  #s-levels > .quickrow{margin:0 var(--hks-3)!important}
+  .stats{grid-template-columns:1fr 1fr 1fr!important}
+  .stat{padding:var(--hks-2) var(--hks-1)!important}
+  .stat span{font-size:10.5px!important}
+}
