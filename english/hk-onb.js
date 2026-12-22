@@ -45,14 +45,16 @@
       '#hkOnb.hide{display:none}',
       'body.hkonb-on #onb{display:none!important}',
       '#hkOnb .obwrap{max-width:520px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column}',
-      '#hkOnb #obBody{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:6px}',
+      '#hkOnb #obBody{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-bottom:4px}',
+      '#hkOnb .obmid{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}',
+      '#hkOnb .obmid h1{margin-top:0}',
       '#hkOnb .obdots{display:flex;gap:6px;justify-content:center;margin:4px 0 18px}',
       '#hkOnb .obdots i{width:26px;height:4px;border-radius:99px;background:#223C45}',
       '#hkOnb .obdots i.on{background:#3FD4C0}',
       '#hkOnb h1{font-size:26px;line-height:1.35;font-weight:800;margin:0 0 10px}',
       '#hkOnb p.sub{color:#A9BDC4;font-size:15px;line-height:1.8;margin:0 0 18px}',
       '#hkOnb .obfox{width:110px;height:110px;margin:6px auto 14px;display:block}',
-      '#hkOnb .obbtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;border:0;background:#3FD4C0;color:#07201D;font:800 17px/1.2 inherit;width:100%;cursor:pointer;margin-top:16px}',
+      '#hkOnb .obbtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;border:0;background:#3FD4C0;color:#07201D;font:800 17px/1.2 inherit;width:100%;cursor:pointer;margin-top:10px;flex:0 0 auto}',
       '#hkOnb .obbtn.ghost{background:transparent;color:#A9BDC4;font-weight:700;font-size:14px;min-height:44px;margin-top:8px}',
       '#hkOnb .obopt{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}',
       '#hkOnb .obopt button{display:flex;align-items:center;gap:10px;min-height:54px;border-radius:16px;border:1px solid #223C45;background:#17292F;color:#EAF2F5;font:700 15px/1.3 inherit;padding:12px 14px;text-align:start;cursor:pointer}',
@@ -90,7 +92,15 @@
     var d = build();
     d.classList.remove('hide');
     document.getElementById('obDots').innerHTML = n ? dots(n, cur) : '';
-    document.getElementById('obBody').innerHTML = html;
+    var body = document.getElementById('obBody');
+    body.innerHTML = html;
+    /* المحتوى في النص (flex:1 متوسّط)، والزرار ملزوق تحت */
+    var mid = document.createElement('div');
+    mid.className = 'obmid';
+    while (body.firstChild && !(body.firstChild.nodeType === 1 && body.firstChild.classList && body.firstChild.classList.contains('obbtn'))) {
+      mid.appendChild(body.firstChild);
+    }
+    body.insertBefore(mid, body.firstChild);
     try { document.body.classList.add('hkonb-on'); } catch (e) {}
     try { document.documentElement.classList.add('hk-lock'); } catch (e) {}
   }

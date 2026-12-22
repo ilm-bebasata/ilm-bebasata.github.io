@@ -345,6 +345,10 @@ body{background:#fff;color:#4B4B4B}
 .pnode .ic-lock{width:28px;height:28px}
 .pnode .ic-check{width:32px;height:32px}
 .pn-lab{position:absolute;top:78px;right:50%;transform:translateX(50%);white-space:nowrap;font-size:11.5px;font-weight:700;color:#8C8C8C;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+/* لافتة العقدة: فوق خط المسار، نص كامل بدل ما يتقص */
+.pnode .pn-lab{top:80px;white-space:normal;max-width:150px;overflow:visible;text-overflow:clip;text-align:center;line-height:1.35;z-index:3;background:var(--bg,#131F24);padding:2px 8px;border-radius:10px;pointer-events:none}
+.pathlist{gap:36px}
+.pnode{position:relative;z-index:1}
 .pnode.done .pn-lab,.pnode.cur .pn-lab{color:#58A700}
 .linkline{display:block;margin:26px auto 6px;background:none;border:0;color:#1CB0F6;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 .ic-lock{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22%3E%3Crect x=%225%22 y=%2211%22 width=%2214%22 height=%2210%22 rx=%222%22/%3E%3Cpath d=%22M8 11V8a4 4 0 0 1 8 0v3%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22%3E%3Crect x=%225%22 y=%2211%22 width=%2214%22 height=%2210%22 rx=%222%22/%3E%3Cpath d=%22M8 11V8a4 4 0 0 1 8 0v3%22/%3E%3C/svg%3E")}
