@@ -2,8 +2,8 @@
 var STORIES_VOA = [
  {
   "id": "voa-gift",
-  "level": "A2",
-  "levelAr": "ما قبل المتوسط",
+  "level": "B1",
+  "levelAr": "متوسط",
   "minutes": 11,
   "art": "gift",
   "title": "The Gift of the Magi",
@@ -1069,6 +1069,20 @@ var STORIES_VOA = [
    "days": "أيام",
    "wisest": "أحكم",
    "everywhere": "في كل مكان"
+  },
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الماضي التام (Past Perfect)",
+     "b": "had + التصريف التالت لحاجة حصلت قبل حاجة تانية في الماضي: She had been saving every penny she could for months (كانت بتجمع كل قرش تقدر عليه لشهور) — التجميع حصل قبل لحظة الهدية بوقت طويل."
+    },
+    {
+     "t": "المبني للمجهول (Passive)",
+     "b": "لما اللي حصل يبقى أهم من اللي عمله، بنستخدم be + التصريف التالت: life is made up of little cries and smiles (الحياة معمولة من صيحات وضحكات صغيرة). الفاعل هنا مش مهم."
+    }
+   ],
+   "ex": [],
+   "quiz": []
   }
  }
 ];
