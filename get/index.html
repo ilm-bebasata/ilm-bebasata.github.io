@@ -69,7 +69,7 @@ body{margin:0;background:var(--ds-bg);color:var(--ds-ink);font-family:var(--ds-a
 
   <main class="gbody">
 
-    <p class="glead"><b>حكايات</b> تطبيق مجاني يعلّمك إنجليزي بالقراءة: <b>186 قصة</b> على 6 مستويات من A1 لـ C2، الصوت بيمشي مع الكلمة اللي بتتقرا، واضغط أي كلمة صعبة يبان معناها بالعربي وتسمع نطقها.</p>
+    <p class="glead"><b>حكايات</b> تطبيق مجاني يعلّمك إنجليزي بالقراءة: <b><span id="gCount">قصص متدرجة</span></b> على 6 مستويات من A1 لـ C2، الصوت بيمشي مع الكلمة اللي بتتقرا، واضغط أي كلمة صعبة يبان معناها بالعربي وتسمع نطقها.</p>
 
     <div class="gcard">
       <a class="gdl" href="https://github.com/ilm-bebasata/ilm-bebasata.github.io/releases/download/v1.0.1/Hekayat-1.0.1.apk">
@@ -102,5 +102,18 @@ body{margin:0;background:var(--ds-bg);color:var(--ds-ink);font-family:var(--ds-a
     <p class="gfoot">علم ببساطة © 2026 · <a href="../hub/">كل حاجة في مكان واحد</a></p>
   </main>
 </div>
+<script>
+/* العدد من english/stats.json (بيتولّد من window.STORIES بـ tools/story-stats.mjs) — مش مكتوب بالإيد */
+(function () {
+  var el = document.getElementById('gCount');
+  if (!el) return;
+  fetch('../english/stats.json', {cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && d.stories) { el.textContent = d.stories + ' قصة'; }
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
