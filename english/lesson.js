@@ -152,11 +152,14 @@ function feedback(ok, why, box){
 }
 function nextExercise(){ LES.qi++; renderExercise(); }
 function finishExercises(){
+  /* البوب-أب مش يغطّي شاشة الأونبوردنغ ولا شاشة النتيجة */
+  var onbOn = false;
+  try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
   if(LES.phase==="ex"){
-    try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){}
+    if(!onbOn){ try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){} }
     go("s-read"); startStory(LES.story.id); return;
   }
-  try{ if(window.CELEBRATE&&CELEBRATE.xp) CELEBRATE.xp(LES.correct*5,{total:LES.ex.length*5}); }catch(e){}
+  /* كويز النهاية: النتيجة نفسها فيها الأرقام، مفيش داعي لبوپ-أب فوقها */
   // نتيجة الكويز
   var total=LES.ex.length;
   document.getElementById("resultArea").innerHTML=
