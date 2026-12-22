@@ -508,3 +508,12 @@ var STORIES_CLASSICS_BATCH1=[
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/3189","note":"retold by Hekayat from the public-domain original"}
 }
 ];
+
+/* push into the main STORIES array (same pattern as the other packs) */
+(function(){
+  try{
+    if(typeof STORIES==='undefined') return;
+    var have={}; STORIES.forEach(function(x){ have[x.id]=1; });
+    STORIES_CLASSICS_BATCH1.forEach(function(x){ x.isClassic=1; if(!have[x.id]){ STORIES.push(x); have[x.id]=1; } });
+  }catch(e){}
+})();
