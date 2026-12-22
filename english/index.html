@@ -1645,7 +1645,7 @@ body.hk-en .aboutp{text-align:left}
 <script src="chapter-art.js?v=1"></script>
 <script src="celebrate.js?v=2"></script>
 <script src="hk-goal-fix.js?v=3"></script>
-<script src="dashboard.js?v=3"></script>
+<script src="dashboard.js?v=4"></script>
 <script src="grammar.js?v=1"></script>
 <script src="voa-stories.js?v=12"></script>
 <script src="vocab.js?v=11"></script>
@@ -2094,16 +2094,17 @@ body.hk-en .aboutp{text-align:left}
 <script src="azkar.js?v=1" defer></script>
 <script src="listenbook.js?v=1"></script>
 <script src="hk-errors-fix.js" defer></script>
-<script src="hk-text-fix.js" defer></script>
+<script src="hk-text-fix.js?v=2" defer></script>
 <link rel="stylesheet" href="hakayat-tokens.css" id="hkTokens">
 <link rel="stylesheet" href="hk-declutter.css?v=2" id="hkDeclutterCSS">
 <link rel="stylesheet" href="hk-chat-theme.css" id="hkChatTheme">
 <link rel="stylesheet" href="hk-reader-header.css">
+<link rel="stylesheet" href="hk-structure.css?v=1">
 <script src="hakayat-ds.js" defer></script>
 <script src="hk-declutter.js?v=2" defer></script>
 <script src="hk-reader-header.js" defer></script>
-<script src="hk-levels-lock.js?v=7"></script>
-<script src="hk-level-exam.js?v=7"></script>
+<script src="hk-levels-lock.js?v=8"></script>
+<script src="hk-level-exam.js?v=8"></script>
 <script src="hk-copy-fix.js?v=4"></script>
 <script src="hk-plan.js?v=3"></script>
 <script src="hk-fun.js?v=4"></script>
@@ -2146,6 +2147,11 @@ body.hk-en .aboutp{text-align:left}
       for(var k=0;k<labs.length;k++){ labs[k].style.setProperty('color','#06302B','important'); }
     } catch(e){}
   }
+  /* نركّب كروت المسار بدري (dashboard بينتظر 900ms بنفسه) — البوابة تفضل زي ما هي */
+  function kickCards(){
+    try { if (window.DASHBOARD && DASHBOARD.refresh) { DASHBOARD.refresh(); } } catch(e) {}
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', kickCards); } else { kickCards(); }
   var iv=setInterval(function(){ fixContrast();
     var now=Date.now(), el=now-t0;
     if(!path.classList.contains('on')){ clearInterval(iv); ready(); return; }
