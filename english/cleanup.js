@@ -466,7 +466,7 @@
   css.textContent=[
     '.ptop{flex-wrap:wrap!important;gap:6px!important;max-width:100%!important;padding:10px 10px 4px!important}',
     '.ptop>*{min-width:0!important;flex:0 1 auto!important}',
-    '#introBody button{min-height:44px!important;min-width:44px!important}',
+    '#introBody .hkkl-btn,#introBody button{min-height:44px!important;min-width:44px!important}',
     '.hkWords .vrow{min-width:0!important}',
     '.hkWords .vrow>div{min-width:0!important}',
     '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.5vw,18px)}',
@@ -486,8 +486,8 @@
     for(var i=0;i<nodes.length;i++){
       var b=nodes[i], r=b.getBoundingClientRect();
       if(!r.width||!r.height) continue;
-      if(r.width<44) b.style.minWidth='44px';
-      if(r.height<44) b.style.minHeight='44px';
+      if(r.width<44) b.style.setProperty('min-width','44px','important');
+      if(r.height<44) b.style.setProperty('min-height','44px','important');
     }
     var fab=document.querySelector('.hkg-fab');
     if(fab) fab.style.display=(on('s-path')||on('s-lib'))?'':'none';
