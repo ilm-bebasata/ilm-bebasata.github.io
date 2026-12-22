@@ -470,7 +470,7 @@
     '#introBody .hkkl-btn,#introBody button{min-height:44px!important;min-width:44px!important}',
     '.hkWords .vrow{min-width:0!important}',
     '.hkWords .vrow>div{min-width:0!important}',
-    '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.5vw,17px);line-height:1.25}',
+    '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:13.5px!important;line-height:1.35!important;white-space:nowrap}',
     '.hkWords .vrow{padding:8px 10px!important}',
     '.hkWords .spk{min-width:40px!important;min-height:40px!important;width:40px!important;height:40px!important}',
     '.hkWords .ar{overflow-wrap:anywhere}',
