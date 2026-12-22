@@ -170,11 +170,20 @@
     return out;
   }
   /* lower = أقل من مستواه · own = مستواه · next = اللي بعده · above = أعلى منه */
+  /* أعلى مستوى مفتوح (بيتكتب من نجاح اختبار المستوى في hk-level-exam.js) */
+  function unlockedIdx() {
+    var v = null;
+    try { v = String(ls('hk_unlocked_v1') || '').toUpperCase(); } catch (e) { v = ''; }
+    var i = idx(v);
+    return i < 0 ? -1 : i;
+  }
   function stateOf(code) {
     var c = norm(code);
     if (!c) { return 'unknown'; }
     if (!chosenLevel()) { return 'own'; }   /* لسه مختارش مستوى: كل الكروت مفتوحة للاختيار */
-    var u = idx(userLevel()), i = idx(c);
+    var u = idx(userLevel()), i = idx(c), un = unlockedIdx();
+    /* أي مستوى اتفتح بالاختبار = مفتوح بالكامل زي المستويات اللي تحته */
+    if (un >= 0 && i <= un) { return (i === u) ? 'own' : 'lower'; }
     if (i < u) { return 'lower'; }
     if (i === u) { return 'own'; }
     if (i === u + 1) { return 'next'; }
