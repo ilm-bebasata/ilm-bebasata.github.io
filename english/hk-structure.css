@@ -473,3 +473,42 @@
    so it stays readable while the node itself still reads as locked. */
 #pathList .pnode.locked .pn-lab{opacity:1!important;color:#8FA6AE!important}
 #pathList .pnode.locked .pn-lab .pn-lab-t{color:#8FA6AE!important}
+
+/* ==========================================================================
+   9 · دفعة v115: هيدر القارئ + ثيم الشات + شرايب التقدم
+   ========================================================================== */
+
+/* 9أ · هيدر القارئ: المحتوى كان بيخلص على حرف الهيدر بالظبط (آخر شريط لازق
+   في أول الصورة). مسافة تحت = نفس التنفّس اللي في باقي البلوكات. */
+#s-read .rhead{padding-bottom:var(--hks-2)!important}
+#s-read .rhead .hkf-rbar{margin-top:var(--hks-1)!important}
+
+/* 9ب · شاشة الشات: مقاسة بالفعل على نفس التوكنز (hk-chat-theme.css بتحكمها
+   بـ#gcWrap#gcWrap) — مفيش override محتاجينه هنا. */
+
+/* 9ج · شرايب التقدم في المكتبة: كانت 5px ومسارها #223C45 (كونتراست 1.29:1
+   على الكارت = مش باينة). بقت 6px زي شرايب القصص ومسار أوضح. */
+#s-lib .hkbs-bar,#s-lib .pbar{
+  height:6px!important;
+  border-radius:999px!important;
+  background:#3E5F6C!important;
+}
+#s-lib .hkbs-bar i,#s-lib .pbar i,#s-lib .pbar > span,#s-lib .pbar > i{
+  height:100%!important;
+  border-radius:999px!important;
+  background:var(--ds-warm,#F2A03D)!important;
+}
+/* 9د · إشعار القفل (toast) في القارئ كان بيقعد فوق سطرين من نص القصة.
+   في القارئ بنحطه في شريط الصورة اللي فوق (109px هيدر + 12) — مساحة مش نص. */
+:root{--hks-rhead:109px}
+body:has(#s-read.on) #toast,
+body.reading #toast{
+  top:calc(var(--hks-rhead) + var(--hks-3))!important;
+  bottom:auto!important;
+  max-width:min(92vw,340px)!important;
+  width:fit-content!important;
+  padding:var(--hks-2) var(--hks-3)!important;
+  border-radius:var(--hks-3)!important;
+  font-size:13px!important;
+  text-align:center!important;
+}
