@@ -556,13 +556,20 @@
     if(el.getAttribute('data-hkbdi')===t) return;
     el.setAttribute('data-hkbdi',t);
     var s=t.replace(/"([^"]*)"/g,'«$1»').replace(/"/g,'');
-    var out='',re=/[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*/g,m,last=0;
-    while((m=re.exec(s))){
-      if(m.index>last) out+=s.slice(last,m.index);
-      out+='<bdi dir="ltr">'+m[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</bdi>';
-      last=m.index+m[0].length;
+    function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+    var out='',parts=s.split(/(«[^»]*»)/);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      if(!p) continue;
+      if(p.charAt(0)==='«'){ out+='<bdi dir="ltr">'+esc(p)+'</bdi>'; continue; }
+      var re=/[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*/g,m,last=0;
+      while((m=re.exec(p))){
+        if(m.index>last) out+=esc(p.slice(last,m.index));
+        out+='<bdi dir="ltr">'+esc(m[0])+'</bdi>';
+        last=m.index+m[0].length;
+      }
+      out+=esc(p.slice(last));
     }
-    out+=s.slice(last);
     el.innerHTML=out;
   }
 
