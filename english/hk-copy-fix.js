@@ -198,6 +198,9 @@
     if (!LV) return;
     var nm = en() ? (EN_NAME[code] || LV.name) : LV.name;
     txt(sub, code + " · " + nm + " · " + levelLabel(code));
+    /* عنوان شاشة المكتبة: «مكتبة متوسط» / «Intermediate library» */
+    var ttl = document.getElementById("libTitle");
+    if (ttl) txt(ttl, en() ? ((EN_NAME[code] || LV.name) + " library") : ("مكتبة " + LV.name));
   }
 
   /* ================= 6) الأرقام: بار «تحميل المستوى» ================= */

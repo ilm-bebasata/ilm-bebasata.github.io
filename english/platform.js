@@ -43,6 +43,14 @@
     t.textContent = msg; t.className = "on";
     clearTimeout(t._t); t._t = setTimeout(function () { t.className = ""; }, 2200);
   }
+  /* ---------- لغة الواجهة (hk_lang_v1) ---------- */
+  function en() {
+    try { if (document.body && document.body.classList.contains("hk-en")) return true; } catch (e) {}
+    try { return String(localStorage.getItem("hk_lang_v1") || "").toLowerCase() === "en"; } catch (e) {}
+    return false;
+  }
+  function L(ar, e) { return en() ? e : ar; }
+
   function bytes(s) {
     var n = 0, i, c;
     for (i = 0; i < s.length; i++) {
@@ -56,9 +64,9 @@
   }
   function kb(n) {
     if (n == null) return "—";
-    if (n < 1024) return n + " بايت";
+    if (n < 1024) return n + (en() ? " B" : " بايت");
     var k = n / 1024;
-    return (k < 10 ? Math.round(k * 10) / 10 : Math.round(k)) + " ك.ب";
+    return (k < 10 ? Math.round(k * 10) / 10 : Math.round(k)) + (en() ? " KB" : " ك.ب");
   }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function todayKey() {
@@ -374,27 +382,27 @@
     function paint(state, size) {
       if (state === "ok") {
         pill.className = "hkx-pill hkx-ok";
-        pill.textContent = "✓ متخزن";
+        pill.textContent = L("✓ متخزن", "✓ Saved");
         act.className = "hkx-act hkx-ghost";
-        act.textContent = "متخزن ✓";
+        act.textContent = L("متخزن ✓", "Saved ✓");
         act.removeAttribute("aria-busy");
       } else if (state === "busy") {
         pill.className = "hkx-pill";
-        pill.textContent = "بيتحمّل…";
+        pill.textContent = L("بيتحمّل…", "Downloading…");
         act.className = "hkx-act";
         act.setAttribute("aria-busy", "true");
-        act.textContent = "لحظة…";
+        act.textContent = L("لحظة…", "One moment…");
       } else if (state === "no") {
         pill.className = "hkx-pill";
-        pill.textContent = "مش متخزن";
+        pill.textContent = L("مش متخزن", "Not saved");
         act.className = "hkx-act";
-        act.textContent = "جرّب تاني";
+        act.textContent = L("جرّب تاني", "Try again");
         act.removeAttribute("aria-busy");
       } else if (state === "idle") {
         pill.className = "hkx-pill";
-        pill.textContent = "مش متخزن";
+        pill.textContent = L("مش متخزن", "Not saved");
         act.className = "hkx-act";
-        act.textContent = "حمّل القصة";
+        act.textContent = L("حمّل القصة", "Download story");
         act.removeAttribute("aria-busy");
       }
       var sz = row.querySelector(".hkx-size");
@@ -446,6 +454,7 @@
 
   /* عدّ عربي واحد لكل عدد قصص (بيجي من hk-levels-lock.js لو موجود) */
   function storyCount(n) {
+    if (en()) { n = Math.round(Number(n) || 0); return n + (n === 1 ? " story" : " stories"); }
     if (typeof window.hkStoryCount === "function") return window.hkStoryCount(n);
     n = Math.round(Number(n) || 0);
     if (n === 1) return "قصة واحدة";
@@ -470,13 +479,16 @@
       f = storyFile(stories[j].id);
       perFile[f] = (perFile[f] || 0) + 1;
     }
-    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + storyCount(nSt);
-    bar.querySelector("p").textContent = "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إن قصص المستوى متخزنة على جهازك ويحمّل اللي ناقص.";
+    bar.querySelector("h4").textContent = L("تحميل المستوى " + code + " · " + storyCount(nSt),
+      "Download level " + code + " · " + storyCount(nSt));
+    bar.querySelector("p").textContent = L(
+      "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إن قصص المستوى متخزنة على جهازك ويحمّل اللي ناقص.",
+      "The level stories come with the app from your first visit. This button checks they are stored on your device and downloads what is missing.");
     var sz = bar.querySelector("[data-s]");
     sz.textContent = "≈ " + kb(est);
     var pill = bar.querySelector("[data-p]");
     var act = bar.querySelector("[data-go]");
-    if (!nSt) { pill.textContent = "مفيش قصص"; act.style.display = "none"; return; }
+    if (!nSt) { pill.textContent = L("مفيش قصص", "No stories yet"); act.style.display = "none"; return; }
     act.style.display = "";
     var cached = {}, known = 0;
     function doneStories() {
@@ -487,10 +499,10 @@
     function count() {
       var n = doneStories(), full = known >= files.length && n >= nSt;
       pill.className = "hkx-pill" + (full ? " hkx-ok" : "");
-      if (!known) { pill.textContent = "بيفحص…"; return; }
-      pill.textContent = full ? ("✓ متخزن " + storyCount(nSt))
-        : ("متخزن " + n + " من " + storyCount(nSt));
-      act.textContent = full ? "متخزن ✓" : "حمّل المستوى";
+      if (!known) { pill.textContent = L("بيفحص…", "Checking…"); return; }
+      pill.textContent = full ? L("✓ متخزن " + storyCount(nSt), "✓ Saved: " + storyCount(nSt))
+        : L("متخزن " + n + " من " + storyCount(nSt), n + " of " + storyCount(nSt) + " saved");
+      act.textContent = full ? L("متخزن ✓", "Saved ✓") : L("حمّل المستوى", "Download level");
       act.className = "hkx-act" + (full ? " hkx-ghost" : "");
     }
     count();
@@ -508,7 +520,7 @@
       if (act.getAttribute("aria-busy") === "true") return;
       act.setAttribute("aria-busy", "true");
       var got = 0, i = 0;
-      act.textContent = "بيحمّل…";
+      act.textContent = L("بيحمّل…", "Downloading…");
       (function next() {
         if (i >= files.length) {
           act.removeAttribute("aria-busy");
@@ -528,7 +540,7 @@
           next();
         }).catch(function () {
           act.removeAttribute("aria-busy");
-          act.textContent = "جرّب تاني";
+          act.textContent = L("جرّب تاني", "Try again");
           say("مش قادر أحمل ملف — اتأكد من النت");
         });
       })();
@@ -580,7 +592,7 @@
       act.className = "hkx-act";
       act.setAttribute("role", "button");
       act.setAttribute("tabindex", "0");
-      act.textContent = "حمّل القصة";
+      act.textContent = L("حمّل القصة", "Download story");
       row.appendChild(act);
       body.appendChild(row);
       wireDownload(row, act, story, storyFile(story.id));
@@ -923,6 +935,15 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
   else ready();
+
+  /* تبديل اللغة: بار التحميل وصفوف التحميل ترسم تاني بالنص الصح */
+  var lg = en() ? "en" : "ar";
+  setInterval(function () {
+    var n = en() ? "en" : "ar";
+    if (n === lg) return;
+    lg = n;
+    try { decorateLib(true); } catch (e) {}
+  }, 700);
 
   /* واجهة صغيرة للتست والتصحيح اليدوي */
   window.HKP = {

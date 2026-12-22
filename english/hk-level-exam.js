@@ -27,6 +27,15 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  /* اسم القصة زي كروت المكتبة: الإنجليزي الأول والعربي بعده */
+  function storyLabel(s) {
+    if (!s) { return ''; }
+    var enT = esc(s.title || ''), arT = esc(s.titleAr || '');
+    if (arT && enT && arT !== enT) {
+      return '<bdi dir="ltr">' + enT + '</bdi> <span style="opacity:.55">/</span> <bdi dir="rtl">' + arT + '</bdi>';
+    }
+    return '<bdi dir="ltr">' + (enT || arT) + '</bdi>';
+  }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function pickOne(a) { return a.length ? a[rnd(a.length)] : null; }
   function shuffle(a) {
@@ -841,8 +850,8 @@
         h += '<div class="k">الجاي بعد ' + lv + '</div>';
         h += '<div class="t">' + nx + ' · ' + (LNAME[nx] || '') + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#8FA6B0" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>';
         if (first) {
-          var two = (first.titleAr || first.title) + (second ? (' · ' + (second.titleAr || second.title)) : '');
-          h += '<div class="l">أول قصتين: ' + esc(two) + '</div>';
+          var two = storyLabel(first) + (second ? (' · ' + storyLabel(second)) : '');
+          h += '<div class="l">أول قصتين: ' + two + '</div>';
         }
         h += '<div class="l" style="margin-top:4px">الباقي بيفتح لما تخلص ' + lv + '</div>';
         h += '<div class="hkex-chips">';

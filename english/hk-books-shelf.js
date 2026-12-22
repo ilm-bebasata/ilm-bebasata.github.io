@@ -41,6 +41,8 @@
     ".hkbs-sec .hkbs-pill{color:var(--ds-ink-2,#A9BDC4);background:var(--ds-ink-06,rgba(234,242,245,.06));border-color:var(--ds-raised,#223C45)}",
     "/* على شاشة المكتبة بس: أي زر تحكم يبقى هدفه 44×44 */",
     "#s-lib .iconbtn,#s-lib .hkx-act,#s-lib .hkx-act[role=button]{min-width:44px;min-height:44px}",
+    "body.hk-en .hkbs-en{text-align:left}",
+    "body.hk-en .hkbs-ar{text-align:left}",
     "@media (max-width:344px){.hkbs-cv{flex-basis:72px;width:72px;height:96px}.hkbs-en{font-size:14px}.hkbs-book{gap:10px;padding:9px}}",
     "@media (prefers-reduced-motion:reduce){.hkbs-book:active{transform:none}}"
   ].join("\n");
@@ -58,6 +60,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* لغة الواجهة (hk_lang_v1) — نفس المفتاح اللي بيستخدمه باقي التطبيق */
+  function EN() {
+    try { if (document.body && document.body.classList.contains("hk-en")) return true; } catch (e) {}
+    try { return String(localStorage.getItem("hk_lang_v1") || "").toLowerCase() === "en"; } catch (e) {}
+    return false;
+  }
+  function L(ar, en) { return EN() ? en : ar; }
   function num(n) {
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
@@ -108,18 +117,22 @@
     el.type = "button";
     el.className = "hkbs-book";
     el.setAttribute("onclick", "openStory('" + st.id + "')");
-    el.setAttribute("aria-label", "كتاب " + (st.titleAr || st.title || "") + " — " + tot + " فصول");
+    el.setAttribute("aria-label", L("كتاب " + (st.titleAr || st.title || "") + " — " + tot + " فصول",
+      "Book: " + (st.title || st.titleAr || "") + ", " + tot + (tot === 1 ? " chapter" : " chapters")));
     var art = (window.ART && ART[st.art]) || "";
-    var stt = pr.read ? "خلصت الكتاب ✓" : (pr.pos > 0 ? "كمّل من الفصل " + (pr.pos + 1) + " ›" : "اقرا الكتاب ›");
+    var stt = pr.read ? L("خلصت الكتاب ✓", "Book finished ✓")
+      : (pr.pos > 0 ? L("كمّل من الفصل " + (pr.pos + 1) + " ›", "Continue from chapter " + (pr.pos + 1) + " ›")
+      : L("اقرا الكتاب ›", "Read the book ›"));
     el.innerHTML =
       '<span class="hkbs-cv">' + art +
-        '<span class="hkbs-tag">كتاب</span>' +
+        '<span class="hkbs-tag">' + L("كتاب", "Book") + '</span>' +
         '<span class="hkbs-lv">' + esc(st.level || code) + '</span>' +
       '</span>' +
       '<span class="hkbs-bd">' +
         '<span class="hkbs-en">' + esc(st.title || "") + '</span>' +
         '<span class="hkbs-ar">' + esc(st.titleAr || "") + '</span>' +
-        '<span class="hkbs-meta"><b>' + tot + '</b> فصول · <b>' + num(words) + '</b> كلمة</span>' +
+        '<span class="hkbs-meta"><b>' + tot + '</b> ' + L("فصول", "chapters") +
+          ' · <b>' + num(words) + '</b> ' + L("كلمة", "words") + '</span>' +
         '<span class="hkbs-foot">' +
           '<span class="hkbs-bar"><i style="width:' + pr.pct + '%"></i></span>' +
           '<span class="hkbs-st' + (pr.read ? " ok" : "") + '">' + stt + '</span>' +
@@ -156,7 +169,7 @@
       return String(a.level || "").localeCompare(String(b.level || ""));
     });
 
-    var key = code + "|" + bs.map(function (b) {
+    var key = (EN() ? "en" : "ar") + "|" + code + "|" + bs.map(function (b) {
       var p = progressOf(b);
       return b.id + ":" + p.pos + (p.read ? "r" : "");
     }).join(",") + "|" + list.querySelectorAll(".card.story").length;
@@ -167,7 +180,8 @@
     shelf.id = SHELF_ID;
     var head = document.createElement("div");
     head.className = "hkbs-head";
-    head.innerHTML = '<h3>كتب</h3><span class="hkbs-pill">' + bs.length + ' كتب</span>';
+    head.innerHTML = '<h3>' + L("كتب", "Books") + '</h3><span class="hkbs-pill">' +
+      L(bs.length + ' كتب', bs.length + (bs.length === 1 ? ' book' : ' books')) + '</span>';
     shelf.appendChild(head);
     for (i = 0; i < bs.length; i++) shelf.appendChild(bookCard(bs[i], code));
     if (oldShelf && oldShelf.parentNode) oldShelf.parentNode.removeChild(oldShelf);
@@ -181,16 +195,10 @@
       var sec = document.createElement("div");
       sec.id = SEC_ID;
       sec.className = "hkbs-sec";
-      sec.innerHTML = '<h3>قصص</h3><span class="hkbs-pill">' + nStories + ' قصة</span>';
+      sec.innerHTML = '<h3>' + L("قصص", "Stories") + '</h3><span class="hkbs-pill">' +
+        L(nStories + ' قصة', nStories + (nStories === 1 ? ' story' : ' stories')) + '</span>';
       list.insertBefore(sec, first);
     }
-
-    /* 3) عنوان المكتبة يبقى «مكتبة» مش «قصص» */
-    var LV = (window.LEVELS || []).filter(function (x) { return x.code === code; })[0];
-    var t = document.getElementById("libTitle");
-    var sub = document.getElementById("libSub");
-    if (LV && t) t.textContent = "مكتبة " + LV.name;
-    if (LV && sub) sub.textContent = code + " · " + LV.name + " · " + nStories + " قصة · " + bs.length + " كتب";
   }
 
   /* ---------- التركيب ---------- */
@@ -237,4 +245,13 @@
     tries++;
     if (boot() || tries > 25) clearInterval(timer);
   }, 400);
+
+  /* تبديل اللغة: الرف يرسم تاني بالنص الصح */
+  var lg = EN() ? "en" : "ar";
+  setInterval(function () {
+    var n = EN() ? "en" : "ar";
+    if (n === lg) return;
+    lg = n;
+    try { paint(true); } catch (e) {}
+  }, 700);
 })();

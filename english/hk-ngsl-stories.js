@@ -29,6 +29,15 @@
     return false;
   }
 
+  /* ---------------- اللغة (hk_lang_v1) ---------------- */
+  function EN() {
+    try { if (document.body && document.body.classList.contains('hk-en')) return true; } catch (e) {}
+    try { return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase() === 'en'; } catch (e) {}
+    return false;
+  }
+  function L(ar, en) { return EN() ? en : ar; }
+  function words(n) { return EN() ? (n + (n === 1 ? ' word' : ' words')) : (n + ' كلمة'); }
+
   /* ---------------- عدّاد التغطية ---------------- */
   function coverage() {
     var out = { known: 0, total: 0, pct: 0 };
@@ -66,6 +75,9 @@
   var CSS = [
     /* ===== القسم جوه المكتبة ===== */
     '#hkgSec{margin:0 0 16px;direction:rtl}',
+    '#hkgSec.hken{direction:ltr}',
+    '#hkgSec.hken .hkg-card{text-align:left}',
+    '#hkgSec.hken .hkg-hd h3{text-align:left}',
     '#hkgSec .hkg-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}',
     '#hkgSec .hkg-hd h3{font:800 15px/1.35 "Cairo",system-ui,sans-serif;color:#EAF2F5;margin:0}',
     '#hkgSec .hkg-hd .hkg-cnt{font:800 11px/1 "Cairo",system-ui,sans-serif;color:#07201D;background:#3FD4C0;',
@@ -130,11 +142,12 @@
   function card(s, row) {
     var b = el('button', 'hkg-card' + (row.read ? ' done' : ''));
     b.type = 'button';
-    b.setAttribute('aria-label', s.title + ' · ' + s.level + ' · ' + s.words.length + ' كلمة');
+    b.setAttribute('aria-label', L(s.title + ' · ' + s.level + ' · ' + s.words.length + ' كلمة',
+      s.title + ' · ' + s.level + ' · ' + s.words.length + ' words'));
     b.appendChild(el('span', 'hkg-ttl', s.title));
     var meta = el('span', 'hkg-meta');
     meta.appendChild(el('span', 'hkg-lv', s.level));
-    meta.appendChild(el('span', '', s.words.length + ' كلمات'));
+    meta.appendChild(el('span', '', words(s.words.length)));
     if (row.read) meta.appendChild(el('span', 'hkg-ok', '\u2713'));
     b.appendChild(meta);
     b.onclick = function () { openStory(s); };
@@ -142,19 +155,22 @@
   }
 
   function buildSection() {
-    var sec = el('div', '');
+    var sec = el('div', EN() ? 'hken' : '');
     sec.id = SEC_ID;
 
     var hd = el('div', 'hkg-hd');
-    hd.appendChild(el('h3', '', 'قصص كلماتك الناقصة'));
+    hd.appendChild(el('h3', '', L('قصص كلماتك الناقصة', 'Stories for your missing words')));
     var n = missingTotal();
-    hd.appendChild(el('span', 'hkg-cnt', n + ' كلمة'));
+    hd.appendChild(el('span', 'hkg-cnt', words(n)));
     sec.appendChild(hd);
 
     var cov = coverage();
     var line = el('div', 'hkg-cov');
-    line.innerHTML = 'بتفهم <b dir="ltr">' + cov.pct + '%</b> من إنجليزي الحياة اليومية — ' +
-      'القصص دي بتغطي الكلمات الشائعة اللي لسه ناقصة عندك.';
+    line.innerHTML = EN()
+      ? 'You understand <b dir="ltr">' + cov.pct + '%</b> of everyday English. ' +
+        'These stories cover the common words you are still missing.'
+      : 'بتفهم <b dir="ltr">' + cov.pct + '%</b> من إنجليزي الحياة اليومية — ' +
+        'القصص دي بتغطي الكلمات الشائعة اللي لسه ناقصة عندك.';
     sec.appendChild(line);
 
     var grid = el('div', 'hkg-grid');
@@ -245,7 +261,7 @@
     top.appendChild(el('h2', '', title));
     var x = el('button', 'hkg-x', '\u2715');
     x.type = 'button';
-    x.setAttribute('aria-label', 'إغلاق');
+    x.setAttribute('aria-label', L('إغلاق', 'Close'));
     x.onclick = onClose || close;
     top.appendChild(x);
     box.appendChild(top);
@@ -256,7 +272,9 @@
     if (!box) return;
     box.innerHTML = '';
     head(box, s.title);
-    box.appendChild(el('div', 'hkg-note', s.titleAr + ' · ' + s.level + ' · اضغط أي سطر تشوف ترجمته، واضغط الكلمة الأخضر تشوف معناها.'));
+    box.appendChild(el('div', 'hkg-note', L(
+      s.titleAr + ' · ' + s.level + ' · اضغط أي سطر تشوف ترجمته، واضغط الكلمة الأخضر تشوف معناها.',
+      s.title + ' · ' + s.level + ' · Tap any line to see its translation, and tap a green word to see its meaning.')));
 
     var wrap = el('div', 'hkg-read');
     wrap.id = 'hkgRead';
@@ -288,7 +306,7 @@
     });
     box.appendChild(wrap);
 
-    var done = el('button', 'hkg-done', 'خلصت القصة \u2713');
+    var done = el('button', 'hkg-done', L('خلصت القصة \u2713', 'Finished the story \u2713'));
     done.type = 'button';
     done.onclick = function () { finishStory(s); };
     box.appendChild(done);
@@ -319,22 +337,23 @@
     if (!box) return;
     box.innerHTML = '';
     head(box, s.title);
-    box.appendChild(el('div', 'hkg-big', '+' + added + ' كلمة'));
+    box.appendChild(el('div', 'hkg-big', L('+' + added + ' كلمة', '+' + added + (added === 1 ? ' word' : ' words'))));
     var c = el('div', 'hkg-cov2');
-    c.innerHTML = '<div class="hkg-lbl">تغطيتك من NGSL</div>' +
+    c.innerHTML = '<div class="hkg-lbl">' + L('تغطيتك من NGSL', 'Your NGSL coverage') + '</div>' +
       '<b dir="ltr" class="hkg-nums">' + before.pct + '% \u2192 ' + after.pct + '%</b>' +
       '<div class="hkg-bar"><i style="width:' + after.pct + '%"></i></div>' +
-      '<div class="hkg-sub">' + after.known + ' من ' + after.total + ' كلمة. الكلمات اتحفظت في «كلماتي».</div>';
+      '<div class="hkg-sub">' + L(after.known + ' من ' + after.total + ' كلمة. الكلمات اتحفظت في «كلماتي».',
+        after.known + ' of ' + after.total + ' words. The words are saved in My words.') + '</div>';
     box.appendChild(c);
 
     var next = rank().filter(function (r) { return !r.read; })[0];
     if (next) {
-      var nb = el('button', 'hkg-done', 'القصة اللي بعدها: ' + next.s.title + ' \u2039');
+      var nb = el('button', 'hkg-done', L('القصة اللي بعدها: ' + next.s.title + ' \u2039', 'Next story: ' + next.s.title + ' \u203A'));
       nb.type = 'button';
       nb.onclick = function () { openStory(next.s); };
       box.appendChild(nb);
     }
-    var lb = el('button', 'hkg-done hkg-alt', 'تمام');
+    var lb = el('button', 'hkg-done hkg-alt', L('تمام', 'OK'));
     lb.type = 'button';
     lb.onclick = close;
     box.appendChild(lb);
@@ -361,12 +380,20 @@
     /* لو السكربت اتحمّل قبل ما المكتبة تترندر */
     setTimeout(function () { try { hookLib(); mount(); } catch (e) {} }, 600);
     setTimeout(function () { try { mount(); } catch (e) {} }, 1800);
+    /* تبديل اللغة: القسم يترسم تاني بالنص الصح */
+    var lg = EN() ? 'en' : 'ar';
+    setInterval(function () {
+      var n = EN() ? 'en' : 'ar';
+      if (n === lg) return;
+      lg = n;
+      try { mount(); } catch (e) {}
+    }, 700);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
   window.HKNGSL = {
-    version: '2.0',
+    version: '2.1',
     stories: ST.length,
     coverage: coverage,
     rank: rank,

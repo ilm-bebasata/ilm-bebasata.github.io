@@ -247,6 +247,11 @@
     'background:rgba(147,211,51,.16);color:#BFF08A;font-size:11px;font-weight:900}',
     '#hklNextCard .hkl-nc-lt{flex:1;min-width:0;font-size:13px;font-weight:800;color:#EAF3F8;',
     'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}',
+    '#hklNextCard .hkl-nc-lt{display:flex;flex-direction:column;gap:2px;white-space:normal;overflow:visible}',
+    '#hklNextCard .hkl-nc-en{font-size:13px;font-weight:800;color:#EAF3F8;line-height:1.25;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '#hklNextCard .hkl-nc-ar{font-size:11.5px;font-weight:600;color:#9BB0BA;line-height:1.3;font-style:normal;',
+    'white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '#hklNextCard .hkl-nc-go{font-size:16px;color:#8FA3AD;flex:0 0 auto}',
     '#hklNextCard .hkl-nc-foot{margin-top:11px;padding-top:9px;border-top:1px solid #2A3B43;',
     'font-size:11.5px;font-weight:700;color:#8FA3AD}',
@@ -351,6 +356,14 @@
     var ar = !isEn() && s.titleAr;
     return ar ? s.titleAr : s.title;
   }
+  /* اسم القصة بنفس شكل كروت المكتبة: الإنجليزي الأول والعربي تحته */
+  function lessonTitle(s) {
+    if (!s || (!s.title && !s.titleAr)) { return '<b class="hkl-nc-en">' + esc(t('noStories')) + '</b>'; }
+    var enT = s.title || '', arT = s.titleAr || '';
+    var out = '<b class="hkl-nc-en" dir="ltr">' + esc(enT || arT) + '</b>';
+    if (arT && enT && arT !== enT) out += '<i class="hkl-nc-ar" dir="rtl">' + esc(arT) + '</i>';
+    return out;
+  }
 
   /* ---------------- المسار ---------------- */
   function paintPath() {
@@ -405,7 +418,7 @@
       for (var i = 0; i < open.length; i++) {
         html += '<button class="hkl-nc-lesson" type="button" data-sid="' + esc(open[i].id) + '">' +
           '<span class="hkl-nc-n">' + (i + 1) + '</span>' +
-          '<span class="hkl-nc-lt">' + esc(storyTitle(open[i])) + '</span>' +
+          '<span class="hkl-nc-lt">' + lessonTitle(open[i]) + '</span>' +
           '<span class="hkl-nc-go">›</span></button>';
       }
       html += '</div>';
