@@ -555,7 +555,7 @@
     if(!/[A-Za-z]/.test(t)) return;
     if(el.getAttribute('data-hkbdi')===t) return;
     el.setAttribute('data-hkbdi',t);
-    var s=t.replace(/"([^"]*)"/g,'«$1»');
+    var s=t.replace(/"([^"]*)"/g,'«$1»').replace(/"/g,'');
     var out='',re=/[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*/g,m,last=0;
     while((m=re.exec(s))){
       if(m.index>last) out+=s.slice(last,m.index);
@@ -569,12 +569,11 @@
   function fixAll(){
     var gs=document.querySelectorAll('.gram .gb,.gram .gt');
     for(var i=0;i<gs.length;i++){ try{ fixText(gs[i]); }catch(e){} }
-    var nodes=document.querySelectorAll('.ptop .pchip,.ptop span,.ptop b');
-    for(var j=0;j<nodes.length;j++){
-      var n=nodes[j];
-      for(var k=0;k<n.childNodes.length;k++){
-        var c=n.childNodes[k];
-        if(c.nodeType===3&&/Mistake book/.test(c.nodeValue)) c.nodeValue=c.nodeValue.replace('Mistake book','Mistakes');
+    var ptop=document.querySelector('.ptop');
+    if(ptop&&window.NodeFilter){
+      var tw=document.createTreeWalker(ptop,NodeFilter.SHOW_TEXT,null,false),tn;
+      while((tn=tw.nextNode())){
+        if(/Mistake book/.test(tn.nodeValue)) tn.nodeValue=tn.nodeValue.replace('Mistake book','Mistakes');
       }
     }
     var mine=document.getElementById('s-mine');
