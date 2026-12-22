@@ -210,7 +210,7 @@
   width:auto!important;
   max-width:min(210px,68vw)!important;
   overflow:hidden;text-overflow:ellipsis;
-  padding:0 18px 0 6px;              /* 18 يمين = مكان الرقم */
+  padding:0 24px 0 6px;              /* 24 يمين = مكان الرقم + مسافة */
   background:var(--hks-page);
   border-radius:var(--hks-1);
   z-index:2;
