@@ -475,7 +475,7 @@
     '.hkWords .ar{overflow-wrap:anywhere}',
     '#hksIn button,.hkg-ov button,.hkl-pop button,#hkmRoot button{min-height:44px!important}',
     '.hkg-fab{width:56px!important;height:56px!important;min-width:56px!important;padding:0!important;border-radius:50%!important;left:auto!important;right:14px!important;bottom:76px!important;font-size:0!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}',
-    '.hkg-fab::after{content:"\1F4DA";font-size:24px!important;line-height:1!important}',
+    '.hkg-fab::after{content:"\\1F4DA ";font-size:24px!important;line-height:1!important}',
     '#hksIn .hks-x,.hkg-ov .hkg-x,.hkl-pop .hkl-x,#hkmRoot .hkm-x{min-width:44px!important;min-height:44px!important}'
   ].join('\n');
   document.head.appendChild(css);
@@ -494,7 +494,7 @@
       if(r.height<44) b.style.setProperty('min-height','44px','important');
     }
     var fab=document.querySelector('.hkg-fab');
-    if(fab) fab.style.display='';
+    if(fab) fab.style.display=(on('s-read')||on('s-intro'))?'none':'';
     var pop=document.querySelector('.hkl-pop');
     if(pop&&!on('s-read')&&pop.style.display!=='none') pop.style.display='none';
   }
