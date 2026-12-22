@@ -395,7 +395,7 @@
       var c=card(k.w,k.ar);
       var en=c.querySelector('.en');
       var L=String(k.w||'').length;
-      if(en){ if(L>11) en.style.fontSize='13px'; else if(L>8) en.style.fontSize='15px'; }
+      if(en){ if(L>11) en.style.fontSize='12px'; else if(L>7) en.style.fontSize='13px'; else if(L>5) en.style.fontSize='15px'; en.style.letterSpacing='-.2px'; }
       grid.appendChild(c);
     });
     var anchor=body.querySelector('.sec-title');
@@ -471,7 +471,8 @@
     '.hkWords .vrow{min-width:0!important}',
     '.hkWords .vrow>div{min-width:0!important}',
     '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.5vw,17px);line-height:1.25}',
-    '.hkWords .vrow{padding:10px!important}',
+    '.hkWords .vrow{padding:8px 10px!important}',
+    '.hkWords .spk{min-width:40px!important;min-height:40px!important;width:40px!important;height:40px!important}',
     '.hkWords .ar{overflow-wrap:anywhere}',
     '#hksIn button,.hkg-ov button,.hkl-pop button,#hkmRoot button{min-height:44px!important}',
     '.hkg-fab{width:56px!important;height:56px!important;min-width:56px!important;padding:0!important;border-radius:50%!important;left:auto!important;right:14px!important;bottom:76px!important;font-size:0!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}',
@@ -495,7 +496,7 @@
       if(r.height<44) b.style.setProperty('min-height','44px','important');
     }
     var fab=document.querySelector('.hkg-fab');
-    if(fab){ if(on('s-read')||on('s-intro')) fab.style.setProperty('display','none','important'); else fab.style.removeProperty('display'); }
+    if(fab){ if(on('s-read')||on('s-intro')||on('s-ex')||on('s-quiz')) fab.style.setProperty('display','none','important'); else fab.style.removeProperty('display'); }
     var pop=document.querySelector('.hkl-pop');
     if(pop&&!on('s-read')&&pop.style.display!=='none') pop.style.display='none';
   }
