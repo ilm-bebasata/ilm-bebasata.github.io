@@ -394,7 +394,8 @@
     w.list.forEach(function(k){
       var c=card(k.w,k.ar);
       var en=c.querySelector('.en');
-      if(en&&String(k.w||'').length>10) en.style.fontSize='14px';
+      var L=String(k.w||'').length;
+      if(en){ if(L>11) en.style.fontSize='13px'; else if(L>8) en.style.fontSize='15px'; }
       grid.appendChild(c);
     });
     var anchor=body.querySelector('.sec-title');
@@ -469,7 +470,8 @@
     '#introBody .hkkl-btn,#introBody button{min-height:44px!important;min-width:44px!important}',
     '.hkWords .vrow{min-width:0!important}',
     '.hkWords .vrow>div{min-width:0!important}',
-    '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.5vw,18px)}',
+    '.hkWords .en{overflow-wrap:anywhere;word-break:break-word;font-size:clamp(13px,3.5vw,17px);line-height:1.25}',
+    '.hkWords .vrow{padding:10px!important}',
     '.hkWords .ar{overflow-wrap:anywhere}',
     '#hksIn button,.hkg-ov button,.hkl-pop button,#hkmRoot button{min-height:44px!important}',
     '#hksIn .hks-x,.hkg-ov .hkg-x,.hkl-pop .hkl-x,#hkmRoot .hkm-x{min-width:44px!important;min-height:44px!important}'
