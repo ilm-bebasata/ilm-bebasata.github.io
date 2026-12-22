@@ -68,10 +68,19 @@ function renderExercise(){
   if(it.type==="mcq"||it.type==="fill"){
     var q=it.q||"";
     var opts=it.options.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('');
-    box.innerHTML=head+'<div class="qtext">'+q+'</div><div class="opts">'+opts+'</div><div class="fb" id="fb"></div>';
+    box.innerHTML=head+'<div class="qtext">'+q+'</div><div class="opts">'+opts+'</div><div class="fb" id="fb"></div>'+
+      '<button class="checkbtn" id="checkMcq" disabled>تحقق</button>';
+    var picked=null;
     box.querySelectorAll(".opt").forEach(function(b){
-      b.onclick=function(){ answerMcq(it, +b.dataset.i, box); };
+      b.onclick=function(){
+        if(b.disabled) return;
+        box.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});
+        b.classList.add("sel"); picked=+b.dataset.i;
+        var cb=document.getElementById("checkMcq"); if(cb) cb.disabled=false;
+      };
     });
+    var cb0=document.getElementById("checkMcq");
+    if(cb0){ cb0.onclick=function(){ if(picked===null) return; answerMcq(it, picked, box); }; }
   } else if(it.type==="match"){
     var left=it.pairs.map(function(p,i){return '<button class="mleft" data-i="'+i+'">'+p[0]+'</button>';}).join('');
     var rights=shuffle(it.pairs.map(function(p,i){return {t:p[1],i:i};}));
@@ -109,19 +118,27 @@ function renderExercise(){
       var ok=(ans.toLowerCase()===it.answer.toLowerCase().replace(/\s+/g," ").trim());
       feedback(ok, it.why||"", box);
       if(ok){LES.correct++;} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة"});}
-      setTimeout(nextExercise, ok?800:1600);
+      continueBtn();
     };
   }
 }
 function answerMcq(it, i, box){
   var ok=(i===it.answer);
-  box.querySelectorAll(".opt").forEach(function(b){ b.disabled=true; });
+  box.querySelectorAll(".opt").forEach(function(b){ b.disabled=true; b.classList.remove("sel"); });
   box.querySelectorAll(".opt")[i].classList.add(ok?"ok":"bad");
   if(!ok) box.querySelectorAll(".opt")[it.answer].classList.add("ok");
   if(it.say) speak(it.say,"en-US",0.85);
   if(ok){ LES.correct++; } else { LES.wrong.push({word:it.word||it.q, why:it.why||""}); if(it.word)srsMark(it.word); }
   feedback(ok, it.why||"", box);
-  setTimeout(nextExercise, ok?700:1700);
+  continueBtn();
+}
+/* زرار «تحقق» بيتحول «كمّل» بعد الإجابة — مفيش تقدّم أوتوماتيك */
+function continueBtn(){
+  var b=document.getElementById("checkMcq")||document.getElementById("checkOrder");
+  if(!b) return;
+  b.disabled=false;
+  b.textContent="كمّل ›";
+  b.onclick=nextExercise;
 }
 function feedback(ok, why, box){
   try{ if(window.CELEBRATE){ ok?CELEBRATE.correct():CELEBRATE.wrong(); } }catch(e){}
