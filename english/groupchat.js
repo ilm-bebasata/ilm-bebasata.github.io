@@ -552,11 +552,14 @@
     U.wrap.classList.remove("gc-hide");
     document.documentElement.classList.add("gc-lock");
     paintHead();
-    try { setMode("read"); } catch (e) {}
+    paintCompose();
+    if (U.cta) U.cta.hidden = true;
+    if (U.compose) U.compose.hidden = true;
+    try { setMode(""); } catch (e) {}
     U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641\u0629 \u0644\u0644\u0645\u0633\u062c\u0644\u064a\u0646 \u0628\u0633</b>' +
       '<span>\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0634\u0627\u0646 \u062a\u0642\u0631\u0627 \u0648\u062a\u0643\u062a\u0628 \u0641\u064a \u063a\u0631\u0641\u0629 \u0645\u0633\u062a\u0648\u0627\u0643. \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0643\u0631\u0648\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0645\u064a\u0633 \u0634\u063a\u0627\u0644\u0629 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628 \u0639\u0627\u062f\u064a.</span>' +
-      '<button type="button" data-act="signin">\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644</button>' +
-      '<button type="button" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628</button></div>';
+      '<button type="button" class="hk-keep" data-act="signin">\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644</button>' +
+      '<button type="button" class="hk-keep" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628</button></div>';
     var bs = U.list.querySelectorAll("[data-act]"), i;
     for (i = 0; i < bs.length; i++) {
       bs[i].onclick = function () {
