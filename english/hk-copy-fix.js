@@ -136,7 +136,7 @@
       '<p class="aboutp">أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا، وفي زرار «إبلاغ» على كل رسالة.</p>' +
       '<p class="aboutp">تقدر تطلب مسح حسابك وكل رسايلك في أي وقت من صفحة سياسة الخصوصية.</p>' +
       '<p class="aboutp">مفيش إعلانات ومفيش تتبع.</p>' +
-      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">سياسة الخصوصية الكاملة ↗</a></p>',
+      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">سياسة الخصوصية الكاملة ↗</a> · <a href="https://ilm-bebasata.github.io/terms/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">شروط الاستخدام ↗</a></p>',
     en:
       '<div class="sec-title" style="margin:0 0 6px">Privacy and data</div>' +
       '<p class="aboutp">Without an account: nothing about you is stored on our side. Your words and progress stay on your device - no name, no email, no phone number.</p>' +
@@ -144,7 +144,7 @@
       '<p class="aboutp">Any message with a link, phone number or social handle is rejected automatically, and every message has a Report button.</p>' +
       '<p class="aboutp">You can ask us to delete your account and all your messages at any time from the privacy policy page.</p>' +
       '<p class="aboutp">No ads, no tracking.</p>' +
-      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Full privacy policy ↗</a></p>'
+      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Full privacy policy ↗</a> · <a href="https://ilm-bebasata.github.io/terms/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Terms of use ↗</a></p>'
   };
 
   var HINT = {
