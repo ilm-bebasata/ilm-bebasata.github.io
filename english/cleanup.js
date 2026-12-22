@@ -259,7 +259,7 @@
 /* v69: سطر المصدر/الترخيص جوه هيدر شاشة الدرس وشاشة القراءة (مش على الكارت) */
 (function(){ try{
   var css=document.createElement('style');
-  css.textContent='#hkSrc{font-size:12px;line-height:1.6;margin:8px 2px 2px;opacity:.75;text-align:start}#hkSrc b{font-weight:600;opacity:.95}';
+  css.textContent='#hkSrc,#hkSrcIntro{font-size:12px;line-height:1.6;margin:8px 2px 2px;opacity:.75;text-align:start}#hkSrc b,#hkSrcIntro b{font-weight:600;opacity:.95}';
   document.head.appendChild(css);
 
   function nameOf(st){
@@ -285,9 +285,11 @@
   }
   function paint(host,st){
     if(!host) return;
-    var el=document.getElementById('hkSrc');
-    if(!el){ el=document.createElement('div'); el.id='hkSrc'; }
-    if(el.parentNode!==host) host.appendChild(el);
+    /* سطر المصدر لكل هيدر لوحده: قبل كده كان عنصر واحد بيتنقل بين شاشة المقدمة
+       والقارئ، فالقارئ كان بيبقى من غير السطر لحد أول رسم = قفزة 81→109 */
+    var id=(' '+(host.className||'')+' ').indexOf(' rhead ')>-1?'hkSrc':'hkSrcIntro';
+    var el=host.querySelector('#'+id);
+    if(!el){ el=document.createElement('div'); el.id=id; host.appendChild(el); }
     var t=srcOf(st);
     var want=t?('المصدر: '+t):'';
     if(el.getAttribute('data-src')===want) return;
