@@ -276,8 +276,7 @@
     var id=String(st.id||'');
     if(/^voa-/.test(id)) return 'VOA Learning English — ملك عام';
     if(/^cl-/.test(id)) return 'Project Gutenberg — ملك عام';
-    if(/^hk-/.test(id)) return 'تأليف حكايات';
-    return '';
+    return 'تأليف حكايات';
   }
   function isOn(id){
     var el=document.getElementById(id);
@@ -423,15 +422,17 @@
   }
 
   function bumpTouch(){
-    var scopes=[document.getElementById('s-words'),document.getElementById('hkdSheet')];
-    [].forEach.call(document.querySelectorAll('.sheet'),function(s){ scopes.push(s); });
-    scopes.forEach(function(sc){
+    var zones=[];
+    var on=document.querySelector('.screen.on');
+    if(on) zones.push(on);
+    [].forEach.call(document.querySelectorAll('.sheet,#hkdSheet,#sheet'),function(z){ zones.push(z); });
+    zones.forEach(function(sc){
       if(!sc) return;
-      [].forEach.call(sc.querySelectorAll('button'),function(b){
+      [].forEach.call(sc.querySelectorAll('button,input,select,textarea,.del,.spk'),function(b){
         var r=b.getBoundingClientRect();
-        if(r.width>0&&r.height>0&&(r.width<44||r.height<44)){
-          b.style.minWidth='44px'; b.style.minHeight='44px';
-        }
+        if(!r.width||!r.height) return;
+        if(r.width<44) b.style.minWidth='44px';
+        if(r.height<44) b.style.minHeight='44px';
       });
     });
   }
