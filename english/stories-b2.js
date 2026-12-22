@@ -21,36 +21,28 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الشقة اللي فوق",
     "sentences": [
      {
-      "en": "Sue and Johnsy shared a small flat on the top floor of an old building.",
-      "ar": "سو وجونزي كانوا ساكنين في شقة صغيرة في الدور الأخير في عمارة قديمة."
+      "en": "Sue and Johnsy shared a small flat on the top floor of an old building in a part of New York where painters and writers lived.",
+      "ar": "سو وجونزي كانوا ساكنين في شقة صغيرة في الدور الأخير في عمارة قديمة في حتة من نيويورك ساكن فيها رسامين وكتّاب."
      },
      {
-      "en": "The building stood in a part of New York where painters and writers lived.",
-      "ar": "العمارة كانت في حتة في نيويورك ساكن فيها رسامين وكتّاب."
+      "en": "Their window faced a brick wall and an old ivy plant, and in November a cold sickness came to the city and found Johnsy.",
+      "ar": "شباكهم كان بيطل على حيطة طوب وعلى نبتة لبلاب قديمة، وفي نوفمبر مرض بارد جه المدينة ولقى جونزي."
      },
      {
-      "en": "Their window faced a brick wall and an old ivy plant.",
-      "ar": "شباكهم كان بيطل على حيطة طوب وعلى نبتة لبلاب قديمة."
+      "en": "The doctor came once a day and spoke to Sue in the hallway, away from the bed.",
+      "ar": "الدكتور كان بييجي مرة في اليوم ويتكلم مع سو في الطرقة، بعيد عن السرير."
      },
      {
-      "en": "In November a cold sickness came to the city, and it found Johnsy.",
-      "ar": "في نوفمبر مرض بارد جه المدينة، ولقى جونزي."
-     },
-     {
-      "en": "The doctor came once a day and spoke to Sue in the hallway.",
-      "ar": "الدكتور كان بييجي مرة في اليوم ويتكلم مع سو في الطرقة."
-     },
-     {
-      "en": "He said her body was strong, but her mind had stopped wanting to live.",
+      "en": "He said that her body was strong, but that her mind had stopped wanting to live.",
       "ar": "قال إن جسمها قوي، بس دماغها بطلت تعوز تعيش."
      },
      {
-      "en": "He said that when a patient stops counting the days, medicine stops working.",
-      "ar": "قال إن المريض لما يبطل يعدّ الأيام، الدوا بيبطل يشتغل."
+      "en": "He added that when a patient stops counting the days, medicine stops working.",
+      "ar": "وزاد إن المريض لما يبطل يعدّ الأيام، الدوا بيبطل يشتغل."
      },
      {
-      "en": "Sue sat by the bed and drew pictures in a book, and Johnsy watched the window.",
-      "ar": "سو كانت تقعد جنب السرير ترسم في كشكول، وجونزي كانت بتبص على الشباك."
+      "en": "Sue sat by the bed and drew pictures in a book, while Johnsy watched the window and said nothing.",
+      "ar": "سو كانت تقعد جنب السرير ترسم في كشكول، وجونزي كانت بتبص على الشباك ومابتقولش حاجة."
      }
     ]
    },
@@ -58,36 +50,28 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · الورق",
     "sentences": [
      {
-      "en": "Johnsy was counting the leaves of the ivy plant outside.",
-      "ar": "جونزي كانت بتعدّ ورق اللبلاب اللي برا."
+      "en": "Johnsy was counting the leaves of the ivy plant outside, and she said that when the last leaf fell, she would die too.",
+      "ar": "جونزي كانت بتعدّ ورق اللبلاب اللي برا، وقالت إن آخر ورقة لما تقع، هي كمان هتموت."
      },
      {
-      "en": "She said that when the last leaf fell, she would die too.",
-      "ar": "قالت إن آخر ورقة لما تقع، هي كمان هتموت."
+      "en": "Sue told her to sleep, and then she went downstairs to find help.",
+      "ar": "سو قالتلها تنام، وبعدين نزلت تحت تدور على حد يساعد."
      },
      {
-      "en": "Sue told her to sleep, and went downstairs to find help.",
-      "ar": "سو قالتلها تنام، ونزلت تحت تدور على حد يساعد."
-     },
-     {
-      "en": "On the ground floor lived an old painter called Behrman.",
-      "ar": "في الدور الأرضي كان ساكن رسام عجوز اسمه بيرمان."
-     },
-     {
-      "en": "He was sixty, he drank too much, and he had painted nothing good for years.",
-      "ar": "كان عنده ستين سنة، وكان بيشرب كتير، ومن سنين ماعملش حاجة حلوة."
+      "en": "On the ground floor lived an old painter called Behrman, who was sixty, drank too much, and had painted nothing good for years.",
+      "ar": "في الدور الأرضي كان ساكن رسام عجوز اسمه بيرمان، عنده ستين سنة وبيشرب كتير ومن سنين ماعملش حاجة حلوة."
      },
      {
       "en": "He said he would one day paint a masterpiece, and the young painters laughed at him.",
       "ar": "كان بيقول إنه يوم من الأيام هيرسم تحفة، والرسامين الشباب كانوا بيضحكوا عليه."
      },
      {
-      "en": "Sue told him about the leaves, and he shouted that the idea was stupid.",
-      "ar": "سو حكات له عن الورق، فزعّق إن الفكرة دي غبية."
+      "en": "When Sue told him about the leaves, he shouted that the idea was stupid.",
+      "ar": "لما سو حكات له عن الورق، زعّق إن الفكرة دي غبية."
      },
      {
-      "en": "But he came upstairs with her and looked at Johnsy in the dark.",
-      "ar": "بس طلع معاها لفوق وبص على جونزي في الضلمة."
+      "en": "But he came upstairs with her and looked at Johnsy in the dark for a long time.",
+      "ar": "بس طلع معاها لفوق وبص على جونزي في الضلمة فترة طويلة."
      }
     ]
    },
@@ -95,32 +79,24 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الليلة",
     "sentences": [
      {
-      "en": "That night the rain fell hard and the wind shook the window.",
-      "ar": "بالليل المطر نزل جامد والهوا هزّ الشباك."
+      "en": "That night the rain fell hard and the wind shook the window, and in the morning Johnsy asked Sue to open the curtain.",
+      "ar": "بالليل المطر نزل جامد والهوا هزّ الشباك، والصبح جونزي طلبت من سو تفتح الستارة."
      },
      {
-      "en": "In the morning Johnsy asked Sue to open the curtain.",
-      "ar": "الصبح جونزي طلبت من سو تفتح الستارة."
-     },
-     {
-      "en": "One leaf was still there, dark green against the wall.",
-      "ar": "كانت لسه فيه ورقة واحدة، خضرا غامق على الحيطة."
-     },
-     {
-      "en": "Johnsy looked at it for a long time and said nothing.",
-      "ar": "جونزي بصت لها فترة طويلة ومقالتش حاجة."
+      "en": "One leaf was still there, dark green against the wall, and Johnsy looked at it for a long time and said nothing.",
+      "ar": "كانت لسه فيه ورقة واحدة، خضرا غامق على الحيطة، وجونزي بصت لها فترة طويلة ومقالتش حاجة."
      },
      {
       "en": "The next morning the leaf was still there, and the next.",
       "ar": "تاني يوم الصبح الورقة كانت لسه هناك، واليوم اللي بعده كمان."
      },
      {
-      "en": "On the third day she asked for soup, and the doctor smiled.",
-      "ar": "تالت يوم طلبت شوربة، والدكتور ابتسم."
+      "en": "On the third day she asked for soup, and the doctor smiled and said that she would live.",
+      "ar": "تالت يوم طلبت شوربة، والدكتور ابتسم وقال إنها هتعيش."
      },
      {
-      "en": "He said she would live, and that she had won a fight with herself.",
-      "ar": "قال إنها هتعيش، وإنها كسبت معركة مع نفسها."
+      "en": "He told Sue that Johnsy had won a fight with herself.",
+      "ar": "قال لسو إن جونزي كسبت معركة مع نفسها."
      },
      {
       "en": "Sue waited until the afternoon to tell her the rest.",
@@ -133,35 +109,27 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "Behrman had died that week in the hospital, of pneumonia.",
-      "ar": "بيرمان مات الأسبوع ده في المستشفى بالالتهاب الرئوي."
+      "ar": "بيرمان كان مات الأسبوع ده في المستشفى بالالتهاب الرئوي."
      },
      {
       "en": "The doorman found him in his room, wet and cold, with paint on his hands.",
       "ar": "البواب لقاه في أوضته، مبلول وبردان، وعلى إيده بوية."
      },
      {
-      "en": "Sue told Johnsy to look at the leaf again, closely.",
-      "ar": "سو قالت لجونزي تبص على الورقة تاني، من قريب."
+      "en": "Sue told Johnsy to look at the leaf again, closely, and Johnsy understood that it was not a leaf.",
+      "ar": "سو قالت لجونزي تبص على الورقة تاني من قريب، وجونزي فهمت إنها مش ورقة."
      },
      {
-      "en": "It was not a leaf. It was paint, on the wall, in the shape of a leaf.",
-      "ar": "مكانتش ورقة. كانت بوية على الحيطة على شكل ورقة."
-     },
-     {
-      "en": "He had painted it in the storm, on the night the last leaf fell.",
-      "ar": "هو رسمها في العاصفة، في الليلة اللي وقعت فيها آخر ورقة."
+      "en": "It was paint, on the wall, in the shape of a leaf, painted in the storm on the night the last leaf fell.",
+      "ar": "كانت بوية على الحيطة على شكل ورقة، اترسمت في العاصفة في الليلة اللي وقعت فيها آخر ورقة."
      },
      {
       "en": "Johnsy held Sue's hand and cried without a sound.",
       "ar": "جونزي مسكت إيد سو وعيّطت من غير صوت."
      },
      {
-      "en": "That winter Behrman finally painted his masterpiece.",
-      "ar": "الشتا ده بيرمان رسم تحفته أخيرًا."
-     },
-     {
-      "en": "It was one leaf, on a wall, and it saved a life.",
-      "ar": "كانت ورقة واحدة، على حيطة، وأنقذت حياة."
+      "en": "That winter Behrman finally painted his masterpiece: one leaf, on a wall, and it saved a life.",
+      "ar": "الشتا ده بيرمان رسم تحفته أخيرًا: ورقة واحدة على حيطة، وأنقذت حياة."
      }
     ]
    }
@@ -331,7 +299,14 @@ var STORIES_B2 = [
    "winter": "شتا",
    "finally": "أخيرًا",
    "saved": "وفّر / خلّص",
-   "life": "حياة"
+   "life": "حياة",
+   "away": "بعيد",
+   "from": "من",
+   "added": "زاد",
+   "while": "بينما",
+   "then": "بعدين",
+   "who": "اللي",
+   "understood": "فهم"
   },
   "key": [
    {
@@ -365,8 +340,28 @@ var STORIES_B2 = [
    {
     "w": "shape",
     "ar": "شكل"
+   },
+   {
+    "w": "life",
+    "ar": "حياة"
+   },
+   {
+    "w": "wind",
+    "ar": "هوا"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الماضي التام (had + التصريف التالت)",
+     "b": "بنستخدمه لما حاجة حصلت قبل حاجة تانية في الماضي: he had painted nothing good for years / Behrman had died that week / He had painted it in the storm. الحدث الأقدم بياخد had، واللي بعده ماضي بسيط."
+    },
+    {
+     "t": "جمل الوصل who / that",
+     "b": "who للشخص و that أو لا شيء للشيء: an old painter called Behrman, who was sixty / on the night the last leaf fell. الجملة الواصلة بتدّي معلومة زيادة عن الاسم من غير جملة جديدة."
+    }
+   ]
+  }
  },
  {
   "id": "b2-openwindow",
@@ -388,20 +383,12 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الزيارة",
     "sentences": [
      {
-      "en": "Framton Nuttel came to the country to rest his nerves.",
-      "ar": "فرامتون نوتل جه الريف عشان يريّح أعصابه."
+      "en": "Framton Nuttel came to the country to rest his nerves, and his sister had given him letters for people she had met years before.",
+      "ar": "فرامتون نوتل جه الريف عشان يريّح أعصابه، وأخته إدته جوابات لناس كانت عرفتها من سنين."
      },
      {
-      "en": "His sister had given him letters for people she had met years before.",
-      "ar": "أخته إدته جوابات لناس كانت عرفتها من سنين."
-     },
-     {
-      "en": "He arrived at a house in the afternoon with a letter in his hand.",
-      "ar": "وصل بيت بعد الضهر وجواب في إيده."
-     },
-     {
-      "en": "A girl of fifteen opened the door and said her aunt would come down.",
-      "ar": "بنت عندها خمستاشر سنة فتحت الباب وقالت إن عمتها هتنزل."
+      "en": "He arrived at a house in the afternoon with a letter in his hand, and a girl of fifteen opened the door.",
+      "ar": "وصل بيت بعد الضهر وجواب في إيده، وبنت عندها خمستاشر سنة فتحت الباب."
      },
      {
       "en": "Her name was Vera, and she spoke like a person twice her age.",
@@ -416,7 +403,7 @@ var STORIES_B2 = [
       "ar": "سألته لو يعرف حاجة عن عمتها، قال ميعرفش غير اسمها."
      },
      {
-      "en": "Vera smiled and said that her aunt had a great tragedy three years ago.",
+      "en": "Vera smiled and said that her aunt had had a great tragedy three years before.",
       "ar": "فيرا ابتسمت وقالت إن عمتها حصلت لها مأساة كبيرة من تلات سنين."
      }
     ]
@@ -425,36 +412,28 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · الشباك",
     "sentences": [
      {
-      "en": "She pointed at a large window that was open on a cold October afternoon.",
-      "ar": "أشارت على شباك كبير كان مفتوح في عصر أكتوبر بارد."
+      "en": "She pointed at a large window that was open on a cold October afternoon, and said that her aunt kept it open every day and waited.",
+      "ar": "أشارت على شباك كبير كان مفتوح في عصر أكتوبر بارد، وقالت إن عمتها بتسيبه مفتوح كل يوم وبتستنى."
      },
      {
-      "en": "She said that her aunt kept it open every day, and waited.",
-      "ar": "قالت إن عمتها بتسيبه مفتوح كل يوم، وبتستنى."
-     },
-     {
-      "en": "Three years ago, her husband and her two brothers went out to hunt.",
+      "en": "Three years before, her husband and her two brothers had gone out to hunt.",
       "ar": "من تلات سنين، جوزها وأخوها الاتنين خرجوا يصطادوا."
      },
      {
-      "en": "They walked across the wet ground and never came back.",
-      "ar": "مشوا في الأرض المبلولة وعمرهم مرجعوش."
+      "en": "They had walked across the wet ground and never came back, and all three were lost in the bog.",
+      "ar": "مشوا في الأرض المبلولة وعمرهم مرجعوش، والتلاتة ضاعوا في المستنقع."
      },
      {
-      "en": "All three were lost in the bog, and their bodies were never found.",
-      "ar": "التلاتة ضاعوا في المستنقع، وجثثهم عمرها ماتلقتش."
-     },
-     {
-      "en": "The aunt still believes they will come home, and she talks about them.",
-      "ar": "عمتها لسه مصدقة إنهم هيرجعوا البيت، وبتتكلم عنهم."
+      "en": "Their bodies were never found, and the aunt still believes they will come home and talks about them.",
+      "ar": "جثثهم عمرها ماتلقتش، وعمتها لسه مصدقة إنهم هيرجعوا البيت وبتتكلم عنهم."
      },
      {
       "en": "Framton felt sorry for the woman and afraid of the evening.",
       "ar": "فرامتون حس بالشفقة عليها وخاف من الليلة."
      },
      {
-      "en": "Then the aunt came in, apologising for the open window and for the cold.",
-      "ar": "بعدين عمتها دخلت، بتعتذر عن الشباك المفتوح وعن البرد."
+      "en": "Then the aunt came in, apologising for the open window and for the cold, and talking about shooting and about birds, while he listened politely.",
+      "ar": "بعدين عمتها دخلت، بتعتذر عن الشباك المفتوح وعن البرد، وبتتكلم عن الصيد وعن الطيور، وهو سمعها بأدب."
      }
     ]
    },
@@ -462,32 +441,20 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الرجوع",
     "sentences": [
      {
-      "en": "The aunt talked about shooting and about birds, and he listened politely.",
-      "ar": "عمتها اتكلمت عن الصيد وعن الطيور، وهو سمعها بأدب من غير ما يقاطعها."
-     },
-     {
-      "en": "He tried to change the subject to something less sad.",
-      "ar": "حاول يغيّر الموضوع لحاجة أقل حزن."
-     },
-     {
-      "en": "She did not listen. She was watching the window.",
-      "ar": "هي ماسمعتش. كانت بتبص على الشباك."
+      "en": "He tried to change the subject to something less sad, but she did not listen, because she was watching the window.",
+      "ar": "حاول يغيّر الموضوع لحاجة أقل حزن، بس هي ماسمعتش، لأنها كانت بتبص على الشباك."
      },
      {
       "en": "Suddenly she said: “Here they are.”",
       "ar": "فجأة قالت: «أهو جايين.»"
      },
      {
-      "en": "Framton turned and saw three figures walking across the grass.",
-      "ar": "فرامتون لف وشاف تلات أشخاص ماشيين على النجيلة."
+      "en": "Framton turned and saw three figures walking across the grass, and one of them carried a white coat over his arm.",
+      "ar": "فرامتون لف وشاف تلات أشخاص ماشيين على النجيلة، وواحد فيهم شايل بالطو أبيض على دراعه."
      },
      {
-      "en": "One of them carried a white coat over his arm, and they were silent.",
-      "ar": "واحد فيهم كان شايل بالطو أبيض على دراعه، وكانوا ساكتين."
-     },
-     {
-      "en": "A dog walked behind them, and the aunt began to talk to them.",
-      "ar": "كلب كان ماشي وراهم، وعمتها بدأت تكلمهم."
+      "en": "A dog walked behind them, and the aunt began to talk to them, and they were silent.",
+      "ar": "كلب كان ماشي وراهم، وعمتها بدأت تكلمهم، وكانوا ساكتين."
      },
      {
       "en": "Framton stood up, took his hat, and ran out of the house.",
@@ -503,12 +470,8 @@ var STORIES_B2 = [
       "ar": "عمتها شافته وهو ماشي وقالت إنها مش فاهمة الزوار."
      },
      {
-      "en": "Vera said that he was probably afraid of the dog.",
-      "ar": "فيرا قالت إنه غالبًا خايف من الكلب."
-     },
-     {
-      "en": "She explained that the three men had returned an hour before dinner.",
-      "ar": "شرحت إن التلات رجالة رجعوا قبل العشا بساعة."
+      "en": "Vera said that he was probably afraid of the dog, and then she explained that the three men had returned an hour before dinner.",
+      "ar": "فيرا قالت إنه غالبًا خايف من الكلب، وبعدين شرحت إن التلات رجالة رجعوا قبل العشا بساعة."
      },
      {
       "en": "They had come back from the shooting and were now in the garden.",
@@ -710,7 +673,12 @@ var STORIES_B2 = [
    "learned": "عرفت",
    "been": "كان (had been)",
    "invented": "اخترع",
-   "minute": "دقيقة"
+   "minute": "دقيقة",
+   "gone": "مشي / راح",
+   "talking": "بيتكلم",
+   "but": "بس",
+   "because": "عشان",
+   "while": "بينما"
   },
   "key": [
    {
@@ -744,8 +712,28 @@ var STORIES_B2 = [
    {
     "w": "invented",
     "ar": "اختُرعت"
+   },
+   {
+    "w": "evening",
+    "ar": "بالليل / ليلة"
+   },
+   {
+    "w": "story",
+    "ar": "حكاية"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الكلام المنقول (reported speech) مع said that",
+     "b": "لما ننقل كلام حد، الفعل بيرجع خطوة للماضي: she said that her aunt had had a great tragedy. والسؤال بيتحول لترتيب عادي من غير علامة استفهام: she asked him if he knew anyone in the area."
+    },
+    {
+     "t": "الماضي التام للحدث الأقدم",
+     "b": "had + التصريف التالت بيوضح إن الحاجة حصلت قبل لحظة الحكي: her husband and her brothers had gone out to hunt / the tragedy had been invented in one minute. ومنه الكلام المنقول اللي بيحكي عن الأقدم."
+    }
+   ]
+  }
  },
  {
   "id": "b2-silkstockings",
@@ -767,54 +755,34 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الفلوس",
     "sentences": [
      {
-      "en": "Mrs Sommers counted the money on the table for the third time.",
-      "ar": "مدام سومرز عدّت الفلوس اللي على الترابيزة للمرة التالتة."
-     },
-     {
-      "en": "It was fifteen dollars, and it belonged to her family.",
-      "ar": "كانوا خمستاشر دولار، وكانوا بتوع عيلتها."
+      "en": "Mrs Sommers counted the money on the table for the third time: fifteen dollars that belonged to her family.",
+      "ar": "مدام سومرز عدّت الفلوس اللي على الترابيزة للمرة التالتة: خمستاشر دولار بتوع عيلتها."
      },
      {
       "en": "She had two children, a small flat, and a job that paid very little.",
       "ar": "كان عندها طفلين وشقة صغيرة وشغل بيدفع قليل جدًا."
      },
      {
-      "en": "For two days she had been planning how to spend the money.",
-      "ar": "يومين وهي بتخطط تصرف الفلوس إزاي."
+      "en": "For two days she had been planning how to spend the money, because the children needed shoes and the flat needed coal for the winter.",
+      "ar": "يومين وهي بتخطط تصرف الفلوس إزاي، لأن الولاد محتاجين جزم والشقة محتاجة فحم للشتا."
      },
      {
-      "en": "The children needed shoes, and the flat needed coal for the winter.",
-      "ar": "الولاد محتاجين جزم، والشقة محتاجة فحم للشتا."
+      "en": "She had written a list on the back of an envelope, and now she was tired, and her head hurt, and the list felt heavy.",
+      "ar": "كانت كتبت قايمة على ضهر مظروف، ودلوقتي كانت تعبانة ودماغها بتوجعها والقايمة بقت تقيلة."
      },
      {
-      "en": "She had written a list on the back of an envelope.",
-      "ar": "كانت كتبت قايمة على ضهر مظروف."
+      "en": "On Saturday she went to the shops with the money in her purse, and the street was hot and full of people and noise.",
+      "ar": "يوم السبت راحت السوق والفلوس في شنطتها، والشارع كان حر ومليان ناس وصوت."
      },
      {
-      "en": "She was tired, and her head hurt, and the list felt heavy.",
-      "ar": "كانت تعبانة، ودماغها بتوجعها، والقايمة كانت تقيلة."
-     },
-     {
-      "en": "On Saturday she went to the shops with the money in her purse.",
-      "ar": "يوم السبت راحت السوق والفلوس في شنطتها."
+      "en": "She went into a shop to rest and sat down by a table of stockings, where a pair of silk ones lay in front of her, soft and light.",
+      "ar": "دخلت محل تستريح وقعدت جنب ترابيزة شرابات، وكان قدامها جوز شرابات حرير ناعم وخفيف."
      }
     ]
    },
    {
     "title": "الفصل الثاني · الحرير",
     "sentences": [
-     {
-      "en": "The street was hot and full of people and noise.",
-      "ar": "الشارع كان حر ومليان ناس وصوت."
-     },
-     {
-      "en": "She went into a shop to rest, and sat down by a table of stockings.",
-      "ar": "دخلت محل تستريح، وقعدت جنب ترابيزة شرابات."
-     },
-     {
-      "en": "A pair of silk stockings lay in front of her, soft and light.",
-      "ar": "كان قدامها جوز شرابات حرير، ناعم وخفيف."
-     },
      {
       "en": "She touched them and looked at the price: one dollar and ninety-eight cents.",
       "ar": "لمستهم وبصت على السعر: دولار وتمانين وتسعين سنت."
@@ -824,16 +792,20 @@ var STORIES_B2 = [
       "ar": "عمرها مامتلكت حاجة بالرقة دي في حياتها."
      },
      {
-      "en": "She bought them, and in the changing room she put them on.",
-      "ar": "اشترتهم، وفي غرفة القياس لبستهم."
+      "en": "She bought them, and in the changing room she put them on, and her old cotton stockings went into her bag.",
+      "ar": "اشترتهم، وفي غرفة القياس لبستهم، والشرابات القطن القديمة دخلت الشنطة."
      },
      {
-      "en": "Her old cotton stockings went into her bag, and she felt different.",
-      "ar": "الشرابات القطن القديمة دخلت الشنطة، وحست إنها اتغيرت."
+      "en": "She felt different, and she forgot the list, and she forgot the shoes, and she went outside.",
+      "ar": "حست إنها اتغيرت، ونسيت القايمة، ونسيت الجزم، وخرجت."
      },
      {
-      "en": "She forgot the list, and she forgot the shoes, and she went outside.",
-      "ar": "نسيت القايمة، ونسيت الجزم، وخرجت."
+      "en": "Outside, the street looked better than it had an hour before, and she bought a pair of new shoes with a good fit.",
+      "ar": "برا، الشارع بقى أحلى من اللي كان عليه قبل ساعة، واشترت جوز جزم جديد على مقاسها."
+     },
+     {
+      "en": "She bought gloves, and two magazines, and a small bottle of perfume, and the money was going fast, but she did not stop.",
+      "ar": "اشترت جوانتي ومجلتين وإزازة صغيرة برفان، والفلوس كانت بتخلص بسرعة، بس هي مابطلتش."
      }
     ]
    },
@@ -841,32 +813,12 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الهدوم",
     "sentences": [
      {
-      "en": "Outside, the street looked better than it had an hour before.",
-      "ar": "برا، الشارع بقى أحلى من اللي كان عليه قبل ساعة."
+      "en": "At six she was hungry, so she went into a restaurant, sat by the window, and ordered a good dinner.",
+      "ar": "الساعة ستة كانت جعانة، فدخلت مطعم وقعدت جنب الشباك وطلبت عشا حلو."
      },
      {
-      "en": "She bought a pair of new shoes with a good fit.",
-      "ar": "اشترت جوز جزم جديد على مقاسها."
-     },
-     {
-      "en": "She bought gloves, and two magazines, and a small bottle of perfume.",
-      "ar": "اشترت جوانتي ومجلتين وإزازة صغيرة برفان."
-     },
-     {
-      "en": "The money was going fast, and she did not stop.",
-      "ar": "الفلوس كانت بتخلص بسرعة، وهي مابطلتش."
-     },
-     {
-      "en": "At six she was hungry, and she went into a restaurant and sat by the window.",
-      "ar": "الساعة ستة كانت جعانة، فدخلت مطعم وقعدت جنب الشباك."
-     },
-     {
-      "en": "She ordered a good dinner and ate it slowly, alone.",
-      "ar": "طلبت عشا حلو وأكلته بالراحة، لوحدها."
-     },
-     {
-      "en": "She read the magazine and watched the people and felt like a visitor in her own city.",
-      "ar": "قرأت المجلة واتفرجت على الناس وحست إنها زائرة في مدينتها."
+      "en": "She ate it slowly, alone, and read the magazine and watched the people and felt like a visitor in her own city.",
+      "ar": "أكلته بالراحة لوحدها، وقرأت المجلة واتفرجت على الناس وحست إنها زائرة في مدينتها."
      },
      {
       "en": "Then she bought a ticket for the theatre and sat in the dark.",
@@ -886,12 +838,8 @@ var STORIES_B2 = [
       "ar": "طلعت الأتوبيس وحطت شنطتها على ركبتها."
      },
      {
-      "en": "A man next to her said something about the weather, and she answered.",
-      "ar": "راجل جنبها قال حاجة عن الجو، وهي ردت."
-     },
-     {
-      "en": "She felt the silk on her legs and the weight of the empty purse.",
-      "ar": "حست بالحرير على رجليها وبثقل الشنطة الفاضية."
+      "en": "A man next to her said something about the weather, and she answered, and she felt the silk on her legs and the weight of the empty purse.",
+      "ar": "راجل جنبها قال حاجة عن الجو وهي ردت، وحست بالحرير على رجليها وبثقل الشنطة الفاضية."
      },
      {
       "en": "She thought about the children, and about the coal, and about Monday.",
@@ -902,12 +850,8 @@ var STORIES_B2 = [
       "ar": "لعصر كامل كانت ست معاها فلوس تصرفها."
      },
      {
-      "en": "The bus stopped, and she stood up slowly.",
-      "ar": "الأتوبيس وقف، وهي قامت بالراحة."
-     },
-     {
-      "en": "She wanted the bus to keep moving, and she did not want to get off.",
-      "ar": "كانت عايزة الأتوبيس يكمل مشي، ومش عايزة تنزل."
+      "en": "The bus stopped, and she stood up slowly, because she wanted the bus to keep moving and she did not want to get off.",
+      "ar": "الأتوبيس وقف، وهي قامت بالراحة، لأنها كانت عايزة الأتوبيس يكمل مشي ومش عايزة تنزل."
      }
     ]
    }
@@ -1078,7 +1022,14 @@ var STORIES_B2 = [
    "moving": "بيتحرك",
    "want": "عايز",
    "get": "يجيب / يبقى",
-   "off": "مقفول / مقطوع"
+   "off": "مقفول / مقطوع",
+   "because": "عشان",
+   "now": "دلوقتي",
+   "where": "اللي / فين",
+   "ones": "بديل للاسم (جمع)",
+   "ninety": "تسعين",
+   "eight": "تمانية",
+   "but": "بس"
   },
   "key": [
    {
@@ -1112,8 +1063,28 @@ var STORIES_B2 = [
    {
     "w": "spend",
     "ar": "يصرف"
+   },
+   {
+    "w": "money",
+    "ar": "فلوس"
+   },
+   {
+    "w": "list",
+    "ar": "قايمة"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الماضي التام المستمر (had been + -ing)",
+     "b": "بيوضح إن حاجة كانت مستمرة فترة قبل لحظة معينة في الماضي: For two days she had been planning how to spend the money. الفعل هنا مش خلص، هو كان شغال في الفترة اللي قبل السبت."
+    },
+    {
+     "t": "feel like + اسم و feel + صفة",
+     "b": "feel like + اسم = حس إنه حاجة تانية: she felt like a visitor in her own city. و feel + صفة = حس بحالة: she felt different. ماتقولش feel like different."
+    }
+   ]
+  }
  },
  {
   "id": "c1-necklace",
@@ -1135,44 +1106,40 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الدعوة",
     "sentences": [
      {
-      "en": "Mathilde was a pretty woman who believed she had been born in the wrong place.",
-      "ar": "ماتيلد كانت ست جميلة ومؤمنة إنها اتولدت في المكان الغلط."
+      "en": "Mathilde was a pretty woman who had always believed, with a bitterness she never admitted, that she had been born in the wrong place.",
+      "ar": "ماتيلد كانت ست جميلة، وكانت دايمًا مؤمنة، بمرارة عمرها ما اعترفت بيها، إنها اتولدت في المكان الغلط."
      },
      {
-      "en": "She had married a clerk in the Ministry of Education, and she was not happy.",
-      "ar": "اتجوزت موظف في وزارة التعليم، ومكانتش مبسوطة."
+      "en": "She had married a clerk in the Ministry of Education, and although he was kind and patient, she was not happy.",
+      "ar": "اتجوزت موظف في وزارة التعليم، ومع إنه كان طيب وصبور، مكانتش مبسوطة."
      },
      {
-      "en": "She dreamed of large houses, of carpets, and of dinners on silver plates.",
-      "ar": "كانت بتحلم ببيوت كبيرة، وبسجاد، وبعشا في أطباق فضة."
+      "en": "She dreamed of large houses, of soft carpets, and of dinners served on silver plates to guests who admired her.",
+      "ar": "كانت بتحلم ببيوت كبيرة، وبسجاد ناعم، وبعشا في أطباق فضة لضيوف معجبين بيها."
      },
      {
-      "en": "One evening her husband came home with a large envelope in his hand.",
-      "ar": "مرة بالليل جوزها جه البيت وماسك مظروف كبير."
+      "en": "One evening her husband came home with a large envelope in his hand and an expression of triumph on his face.",
+      "ar": "مرة بالليل جوزها جه البيت وماسك مظروف كبير وعلى وشه نظرة انتصار."
      },
      {
-      "en": "The Ministry had invited them to a ball at the end of the month.",
-      "ar": "الوزارة عزمتهم على حفلة آخر الشهر."
+      "en": "The Ministry had invited them to a ball at the end of the month, and he expected her to be delighted.",
+      "ar": "الوزارة عزمتهم على حفلة آخر الشهر، وكان متوقع إنها تفرح."
      },
      {
-      "en": "She did not smile. She put the invitation on the table and said nothing.",
-      "ar": "مابتسمتش. حطت الدعوة على الترابيزة ومقالتش حاجة."
+      "en": "She did not smile; she put the invitation on the table and said nothing at all.",
+      "ar": "مابتسمتش؛ حطت الدعوة على الترابيزة ومقالتش أي حاجة."
      },
      {
-      "en": "Then she said she had nothing to wear, and she began to cry.",
-      "ar": "بعدين قالت إن مفيش عندها حاجة تلبسها، وبدأت تعيّط."
+      "en": "Then she said she had nothing to wear, and when he reminded her of the dress she had worn before, she began to cry.",
+      "ar": "بعدين قالت إن مفيش عندها حاجة تلبسها، ولما فكّرها بالفستان اللي لبسته قبل كده، بدأت تعيّط."
      },
      {
-      "en": "He gave her the four hundred francs he had saved for a gun.",
-      "ar": "إداها الأربعمية فرنك اللي كان جمعهم عشان يشتري بندقية."
+      "en": "He gave her the four hundred francs he had been saving for a gun, and she bought a dress that suited her exactly.",
+      "ar": "إداها الأربعمية فرنك اللي كان بيجمعهم عشان يشتري بندقية، وهي اشترت فستان جاي عليها بالظبط."
      },
      {
-      "en": "She bought a dress, and then she looked at herself and became sad again.",
-      "ar": "اشترت فستان، وبعدين بصت لنفسها وحزنت تاني."
-     },
-     {
-      "en": "She had no jewellery, and she said she would look poor among rich women.",
-      "ar": "مكانش عندها حلي، وقالت إنها هتبان فقيرة بين ستات غنية."
+      "en": "Yet when she looked at herself in the mirror, her face fell again, because she had no jewellery and would look poor among rich women.",
+      "ar": "بس لما بصت لنفسها في المراية وشها وقع تاني، لأن مكانش عندها حلي وهتبان فقيرة بين ستات غنية."
      }
     ]
    },
@@ -1180,40 +1147,28 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · العقد",
     "sentences": [
      {
-      "en": "Her husband suggested flowers, and she refused.",
-      "ar": "جوزها اقترح ورد، وهي رفضت."
+      "en": "Her husband suggested flowers, and she refused them with a look that ended the conversation.",
+      "ar": "جوزها اقترح ورد، وهي رفضته بنظرة أنهت الكلام."
      },
      {
-      "en": "She went to see her old friend Madame Forestier, who had money and many jewels.",
-      "ar": "راحت لصاحبتها القديمة مدام فورستيه، اللي عندها فلوس وحلي كتير."
+      "en": "She went to see her old friend Madame Forestier, who had money, many jewels, and an ease that Mathilde envied.",
+      "ar": "راحت لصاحبتها القديمة مدام فورستيه، اللي عندها فلوس وحلي كتير وسهولة في التعامل ماتيلد كانت بتحسدها عليها."
      },
      {
-      "en": "Her friend opened a box and told her to choose.",
-      "ar": "صاحبتها فتحت علبة وقالتلها تختار."
+      "en": "Her friend opened a box and told her to choose, and Mathilde found a diamond necklace that made her hands shake.",
+      "ar": "صاحبتها فتحت علبة وقالتلها تختار، وماتيلد لقيت عقد ألماس إيديها رجفت منه."
      },
      {
-      "en": "Mathilde found a diamond necklace, and her hands shook.",
-      "ar": "ماتيلد لقيت عقد ألماس، وإيديها رجفت."
+      "en": "She borrowed it and left holding the box against her coat, and at the ball she was the most beautiful woman in the room.",
+      "ar": "استلفته وخرجت وهي شايلة العلبة على بالطوها، وفي الحفلة كانت أجمل ست في القاعة."
      },
      {
-      "en": "She borrowed it, and she left holding the box against her coat.",
-      "ar": "استلفته، وخرجت وهي شايلة العلبة على بالطوها."
+      "en": "Men asked her name, the minister himself danced with her, and for one night she was the woman she had always believed she should be.",
+      "ar": "الرجالة سألوا عن اسمها، والوزير نفسه رقص معاها، وليلة واحدة كانت الست اللي دايمًا كانت مؤمنة إنها لازم تكون هي."
      },
      {
-      "en": "At the ball she was the most beautiful woman in the room.",
-      "ar": "في الحفلة كانت أجمل ست في القاعة."
-     },
-     {
-      "en": "Men asked her name, and the minister himself danced with her.",
-      "ar": "الرجالة سألوا عن اسمها، والوزير نفسه رقص معاها."
-     },
-     {
-      "en": "She went home at four in the morning, and in the street she touched her neck.",
-      "ar": "رجعت البيت الساعة أربعة الصبح، وفي الشارع لمست رقبتها."
-     },
-     {
-      "en": "The necklace was gone.",
-      "ar": "العقد كان ضاع."
+      "en": "She went home at four in the morning, and in the street, as she touched her neck, she understood that the necklace was gone.",
+      "ar": "رجعت البيت الساعة أربعة الصبح، وفي الشارع، وهي بتلمس رقبتها، فهمت إن العقد ضاع."
      }
     ]
    },
@@ -1221,40 +1176,32 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الدين",
     "sentences": [
      {
-      "en": "They looked in the folds of the dress, in the taxi, and on the road, and found nothing.",
-      "ar": "دوّروا في طيات الفستان، وفي التاكسي، وعلى الطريق، ومالقوش حاجة."
+      "en": "They searched the folds of the dress, the taxi, and the road, and found nothing.",
+      "ar": "فتّشوا في طيات الفستان، وفي التاكسي، وعلى الطريق، ومالقوش حاجة."
      },
      {
-      "en": "Her husband went back along the streets until noon.",
-      "ar": "جوزها رجع مشي في نفس الشوارع لحد الضهر."
+      "en": "Her husband went back along the same streets until noon, while she sat by the window with the empty box in her lap.",
+      "ar": "جوزها رجع مشي في نفس الشوارع لحد الضهر، وهي قعدت جنب الشباك والعلبة الفاضية في حجرها."
      },
      {
       "en": "They told the friend that the clasp was broken, which gave them time.",
       "ar": "قالوا لصاحبتها إن القفل اتكسر، وده إداهم وقت."
      },
      {
-      "en": "At a shop in the Palais Royal they found a necklace that looked the same.",
-      "ar": "في محل في باليه رويال لقوا عقد شبهه."
+      "en": "At a shop in the Palais Royal they found a necklace that looked the same, and it cost thirty-six thousand francs.",
+      "ar": "في محل في باليه رويال لقوا عقد شبهه، وكان بستة وتلاتين ألف فرنك."
      },
      {
-      "en": "It cost thirty-six thousand francs.",
-      "ar": "كان بستة وتلاتين ألف فرنك."
+      "en": "They borrowed the money from everyone they knew, signed papers they did not understand, and moved to a small flat under the roof.",
+      "ar": "استلفوا الفلوس من كل اللي يعرفوهم، ومضوا ورق مش فاهمينه، وانتقلوا لشقة صغيرة تحت السطح."
      },
      {
-      "en": "They borrowed the money from everyone they knew, and they signed papers.",
-      "ar": "استلفوا الفلوس من كل اللي يعرفوهم، ومضوا ورق."
+      "en": "The servant was sent away, and Mathilde washed the floors, carried water, and haggled with the grocer over every coin.",
+      "ar": "الخدامة اتصرفت، وماتيلد بقت تغسل الأرضيات، وتشيل مية، وتفاصل البقال على كل مليم."
      },
      {
-      "en": "They moved to a small flat under the roof and sent away the servant.",
-      "ar": "انتقلوا لشقة صغيرة تحت السطح وصرفوا الخدامة."
-     },
-     {
-      "en": "Mathilde washed the floors, carried water, and argued with the grocer about every coin.",
-      "ar": "ماتيلد كانت تغسل الأرضيات، وتشيل مية، وتتخانق مع البقال على كل مليم."
-     },
-     {
-      "en": "Her husband worked at night, copying pages for five cents each.",
-      "ar": "جوزها كان بيشتغل بالليل ينسخ صفحات بخمسة سنتات الصفحة."
+      "en": "Her husband copied pages at night for five cents each, and they spoke less and less as the years passed.",
+      "ar": "جوزها كان بينسخ صفحات بالليل بخمسة سنتات الصفحة، وكان كلامهم بيقل سنة ورا سنة."
      }
     ]
    },
@@ -1266,36 +1213,28 @@ var STORIES_B2 = [
       "ar": "عشر سنين عدت، وماتيلد شابت قبل وقتها."
      },
      {
-      "en": "Her hair was rough, her hands were red, and she spoke loudly.",
-      "ar": "شعرها بقى خشن، وإيديها بقت حمرا، وصوتها بقى عالي."
+      "en": "Her hair was rough, her hands were red, and she spoke loudly, because she had learned that soft voices are not heard.",
+      "ar": "شعرها بقى خشن، وإيديها بقت حمرا، وصوتها بقى عالي، لأنها اتعلمت إن الصوت الهادي محدش بيسمعه."
      },
      {
-      "en": "One Sunday she saw Madame Forestier walking in the park with a child.",
-      "ar": "يوم حد بصت مدام فورستيه ماشية في الحديقة ومعاها طفل."
+      "en": "One Sunday she saw Madame Forestier walking in the park with a child, and she decided to speak, because the debt was finally paid.",
+      "ar": "يوم حد بصت مدام فورستيه ماشية في الحديقة ومعاها طفل، فقررت تتكلم، لأن الدين خلص أخيرًا."
      },
      {
-      "en": "She decided to speak, because the debt was finished.",
-      "ar": "قررت تتكلم، لأن الدين خلص."
+      "en": "She told her everything: the lost necklace, the new one, and the ten years of floors and water and coins.",
+      "ar": "حكاتلها كل حاجة: العقد اللي ضاع، والجديد، والعشر سنين من الأرضيات والمية والمليم."
      },
      {
-      "en": "She told her everything: the lost necklace, the new one, the ten years.",
-      "ar": "حكاتلها كل حاجة: العقد اللي ضاع، والجديد، والعشر سنين."
+      "en": "Her friend stopped, took her hands, and said that the necklace she had lent her had been false, and worth no more than five hundred francs.",
+      "ar": "صاحبتها وقفت وخدت إيديها وقالت إن العقد اللي سلفتها كان مضروب، ومكانش يسوى أكتر من خمسمية فرنك."
      },
      {
-      "en": "Her friend stopped and took her hands.",
-      "ar": "صاحبتها وقفت وخدت إيديها."
+      "en": "If she had told her friend the truth that night, the ten years would never have happened.",
+      "ar": "لو كانت قالت لصاحبتها الحقيقة الليلة دي، العشر سنين دول عمرهم ما كانوا حصلوا."
      },
      {
-      "en": "“The necklace I lent you was false,” she said. “It was worth five hundred francs.”",
-      "ar": "«العقد اللي سلفتكياه كان مضروب،» قالت. «كان بخمسمية فرنك.»"
-     },
-     {
-      "en": "Mathilde stood in the sun and did not move.",
-      "ar": "ماتيلد وقفت في الشمس وماتحركتش."
-     },
-     {
-      "en": "She thought about the clean floors and the cold nights and the copying.",
-      "ar": "فكرت في الأرضيات النضيفة والليالي الباردة والنسخ."
+      "en": "Mathilde stood in the sun and did not move, and she thought about the clean floors, the cold nights, and the copying.",
+      "ar": "ماتيلد وقفت في الشمس وماتحركتش، وفكرت في الأرضيات النضيفة، والليالي الباردة، والنسخ."
      },
      {
       "en": "She laughed once, and then she walked home alone.",
@@ -1518,7 +1457,71 @@ var STORIES_B2 = [
    "laughed": "ضحك",
    "once": "على طول",
    "walked": "مشي",
-   "alone": "لوحده"
+   "alone": "لوحده",
+   "always": "دايمًا",
+   "bitterness": "مرارة",
+   "never": "عمره ما",
+   "admitted": "اعترفت",
+   "although": "مع إن",
+   "kind": "طيب",
+   "patient": "صبور",
+   "soft": "ناعم",
+   "served": "اتقدم",
+   "guests": "ضيوف",
+   "admired": "معجبين بيها",
+   "an": "أداة نكرة (قبل حرف متحرك)",
+   "expression": "نظرة / تعبير",
+   "triumph": "انتصار",
+   "face": "وش",
+   "expected": "متوقع",
+   "be": "يكون",
+   "delighted": "مبسوطة",
+   "all": "كل",
+   "when": "لما",
+   "reminded": "فكّرها",
+   "worn": "لبسته",
+   "saving": "بيجمع",
+   "suited": "ناسب",
+   "exactly": "بالظبط",
+   "yet": "بس / ومع كده",
+   "mirror": "مراية",
+   "fell": "وقع",
+   "ended": "أنهت",
+   "conversation": "كلام / حديث",
+   "ease": "سهولة",
+   "envied": "حسدتها",
+   "made": "خلّت",
+   "shake": "ترجف",
+   "should": "المفروض",
+   "as": "وهي / زي",
+   "understood": "فهمت",
+   "searched": "فتّشوا",
+   "while": "بينما",
+   "sat": "قعدت",
+   "by": "جنب",
+   "window": "شباك",
+   "empty": "فاضية",
+   "lap": "حجر",
+   "thirty": "تلاتين",
+   "six": "ستة",
+   "understand": "يفهموا",
+   "copied": "بينسخ",
+   "less": "أقل",
+   "learned": "اتعلمت",
+   "voices": "أصوات",
+   "are": "فعل الكينونة (جمع)",
+   "heard": "بتتسمع",
+   "finally": "أخيرًا",
+   "paid": "اتسدد",
+   "coins": "مليمات",
+   "more": "أكتر",
+   "than": "من",
+   "if": "لو",
+   "truth": "الحقيقة",
+   "have": "فعل مساعد",
+   "happened": "حصلت",
+   "haggled": "فاصل",
+   "over": "على"
   },
   "key": [
    {
@@ -1552,8 +1555,28 @@ var STORIES_B2 = [
    {
     "w": "false",
     "ar": "مضروب / مش أصلي"
+   },
+   {
+    "w": "mirror",
+    "ar": "مراية"
+   },
+   {
+    "w": "worth",
+    "ar": "يسوى"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الشرط التالت (If + had + التصريف التالت, would have + التصريف التالت)",
+     "b": "بنستخدمه للندم على حاجة ماحصلتش في الماضي: If she had told her friend the truth that night, the ten years would never have happened. الشرط في الماضي التام، والنتيجة would have + التصريف التالت."
+    },
+    {
+     "t": "المبني للمجهول (passive)",
+     "b": "لما اللي حصل أهم من اللي عمله: dinners served on silver plates / the servant was sent away. بنقول be + التصريف التالت، وبنستخدمه كتير في الحكي الأدبي عشان نخلي الحدث نفسه هو البطل."
+    }
+   ]
+  }
  },
  {
   "id": "c1-monkeyspaw",
@@ -1575,44 +1598,40 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الكف",
     "sentences": [
      {
-      "en": "Mr White and his son Herbert were playing chess in the small living room.",
-      "ar": "مستر وايت وابنه هربرت كانوا بيلعبوا شطرنج في الصالة الصغيرة."
+      "en": "Mr White and his son Herbert were playing chess in the small living room, while the night outside was cold and wet.",
+      "ar": "مستر وايت وابنه هربرت كانوا بيلعبوا شطرنج في الصالة الصغيرة، والليل برا كان بارد ومطر."
      },
      {
-      "en": "The night was cold and wet, and the road outside the house was empty.",
-      "ar": "الليلة كانت باردة ومطرة، والطريق برا البيت كان فاضي."
+      "en": "The road outside the house was empty.",
+      "ar": "الطريق برا البيت كان فاضي."
      },
      {
-      "en": "A visitor arrived: Sergeant-Major Morris, who had been in India for many years.",
-      "ar": "وصل زائر: الرقيب موريس، اللي قعد في الهند سنين كتير."
+      "en": "A visitor arrived: Sergeant-Major Morris, who had spent many years in India and spoke of it with a mixture of pride and unease.",
+      "ar": "وصل زائر: الرقيب موريس، اللي قضى سنين كتير في الهند وكان بيتكلم عنها بخليط من الفخر وعدم الارتياح."
      },
      {
-      "en": "He had brought something with him, a dried paw, and he did not want to show it.",
-      "ar": "كان جاي ومعاه حاجة، كف ناشف، ومكانش عايز يوريه."
+      "en": "He had brought something with him, a dried paw, and he was in no hurry to show it.",
+      "ar": "كان جاي ومعاه حاجة، كف ناشف، ومكانش مستعجل يوريه."
      },
      {
-      "en": "He said an old man had put a spell on it, and that three men could wish three times.",
-      "ar": "قال إن راجل عجوز عمل عليه عمل، وإن تلات رجالة يقدروا يتمنوا تلات أمنيات."
+      "en": "He said that an old man had put a spell on it, and that three men could each wish three times.",
+      "ar": "قال إن راجل عجوز عمل عليه عمل، وإن تلات رجالة كل واحد فيهم يقدر يتمنى تلات أمنيات."
      },
      {
-      "en": "Mr White took it and said he did not believe in such things.",
-      "ar": "مستر وايت خده وقال إنه مابيصدقش الحاجات دي."
+      "en": "Mr White took it and said he did not believe in such things, though he turned it over twice in his hand.",
+      "ar": "مستر وايت خده وقال إنه مابيصدقش الحاجات دي، مع إنه قلّبه مرتين في إيده."
      },
      {
       "en": "Morris told him to throw it in the fire, and Mr White did not.",
       "ar": "موريس قاله يرميه في النار، ومستر وايت ماعملش."
      },
      {
-      "en": "Then Mr White wished for two hundred pounds, and the paw moved in his hand.",
-      "ar": "بعدين مستر وايت تمنى ميتين جنيه، والكف اتحرك في إيده."
+      "en": "Then Mr White wished for two hundred pounds, and the paw moved in his hand like something alive.",
+      "ar": "بعدين مستر وايت تمنى ميتين جنيه، والكف اتحرك في إيده زي حاجة حية."
      },
      {
-      "en": "Herbert laughed and said he did not see the money.",
-      "ar": "هربرت ضحك وقال إنه مش شايف فلوس."
-     },
-     {
-      "en": "Nothing happened, and the family went to bed.",
-      "ar": "ماحصلش حاجة، والعيلة راحت تنام."
+      "en": "Herbert laughed and said he did not see the money, and nothing happened, and the family went to bed.",
+      "ar": "هربرت ضحك وقال إنه مش شايف فلوس، وماحصلش حاجة، والعيلة راحت تنام."
      }
     ]
    },
@@ -1624,32 +1643,28 @@ var STORIES_B2 = [
       "ar": "تاني يوم الصبح الشركة اللي هربرت بيشتغل فيها بعتت راجل على الباب."
      },
      {
-      "en": "Herbert had been caught in a machine, and he was dead.",
-      "ar": "هربرت اتشد في ماكينة، ومات."
+      "en": "Herbert had been caught in a machine, and he was dead before anyone could reach him.",
+      "ar": "هربرت اتشد في ماكينة، ومات قبل ما حد يوصل له."
      },
      {
-      "en": "The company did not accept responsibility, but they sent two hundred pounds.",
-      "ar": "الشركة ماعترفتش بالمسؤولية، بس بعتت ميتين جنيه."
+      "en": "The company did not accept responsibility, but they sent two hundred pounds, exactly the sum he had wished for.",
+      "ar": "الشركة ماعترفتش بالمسؤولية، بس بعتت ميتين جنيه، بالظبط المبلغ اللي كان تمناه."
      },
      {
       "en": "Mrs White could not speak, and Mr White could not cry.",
       "ar": "مدام وايت ماقدرتش تتكلم، ومستر وايت ماقدرش يعيّط."
      },
      {
-      "en": "They buried their son in the cold ground of the village.",
-      "ar": "دفنوا ابنهم في أرض القرية الباردة."
+      "en": "They buried their son in the cold ground of the village, and the house was silent for a week.",
+      "ar": "دفنوا ابنهم في أرض القرية الباردة، والبيت سكت أسبوع."
      },
      {
-      "en": "The house was silent for a week, and the paw stayed on the table.",
-      "ar": "البيت سكت أسبوع، والكف فضل على الترابيزة."
+      "en": "The paw stayed on the table, and nobody touched it.",
+      "ar": "الكف فضل على الترابيزة، ومحدش لمسه."
      },
      {
-      "en": "One night, at two in the morning, Mrs White sat up in bed.",
-      "ar": "ليلة، الساعة اتنين الصبح، مدام وايت قعدت في السرير."
-     },
-     {
-      "en": "She said she had thought of something: they had two wishes left.",
-      "ar": "قالت إنها افتكرت حاجة: لسه عندهم أمنيتين."
+      "en": "One night, at two in the morning, Mrs White sat up in bed and said she had thought of something: they had two wishes left.",
+      "ar": "ليلة، الساعة اتنين الصبح، مدام وايت قعدت في السرير وقالت إنها افتكرت حاجة: لسه عندهم أمنيتين."
      },
      {
       "en": "Her husband said the first wish had worked, and that was enough.",
@@ -1665,12 +1680,8 @@ var STORIES_B2 = [
       "ar": "قالت إنها عايزة ابنها يرجع، وبدأت تعيّط."
      },
      {
-      "en": "He told her that the boy had been dead for ten days.",
-      "ar": "قالها إن الولد ميت بقاله عشرة أيام."
-     },
-     {
-      "en": "She did not listen. She asked him to wish, and he wished.",
-      "ar": "هي ماسمعتش. طلبت منه يتمنى، فتمنى."
+      "en": "He told her that the boy had been dead for ten days, but she did not listen; she asked him to wish, and he wished.",
+      "ar": "قالها إن الولد ميت بقاله عشرة أيام، بس هي ماسمعتش؛ طلبت منه يتمنى، فتمنى."
      },
      {
       "en": "The paw twisted in his hand, and the candle on the table went out.",
@@ -1681,20 +1692,12 @@ var STORIES_B2 = [
       "ar": "ماحصلش حاجة، وقعدوا في الضلمة واستنوا."
      },
      {
-      "en": "At first there was only the sound of the wind and the rain.",
-      "ar": "في الأول كان فيه بس صوت الهوا والمطر."
+      "en": "At first there was only the sound of the wind and the rain, and then they heard a knock at the door downstairs.",
+      "ar": "في الأول كان فيه بس صوت الهوا والمطر، وبعدين سمعوا دق على الباب تحت."
      },
      {
-      "en": "Then they heard a knock at the door downstairs.",
-      "ar": "بعدين سمعوا دق على الباب تحت."
-     },
-     {
-      "en": "It came again, and then again, louder.",
-      "ar": "جه تاني، وبعدين تاني، وبصوت أعلى."
-     },
-     {
-      "en": "Mrs White ran down the stairs, and her husband followed her.",
-      "ar": "مدام وايت جريت على السلم، وجوزها جري وراها."
+      "en": "It came again, and then again, louder each time, and Mrs White ran down the stairs with her husband behind her.",
+      "ar": "جه تاني، وبعدين تاني، وبصوت أعلى كل مرة، ومدام وايت جريت على السلم وجوزها وراها."
      }
     ]
    },
@@ -1702,12 +1705,8 @@ var STORIES_B2 = [
     "title": "الفصل الرابع · الليلة",
     "sentences": [
      {
-      "en": "She could not reach the bolt because her hands were shaking.",
-      "ar": "معرفتش توصل للترباس لأن إيديها كانت بترجف."
-     },
-     {
-      "en": "She pulled a chair and climbed up, and her husband shouted at her to stop.",
-      "ar": "سحبت كرسي وطلعت عليه، وجوزها زعّق عليها تقف."
+      "en": "She could not reach the bolt because her hands were shaking, so she pulled a chair and climbed up, and her husband shouted at her to stop.",
+      "ar": "معرفتش توصل للترباس لأن إيديها كانت بترجف، فسحبت كرسي وطلعت عليه، وجوزها زعّق عليها تقف."
      },
      {
       "en": "He was on his knees on the floor, holding the paw.",
@@ -1718,24 +1717,16 @@ var STORIES_B2 = [
       "ar": "قال الأمنية التالتة بصوت عالي، والدق وقف فورًا."
      },
      {
-      "en": "She opened the door, and the street was empty and quiet.",
-      "ar": "فتحت الباب، والشارع كان فاضي وهادي."
-     },
-     {
-      "en": "There was no one there, and nothing on the road.",
-      "ar": "مكانش فيه حد هناك، ولا حاجة على الطريق."
+      "en": "She opened the door, and the street was empty and quiet, and there was no one there.",
+      "ar": "فتحت الباب، والشارع كان فاضي وهادي، ومكانش فيه حد هناك."
      },
      {
       "en": "She stood in the doorway for a long time, and he did not go to her.",
       "ar": "وقفت في الباب فترة طويلة، وهو ماراحلهاش."
      },
      {
-      "en": "The wind came into the house, and the paper on the table moved.",
-      "ar": "الهوا دخل البيت، والورق اللي على الترابيزة اتحرك."
-     },
-     {
-      "en": "They went back upstairs without speaking, and the paw stayed on the floor.",
-      "ar": "رجعوا فوق من غير كلام، والكف فضل على الأرض."
+      "en": "The wind came into the house, and the paper on the table moved, and they went back upstairs without speaking.",
+      "ar": "الهوا دخل البيت، والورق اللي على الترابيزة اتحرك، ورجعوا فوق من غير كلام."
      }
     ]
    }
@@ -1920,7 +1911,31 @@ var STORIES_B2 = [
    "paper": "ورق",
    "upstairs": "الدور اللي فوق",
    "without": "من غير",
-   "speaking": "بيتكلم"
+   "speaking": "بيتكلم",
+   "while": "بينما",
+   "sergeant": "رقيب",
+   "major": "رتبة عسكرية",
+   "spent": "قضى",
+   "spoke": "اتكلم",
+   "mixture": "خليط",
+   "pride": "فخر",
+   "unease": "عدم ارتياح",
+   "hurry": "عجلة",
+   "each": "كل واحد",
+   "though": "مع إن",
+   "turned": "قلّب",
+   "over": "فوق / على الجنب",
+   "twice": "مرتين",
+   "like": "زي",
+   "alive": "حي",
+   "before": "قبل",
+   "anyone": "حد",
+   "exactly": "بالظبط",
+   "sum": "مبلغ",
+   "nobody": "محدش",
+   "touched": "لمس",
+   "behind": "ورا",
+   "so": "عشان كده"
   },
   "key": [
    {
@@ -1954,8 +1969,28 @@ var STORIES_B2 = [
    {
     "w": "aloud",
     "ar": "بصوت عالي"
+   },
+   {
+    "w": "unease",
+    "ar": "عدم ارتياح"
+   },
+   {
+    "w": "alive",
+    "ar": "حي"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "جمل الوصل غير المحددة (non-defining relative clauses)",
+     "b": "لو المعلومة مش ضرورية لتحديد الشخص، بنحطها بين فاصلتين: Sergeant-Major Morris, who had spent many years in India, spoke of it. الفاصلة معناها إن المعلومة زيادة، وبنستخدم who للشخص و which للشيء."
+    },
+    {
+     "t": "المبني للمجهول مع الماضي التام",
+     "b": "had been + التصريف التالت = حاجة حصلت للفاعل قبل حاجة تانية: Herbert had been caught in a machine, and he was dead. الفاعل هنا مش مهم، والمهم المصير نفسه."
+    }
+   ]
+  }
  },
  {
   "id": "c1-regret",
@@ -1977,36 +2012,28 @@ var STORIES_B2 = [
     "title": "الفصل الأول · البيت",
     "sentences": [
      {
-      "en": "Mamzelle Aurelie was forty years old and had never married.",
-      "ar": "مدموزيل أوريلي كان عندها أربعين سنة وعمرها ماتجوزت."
+      "en": "Mamzelle Aurelie was forty years old, had never married, and had long since stopped expecting anyone to ask.",
+      "ar": "مدموزيل أوريلي كان عندها أربعين سنة، وعمرها ماتجوزت، ومن زمان بطلت تستنى حد يطلب إيديها."
      },
      {
-      "en": "She lived alone on a small farm with a dog and four cows.",
-      "ar": "كانت عايشة لوحدها في مزرعة صغيرة مع كلب وأربع بقرات."
+      "en": "She lived alone on a small farm with a dog and four cows, and she worked from morning to night.",
+      "ar": "كانت عايشة لوحدها في مزرعة صغيرة مع كلب وأربع بقرات، وبتشتغل من الصبح للليل."
      },
      {
-      "en": "She wore a man's hat and boots, and she worked from morning to night.",
-      "ar": "كانت بتلبس طاقية وجزمة رجالي، وبتشتغل من الصبح للليل."
+      "en": "She wore a man's hat and boots, and she said, whenever the subject came up, that she did not want children.",
+      "ar": "كانت بتلبس طاقية وجزمة رجالي، وكانت بتقول، كل ما الموضوع يتفتح، إنها مش عايزة ولاد."
      },
      {
-      "en": "She had no children, and she said she did not want any.",
-      "ar": "مكانش عندها ولاد، وكانت بتقول إنها مش عايزة ولاد."
+      "en": "One afternoon a neighbour arrived with a wagon and four children.",
+      "ar": "عصر يوم، جار وصل بعربية وأربع ولاد."
      },
      {
-      "en": "One afternoon a neighbour came with a wagon and four children.",
-      "ar": "عصر يوم، جار جه بعربية وأربع ولاد."
+      "en": "His wife was ill, and he asked her to keep them for two days, and she said yes before she had thought about it.",
+      "ar": "مراته كانت عيانة، وطلب منها تخليهم عندها يومين، فقالت أيوه قبل ما تفكر."
      },
      {
-      "en": "His wife was ill, and he asked her to keep them for two days.",
-      "ar": "مراته كانت عيانة، وطلب منها تخليهم عندها يومين."
-     },
-     {
-      "en": "She said yes before she thought about it, and then the wagon left.",
-      "ar": "قالت أيوه قبل ما تفكر، وبعدين العربية مشيت."
-     },
-     {
-      "en": "The children stood in the yard and looked at her.",
-      "ar": "الولاد وقفوا في الحوش وبصوا لها."
+      "en": "Then the wagon left, and the children stood in the yard and looked at her.",
+      "ar": "بعدين العربية مشيت، والولاد وقفوا في الحوش وبصوا لها."
      },
      {
       "en": "The smallest one held a piece of bread in his hand and would not eat it.",
@@ -2026,36 +2053,28 @@ var STORIES_B2 = [
       "ar": "كانوا خايفين من الكلب، والكلب كان خايف منهم."
      },
      {
-      "en": "She gave them bread and milk, and they ate standing up.",
-      "ar": "إدتهم عيش ولبن، وأكلوا وهم واقفين."
+      "en": "She gave them bread and milk, and they ate standing up, watching her.",
+      "ar": "إدتهم عيش ولبن، وأكلوا وهم واقفين وباصين لها."
      },
      {
       "en": "In the afternoon she took them to the field and showed them the cows.",
       "ar": "بعد الضهر خدتهم للحقل وفرجتهم على البقر."
      },
      {
-      "en": "The little one put his hand in hers without asking.",
-      "ar": "الصغير حط إيده في إيدها من غير ما يطلب."
-     },
-     {
-      "en": "She did not know what to do with it, so she held it.",
-      "ar": "هي معرفتش تعمل إيه، فمسكتها."
+      "en": "The little one put his hand in hers without asking, and she did not know what to do with it, so she held it.",
+      "ar": "الصغير حط إيده في إيدها من غير ما يطلب، وهي معرفتش تعمل إيه بيها، فمسكتها."
      },
      {
       "en": "At night she washed them one by one in a basin by the fire.",
-      "ar": "بالليل غسلتهم واحد واحد في طشت جنب النار."
+      "ar": "بالليل غسلتهم واحد ورا التاني في طشت جنب النار."
      },
      {
       "en": "The girl asked her to tell a story, and she said she knew none.",
-      "ar": "البنت طلبت منها تحكيلهم حكاية، قالت إنها مابتعرفش حكايات."
+      "ar": "البنت طلبت منها تحكيلهم حكاية، قالت إنها مش عارفة ولا حكاية."
      },
      {
-      "en": "Then she told them about a fox she had seen when she was a child.",
-      "ar": "بعدين حكتلهم عن تعلب شافته وهي صغيرة."
-     },
-     {
-      "en": "They fell asleep on her bed, and she sat on a chair and watched them.",
-      "ar": "ناموا على سريرها، وهي قعدت على كرسي وفضلت تبص عليهم."
+      "en": "Then she told them about a fox she had seen when she was a child, and they fell asleep on her bed while she sat on a chair and watched them.",
+      "ar": "بعدين حكتلهم عن تعلب شافته وهي صغيرة، وناموا على سريرها وهي قعدت على كرسي وبصت لهم."
      },
      {
       "en": "In the morning the girl kissed her hand, and she pulled it away.",
@@ -2067,20 +2086,12 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الوداع",
     "sentences": [
      {
-      "en": "The next evening the wagon came back for them.",
-      "ar": "تاني يوم بالليل العربية رجعت تاخدهم."
+      "en": "The next evening the wagon came back for them, and the children ran to their father, and the little one cried.",
+      "ar": "تاني يوم بالليل العربية رجعت تاخدهم، والولاد جروا على أبوهم، والصغير عيّط."
      },
      {
-      "en": "The children ran to their father, and the little one cried.",
-      "ar": "الولاد جروا على أبوهم، والصغير عيّط."
-     },
-     {
-      "en": "The girl kissed her quickly on the cheek, and the boy said thank you.",
-      "ar": "البنت باستها بسرعة على خدها، والولد قالها شكرًا."
-     },
-     {
-      "en": "Then the wagon turned and went down the road.",
-      "ar": "بعدين العربية لفت ومشيت في الطريق."
+      "en": "The girl kissed her quickly on the cheek, and the boy said thank you, and then the wagon turned and went down the road.",
+      "ar": "البنت بستها بسرعة على خدها، والولد قال شكرًا، وبعدين العربية لفّت ومشيت في الطريق."
      },
      {
       "en": "She stood in the yard until she could not see them.",
@@ -2088,15 +2099,11 @@ var STORIES_B2 = [
      },
      {
       "en": "The house was the same as it had been, and it was not.",
-      "ar": "البيت كان زي ما هو، ومكانش زي ما هو."
+      "ar": "البيت كان زي ما كان، ومكانش زي ما كان."
      },
      {
-      "en": "The dog came to her and put its head against her leg.",
-      "ar": "الكلب جه لها وحط راسه على رجلها."
-     },
-     {
-      "en": "She did not touch it. She went inside and sat by the fire with her hat still on.",
-      "ar": "مالمستوش. دخلت وقعدت جنب النار والطاقية لسه على راسها."
+      "en": "The dog came to her and put its head against her leg, and she did not touch it.",
+      "ar": "الكلب جه لها وحط دماغه على رجلها، وهي مالمستوش."
      }
     ]
    },
@@ -2104,40 +2111,32 @@ var STORIES_B2 = [
     "title": "الفصل الرابع · الندم",
     "sentences": [
      {
-      "en": "She began to cry, and she did not know why.",
-      "ar": "بدأت تعيّط، وهي مش عارفة ليه."
+      "en": "She went inside, sat by the fire with her hat still on, and began to cry without knowing why.",
+      "ar": "دخلت، وقعدت جنب النار والطاقية لسه على دماغها، وبدأت تعيّط من غير ما تعرف ليه."
      },
      {
-      "en": "She was not crying for the children, who were not hers.",
-      "ar": "مكانتش بتعيّط على الولاد، لأنهم مش ولادها."
-     },
-     {
-      "en": "She was crying for something she had never had and had never missed.",
-      "ar": "كانت بتعيّط على حاجة عمرها مامتلكتها وعمرها مافتقدتها."
+      "en": "She was not crying for the children, who were not hers; she was crying for something she had never had and had never missed.",
+      "ar": "مكانتش بتعيّط على الولاد، لأنهم مش بتوعها؛ كانت بتعيّط على حاجة عمرها مامتلكتها وعمرها ما وحشتها."
      },
      {
       "en": "For forty years she had been busy, and busy had been enough.",
-      "ar": "أربعين سنة كانت مشغولة، والانشغال كان كفاية."
+      "ar": "أربعين سنة كانت مشغولة، والمشغولية كانت كفاية."
      },
      {
-      "en": "Now she knew the name of the thing that was missing.",
-      "ar": "دلوقتي عرفت اسم الحاجة الناقصة."
+      "en": "Now she knew the name of the thing that was missing, and the name did not help.",
+      "ar": "دلوقتي عرفت اسم الحاجة الناقصة، والاسم ماساعدش."
      },
      {
-      "en": "She wiped her face with her sleeve and stood up.",
-      "ar": "مسحت وشها بكمها وقامت."
+      "en": "She wished she had known the name of it at twenty.",
+      "ar": "تمنت لو كانت عرفت اسمها وهي عندها عشرين."
      },
      {
-      "en": "There were cows to milk and a fire to feed.",
-      "ar": "كان فيه بقر يتحلب ونار تتولّع."
+      "en": "She wiped her face with her sleeve and stood up, because there were cows to milk and a fire to feed.",
+      "ar": "مسحت وشها بكمها وقامت، لأن فيه بقر يتحلب ونار تتولّع."
      },
      {
-      "en": "She did the work, and she did it every day after that.",
-      "ar": "عملت الشغل، وعملته كل يوم بعد كده."
-     },
-     {
-      "en": "But at night, when the house was quiet, she listened for a sound that was not there.",
-      "ar": "بس بالليل، لما البيت يهدى، كانت تسمع على صوت مش موجود."
+      "en": "She did the work, and she did it every day after that, but at night, when the house was quiet, she listened for a sound that was not there.",
+      "ar": "عملت الشغل، وعملته كل يوم بعد كده، بس بالليل، لما البيت يهدى، كانت بتسمّع على صوت مش موجود."
      },
      {
       "en": "She never told anyone, and nobody in the village noticed.",
@@ -2329,7 +2328,23 @@ var STORIES_B2 = [
    "anyone": "حد",
    "nobody": "محدش",
    "village": "قرية",
-   "noticed": "لاحظ"
+   "noticed": "لاحظ",
+   "long": "طويل",
+   "since": "من وقت",
+   "stopped": "بطلت",
+   "expecting": "مستنية",
+   "ask": "يطلب",
+   "whenever": "كل ما",
+   "subject": "موضوع",
+   "arrived": "وصل",
+   "watching": "باصة",
+   "while": "بينما",
+   "knowing": "وهي عارفة",
+   "help": "يساعد",
+   "wished": "تمنت",
+   "known": "عرفت",
+   "twenty": "عشرين",
+   "because": "عشان"
   },
   "key": [
    {
@@ -2363,8 +2378,28 @@ var STORIES_B2 = [
    {
     "w": "noticed",
     "ar": "لاحظ"
+   },
+   {
+    "w": "ill",
+    "ar": "عيان"
+   },
+   {
+    "w": "busy",
+    "ar": "مشغول"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "wish + had + التصريف التالت (الندم على الماضي)",
+     "b": "لما نتمنى إن حاجة كانت حصلت غير كده في الماضي: She wished she had known the name of it at twenty. wish + had + التصريف التالت، ومش بنستخدم would بعد wish في الحالة دي."
+    },
+    {
+     "t": "الماضي التام (had + التصريف التالت) للحدث الأقدم",
+     "b": "بيوضح إن حاجة كانت خلصت قبل لحظة الحكي: something she had never had / For forty years she had been busy. الفعل اللي بعده في الماضي البسيط."
+    }
+   ]
+  }
  },
  {
   "id": "c2-bet",
@@ -2386,36 +2421,28 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الرهان",
     "sentences": [
      {
-      "en": "It was a dark autumn night, and the banker was giving a small party in his study.",
-      "ar": "كانت ليلة خريف ضلمة، والبنكر كان عامل عزومة صغيرة في مكتبه."
+      "en": "It was a dark autumn night, and the banker was giving a small party in his study, among whose guests was a young lawyer with quick eyes and a measured voice.",
+      "ar": "كانت ليلة خريف ضلمة، والبنكر كان عامل حفلة صغيرة في مكتبه، وكان من ضمن الضيوف محامي شاب عينه سريعة وصوته محسوب."
      },
      {
-      "en": "Among his guests was a young lawyer with quick eyes and a quiet voice.",
-      "ar": "من بين الضيوف كان محامي شاب بعينين صاحيتين وصوت هادي."
+      "en": "The conversation turned to capital punishment, and the banker declared that it was more moral than prison, since it settled a man's account at once.",
+      "ar": "الكلام لف على عقوبة الإعدام، والبنكر قال إنها أخلاقية أكتر من السجن، لأنها بتخلص حساب الواحد على طول."
      },
      {
-      "en": "The conversation turned to capital punishment, and the banker said it was more moral than prison.",
-      "ar": "الكلام جرى عن الإعدام، والبنكر قال إنه أرحم أخلاقيًا من السجن."
-     },
-     {
-      "en": "The lawyer said that both were wrong, and that living, even in a cell, was better than dying.",
-      "ar": "المحامي قال إن الاتنين غلط، وإن العيش، حتى في زنزانة، أحسن من الموت."
+      "en": "The lawyer replied that both were wrong, and that living, even in a cell, was better than dying.",
+      "ar": "المحامي رد إن الاتنين غلط، وإن العيش، حتى في زنزانة، أحسن من الموت."
      },
      {
       "en": "The banker laughed and said: “I will bet you two million that you cannot last five years.”",
-      "ar": "البنكر ضحك وقال: «أراهنك بمليونين إنك مش هتقعد خمس سنين.»"
+      "ar": "البنكر ضحك وقال: «أنا أراهنك بمليونين إنك مش هتكمل خمس سنين.»"
      },
      {
       "en": "The lawyer answered without thinking: “I will take the bet, but for fifteen years.”",
-      "ar": "المحامي رد من غير تفكير: «أنا هقبل الرهان، بس خمستاشر سنة.»"
+      "ar": "المحامي رد من غير ما يفكر: «أنا هقبل الرهان، بس خمساشر سنة.»"
      },
      {
-      "en": "The banker called it madness, and the lawyer called it a way to prove something.",
-      "ar": "البنكر وصفها بالجنون، والمحامي وصفها بطريقة يثبت بيها حاجة."
-     },
-     {
-      "en": "Before morning the terms were written, and the lawyer signed them with a steady hand.",
-      "ar": "قبل الصبح الشروط اتكتبت، والمحامي مضى عليها بإيد ثابتة."
+      "en": "The banker dismissed it as madness; the lawyer called it a way to prove something, and before morning the terms were written and signed with a steady hand.",
+      "ar": "البنكر استهزأ بيها وسمّاها جنون؛ المحامي قال دي طريقة يثبت بيها حاجة، وقبل الصبح الشروط اتكتبت واتمضت بإيد ثابتة."
      }
     ]
    },
@@ -2423,44 +2450,28 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · السنوات",
     "sentences": [
      {
-      "en": "A small lodge was built in the banker's garden, and the lawyer moved into it.",
-      "ar": "اتبنى كشك صغير في جنينة البنكر، والمحامي انتقل له."
+      "en": "A small lodge was built in the banker's garden, and the lawyer moved into it with a piano, books, wine, and permission to write letters.",
+      "ar": "اتبنى كشك صغير في جنينة البنكر، والمحامي انتقل له ببيانو وكتب ونبيت وإذن يكتب جوابات."
      },
      {
-      "en": "He was given a piano, books, wine, and permission to write letters.",
-      "ar": "اتداله بيانو وكتب ونبيت وإذن يكتب جوابات."
-     },
-     {
-      "en": "In the first year he asked for books on languages, and he learned six of them.",
-      "ar": "في السنة الأولى طلب كتب لغات، واتعلم ست لغات."
-     },
-     {
-      "en": "In the second year he read poetry and economics, and he stopped playing the piano.",
-      "ar": "في السنة التانية قرا شعر واقتصاد، وبطل يعزف على البيانو."
+      "en": "In the first year he asked for books on languages, and he learned six of them; in the second he read poetry and economics, and he stopped playing the piano.",
+      "ar": "في السنة الأولى طلب كتب لغات، واتعلم ست لغات؛ وفي التانية قرأ شعر واقتصاد، وبطل يلعب بيانو."
      },
      {
       "en": "In the fifth year he asked for a violin, and the banker heard him playing at night.",
-      "ar": "في السنة الخامسة طلب كمان، والبنكر كان بيسمعه بيعزف بالليل."
+      "ar": "في السنة الخامسة طلب كمان، والبنكر بقى يسمعه بيلعب بالليل."
      },
      {
-      "en": "In the tenth year he read only one book a year, and the banker began to worry.",
-      "ar": "في السنة العاشرة كان بيقرا كتاب واحد في السنة، والبنكر بدأ يقلق."
+      "en": "In the tenth year he read only one book a year, and the banker, who had begun to worry, watched him from the house.",
+      "ar": "في السنة العاشرة بقى يقرأ كتاب واحد في السنة، والبنكر، اللي كان بدأ يقلق، كان بيراقبه من البيت."
      },
      {
-      "en": "The lawyer wrote letters that were full of strange sentences and long, quiet anger.",
-      "ar": "المحامي كان بيكتب جوابات مليانة جمل غريبة وغضب طويل وهادي."
+      "en": "The lawyer wrote letters that were full of strange sentences and long, quiet anger, and once he asked to be released from the bet, and the banker refused out of pride.",
+      "ar": "المحامي كان بيكتب جوابات مليانة جمل غريبة وغضب هادي طويل، ومرة طلب إنه يتحرر من الرهان، والبنكر رفض من الكبرياء."
      },
      {
-      "en": "He asked once to be released from the bet, and the banker refused, out of pride.",
-      "ar": "طلب مرة يتفك من الرهان، والبنكر رفض، من الكبر."
-     },
-     {
-      "en": "In the last two years he read the Bible, and then books on history and science.",
-      "ar": "في السنتين الأخيرتين قرا الإنجيل، وبعدين كتب تاريخ وعلم."
-     },
-     {
-      "en": "The banker, watching from the house, saw a thin man with grey hair and a bent back.",
-      "ar": "البنكر، وهو بيبص من البيت، كان شايف راجل رفيع وشعره شايب وضهره محني."
+      "en": "In the last two years he read the Bible, and then books on history and science, and what the banker saw through the window was a gaunt man with grey hair and a stooped back.",
+      "ar": "في السنتين الأخيرين قرأ الإنجيل، وبعدين كتب تاريخ وعلم، واللي البنكر كان بيشوفه من الشباك راجل نحيل شعره رمادي وضهره مقوّس."
      }
     ]
    },
@@ -2468,40 +2479,28 @@ var STORIES_B2 = [
     "title": "الفصل الثالث · الليلة الأخيرة",
     "sentences": [
      {
-      "en": "On the last evening the banker could not sleep.",
-      "ar": "آخر ليلة البنكر ماقدرش ينام."
+      "en": "On the last evening the banker could not sleep, because he had squandered money for years and he knew the two million would finish him.",
+      "ar": "في الليلة الأخيرة البنكر ماقدرش ينام، لأنه كان بيبدّد فلوس من سنين وعارف إن المليونين هتخلص عليه."
      },
      {
-      "en": "He had lost money for years, and he knew the two million would finish him.",
-      "ar": "خسر فلوس سنين، وكان عارف إن المليونين هتقضي عليه."
+      "en": "At three in the morning he took a candle and walked through the wet garden to the lodge, where the watchman was asleep and the window was dark.",
+      "ar": "الساعة تلاتة الصبح خد شمعة ومشى في الجنينة المبلولة للكشك، وكان الغفير نايم والشباك ضلمة."
      },
      {
-      "en": "At three in the morning he took a candle and walked through the wet garden to the lodge.",
-      "ar": "الساعة تلاتة الصبح خد شمعة ومشي في الجنينة المبلولة للكشك."
-     },
-     {
-      "en": "The watchman was asleep, and the window of the lodge was dark.",
-      "ar": "الغفير كان نايم، وشباك الكشك كان ضلمة."
-     },
-     {
-      "en": "The banker stood outside with the candle and thought about the simplest solution.",
-      "ar": "البنكر وقف برا بالشمعة وفكر في أبسط حل."
-     },
-     {
-      "en": "He told himself that the lawyer was already half dead, and that nobody would ask questions.",
-      "ar": "قال لنفسه إن المحامي نصه ميت خلاص، وإن محدش هيسأل."
+      "en": "He stood outside with the candle and considered the crudest solution, and told himself that the lawyer was already half dead and that nobody would ask questions.",
+      "ar": "وقف برا بالشمعة وفكر في أبشع حل، وقال لنفسه إن المحامي أصلاً نصه ميت ومحدش هيسأل أسئلة."
      },
      {
       "en": "He opened the door slowly, and the candle lit a small room full of paper.",
-      "ar": "فتح الباب بالراحة، والشمعة نوّرت أوضة صغيرة مليانة ورق."
+      "ar": "فتح الباب بالراحة، والشمعة ولّعت أوضة صغيرة مليانة ورق."
      },
      {
-      "en": "The lawyer was sitting at the table with his head on his hands, asleep.",
-      "ar": "المحامي كان قاعد على الترابيزة وراسه على إيديه، نايم."
+      "en": "The lawyer was sitting at the table with his head on his hands, asleep, and he looked like a skeleton with skin on it.",
+      "ar": "المحامي كان قاعد على الترابيزة ودماغه على إيديه نايم، وكان شكله هيكل عضم عليه جلد."
      },
      {
-      "en": "He looked like a skeleton with skin on it, and the banker stepped back.",
-      "ar": "كان شبه هيكل عضم عليه جلد، والبنكر رجع خطوة لورا."
+      "en": "The banker stepped back, and on the table he saw a letter, written in a small, careful hand.",
+      "ar": "البنكر خطا لورا، وعلى الترابيزة شاف جواب مكتوب بخط صغير ومتعمد."
      }
     ]
    },
@@ -2509,48 +2508,28 @@ var STORIES_B2 = [
     "title": "الفصل الرابع · الخطاب",
     "sentences": [
      {
-      "en": "On the table there was a letter, written in a small, careful hand.",
-      "ar": "على الترابيزة كان فيه خطاب، مكتوب بخط صغير ومنظم."
+      "en": "He read it standing, and then he read it twice.",
+      "ar": "قراه وهو واقف، وبعدين قراه مرتين."
      },
      {
-      "en": "The banker read it standing, and he read it twice.",
-      "ar": "البنكر قراه وهو واقف، وقراه مرتين."
+      "en": "The lawyer wrote that he had lived fifteen years without seeing a human face, and that he had learned more than any man learns in a lifetime of noise.",
+      "ar": "المحامي كتب إنه عاش خمستاشر سنة من غير ما يشوف وش إنسان، وإنه اتعلم أكتر من أي حد بيتعلمه في عمر كامل من الدوشة."
      },
      {
-      "en": "The lawyer wrote that he had lived fifteen years without seeing a human face.",
-      "ar": "المحامي كتب إنه عاش خمستاشر سنة من غير ما يشوف وش إنسان."
+      "en": "He wrote that he despised freedom, and life, and health, and everything men call good, and that he asked only to be released from the bet.",
+      "ar": "كتب إنه بيحتقر الحرية والحياة والصحة وكل حاجة الناس بتسميها خير، وإنه بيطلب بس إنه يتحرر من الرهان."
      },
      {
-      "en": "He wrote that he had learned more than any man learns in a lifetime of noise.",
-      "ar": "كتب إنه اتعلم أكتر من أي حد بيتعلمه في عمر كامل من الزحمة."
+      "en": "He renounced the two million, and the letter ended with the words: “You may think I am mad, but I am free of wanting anything.”",
+      "ar": "تنازل عن المليونين، والجواب خلص بالكلام ده: «ممكن تفتكر إني مجنون، بس أنا حر من إني أعوز أي حاجة.»"
      },
      {
-      "en": "He wrote that he despised freedom, and life, and health, and everything men call good.",
-      "ar": "كتب إنه بيحتقر الحرية، والحياة، والصحة، وكل حاجة الناس بتسميها خير."
+      "en": "The banker put the letter down and walked out of the lodge into the cold, and never in his life had he felt so small or so ashamed.",
+      "ar": "البنكر حط الجواب ومشى من الكشك للبرد، وعمره في حياته ماحس إنه صغير كده ولا مكسوف كده."
      },
      {
-      "en": "He asked only to be released from the bet, and he gave up the two million.",
-      "ar": "طلب بس يتفك من الرهان، وتنازل عن المليونين."
-     },
-     {
-      "en": "“You may think I am mad,” the letter said, “but I am free of wanting anything.”",
-      "ar": "«ممكن تفتكر إني مجنون،» الخطاب قال، «بس أنا حر، ومش عايز حاجة.»"
-     },
-     {
-      "en": "The banker put the letter down and walked out of the lodge into the cold.",
-      "ar": "البنكر حط الخطاب وخرج من الكشك للبرد."
-     },
-     {
-      "en": "He had never in his life felt so small, and he had never felt so ashamed.",
-      "ar": "عمره في حياته ماحس إنه صغير كده، وعمره ماحس بالعار كده."
-     },
-     {
-      "en": "In the morning the watchman came to say that the prisoner had gone, five minutes before the end.",
-      "ar": "الصبح الغفير جه يقول إن السجين مشي، خمس دقايق قبل النهاية."
-     },
-     {
-      "en": "The banker took the letter and locked it in his safe, and he never spoke of it again.",
-      "ar": "البنكر خد الخطاب وقفله في الخزنة، وعمره ماحكى عنه تاني."
+      "en": "In the morning the watchman came to say that the prisoner had gone, five minutes before the end, and the banker took the letter and locked it in his safe and never spoke of it again.",
+      "ar": "الصبح الغفير جه يقول إن السجين مشي قبل النهاية بخمس دقايق، والبنكر خد الجواب وقفله في الخزنة وعمره ماتكلم فيه تاني."
      }
     ]
    }
@@ -2789,7 +2768,32 @@ var STORIES_B2 = [
    "locked": "قفل",
    "safe": "آمن",
    "spoke": "اتكلم",
-   "again": "تاني"
+   "again": "تاني",
+   "whose": "اللي (للملكية)",
+   "declared": "قال / أعلن",
+   "since": "لأن",
+   "settled": "خلّص",
+   "man's": "بتاع الراجل",
+   "account": "حساب",
+   "replied": "رد",
+   "who": "اللي",
+   "begun": "بدأ",
+   "watched": "راقب",
+   "what": "اللي",
+   "because": "عشان",
+   "where": "اللي",
+   "ended": "خلص",
+   "words": "كلام",
+   "or": "أو",
+   "measured": "محسوب",
+   "dismissed": "استهزأ بـ / رفض",
+   "squandered": "بدّد",
+   "crudest": "أبشع / أفج",
+   "considered": "فكر في",
+   "renounced": "تنازل عن",
+   "gaunt": "نحيل",
+   "as": "زي / كـ",
+   "stooped": "مقوّس"
   },
   "key": [
    {
@@ -2814,7 +2818,7 @@ var STORIES_B2 = [
    },
    {
     "w": "despised",
-    "ar": "احتقن / بيحتقر"
+    "ar": "بيحتقر"
    },
    {
     "w": "skeleton",
@@ -2823,8 +2827,28 @@ var STORIES_B2 = [
    {
     "w": "ashamed",
     "ar": "مكسوف / عنده عار"
+   },
+   {
+    "w": "punishment",
+    "ar": "عقاب"
+   },
+   {
+    "w": "released",
+    "ar": "اتحرر"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "التقديم (inversion) بعد Never / Rarely",
+     "b": "لما الجملة تبدأ بـ Never أو Rarely، بنقدّم الفعل المساعد على الفاعل: never in his life had he felt so small. الشكل: Never + had/has/did + الفاعل + الفعل. وده أسلوب أدبي بيقوّي المعنى."
+    },
+    {
+     "t": "الكلام المنقول في الخطاب (reported speech)",
+     "b": "لما ننقل كلام حد بنرجع الفعل خطوة للماضي: he wrote that he had lived fifteen years without seeing a human face / he wrote that he despised freedom. الـ that ممكن تتحذف، والفعل بيفضل في الماضي."
+    }
+   ]
+  }
  },
  {
   "id": "c2-owlcreek",
@@ -2846,40 +2870,28 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الكوبري",
     "sentences": [
      {
-      "en": "A man stood on a plank in the middle of a wooden bridge, and his hands were tied behind him.",
-      "ar": "راجل كان واقف على لوح في نص كوبري خشب، وإيديه مربوطين ورا ضهره."
+      "en": "A man stood on a plank in the middle of a wooden bridge, his hands tied behind him, while below him the water moved quickly and above him the sky was a hard, empty blue.",
+      "ar": "راجل كان واقف على لوح في نص كوبري خشب، وإيديه مربوطين ورا ضهره، والماية تحته بتمشي بسرعة والسما فوقه أزرق جامد وفاضي."
      },
      {
-      "en": "Below him the water moved quickly, and above him the sky was a hard, empty blue.",
-      "ar": "تحته الماية كانت بتمشي بسرعة، وفوقه السما كانت أزرق فاضي وقاسي."
+      "en": "Two soldiers stood on either side of him, and a sergeant issued orders in an undertone.",
+      "ar": "عسكريين كانوا واقفين على جنبيه، ورقيب كان بيصدر أوامر بصوت خافت."
      },
      {
-      "en": "Two soldiers stood on either side of him, and a sergeant gave orders in a low voice.",
-      "ar": "عسكريين كانوا واقفين على كل جنب، ورقيب كان بيدي أوامر بصوت واطي."
+      "en": "A captain stood at the end of the bridge with a book in his hand, waiting, and the man on the plank was not a soldier.",
+      "ar": "نقيب كان واقف في آخر الكوبري وكتاب في إيده بيستنى، والراجل اللي على اللوح مكانش عسكري."
      },
      {
-      "en": "A captain stood at the end of the bridge with a book in his hand, waiting.",
-      "ar": "نقيب كان واقف في آخر الكوبري وماسك كتاب في إيده، مستني."
-     },
-     {
-      "en": "The man was not a soldier. He was a planter of thirty-five, and he had a wife and children.",
-      "ar": "الراجل مكانش عسكري. كان صاحب أرض عنده خمسة وتلاتين سنة، وعنده مراته وولاد."
-     },
-     {
-      "en": "He looked at the water and tried to think about something small and ordinary.",
-      "ar": "بص على الماية وحاول يفكر في حاجة صغيرة وعادية."
+      "en": "He was a planter of thirty-five, with a wife and children, and he looked at the water and tried to think about something small and ordinary.",
+      "ar": "كان صاحب أرض عنده خمسة وتلاتين سنة، وعنده مرات وولاد، وبص على الماية وحاول يفكر في حاجة صغيرة وعادية."
      },
      {
       "en": "He thought about a farm he had seen once, and about a boy who was running.",
-      "ar": "فكر في مزرعة شافها مرة، وفي ولد كان بيجري."
+      "ar": "افتكر مزرعة شافها مرة، وولد كان بيجري."
      },
      {
-      "en": "The sergeant stepped forward and tied a rope around his neck.",
-      "ar": "الرقيب تقدم وربط حبل حوالين رقبته."
-     },
-     {
-      "en": "Then the captain closed his book, and the plank was pulled away.",
-      "ar": "بعدين النقيب قفل كتابه، واللوح اتسحب."
+      "en": "The sergeant stepped forward and tied a rope around his neck, and then the captain closed his book and the plank was pulled away.",
+      "ar": "الرقيب خطا لقدام وربط حبل في رقبته، وبعدين النقيب قفل كتابه واللوح اتسحب."
      }
     ]
    },
@@ -2887,40 +2899,28 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · الحكاية",
     "sentences": [
      {
-      "en": "His name was Peyton Farquhar, and he had never been able to join the army.",
-      "ar": "اسمه بيتون فاركوهار، وعمره ماقدر ينضم للجيش."
-     },
-     {
-      "en": "He was a man of good family, and he believed in the cause with all his heart.",
-      "ar": "كان من عيلة محترمة، وكان مؤمن بالقضية بكل قلبه."
+      "en": "His name was Peyton Farquhar, and he had never been able to join the army, although he was a man of good family who believed in the cause with all his heart.",
+      "ar": "اسمه بيتون فاركوهار، وعمره ماقدر ينضم للجيش، مع إنه راجل من عيلة كويسة ومؤمن بالقضية بكل قلبه."
      },
      {
       "en": "One evening a soldier in grey stopped at his gate and asked for water.",
-      "ar": "مساء يوم، عسكري لابس رمادي وقف على بابه وطلب مية."
+      "ar": "عصر يوم، عسكري بلبس رمادي وقف على بابه وطلب مية."
      },
      {
-      "en": "He told Farquhar that the enemy had reached the bridge and that the wood was dry.",
-      "ar": "قال لفاركوهار إن العدو وصل الكوبري وإن الخشب ناشف."
-     },
-     {
-      "en": "He said that anyone who burned the bridge would be doing a great service.",
-      "ar": "قال إن أي حد يحرق الكوبري هيبقى عمل خدمة كبيرة."
+      "en": "He told Farquhar that the enemy had reached the bridge and that the timber was tinder-dry, and that anyone who burned the bridge would be doing a great service.",
+      "ar": "قال لفاركوهار إن العدو وصل الكوبري وإن الخشب ناشف لدرجة إنه بيولّع من شرارة، وإن أي حد يحرق الكوبري هيعمل خدمة كبيرة."
      },
      {
       "en": "Farquhar asked him how it could be done, and the soldier explained, and left.",
-      "ar": "فاركوهار سأله إزاي تتعمل، فالعسكري شرح، ومشي."
+      "ar": "فاركوهار سأله إزاي ممكن تتعمل، والعسكري شرح ومشي."
      },
      {
-      "en": "That night Farquhar left his house, and he did not tell his wife where he was going.",
-      "ar": "بالليل فاركوهار خرج من بيته، ومقالش لمراته رايح فين."
-     },
-     {
-      "en": "He reached the bridge in the dark, and he was not alone.",
-      "ar": "وصل الكوبري في الضلمة، ومكانش لوحده."
+      "en": "That night Farquhar left his house without telling his wife where he was going, and he reached the bridge in the dark, and he was not alone.",
+      "ar": "بالليل فاركوهار ساب بيته من غير ما يقول لمراته رايح فين، ووصل الكوبري في الضلمة، ومكانش لوحده."
      },
      {
       "en": "The man in grey had not been a soldier of his side.",
-      "ar": "الراجل اللي لابس رمادي مكانش عسكري من جهتهم."
+      "ar": "الراجل اللي بلبس الرمادي مكانش عسكري من ناحيتهم."
      }
     ]
    },
@@ -2929,35 +2929,23 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "When the plank moved, he fell, and the world became a loud white light.",
-      "ar": "لما اللوح اتحرك، وقع، والعالم بقى نور أبيض وصوته عالي."
+      "ar": "لما اللوح اتحرك، وقع، والعالم بقى نور أبيض عالي."
      },
      {
-      "en": "Then there was water, and cold, and a weight pulling at his neck.",
-      "ar": "بعدين كانت الماية، والبرد، وحيطة بتشد في رقبته."
+      "en": "Then there was water, and cold, and a weight pulling at his neck, and he opened his eyes and saw the rope in front of him and took it in his teeth.",
+      "ar": "بعدين بقى فيه مية وبرد وحاجة تقيلة بتشد في رقبته، وفتح عينه وشاف الحبل قدامه وخده بسنانه."
      },
      {
-      "en": "He opened his eyes and saw the rope in front of him, and he took it in his teeth.",
-      "ar": "فتح عينيه وشاف الحبل قدامه، وخده في سنانه."
+      "en": "His hands came free, and he pulled the rope away and breathed, and he went down deep and then up until the surface was close.",
+      "ar": "إيديه اتفكت، وسحب الحبل واتنفس، ونزل تحت خالص وبعدين طلع لحد ما السطح بقى قريب."
      },
      {
-      "en": "His hands came free, and he pulled the rope away and breathed.",
-      "ar": "إيديه اتفكت، وشال الحبل ونفس."
+      "en": "He heard the crack of rifle fire, and he saw small holes open in the water beside him.",
+      "ar": "سمع فرقعة رصاص، وشاف خروم صغيرة بتفتح في الماية جنبه."
      },
      {
-      "en": "He went down deep, and then up, and the surface was close.",
-      "ar": "غرق لتحت، وبعدين طلع، والسطح كان قريب."
-     },
-     {
-      "en": "He heard shots, and he saw small holes open in the water beside him.",
-      "ar": "سمع طلقات، وشاف خرم صغيرة بتفتح في الماية جنبه."
-     },
-     {
-      "en": "He swam with the current, and the bridge and the soldiers went behind him.",
-      "ar": "عام مع التيار، والكوبري والعساكر راحوا وراه."
-     },
-     {
-      "en": "The forest on the bank was thick and green, and he reached it at last.",
-      "ar": "الغابة على البر كانت كتيفة وخضرا، ووصلها في الآخر."
+      "en": "He swam with the current, and the bridge and the soldiers went behind him, and the forest on the bank was dense and impenetrable, and he reached it at last.",
+      "ar": "عام مع التيار، والكوبري والعساكر فضلوا وراه، والغابة على الضفة كانت كثيفة ومستحيل تتخلل، ووصلها أخيرًا."
      },
      {
       "en": "He lay on the ground and listened to his own heart and laughed.",
@@ -2970,35 +2958,23 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "The road was wide and straight, and the trees on both sides were full of birds.",
-      "ar": "الطريق كان واسع ومستقيم، والشجر على الجنابين مليان طيور."
+      "ar": "الطريق كان واسع ومستقيم، والشجر على الجنبين مليان طيور."
      },
      {
-      "en": "He walked for hours, and he did not feel the ground under his feet.",
-      "ar": "مشي ساعات، ومكانش حاسس بالأرض تحت رجليه."
+      "en": "He walked for hours without feeling the ground under his feet, and then he saw the gate of his house, and his wife came out on the grass to meet him.",
+      "ar": "مشى ساعات من غير ما يحس بالأرض تحت رجليه، وبعدين شاف بوابة بيته، ومراته خرجت على النجيلة تستقبله."
      },
      {
-      "en": "He saw the gate of his house, and his wife came out on the grass to meet him.",
-      "ar": "شاف بوابة بيته، ومراته خرجت على النجيلة تستقبله."
-     },
-     {
-      "en": "She was standing in the sun with her arms open, and she was smiling.",
-      "ar": "كانت واقفة في الشمس وإيديها مفتوحة، وكانت بتضحك."
-     },
-     {
-      "en": "He moved towards her, and he was about to hold her.",
-      "ar": "اتحرك ناحيتها، وكان على وشك يحضنها."
+      "en": "She was standing in the sun with her arms open, and she was smiling, and he moved towards her and was on the verge of embracing her.",
+      "ar": "كانت واقفة في الشمس ودراعاتها مفتوحة، وكانت بتضحك، وهو اتحرك ناحيتها وكان على وشك يحضنها."
      },
      {
       "en": "Then there was a white light, and a sound like a cannon, and then nothing.",
-      "ar": "بعدين كان فيه نور أبيض، وصوت زي المدفع، وبعدين ولا حاجة."
+      "ar": "وبعدين بقى فيه نور أبيض، وصوت زي المدافع، وبعدين ولا حاجة."
      },
      {
-      "en": "Peyton Farquhar was dead, and his body hung from the bridge with a broken neck.",
-      "ar": "بيتون فاركوهار كان ميت، وجسمه كان معلق من الكوبري ورقبته مكسورة."
-     },
-     {
-      "en": "The water below him moved quickly, and the sky above him was empty and blue.",
-      "ar": "الماية تحته كانت بتمشي بسرعة، والسما فوقه كانت فاضية وزرقا."
+      "en": "Peyton Farquhar was dead, and his body hung from the bridge with a broken neck, while the water below him moved quickly and the sky above him was empty and blue.",
+      "ar": "بيتون فاركوهار كان ميت، وجسمه متعلق من الكوبري برقبة مكسورة، والماية تحته بتمشي بسرعة والسما فوقه فاضية وزرقا."
      }
     ]
    }
@@ -3204,7 +3180,28 @@ var STORIES_B2 = [
    "body": "جسم",
    "hung": "اتعلّق",
    "from": "من",
-   "broken": "مكسور"
+   "broken": "مكسور",
+   "while": "بينما",
+   "thirty": "تلاتين",
+   "five": "خمسة",
+   "although": "مع إن",
+   "without": "من غير",
+   "telling": "يقول",
+   "until": "لحد",
+   "feeling": "وهو حاسس",
+   "issued": "أصدر",
+   "undertone": "صوت خافت",
+   "timber": "خشب",
+   "tinder-dry": "ناشف جدًا",
+   "crack": "فرقعة",
+   "rifle": "بندقية",
+   "fire": "نار / رصاص",
+   "dense": "كثيف",
+   "impenetrable": "مستحيل تتخلل",
+   "verge": "على وشك",
+   "embracing": "يحضن",
+   "an": "أداة نكرة (قبل متحرك)",
+   "tinder": "حاجة سريعة الولع"
   },
   "key": [
    {
@@ -3238,8 +3235,28 @@ var STORIES_B2 = [
    {
     "w": "broken",
     "ar": "مكسور"
+   },
+   {
+    "w": "enemy",
+    "ar": "العدو"
+   },
+   {
+    "w": "tied",
+    "ar": "مربوط"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "التراكيب الوصفية (participial phrases)",
+     "b": "بنختصر جملة كاملة في عبارة من غير فاعل: A man stood on a plank …, his hands tied behind him. العبارة دي بتوصف الفاعل أو الاسم اللي قبلها، وبتخلي الأسلوب أكثف."
+    },
+    {
+     "t": "المبني للمجهول في الحكي",
+     "b": "be + التصريف التالت لما اللي حصل أهم من الفاعل: the plank was pulled away. الفاعل (اللي سحب) مش مهم، والمهم إن اللوح اتحرك، فالقارئ بيركز على المصير مش على الجلاد."
+    }
+   ]
+  }
  },
  {
   "id": "c2-ladyortiger",
@@ -3261,44 +3278,28 @@ var STORIES_B2 = [
     "title": "الفصل الأول · الملك",
     "sentences": [
      {
-      "en": "In the old days there was a king who was half a barbarian and half a thinker.",
-      "ar": "في الزمن القديم كان فيه ملك نصه متوحش ونصه مفكر."
-     },
-     {
-      "en": "He was a man of strong will, and when he made a decision the whole country felt it.",
-      "ar": "كان راجل إرادته قوية، ولما ياخد قرار البلد كلها بتحسه."
+      "en": "In the old days there was a king who was half a barbarian and half a thinker, a man of iron will whose decisions the whole country felt.",
+      "ar": "في الزمن القديم كان فيه ملك نصه متوحش ونصه مفكر، راجل إرادته من حديد وكل البلد كانت بتحس بقراراته."
      },
      {
       "en": "He had built an arena where crimes were judged in public, in front of everyone.",
-      "ar": "كان بنى ساحة بيتحاكم فيها الجناة قدام الناس، قدام الكل."
+      "ar": "كان بنى ساحة الجرائم بتتحاكم فيها على الملأ، قدام الكل."
      },
      {
       "en": "In the arena there were two doors, side by side, and they looked exactly the same.",
-      "ar": "في الساحة كان فيه بابين، جنب بعض، وكانوا شبه بعض بالظبط."
+      "ar": "في الساحة كان فيه بابين جنب بعض، وشكلهم بالظبط زي بعض."
      },
      {
-      "en": "Behind one door there was a hungry tiger, the fiercest animal in the country.",
-      "ar": "ورا باب كان فيه نمر جعان، أشرس حيوان في البلد."
+      "en": "Behind one door there was a hungry tiger, the fiercest animal in the country, and behind the other there was a lady, beautiful and good, chosen for the accused.",
+      "ar": "ورا باب كان فيه نمر جعان، أشرس حيوان في البلد، وورا الباب التاني كانت ست، جميلة وطيبة، بتتختار للمتهم."
      },
      {
-      "en": "Behind the other door there was a lady, beautiful and good, chosen for the accused.",
-      "ar": "ورا الباب التاني كانت فيه سيدة، جميلة وطيبة، مختارة للمتهم."
+      "en": "The accused had to open one door and had no way of knowing which: if a tiger came out, he was guilty and was torn limb from limb in front of the crowd.",
+      "ar": "المتهم كان لازم يفتح باب واحد ومكانش عنده طريقة يعرف أنهي واحد: لو طلع نمر، يبقى مذنب وبيتقطع طرف ورا طرف قدام الناس."
      },
      {
-      "en": "The accused had to open one door, and he had no way of knowing which.",
-      "ar": "المتهم كان لازم يفتح باب واحد، ومكانش عنده طريقة يعرف أنهي."
-     },
-     {
-      "en": "If a tiger came out, he was guilty, and he was torn to pieces in front of the crowd.",
-      "ar": "لو خرج نمر، يبقى مذنب، ويتقطع قدام الناس."
-     },
-     {
-      "en": "If a lady came out, he was innocent, and he was married to her that same day.",
-      "ar": "لو خرجت سيدة، يبقى بريء، ويتجوزها في نفس اليوم."
-     },
-     {
-      "en": "The crowd went home happy either way, and the king called it perfect justice.",
-      "ar": "الناس كانت بترجع مبسوطة في الحالتين، والملك كان بيسميها عدالة كاملة."
+      "en": "If a lady came out, he was innocent, and he was married to her that same day, and the crowd went home happy either way, and the king called it perfect justice.",
+      "ar": "ولو طلعت ست، يبقى بريء وبيتجوزها في نفس اليوم، والناس كانت ترجع البيت مبسوطة في الحالتين، والملك كان بيسميها عدالة كاملة."
      }
     ]
    },
@@ -3307,35 +3308,23 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "This king had a daughter who was as strong in her feelings as he was in his will.",
-      "ar": "الملك ده كان عنده بنت قوية في إحساسها زي ما هو قوي في إرادته."
+      "ar": "الملك ده كان عنده بنت قوية في مشاعرها زي ما هو قوي في إرادته."
      },
      {
-      "en": "She loved a young man of the court, a man of no family and no money.",
-      "ar": "كانت بتحب شاب من البلاط، من غير عيلة ومن غير فلوس."
+      "en": "She loved a young man of the court, a man of no family and no money, and they met for months in the garden, believing that nobody knew.",
+      "ar": "كانت بتحب شاب من القصر، راجل من غير عيلة ومن غير فلوس، وكانوا بيتقابلوا شهور في الجنينة، فاكرين إن محدش عارف."
      },
      {
-      "en": "They met for months in the garden, and they believed nobody knew.",
-      "ar": "اتقابلوا شهور في الجنينة، وكانوا فاكرين إن محدش عارف."
+      "en": "The king found out, and he did what his law told him to do: the young man was taken to prison, and a day was fixed for the arena.",
+      "ar": "الملك عرف، وعمل اللي قانونه بيقوله: الشاب اتاخد السجن، واتحدد يوم للساحة."
      },
      {
-      "en": "The king found out, and he did what his law told him to do.",
-      "ar": "الملك عرف، وعمل اللي قانونُه بيقوله."
-     },
-     {
-      "en": "The young man was taken to prison, and a day was fixed for the arena.",
-      "ar": "الشاب اتاخد للسجن، واتحدد يوم للساحة."
-     },
-     {
-      "en": "The princess had her father's blood, and she had one thing the law did not expect.",
-      "ar": "الأميرة كانت فيها دم أبوها، وكان عندها حاجة القانون مكانش متوقعها."
-     },
-     {
-      "en": "She knew which door held the tiger, because she had paid for the information.",
-      "ar": "كانت عارفة أنهي باب فيه النمر، لأنها دفعت تمن المعلومة."
+      "en": "The princess had her father's blood, and she had one thing the law did not expect, because she knew which door held the tiger and had paid for the information.",
+      "ar": "الأميرة كان فيها دم أبوها، وكان عندها حاجة القانون مكانش متوقعها، لأنها كانت عارفة أنهي باب فيه النمر ودافعة تمن المعلومة."
      },
      {
       "en": "She also knew the lady behind the other door: a girl who had smiled at the young man once.",
-      "ar": "كانت كمان عارفة السيدة اللي ورا الباب التاني: بنت ابتسمت للشاب مرة."
+      "ar": "وكانت كمان عارفة الست اللي ورا الباب التاني: بنت ابتسمت للشاب مرة."
      }
     ]
    },
@@ -3344,39 +3333,27 @@ var STORIES_B2 = [
     "sentences": [
      {
       "en": "On the day, the arena was full, and the king sat above the crowd like a judge.",
-      "ar": "في اليوم ده الساحة اتملت، والملك قعد فوق الناس زي القاضي."
+      "ar": "في اليوم ده الساحة كانت مليانة، والملك قعد فوق الناس زي القاضي."
      },
      {
-      "en": "The young man came in, thin and pale, and the crowd made a sound of pity.",
-      "ar": "الشاب دخل، رفيع وأصفر، والناس عملت صوت شفقة."
+      "en": "The young man came in, thin and pale, and a murmur of pity ran through the crowd.",
+      "ar": "الشاب دخل، رفيع وشاحب، وهمسة شفقة عدت في الناس."
      },
      {
-      "en": "He bowed to the king, and then he looked at the princess.",
-      "ar": "سلم على الملك، وبعدين بص للأميرة."
+      "en": "He bowed to the king, and then he looked at the princess, who was sitting on the left with a face white and still.",
+      "ar": "انحنى للملك، وبعدين بص على الأميرة، اللي كانت قاعدة على الشمال ووشها أبيض وساكن."
      },
      {
-      "en": "She was sitting on the left, and her face was white and still.",
-      "ar": "كانت قعدة على الشمال، ووشها أبيض وساكن."
+      "en": "He had expected to see her afraid, and what he saw was worse: a decision.",
+      "ar": "كان متوقع يشوفها خايفة، واللي شافه كان أوحش: قرار."
      },
      {
-      "en": "He had expected to see her afraid, and he saw something worse: a decision.",
-      "ar": "كان متوقع يشوفها خايفة، فشاف حاجة أسوأ: قرار."
+      "en": "The crowd shouted for him to choose, and the two doors waited, and he looked at her and asked with his eyes, and she did not move her head.",
+      "ar": "الناس زعّقت عشان يختار، والبابين استنوا، وبص لها وسأل بعنيه، وهي ماحركتش دماغها."
      },
      {
-      "en": "The crowd shouted for him to choose, and the two doors waited.",
-      "ar": "الناس زعّقت عليه يختار، والبابين كانوا مستنيين."
-     },
-     {
-      "en": "He looked at her and asked with his eyes, and she did not move her head.",
-      "ar": "بص لها وسأل بعينيه، وهي ماحركتش راسها."
-     },
-     {
-      "en": "Then she lifted her hand a little and moved it to the right.",
-      "ar": "بعدين رفعت إيدها شوية وحركتها على اليمين."
-     },
-     {
-      "en": "He turned and walked to the right door without hesitating, and the crowd held its breath.",
-      "ar": "لف ومشي للباب اليمين من غير تردد، والناس حبست نفسها."
+      "en": "Then she lifted her hand a little and moved it to the right, and he turned and walked to the right door without hesitating, and the crowd held its breath.",
+      "ar": "بعدين رفعت إيدها شوية وحركتها على اليمين، فلف ومشى على الباب اليمين من غير ما يتردد، والناس حبست نفسها."
      }
     ]
    },
@@ -3393,39 +3370,35 @@ var STORIES_B2 = [
      },
      {
       "en": "The question is what came out of the door that the princess chose.",
-      "ar": "السؤال هو إيه اللي خرج من الباب اللي الأميرة اختارته."
+      "ar": "السؤال هو إيه اللي طلع من الباب اللي الأميرة اختارته."
      },
      {
       "en": "Did she love him enough to lose him to another woman, and to keep him alive?",
-      "ar": "هل حبته لدرجة تخسره لست تانية، وتسيبه عايش؟"
+      "ar": "كانت بتحبه لدرجة إنها تخسره لست تانية، وتسيبه عايش؟"
      },
      {
-      "en": "Or did her heart, which was half her father's, refuse to watch him marry the girl who smiled?",
-      "ar": "ولا قلبها، اللي نصه لأبوها، رفض يشوفه يتجوز البنت اللي ابتسمت؟"
+      "en": "Or did her heart, which was half her father's, refuse to watch him marry the girl who had smiled at him?",
+      "ar": "ولا قلبها، اللي نصه من أبوها، رفض يشوفه يتجوز البنت اللي ابتسمت له؟"
      },
      {
-      "en": "Think of the princess: young, proud, and used to getting what she wanted.",
-      "ar": "فكر في الأميرة: صغيرة، ومتكبرة، ومتعودة تاخد اللي عايزاه."
+      "en": "Think of the princess: young, proud, and accustomed to getting what she wanted, sitting alone through the long nights with the two doors in her mind.",
+      "ar": "فكر في الأميرة: صغيرة، متكبرة، ومتعودة تاخد اللي عايزاه، قاعدة لوحدها الليالي الطويلة والبابين في دماغها."
      },
      {
-      "en": "Think of the long nights when she sat alone and looked at the two doors in her mind.",
-      "ar": "فكر في الليالي الطويلة اللي قعدت فيها لوحدها وبصت للبابين في دماغها."
+      "en": "If she had loved him more than she feared the other woman, she would have sent him to the lady.",
+      "ar": "لو كانت بتحبه أكتر من خوفها من الست التانية، كانت بعتته للست."
      },
      {
-      "en": "The lady was beautiful, and the crowd would love her, and the young man would live.",
-      "ar": "السيدة كانت جميلة، والناس هتحبها، والشاب هيعيش."
+      "en": "The lady was beautiful, and the crowd would love her, and the young man would live, but he would live with another woman, in a house with a garden, for years and years.",
+      "ar": "الست كانت جميلة، والناس هتحبها، والشاب هيعيش، بس هيعيش مع ست تانية، في بيت فيه جنينة، سنين وسنين."
      },
      {
-      "en": "But he would live with another woman, in a house with a garden, for years and years.",
-      "ar": "بس هيعيش مع ست تانية، في بيت فيه جنينة، لسنين وسنين."
+      "en": "A tiger is quick, and after the first scream there is nothing more to imagine, and no room for hope, so which door?",
+      "ar": "النمر سريع، وبعد أول صرخة مفيش حاجة تتخيلها ومفيش مكان للأمل، فأنهي باب؟"
      },
      {
-      "en": "A tiger is quick, and after the first scream there is nothing more to imagine.",
-      "ar": "النمر سريع، وبعد أول صرخة مفيش حاجة تانية تتخيلها."
-     },
-     {
-      "en": "So which door? The answer is not in the story, and the story was written to keep it.",
-      "ar": "فأنهي باب؟ الإجابة مش في الحكاية، والحكاية اتكتبت عشان تفضل كده."
+      "en": "The answer is not in the story, and the story was written to keep it.",
+      "ar": "الإجابة مش في الحكاية، والحكاية اتكتبت عشان تسيبها كده."
      }
     ]
    }
@@ -3643,7 +3616,23 @@ var STORIES_B2 = [
    "imagine": "يتخيل",
    "so": "كده / عشان كده",
    "answer": "إجابة / يجاوب",
-   "written": "مكتوب"
+   "written": "مكتوب",
+   "whose": "اللي (للملكية)",
+   "decisions": "قرارات",
+   "believing": "فاكرين",
+   "through": "خلال",
+   "than": "من",
+   "feared": "خافت",
+   "have": "فعل مساعد",
+   "sent": "بعتت",
+   "iron": "حديد",
+   "limb": "طرف",
+   "murmur": "همسة",
+   "accustomed": "متعودة",
+   "room": "مكان",
+   "hope": "أمل",
+   "from": "من",
+   "ran": "عدّى / جري"
   },
   "key": [
    {
@@ -3677,10 +3666,31 @@ var STORIES_B2 = [
    {
     "w": "justice",
     "ar": "عدالة"
+   },
+   {
+    "w": "fierce",
+    "ar": "شرس"
+   },
+   {
+    "w": "pity",
+    "ar": "شفقة"
    }
-  ]
+  ],
+  "lesson": {
+   "grammar": [
+    {
+     "t": "الشرط التالت في التحليل والاستنتاج",
+     "b": "بنستخدمه لما نتكلم عن احتمال ماضي ماتحققش: If she had loved him more than she feared the other woman, she would have sent him to the lady. وبنستخدمه كتير في آخر القصة عشان نحلل بدل ما نحكي."
+    },
+    {
+     "t": "المبني للمجهول في وصف القوانين",
+     "b": "لما نتكلم عن نظام أو قانون، اللي بيعمله مش مهم: crimes were judged in public / a day was fixed for the arena / he was married to her that same day. الاهتمام على الإجراء نفسه."
+    }
+   ]
+  }
  }
 ];
+
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
 if(typeof LEVELS!=='undefined'){
   [{code:"B2",name:"فوق المتوسط",desc:"قصص أطول بلغة طبيعية"},
