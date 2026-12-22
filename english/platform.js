@@ -442,7 +442,9 @@
     }
     var st = levelOf(code), files = levelFiles(code), est = 0, i;
     for (i = 0; i < st.length; i++) est += bytes(JSON.stringify(st[i]));
-    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + st.length + " قصة";
+    var nSt = 0, si;
+    for (si = 0; si < st.length; si++) if (!(st[si] && st[si].kind === "dialogue")) nSt++;
+    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + nSt + " قصة في " + files.length + " ملفات";
     bar.querySelector("p").textContent = "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إنها متخزنة على جهازك ويحمّل أي ملف ناقص.";
     var sz = bar.querySelector("[data-s]");
     sz.textContent = "≈ " + kb(est);
@@ -454,7 +456,7 @@
     function count() {
       pill.className = "hkx-pill" + (known && done === files.length ? " hkx-ok" : "");
       if (!known) { pill.textContent = "بيفحص…"; return; }
-      pill.textContent = (done === files.length ? "✓ المستوى متخزن " : "") + done + "/" + files.length + " ملف";
+      pill.textContent = (done === files.length ? "✓ متخزن " : "") + done + "/" + files.length + " ملفات";
       act.textContent = done === files.length ? "متخزن ✓" : "حمّل المستوى";
       act.className = "hkx-act" + (done === files.length ? " hkx-ghost" : "");
     }

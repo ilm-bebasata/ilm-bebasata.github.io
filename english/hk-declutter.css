@@ -280,7 +280,8 @@ html.hkdc-on #vocabLevels{display:none!important}
 /* خانة البحث */
 #s-mine .search input,#s-vocab .search input,#s-mine input[type=search],#s-vocab input[type=search]{min-height:44px!important}
 /* نقاط الكاروسيل */
-#s-cards .dot,.hkd-dots i{min-width:44px!important;min-height:44px!important}
+#s-cards .dot{min-width:44px!important;min-height:44px!important}
+.hkd-dots i{min-width:14px!important;min-height:6px!important;width:14px!important;height:6px!important;flex:0 0 14px!important}
 /* شريط اختيار خلفية الكروت: كان بيبدأ من x=-4 (مقصوص 4px) */
 #s-cards .fcpick{
   display:flex!important;flex-wrap:wrap!important;justify-content:center!important;

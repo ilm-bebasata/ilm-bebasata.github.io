@@ -352,11 +352,15 @@
       var code = norm(badge ? badge.textContent : '');
       if (!code) { continue; }
       var st = stateOf(code);
-      /* شاشة الاختيار: مستواه + اللي قبله + اللي بعده بس. الباقي مخفي. */
-      var show = (st === 'own' || st === 'next' || (st === 'lower' && idx(code) === idx(u) - 1));
-      if (!show) {
-        if (card.parentNode) { card.parentNode.removeChild(card); }
-        continue;
+      /* المكتبة بتعرض كل المستويات للتصفح — القفل بقى في المسار بس. */
+      card.classList.remove('hkl-locked-lv');
+      if (card.getAttribute('data-hkl-lock') === '1') {
+        card.removeAttribute('data-hkl-lock');
+        card.removeAttribute('aria-disabled');
+        if (card.getAttribute('data-hkl-onclick')) {
+          card.setAttribute('onclick', card.getAttribute('data-hkl-onclick'));
+          card.removeAttribute('data-hkl-onclick');
+        }
       }
       var chip = card.querySelector('.hkl-chip');
       var h3 = card.querySelector('h3');
@@ -368,19 +372,6 @@
         }
         chip.className = 'hkl-chip hkl-chip-cur';
         chip.innerHTML = esc(t('chipOwn'));
-      } else if (st === 'next') {
-        card.classList.add('hkl-locked-lv');
-        if (!chip) {
-          chip = mk('span', 'hkl-chip hkl-chip-lock');
-          if (h3) { h3.appendChild(chip); } else { card.appendChild(chip); }
-        }
-        chip.className = 'hkl-chip hkl-chip-lock';
-        chip.innerHTML = LOCK_SVG + esc(t('chipLock'));
-        if (card.getAttribute('data-hkl-lock') !== '1') {
-          card.setAttribute('data-hkl-lock', '1');
-          card.onclick = function () { say(t('lockToast', userLevel())); };
-          card.setAttribute('aria-disabled', 'true');
-        }
       } else {
         card.classList.remove('hkl-locked-lv', 'hkl-cur-lv');
         if (chip && chip.parentNode) { chip.parentNode.removeChild(chip); }
@@ -389,7 +380,7 @@
 
     /* سطر «مستويات أقدم» لما يكون فيه مستوى أقدم من اللي ظاهر */
     var old = document.getElementById('hklLvOld');
-    var needOld = idx(u) >= 2;
+    var needOld = false;
     if (!needOld) {
       if (old && old.parentNode) { old.parentNode.removeChild(old); }
       return;
@@ -468,20 +459,6 @@
     var code = norm(window.libLevel) || userLevel();
     var st = stateOf(code);
 
-    if (st === 'above') {
-      /* مستوى أعلى من اللي بعده: مفيش وصول. نرجّعه لمستواه. */
-      try { window.libLevel = userLevel(); } catch (e) {}
-      if (typeof window.renderLib === 'function') {
-        if (!paintLib._busy) {
-          paintLib._busy = 1;
-          try { window.renderLib(); } catch (e2) {}
-          paintLib._busy = 0;
-        }
-      }
-      say(t('lockToast', userLevel()));
-      return;
-    }
-
     var note = document.getElementById(ID_NOTE);
     if (st !== 'next') {
       list.classList.remove('hkl-teaser');
@@ -499,7 +476,20 @@
       return;
     }
 
-    /* المستوى الجاي: أول درس بس ظاهر، ومقفول. */
+    /* المكتبة مفتوحة للتصفح: مفيش قفل على القصص */
+    list.classList.remove('hkl-teaser');
+    if (note && note.parentNode) { note.parentNode.removeChild(note); }
+    qa('.story.hkl-locked', list).forEach(function (c) {
+      c.classList.remove('hkl-locked');
+      c.removeAttribute('aria-disabled');
+      var l = c.querySelector('.hkl-story-lock');
+      if (l && l.parentNode) { l.parentNode.removeChild(l); }
+      if (c.getAttribute('data-hkl-onclick')) {
+        c.setAttribute('onclick', c.getAttribute('data-hkl-onclick'));
+        c.removeAttribute('data-hkl-onclick');
+      }
+    });
+    if (true) { return; }
     list.classList.add('hkl-teaser');
     if (!note) {
       note = mk('div', null, ID_NOTE);
@@ -530,14 +520,6 @@
     if (typeof window.openStory !== 'function' || window.openStory.__hklk) { return; }
     var orig = window.openStory;
     var w = function (id) {
-      var st = storyById(id);
-      if (st) {
-        var s = stateOf(st.level);
-        if (s === 'next' || s === 'above') {
-          say(t('lockToast', userLevel()));
-          return;
-        }
-      }
       return orig.apply(this, arguments);
     };
     w.__hklk = 1;
@@ -547,11 +529,6 @@
     if (typeof window.openLevel !== 'function' || window.openLevel.__hklk) { return; }
     var orig = window.openLevel;
     var w = function (code) {
-      var c = norm(code);
-      if (c && stateOf(c) === 'above') {
-        say(t('lockToast', userLevel()));
-        return;
-      }
       return orig.apply(this, arguments);
     };
     w.__hklk = 1;

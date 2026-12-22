@@ -209,9 +209,12 @@ function renderPath(){
   var L=pathList(); if(!L.length){box.innerHTML="";return;}
   var st=L[0];
   var fo=pathFirstOpen(L);
-  var el=document.getElementById("pUnit"); if(el) el.textContent="Unit 1 · "+st.title;
+  var el=document.getElementById("pUnit"); if(el) el.textContent="الوحدة 1 · "+(st.titleAr||st.title);
   var mt=document.getElementById("pMeta");
-  if(mt) mt.textContent=(st.level||"A1")+" · "+(st.chapters.length+3)+" lessons · "+Object.keys(st.gloss||{}).length+" words";
+  if(mt){
+    var lsn=st.chapters.length+3, wds=Object.keys(st.gloss||{}).length;
+    mt.textContent=(st.level||"A1")+" · "+lsn+" "+((lsn>=3&&lsn<=10)?"دروس":"درس")+" · "+wds+" "+((wds>=3&&wds<=10)?"كلمات":"كلمة");
+  }
   var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
   var steps=[
     {k:"words", label:"الكلمات", open:true},

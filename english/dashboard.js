@@ -598,7 +598,22 @@ var DASHBOARD = (function () {
     var d = parse(k);
     return d.getDate() + ' ' + AR_MONTH[d.getMonth()];
   }
-  function goalLabel(g) { return g.type === 'chapters' ? (g.value + ' فصول') : (g.value + ' دقيقة'); }
+  function durAr(n) {
+    n = Math.round(n || 0);
+    if (n === 1) return 'دقيقة';
+    if (n === 2) return 'دقيقتين';
+    if (n >= 3 && n <= 10) return n + ' دقائق';
+    return n + ' دقيقة';
+  }
+  function goalLabel(g) { return g.type === 'chapters' ? (g.value + ' فصول') : durAr(g.value); }
+  /* سطر كارت هدف اليوم: الرقم مش بيتكرر، والجمع صح */
+  function cardLine(p, g) {
+    if (p.left <= 0) return 'خلصت هدف اليوم ✓';
+    var total = g.type === 'chapters' ? chAr(g.value) : durAr(g.value);
+    if (Math.round(p.left) === Math.round(g.value)) return 'هدف اليوم ' + total;
+    var left = p.type === 'chapters' ? chAr(p.left) : durAr(p.left);
+    return 'باقي ' + left + ' من ' + total;
+  }
   function leftLabel(p) {
     if (p.left <= 0) return 'خلصت هدف اليوم ✓';
     if (p.type === 'chapters') return 'باقي ' + chAr(p.left);
@@ -644,7 +659,7 @@ var DASHBOARD = (function () {
       '<div class="hkd-cmain">' +
         '<div class="hkd-ct">هدف اليوم' +
           (n ? '<span class="hkd-fire">' + flameIcon(13) + n + '</span>' : '') + '</div>' +
-        '<div class="hkd-cs">' + esc(leftLabel(p)) + ' · ' + esc(goalLabel(g)) + '</div>' +
+        '<div class="hkd-cs">' + esc(cardLine(p, g)) + '</div>' +
         '<div class="hkd-dots">' + dots + '</div>' +
       '</div>' +
       '<button class="hkd-go" type="button">التقدم</button>';

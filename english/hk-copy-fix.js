@@ -33,15 +33,17 @@
     return (window.STORIES && window.STORIES.length) ? window.STORIES : [];
   }
   function isBook(s) { return !!(s && (s.isBook || s.book)); }
+  /* الحوارات بقت في تاب «محادثات» — مش بتتحسب قصص في أي عدّاد */
+  function isDialogue(s) { return !!(s && s.kind === "dialogue"); }
 
   function levelStats(code) {
-    var a = allStories(), i, books = 0;
+    var a = allStories(), i, books = 0, stories = 0;
     for (i = 0; i < a.length; i++) {
-      if (a[i] && a[i].level === code && isBook(a[i])) books++;
+      if (!a[i] || a[i].level !== code) continue;
+      if (isBook(a[i])) books++;
+      else if (!isDialogue(a[i])) stories++;
     }
-    var total = 0;
-    for (i = 0; i < a.length; i++) if (a[i] && a[i].level === code) total++;
-    return { all: total, books: books, stories: total - books };
+    return { all: stories + books, books: books, stories: stories };
   }
 
   /* عدّ عربي: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد */
@@ -93,7 +95,7 @@
     ar:
       '<p class="aboutp">حكايات تطبيق صغير عمله فريق <b>علم ببساطة</b> عشان تتعلم إنجليزي بالطريقة اللي بتعلّم فعلاً: تقرا قصة على مقاس مستواك، تسمعها، وتضغط على أي كلمة صعبة تفهمها وتسمع نطقها.</p>' +
       '<p class="aboutp">القصص كلها مكتوبة عندنا، مش من كتب محمية، وكل مستوى له حصيلة كلمات واضحة تعرف منها إنت فين.</p>' +
-      '<p class="aboutp" style="font-size:12px;opacity:.75" dir="ltr">Vocabulary frequency data: New General Service List (NGSL) 1.2, Browne, C., Culligan, B., &amp; Phillips, J. — licensed CC BY-SA 4.0 (newgeneralservicelist.com).</p>' +
+      '<p class="aboutp" style="font-size:12px;opacity:.75">مستويات الكلمات على معيار Cambridge. وحصيلة القصص على قايمة NGSL 1.2 (Browne, Culligan &amp; Phillips — CC BY-SA 4.0).</p>' +
       '<p class="aboutp">التطبيق مجاني بالكامل: مفيش اشتراك، ولا حد يومي، ولا إعلانات. وتقدر تستخدمه من غير حساب — القصص والصوت وحصيلة الكلمات والفلاش كاردز شغالين كلهم من غير تسجيل.</p>' +
       '<p class="aboutp">ولو عملت حساب (بالإيميل أو بجوجل) بتقدر تدخل غرف الشات وتتكلم مع اللي في مستواك، وتختار اسم مستعار يظهر للناس بدل إيميلك.</p>' +
       '<p class="aboutp">التعلم مناسب من 10 سنين، والغرف والتسجيل من 13 سنة.</p>' +
@@ -101,7 +103,7 @@
     en:
       '<p class="aboutp">Hakayat is a small app built by the <b>Ilm Bebasata</b> team to teach English the way it actually sticks: read a story at your level, listen to it, and tap any hard word to see what it means and hear it said.</p>' +
       '<p class="aboutp">Every story is written by us, not taken from copyrighted books, and each level has a clear word list so you know where you are.</p>' +
-      '<p class="aboutp" style="font-size:12px;opacity:.75" dir="ltr">Vocabulary frequency data: New General Service List (NGSL) 1.2, Browne, C., Culligan, B., &amp; Phillips, J. — licensed CC BY-SA 4.0 (newgeneralservicelist.com).</p>' +
+      '<p class="aboutp" style="font-size:12px;opacity:.75">Word levels follow the Cambridge scale. Story word lists use the NGSL 1.2 (Browne, Culligan &amp; Phillips — CC BY-SA 4.0).</p>' +
       '<p class="aboutp">The app is completely free: no subscription, no daily limit, no ads. You can use it without an account - stories, audio, the level word list and flashcards all work without signing up.</p>' +
       '<p class="aboutp">If you make an account (with email or Google) you can join the level chat rooms and talk to learners at your level, and pick a nickname that shows instead of your email.</p>' +
       '<p class="aboutp">Learning is for ages 10 and up. Chat rooms and accounts are 13+.</p>' +
@@ -116,7 +118,7 @@
       '<p class="aboutp">أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا، وفي زرار «إبلاغ» على كل رسالة.</p>' +
       '<p class="aboutp">تقدر تطلب مسح حسابك وكل رسايلك في أي وقت من صفحة سياسة الخصوصية.</p>' +
       '<p class="aboutp">مفيش إعلانات ومفيش تتبع.</p>' +
-      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800">سياسة الخصوصية الكاملة ↗</a></p>',
+      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">سياسة الخصوصية الكاملة ↗</a></p>',
     en:
       '<div class="sec-title" style="margin:0 0 6px">Privacy and data</div>' +
       '<p class="aboutp">Without an account: nothing about you is stored on our side. Your words and progress stay on your device - no name, no email, no phone number.</p>' +
@@ -124,7 +126,7 @@
       '<p class="aboutp">Any message with a link, phone number or social handle is rejected automatically, and every message has a Report button.</p>' +
       '<p class="aboutp">You can ask us to delete your account and all your messages at any time from the privacy policy page.</p>' +
       '<p class="aboutp">No ads, no tracking.</p>' +
-      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800">Full privacy policy ↗</a></p>'
+      '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Full privacy policy ↗</a></p>'
   };
 
   var HINT = {

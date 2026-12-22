@@ -68,7 +68,8 @@
       '<div class="top" style="padding-bottom:16px">' +
         '<div class="brand"><i></i> محادثات</div>' +
         '<div class="appname" style="font-size:22px;margin-top:8px">محادثات من الشارع</div>' +
-        '<div class="brand" style="margin-top:4px">26 حوار قصير في 9 مواقف · المستوى على الكارت بيقول صعوبة التعبيرات</div>' +
+        '<div class="brand" style="margin-top:4px"><span style="white-space:nowrap">' + STREET.length + ' حوار قصير في ' + GROUPS.length + ' مواقف</span></div>' +
+        '<div class="brand" style="margin-top:2px;font-size:11px;opacity:.7"><span style="white-space:nowrap">المستوى على الكارت بيقول صعوبة التعبيرات</span></div>' +
       '</div>' +
       '<div class="wrap" id="talkWrap"></div>';
     document.body.appendChild(sec);
