@@ -3426,3 +3426,18 @@ var BOOKS_A1=[
  }
 }
 ];
+
+
+/* v55: normalize for the reader (gloss from key, lesson defaults) */
+(function(){
+  var lists=[typeof BOOKS_A1!=='undefined'?BOOKS_A1:[],typeof BOOKS_A2!=='undefined'?BOOKS_A2:[],typeof BOOKS_B1!=='undefined'?BOOKS_B1:[]];
+  lists.forEach(function(list){ list.forEach(function(s){
+    if(!s.gloss){ s.gloss={}; (s.key||[]).forEach(function(k){ if(k&&k.w) s.gloss[k.w]=k.ar||''; }); }
+    s.lesson=s.lesson||{};
+    if(!Array.isArray(s.lesson.ex)) s.lesson.ex=[];
+    if(!Array.isArray(s.lesson.quiz)) s.lesson.quiz=[];
+    if(!s.lesson.synonyms || Array.isArray(s.lesson.synonyms)) s.lesson.synonyms={};
+    if(!Array.isArray(s.lesson.grammar)) s.lesson.grammar=[];
+    s.isBook=1; s.book=1;
+  }); });
+})();
