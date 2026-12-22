@@ -169,3 +169,18 @@
     fixBadgeCount: fixBadgeCount
   };
 })();
+
+
+/* v54: normalize graded books so the reader accepts them */
+(function(){ try{
+  var list=(typeof STORIES!=='undefined')?STORIES:[];
+  list.forEach(function(s){
+    if(!s||!s.isBook) return;
+    if(!s.gloss){ s.gloss={}; (s.key||[]).forEach(function(k){ if(k&&k.w) s.gloss[k.w]=k.ar||''; }); }
+    s.lesson=s.lesson||{};
+    if(!Array.isArray(s.lesson.ex)) s.lesson.ex=[];
+    if(!Array.isArray(s.lesson.quiz)) s.lesson.quiz=[];
+    if(!s.lesson.synonyms||Array.isArray(s.lesson.synonyms)) s.lesson.synonyms={};
+    if(!s.lesson.grammar) s.lesson.grammar=[];
+  });
+}catch(e){} })();
