@@ -2180,5 +2180,20 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 #hkBootSk i:nth-child(5){width:60%}#hkBootSk i:nth-child(6){height:96px}
 #pathList{min-height:420px}
 </style>
+<script id="hk-acct-route">
+/* v116: زرار «حسابي» يفتح بانل الحساب، مش الغرف */
+(function(){try{
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t!==document){ if(t.id==='hkFab'){ break; } t=t.parentNode; }
+    if(!t||t===document) return;
+    if(window.HKAuth&&typeof window.HKAuth.open==='function'){
+      e.preventDefault(); e.stopImmediatePropagation();
+      try{ if(window.GROUPCHAT&&GROUPCHAT.close) GROUPCHAT.close(); }catch(x){}
+      window.HKAuth.open();
+    }
+  },true);
+}catch(e){}})();
+</script>
 </body>
 </html>
