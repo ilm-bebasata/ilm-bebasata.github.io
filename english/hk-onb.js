@@ -246,6 +246,14 @@
       wrapped.__hkObWrapped = true;
       window.go = wrapped;
     }
+    /* القارئ بيتقفل بأكتر من طريقة (زرار الرجوع بيغيّر الكلاس مش بينده go) — نراقب الحالة نفسها */
+    var rd = document.getElementById('s-read');
+    if (rd && window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        if (ST.step === 5 && !rd.classList.contains('on')) { abandon(); }
+      });
+      mo.observe(rd, { attributes: true, attributeFilter: ['class'] });
+    }
     /* قفل التطبيق من الـrecents أو تبديل التطبيق */
     var onHide = function () { if (ST.step === 5) { abandon(); } };
     window.addEventListener('pagehide', onHide);
