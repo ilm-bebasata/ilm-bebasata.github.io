@@ -33,6 +33,9 @@
       '#s-read.hk-paged #rAudio{flex:0 0 auto;margin:0}',
       '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0;padding-bottom:0}',
       '#s-read.hk-paged .chapnav{display:none}',
+      '#s-read.hk-paged .controls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}',
+      '#s-read.hk-paged .controls .ctl{flex-wrap:nowrap;flex:0 0 auto}',
+      '#s-read.hk-paged .controls button{flex:0 0 auto;white-space:nowrap}',
       '#s-read.hk-paged .controls{flex:0 0 auto;position:static;margin-top:0}',
       '.hk-pnav{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(19,31,36,.96);border-top:1px solid #223C45}',
       '.hk-pnav button{flex:1;min-height:46px;border-radius:14px;border:1px solid #223C45;background:#17292F;color:#EAF2F5;font:700 15px/1 inherit;cursor:pointer}',
@@ -61,6 +64,12 @@
     scr.classList.add('hk-paged');
     buildNav();
 
+    /* في وضع الصفحات: الهيدر + النص + بار التنقل + الكنترولز بس */
+    [].slice.call(scr.children).forEach(function (c) {
+      if (!c.classList) { return; }
+      if (c.classList.contains('rhead') || c.id === 'rText' || c.classList.contains('hk-pnav') || c.classList.contains('controls')) { return; }
+      c.style.display = 'none';
+    });
     kids.forEach(function (k) { k.style.display = ''; });
     var gap = parseFloat(getComputedStyle(box).rowGap || '0') || 0;
     var room = avail(box);

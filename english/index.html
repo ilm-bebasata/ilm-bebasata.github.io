@@ -652,6 +652,8 @@ body.onb #hkFab{display:none!important}
 
 #hkFab{left:12px!important;bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #hkpFab{left:12px!important;bottom:calc(140px + env(safe-area-inset-bottom))!important}
+/* زرار «تدريب» العائم كان بيغطي رسالة التصحيح في التمرين وكارت كلمة في القارئ */
+body:has(#s-ex.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-quiz.on) #hkpFab{display:none!important}
 
 /* v32: one screen, one job — no floating buttons over content */
 .quickrow{display:flex;gap:8px;margin:0 16px 12px}
