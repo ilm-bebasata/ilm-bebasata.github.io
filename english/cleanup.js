@@ -429,7 +429,18 @@
     });
   }
 
-  function tick(){ try{ fillChapterKeys(); reworkIntro(); brand(); bumpTouch(); }catch(e){} }
+  function langToggle(){
+    [].forEach.call(document.querySelectorAll('button'),function(b){
+      var t=(b.textContent||'').trim();
+      if(t==='EN'||t==='AR'||t==='En'||t==='Ar'||t==='ع'){
+        var r=b.getBoundingClientRect();
+        if(r.width&&r.width<44) b.style.minWidth='44px';
+        if(r.height&&r.height<44) b.style.minHeight='44px';
+      }
+    });
+  }
+
+  function tick(){ try{ fillChapterKeys(); reworkIntro(); brand(); bumpTouch(); langToggle(); }catch(e){} }
   document.addEventListener('DOMContentLoaded',tick);
   setInterval(tick,900);
 }catch(e){} })();
