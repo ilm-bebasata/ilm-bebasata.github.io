@@ -1,10 +1,14 @@
 /* ================================================================
    حكايات · قصص كلمات NGSL الناقصة
-   hk-ngsl-stories.js · ES5 · بدون مكتبات · بدون شبكة
-   بيقرا قائمة NGSL 1.01 (2000 كلمة) اللي في app.v5.js، ويحسب الكلمات
-   اللي المستخدم لسه ما اتعلمهاش، وبيعرض قصص قصيرة مكتوبة مخصوص عشان
-   تغطي الكلمات الشائعة دي. بعد كل قصة الكلمات بتتحفظ في مكتبته،
-   وعدّاد «بتفهم X% من إنجليزي الحياة اليومية» بيطلع.
+   hk-ngsl-stories.js · v2.0 · ES5 · بدون مكتبات · بدون شبكة
+
+   v2: القسم بقى ظاهر دايمًا جوه شاشة المكتبة (#s-lib) كعنوان + كروت،
+   بدل الزر العايم. بيقرا قائمة NGSL 1.01 (2000 كلمة) اللي في app.v5.js،
+   ويحسب الكلمات اللي المستخدم لسه ما اتعلمهاش، وبيعرض 6 قصص قصيرة
+   مكتوبة مخصوص عشان تغطي الكلمات الشائعة دي. بعد كل قصة الكلمات بتتحفظ
+   في «كلماتي»، وعدّاد «بتفهم X% من إنجليزي الحياة اليومية» بيتحدّث.
+
+   مالوش أي اعتماد على ملف تاني غير globals الموجودة (S, save, NGSL).
    ================================================================ */
 (function () {
   'use strict';
@@ -52,44 +56,64 @@
       return b.missing.length - a.missing.length;
     });
   }
+  function missingTotal() {
+    var n = 0;
+    rank().forEach(function (r) { n += r.missing.length; });
+    return n;
+  }
 
   /* ---------------- CSS ---------------- */
   var CSS = [
-    '.hkg-fab{position:fixed;left:14px;bottom:76px;z-index:700;background:#93D333;color:#0B1A10;border:0;',
-    'border-radius:16px;padding:11px 14px;font:800 12.5px/1.2 "Cairo",system-ui,sans-serif;cursor:pointer;',
-    'box-shadow:0 8px 22px rgba(0,0,0,.45);direction:rtl;max-width:190px;text-align:right}',
-    '.hkg-fab small{display:block;font-weight:700;font-size:11px;opacity:.8;margin-top:3px}',
+    /* ===== القسم جوه المكتبة ===== */
+    '#hkgSec{margin:0 0 16px;direction:rtl}',
+    '#hkgSec .hkg-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 8px}',
+    '#hkgSec .hkg-hd h3{font:800 15px/1.35 "Cairo",system-ui,sans-serif;color:#EAF2F5;margin:0}',
+    '#hkgSec .hkg-hd .hkg-cnt{font:800 11px/1 "Cairo",system-ui,sans-serif;color:#07201D;background:#3FD4C0;',
+    'border-radius:999px;padding:5px 9px;white-space:nowrap}',
+    '#hkgSec .hkg-cov{margin:0 4px 12px;font:700 11.5px/1.6 "Cairo",system-ui,sans-serif;color:#A9BDC4}',
+    '#hkgSec .hkg-cov b{color:#3FD4C0;font-weight:900}',
+    '#hkgSec .hkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}',
+    '#hkgSec .hkg-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;width:100%;',
+    'min-height:82px;padding:11px 12px;border-radius:16px;background:#17292F;border:1px solid #223C45;',
+    'color:#EAF2F5;text-align:right;cursor:pointer;font-family:"Cairo",system-ui,sans-serif}',
+    '#hkgSec .hkg-card:active{background:#223C45}',
+    '#hkgSec .hkg-card.done{border-color:#3FD4C0}',
+    '#hkgSec .hkg-ttl{font:700 13px/1.4 "Lora",Georgia,serif;direction:ltr;text-align:left;color:#EAF2F5;',
+    'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}',
+    '#hkgSec .hkg-meta{display:flex;align-items:center;gap:6px;margin-top:auto;font:800 11px/1 "Cairo",system-ui,sans-serif;color:#A9BDC4}',
+    '#hkgSec .hkg-lv{font:900 10px/1 "Cairo",system-ui,sans-serif;color:#07201D;background:#3FD4C0;border-radius:7px;padding:4px 7px}',
+    '#hkgSec .hkg-ok{font:900 10.5px/1 "Cairo",system-ui,sans-serif;color:#3FD4C0}',
+    /* ===== الشيت (القارئ) ===== */
     '.hkg-ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:970;background:rgba(6,12,16,.94);',
-    'overflow:auto;padding:16px;direction:rtl}',
-    '.hkg-in{width:100%;max-width:520px;margin:0 auto;background:#13212A;border:1px solid #2E4048;border-radius:20px;',
-    'padding:16px;color:#E6F0F5;font-family:"Cairo",system-ui,sans-serif}',
+    'overflow-y:auto;overflow-x:hidden;padding:16px;direction:rtl;-webkit-overflow-scrolling:touch}',
+    '.hkg-in{width:100%;max-width:520px;margin:0 auto;background:#17292F;border:1px solid #223C45;border-radius:20px;',
+    'padding:16px;color:#EAF2F5;font-family:"Cairo",system-ui,sans-serif;box-sizing:border-box}',
     '.hkg-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}',
-    '.hkg-top h2{font:900 17px/1.4 "Cairo",system-ui,sans-serif;margin:0;color:#EAF3F8}',
-    '.hkg-top .hkg-x{margin-right:auto;width:32px;height:32px;border-radius:10px;background:#1E2E36;border:1px solid #3E5260;color:#DCE6ED;font:400 18px/1 "Cairo",sans-serif;cursor:pointer}',
-    '.hkg-cov{background:#182731;border:1px solid #2E4048;border-radius:14px;padding:12px;margin-bottom:12px}',
-    '.hkg-cov b{font:900 20px/1 "Cairo",system-ui,sans-serif;color:#93D333}',
-    '.hkg-cov .hkg-bar{height:8px;border-radius:5px;background:#1E2E36;overflow:hidden;margin-top:8px}',
-    '.hkg-cov .hkg-bar i{display:block;height:100%;background:#93D333}',
-    '.hkg-cov .hkg-sub{font:700 12px/1.6 "Cairo",system-ui,sans-serif;color:#9FB4C0;margin-top:6px}',
-    '.hkg-item{display:flex;gap:10px;align-items:center;background:#182731;border:1px solid #2E4048;border-radius:14px;padding:11px;margin-bottom:8px}',
-    '.hkg-item .hkg-t{flex:1;min-width:0}',
-    '.hkg-item .hkg-t b{display:block;font:800 14px/1.4 "Cairo",system-ui,sans-serif;color:#EAF3F8}',
-    '.hkg-item .hkg-t span{font:700 11.5px/1.5 "Cairo",system-ui,sans-serif;color:#9FB4C0}',
-    '.hkg-item button{background:#93D333;color:#0B1A10;border:0;border-radius:12px;padding:10px 12px;font:800 12.5px/1 "Cairo",system-ui,sans-serif;cursor:pointer}',
-    '.hkg-item.read{border-color:#3E7B2E}',
-    '.hkg-read .hkg-sen{font-family:"Lora",Georgia,serif;font-size:17px;line-height:1.9;color:#EAF3F8;direction:ltr;',
-    'text-align:left;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #2E4048;cursor:pointer}',
+    '.hkg-top h2{font:900 17px/1.4 "Cairo",system-ui,sans-serif;margin:0;color:#EAF2F5;flex:1;min-width:0}',
+    '.hkg-x{margin-right:auto;min-width:44px;min-height:44px;border-radius:12px;background:#223C45;border:1px solid #2E4A55;',
+    'color:#EAF2F5;font:400 18px/1 "Cairo",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}',
+    '.hkg-cov2{background:#0F2027;border:1px solid #223C45;border-radius:14px;padding:12px;margin-bottom:12px;box-sizing:border-box}',
+    '.hkg-cov2 b{font:900 20px/1 "Cairo",system-ui,sans-serif;color:#3FD4C0}',
+    '.hkg-cov2 .hkg-bar{height:8px;border-radius:5px;background:#223C45;overflow:hidden;margin-top:8px}',
+    '.hkg-cov2 .hkg-bar i{display:block;height:100%;background:#3FD4C0}',
+    '.hkg-cov2 .hkg-lbl{font:800 12px/1.6 "Cairo",system-ui,sans-serif;color:#A9BDC4;margin-bottom:2px}',
+    '.hkg-cov2 .hkg-nums{display:block;direction:ltr;text-align:left;font:900 20px/1.3 "Cairo",system-ui,sans-serif;color:#3FD4C0}',
+    '.hkg-cov2 .hkg-sub{font:700 12px/1.6 "Cairo",system-ui,sans-serif;color:#A9BDC4;margin-top:6px}',
+    '.hkg-read{display:block}',
+    '.hkg-read .hkg-sen{font-family:"Lora",Georgia,serif;font-size:17px;line-height:1.9;color:#EAF2F5;direction:ltr;',
+    'text-align:left;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #223C45;cursor:pointer}',
     '.hkg-read .hkg-sen .hkg-ar{display:none;font-family:"Cairo",system-ui,sans-serif;font-size:14.5px;line-height:1.9;',
-    'color:#BBD0DB;direction:rtl;text-align:right;margin-top:8px;background:#182731;border-radius:10px;padding:8px 10px}',
+    'color:#C6D6DC;direction:rtl;text-align:right;margin-top:8px;background:#0F2027;border-radius:10px;padding:8px 10px}',
     '.hkg-read .hkg-sen.on .hkg-ar{display:block}',
-    '.hkg-read .hkg-sen .hkg-w{color:#93D333;border-bottom:1px dashed #5E7A33;cursor:pointer}',
-    '.hkg-done{width:100%;margin-top:10px;background:#93D333;color:#0B1A10;border:0;border-radius:14px;padding:13px;',
-    'font:800 14px/1 "Cairo",system-ui,sans-serif;cursor:pointer}',
-    '.hkg-note{font:700 12px/1.7 "Cairo",system-ui,sans-serif;color:#9FB4C0;margin:8px 0 0}',
-    '.hkg-pop{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:990;background:#1E2E36;',
-    'border:1px solid #3E5260;border-radius:14px;padding:11px 14px;color:#EAF3F8;font:800 13px/1.6 "Cairo",system-ui,sans-serif;',
+    '.hkg-read .hkg-sen .hkg-w{color:#3FD4C0;border-bottom:1px dashed #2C6B63;cursor:pointer}',
+    '.hkg-done{display:block;width:100%;margin-top:10px;min-height:48px;background:#3FD4C0;color:#07201D;border:0;border-radius:14px;',
+    'padding:13px;font:800 14px/1.2 "Cairo",system-ui,sans-serif;cursor:pointer}',
+    '.hkg-alt{background:#223C45;color:#EAF2F5}',
+    '.hkg-note{font:700 12px/1.7 "Cairo",system-ui,sans-serif;color:#A9BDC4;margin:8px 0 12px}',
+    '.hkg-pop{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:990;background:#223C45;',
+    'border:1px solid #2E4A55;border-radius:14px;padding:11px 14px;color:#EAF2F5;font:800 13px/1.6 "Cairo",system-ui,sans-serif;',
     'direction:rtl;max-width:320px;text-align:center}',
-    '.hkg-big{font:900 26px/1.2 "Cairo",system-ui,sans-serif;color:#93D333;text-align:center;margin:12px 0 6px}'
+    '.hkg-big{font:900 26px/1.2 "Cairo",system-ui,sans-serif;color:#3FD4C0;text-align:center;margin:12px 0 6px}'
   ].join('');
 
   function injectCSS() {
@@ -100,35 +124,112 @@
     (document.head || document.body).appendChild(st);
   }
 
-  /* ---------------- زر عايم ---------------- */
-  function ensureFab() {
-    if ($('hkgFab')) { paintFab(); return; }
-    var b = el('button', 'hkg-fab');
-    b.id = 'hkgFab';
-    b.onclick = openList;
-    document.body.appendChild(b);
-    paintFab();
-  }
-  function paintFab() {
-    var b = $('hkgFab');
-    if (!b) return;
-    var r = rank(), n = 0;
-    r.forEach(function (x) { n += x.missing.length; });
-    b.innerHTML = 'قصص كلماتك الناقصة<small>' + n + ' كلمة من NGSL لسه محتاجة قصة · تغطيتك ' + coverage().pct + '%</small>';
-    var hide = !!(document.querySelector('.hks-ov') || document.querySelector('.hkl-ov') || $('hkrQ'));
-    b.style.display = hide ? 'none' : '';
+  /* ---------------- القسم جوه المكتبة ---------------- */
+  var SEC_ID = 'hkgSec';
+
+  function card(s, row) {
+    var b = el('button', 'hkg-card' + (row.read ? ' done' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-label', s.title + ' · ' + s.level + ' · ' + s.words.length + ' كلمة');
+    b.appendChild(el('span', 'hkg-ttl', s.title));
+    var meta = el('span', 'hkg-meta');
+    meta.appendChild(el('span', 'hkg-lv', s.level));
+    meta.appendChild(el('span', '', s.words.length + ' كلمات'));
+    if (row.read) meta.appendChild(el('span', 'hkg-ok', '\u2713'));
+    b.appendChild(meta);
+    b.onclick = function () { openStory(s); };
+    return b;
   }
 
-  /* ---------------- شاشة القايمة ---------------- */
+  function buildSection() {
+    var sec = el('div', '');
+    sec.id = SEC_ID;
+
+    var hd = el('div', 'hkg-hd');
+    hd.appendChild(el('h3', '', 'قصص كلماتك الناقصة'));
+    var n = missingTotal();
+    hd.appendChild(el('span', 'hkg-cnt', n + ' كلمة'));
+    sec.appendChild(hd);
+
+    var cov = coverage();
+    var line = el('div', 'hkg-cov');
+    line.innerHTML = 'بتفهم <b dir="ltr">' + cov.pct + '%</b> من إنجليزي الحياة اليومية — ' +
+      'القصص دي بتغطي الكلمات الشائعة اللي لسه ناقصة عندك.';
+    sec.appendChild(line);
+
+    var grid = el('div', 'hkg-grid');
+    rank().forEach(function (row) { grid.appendChild(card(row.s, row)); });
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  function libHost() {
+    return $('libList') || (document.getElementById('s-lib') ? document.querySelector('#s-lib .wrap') : null);
+  }
+
+  function mount() {
+    var list = libHost();
+    if (!list) return;
+    var old = $(SEC_ID);
+    var sec = buildSection();
+    if (old && old.parentNode === list) { list.replaceChild(sec, old); }
+    else if (old && old.parentNode) { old.parentNode.replaceChild(sec, old); }
+    else { list.insertBefore(sec, list.firstChild); }
+  }
+
+  function hookLib() {
+    /* المكتبة بتعيد بناء #libList بالكامل في كل مرة، فبنعيد تركيب القسم بعدها */
+    try {
+      if (typeof window.renderLib === 'function' && !window.renderLib.__hkg) {
+        var orig = window.renderLib;
+        var wrapped = function () {
+          var r = orig.apply(this, arguments);
+          try { mount(); } catch (e) {}
+          return r;
+        };
+        wrapped.__hkg = 1;
+        window.renderLib = wrapped;
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof window.go === 'function' && !window.go.__hkg) {
+        var origGo = window.go;
+        var wrappedGo = function (id) {
+          var r = origGo.apply(this, arguments);
+          try { if (id === 's-lib') mount(); } catch (e) {}
+          return r;
+        };
+        wrappedGo.__hkg = 1;
+        window.go = wrappedGo;
+      }
+    } catch (e) {}
+
+    var list = libHost();
+    if (list && window.MutationObserver) {
+      if (list.__hkgMo) { try { list.__hkgMo.disconnect(); } catch (e) {} }
+      var mo = new MutationObserver(function () {
+        var cur = $(SEC_ID);
+        var l = libHost();
+        if (!l) return;
+        if (!cur || cur.parentNode !== l) { try { mount(); } catch (e) {} }
+      });
+      mo.observe(list, { childList: true });
+      list.__hkgMo = mo;
+    }
+  }
+
+  /* ---------------- الشيت: القارئ ---------------- */
   var OV = null, CUR = null;
 
   function close() {
     if (OV && OV.parentNode) OV.parentNode.removeChild(OV);
     OV = null; CUR = null;
-    paintFab();
   }
-  function openList() {
+
+  function openStory(s) {
     close();
+    CUR = { s: s };
     OV = el('div', 'hkg-ov');
     OV.id = 'hkgOv';
     OV.setAttribute('data-hk-keep', '1');
@@ -136,59 +237,26 @@
     box.id = 'hkgIn';
     OV.appendChild(box);
     document.body.appendChild(OV);
-    renderList();
+    renderStory(s);
   }
 
-  function renderList() {
+  function head(box, title, onClose) {
+    var top = el('div', 'hkg-top');
+    top.appendChild(el('h2', '', title));
+    var x = el('button', 'hkg-x', '\u2715');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'إغلاق');
+    x.onclick = onClose || close;
+    top.appendChild(x);
+    box.appendChild(top);
+  }
+
+  function renderStory(s) {
     var box = $('hkgIn');
     if (!box) return;
     box.innerHTML = '';
-    var top = el('div', 'hkg-top');
-    top.appendChild(el('h2', '', 'قصص كلماتك الناقصة'));
-    var x = el('button', 'hkg-x', '\u2715');
-    x.onclick = close;
-    top.appendChild(x);
-    box.appendChild(top);
-
-    var cov = coverage();
-    var c = el('div', 'hkg-cov');
-    c.innerHTML = 'بتفهم <b dir="ltr">' + cov.pct + '%</b> من إنجليزي الحياة اليومية' +
-      '<div class="hkg-bar"><i style="width:' + cov.pct + '%"></i></div>' +
-      '<div class="hkg-sub">' + cov.known + ' من ' + cov.total + ' كلمة في قائمة NGSL 1.01 — القصص دي بتغطي الكلمات الشائعة اللي لسه ناقصة عندك.</div>';
-    box.appendChild(c);
-
-    var r = rank();
-    r.forEach(function (row) {
-      var s = row.s;
-      var item = el('div', 'hkg-item' + (row.read ? ' read' : ''));
-      var t = el('div', 'hkg-t');
-      t.appendChild(el('b', '', s.title + ' · ' + s.titleAr));
-      t.appendChild(el('span', '', s.level + ' · ' + (row.read ? 'خلصتها' : ('هتغطي ' + row.missing.length + ' كلمة ناقصة من ' + s.words.length))));
-      item.appendChild(t);
-      var go = el('button', '', row.read ? 'اقرا تاني' : 'اقرا');
-      go.onclick = function () { openStory(s); };
-      item.appendChild(go);
-      box.appendChild(item);
-    });
-    box.appendChild(el('div', 'hkg-note', 'القصة اللي بتخلصها الكلمات بتتحفظ في «كلماتي» وتتحسب في عدّاد التغطية على طول.'));
-  }
-
-  /* ---------------- القارئ ---------------- */
-  function openStory(s) {
-    CUR = { s: s, revealed: {} };
-    var box = $('hkgIn');
-    if (!box) return;
-    box.innerHTML = '';
-    var top = el('div', 'hkg-top');
-    var back = el('button', 'hkg-x', '\u2039');
-    back.onclick = renderList;
-    top.appendChild(back);
-    top.appendChild(el('h2', '', s.title));
-    var x = el('button', 'hkg-x', '\u2715');
-    x.onclick = close;
-    top.appendChild(x);
-    box.appendChild(top);
-    box.appendChild(el('div', 'hkg-note', s.titleAr + ' · اضغط أي سطر تشوف ترجمته، واضغط الكلمة الأخضر تشوف معناها.'));
+    head(box, s.title);
+    box.appendChild(el('div', 'hkg-note', s.titleAr + ' · ' + s.level + ' · اضغط أي سطر تشوف ترجمته، واضغط الكلمة الأخضر تشوف معناها.'));
 
     var wrap = el('div', 'hkg-read');
     wrap.id = 'hkgRead';
@@ -196,23 +264,22 @@
       var p = el('p', 'hkg-sen');
       p.setAttribute('data-i', i);
       var words = sen.en.split(/\s+/);
-      words.forEach(function (w, k) {
+      words.forEach(function (w) {
         var clean = norm(w);
-        var isTarget = s.words.some(function (t) { return norm(t.w) === clean; });
-        if (isTarget) {
+        var hit = null;
+        s.words.forEach(function (t) { if (norm(t.w) === clean) hit = t; });
+        if (hit) {
           var span = el('span', 'hkg-w', w + ' ');
           span.onclick = function (e) {
             if (e && e.stopPropagation) e.stopPropagation();
-            var t = s.words.filter(function (t2) { return norm(t2.w) === clean; })[0];
-            toast(t.w + ' — ' + t.ar);
+            toast(hit.w + ' — ' + hit.ar);
           };
           p.appendChild(span);
         } else {
           p.appendChild(document.createTextNode(w + ' '));
         }
       });
-      var ar = el('span', 'hkg-ar', sen.ar);
-      p.appendChild(ar);
+      p.appendChild(el('span', 'hkg-ar', sen.ar));
       p.onclick = function () {
         if (p.className.indexOf('on') > -1) p.className = 'hkg-sen';
         else p.className = 'hkg-sen on';
@@ -221,9 +288,12 @@
     });
     box.appendChild(wrap);
 
-    var done = el('button', 'hkg-done', 'خلصت القصة ✓');
+    var done = el('button', 'hkg-done', 'خلصت القصة \u2713');
+    done.type = 'button';
     done.onclick = function () { finishStory(s); };
     box.appendChild(done);
+
+    OV.scrollTop = 0;
   }
 
   function finishStory(s) {
@@ -248,30 +318,30 @@
     var box = $('hkgIn');
     if (!box) return;
     box.innerHTML = '';
-    var top = el('div', 'hkg-top');
-    top.appendChild(el('h2', '', s.title));
-    var x = el('button', 'hkg-x', '\u2715');
-    x.onclick = close;
-    top.appendChild(x);
-    box.appendChild(top);
+    head(box, s.title);
     box.appendChild(el('div', 'hkg-big', '+' + added + ' كلمة'));
-    var c = el('div', 'hkg-cov');
-    c.innerHTML = 'تغطيتك من NGSL: <b dir="ltr">' + before.pct + '% → ' + after.pct + '%</b>' +
+    var c = el('div', 'hkg-cov2');
+    c.innerHTML = '<div class="hkg-lbl">تغطيتك من NGSL</div>' +
+      '<b dir="ltr" class="hkg-nums">' + before.pct + '% \u2192 ' + after.pct + '%</b>' +
       '<div class="hkg-bar"><i style="width:' + after.pct + '%"></i></div>' +
       '<div class="hkg-sub">' + after.known + ' من ' + after.total + ' كلمة. الكلمات اتحفظت في «كلماتي».</div>';
     box.appendChild(c);
+
     var next = rank().filter(function (r) { return !r.read; })[0];
     if (next) {
-      var nb = el('button', 'hkg-done', 'القصة اللي بعدها: ' + next.s.title + ' ›');
+      var nb = el('button', 'hkg-done', 'القصة اللي بعدها: ' + next.s.title + ' \u2039');
+      nb.type = 'button';
       nb.onclick = function () { openStory(next.s); };
       box.appendChild(nb);
     }
-    var lb = el('button', 'hkg-done', 'رجوع للقايمة');
-    lb.style.background = '#1B2A31'; lb.style.color = '#DCE6ED';
-    lb.onclick = renderList;
+    var lb = el('button', 'hkg-done hkg-alt', 'تمام');
+    lb.type = 'button';
+    lb.onclick = close;
     box.appendChild(lb);
+
     try { if (typeof renderHome === 'function') renderHome(); } catch (e) {}
-    paintFab();
+    try { mount(); } catch (e) {}
+    OV.scrollTop = 0;
   }
 
   function toast(txt) {
@@ -283,20 +353,25 @@
     setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 2200);
   }
 
+  /* ---------------- تشغيل ---------------- */
   function boot() {
     injectCSS();
-    ensureFab();
-    setInterval(function () { try { ensureFab(); } catch (e) {} }, 1800);
+    hookLib();
+    mount();
+    /* لو السكربت اتحمّل قبل ما المكتبة تترندر */
+    setTimeout(function () { try { hookLib(); mount(); } catch (e) {} }, 600);
+    setTimeout(function () { try { mount(); } catch (e) {} }, 1800);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
   window.HKNGSL = {
-    version: '1.0',
+    version: '2.0',
     stories: ST.length,
     coverage: coverage,
     rank: rank,
-    open: openList,
+    refresh: mount,
+    open: function () { var r = rank().filter(function (x) { return !x.read; })[0] || rank()[0]; if (r) openStory(r.s); },
     close: close
   };
 })();
