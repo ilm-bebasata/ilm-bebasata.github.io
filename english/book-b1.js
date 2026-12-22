@@ -540,6 +540,84 @@ var BOOKS_B1=[
  "chapters": [
   {
    "title": "الفصل الأول · الظرف",
+   "key": [
+    {
+     "w": "envelope",
+     "ar": "ظرف"
+    },
+    {
+     "w": "key",
+     "ar": "مفتاح"
+    },
+    {
+     "w": "note",
+     "ar": "ورقة صغيرة"
+    },
+    {
+     "w": "pocket",
+     "ar": "جيب"
+    },
+    {
+     "w": "medicine",
+     "ar": "دوا"
+    },
+    {
+     "w": "operation",
+     "ar": "عملية"
+    },
+    {
+     "w": "market",
+     "ar": "سوق"
+    },
+    {
+     "w": "salary",
+     "ar": "مرتب"
+    },
+    {
+     "w": "truth",
+     "ar": "الحقيقة"
+    },
+    {
+     "w": "quiet",
+     "ar": "هادي"
+    },
+    {
+     "w": "fight",
+     "ar": "خناقة"
+    },
+    {
+     "w": "cough",
+     "ar": "يكح"
+    },
+    {
+     "w": "bread",
+     "ar": "عيش"
+    },
+    {
+     "w": "brother",
+     "ar": "أخ"
+    },
+    {
+     "w": "shop",
+     "ar": "محل"
+    },
+    {
+     "w": "window",
+     "ar": "شباك"
+    },
+    {
+     "w": "doctor",
+     "ar": "دكتور"
+    },
+    {
+     "w": "stairs",
+     "ar": "سلم"
+    },
+    {
+     "w": "night",
+     "ar": "ليل"
+    }
+   ],
    "sentences": [
     {
      "en": "\"Karim, the shop has been open for an hour and the coffee is cold again,\" said Uncle Sabry.",
@@ -729,6 +807,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل الثاني · المفتاح",
+   "key": [
+    {
+     "w": "station",
+     "ar": "محطة"
+    },
+    {
+     "w": "locker",
+     "ar": "خزانة"
+    },
+    {
+     "w": "guard",
+     "ar": "عسكري"
+    },
+    {
+     "w": "ticket",
+     "ar": "تذكرة"
+    },
+    {
+     "w": "receipt",
+     "ar": "إيصال"
+    },
+    {
+     "w": "photo",
+     "ar": "صورة"
+    },
+    {
+     "w": "notebook",
+     "ar": "دفتر"
+    },
+    {
+     "w": "address",
+     "ar": "عنوان"
+    },
+    {
+     "w": "harbour",
+     "ar": "مينا"
+    },
+    {
+     "w": "wallet",
+     "ar": "محفظة"
+    },
+    {
+     "w": "noise",
+     "ar": "دوشة"
+    },
+    {
+     "w": "seat",
+     "ar": "كرسي"
+    },
+    {
+     "w": "promise",
+     "ar": "يوعد"
+    },
+    {
+     "w": "lie",
+     "ar": "كذب"
+    },
+    {
+     "w": "key",
+     "ar": "مفتاح"
+    },
+    {
+     "w": "pocket",
+     "ar": "جيب"
+    },
+    {
+     "w": "travel",
+     "ar": "يسافر"
+    },
+    {
+     "w": "remember",
+     "ar": "يفتكر"
+    },
+    {
+     "w": "careful",
+     "ar": "حريص"
+    }
+   ],
    "sentences": [
     {
      "en": "\"You look like a man who has not slept,\" said Uncle Sabry in the morning.",
@@ -926,6 +1082,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل الثالث · آخر باص",
+   "key": [
+    {
+     "w": "bus",
+     "ar": "باص"
+    },
+    {
+     "w": "driver",
+     "ar": "سواق"
+    },
+    {
+     "w": "engine",
+     "ar": "موتور"
+    },
+    {
+     "w": "road",
+     "ar": "طريق"
+    },
+    {
+     "w": "seat",
+     "ar": "كرسي"
+    },
+    {
+     "w": "empty",
+     "ar": "فاضي"
+    },
+    {
+     "w": "harbour",
+     "ar": "مينا"
+    },
+    {
+     "w": "bread",
+     "ar": "عيش"
+    },
+    {
+     "w": "sea",
+     "ar": "بحر"
+    },
+    {
+     "w": "window",
+     "ar": "شباك"
+    },
+    {
+     "w": "sky",
+     "ar": "سما"
+    },
+    {
+     "w": "street",
+     "ar": "شارع"
+    },
+    {
+     "w": "wait",
+     "ar": "يستنى"
+    },
+    {
+     "w": "careful",
+     "ar": "حريص"
+    },
+    {
+     "w": "notebook",
+     "ar": "دفتر"
+    },
+    {
+     "w": "address",
+     "ar": "عنوان"
+    },
+    {
+     "w": "walk",
+     "ar": "يمشي"
+    },
+    {
+     "w": "sleep",
+     "ar": "ينام"
+    },
+    {
+     "w": "dark",
+     "ar": "ضلمة"
+    }
+   ],
    "sentences": [
     {
      "en": "The last bus was almost empty when Karim climbed the steps.",
@@ -1115,6 +1349,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل الرابع · سوق السمك",
+   "key": [
+    {
+     "w": "market",
+     "ar": "سوق"
+    },
+    {
+     "w": "fish",
+     "ar": "سمك"
+    },
+    {
+     "w": "cafe",
+     "ar": "قهوة"
+    },
+    {
+     "w": "borrow",
+     "ar": "يستلف"
+    },
+    {
+     "w": "lend",
+     "ar": "يسلّف"
+    },
+    {
+     "w": "trouble",
+     "ar": "مشكلة"
+    },
+    {
+     "w": "receipt",
+     "ar": "إيصال"
+    },
+    {
+     "w": "afraid",
+     "ar": "خايف"
+    },
+    {
+     "w": "address",
+     "ar": "عنوان"
+    },
+    {
+     "w": "office",
+     "ar": "مكتب"
+    },
+    {
+     "w": "factory",
+     "ar": "مصنع"
+    },
+    {
+     "w": "fault",
+     "ar": "غلط"
+    },
+    {
+     "w": "disappear",
+     "ar": "يختفي"
+    },
+    {
+     "w": "remember",
+     "ar": "يفتكر"
+    },
+    {
+     "w": "alone",
+     "ar": "لوحده"
+    },
+    {
+     "w": "money",
+     "ar": "فلوس"
+    },
+    {
+     "w": "shout",
+     "ar": "يزعق"
+    },
+    {
+     "w": "cold",
+     "ar": "برد"
+    },
+    {
+     "w": "paper",
+     "ar": "ورقة"
+    }
+   ],
    "sentences": [
     {
      "en": "Hany walked fast through the narrow streets of the market.",
@@ -1320,6 +1632,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل الخامس · المكتب",
+   "key": [
+    {
+     "w": "office",
+     "ar": "مكتب"
+    },
+    {
+     "w": "desk",
+     "ar": "مكتب خشب"
+    },
+    {
+     "w": "chair",
+     "ar": "كرسي"
+    },
+    {
+     "w": "debt",
+     "ar": "دين"
+    },
+    {
+     "w": "calm",
+     "ar": "هادي"
+    },
+    {
+     "w": "voice",
+     "ar": "صوت"
+    },
+    {
+     "w": "sign",
+     "ar": "يمضي"
+    },
+    {
+     "w": "paper",
+     "ar": "ورقة"
+    },
+    {
+     "w": "drawer",
+     "ar": "درج"
+    },
+    {
+     "w": "week",
+     "ar": "أسبوع"
+    },
+    {
+     "w": "fear",
+     "ar": "خوف"
+    },
+    {
+     "w": "afraid",
+     "ar": "خايف"
+    },
+    {
+     "w": "salary",
+     "ar": "مرتب"
+    },
+    {
+     "w": "loan",
+     "ar": "سلفة"
+    },
+    {
+     "w": "count",
+     "ar": "يعد"
+    },
+    {
+     "w": "wall",
+     "ar": "حيطة"
+    },
+    {
+     "w": "sea",
+     "ar": "بحر"
+    },
+    {
+     "w": "hot",
+     "ar": "سخن"
+    },
+    {
+     "w": "cold",
+     "ar": "برد"
+    }
+   ],
    "sentences": [
     {
      "en": "The ice factory was closed, and its windows were broken.",
@@ -1529,6 +1919,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل السادس · اللي يعرفه بابا",
+   "key": [
+    {
+     "w": "pharmacy",
+     "ar": "صيدلية"
+    },
+    {
+     "w": "medicine",
+     "ar": "دوا"
+    },
+    {
+     "w": "cupboard",
+     "ar": "دولاب"
+    },
+    {
+     "w": "box",
+     "ar": "علبة"
+    },
+    {
+     "w": "papers",
+     "ar": "أوراق"
+    },
+    {
+     "w": "bank",
+     "ar": "بنك"
+    },
+    {
+     "w": "debt",
+     "ar": "دين"
+    },
+    {
+     "w": "anger",
+     "ar": "غضب"
+    },
+    {
+     "w": "pity",
+     "ar": "شفقة"
+    },
+    {
+     "w": "danger",
+     "ar": "خطر"
+    },
+    {
+     "w": "letter",
+     "ar": "جواب"
+    },
+    {
+     "w": "count",
+     "ar": "يعد"
+    },
+    {
+     "w": "bag",
+     "ar": "شنطة"
+    },
+    {
+     "w": "stairs",
+     "ar": "سلم"
+    },
+    {
+     "w": "heart",
+     "ar": "قلب"
+    },
+    {
+     "w": "chest",
+     "ar": "صدر"
+    },
+    {
+     "w": "water",
+     "ar": "مية"
+    },
+    {
+     "w": "hungry",
+     "ar": "جعان"
+    },
+    {
+     "w": "lie",
+     "ar": "يكدب"
+    }
+   ],
    "sentences": [
     {
      "en": "The bus reached Cairo at sunset, and the city was grey with dust.",
@@ -1746,6 +2214,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل السابع · الفلوس",
+   "key": [
+    {
+     "w": "bag",
+     "ar": "شنطة"
+    },
+    {
+     "w": "money",
+     "ar": "فلوس"
+    },
+    {
+     "w": "sign",
+     "ar": "يمضي"
+    },
+    {
+     "w": "smile",
+     "ar": "يبتسم"
+    },
+    {
+     "w": "silence",
+     "ar": "سكوت"
+    },
+    {
+     "w": "phone",
+     "ar": "تليفون"
+    },
+    {
+     "w": "pavement",
+     "ar": "رصيف"
+    },
+    {
+     "w": "station",
+     "ar": "محطة"
+    },
+    {
+     "w": "run",
+     "ar": "يجري"
+    },
+    {
+     "w": "ashamed",
+     "ar": "مكسوف"
+    },
+    {
+     "w": "believe",
+     "ar": "يصدّق"
+    },
+    {
+     "w": "afraid",
+     "ar": "خايف"
+    },
+    {
+     "w": "heart",
+     "ar": "قلب"
+    },
+    {
+     "w": "hospital",
+     "ar": "مستشفى"
+    },
+    {
+     "w": "eyes",
+     "ar": "عيون"
+    },
+    {
+     "w": "week",
+     "ar": "أسبوع"
+    },
+    {
+     "w": "ticket",
+     "ar": "تذكرة"
+    },
+    {
+     "w": "shoulder",
+     "ar": "كتف"
+    },
+    {
+     "w": "heavy",
+     "ar": "تقيل"
+    }
+   ],
    "sentences": [
     {
      "en": "The bus arrived in Alexandria at dawn, and Karim's legs were stiff.",
@@ -1955,6 +2501,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل الثامن · المستشفى",
+   "key": [
+    {
+     "w": "hospital",
+     "ar": "مستشفى"
+    },
+    {
+     "w": "corridor",
+     "ar": "طرقة"
+    },
+    {
+     "w": "station",
+     "ar": "قسم شرطة"
+    },
+    {
+     "w": "doctor",
+     "ar": "دكتور"
+    },
+    {
+     "w": "operation",
+     "ar": "عملية"
+    },
+    {
+     "w": "police",
+     "ar": "بوليس"
+    },
+    {
+     "w": "officer",
+     "ar": "ضابط"
+    },
+    {
+     "w": "proof",
+     "ar": "دليل"
+    },
+    {
+     "w": "complaint",
+     "ar": "محضر"
+    },
+    {
+     "w": "prison",
+     "ar": "سجن"
+    },
+    {
+     "w": "mistake",
+     "ar": "غلطة"
+    },
+    {
+     "w": "silence",
+     "ar": "سكوت"
+    },
+    {
+     "w": "sign",
+     "ar": "يمضي"
+    },
+    {
+     "w": "page",
+     "ar": "صفحة"
+    },
+    {
+     "w": "question",
+     "ar": "سؤال"
+    },
+    {
+     "w": "awake",
+     "ar": "صاحي"
+    },
+    {
+     "w": "answer",
+     "ar": "يرد"
+    },
+    {
+     "w": "boat",
+     "ar": "مركب"
+    },
+    {
+     "w": "papers",
+     "ar": "أوراق"
+    }
+   ],
    "sentences": [
     {
      "en": "The hospital was old, and the corridors smelled of soap and medicine.",
@@ -2164,6 +2788,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل التاسع · الحقيقة",
+   "key": [
+    {
+     "w": "officer",
+     "ar": "ضابط"
+    },
+    {
+     "w": "lawyer",
+     "ar": "محامي"
+    },
+    {
+     "w": "liar",
+     "ar": "كذّاب"
+    },
+    {
+     "w": "truck",
+     "ar": "عربية نقل"
+    },
+    {
+     "w": "porter",
+     "ar": "شيّال"
+    },
+    {
+     "w": "watch",
+     "ar": "يتفرج"
+    },
+    {
+     "w": "apron",
+     "ar": "مرول"
+    },
+    {
+     "w": "drawer",
+     "ar": "درج"
+    },
+    {
+     "w": "goodbye",
+     "ar": "وداع"
+    },
+    {
+     "w": "breathe",
+     "ar": "يتنفس"
+    },
+    {
+     "w": "thin",
+     "ar": "رفيع"
+    },
+    {
+     "w": "hospital",
+     "ar": "مستشفى"
+    },
+    {
+     "w": "box",
+     "ar": "صندوق"
+    },
+    {
+     "w": "money",
+     "ar": "فلوس"
+    },
+    {
+     "w": "thank",
+     "ar": "يشكر"
+    },
+    {
+     "w": "calm",
+     "ar": "هادي"
+    },
+    {
+     "w": "paper",
+     "ar": "ورقة"
+    },
+    {
+     "w": "question",
+     "ar": "سؤال"
+    },
+    {
+     "w": "midnight",
+     "ar": "نص الليل"
+    }
+   ],
    "sentences": [
     {
      "en": "At six in the morning, Karim, Hany and two policemen took the bus to Alexandria.",
@@ -2397,6 +3099,84 @@ var BOOKS_B1=[
   },
   {
    "title": "الفصل العاشر · الظرف مفتوح",
+   "key": [
+    {
+     "w": "envelope",
+     "ar": "ظرف"
+    },
+    {
+     "w": "note",
+     "ar": "ورقة صغيرة"
+    },
+    {
+     "w": "key",
+     "ar": "مفتاح"
+    },
+    {
+     "w": "drawer",
+     "ar": "درج"
+    },
+    {
+     "w": "prison",
+     "ar": "سجن"
+    },
+    {
+     "w": "blame",
+     "ar": "يلوم"
+    },
+    {
+     "w": "repair",
+     "ar": "يصلّح"
+    },
+    {
+     "w": "spring",
+     "ar": "ربيع"
+    },
+    {
+     "w": "blue",
+     "ar": "أزرق"
+    },
+    {
+     "w": "water",
+     "ar": "مية"
+    },
+    {
+     "w": "radio",
+     "ar": "راديو"
+    },
+    {
+     "w": "tea",
+     "ar": "شاي"
+    },
+    {
+     "w": "evening",
+     "ar": "مسا"
+    },
+    {
+     "w": "salary",
+     "ar": "مرتب"
+    },
+    {
+     "w": "fair",
+     "ar": "عدل"
+    },
+    {
+     "w": "quiet",
+     "ar": "هادي"
+    },
+    {
+     "w": "hospital",
+     "ar": "مستشفى"
+    },
+    {
+     "w": "bread",
+     "ar": "عيش"
+    },
+    {
+     "w": "shoulder",
+     "ar": "كتف"
+    }
+   ],
    "sentences": [
     {
      "en": "They walked to the hospital together, and neither of them spoke.",
@@ -2643,18 +3423,3 @@ var BOOKS_B1=[
  }
 }
 ];
-
-
-/* v55: normalize for the reader (gloss from key, lesson defaults) */
-(function(){
-  var lists=[typeof BOOKS_A1!=='undefined'?BOOKS_A1:[],typeof BOOKS_A2!=='undefined'?BOOKS_A2:[],typeof BOOKS_B1!=='undefined'?BOOKS_B1:[]];
-  lists.forEach(function(list){ list.forEach(function(s){
-    if(!s.gloss){ s.gloss={}; (s.key||[]).forEach(function(k){ if(k&&k.w) s.gloss[k.w]=k.ar||''; }); }
-    s.lesson=s.lesson||{};
-    if(!Array.isArray(s.lesson.ex)) s.lesson.ex=[];
-    if(!Array.isArray(s.lesson.quiz)) s.lesson.quiz=[];
-    if(!s.lesson.synonyms || Array.isArray(s.lesson.synonyms)) s.lesson.synonyms={};
-    if(!Array.isArray(s.lesson.grammar)) s.lesson.grammar=[];
-    s.isBook=1; s.book=1;
-  }); });
-})();
