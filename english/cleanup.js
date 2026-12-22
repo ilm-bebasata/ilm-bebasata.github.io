@@ -528,10 +528,11 @@
   ].join('\n');
   document.head.appendChild(css);
   function fixAzkar(){
-    var els=document.querySelectorAll('.pchip,button');
-    for(var i=0;i<els.length;i++){
-      var t=(els[i].textContent||'').trim();
-      if(/^(Azkar|أذكار)/.test(t)){ els[i].style.direction='rtl'; els[i].style.unicodeBidi='isolate'; }
+    var az=document.getElementById('hkazHome');
+    if(az){
+      az.style.direction='rtl';
+      var sp=az.querySelector('span:last-child');
+      if(sp&&sp.textContent!=='أذكار') sp.textContent='أذكار';
     }
   }
   document.addEventListener('DOMContentLoaded',fixAzkar);
