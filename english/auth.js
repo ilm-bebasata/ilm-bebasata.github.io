@@ -252,9 +252,22 @@
 
     /* جوه الـnav = نفس مكان بقية التبويبات: مش بيغطي محتوى ومش بيتعارض معاها
        (وgo() بيخفي الـnav كله في القارئ والاختبارات فالزرار بيختفي معاه) */
-    var nav = document.querySelector(".nav");
-    if (nav) {
-      nav.appendChild(b);
+    /* مكان الحساب: شاشة «عن التطبيق» — مش شريط التابات */
+    var host = document.querySelector("#s-about .wrap");
+    if (host) {
+      b.className = "hk-aboutacct";
+      host.appendChild(b);
+      imp(b, "display", "flex");
+      imp(b, "width", "100%");
+      imp(b, "min-height", "52px");
+      imp(b, "margin-top", "12px");
+      imp(b, "border-radius", "14px");
+      imp(b, "border", "1px solid #223C45");
+      imp(b, "background", "#17292F");
+      imp(b, "color", "#EAF2F5");
+      imp(b, "font-size", "14px");
+      imp(b, "font-weight", "800");
+      imp(b, "gap", "8px");
     } else {
       document.body.appendChild(b);
       imp(b, "position", "fixed");

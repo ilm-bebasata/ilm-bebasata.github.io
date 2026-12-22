@@ -1,0 +1,283 @@
+/* ============================================================================
+   hk-onb.js — فلو أول دخول لتطبيق حكايات (v2)
+   ----------------------------------------------------------------------------
+   1) ترحيب: «تعلّم إنجليزي بالقراءة. مجانًا للأبد.» + «ابدأ» + «عندي حساب»
+   2) التعلب يعرّف بنفسه
+   3) «3 أسئلة سريعة قبل أول قصة»
+   4) 3 أسئلة: بتتعلم ليه · مستواك · هدفك اليومي
+   5) أول قصة A1 كاملة + تمرينها — من غير أي حساب
+   6) «أنت متعلّم!» بأرقام حقيقية + ولّع الستريك + تأكيد الهدف
+   7) عرض الحساب (اختياري) وبعده خلاص
+
+   - اللي عنده hk_onb_v1.done ميشوفش أي حاجة من ده.
+   - مفيش تسجيل دخول قبل الخطوة 7.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.HKONB && window.HKONB.v >= 2) { return; }
+
+  var K_ONB = 'hk_onb_v1', K_GOAL = 'hk_goal_v1', K_LEVEL = 'hk_level_v1';
+  var ST = {step: 0, why: null, level: null, mins: 20, storyId: null, base: null, res: null, root: null};
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function done() {
+    try { var o = JSON.parse(ls(K_ONB) || 'null'); return !!(o && o.done); } catch (e) { return false; }
+  }
+  function en() {
+    try { if (document.body && document.body.classList.contains('hk-en')) { return true; } } catch (e) {}
+    return String(ls('hk_lang_v1') || '').toLowerCase() === 'en';
+  }
+  function T(ar, e) { return en() ? e : ar; }
+  function appState() { try { return (window.S && typeof S === 'object') ? S : null; } catch (e) { return null; } }
+
+  var LEVELS = [['A1', 'مبتدئ خالص', 'Beginner'], ['A2', 'مبتدئ', 'Elementary'], ['B1', 'متوسط', 'Intermediate'],
+                ['B2', 'فوق المتوسط', 'Upper intermediate'], ['C1', 'متقدم', 'Advanced'], ['C2', 'إتقان', 'Mastery']];
+  var WHYS = [['travel', 'سفر', 'Travel'], ['work', 'شغل', 'Work'], ['study', 'دراسة', 'Study'], ['fun', 'أفلام ومسلسلات', 'Movies & shows']];
+  var MINS = [10, 20, 30];
+
+  function css() {
+    if (document.getElementById('hkOnbCSS')) { return; }
+    var s = document.createElement('style');
+    s.id = 'hkOnbCSS';
+    s.textContent = [
+      '#hkOnb{position:fixed;inset:0;z-index:1200;background:var(--ds-bg,#0B161A);color:var(--ds-ink,#EAF2F5);display:flex;flex-direction:column;padding:20px 18px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}',
+      '#hkOnb.hide{display:none}',
+      'body.hkonb-on #onb{display:none!important}',
+      '#hkOnb .obwrap{max-width:520px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column}',
+      '#hkOnb .obdots{display:flex;gap:6px;justify-content:center;margin:4px 0 18px}',
+      '#hkOnb .obdots i{width:26px;height:4px;border-radius:99px;background:#223C45}',
+      '#hkOnb .obdots i.on{background:#3FD4C0}',
+      '#hkOnb h1{font-size:26px;line-height:1.35;font-weight:800;margin:0 0 10px}',
+      '#hkOnb p.sub{color:#A9BDC4;font-size:15px;line-height:1.8;margin:0 0 18px}',
+      '#hkOnb .obfox{width:110px;height:110px;margin:6px auto 14px;display:block}',
+      '#hkOnb .obbtn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;border:0;background:#3FD4C0;color:#07201D;font:800 17px/1.2 inherit;width:100%;cursor:pointer;margin-top:auto}',
+      '#hkOnb .obbtn.ghost{background:transparent;color:#A9BDC4;font-weight:700;font-size:14px;min-height:44px;margin-top:8px}',
+      '#hkOnb .obopt{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}',
+      '#hkOnb .obopt button{display:flex;align-items:center;gap:10px;min-height:54px;border-radius:16px;border:1px solid #223C45;background:#17292F;color:#EAF2F5;font:700 15px/1.3 inherit;padding:12px 14px;text-align:start;cursor:pointer}',
+      '#hkOnb .obopt button.on{border-color:#3FD4C0;background:rgba(63,212,192,.12);color:#3FD4C0}',
+      '#hkOnb .obopt button small{color:#A9BDC4;font-weight:600;font-size:12px}',
+      '#hkOnb .obstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}',
+      '#hkOnb .obstat div{background:#17292F;border:1px solid #223C45;border-radius:16px;padding:14px;text-align:center}',
+      '#hkOnb .obstat b{display:block;font-size:24px;color:#3FD4C0;font-weight:900}',
+      '#hkOnb .obstat span{font-size:12px;color:#A9BDC4}',
+      '#hkOnb .obhint{font-size:12.5px;color:#A9BDC4;margin-top:10px;text-align:center}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  function build() {
+    if (ST.root) { return ST.root; }
+    css();
+    var d = document.createElement('div');
+    d.id = 'hkOnb';
+    d.setAttribute('role', 'dialog');
+    d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<div class="obwrap"><div class="obdots" id="obDots"></div><div id="obBody"></div></div>';
+    document.body.appendChild(d);
+    ST.root = d;
+    return d;
+  }
+
+  function dots(n, cur) {
+    var out = '';
+    for (var i = 0; i < n; i++) { out += '<i class="' + (i <= cur ? 'on' : '') + '"></i>'; }
+    return out;
+  }
+
+  function show(html, n, cur) {
+    var d = build();
+    d.classList.remove('hide');
+    document.getElementById('obDots').innerHTML = n ? dots(n, cur) : '';
+    document.getElementById('obBody').innerHTML = html;
+    try { document.body.classList.add('hkonb-on'); } catch (e) {}
+    try { document.documentElement.classList.add('hk-lock'); } catch (e) {}
+  }
+
+  function close() {
+    if (ST.root) { ST.root.classList.add('hide'); }
+    try { document.documentElement.classList.remove('hk-lock'); } catch (e) {}
+  }
+
+  /* ---------- 1) ترحيب ---------- */
+  function step1() {
+    ST.step = 1;
+    show(
+      '<h1>' + T('تعلّم إنجليزي بالقراءة.', 'Learn English by reading.') + '<br>' + T('مجانًا للأبد.', 'Free forever.') + '</h1>' +
+      '<p class="sub">' + T('قصص على مستواك، صوت بيمشي مع الكلمة، واضغط أي كلمة تعرف معناها.', 'Stories at your level, audio that follows the words, and tap any word to see what it means.') + '</p>' +
+      '<button class="obbtn" id="obGo">' + T('ابدأ', 'Start') + '</button>' +
+      '<button class="obbtn ghost" id="obHave">' + T('عندي حساب', 'I have an account') + '</button>',
+      5, 0);
+    document.getElementById('obGo').onclick = step2;
+    document.getElementById('obHave').onclick = function () {
+      try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
+    };
+  }
+
+  /* ---------- 2) التعلب ---------- */
+  function step2() {
+    ST.step = 2;
+    show(
+      '<img class="obfox" src="mascot/fox-happy.svg" alt="">' +
+      '<h1>' + T('أهلاً! أنا التعلب.', "Hi! I'm the fox.") + '</h1>' +
+      '<p class="sub">' + T('هعلّمك إنجليزي من غير حفظ. كل حاجة بالقصص، وعلى قد مستواك بالظبط.', "I'll teach you English without memorising. Everything through stories, at exactly your level.") + '</p>' +
+      '<button class="obbtn" id="obGo2">' + T('يلا بينا', "Let's go") + '</button>',
+      5, 1);
+    document.getElementById('obGo2').onclick = step3;
+  }
+
+  /* ---------- 3) إعلان عدد الأسئلة ---------- */
+  function step3() {
+    ST.step = 3;
+    show(
+      '<h1>' + T('3 أسئلة سريعة قبل أول قصة', '3 quick questions before your first story') + '</h1>' +
+      '<p class="sub">' + T('مش امتحان — عشان أظبط القصص والهدف اليومي على مقاسك.', "Not a test - just so I can fit the stories and your daily goal to you.") + '</p>' +
+      '<button class="obbtn" id="obGo3">' + T('اسألني', 'Ask me') + '</button>',
+      5, 2);
+    document.getElementById('obGo3').onclick = step4a;
+  }
+
+  /* ---------- 4) الأسئلة الثلاثة ---------- */
+  function step4a() {
+    ST.step = 4;
+    var opts = WHYS.map(function (w) {
+      return '<button data-why="' + w[0] + '">' + T(w[1], w[2]) + '</button>';
+    }).join('');
+    show(
+      '<h1>' + T('بتتعلم إنجليزي ليه؟', 'Why are you learning English?') + '</h1>' +
+      '<p class="sub">' + T('سؤال 1 من 3', 'Question 1 of 3') + '</p>' +
+      '<div class="obopt">' + opts + '</div>',
+      5, 2);
+    [].slice.call(document.querySelectorAll('#hkOnb .obopt button')).forEach(function (b) {
+      b.onclick = function () { ST.why = b.getAttribute('data-why'); step4b(); };
+    });
+  }
+
+  function step4b() {
+    var opts = LEVELS.map(function (l) {
+      return '<button data-lv="' + l[0] + '"><b>' + l[0] + '</b> <small>' + T(l[1], l[2]) + '</small></button>';
+    }).join('');
+    show(
+      '<h1>' + T('مستواك إيه؟', "What's your level?") + '</h1>' +
+      '<p class="sub">' + T('سؤال 2 من 3 — لو مش متأكد خد A1، ونطلعك بعد أول قصة.', "Question 2 of 3 - if you're not sure pick A1, we'll move you up after the first story.") + '</p>' +
+      '<div class="obopt">' + opts + '</div>',
+      5, 2);
+    [].slice.call(document.querySelectorAll('#hkOnb .obopt button')).forEach(function (b) {
+      b.onclick = function () { ST.level = b.getAttribute('data-lv'); step4c(); };
+    });
+  }
+
+  function step4c() {
+    var opts = MINS.map(function (m) {
+      return '<button data-mins="' + m + '"><b>' + m + ' ' + T('دقيقة', 'min') + '</b> <small>' + T('في اليوم', 'a day') + '</small></button>';
+    }).join('');
+    show(
+      '<h1>' + T('هدفك اليومي؟', 'Your daily goal?') + '</h1>' +
+      '<p class="sub">' + T('سؤال 3 من 3 — تقدر تغيّره في أي وقت.', 'Question 3 of 3 - you can change it any time.') + '</p>' +
+      '<div class="obopt">' + opts + '</div>',
+      5, 2);
+    [].slice.call(document.querySelectorAll('#hkOnb .obopt button')).forEach(function (b) {
+      b.onclick = function () { ST.mins = Number(b.getAttribute('data-mins')) || 20; step5(); };
+    });
+  }
+
+  /* ---------- 5) أول قصة ---------- */
+  function pickStory() {
+    var list = (window.STORIES || []).filter(function (s) {
+      return s && s.level === 'A1' && s.kind !== 'dialogue' && !s.isBook && !s.book && s.chapters && s.chapters.length <= 3;
+    });
+    list.sort(function (a, b) { return (a.minutes || 9) - (b.minutes || 9); });
+    return list[0] || (window.STORIES || [])[0];
+  }
+
+  function savePrefs() {
+    lset(K_LEVEL, JSON.stringify(ST.level || 'A1'));
+    lset(K_GOAL, String(ST.mins || 20));
+    try { window.libLevel = ST.level || 'A1'; } catch (e) {}
+    try {
+      if (window.HKLevel && typeof HKLevel.set === 'function') { HKLevel.set(ST.level); }
+    } catch (e) {}
+  }
+
+  function step5() {
+    ST.step = 5;
+    savePrefs();
+    var st = pickStory();
+    if (!st) { finish(false); return; }
+    ST.storyId = st.id;
+    var s = appState();
+    ST.base = {words: s && s.words ? Object.keys(s.words).length : 0};
+    close();
+    try { if (window.openStory) { openStory(st.id); } } catch (e) {}
+    setTimeout(function () {
+      try { if (window.startStory) { startStory(st.id); } } catch (e) {}
+    }, 250);
+    /* لما يخلص تمارين القصة نرجّعه لخطوة 6 */
+    var prev = window.finishExercises;
+    window.finishExercises = function () {
+      var r;
+      try { r = prev && prev.apply(this, arguments); } catch (e) {}
+      setTimeout(function () {
+        var s2 = appState();
+        var words = (s2 && s2.words ? Object.keys(s2.words).length : 0) - (ST.base ? ST.base.words : 0);
+        var ex = (window.LES && LES.ex) ? LES.ex.length : 0;
+        var ok = (window.LES && typeof LES.correct === 'number') ? LES.correct : 0;
+        ST.res = {words: Math.max(0, words), acc: ex ? Math.round(ok / ex * 100) : null};
+        step6();
+      }, 900);
+      return r;
+    };
+  }
+
+  /* ---------- 6) أنت متعلّم ---------- */
+  function step6() {
+    ST.step = 6;
+    var r = ST.res || {words: 0, acc: null};
+    var s = appState();
+    var streak = (s && s.streak && s.streak.n) || 0;
+    /* الأرقام من اللي عمله فعلاً بس: لو مفيش كلمات جديدة متحسبتش، منعرضهاش */
+    var tiles = '<div><b>1</b><span>' + T('قصة مكتملة', 'story finished') + '</span></div>';
+    if (r.words > 0) { tiles += '<div><b>' + r.words + '</b><span>' + T('كلمة جديدة', 'new words') + '</span></div>'; }
+    if (r.acc != null) { tiles += '<div><b>' + r.acc + '%</b><span>' + T('دقة التمرين', 'exercise accuracy') + '</span></div>'; }
+    show(
+      '<h1>' + T('أنت متعلّم!', "You're a learner!") + '</h1>' +
+      '<p class="sub">' + T('خلصت أول قصة وتمرينها من غير ما تعمل حساب.', 'You finished your first story and its exercise without an account.') + '</p>' +
+      '<div class="obstat">' + tiles + '</div>' +
+      '<p class="sub">' + T('هدفك اليومي: ', 'Your daily goal: ') + '<b>' + ST.mins + ' ' + T('دقيقة', 'min') + '</b>' + (streak ? ' · ' + T('ستريك ', 'streak ') + streak : '') + '</p>' +
+      '<button class="obbtn" id="obNext">' + T('ولّع الستريك وكمّل', 'Light the streak and continue') + '</button>',
+      5, 4);
+    document.getElementById('obNext').onclick = step7;
+  }
+
+  /* ---------- 7) الحساب (اختياري) ---------- */
+  function step7() {
+    ST.step = 7;
+    show(
+      '<h1>' + T('عايز تحفظ تقدمك على أي جهاز؟', 'Want your progress on any device?') + '</h1>' +
+      '<p class="sub">' + T('الحساب اختياري. من غيره تقدمك محفوظ على الجهاز ده، وشغال عادي.', 'An account is optional. Without one your progress stays on this device and everything works.') + '</p>' +
+      '<button class="obbtn" id="obAcct">' + T('اعمل حساب', 'Create an account') + '</button>' +
+      '<button class="obbtn ghost" id="obNo">' + T('كمّل من غير حساب', 'Continue without an account') + '</button>',
+      5, 4);
+    document.getElementById('obAcct').onclick = function () {
+      finish(true);
+      try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
+    };
+    document.getElementById('obNo').onclick = function () { finish(false); };
+  }
+
+  function finish(withAccount) {
+    lset(K_ONB, JSON.stringify({done: true, v: 2, level: ST.level || 'A1', why: ST.why, mins: ST.mins || 20, goal: ST.why, account: !!withAccount, at: Date.now()}));
+    close();
+    try { if (window.go) { go('s-path'); } } catch (e) {}
+  }
+
+  function boot() {
+    if (done()) { return; }
+    setTimeout(step1, 400);
+  }
+
+  window.HKONB = {v: 2, start: step1, done: done, finish: finish};
+
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
+  else { boot(); }
+})();
