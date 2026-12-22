@@ -158,7 +158,7 @@
       '<p class="sub">' + sub + '</p>' +
       '<div class="obopt">' + optsHTML + '</div>' +
       '<button class="obbtn" id="obQNext" disabled>' + T('التالي', 'Continue') + '</button>',
-      7, cur);
+      3, cur);
     var bs = [].slice.call(document.querySelectorAll('#hkOnb .obopt button'));
     var next = document.getElementById('obQNext');
     bs.forEach(function (b) {
