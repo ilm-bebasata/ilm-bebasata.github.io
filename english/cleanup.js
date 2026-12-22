@@ -233,14 +233,11 @@
 })();
 
 
-/* v63: dedupe STORIES by id (batch packs can push the same id twice) */
+/* v64: dedupe STORIES (keep newest) by id (batch packs can push the same id twice) */
 (function(){ try{
   if(typeof STORIES==='undefined'||!STORIES.length) return;
-  var seen={}, out=[];
-  STORIES.forEach(function(s){
-    if(!s||!s.id){ out.push(s); return; }
-    if(seen[s.id]) return;
-    seen[s.id]=1; out.push(s);
-  });
+  var last={};
+  STORIES.forEach(function(s,i){ if(s&&s.id) last[s.id]=i; });
+  var out=STORIES.filter(function(s,i){ return !s||!s.id||last[s.id]===i; });
   if(out.length!==STORIES.length){ STORIES.length=0; out.forEach(function(s){ STORIES.push(s); }); }
 }catch(e){} })();
