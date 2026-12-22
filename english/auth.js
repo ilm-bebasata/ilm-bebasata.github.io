@@ -306,6 +306,8 @@
         '<label class="hk-lbl" for="hkPass">كلمة السر</label>' +
         '<input id="hkPass" class="hk-input" type="password" autocomplete="' + (isSignup ? "new-password" : "current-password") + '" ' +
           'dir="ltr" placeholder="' + (isSignup ? "8 حروف على الأقل" : "••••••••") + '" minlength="8" required>' +
+        (isSignup ? '<label class="hk-lbl" for="hkAge">سنك</label>' +
+          '<input id="hkAge" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' : '') +
         '<button class="hk-btn" type="submit" id="hkGo">' + (isSignup ? "اعمل حساب" : "دخول") + '</button>' +
       '</form>' +
       '<button class="hk-link" type="button" data-act="' + (isSignup ? "toLogin" : "toSignup") + '">' +
@@ -384,10 +386,17 @@
       var isSignup = ST.view === "signup";
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { toast("اكتب إيميل صح"); return; }
       if (pass.length < 8) { toast("كلمة السر 8 حروف على الأقل"); return; }
+      var age = 0;
+      if (isSignup) {
+        var av = ($("#hkAge") && $("#hkAge").value || "").trim();
+        age = parseInt(av, 10);
+        if (!age || age < 1 || age > 99) { toast("اكتب سنك"); return; }
+        if (age < 13) { toast("التعلم شغال من غير حساب. الحساب والغرف من 13 سنة."); return; }
+      }
       ST.email = email;
       var b = $("#hkGo"); b.disabled = true; b.textContent = isSignup ? "بنعمل الحساب…" : "بندخل…";
       var call = isSignup
-        ? authCall("/auth/v1/signup", { email: email, password: pass })
+        ? authCall("/auth/v1/signup", { email: email, password: pass, data: { age: age } })
         : authCall("/auth/v1/token?grant_type=password", { email: email, password: pass });
       call.then(function (j) {
         if (!j || !j.access_token) throw new Error("مفيش جلسة راجعة");
