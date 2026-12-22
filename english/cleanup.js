@@ -576,11 +576,13 @@
   function fixAll(){
     var gs=document.querySelectorAll('.gram .gb,.gram .gt');
     for(var i=0;i<gs.length;i++){ try{ fixText(gs[i]); }catch(e){} }
-    var ptop=document.querySelector('.ptop');
-    if(ptop&&window.NodeFilter){
-      var tw=document.createTreeWalker(ptop,NodeFilter.SHOW_TEXT,null,false),tn;
-      while((tn=tw.nextNode())){
-        if(/Mistake book/.test(tn.nodeValue)) tn.nodeValue=tn.nodeValue.replace('Mistake book','Mistakes');
+    if(window.NodeFilter){
+      var ptops=document.querySelectorAll('.ptop,.hkm-chip');
+      for(var pi=0;pi<ptops.length;pi++){
+        var tw=document.createTreeWalker(ptops[pi],NodeFilter.SHOW_TEXT,null,false),tn;
+        while((tn=tw.nextNode())){
+          if(tn.nodeValue&&tn.nodeValue.indexOf('Mistake book')>-1) tn.nodeValue=tn.nodeValue.replace('Mistake book','Mistakes');
+        }
       }
     }
     var mine=document.getElementById('s-mine');
