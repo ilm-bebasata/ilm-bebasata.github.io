@@ -31,7 +31,7 @@
       '#s-read.hk-paged .reader-art{max-height:17vh;overflow:hidden;flex:0 0 auto}',
       '#s-read.hk-paged #rAudio .audsync,#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
       '#s-read.hk-paged #rAudio{flex:0 0 auto;margin:0}',
-      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0;padding-bottom:0}',
+      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:0!important}',
       '#s-read.hk-paged .chapnav{display:none}',
       '#s-read.hk-paged .controls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}',
       '#s-read.hk-paged .controls .ctl{flex-wrap:nowrap;flex:0 0 auto}',
@@ -71,19 +71,28 @@
       c.style.display = 'none';
     });
     kids.forEach(function (k) { k.style.display = ''; });
-    var gap = parseFloat(getComputedStyle(box).rowGap || '0') || 0;
-    var room = avail(box);
-    var pages = [[]], used = 0;
+    /* الغرفة الحقيقية = ارتفاع الصندوق ناقص البادينج، والتقسيم بمواضع العناصر
+       نفسها (مش مجموع الارتفاعات) عشان المسافات بين الجمل تتحسب */
+    var cs = getComputedStyle(box);
+    var room = box.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    if (room < 80) { room = avail(box); }
+    var boxTop = box.getBoundingClientRect().top;
+    var pages = [[]];
     kids.forEach(function (k) {
-      var h = k.getBoundingClientRect().height || k.offsetHeight || 0;
+      var r = k.getBoundingClientRect();
+      var bottom = Math.ceil(r.bottom - boxTop);
       var last = pages[pages.length - 1];
-      if (last.length && used + h + gap > room) { pages.push([]); used = 0; }
+      if (last.length && bottom > room) { pages.push([]); }
       pages[pages.length - 1].push(k);
-      used += h + gap;
     });
     P.pages = pages;
     P.cur = 0;
     paint();
+    /* تمريرة تانية بعد ما التخطيط يستقر (الخطوط بتتحمّل والتغليف بيتغيّر) */
+    if (!P.again) {
+      P.again = 1;
+      setTimeout(function () { P.again = 0; try { paginate(); } catch (e) {} }, 320);
+    }
   }
 
   function buildNav() {
