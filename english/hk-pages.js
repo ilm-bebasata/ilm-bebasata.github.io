@@ -95,8 +95,11 @@
       if (last.length && bottom > room) { pages.push([]); }
       pages[pages.length - 1].push(k);
     });
+    var prevN = (P.pages && P.pages.length) || 0;
+    var prevCur = P.cur || 0;
     P.pages = pages;
-    P.cur = 0;
+    /* نفس عدد الصفحات = نفس التقسيم: سيب المستخدم في مكانه */
+    P.cur = (prevN === pages.length) ? Math.min(prevCur, Math.max(0, pages.length - 1)) : 0;
     paint();
     /* تمريرة تانية بعد ما التخطيط يستقر (الخطوط بتتحمّل والتغليف بيتغيّر) */
     if (!P.again) {
@@ -290,6 +293,8 @@
     /* لو القارئ اتفتح بعدين */
     document.addEventListener('click', function (e) {
       var t2 = e.target;
+      /* أزرار التقليب جوّه القارئ مش إعادة رسم — لو أعدنا الترقيم بيرجع لأول صفحة */
+      if (t2 && t2.closest && t2.closest('#hkPnav')) { return; }
       if (t2 && t2.closest && t2.closest('.story,[data-open],.card')) { setTimeout(afterRender, 260); }
     }, true);
     /* تغيير مقاس الخط أو دوران الشاشة: أعد الحساب */
