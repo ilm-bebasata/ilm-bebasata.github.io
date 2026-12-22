@@ -613,13 +613,63 @@
   setInterval(fixAll,900);
 }catch(e){} })();
 
-/* ===== v96: زر «الترجمة» في القارئ =====
-   #rText .sent .ar كان فيه display:block بمحدد (id) أقوى من .showar،
-   فالعربي كان ظاهر دايمًا وزر «الترجمة» مبيعملش أي حاجة.
-   القاعدة دي بترجّع التحكم للزرار: مخفي، ويظهر لما تتضغط «الترجمة». */
+/* ===== v97: زر «الترجمة» في القارئ =====
+   1) CSS: #rText .sent .ar كان فيه display:block بمحدد (id) أقوى من .showar،
+      فالعربي كان ظاهر دايمًا وزر «الترجمة» مبيعملش أي حاجة.
+   2) السلوك: العربي ظاهر افتراضيًا في A1/A2/B1 (المبتدئ محتاج يفهم)،
+      ومخفي في B2+ . الزرار يخفي/يظهر في الاتجاهين، والاختيار بيتحفظ لكل مستوى. */
 ;(function(){try{
-  if(document.getElementById('hk-fix-tr')) return;
-  var st=document.createElement('style'); st.id='hk-fix-tr';
-  st.textContent='#rText .sent .ar{display:none!important}#rText.showar .sent .ar{display:block!important}';
-  (document.head||document.documentElement).appendChild(st);
+  var KEY='hk-ar-pref';
+  var DEFAULT_ON={'A1':1,'A2':1,'B1':1};
+  if(!document.getElementById('hk-fix-tr')){
+    var st=document.createElement('style'); st.id='hk-fix-tr';
+    st.textContent='#rText .sent .ar{display:none!important}#rText.showar .sent .ar{display:block!important}';
+    (document.head||document.documentElement).appendChild(st);
+  }
+  function lvl(){
+    var R=window.R, s=R&&R.story;
+    return s?String(s.level||'').toUpperCase():'';
+  }
+  function prefs(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; }
+  }
+  function want(l){
+    var p=prefs();
+    if(Object.prototype.hasOwnProperty.call(p,l)) return !!p[l];
+    return !!DEFAULT_ON[l];
+  }
+  function apply(){
+    var R=window.R;
+    if(!R||!R.story) return;
+    var t=document.getElementById('rText'), b=document.getElementById('rAr');
+    if(!t||!b) return;
+    var w=want(lvl());
+    R.showAr=w;
+    t.classList.toggle('showar',w);
+    b.classList.toggle('on',w);
+  }
+  var lastId='';
+  setInterval(function(){
+    try{
+      var R=window.R, s=R&&R.story;
+      if(!s){ lastId=''; return; }
+      if(s.id!==lastId){ lastId=s.id; apply(); }
+    }catch(e){}
+  },400);
+  document.addEventListener('click',function(e){
+    var n=e.target;
+    while(n&&n!==document){
+      if(n.id==='rAr'){
+        setTimeout(function(){
+          try{
+            var R=window.R; if(!R) return;
+            var p=prefs(); p[lvl()]=!!R.showAr;
+            localStorage.setItem(KEY,JSON.stringify(p));
+          }catch(e2){}
+        },0);
+        return;
+      }
+      n=n.parentNode;
+    }
+  },true);
 }catch(e){}})();
