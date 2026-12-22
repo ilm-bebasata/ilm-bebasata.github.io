@@ -542,30 +542,7 @@ input::placeholder,textarea::placeholder{color:#8FA3AD!important}
 .vrow button:active,.rowcard button:active{background:#26363E!important}
 
 
-/* ===== v13: flashcard backgrounds ===== */
-#s-cards{position:relative;overflow:hidden}
-#s-cards .wrap,#s-cards .top{position:relative;z-index:2}
-.fcbg{position:absolute;inset:0;z-index:0;pointer-events:none;transition:background .25s ease}
-.fcbg[data-bg="1"]{background:#131F24}
-.fcbg[data-bg="2"]{background:radial-gradient(120% 80% at 50% 0%,#241a3d 0%,#131F24 65%)}
-.fcbg[data-bg="3"]{background:radial-gradient(120% 80% at 50% 0%,#0e2f3a 0%,#131F24 65%)}
-.fcbg[data-bg="4"]{background:radial-gradient(120% 80% at 50% 0%,#2e2718 0%,#131F24 65%)}
-.fcbg[data-bg="5"]{background:radial-gradient(120% 80% at 50% 0%,#15301f 0%,#131F24 65%)}
-.fcbg[data-bg="6"]{background:
-  linear-gradient(#1B2A31,#1B2A31) padding-box,
-  repeating-linear-gradient(0deg,rgba(55,70,79,.55) 0 1px,transparent 1px 26px),
-  repeating-linear-gradient(90deg,rgba(55,70,79,.55) 0 1px,transparent 1px 26px);
-  background-color:#1B2A31}
-.fcpick{display:flex;align-items:center;gap:8px;margin:2px 0 14px}
-.fcpick .lbl{font-size:12.5px;font-weight:800;color:#9BB0BA}
-.fcpick .dot{width:26px;height:26px;border-radius:50%;border:2px solid #37464F;padding:0;cursor:pointer}
-.fcpick .dot[data-bg="1"]{background:#131F24}
-.fcpick .dot[data-bg="2"]{background:linear-gradient(160deg,#2b1f4a,#131F24)}
-.fcpick .dot[data-bg="3"]{background:linear-gradient(160deg,#0e3540,#131F24)}
-.fcpick .dot[data-bg="4"]{background:linear-gradient(160deg,#3a3019,#131F24)}
-.fcpick .dot[data-bg="5"]{background:linear-gradient(160deg,#17381f,#131F24)}
-.fcpick .dot[data-bg="6"]{background:linear-gradient(160deg,#22343d,#1B2A31)}
-.fcpick .dot.on{border-color:#58CC02;box-shadow:0 0 0 2px rgba(88,204,2,.25)}
+
 
 
 /* ===== v15: onboarding ===== */
@@ -1689,68 +1666,12 @@ body.hk-en .aboutp{text-align:left}
 <script src="knowlearn.js?v=1"></script>
 <script src="guide.js?v=1"></script>
 <link rel="stylesheet" href="practice.css?v=1">
+<link rel="stylesheet" href="hk-cardbg.css?v=1">
 <script src="practice.js?v=1"></script>
 <script src="auth.js"></script>
 <script src="groupchat.js?v=1"></script>
 <script src="bidi.js"></script>
-<script>
-(function(){
-  var KEY='hk_cardbg_v1', LAST='hk_last_level';
-  // remember the level of the last story the user opened
-  var _open=window.openStory;
-  if(typeof _open==='function'){
-    window.openStory=function(id){
-      try{
-        var st=(typeof STORIES!=='undefined')?STORIES.filter(function(s){return s.id===id;})[0]:null;
-        if(st&&st.level) localStorage.setItem(LAST, st.level);
-      }catch(e){}
-      return _open.apply(this,arguments);
-    };
-  }
-  function store(){ try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){return {};} }
-  function currentBg(){
-    var m=store(), lvl=localStorage.getItem(LAST)||'A1';
-    if(m[lvl]) return m[lvl];
-    var order={'A1':5,'A2':3,'B1':2,'B2':4,'C1':6,'C2':1};
-    return order[lvl]||1;
-  }
-  function paint(n){
-    var sec=document.getElementById('s-cards'); if(!sec) return;
-    var bg=sec.querySelector('.fcbg');
-    if(!bg){ bg=document.createElement('div'); bg.className='fcbg'; sec.insertBefore(bg, sec.firstChild); }
-    bg.setAttribute('data-bg', n);
-    var pick=sec.querySelector('.fcpick');
-    if(pick) pick.querySelectorAll('.dot').forEach(function(d){
-      d.classList.toggle('on', d.getAttribute('data-bg')===String(n));
-    });
-  }
-  function build(){
-    var sec=document.getElementById('s-cards'); if(!sec||sec.querySelector('.fcpick')) return;
-    var wrap=sec.querySelector('.wrap'); if(!wrap) return;
-    var row=document.createElement('div'); row.className='fcpick';
-    row.innerHTML='<span class="lbl">خلفية الكروت</span>';
-    for(var i=1;i<=6;i++){
-      var b=document.createElement('button');
-      b.className='dot'; b.setAttribute('data-bg',i); b.setAttribute('aria-label','خلفية '+i);
-      b.onclick=function(){
-        var n=this.getAttribute('data-bg'), m=store();
-        m[localStorage.getItem(LAST)||'A1']=n;
-        localStorage.setItem(KEY, JSON.stringify(m));
-        paint(n);
-      };
-      row.appendChild(b);
-    }
-    wrap.insertBefore(row, wrap.firstChild);
-    paint(currentBg());
-  }
-  document.addEventListener('click', function(e){
-    var t=e.target;
-    if(t && t.closest && t.closest('[data-nav="s-cards"]')){ setTimeout(build,60); }
-  }, true);
-  setInterval(function(){ if(document.getElementById('s-cards')){ build(); paint(currentBg()); } }, 2500);
-  setTimeout(function(){ if(document.getElementById('s-cards')) build(); }, 1500);
-})();
-</script>
+
 <script>
 (function(){
   var KEY='hk_onb_v1';
@@ -2185,5 +2106,6 @@ body.hk-en .aboutp{text-align:left}
 <script src="hk-order-fix.js?v=1"></script>
 <script src="hk-level-fix.js?v=1"></script>
 <script src="hk-story-levels.js?v=1"></script>
+<script src="hk-cardbg.js?v=1"></script>
 </body>
 </html>
