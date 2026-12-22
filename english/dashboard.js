@@ -615,14 +615,24 @@ var DASHBOARD = (function () {
     var d = parse(k);
     return d.getDate() + ' ' + AR_MONTH[d.getMonth()];
   }
+  function enUI() {
+    try {
+      if (document.body && document.body.classList.contains('hk-en')) return true;
+      return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase() === 'en';
+    } catch (e) { return false; }
+  }
   function durAr(n) {
     n = Math.round(n || 0);
+    if (enUI()) return n + ' min';
     if (n === 1) return 'دقيقة';
     if (n === 2) return 'دقيقتين';
     if (n >= 3 && n <= 10) return n + ' دقائق';
     return n + ' دقيقة';
   }
-  function goalLabel(g) { return g.type === 'chapters' ? (g.value + ' فصول') : durAr(g.value); }
+  function goalLabel(g) {
+    if (g.type === 'chapters') return enUI() ? (g.value + ' chapters') : (g.value + ' فصول');
+    return durAr(g.value);
+  }
   /* سطر كارت هدف اليوم: الرقم مش بيتكرر، والجمع صح */
   function cardLine(p, g) {
     if (p.left <= 0) return 'خلصت هدف اليوم ✓';
