@@ -186,7 +186,7 @@
 }catch(e){} })();
 
 
-/* v59: reader layout — controls in flow, banner out of the way, 3 main buttons + More */
+/* v60: reader layout — controls in flow, banner out of the way, 3 main buttons + More */
 (function(){
   try{
     var css=document.createElement('style');
@@ -210,10 +210,10 @@
           b.addEventListener('click',function(){ c.classList.toggle('more-open'); });
           c.appendChild(b);
         }
-        c.querySelectorAll('.ctl').forEach(function(x){
+        c.querySelectorAll('button').forEach(function(x){
           if(x.classList.contains('morebtn')) return;
           var tx=(x.textContent||'').trim();
-          if(/Story words|Word by word|Listen first/.test(tx)) x.classList.add('hk-extra');
+          if(/^(Story words|Word by word|Listen first)$/.test(tx)) x.classList.add('hk-extra');
         });
       });
       document.querySelectorAll('.hklb-entry').forEach(function(el){
