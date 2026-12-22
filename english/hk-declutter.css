@@ -1,0 +1,304 @@
+/* ============================================================================
+   حكايات · hk-declutter.css · v1
+   طبقة تنضيف بصرية فقط: نفس الوظائف، سطح أقل.
+   القاعدة: وجهة واحدة نشطة + فعل واحد واضح + كل زيادة جوه تاب/شيت.
+
+   1) الهيدر: لوجو + «حكايات» + زرار واحد «⋯» يفتح شيت فيه الشيبس كلها.
+   2) شاشة المسار: زرار كبير «كمّل من حيث وقفت» + كارت واحد مضغوط
+      (هدف اليوم + كلمات عرفتها) + سطر ستريك واحد يفتح تفاصيله.
+   3) عقد المسار: العقدة النشطة بس هي الواضحة، الباقي باهت وبيسكرول.
+   4) شات: توحيد الثيم الغامق (auth + غرفة + مدرب الكلام).
+   5) هيدر القارئ: مساحة أقل.
+   6) حصيلتي: شيبس المستويات (6) → زرار واحد يفتح شيت.
+   7) أهداف لمس 44×44 + منع القص في الكلمات الطويلة + منع التراكب.
+
+   كل قواعد الإخفاء اللي بتحتاج JS مربوطة بـ html.hkdc-on،
+   فلو الملف اتحمّل من غير hk-declutter.js مفيش حاجة تختفي.
+   ========================================================================== */
+
+:root{
+  --hkdc-bg:#0B161A;
+  --hkdc-surface:#17292F;
+  --hkdc-raised:#223C45;
+  --hkdc-line:#223C45;
+  --hkdc-ink:#EAF2F5;
+  --hkdc-ink2:#A9BDC4;
+  --hkdc-accent:#3FD4C0;
+  --hkdc-warm:#F2A03D;
+  --hkdc-on:#07201D;
+}
+
+/* ==========================================================================
+   1) الهيدر — لوجو + «حكايات» + زرار واحد
+   ========================================================================== */
+.ptop{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;padding:8px 12px!important;min-height:56px;
+}
+#hkBrand{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  min-width:0;flex:0 1 auto;overflow:visible!important;
+}
+#hkBrand img{width:26px!important;height:26px!important;border-radius:8px!important;flex:0 0 auto}
+#hkBrand span{
+  font-size:19px!important;font-weight:900!important;line-height:1.1;
+  white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  width:auto!important;max-width:none!important;min-width:0!important;color:var(--hkdc-ink);
+}
+/* الشيبس بتتنقل للشيت بالـJS — لو الـJS مش موجود تفضل زي ما هي */
+html.hkdc-on .ptop>.pchip,
+html.hkdc-on .ptop>#hkazHome,
+html.hkdc-on .ptop>#hkmChip{display:none!important}
+
+#hkMore{
+  margin-inline-start:auto;flex:0 0 auto;width:44px;height:44px;min-width:44px;min-height:44px;
+  border-radius:12px;background:var(--hkdc-raised)!important;border:1px solid #2E4A55;
+  color:var(--hkdc-ink);font-size:20px;font-weight:900;line-height:1;
+  display:grid;place-items:center;padding:0;letter-spacing:0;
+}
+#hkMore:active{transform:scale(.96)}
+
+/* ---- الشيت الواحد ---- */
+#hkDeclBg,#hkLvBg{position:fixed;inset:0;z-index:640;background:rgba(4,10,12,.72);display:none}
+#hkDeclBg.on,#hkLvBg.on{display:block}
+#hkDeclSheet,#hkLvSheet{
+  position:fixed;inset-inline:0;bottom:0;z-index:641;display:none;flex-direction:column;gap:8px;
+  background:var(--hkdc-surface);color:var(--hkdc-ink);
+  border-top:1px solid var(--hkdc-line);border-radius:16px 16px 0 0;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+  max-height:76vh;overflow:auto;
+  font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+#hkDeclSheet.on,#hkLvSheet.on{display:flex}
+html.hkdc-lock,html.hkdc-lock body{overflow:hidden}
+html.hkdc-lock #hkFab,html.hkdc-lock #gcFab,html.hkdc-lock #hkgFab,html.hkdc-lock .hkg-fab{display:none!important}
+.hkdc-ttl{font-size:13px;font-weight:800;color:var(--hkdc-ink2);padding:2px 4px}
+.hkdc-x{
+  position:absolute;inset-inline-end:12px;top:10px;width:44px;height:44px;min-width:44px;min-height:44px;
+  border-radius:12px;background:var(--hkdc-raised);border:1px solid #2E4A55;color:var(--hkdc-ink);
+  font-size:16px;font-weight:900;display:grid;place-items:center;padding:0;
+}
+#hkDeclList{display:flex;flex-direction:column;gap:6px}
+#hkDeclSheet .pchip,
+#hkDeclSheet #hkazHome,
+#hkDeclSheet #hkmChip{
+  display:flex!important;width:100%!important;min-height:48px!important;
+  align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  font-size:15px!important;font-weight:800!important;padding:0 14px!important;margin:0!important;
+  border-radius:12px!important;background:var(--hkdc-raised)!important;
+  border:1px solid #2E4A55!important;color:var(--hkdc-ink)!important;
+  box-shadow:none!important;direction:rtl!important;line-height:1.2;
+}
+#hkDeclSheet .pchip b,
+#hkDeclSheet #hkmChip b{font-size:15px!important;margin-inline-start:auto;color:var(--hkdc-ink)!important}
+#hkDeclSheet .pchip-goal::after{content:"هدف اليوم";font-size:13px;font-weight:700;color:var(--hkdc-ink2)}
+#hkDeclSheet .pchip-fire::after{content:"يوم متواصل";font-size:13px;font-weight:700;color:var(--hkdc-ink2)}
+#hkDeclSheet .pchip .hkb-rtl,#hkDeclSheet .pchip .hkb-tal{font-size:13px!important}
+#hkDeclSheet #hkazHome span[aria-hidden]{font-size:17px}
+
+/* ==========================================================================
+   2) شاشة المسار — زرار واحد كبير + كارت مضغوط + سطر ستريك
+   ========================================================================== */
+#hkCont{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:56px;margin:4px 0 10px;padding:0 14px;
+  border:0;border-radius:16px;background:var(--hkdc-accent)!important;color:var(--hkdc-on)!important;
+  font-family:inherit;font-size:17px;font-weight:900;line-height:1.2;
+  box-shadow:0 4px 0 #2AA596;
+}
+#hkCont:active{transform:translateY(3px);box-shadow:0 1px 0 #2AA596}
+#hkCont span{font-size:13px}
+/* «Start lesson» بقى مكرر: الزرار الكبير بيغطي نفس الفعل (وكمان بيكمّل من آخر قصة) */
+html.hkdc-on #s-path .startbtn{display:none!important}
+
+/* ---- كارت واحد: هدف اليوم + كلمات عرفتها ---- */
+#s-path .hkd-card{
+  display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 10px;
+  margin:0 12px 10px!important;padding:10px 12px!important;
+}
+#s-path .hkd-card .hkd-ring{width:46px!important;height:46px!important;flex:0 0 auto;margin:0!important}
+#s-path .hkd-card .hkd-ring b{font-size:13px!important}
+#s-path .hkd-card .hkd-cmain{flex:1 1 110px;min-width:0;padding:0!important}
+#s-path .hkd-card .hkd-ct{font-size:13px!important;line-height:1.2!important}
+#s-path .hkd-card .hkd-cs{font-size:12px!important;line-height:1.3!important;margin-top:2px!important}
+#s-path .hkd-card .hkd-dots{display:none!important}
+#s-path .hkd-card .hkd-go{flex:0 0 auto;min-width:44px;min-height:44px!important;margin:0!important}
+/* سطر «كلمات عرفتها» جوه نفس الكارت */
+#s-path .hkd-card #hksChip{
+  flex:1 1 100%;order:9;margin:0!important;min-height:44px!important;
+  background:transparent!important;border:0!important;border-top:1px solid var(--hkdc-line)!important;
+  border-radius:0!important;padding:6px 0 0!important;box-shadow:none!important;
+}
+#s-path .hkd-card #hksChip .hks-ic{width:28px!important;height:28px!important}
+#s-path .hkd-card #hksChip .hks-tx{font-size:12.5px!important}
+#s-path .hkd-card #hksChip .hks-n{padding:4px 9px!important;font-size:11px!important}
+
+/* ---- سطر الستريك الواحد ---- */
+#hksf-card{padding:4px 12px!important;margin-bottom:10px!important}
+#hksf-card .hksf-top{
+  min-height:44px;cursor:pointer;gap:6px!important;flex-wrap:nowrap!important;
+  align-items:center!important;
+}
+#hksf-card .hksf-num{font-size:19px!important}
+#hksf-card .hksf-unit{font-size:13.5px!important;white-space:nowrap}
+#hksf-card .hksf-rem-t{font-size:12.5px;font-weight:700;color:var(--hkdc-ink2);white-space:nowrap;direction:rtl}
+#hksf-card .hksf-chev{
+  margin-inline-start:auto;font-size:18px;line-height:1;color:var(--hkdc-ink2);
+  transition:transform .18s ease;
+}
+#hksf-card.hk-open .hksf-chev{transform:rotate(90deg)}
+#hksf-card .hksf-state,
+#hksf-card .hksf-hr,
+#hksf-card .hksf-rem,
+#hksf-card .hksf-note{display:none!important}
+#hksf-card.hk-open .hksf-state{display:block!important}
+#hksf-card.hk-open .hksf-hr{display:block!important}
+#hksf-card.hk-open .hksf-rem{display:flex!important}
+#hksf-card.hk-open .hksf-note{display:block!important}
+#hksf-card.hk-open .hksf-top{margin-bottom:8px}
+
+/* ==========================================================================
+   3) عقد المسار — النشطة بس واضحة، الباقي باهت
+   ========================================================================== */
+#pathList .pnode{transition:opacity .2s ease,filter .2s ease}
+#pathList .pnode:not(.cur):not(.done){opacity:.42;filter:saturate(.45)}
+#pathList .pnode.cur{
+  opacity:1;filter:none;
+  box-shadow:0 0 0 5px rgba(63,212,192,.16),0 6px 0 #58A700!important;
+}
+#pathList .pnode.cur .pn-lab{opacity:1;font-weight:900}
+#pathList .pn-lab{white-space:nowrap;overflow:visible;text-overflow:clip;width:auto;min-width:110px}
+#pathList::before{background:#1E3238!important}
+/* العقد اللي تحت بتخف مع السكرول */
+#pathList{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 74%,rgba(0,0,0,.35) 94%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 74%,rgba(0,0,0,.35) 94%,transparent 100%);
+}
+
+/* ==========================================================================
+   4) الشات — نفس ثيم التطبيق الغامق (auth + غرفة + مدرب الكلام)
+   ========================================================================== */
+#hkPanel{background:var(--hkdc-surface)!important;color:var(--hkdc-ink)!important;border-color:var(--hkdc-line)!important}
+#hkPanel .hk-head{background:var(--hkdc-surface)!important;border-bottom:1px solid var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#hkPanel .hk-hero h3,#hkPanel .hk-hero b,#hkPanel .hk-acct-info b,#hkPanel .hk-priv b,#hkPanel .hk-empty b{color:var(--hkdc-ink)!important}
+#hkPanel .hk-hero p,#hkPanel .hk-note,#hkPanel .hk-lbl,#hkPanel .hk-acct-info span,#hkPanel .hk-priv span,#hkPanel .hk-empty span{color:var(--hkdc-ink2)!important}
+#hkPanel .hk-msg{background:var(--hkdc-raised)!important;border-color:var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#hkPanel .hk-msg.mine{background:rgba(63,212,192,.16)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-ink)!important}
+#hkPanel .hk-msg.mine .hk-mbody,#hkPanel .hk-msg.mine .hk-mhead b{color:var(--hkdc-ink)!important}
+#hkPanel .hk-btn,#hkPanel .hk-send{background:var(--hkdc-accent)!important;color:var(--hkdc-on)!important}
+#hkPanel .hk-btn.hk-ghost,#hkPanel .hk-oauth{background:var(--hkdc-raised)!important;color:var(--hkdc-ink)!important;border:1px solid var(--hkdc-line)!important}
+#hkPanel .hk-input,#hkPanel .hk-ta{background:var(--hkdc-bg)!important;border:1px solid var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#hkPanel .hk-acct-card,#hkPanel .hk-priv,#hkPanel .hk-empty{background:var(--hkdc-surface)!important;border:1px solid var(--hkdc-line)!important}
+#hkPanel .hk-avatar{background:var(--hkdc-raised)!important;color:var(--hkdc-ink)!important}
+#hkPanel .hk-compose{background:var(--hkdc-surface)!important;border-top:1px solid var(--hkdc-line)!important}
+
+/* غرفة الشات: كانت كحلي #131f4a — بقت نفس سطح التطبيق */
+#gcWrap{background:var(--hkdc-bg)!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-head,#gcWrap .gc-compose,#gcWrap .gc-cta,#gcWrap .gc-foot,
+#gcWrap .gc-rule,#gcWrap .gc-mode{background:var(--hkdc-surface)!important;border-color:var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-title,#gcWrap .gc-state b,#gcWrap .gc-sh-t,#gcWrap .gc-sh-row b{color:var(--hkdc-ink)!important}
+#gcWrap .gc-sub,#gcWrap .gc-state span,#gcWrap .gc-sh-s,#gcWrap .gc-sh-alt,#gcWrap .gc-tm,#gcWrap .gc-acts button,#gcWrap .gc-cta span{color:var(--hkdc-ink2)!important}
+#gcWrap .gc-rule,#gcWrap .gc-mode{color:var(--hkdc-ink2)!important}
+#gcWrap .gc-x,#gcWrap .gc-state button,#gcWrap .gc-sh-row button,#gcWrap .gc-chip{background:var(--hkdc-raised)!important;border:1px solid #2E4A55!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-m{background:var(--hkdc-surface)!important;border:1px solid var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-m.gc-mine{background:rgba(63,212,192,.16)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-m.gc-mine .gc-nk,#gcWrap .gc-m.gc-mine .gc-tm,#gcWrap .gc-m.gc-mine .gc-bd{color:var(--hkdc-on)!important}
+#gcWrap .gc-m.gc-bot{background:var(--hkdc-raised)!important;border-color:#2E4A55!important}
+#gcWrap .gc-nk{color:var(--hkdc-warm)!important}
+#gcWrap .gc-bd{background:#1B3038!important;color:var(--hkdc-ink2)!important}
+#gcWrap .gc-m.gc-mine .gc-bd{background:rgba(7,32,29,.25)!important;color:var(--hkdc-on)!important}
+#gcWrap .gc-ta,#gcWrap .gc-input{background:var(--hkdc-bg)!important;border:1px solid var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#gcWrap .gc-send,#gcWrap .gc-cta button,#gcWrap .gc-sh-btn{
+  background:var(--hkdc-accent)!important;background-image:none!important;color:var(--hkdc-on)!important;
+}
+#gcWrap .gc-chip.on{background:rgba(63,212,192,.18)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-accent)!important}
+#gcWrap .gc-div{color:var(--hkdc-accent)!important}
+#gcWrap .gc-div:before,#gcWrap .gc-div:after{background:var(--hkdc-line)!important}
+#gcWrap .gc-state,#gcWrap .gc-sheet,#gcWrap .gc-hidden-note{background:var(--hkdc-surface)!important;border-color:var(--hkdc-line)!important}
+#gcWrap .gc-hidden-note{color:var(--hkdc-ink2)!important}
+#gcWrap .gc-hidden-note button{color:var(--hkdc-accent)!important}
+
+/* مدرب الكلام (#hkt) */
+#hktPanel{background:var(--hkdc-bg)!important;color:var(--hkdc-ink)!important;border-color:var(--hkdc-line)!important}
+#hktPanel .hkt-head,#hktPanel .hkt-foot{background:var(--hkdc-surface)!important;border-color:var(--hkdc-line)!important}
+#hktPanel .hkt-bub{background:var(--hkdc-surface)!important;border:1px solid var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#hktPanel .hkt-bub.me{background:rgba(63,212,192,.16)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-ink)!important}
+#hktPanel .hkt-bub.fix{background:rgba(242,160,61,.12)!important;border-color:rgba(242,160,61,.34)!important;color:#FFD79A!important}
+#hktPanel .hkt-big,#hktPanel .hkt-send{background:var(--hkdc-accent)!important;color:var(--hkdc-on)!important;box-shadow:none!important}
+#hktPanel .hkt-big.ghost,#hktPanel .hkt-in,#hktPanel .hkt-lv,#hktPanel .hkt-sum,#hktPanel .hkt-pair,#hktPanel .hkt-model{background:var(--hkdc-surface)!important;border-color:var(--hkdc-line)!important;color:var(--hkdc-ink)!important}
+#hktPanel .hkt-lv.on{background:rgba(63,212,192,.18)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-accent)!important}
+#hktPanel .hkt-x,#hktPanel .hkt-fin{background:var(--hkdc-raised)!important;border-color:#2E4A55!important;color:var(--hkdc-ink)!important}
+#hktPanel .hkt-bar,#hktPanel .hkt-bar i{background:rgba(63,212,192,.25)!important}
+#hktPanel .hkt-bar i{background:var(--hkdc-accent)!important}
+
+/* ==========================================================================
+   5) هيدر القارئ — مساحة أقل
+   ========================================================================== */
+#s-read .rhead{padding:4px 10px 2px!important}
+#s-read .rhead .row{padding:2px 2px 0!important;gap:6px!important;min-height:44px;align-items:center!important}
+#s-read .rhead .ttl{font-size:14px!important;line-height:1.25!important;max-height:36px;overflow:hidden}
+#s-read .rhead .chap{font-size:11px!important;line-height:1.2!important}
+#hkSrc{font-size:10.5px!important;line-height:1.35!important;margin-top:2px!important;opacity:.85}
+#s-read .rbar{height:3px!important;margin-top:3px!important}
+
+/* ==========================================================================
+   6) حصيلتي — 6 شيبس مستويات → زرار واحد + شيت
+   ========================================================================== */
+html.hkdc-on #vocabLevels{display:none!important}
+#hkLvBtn{
+  display:flex!important;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;min-height:48px;margin:0 0 10px;padding:0 14px;
+  border-radius:12px;background:var(--hkdc-raised)!important;border:1px solid #2E4A55;
+  color:var(--hkdc-ink)!important;font-family:inherit;font-size:14px;font-weight:800;text-align:start;
+}
+#hkLvBtn:after{content:"▾";font-size:12px;color:var(--hkdc-ink2)}
+#hkLvList{display:flex;flex-direction:column;gap:8px}
+#hkLvList .lvchip{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  width:100%!important;min-height:48px!important;padding:0 14px!important;margin:0!important;
+  border-radius:12px!important;background:var(--hkdc-raised)!important;
+  border:1px solid #2E4A55!important;color:var(--hkdc-ink)!important;font-size:14px!important;
+}
+#hkLvList .lvchip b{margin-inline-start:auto;color:var(--hkdc-ink2)}
+#hkLvList .lvchip.on{background:rgba(63,212,192,.18)!important;border-color:rgba(63,212,192,.34)!important;color:var(--hkdc-accent)!important}
+
+/* ==========================================================================
+   7) أهداف اللمس + القص + التراكب
+   ========================================================================== */
+/* 🔊 و🗑 في كلماتي وحصيلتي (كانوا 40×40 و30×40) */
+#s-mine .spk,#s-mine .del,#s-vocab .spk,#s-vocab .del,
+#s-intro .spk,#s-words .spk,#s-words .del{
+  min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;
+  display:inline-grid!important;place-items:center!important;padding:0!important;
+}
+/* المكتبة: «حمّل المستوى» وأي زرار صغير */
+#s-lib button,#s-levels button,#s-lib .hkx-act{min-height:44px!important}
+/* زراير الرجوع وأزرار الأيقونات */
+.iconbtn{min-width:44px!important;min-height:44px!important}
+/* أزرار القارئ (سرعة/الترجمة/More) */
+#s-read .controls button,#s-read .ctl button,#s-read .morebtn{min-height:44px!important}
+/* خانة البحث */
+#s-mine .search input,#s-vocab .search input,#s-mine input[type=search],#s-vocab input[type=search]{min-height:44px!important}
+/* نقاط الكاروسيل */
+#s-cards .dot,.hkd-dots i{min-width:44px!important;min-height:44px!important}
+/* شريط اختيار خلفية الكروت: كان بيبدأ من x=-4 (مقصوص 4px) */
+#s-cards .fcpick{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  gap:6px!important;padding:0 12px!important;overflow:visible!important;
+}
+#s-cards .fcpick .lbl{flex:1 1 100%;text-align:center}
+
+/* الكلمات الطويلة ما تتقصش (masterpiece / pneumonia) */
+#s-intro .vrow .en,#s-intro .card .en,#s-vocab .vrow .en,#s-mine .rowcard .en{
+  overflow-wrap:anywhere!important;word-break:break-word!important;white-space:normal!important;
+  text-overflow:clip!important;min-width:0!important;
+}
+#s-intro .vrow>div,#s-vocab .vrow>div,#s-mine .rowcard>div{min-width:0}
+
+/* الزراير العايمة: مفيش تراكب، وزرار الغرفة مش مدفون */
+#hkFab{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+#gcFab{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+#hkgFab{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+
+/* أمان: مفيش تمرير أفقي على 360 */
+html,body{max-width:100%}
