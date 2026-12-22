@@ -151,7 +151,7 @@ var HK_GOAL = (function () {
   /* ---------------- مزامنة الودجت القديم (hk_daily_v1) ---------------- */
   function syncDaily() {
     var g = goal();
-    if (g.type !== 'minutes') return;
+    /* حتى لو الهدف بالنوع chapters، الودجت القديم لازم يقرا نفس الدقايق */
     var m = minutes(), d = read(K_DAILY, null);
     if (d && d.date === today() && Number(d.minutes) === m && Number(d.goal) === g.value) return;
     write(K_DAILY, { date: today(), minutes: m, goal: g.value });
@@ -271,9 +271,25 @@ var HK_GOAL = (function () {
     });
   }
 
+  /* إضافة ثواني من أي مصدر تاني (celebrate.addMinutes مثلًا) —
+     بنكتب في hk_time_v1 بس، والباقي ميرور */
+  function addSeconds(n) {
+    var st = state();
+    st.s = Math.max(0, (Number(st.s) || 0) + (Number(n) || 0));
+    st.last = Date.now();
+    T = st;
+    save();
+    syncDaily();
+    shown = { min: -1, pct: -1 };
+    changed();
+    checkDone();
+    return Math.floor(st.s);
+  }
+
   /* API */
   var API = {
     tick: tick,
+    addSeconds: addSeconds,
     minutes: minutes,
     seconds: sec,
     pct: function () { return pctOf(sec()); },
