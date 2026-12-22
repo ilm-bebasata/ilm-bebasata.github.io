@@ -89,6 +89,24 @@
     if (v && ORDER.indexOf(v) >= 0) { return v; }
     return 'A1';
   }
+  /* المستوى يتفتح بعد ما تخلص قصصه (أو تعدّي آخر Checkpoint) */
+  function lastUnit(lv) { return Math.max(0, unitCount(lv) - 1); }
+  function levelUnlocked(lv) {
+    try {
+      var st = levelStories(lv), read = readMap(), i, n = 0;
+      for (i = 0; i < st.length; i++) { if (read[st[i].id]) { n++; } }
+      if (st.length && n >= st.length) { return true; }
+      if (unitPassed(lv, lastUnit(lv))) { return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+  function storiesLeft(lv) {
+    try {
+      var st = levelStories(lv), read = readMap(), i, n = 0;
+      for (i = 0; i < st.length; i++) { if (read[st[i].id]) { n++; } }
+      return Math.max(0, st.length - n);
+    } catch (e) { return 0; }
+  }
   function nextLevel(lv) { var i = ORDER.indexOf(lv); return (i >= 0 && i < ORDER.length - 1) ? ORDER[i + 1] : null; }
 
   /* ---------- بيانات المستوى ---------- */
@@ -575,6 +593,13 @@
 
   /* ---------- تشغيل اختبار ---------- */
   function startExam(scope, unitIdx) {
+    try {
+      if (scope === 'level' && !levelPassed(currentLevel()) && !levelUnlocked(currentLevel())) {
+        toast(T('اختبار المستوى بيتفتح لما تخلص قصص المستوى — لسه فاضل ' + arCount(storiesLeft(currentLevel()), F_STORY),
+          'The level test opens when you finish the level stories · ' + storiesLeft(currentLevel()) + ' left'));
+        return false;
+      }
+    } catch (e) {}
     var lv = currentLevel();
     var stories = (scope === 'unit') ? unitStories(lv, unitIdx) : levelStories(lv);
     var p = pool(lv, stories);
@@ -769,8 +794,9 @@
     else { recordLevel(ex.lv, score); }
     rememberIds(ex.lv, ex.scope, { unit: ex.unit, list: ex.qs.map(function (q) { return q.key; }) });
     if (pass && ex.scope === 'level') {
-      var nx = nextLevel(ex.lv);
-      if (nx) { applyLevel(nx); }
+      var nx = nextLevel(ex.lv), cur = currentLevel();
+      /* بنفتح بس لو المستوى الجديد أعلى من اللي المستخدم واقف عليه — مفيش رجوع لورا */
+      if (nx && (!cur || ORDER.indexOf(nx) > ORDER.indexOf(cur))) { applyLevel(nx); }
     }
     UI.view = 'result';
     render();
@@ -778,11 +804,23 @@
   }
 
   function applyLevel(next) {
-    lsSet(K_LEVEL, next);
+    if (!next) { return; }
+    /* المستوى بيتكتب من المصدر الرسمي HKLevel لو موجود، وإلا المفتاح مباشرة */
+    var ok = false;
+    try {
+      if (window.HKLevel && typeof window.HKLevel.set === 'function') {
+        window.HKLevel.set(next, 'exam-pass');
+        ok = true;
+      }
+    } catch (e) { ok = false; }
+    if (!ok) { lsSet(K_LEVEL, next); }
     try { window.libLevel = next; } catch (e) {}
     try { if (typeof window.renderPath === 'function') { window.renderPath(); } } catch (e) {}
     try { window.dispatchEvent(new CustomEvent('hk:level-change', { detail: { level: next } })); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('hk:level', { detail: { level: next } })); } catch (e) {}
     try { if (typeof window.hkLevelLockRefresh === 'function') { window.hkLevelLockRefresh(); } } catch (e) {}
+    try { if (typeof window.renderLevels === 'function') { window.renderLevels(); } } catch (e) {}
+    try { if (typeof window.renderLib === 'function') { window.renderLib(); } } catch (e) {}
   }
 
   function wrongList(ex) {
@@ -907,14 +945,21 @@
       h += '</div>';
       /* Level exam */
       h += '<div class="row"><div class="tx">';
+      var unlocked = levelUnlocked(lv), left = storiesLeft(lv);
+      var passTxt = '<span dir="ltr" style="unicode-bidi:isolate">14 (70%)</span>';
+      var of20 = '<span dir="ltr" style="unicode-bidi:isolate">20</span>';
       h += '<b>' + T('اختبار ' + lv, lv + ' test') + '</b>';
       h += '<span>' + (lp
-        ? T('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20',
-            'Passed ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' of 20')
-        : T('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx + ' كله') : ''),
-            '20 questions from the whole level · pass 14 (70%)' + (nx ? (' and open all of ' + nx) : ''))) + '</span>';
+        ? T('عدّيت ' + lv + ' ✓ ' + '<span dir="ltr" style="unicode-bidi:isolate">' + (examState().levels[lv].best || '') + ' / 20</span>',
+            'Passed ' + lv + ' ✓ ' + '<span dir="ltr" style="unicode-bidi:isolate">' + (examState().levels[lv].best || '') + ' / 20</span>')
+        : (!unlocked
+          ? T('مقفول لحد ما تخلص قصص المستوى · لسه فاضل ' + arCount(left, F_STORY),
+              'Locked until you finish the level stories · ' + left + (left === 1 ? ' story' : ' stories') + ' left')
+          : T(of20 + ' سؤال من كل المستوى · تعدّي ' + passTxt + (nx ? (' لتفتح ' + nx) : ''),
+              of20 + ' questions from the whole level · pass ' + passTxt + (nx ? (' to open ' + nx) : '')))) + '</span>';
       h += '</div>';
-      h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo">' + (lp ? T('أعد', 'Retake') : T('ابدأ', 'Start')) + '</button>';
+      h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo"' + ((!lp && !unlocked) ? ' disabled' : '') + '>' +
+        (lp ? T('أعد', 'Retake') : (unlocked ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
       h += '</div>';
       /* كارت المستوى اللي بعده (بيتعرض بس لو مفيش كارت من إيجنت القفل) */
       if (nx && !document.getElementById('hklNextCard')) {
