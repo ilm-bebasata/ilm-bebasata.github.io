@@ -173,7 +173,7 @@
     if (lab && time) {
       var en = false; try { en = String(localStorage.getItem('hk_lang_v1')||'').toLowerCase().indexOf('en')===0; } catch(e) {}
       var _t = time.value || '20:00';
-      var want = en ? ('\u2066· reminder ' + _t + '\u2069') : ('· تذكير ' + _t);
+      var want = en ? ('\u2066· reminder ' + _t + '\u2069') : ('تذكير ' + _t);
       if (lab.textContent !== want) { lab.textContent = want; }
     }
     if (!top.__hkdc) {

@@ -588,7 +588,7 @@
     if (pbox) {
       setTxt('hkplPathTxt', d.eta.short || d.eta.text);
       setTxt('hkplPathSub', d.eta.done ? ''
-        : T('فاضل ' + cnt(d.rem, F_STORY) + ' في ' + d.lv, '\u2066' + cnt(d.rem, F_STORY) + ' left in ' + d.lv + '\u2069'));
+        : T('فاضل ' + cnt(d.rem, F_STORY) + ' في\u00a0' + d.lv, '\u2066' + cnt(d.rem, F_STORY) + ' left in\u00a0' + d.lv + '\u2069'));
       pbox.className = 'hkpl-path' + (d.eta.done ? ' ok' : '');
     }
   }
