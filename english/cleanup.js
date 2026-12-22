@@ -314,3 +314,122 @@
   document.addEventListener('DOMContentLoaded',fix);
   setInterval(fix,900);
 }catch(e){} })();
+
+
+/* v71: intro density + book chapter words + touch targets + path brand */
+(function(){ try{
+  var css=document.createElement('style');
+  css.textContent=[
+    '.hkWords{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 4px}',
+    '@media(min-width:360px){.hkWords{grid-template-columns:1fr 1fr}}',
+    '.hkWords>.vrow:nth-child(n+13){display:none!important}',
+    '.hkWords.hkOpen>.vrow{display:flex!important}',
+    '.hkMore{width:100%;min-height:44px;margin:10px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;font-size:14px}',
+    '#s-intro .chapnav{position:sticky;bottom:0;z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(to top,#0b1620 60%,rgba(11,22,32,.86))}',
+    '#hkBrand{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:700;font-size:15px;white-space:nowrap}',
+    '#hkBrand img{width:26px;height:26px;border-radius:8px}',
+    'button.close,.close{min-width:44px!important;min-height:44px!important}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  function keyFromGloss(b,ch){
+    var g=b.gloss||{}, out=[], text='';
+    (ch.sentences||[]).forEach(function(s){ text+=' '+(s.en||''); });
+    text=text.toLowerCase();
+    Object.keys(g).forEach(function(w){
+      if(out.length>=14) return;
+      if(!g[w]) return;
+      var clean=String(w).replace(/[^A-Za-z' -]/g,'');
+      if(!clean) return;
+      var re=new RegExp('(^|[^A-Za-z])'+clean.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^A-Za-z]|$)','i');
+      if(re.test(text)) out.push({w:w,ar:g[w]});
+    });
+    return out;
+  }
+
+  function fillChapterKeys(){
+    (window.STORIES||[]).forEach(function(b){
+      if(!b||!b.isBook||!b.chapters) return;
+      b.chapters.forEach(function(ch){
+        if(!ch.key||!ch.key.length) ch.key=keyFromGloss(b,ch);
+      });
+    });
+  }
+
+  function card(w,ar){
+    var row=document.createElement('div');
+    row.className='card rowcard vrow';
+    var box=document.createElement('div');
+    box.style.cssText='flex:1;min-width:0';
+    var en=document.createElement('div'); en.className='en'; en.textContent=w;
+    var arEl=document.createElement('div'); arEl.className='ar'; arEl.textContent=ar||'';
+    box.appendChild(en); box.appendChild(arEl);
+    var spk=document.createElement('button');
+    spk.className='spk'; spk.type='button'; spk.textContent='🔊';
+    spk.addEventListener('click',function(){ try{ speak(w,'en-US',0.8); }catch(e){} });
+    row.appendChild(box); row.appendChild(spk);
+    return row;
+  }
+
+  function wordsFor(st){
+    if(st&&st.isBook&&st.chapters&&st.chapters.length){
+      var pos=(window.S&&S.pos&&S.pos[st.id])||0;
+      var ch=st.chapters[Math.min(pos,st.chapters.length-1)];
+      if(ch&&ch.key&&ch.key.length) return {list:ch.key,chapter:true};
+    }
+    return {list:(st&&st.key)||[],chapter:false};
+  }
+
+  function reworkIntro(){
+    var body=document.getElementById('introBody');
+    var st=(window.LES&&window.LES.story)||null;
+    if(!body||!st) return;
+    var w=wordsFor(st);
+    if(!w.list.length) return;
+    var cur=body.querySelector('.hkWords');
+    if(cur && cur.getAttribute('data-for')===String(st.id)+'|'+w.list.length && cur.childElementCount===w.list.length) return;
+    [].forEach.call(body.querySelectorAll('.vrow'),function(r){ r.parentNode.removeChild(r); });
+    var old=body.querySelector('.hkWords'); if(old) old.parentNode.removeChild(old);
+    var grid=document.createElement('div'); grid.className='hkWords'; grid.setAttribute('data-for',String(st.id)+'|'+w.list.length);
+    w.list.forEach(function(k){ grid.appendChild(card(k.w,k.ar)); });
+    var anchor=body.querySelector('.sec-title');
+    if(anchor&&anchor.nextSibling) body.insertBefore(grid,anchor.nextSibling);
+    else body.insertBefore(grid,body.firstChild);
+    if(w.list.length>12){
+      var more=document.createElement('button');
+      more.type='button'; more.className='hkMore';
+      more.textContent='شوف الباقي ('+(w.list.length-12)+' كلمة)';
+      more.addEventListener('click',function(){ grid.classList.add('hkOpen'); more.parentNode.removeChild(more); });
+      if(grid.nextSibling) body.insertBefore(more,grid.nextSibling);
+      else body.appendChild(more);
+    }
+  }
+
+  function brand(){
+    var ptop=document.querySelector('#s-path .ptop');
+    if(!ptop||document.getElementById('hkBrand')) return;
+    var b=document.createElement('div'); b.id='hkBrand';
+    var img=document.createElement('img'); img.src='hk-icon-32.png'; img.alt='';
+    var sp=document.createElement('span'); sp.textContent='حكايات';
+    b.appendChild(img); b.appendChild(sp);
+    ptop.insertBefore(b,ptop.firstChild);
+  }
+
+  function bumpTouch(){
+    var scopes=[document.getElementById('s-words'),document.getElementById('hkdSheet')];
+    [].forEach.call(document.querySelectorAll('.sheet'),function(s){ scopes.push(s); });
+    scopes.forEach(function(sc){
+      if(!sc) return;
+      [].forEach.call(sc.querySelectorAll('button'),function(b){
+        var r=b.getBoundingClientRect();
+        if(r.width>0&&r.height>0&&(r.width<44||r.height<44)){
+          b.style.minWidth='44px'; b.style.minHeight='44px';
+        }
+      });
+    });
+  }
+
+  function tick(){ try{ fillChapterKeys(); reworkIntro(); brand(); bumpTouch(); }catch(e){} }
+  document.addEventListener('DOMContentLoaded',tick);
+  setInterval(tick,900);
+}catch(e){} })();
