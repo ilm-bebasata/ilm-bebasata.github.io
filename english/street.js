@@ -4281,3 +4281,9 @@ if(typeof LEVELS!=="undefined"){
     if(!_found) LEVELS.push(_streetLv[_li]);
   }
 }
+
+
+/* v62: load batch-1 story packs (VOA + original + classics) */
+document.write('<script src="stories-voa-batch1-7224f484.js?v=1"><\/script>');
+document.write('<script src="stories-original-batch1-f8861317.js?v=1"><\/script>');
+document.write('<script src="stories-classics-batch1-2ad3c165.js?v=1"><\/script>');
