@@ -186,30 +186,35 @@
 }catch(e){} })();
 
 
-/* v57: reader layout — controls in flow, banner out of the way, fewer buttons */
+/* v58: reader layout — controls in flow, banner out of the way, 3 main buttons + More */
 (function(){
   try{
     var css=document.createElement('style');
     css.textContent=[
       '.controls{position:static!important;bottom:auto!important;margin-top:14px!important;flex-wrap:wrap!important;}',
-      '.controls .ctl:nth-child(n+4){display:none!important;}',
-      '.controls.more-open .ctl:nth-child(n+4){display:inline-flex!important;}',
+      '.controls .hk-extra{display:none!important;}',
+      '.controls.more-open .hk-extra{display:inline-flex!important;}',
       '.controls .morebtn{display:inline-flex!important;}',
       '.hklb-entry{position:static!important;margin:10px 0!important;}',
-      '.hklb-entry,.hklb-wrap{animation:none!important;}',
       '#reader{padding-bottom:24px!important;}'
     ].join('\n');
     document.head.appendChild(css);
     function fix(){
       document.querySelectorAll('.controls').forEach(function(c){
-        if(c.dataset.hkFix) return;
-        c.dataset.hkFix='1';
-        var b=document.createElement('button');
-        b.className='ctl morebtn';
-        b.type='button';
-        b.textContent='More ⋯';
-        b.addEventListener('click',function(){ c.classList.toggle('more-open'); });
-        c.appendChild(b);
+        if(!c.dataset.hkFix){
+          c.dataset.hkFix='1';
+          var b=document.createElement('button');
+          b.className='ctl morebtn';
+          b.type='button';
+          b.textContent='More ⋯';
+          b.addEventListener('click',function(){ c.classList.toggle('more-open'); });
+          c.appendChild(b);
+        }
+        c.querySelectorAll('.ctl').forEach(function(x){
+          if(x.classList.contains('morebtn')) return;
+          var tx=(x.textContent||'').trim();
+          if(/Story words|Word by word|Listen first|Speed/.test(tx)) x.classList.add('hk-extra');
+        });
       });
       document.querySelectorAll('.hklb-entry').forEach(function(el){
         var p=el.parentElement, guard=0;
@@ -221,7 +226,7 @@
       });
     }
     document.addEventListener('DOMContentLoaded',fix);
-    setTimeout(fix,1500);
+    setTimeout(fix,1200);
     setInterval(fix,2500);
   }catch(e){}
 })();
