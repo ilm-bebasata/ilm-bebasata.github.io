@@ -3419,6 +3419,72 @@ var BOOKS_B1=[
     "t": "جمل الوصل (Relative Clauses)",
     "b": "who للناس وthat/which للأشياء: \"There are three other men in the market who say the same thing.\" و\"a paper that says the debt is finished\"."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Karim put down the heavy box of old books and stood up.",
+    "words": [
+     "Karim",
+     "put",
+     "down",
+     "the",
+     "heavy",
+     "box",
+     "of",
+     "old",
+     "books",
+     "and",
+     "stood",
+     "up."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول + and + فعل تاني."
+   },
+   {
+    "type": "mcq",
+    "q": "What was inside the envelope from Alexandria?",
+    "options": [
+     "A small key and a short note",
+     "A letter from Uncle Sabry",
+     "Money for the operation"
+    ],
+    "answer": 0,
+    "why": "جوه الظرف كان مفتاح صغير وورقة قصيرة."
+   },
+   {
+    "type": "mcq",
+    "q": "Who sent the note?",
+    "options": [
+     "An old friend of his father",
+     "A customer from the market",
+     "His brother Tarek"
+    ],
+    "answer": 2,
+    "why": "الورقة كانت من أخوه طارق اللي ساب البيت من تلات سنين."
+   },
+   {
+    "type": "mcq",
+    "q": "How much did the operation cost?",
+    "options": [
+     "Two thousand pounds",
+     "Twelve thousand pounds",
+     "Ten thousand pounds"
+    ],
+    "answer": 1,
+    "why": "العملية كلفت 12 ألف جنيه، وعم صبري دفع الباقي."
+   },
+   {
+    "type": "fill",
+    "q": "The small bookshop smelled of ___, paper and strong coffee.",
+    "options": [
+     "dust",
+     "paint",
+     "rain"
+    ],
+    "answer": 0,
+    "why": "dust = تراب، المكتبة الصغيرة كانت ريحتها تراب وورق وقهوة."
+   }
   ]
  }
 }

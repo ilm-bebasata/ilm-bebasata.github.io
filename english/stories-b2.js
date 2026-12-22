@@ -360,6 +360,71 @@ var STORIES_B2 = [
      "t": "جمل الوصل who / that",
      "b": "who للشخص و that أو لا شيء للشيء: an old painter called Behrman, who was sixty / on the night the last leaf fell. الجملة الواصلة بتدّي معلومة زيادة عن الاسم من غير جملة جديدة."
     }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "The next morning the leaf was still there, and the next.",
+     "words": [
+      "The",
+      "next",
+      "morning",
+      "the",
+      "leaf",
+      "was",
+      "still",
+      "there,",
+      "and",
+      "the",
+      "next."
+     ],
+     "why": "الترتيب: الوقت + الفاعل + was still there + and + التكرار."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the doctor say about Johnsy?",
+     "options": [
+      "She had caught a cold from the rain",
+      "She needed an operation in a hospital",
+      "Her body was strong, but her mind had stopped wanting to live"
+     ],
+     "answer": 2,
+     "why": "جسمها قوي، بس دماغها بطلت عايزة تعيش."
+    },
+    {
+     "type": "mcq",
+     "q": "What was Johnsy counting?",
+     "options": [
+      "The pictures in Sue's book",
+      "The days until the spring",
+      "The leaves of the ivy plant outside"
+     ],
+     "answer": 2,
+     "why": "كانت بتعد ورق اللبلاب اللي بره الشباك."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Behrman do on the night the last leaf fell?",
+     "options": [
+      "He painted a leaf on the wall in the storm",
+      "He took Johnsy to the hospital",
+      "He cut the ivy plant down"
+     ],
+     "answer": 0,
+     "why": "رسم ورقة على الحيطة في العاصفة، والورقة دي هي اللي خلّت جونسي تعيش."
+    },
+    {
+     "type": "fill",
+     "q": "Behrman had died that week in the hospital, of ___.",
+     "options": [
+      "cold",
+      "pneumonia",
+      "hunger"
+     ],
+     "answer": 1,
+     "why": "pneumonia = التهاب رئوي، وهو مات بالبرد والالتهاب."
+    }
    ]
   }
  },
@@ -732,6 +797,75 @@ var STORIES_B2 = [
      "t": "الماضي التام للحدث الأقدم",
      "b": "had + التصريف التالت بيوضح إن الحاجة حصلت قبل لحظة الحكي: her husband and her brothers had gone out to hunt / the tragedy had been invented in one minute. ومنه الكلام المنقول اللي بيحكي عن الأقدم."
     }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "She asked him if he knew anyone in the area, and he said almost nobody.",
+     "words": [
+      "She",
+      "asked",
+      "him",
+      "if",
+      "he",
+      "knew",
+      "anyone",
+      "in",
+      "the",
+      "area,",
+      "and",
+      "he",
+      "said",
+      "almost",
+      "nobody."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + السؤال، وبعده and + الجواب."
+    },
+    {
+     "type": "mcq",
+     "q": "Why had Framton come to the country?",
+     "options": [
+      "To visit his sister",
+      "To buy a house",
+      "To rest his nerves"
+     ],
+     "answer": 2,
+     "why": "جه الريف يرتاح من أعصابه."
+    },
+    {
+     "type": "mcq",
+     "q": "What story did Vera tell him?",
+     "options": [
+      "That her aunt's husband and two brothers were lost in a bog and never came back",
+      "That her aunt had lost a child in the village",
+      "That the house had been empty for years"
+     ],
+     "answer": 0,
+     "why": "حكتله إن جوز خالتها وأخوها التلاتة ضاعوا في المستنقع."
+    },
+    {
+     "type": "mcq",
+     "q": "What was the truth about the three figures?",
+     "options": [
+      "They had come back from the shooting an hour before dinner",
+      "They were strangers from the village",
+      "They were the ghosts of the hunters"
+     ],
+     "answer": 0,
+     "why": "التلاتة رجعوا من الصيد قبل العشا بساعة، والحكاية كلها كانت من تأليف فيرا."
+    },
+    {
+     "type": "fill",
+     "q": "Framton stood up, took his hat, and ___ out of the house.",
+     "options": [
+      "slept",
+      "ran",
+      "walked"
+     ],
+     "answer": 1,
+     "why": "ran = جري، جري بره البيت من الخضة."
+    }
    ]
   }
  },
@@ -1082,6 +1216,73 @@ var STORIES_B2 = [
     {
      "t": "feel like + اسم و feel + صفة",
      "b": "feel like + اسم = حس إنه حاجة تانية: she felt like a visitor in her own city. و feel + صفة = حس بحالة: she felt different. ماتقولش feel like different."
+    }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "She touched them and looked at the price: one dollar and ninety-eight cents.",
+     "words": [
+      "She",
+      "touched",
+      "them",
+      "and",
+      "looked",
+      "at",
+      "the",
+      "price:",
+      "one",
+      "dollar",
+      "and",
+      "ninety-eight",
+      "cents."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + and + فعل تاني + السعر."
+    },
+    {
+     "type": "mcq",
+     "q": "What was the money meant for before she spent it?",
+     "options": [
+      "A new dress for herself",
+      "Shoes for the children and coal for the winter",
+      "A present for her mother"
+     ],
+     "answer": 1,
+     "why": "الفلوس كانت للجزمة والفحم، مش للحاجات الحلوة."
+    },
+    {
+     "type": "mcq",
+     "q": "What did she buy first?",
+     "options": [
+      "A pair of new shoes",
+      "A pair of silk stockings",
+      "A ticket for the theatre"
+     ],
+     "answer": 1,
+     "why": "أول حاجة اشترتها كانت الشراب الحرير."
+    },
+    {
+     "type": "mcq",
+     "q": "How did she feel at the end, on the bus?",
+     "options": [
+      "She was afraid her husband would ask about the money",
+      "She wanted the bus to keep moving and did not want to get off",
+      "She was angry with herself for spending the money"
+     ],
+     "answer": 1,
+     "why": "ما كانتش عايزة تنزل، عايزة اليوم يفضل ماشي."
+    },
+    {
+     "type": "fill",
+     "q": "She ate it slowly, alone, and read the magazine and watched the people and felt like a ___ in her own city.",
+     "options": [
+      "servant",
+      "owner",
+      "visitor"
+     ],
+     "answer": 2,
+     "why": "visitor = زائرة، حست إنها غريبة بتزور مدينتها."
     }
    ]
   }
@@ -1575,6 +1776,70 @@ var STORIES_B2 = [
      "t": "المبني للمجهول (passive)",
      "b": "لما اللي حصل أهم من اللي عمله: dinners served on silver plates / the servant was sent away. بنقول be + التصريف التالت، وبنستخدمه كتير في الحكي الأدبي عشان نخلي الحدث نفسه هو البطل."
     }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "Ten years passed, and Mathilde became old before her time.",
+     "words": [
+      "Ten",
+      "years",
+      "passed,",
+      "and",
+      "Mathilde",
+      "became",
+      "old",
+      "before",
+      "her",
+      "time."
+     ],
+     "why": "الترتيب: المدة + الفاعل + الفعل + الوصف."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did Mathilde cry when she saw the invitation?",
+     "options": [
+      "The ball had been cancelled",
+      "She had nothing to wear to the ball",
+      "Her husband refused to go with her"
+     ],
+     "answer": 1,
+     "why": "كانت شايفة إنها مش لاقية حاجة تلبسها في الحفلة."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to the necklace?",
+     "options": [
+      "It broke while she was dancing",
+      "It was lost in the street on the way home",
+      "It was stolen by another guest at the ball"
+     ],
+     "answer": 1,
+     "why": "ضاعت في الشارع وهي راجعة الفجر."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Madame Forestier tell her in the park?",
+     "options": [
+      "The necklace had been insured for thirty-six thousand francs",
+      "She had known about the debt for ten years",
+      "The necklace had been false and worth no more than five hundred francs"
+     ],
+     "answer": 2,
+     "why": "العقد اللي سلّفتها كان مقلّد، ما يساويش أكتر من 500 فرنك."
+    },
+    {
+     "type": "fill",
+     "q": "At a shop in the Palais Royal they found a necklace that looked the same, and it ___ thirty-six thousand francs.",
+     "options": [
+      "cost",
+      "saved",
+      "sold"
+     ],
+     "answer": 0,
+     "why": "cost = تمنها، العقد الجديد تمنه 36 ألف فرنك."
+    }
    ]
   }
  },
@@ -1989,6 +2254,70 @@ var STORIES_B2 = [
      "t": "المبني للمجهول مع الماضي التام",
      "b": "had been + التصريف التالت = حاجة حصلت للفاعل قبل حاجة تانية: Herbert had been caught in a machine, and he was dead. الفاعل هنا مش مهم، والمهم المصير نفسه."
     }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "The paw stayed on the table, and nobody touched it.",
+     "words": [
+      "The",
+      "paw",
+      "stayed",
+      "on",
+      "the",
+      "table,",
+      "and",
+      "nobody",
+      "touched",
+      "it."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المكان + and + جملة تانية."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Mr White wish for first?",
+     "options": [
+      "His son back from the dead",
+      "A new house",
+      "Two hundred pounds"
+     ],
+     "answer": 2,
+     "why": "أول أمنية كانت ميتين جنيه."
+    },
+    {
+     "type": "mcq",
+     "q": "How did the family get the two hundred pounds?",
+     "options": [
+      "Mr White won it in a competition",
+      "The company sent it after Herbert was killed in a machine",
+      "Sergeant-Major Morris gave it to them"
+     ],
+     "answer": 1,
+     "why": "الشركة بعتت المبلغ ده بعد ما هيربرت مات في الماكينة."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did the knocking stop?",
+     "options": [
+      "Mrs White opened the door",
+      "Mr White said the third wish aloud",
+      "The visitor decided to leave"
+     ],
+     "answer": 1,
+     "why": "الأب قال الأمنية التالتة، والخبط وقف على طول."
+    },
+    {
+     "type": "fill",
+     "q": "He said that an old man had put a ___ on it, and that three men could each wish three times.",
+     "options": [
+      "joke",
+      "price",
+      "spell"
+     ],
+     "answer": 2,
+     "why": "spell = تعويذة، راجل عجوز حط عليها تعويذة."
+    }
    ]
   }
  },
@@ -2397,6 +2726,76 @@ var STORIES_B2 = [
     {
      "t": "الماضي التام (had + التصريف التالت) للحدث الأقدم",
      "b": "بيوضح إن حاجة كانت خلصت قبل لحظة الحكي: something she had never had / For forty years she had been busy. الفعل اللي بعده في الماضي البسيط."
+    }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "The smallest one held a piece of bread in his hand and would not eat it.",
+     "words": [
+      "The",
+      "smallest",
+      "one",
+      "held",
+      "a",
+      "piece",
+      "of",
+      "bread",
+      "in",
+      "his",
+      "hand",
+      "and",
+      "would",
+      "not",
+      "eat",
+      "it."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المفعول + المكان + and + جملة تانية."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did the neighbour bring his four children?",
+     "options": [
+      "He was moving to another village",
+      "His wife was ill and he needed help for two days",
+      "He wanted them to work on the farm"
+     ],
+     "answer": 1,
+     "why": "مراته كانت عيانة وسابهم عندها يومين."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did she begin to cry after the children left?",
+     "options": [
+      "She was tired of the work on the farm",
+      "The children had broken something in the house",
+      "She was crying for something she had never had and had never missed"
+     ],
+     "answer": 2,
+     "why": "ما كانتش بتعيط على العيال، كانت بتعيط على حاجة عمرها ما كانت عندها."
+    },
+    {
+     "type": "mcq",
+     "q": "What did she do every day after that?",
+     "options": [
+      "She sold the farm and moved to the village",
+      "She wrote to the neighbour and asked for the children",
+      "She did the work, but at night she listened for a sound that was not there"
+     ],
+     "answer": 2,
+     "why": "فضلت تشتغل كل يوم، بس بالليل كانت بتسمع لصوت مش موجود."
+    },
+    {
+     "type": "fill",
+     "q": "In the morning the girl ___ her hand, and she pulled it away.",
+     "options": [
+      "held",
+      "washed",
+      "kissed"
+     ],
+     "answer": 2,
+     "why": "kissed = باسّت، البنت باسّت إيدها وهي سحبتها."
     }
    ]
   }
@@ -2847,6 +3246,77 @@ var STORIES_B2 = [
      "t": "الكلام المنقول في الخطاب (reported speech)",
      "b": "لما ننقل كلام حد بنرجع الفعل خطوة للماضي: he wrote that he had lived fifteen years without seeing a human face / he wrote that he despised freedom. الـ that ممكن تتحذف، والفعل بيفضل في الماضي."
     }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "In the fifth year he asked for a violin, and the banker heard him playing at night.",
+     "words": [
+      "In",
+      "the",
+      "fifth",
+      "year",
+      "he",
+      "asked",
+      "for",
+      "a",
+      "violin,",
+      "and",
+      "the",
+      "banker",
+      "heard",
+      "him",
+      "playing",
+      "at",
+      "night."
+     ],
+     "why": "الترتيب: الوقت + الفاعل + الفعل + المفعول."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the banker and the lawyer agree on?",
+     "options": [
+      "Two million for ten years of silence",
+      "One million for five years of imprisonment",
+      "Two million for fifteen years of imprisonment"
+     ],
+     "answer": 2,
+     "why": "الرهان كان على مليونين مقابل خمسة عشر سنة حبس، والرهان اتفقوا عليه قبل الفجر."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the lawyer write in his last letter?",
+     "options": [
+      "That he demanded the two million at once",
+      "That he renounced the money and was free of wanting anything",
+      "That he wanted to extend the bet"
+     ],
+     "answer": 1,
+     "why": "تنازل عن الفلوس وقال إنه بقى حر من الطمع."
+    },
+    {
+     "type": "mcq",
+     "q": "In the story, “squandered” (he had squandered money for years) most nearly means:",
+     "options": [
+      "saved it carefully",
+      "wasted it carelessly",
+      "lent it to friends"
+     ],
+     "answer": 1,
+     "why": "squandered = بدّد وضيّع الفلوس."
+    },
+    {
+     "type": "fill",
+     "q": "He stood outside with the candle and considered the ___ solution, and told himself that the lawyer was already half dead and that nobody would ask questions.",
+     "options": [
+      "kindest",
+      "easiest",
+      "crudest"
+     ],
+     "answer": 2,
+     "why": "crudest = أبشع وأخشن حل، يعني إنه يقتله."
+    }
    ]
   }
  },
@@ -3254,6 +3724,73 @@ var STORIES_B2 = [
     {
      "t": "المبني للمجهول في الحكي",
      "b": "be + التصريف التالت لما اللي حصل أهم من الفاعل: the plank was pulled away. الفاعل (اللي سحب) مش مهم، والمهم إن اللوح اتحرك، فالقارئ بيركز على المصير مش على الجلاد."
+    }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "He lay on the ground and listened to his own heart and laughed.",
+     "words": [
+      "He",
+      "lay",
+      "on",
+      "the",
+      "ground",
+      "and",
+      "listened",
+      "to",
+      "his",
+      "own",
+      "heart",
+      "and",
+      "laughed."
+     ],
+     "why": "جملة قصيرة من الفصل التالت، كلها أفعال متتابعة بـ and."
+    },
+    {
+     "type": "mcq",
+     "q": "Why was Farquhar at the bridge?",
+     "options": [
+      "He had gone to burn it after a stranger in grey explained how",
+      "He was a soldier guarding it",
+      "He was fishing under it"
+     ],
+     "answer": 0,
+     "why": "راح يحرق الكوبري بعد ما الراجل اللي لابس رمادي شرحله إزاي."
+    },
+    {
+     "type": "mcq",
+     "q": "What was the truth at the end of the story?",
+     "options": [
+      "He reached his wife and lived happily",
+      "He swam to the forest and hid for years",
+      "He had never escaped; his body hung from the bridge with a broken neck"
+     ],
+     "answer": 2,
+     "why": "الهروب كله كان في دماغه في اللحظة الأخيرة، وهو مات على الكوبري."
+    },
+    {
+     "type": "mcq",
+     "q": "In the story, “impenetrable” (dense and impenetrable) most nearly means:",
+     "options": [
+      "easy to cross",
+      "full of light",
+      "impossible to pass through"
+     ],
+     "answer": 2,
+     "why": "impenetrable = ما ينفعش تعدي منه، كثيف ومقفول."
+    },
+    {
+     "type": "fill",
+     "q": "The ___ stepped forward and tied a rope around his neck, and then the captain closed his book and the plank was pulled away.",
+     "options": [
+      "planter",
+      "sergeant",
+      "captain"
+     ],
+     "answer": 1,
+     "why": "sergeant = رقيب، وهو اللي ربط الحبل في رقبته."
     }
    ]
   }
@@ -3685,6 +4222,76 @@ var STORIES_B2 = [
     {
      "t": "المبني للمجهول في وصف القوانين",
      "b": "لما نتكلم عن نظام أو قانون، اللي بيعمله مش مهم: crimes were judged in public / a day was fixed for the arena / he was married to her that same day. الاهتمام على الإجراء نفسه."
+    }
+   ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "He put his hand on the door and turned the handle, and the story stops there.",
+     "words": [
+      "He",
+      "put",
+      "his",
+      "hand",
+      "on",
+      "the",
+      "door",
+      "and",
+      "turned",
+      "the",
+      "handle,",
+      "and",
+      "the",
+      "story",
+      "stops",
+      "there."
+     ],
+     "why": "الجملة بتقف عند اللحظة اللي القصة سابت فيها السؤال مفتوح."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened when a lady came out of the door?",
+     "options": [
+      "The accused was declared innocent and married her that same day",
+      "The accused was given gold and sent home",
+      "The accused was freed but had to leave the country"
+     ],
+     "answer": 0,
+     "why": "لو طلعت الست يبقى بريء وبيتجوزها في نفس اليوم."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the princess know that the law did not expect?",
+     "options": [
+      "She knew which door held the tiger",
+      "She knew the king's secret plan",
+      "She knew the lady's family"
+     ],
+     "answer": 0,
+     "why": "كانت عارفة النمر ورا أنهي باب، ودفعت فلوس عشان تعرف."
+    },
+    {
+     "type": "mcq",
+     "q": "In the story, “accustomed” (accustomed to getting what she wanted) most nearly means:",
+     "options": [
+      "surprised by it",
+      "used to it as a habit",
+      "unable to accept it"
+     ],
+     "answer": 1,
+     "why": "accustomed = متعوّد على حاجة."
+    },
+    {
+     "type": "fill",
+     "q": "She loved a young man of the ___, a man of no family and no money, and they met for months in the garden, believing that nobody knew.",
+     "options": [
+      "court",
+      "arena",
+      "prison"
+     ],
+     "answer": 0,
+     "why": "court = البلاط الملكي، يعني راجل من حاشية الملك."
     }
    ]
   }

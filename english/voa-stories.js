@@ -1081,7 +1081,70 @@ var STORIES_VOA = [
      "b": "لما اللي حصل يبقى أهم من اللي عمله، بنستخدم be + التصريف التالت: life is made up of little cries and smiles (الحياة معمولة من صيحات وضحكات صغيرة). الفاعل هنا مش مهم."
     }
    ],
-   "ex": [],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "She put on her coat and her old brown hat.",
+     "words": [
+      "She",
+      "put",
+      "on",
+      "her",
+      "coat",
+      "and",
+      "her",
+      "old",
+      "brown",
+      "hat."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المفعول + and + المفعول التاني."
+    },
+    {
+     "type": "mcq",
+     "q": "How much money did Della have to buy Jim a gift?",
+     "options": [
+      "Twenty dollars",
+      "One dollar and eighty-seven cents",
+      "Eighty-seven cents"
+     ],
+     "answer": 1,
+     "why": "كل اللي كان معاها دولار وسبعة وتمانين سنت."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Della sell to get the money?",
+     "options": [
+      "Her long brown hair",
+      "Her old brown coat",
+      "Jim's gold watch"
+     ],
+     "answer": 0,
+     "why": "قصّت شعرها الطويل وباعته لمادام سفروني."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Jim do to buy the combs?",
+     "options": [
+      "He worked at night for a month",
+      "He borrowed money from a friend",
+      "He sold his gold watch"
+     ],
+     "answer": 2,
+     "why": "باع ساعته الدهب عشان يشتري الطقم اللي على شعرها."
+    },
+    {
+     "type": "fill",
+     "q": "She gave the shopkeeper twenty-one dollars and she ___ home with the eighty-seven cents that was left.",
+     "options": [
+      "slept",
+      "walked",
+      "hurried"
+     ],
+     "answer": 2,
+     "why": "hurried = استعجل، جريت على البيت بالباقي."
+    }
+   ],
    "quiz": []
   }
  }

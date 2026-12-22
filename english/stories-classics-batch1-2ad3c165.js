@@ -59,7 +59,60 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"الماضي البسيط","b":"أفعال زي lived و opened و hid بتحكي عن حاجات خلصت. خد بالك: hid هي ماضي hide (يخبي)."},
     {"t":"حروف المكان","b":"under = تحت، on = على، in = جوه. زي: under the floor / on the floor / in the light of my lamp."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "I lifted the wooden floor and hid him under it.",
+     "words": [
+      "I",
+      "lifted",
+      "the",
+      "wooden",
+      "floor",
+      "and",
+      "hid",
+      "him",
+      "under",
+      "it."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المفعول + المكان."
+    },
+    {
+     "type": "mcq",
+     "q": "Why could the helper not sleep at night?",
+     "options": [
+      "The old man made a noise all night",
+      "His room was very cold",
+      "He was afraid of the old man's white eye"
+     ],
+     "answer": 2,
+     "why": "كان خايف من العين البيضا بتاعة الراجل العجوز."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the helper do with the old man?",
+     "options": [
+      "He took him to the police",
+      "He left him in the garden",
+      "He hid him under the wooden floor"
+     ],
+     "answer": 2,
+     "why": "رفع خشب الأرضية وخبّاه تحته."
+    },
+    {
+     "type": "fill",
+     "q": "It was a heart. It was ___ slowly, like a clock.",
+     "options": [
+      "singing",
+      "beating",
+      "breaking"
+     ],
+     "answer": 1,
+     "why": "beating = بيدق، الصوت كان زي دقّة ساعة."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/2148","note":"retold by Hekayat from the public-domain original"}
 },
 {
@@ -124,7 +177,74 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"الماضي البسيط + الماضي التام","b":"had heard و had + التصريف التالت بيوضحوا حاجة حصلت قبل حاجة تانية: «جار كان سامع صرخة» قبل ما البوليس يجي."},
     {"t":"الحال (adverbs)","b":"slowly / quietly / loudly / still — بنضيف -ly للصفة عشان نقول إزاي الحاجة حصلت: I opened the door slowly."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "For seven nights I opened his door very slowly and looked at him.",
+     "words": [
+      "For",
+      "seven",
+      "nights",
+      "I",
+      "opened",
+      "his",
+      "door",
+      "very",
+      "slowly",
+      "and",
+      "looked",
+      "at",
+      "him."
+     ],
+     "why": "الترتيب: المدة + الفاعل + الفعل + الحال + and + فعل تاني."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did the narrator decide to kill the old man?",
+     "options": [
+      "He wanted the old man's house",
+      "The old man was cruel to him",
+      "He could not bear the white blind eye"
+     ],
+     "answer": 2,
+     "why": "العين البيضا العميا كانت بترعبه، مع إن الراجل كان طيب معاه."
+    },
+    {
+     "type": "mcq",
+     "q": "What made him act on the eighth night?",
+     "options": [
+      "He heard the old man's heart beating under the blankets",
+      "The old man shouted at him",
+      "The door fell open loudly"
+     ],
+     "answer": 0,
+     "why": "سمع دقّة قلب العجوز تحت البطانية، وحس إن الوقت جه."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did he confess to the policemen?",
+     "options": [
+      "He wanted to go to prison",
+      "He heard a heart beating louder and louder under his chair",
+      "One of the policemen found the body"
+     ],
+     "answer": 1,
+     "why": "الصوت في دماغه بقى أعلى وأعلى لحد ما ما قدرش يستحمل."
+    },
+    {
+     "type": "fill",
+     "q": "I put three chairs on the floor and sat down on the very spot where he was ___.",
+     "options": [
+      "sleeping",
+      "hidden",
+      "standing"
+     ],
+     "answer": 1,
+     "why": "hidden = مخبّي، قعد بالظبط فوق المكان اللي هو مدفون فيه."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/2148","note":"retold by Hekayat from the public-domain original"}
 }
 ,
@@ -190,7 +310,59 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"الماضي البسيط (أفعال شاذة)","b":"came / took / gave / broke مش بتاخد -ed. زي: The swallow took the jewel and gave it to the tailor."},
     {"t":"المضارع المستمر","b":"am/is/are + فعل + ing للحاجة اللي بتحصل دلوقتي: Why are you crying? / A poor tailor is working."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "He sat under the statue and went to sleep.",
+     "words": [
+      "He",
+      "sat",
+      "under",
+      "the",
+      "statue",
+      "and",
+      "went",
+      "to",
+      "sleep."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المكان + and + فعل تاني."
+    },
+    {
+     "type": "mcq",
+     "q": "Why was the statue crying?",
+     "options": [
+      "The winter was very cold",
+      "He lost his red jewel",
+      "He saw the poor people in his city"
+     ],
+     "answer": 2,
+     "why": "التمثال كان بيشوف الفقرا في المدينة فزعلان."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to the swallow at the end?",
+     "options": [
+      "He took the gold and left",
+      "He died at the prince's feet",
+      "He flew to a warm country"
+     ],
+     "answer": 1,
+     "why": "العصفور مات عند رجلين الأمير."
+    },
+    {
+     "type": "fill",
+     "q": "The prince's heart ___. Nobody saw it, but it broke.",
+     "options": [
+      "opened",
+      "melted",
+      "broke"
+     ],
+     "answer": 2,
+     "why": "broke = اتكسر، وقلبه اتكسر من الحزن."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/902","note":"retold by Hekayat from the public-domain original"}
 },
 {
@@ -256,7 +428,71 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"الماضي المستمر","b":"was/were + فعل + ing لحاجة كانت شغالة في وقت معين: a poor tailor was working by a weak lamp / the boy was lying in bed."},
     {"t":"الكلام المنقول","b":"لما ننقل كلام حد بنغيّر الزمن لورا: 'You are made of gold' → He said that I was made of gold."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "He landed between the prince's feet and went to sleep.",
+     "words": [
+      "He",
+      "landed",
+      "between",
+      "the",
+      "prince's",
+      "feet",
+      "and",
+      "went",
+      "to",
+      "sleep."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المكان + and + فعل تاني."
+    },
+    {
+     "type": "mcq",
+     "q": "Why was the statue weeping?",
+     "options": [
+      "He could see every poor street in his city",
+      "He had lost his gold leaves",
+      "The swallow had left him alone"
+     ],
+     "answer": 0,
+     "why": "من فوق كان شايف كل شوارع الفقرا في المدينة، وقلبه تقل."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the prince give to the tailor's family?",
+     "options": [
+      "One of his blue stone eyes",
+      "The gold leaves from his body",
+      "The red jewel from his sword"
+     ],
+     "answer": 2,
+     "why": "العصفور خد الجوهرة الحمرا ووداها للخياط."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did the swallow stay with the prince?",
+     "options": [
+      "The winter in the city was warm",
+      "The prince was blind and could not see",
+      "He was too weak to fly to Egypt"
+     ],
+     "answer": 1,
+     "why": "فضل معاه لأنه بقى أعمى ومحتاج حد."
+    },
+    {
+     "type": "fill",
+     "q": "They melted the metal in a fire, but the broken heart would not ___.",
+     "options": [
+      "melt",
+      "break",
+      "burn"
+     ],
+     "answer": 0,
+     "why": "melt = يدوب، بس القلب المكسور ما دابش في النار."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/902","note":"retold by Hekayat from the public-domain original"}
 }
 ,
@@ -318,7 +554,62 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"المستقبل بـ will","b":"will + الفعل الأساسي للوعد والمستقبل: We will meet here again / I will wait for you."},
     {"t":"had للوصف في الماضي","b":"عشان توصف حاجة كانت موجودة زمان بنستخدم had: Jimmy had a long nose."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "A policeman walked down a quiet street at ten o'clock at night.",
+     "words": [
+      "A",
+      "policeman",
+      "walked",
+      "down",
+      "a",
+      "quiet",
+      "street",
+      "at",
+      "ten",
+      "o'clock",
+      "at",
+      "night."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المكان + الوقت."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Bob and Jimmy agree twenty years ago?",
+     "options": [
+      "To meet at the same place that night",
+      "To work together in New York",
+      "To write to each other every year"
+     ],
+     "answer": 0,
+     "why": "اتفقوا إنهم يتقابلوا في نفس المكان بعد عشرين سنة."
+    },
+    {
+     "type": "mcq",
+     "q": "Why did Bob know the tall man was not Jimmy?",
+     "options": [
+      "Jimmy had a long nose",
+      "Jimmy wore a blue coat",
+      "Jimmy was short and old"
+     ],
+     "answer": 0,
+     "why": "جيمي كان مناخيره طويلة، والراجل الطويل ماكانش كده."
+    },
+    {
+     "type": "fill",
+     "q": "The cold wind blew, and the street was ___.",
+     "options": [
+      "empty",
+      "noisy",
+      "bright"
+     ],
+     "answer": 0,
+     "why": "empty = فاضي، والشارع كان فاضي من الناس."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/2776","note":"retold by Hekayat from the public-domain original"}
 },
 {
@@ -380,7 +671,73 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"would للمستقبل في الماضي","b":"لما بنحكي عن الماضي ونقول حاجة كانت جاية بعده: I was sure I would find you here."},
     {"t":"الضمائر الوصلية who / that","b":"بتوصف الاسم اللي قبلها: the face of a man I had to arrest / a patrolman who works on this street."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "The wind blew through the empty street, and a clock struck ten.",
+     "words": [
+      "The",
+      "wind",
+      "blew",
+      "through",
+      "the",
+      "empty",
+      "street,",
+      "and",
+      "a",
+      "clock",
+      "struck",
+      "ten."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المكان + and + جملة تانية."
+    },
+    {
+     "type": "mcq",
+     "q": "What did Bob and Jimmy agree twenty years ago?",
+     "options": [
+      "To work together in New York",
+      "To write a letter every year",
+      "To meet in the same place at the same hour"
+     ],
+     "answer": 2,
+     "why": "اتفقوا يتقابلوا نفس المكان ونفس الساعة بعد عشرين سنة."
+    },
+    {
+     "type": "mcq",
+     "q": "How did Bob know the tall man was not Jimmy?",
+     "options": [
+      "Jimmy was much shorter",
+      "Jimmy wore a policeman's coat",
+      "Jimmy had a Roman nose and the tall man's nose was straight"
+     ],
+     "answer": 2,
+     "why": "جيمي كان مناخيره رومانية، والراجل الطويل مناخيره مستقيمة."
+    },
+    {
+     "type": "mcq",
+     "q": "Who was in the doorway at ten o'clock?",
+     "options": [
+      "Jimmy Wells, a patrolman on that street",
+      "Another policeman from Chicago",
+      "Bob's old boss"
+     ],
+     "answer": 0,
+     "why": "جيمي نفسه كان الشرطي اللي وقف في الباب الساعة عشرة."
+    },
+    {
+     "type": "fill",
+     "q": "Bob ___ the paper and stood still in the bright light.",
+     "options": [
+      "burned",
+      "dropped",
+      "folded"
+     ],
+     "answer": 2,
+     "why": "folded = طبق، طبق الورقة ووقف مكانه."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/2776","note":"retold by Hekayat from the public-domain original"}
 }
 ,
@@ -442,7 +799,63 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"while + الماضي المستمر","b":"while + was/were + فعل + ing لحاجة كانت بتحصل، وبعدها حاجة حصلت: While Jim was away, the stranger opened the box."},
     {"t":"المقارنة","b":"الصفة القصيرة + er + than: higher than / older than / faster than. زي: My frog can jump higher than your frog."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "The stranger had no frog, so Jim went to catch one for him.",
+     "words": [
+      "The",
+      "stranger",
+      "had",
+      "no",
+      "frog,",
+      "so",
+      "Jim",
+      "went",
+      "to",
+      "catch",
+      "one",
+      "for",
+      "him."
+     ],
+     "why": "الترتيب: الفاعل + had no + الاسم، وبعدها so + النتيجة."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the stranger put inside Jim's frog?",
+     "options": [
+      "A lot of small lead",
+      "Small stones from the road",
+      "A lot of water"
+     ],
+     "answer": 0,
+     "why": "حط رصاص صغير جوه الضفدع عشان ما يقدرش ينط."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to Dan'l Webster in the competition?",
+     "options": [
+      "He jumped into the river",
+      "He did not move at all",
+      "He jumped higher than the other frog"
+     ],
+     "answer": 1,
+     "why": "ضفدع الغريب نط، ودانل وبستر ما اتحركش خالص."
+    },
+    {
+     "type": "fill",
+     "q": "Jim was very angry. He ran after the stranger, but the stranger was ___.",
+     "options": [
+      "gone",
+      "tired",
+      "late"
+     ],
+     "answer": 0,
+     "why": "gone = مشي واختفى، فما لحقش يمسكه."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/3189","note":"retold by Hekayat from the public-domain original"}
 },
 {
@@ -504,7 +917,75 @@ var STORIES_CLASSICS_BATCH1=[
   "lesson":{"grammar":[
     {"t":"If + الماضي للتكرار","b":"If + ماضي بسيط، وبعدها ماضي بسيط، للحاجة اللي كانت بتحصل كل مرة: If there was a race, he was there with his money."},
     {"t":"أسماء التفضيل","b":"the + صفة + est أو the most + صفة: the luckiest man / the highest jump / the best dog in the county."}
-  ]},
+  ],
+   "ex": [
+    {
+     "type": "order",
+     "q": "Put the words in order to make a sentence.",
+     "answer": "Jim handed the box to the stranger and went out to catch a frog.",
+     "words": [
+      "Jim",
+      "handed",
+      "the",
+      "box",
+      "to",
+      "the",
+      "stranger",
+      "and",
+      "went",
+      "out",
+      "to",
+      "catch",
+      "a",
+      "frog."
+     ],
+     "why": "الترتيب: الفاعل + الفعل + المفعول + and + فعل تاني."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the stranger do while Jim was away?",
+     "options": [
+      "He caught a bigger frog for himself",
+      "He ran away with the box",
+      "He fed Dan'l Webster a handful of small lead shot"
+     ],
+     "answer": 2,
+     "why": "الغريب فتح الصندوق ووكّل الضفدع رصاص صغير."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to Dan'l Webster in the bet?",
+     "options": [
+      "He jumped higher than the stranger's frog",
+      "He only shook himself and stayed where he was",
+      "He jumped out of the window"
+     ],
+     "answer": 1,
+     "why": "ضفدع الغريب نط، ودانل ويبستر اتنفض بس وفضل مكانه."
+    },
+    {
+     "type": "mcq",
+     "q": "How did Jim know his frog was heavy?",
+     "options": [
+      "He saw the lead shot on the floor at once",
+      "He picked it up and felt how heavy it was",
+      "The stranger told him about the lead"
+     ],
+     "answer": 1,
+     "why": "شاله وحس إنه تقيل جدًا."
+    },
+    {
+     "type": "fill",
+     "q": "Jim paid the forty dollars, and the stranger took the money and left ___.",
+     "options": [
+      "quickly",
+      "slowly",
+      "quietly"
+     ],
+     "answer": 0,
+     "why": "quickly = بسرعة، الغريب خد الفلوس ومشي بسرعة."
+    }
+   ]},
   "source":{"name":"Project Gutenberg","url":"https://www.gutenberg.org/ebooks/3189","note":"retold by Hekayat from the public-domain original"}
 }
 ];

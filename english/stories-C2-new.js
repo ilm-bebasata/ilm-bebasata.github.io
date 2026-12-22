@@ -625,6 +625,80 @@ var STORIES_C2_NEW = [
     "t": "الاسم المجرد والفعل السببي (nominalisation + causative)",
     "b": "his fury was so loud that it drew every window open — البناء so + adjective + that بيوصل السبب بالنتيجة في جملة واحدة، والاسم fury شايل الحدث بدل جملة كاملة."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He let the man go with a stern warning, an ethical choice that sat awkwardly beside his own fierce integrity.",
+    "words": [
+     "He",
+     "let",
+     "the",
+     "man",
+     "go",
+     "with",
+     "a",
+     "stern",
+     "warning,",
+     "an",
+     "ethical",
+     "choice",
+     "that",
+     "sat",
+     "awkwardly",
+     "beside",
+     "his",
+     "own",
+     "fierce",
+     "integrity."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول، وبعده وصف للحكم الأخلاقي اللي عمله هولمز."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Peterson bring to Holmes after the scuffle in the street?",
+    "options": [
+     "A hat and a Christmas goose",
+     "A blue stone and a heavy coat",
+     "A hat and a hotel key"
+    ],
+    "answer": 0,
+    "why": "بيترسون لقط القبعة والوزة من الشارع وودّاهم لهولمز عشان يحكم."
+   },
+   {
+    "type": "mcq",
+    "q": "Why had the police charged the plumber John Horner?",
+    "options": [
+     "Because he confessed to stealing the stone",
+     "Because he was caught selling the goose in Covent Garden",
+     "Because the evidence was thin and they mistook suspicion for conviction"
+    ],
+    "answer": 2,
+    "why": "اتهموه على أدلة ضعيفة، والشرطة خلطت بين الشك والإدانة."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “shrewd” (a shrewd detective) most nearly means:",
+    "options": [
+     "cautious and slow",
+     "kind and forgiving",
+     "sharp and perceptive"
+    ],
+    "answer": 2,
+    "why": "shrewd = فطين، بيلاحظ ويفهم بسرعة."
+   },
+   {
+    "type": "fill",
+    "q": "When the goose was cut open, a blue stone fell out of its throat, and it glittered on the table with a cold and ___ splendour.",
+    "options": [
+     "faded",
+     "tangible",
+     "imaginary"
+    ],
+    "answer": 1,
+    "why": "tangible = ملموس وحقيقي، مش خيال."
+   }
   ]
  },
  "words": 30
@@ -1215,6 +1289,78 @@ var STORIES_C2_NEW = [
     "t": "الاسم المجرد كفاعل أخلاقي",
     "b": "pity without knowledge is a form of arrogance — الأسماء المجردة (pity, knowledge, arrogance) بتخلي الجملة حكمًا عامًا مش حكاية شخصية."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "She never saw the man again, and she never learned whether he recovered the chance she had ruined.",
+    "words": [
+     "She",
+     "never",
+     "saw",
+     "the",
+     "man",
+     "again,",
+     "and",
+     "she",
+     "never",
+     "learned",
+     "whether",
+     "he",
+     "recovered",
+     "the",
+     "chance",
+     "she",
+     "had",
+     "ruined."
+    ],
+    "why": "جملة من الفصل الأخير، وبعد الفاعل She فعل في الماضي."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did the thin man buy two stale loaves twice a week?",
+    "options": [
+     "He used stale bread to erase his pencil drawings",
+     "He could not afford fresh bread",
+     "He fed the loaves to the birds in his attic"
+    ],
+    "answer": 0,
+    "why": "الراجل كان رسّام هندسي وبيستخدم العيش الناشف في المسح."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Miss Martha's secret kindness actually do?",
+    "options": [
+     "It helped him win the drawing competition",
+     "It made him fall in love with her",
+     "The butter soaked into the paper and ruined his best drawing"
+    ],
+    "answer": 2,
+    "why": "الزبدة دخلت في الورق وخرّبت أحسن رسمة عنده."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “presumption” (the cheerful presumption of a born busybody) most nearly means:",
+    "options": [
+     "a careful study of the facts",
+     "a confident assumption made with no evidence",
+     "a polite apology for a mistake"
+    ],
+    "answer": 1,
+    "why": "presumption = افتراض واثق من غير دليل."
+   },
+   {
+    "type": "fill",
+    "q": "Her perception had been generous and her judgement had been ___, and the combination had cost a stranger everything.",
+    "options": [
+     "careful",
+     "lazy",
+     "cruel"
+    ],
+    "answer": 1,
+    "why": "حكمها كان كسول ومتسرّع، مش قاسي."
+   }
   ]
  },
  "words": 30
@@ -1804,6 +1950,78 @@ var STORIES_C2_NEW = [
    {
     "t": "المبني للمجهول في الحكم الأخلاقي",
     "b": "A man may be judged by his worst hour — المجهول هنا بيمنع تحديد مين اللي بيحكم، فالحكم يبقى قاعدة عامة مش رأي شخص."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Jimmy Valentine left the prison after ten months with a cheerful indifference that the warden found almost insulting.",
+    "words": [
+     "Jimmy",
+     "Valentine",
+     "left",
+     "the",
+     "prison",
+     "after",
+     "ten",
+     "months",
+     "with",
+     "a",
+     "cheerful",
+     "indifference",
+     "that",
+     "the",
+     "warden",
+     "found",
+     "almost",
+     "insulting."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + الزمن + الوصف اللي بعده."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Jimmy open the vault in front of everyone?",
+    "options": [
+     "Ben Price ordered him to open it",
+     "A small girl was trapped inside and he used his old tools to free her",
+     "He wanted to prove that the new vault was unsafe"
+    ],
+    "answer": 1,
+    "why": "بنت صغيرة اتقفلت جوه الخزنة، وجيمي فتحها بأدواته القديمة."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Ben Price do at the end?",
+    "options": [
+     "He arrested Jimmy in front of Annabel",
+     "He asked Jimmy for a share of the money",
+     "He said he had mistaken the man and walked out of the bank"
+    ],
+    "answer": 2,
+    "why": "المفتش سابه ومشى، كأنه غلط في الشخص."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “relentless” (a patient and relentless reputation) most nearly means:",
+    "options": [
+     "refusing to give up",
+     "easily satisfied",
+     "quick to forget"
+    ],
+    "answer": 0,
+    "why": "relentless = ما بيهدأش ولا بيسيب ورا حد."
+   },
+   {
+    "type": "fill",
+    "q": "He opened a shoe shop, learned the trade with ___ care, and discovered an honest and profound pleasure he had never expected.",
+    "options": [
+     "reluctant",
+     "meticulous",
+     "careless"
+    ],
+    "answer": 1,
+    "why": "meticulous = دقيق جدًا في التفاصيل."
    }
   ]
  },
@@ -2402,6 +2620,79 @@ var STORIES_C2_NEW = [
    {
     "t": "الجملة الموصولة التي تصف الشعور",
     "b": "a poignant confusion, and every lamp seemed to ask her a question — الربط بـ and بين وصف داخلي وصورة خارجية بيخلق توازي إيقاعي، وهو أسلوب مانسفيلد المميز."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Nothing had changed in the garden, and everything had changed in her, and the difference was tangible and permanent.",
+    "words": [
+     "Nothing",
+     "had",
+     "changed",
+     "in",
+     "the",
+     "garden,",
+     "and",
+     "everything",
+     "had",
+     "changed",
+     "in",
+     "her,",
+     "and",
+     "the",
+     "difference",
+     "was",
+     "tangible",
+     "and",
+     "permanent."
+    ],
+    "why": "الجملة تلات أجزاء مربوطة بـ and، وده إيقاع السرد في القصة."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Laura want to stop the garden party?",
+    "options": [
+     "The marquee had arrived late",
+     "Her mother had forbidden the band to play",
+     "A carter had died at the bottom of the lane that morning"
+    ],
+    "answer": 2,
+    "why": "عربجي مات في الحارة، وحست إن الفرح مش مناسب."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Laura answer when Laurie asked her about the visit?",
+    "options": [
+     "That it was marvellous, and then she began to cry",
+     "That she had refused to go inside the house",
+     "That the widow had shouted at her"
+    ],
+    "answer": 0,
+    "why": "قالت إنها كانت جميلة، وبعدها عيّطت."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “deference” (the awkward deference of a girl) most nearly means:",
+    "options": [
+     "respectful submission",
+     "cold indifference",
+     "open rebellion"
+    ],
+    "answer": 0,
+    "why": "deference = احترام وطاعة في التعامل."
+   },
+   {
+    "type": "fill",
+    "q": "The widow thanked her with a humility that was harder to bear than any ___, and Laura fled into the dark.",
+    "options": [
+     "compliment",
+     "invitation",
+     "reproach"
+    ],
+    "answer": 2,
+    "why": "reproach = عتاب ولوم، وده كان أصعب عليها من العتاب نفسه."
    }
   ]
  },
@@ -3027,6 +3318,80 @@ var STORIES_C2_NEW = [
     "t": "الشرط غير الحقيقي في الماضي (third conditional)",
     "b": "he would never have admitted that the lesson was also a small heartbreak — would have + التصريف التالت بيعبّر عن حاجة ما حصلتش، وده بيخدم فكرة إن الاعتراف نفسه مستحيل."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The photograph stayed in his drawer, a tangible reminder that intelligence is not the same thing as wisdom or kindness.",
+    "words": [
+     "The",
+     "photograph",
+     "stayed",
+     "in",
+     "his",
+     "drawer,",
+     "a",
+     "tangible",
+     "reminder",
+     "that",
+     "intelligence",
+     "is",
+     "not",
+     "the",
+     "same",
+     "thing",
+     "as",
+     "wisdom",
+     "or",
+     "kindness."
+    ],
+    "why": "جملة من آخر فصل، وفيها بدل يوضّح معنى الصورة اللي فضلت عنده."
+   },
+   {
+    "type": "mcq",
+    "q": "Who was the masked visitor who came to Baker Street?",
+    "options": [
+     "Irene Adler's lawyer",
+     "A count from Vienna",
+     "The King of Bohemia"
+    ],
+    "answer": 2,
+    "why": "الزائر كان ملك بوهيميا متنكر في شكل كونت."
+   },
+   {
+    "type": "mcq",
+    "q": "Why was the photograph so dangerous to the King?",
+    "options": [
+     "It belonged to the opera house",
+     "It could destroy his coming marriage to a princess",
+     "It showed him stealing from a hotel"
+    ],
+    "answer": 1,
+    "why": "الصورة كانت تقدر تخرّب جوازه من الأميرة."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “formidable” (formidable intelligence) most nearly means:",
+    "options": [
+     "limited and slow",
+     "impressive and hard to defeat",
+     "friendly and gentle"
+    ],
+    "answer": 1,
+    "why": "formidable = مهيب وقوي، صعب تتغلبه."
+   },
+   {
+    "type": "fill",
+    "q": "She wrote that she had recognised him in his ___, that she had tested him with the false alarm, and that she had won fairly.",
+    "options": [
+     "disguise",
+     "silence",
+     "reflection"
+    ],
+    "answer": 0,
+    "why": "disguise = تنكّر، وهي عرفته وهو متنكر."
+   }
   ]
  },
  "words": 30
@@ -3599,6 +3964,80 @@ var STORIES_C2_NEW = [
    {
     "t": "الجملة التي تصف شعورًا بالاسم المجرد",
     "b": "a sense of safety so profound that it had never been equalled — بناء so + صفة + that بيمد الوصف لنتيجته، والاسم المجرد safety بيخلي الإحساس عام وقابل للمشاركة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The woman greeted him without surprise, and her welcome had the quiet dignity of somebody who had been expecting him.",
+    "words": [
+     "The",
+     "woman",
+     "greeted",
+     "him",
+     "without",
+     "surprise,",
+     "and",
+     "her",
+     "welcome",
+     "had",
+     "the",
+     "quiet",
+     "dignity",
+     "of",
+     "somebody",
+     "who",
+     "had",
+     "been",
+     "expecting",
+     "him."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول، وبعده وصف للترحيب."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Wallace find behind the green door as a child?",
+    "options": [
+     "A tranquil garden with a lawn, tame animals and a woman reading",
+     "A dark room full of old books",
+     "A construction site with bricks and dust"
+    ],
+    "answer": 0,
+    "why": "ورا الباب كان في جنينة هادية وفيها ست بتقرا."
+   },
+   {
+    "type": "mcq",
+    "q": "How did Wallace die?",
+    "options": [
+     "He was found dead at the bottom of a pit beside a new building",
+     "He drowned in the river near his old school",
+     "He died of an illness in his office"
+    ],
+    "answer": 0,
+    "why": "اتلاقى ميت في حفرة جنب عمارة جديدة، والباب كان بيوصل لحيطة."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “yearning” (a restless and painful yearning) most nearly means:",
+    "options": [
+     "a quiet satisfaction",
+     "a sudden fear",
+     "a strong longing"
+    ],
+    "answer": 2,
+    "why": "yearning = شوق قوي ومتعب."
+   },
+   {
+    "type": "fill",
+    "q": "He told nobody, because the world has little ___ for a successful man who speaks of enchantment and green doors.",
+    "options": [
+     "respect",
+     "patience",
+     "money"
+    ],
+    "answer": 1,
+    "why": "patience = صبر، والدنيا ماعندهاش صبر لحد ناجح بيتكلم عن السحر."
    }
   ]
  },
@@ -4191,6 +4630,79 @@ var STORIES_C2_NEW = [
     "t": "الجملة المعترضة بـ yet في وسط الجملة",
     "b": "Their situation was precarious in the extreme, yet none of them said so — yet هنا بمعنى «ومع كده»، وهي أقوى من but في الأسلوب الأدبي."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The sea was calm now, gentle even, and its tranquillity seemed to them an insult rather than a mercy.",
+    "words": [
+     "The",
+     "sea",
+     "was",
+     "calm",
+     "now,",
+     "gentle",
+     "even,",
+     "and",
+     "its",
+     "tranquillity",
+     "seemed",
+     "to",
+     "them",
+     "an",
+     "insult",
+     "rather",
+     "than",
+     "a",
+     "mercy."
+    ],
+    "why": "الجملة فيها وصف متضاد: البحر هدي، بس هدوءه كان إهانة مش رحمة."
+   },
+   {
+    "type": "mcq",
+    "q": "How many of the four men survived?",
+    "options": [
+     "Two",
+     "Three",
+     "Four"
+    ],
+    "answer": 1,
+    "why": "تلاتة عاشوا والرابع غرق."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the cook think the thin line on the horizon was?",
+    "options": [
+     "A lighthouse",
+     "A ship",
+     "A house"
+    ],
+    "answer": 2,
+    "why": "الطباخ قال إنها بيت، والباقي اتمسكوا بالأمل ده."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “indifferent” (nature was not cruel but merely indifferent) most nearly means:",
+    "options": [
+     "showing no care either way",
+     "actively hostile",
+     "kind and protective"
+    ],
+    "answer": 0,
+    "why": "indifferent = مش فارق معاه، مش قاسي بس برضه مش رحيم."
+   },
+   {
+    "type": "fill",
+    "q": "The correspondent murmured that nature was not cruel but merely indifferent, and the sentence hung in the air like a ___.",
+    "options": [
+     "joke",
+     "verdict",
+     "promise"
+    ],
+    "answer": 1,
+    "why": "verdict = حكم، والجملة وقفت في الهوا زي حكم نهائي."
+   }
   ]
  },
  "words": 30
@@ -4780,6 +5292,83 @@ var STORIES_C2_NEW = [
     "t": "المفعول المقدم للتأكيد (fronted object)",
     "b": "That refusal of pity moved him more than any plea could have — تقديم الفاعل الطويل (that refusal of pity) بيأخر الفعل، فبيخلي الجملة أبطأ وأثقل، وده يناسب لحظة التأثر."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Rudolph Steiner was a plain man with a plain job, and he had long ago accepted the tranquil dullness of his own evenings.",
+    "words": [
+     "Rudolph",
+     "Steiner",
+     "was",
+     "a",
+     "plain",
+     "man",
+     "with",
+     "a",
+     "plain",
+     "job,",
+     "and",
+     "he",
+     "had",
+     "long",
+     "ago",
+     "accepted",
+     "the",
+     "tranquil",
+     "dullness",
+     "of",
+     "his",
+     "own",
+     "evenings."
+    ],
+    "why": "أول جملة في القصة: الفاعل + was + وصف، وبعدها and."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Rudolph go through the green door?",
+    "options": [
+     "The dentist had asked him to come upstairs",
+     "He was looking for his sister",
+     "A whim and his instinct told him the card was a door into something else"
+    ],
+    "answer": 2,
+    "why": "مجرد فضول وإحساس إن الكارت باب لحاجة تانية."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Rudolph discover about the card?",
+    "options": [
+     "It was an invitation from the shop owner",
+     "It was an ordinary dentist advertisement printed by the thousand",
+     "It was a secret message from Laura"
+    ],
+    "answer": 1,
+    "why": "الكارت كان إعلان دكتور أسنان عادي، والباب الأخضر كان صدفة."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “destitute” most nearly means:",
+    "options": [
+     "having no money at all",
+     "very well dressed",
+     "slightly tired"
+    ],
+    "answer": 0,
+    "why": "destitute = مفلس وماعندوش حاجة."
+   },
+   {
+    "type": "fill",
+    "q": "She asked why he had helped a stranger, and he answered honestly that he had been bored and had wanted an ___.",
+    "options": [
+     "apology",
+     "fortune",
+     "adventure"
+    ],
+    "answer": 2,
+    "why": "adventure = مغامرة، وهو قال إنه كان زهقان وعايز مغامرة."
+   }
   ]
  },
  "words": 30
@@ -5341,6 +5930,80 @@ var STORIES_C2_NEW = [
    {
     "t": "التشبيه بالاسم المجرد (abstract simile)",
     "b": "Some places hold a memory the way a wall holds damp — التشبيه بملموس بسيط (رطوبة الحيطة) بيشرح فكرة مجردة (الذاكرة)، وده أسلوب ديكينز في تثبيت المعنى."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The signalman had been struck at the mouth of the tunnel, at the very spot where the figure had stood.",
+    "words": [
+     "The",
+     "signalman",
+     "had",
+     "been",
+     "struck",
+     "at",
+     "the",
+     "mouth",
+     "of",
+     "the",
+     "tunnel,",
+     "at",
+     "the",
+     "very",
+     "spot",
+     "where",
+     "the",
+     "figure",
+     "had",
+     "stood."
+    ],
+    "why": "الترتيب: الفاعل + had been struck + المكان، وبعده توضيح لنفس النقطة."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the figure at the tunnel do each time it appeared?",
+    "options": [
+     "It shouted the signalman's name",
+     "It raised its arm in a gesture of warning",
+     "It walked along the rails towards the box"
+    ],
+    "answer": 1,
+    "why": "الشبح كان بيرفع إيده كأنه بيحذّر."
+   },
+   {
+    "type": "mcq",
+    "q": "How did the signalman die?",
+    "options": [
+     "He was struck at the mouth of the tunnel, where the figure had stood",
+     "He fell from the top of the cutting",
+     "He died in a fire inside his box"
+    ],
+    "answer": 0,
+    "why": "مات في نفس المكان اللي الشبح وقف فيه."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “ominous” (an ominous purpose) most nearly means:",
+    "options": [
+     "suggesting that something bad will happen",
+     "accidental and random",
+     "cheerful and welcoming"
+    ],
+    "answer": 0,
+    "why": "ominous = فيه نذير شؤم، بيخوّف."
+   },
+   {
+    "type": "fill",
+    "q": "The narrator listened with a scientific ___, and he offered explanations that were plausible, tidy, and entirely useless.",
+    "options": [
+     "enthusiasm",
+     "sympathy",
+     "scepticism"
+    ],
+    "answer": 2,
+    "why": "scepticism = شك، والراوي كان بيشك في الحكاية."
    }
   ]
  },
@@ -5940,6 +6603,82 @@ var STORIES_C2_NEW = [
     "t": "الاسم المجرد كفاعل (abstract noun as agent)",
     "b": "a subtle dread kept his eyes open — الاسم المجرد dread بقى هو الفاعل اللي بيعمل الفعل، وده بيدي إحساس إن الخوف نفسه كائن مستقل."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He hung there in the dark with his heart pounding, and he waited with a terrible patience for the mechanism to stop.",
+    "words": [
+     "He",
+     "hung",
+     "there",
+     "in",
+     "the",
+     "dark",
+     "with",
+     "his",
+     "heart",
+     "pounding,",
+     "and",
+     "he",
+     "waited",
+     "with",
+     "a",
+     "terrible",
+     "patience",
+     "for",
+     "the",
+     "mechanism",
+     "to",
+     "stop."
+    ],
+    "why": "الجملة وصف لحظتها: معلّق في الضلمة وقلبه بيدق."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the Englishman do when he felt the bed sinking?",
+    "options": [
+     "He shouted for the proprietor",
+     "He rolled off the bed and caught the edge of the framework",
+     "He jumped out of the window at once"
+    ],
+    "answer": 1,
+    "why": "اتدحرج من السرير ومسك في إطار الخشب."
+   },
+   {
+    "type": "mcq",
+    "q": "Why had the proprietor offered him a room?",
+    "options": [
+     "The hotel was empty and he wanted the money",
+     "Winners were sent down a shaft in the bed",
+     "He wanted to steal the man's coat"
+    ],
+    "answer": 1,
+    "why": "صاحب المكان كان بيصطاد الكسبانين، والسرير كان الفخ."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “avarice” most nearly means:",
+    "options": [
+     "a taste for gambling houses",
+     "fear of the dark",
+     "extreme greed for money"
+    ],
+    "answer": 2,
+    "why": "avarice = طمع شديد في الفلوس."
+   },
+   {
+    "type": "fill",
+    "q": "The men around the table smiled at him with a deference that felt ___, and their eyes kept returning to his winnings.",
+    "options": [
+     "careless",
+     "rehearsed",
+     "sincere"
+    ],
+    "answer": 1,
+    "why": "rehearsed = متدرّب عليه، يعني الابتسامة مصطنعة."
+   }
   ]
  },
  "words": 30
@@ -6524,6 +7263,79 @@ var STORIES_C2_NEW = [
     "t": "المبني للمجهول في نهاية الحكاية",
     "b": "his hat was found beside a shattered pumpkin — المجهول بيخفي مين لقى الطاقية، فالتركيز على الشيء نفسه وعلى الغموض اللي بيفضل في آخر القصة."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The village was famous for its drowsy tranquillity and for a ghost who rode the roads without a head.",
+    "words": [
+     "The",
+     "village",
+     "was",
+     "famous",
+     "for",
+     "its",
+     "drowsy",
+     "tranquillity",
+     "and",
+     "for",
+     "a",
+     "ghost",
+     "who",
+     "rode",
+     "the",
+     "roads",
+     "without",
+     "a",
+     "head."
+    ],
+    "why": "الجملة بتعرّف القرية بحاجتين: هدوئها والشبح."
+   },
+   {
+    "type": "mcq",
+    "q": "Who was Ichabod's rival for Katrina?",
+    "options": [
+     "The richest farmer in the county",
+     "The schoolmaster of the hollow",
+     "Brom Bones"
+    ],
+    "answer": 2,
+    "why": "بروم بونز كان منافسه على كاترينا."
+   },
+   {
+    "type": "mcq",
+    "q": "What was found beside Ichabod's hat the next morning?",
+    "options": [
+     "A headless rider's cloak",
+     "A shattered pumpkin",
+     "A broken saddle"
+    ],
+    "answer": 1,
+    "why": "جنب القبعة كان في قرعة مكسورة، وده اللي يخلي بروم مشتبه فيه."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “voracious” (a voracious appetite) most nearly means:",
+    "options": [
+     "extremely hungry",
+     "very small",
+     "easily satisfied"
+    ],
+    "answer": 0,
+    "why": "voracious = جوعان جدًا وأكله كتير."
+   },
+   {
+    "type": "fill",
+    "q": "The schoolhouse fell into ruin, and the bridge was rebuilt, and the tree was struck by ___ and removed.",
+    "options": [
+     "lightning",
+     "flood",
+     "snow"
+    ],
+    "answer": 0,
+    "why": "lightning = البرق، والشجرة ضربتها الصاعقة."
+   }
   ]
  },
  "words": 30
@@ -7104,6 +7916,81 @@ var STORIES_C2_NEW = [
     "t": "التوازي في النهاية (tricolon with falling)",
     "b": "over the city, over the houses, over the churchyard — التكرار المتوازي لـ over بيبني إيقاع جنائزي، وبعدين الجملة بتقفل على المعنى الأكبر."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The snow was falling on the living and the dead alike, and its indifference was neither cruel nor kind, only complete.",
+    "words": [
+     "The",
+     "snow",
+     "was",
+     "falling",
+     "on",
+     "the",
+     "living",
+     "and",
+     "the",
+     "dead",
+     "alike,",
+     "and",
+     "its",
+     "indifference",
+     "was",
+     "neither",
+     "cruel",
+     "nor",
+     "kind,",
+     "only",
+     "complete."
+    ],
+    "why": "آخر صورة في القصة: التلج بينزل على الكل بنفس البرود."
+   },
+   {
+    "type": "mcq",
+    "q": "Who was Michael Furey?",
+    "options": [
+     "A boy from Gretta's village who loved her and died",
+     "A singer at the dance",
+     "Gabriel's old school friend"
+    ],
+    "answer": 0,
+    "why": "مايكل فيوري كان ولد من بلد جريتا حبها ومات."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Gretta do on the stairs as they were leaving?",
+    "options": [
+     "She stood still and listened to a distant song",
+     "She argued with Miss Ivors",
+     "She called for a cab alone"
+    ],
+    "answer": 0,
+    "why": "وقفت على السلالم وسمعت أغنية بعيدة واتجمّدت."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “brittle” (his confidence turned brittle) most nearly means:",
+    "options": [
+     "warm and steady",
+     "easily broken and fragile",
+     "loud and aggressive"
+    ],
+    "answer": 1,
+    "why": "brittle = هش وسهل ينكسر، يعني ثقته بقت ضعيفة."
+   },
+   {
+    "type": "fill",
+    "q": "He answered with an elaborate courtesy, but his ___ stayed with him like a stone inside a shoe.",
+    "options": [
+     "irritation",
+     "gratitude",
+     "boredom"
+    ],
+    "answer": 0,
+    "why": "irritation = ضيق، فضل جواه زي حجر في الجزمة."
+   }
   ]
  },
  "words": 29
@@ -7668,6 +8555,80 @@ var STORIES_C2_NEW = [
    {
     "t": "النفي المتأخر بـ not ... but",
     "b": "His remorse was not a sharp pain but a slow and total recognition — بناء not X but Y بيصحح توقع القارئ في نص الجملة، وده أقوى من نفي عادي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "She listened without mockery, and her subtle perception noticed something about him that he had never once noticed in himself.",
+    "words": [
+     "She",
+     "listened",
+     "without",
+     "mockery,",
+     "and",
+     "her",
+     "subtle",
+     "perception",
+     "noticed",
+     "something",
+     "about",
+     "him",
+     "that",
+     "he",
+     "had",
+     "never",
+     "once",
+     "noticed",
+     "in",
+     "himself."
+    ],
+    "why": "الجملة فيها مفعولين، وآخرها اللي هو ما لاحظهوش في نفسه."
+   },
+   {
+    "type": "mcq",
+    "q": "What did May finally tell Marcher about the beast?",
+    "options": [
+     "That the beast would come in the spring",
+     "That the beast lived in the garden in Italy",
+     "That the beast had already come and he had failed to recognise it"
+    ],
+    "answer": 2,
+    "why": "قالت له إن الوحش جه خلاص وهو ما عرفهوش."
+   },
+   {
+    "type": "mcq",
+    "q": "What was the beast, in the end?",
+    "options": [
+     "May's long illness",
+     "His own blindness",
+     "A real animal that lived in the jungle"
+    ],
+    "answer": 1,
+    "why": "الوحش كان عماه هو، إنه ما شافش اللي قدامه."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “indecent” (an abandon that seemed almost indecent) most nearly means:",
+    "options": [
+     "improper and shocking to other people",
+     "ordinary and dull",
+     "polite and restrained"
+    ],
+    "answer": 0,
+    "why": "indecent = مش لائق، حاجة تخض الناس."
+   },
+   {
+    "type": "fill",
+    "q": "May aged beside him with a ___ that never asked for pity, and her patience had a quiet and relentless quality.",
+    "options": [
+     "wealth",
+     "dignity",
+     "anger"
+    ],
+    "answer": 1,
+    "why": "dignity = كرامة، وكبرت جنبه من غير ما تطلب شفقة."
    }
   ]
  },
@@ -8239,6 +9200,84 @@ var STORIES_C2_NEW = [
     "t": "المبني للمجهول لإخفاء الفاعل في النهاية",
     "b": "The story does not tell us what happened to her — استخدام النفي مع الفاعل الظاهر (the story) بدل المجهول بيحمّل الحكاية نفسها مسؤولية السكوت، وده أسلوب أدبي في الحكم على المصدر."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He paid fifty dollars for the bottle with the careless confidence of a man who did not yet believe in any consequences at all.",
+    "words": [
+     "He",
+     "paid",
+     "fifty",
+     "dollars",
+     "for",
+     "the",
+     "bottle",
+     "with",
+     "the",
+     "careless",
+     "confidence",
+     "of",
+     "a",
+     "man",
+     "who",
+     "did",
+     "not",
+     "yet",
+     "believe",
+     "in",
+     "any",
+     "consequences",
+     "at",
+     "all."
+    ],
+    "why": "الترتيب: الفاعل + دفع + الفلوس + الوصف اللي بيوضّح شخصيته."
+   },
+   {
+    "type": "mcq",
+    "q": "What was the condition of owning the bottle?",
+    "options": [
+     "The owner had to make one wish every year",
+     "The owner had to give it away for free",
+     "The owner had to sell it again at a loss before he died"
+    ],
+    "answer": 2,
+    "why": "شرط القزازة إن صاحبها يبيعها بخسارة قبل ما يموت."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Kokua buy the bottle back in Tahiti?",
+    "options": [
+     "She wanted to make a wish for a child",
+     "She wanted to save Keawe from the curse even at the cost of her own soul",
+     "She wanted to sell it to the boatswain"
+    ],
+    "answer": 1,
+    "why": "اشترتها تاني عشان تخلّص كيواوي من اللعنة، وخسرت نفسها."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “resolute” (a resolute fury) most nearly means:",
+    "options": [
+     "a brief moment of doubt",
+     "firm and determined anger",
+     "a quiet sadness"
+    ],
+    "answer": 1,
+    "why": "resolute = ثابت وعنده عزم، مش متردد."
+   },
+   {
+    "type": "fill",
+    "q": "He could not marry her while he owned the bottle, because the ___ would pass to any woman who shared his life.",
+    "options": [
+     "curse",
+     "bottle",
+     "secret"
+    ],
+    "answer": 0,
+    "why": "curse = لعنة، واللعنة كانت هتنتقل لأي ست تعيش معاه."
+   }
   ]
  },
  "words": 30
@@ -8807,6 +9846,81 @@ var STORIES_C2_NEW = [
    {
     "t": "الجملة الاعتراضية التي تعلّق على الحكاية",
     "b": "Avarice, the story suggests, does not end in a castle — الفعل the story suggests بين شرطتين هو تعليق الراوي، وده بيحوّل الحكاية من سرد لحكم أخلاقي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He went home and told his wife, and her reaction was so immediate and so vehement that it surprised even her.",
+    "words": [
+     "He",
+     "went",
+     "home",
+     "and",
+     "told",
+     "his",
+     "wife,",
+     "and",
+     "her",
+     "reaction",
+     "was",
+     "so",
+     "immediate",
+     "and",
+     "so",
+     "vehement",
+     "that",
+     "it",
+     "surprised",
+     "even",
+     "her."
+    ],
+    "why": "الجملة فيها so + adjective + that، والرد فعل كان أسرع منها هي نفسها."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the fisherman do with the golden flounder?",
+    "options": [
+     "He sold it at the market",
+     "He released it at once and asked for nothing",
+     "He took it home for dinner"
+    ],
+    "answer": 1,
+    "why": "رجّع السمكة للمية على طول وما طلبش حاجة."
+   },
+   {
+    "type": "mcq",
+    "q": "What was the wife's last demand?",
+    "options": [
+     "To command the sun and the moon",
+     "To own a great stone castle",
+     "To be emperor"
+    ],
+    "answer": 0,
+    "why": "آخر طلب كان إنها تأمر الشمس والقمر."
+   },
+   {
+    "type": "mcq",
+    "q": "In the story, “insatiable” (an insatiable appetite) most nearly means:",
+    "options": [
+     "very small",
+     "easily pleased",
+     "impossible to satisfy"
+    ],
+    "answer": 2,
+    "why": "insatiable = ما بيشبعش أبدًا."
+   },
+   {
+    "type": "fill",
+    "q": "They lived in the castle among mirrors and carpets, and her ___ grew with every admiring bow she received from the staff.",
+    "options": [
+     "hunger",
+     "kindness",
+     "vanity"
+    ],
+    "answer": 2,
+    "why": "vanity = غرور، وكان بيزيد مع كل انحناءة من الخدم."
    }
   ]
  },

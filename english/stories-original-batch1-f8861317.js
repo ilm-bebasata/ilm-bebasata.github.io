@@ -166,6 +166,47 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "and / but لربط الجمل",
     "b": "and بتضيف معلومة، وbut بتقابل بين حاجتين: “The cat was wet and cold and hungry”، و“He called Simsim, but no cat came”. الجملتين ورا بعض بفاعل وفعل، والرابط بينهم بس."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Adam looked under the bed and behind the door.",
+    "words": [
+     "Adam",
+     "looked",
+     "under",
+     "the",
+     "bed",
+     "and",
+     "behind",
+     "the",
+     "door."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان + and + مكان تاني."
+   },
+   {
+    "type": "mcq",
+    "q": "Where does Adam find Simsim?",
+    "options": [
+     "Under the bed",
+     "On the warm chair",
+     "Under a big box near the door"
+    ],
+    "answer": 2,
+    "why": "لقى القطة تحت كرتونة كبيرة جنب الباب."
+   },
+   {
+    "type": "fill",
+    "q": "The cat was wet and cold and ___.",
+    "options": [
+     "hungry",
+     "happy",
+     "tall"
+    ],
+    "answer": 0,
+    "why": "hungry = جعان، القطة كانت مبلولة وساقعة وجعانة."
+   }
   ]
  },
  "words": 142
@@ -323,6 +364,47 @@ var STORIES_ORIGINAL_BATCH1=[
    {
     "t": "so (عشان كده)",
     "b": "لما الحاجة التانية نتيجة للأولى: “He works at night, so he sleeps in the day”. so بتربط جملتين، وبعدها الجملة كاملة بفاعل وفعل."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He had two big bags and a small chair.",
+    "words": [
+     "He",
+     "had",
+     "two",
+     "big",
+     "bags",
+     "and",
+     "a",
+     "small",
+     "chair."
+    ],
+    "why": "الترتيب: الفاعل + had + الحاجات اللي معاه."
+   },
+   {
+    "type": "mcq",
+    "q": "Why does Karim sleep in the day?",
+    "options": [
+     "He works at night",
+     "He is ill",
+     "He is on holiday"
+    ],
+    "answer": 0,
+    "why": "بيشتغل بالليل، فبينام بالنهار."
+   },
+   {
+    "type": "fill",
+    "q": "Now the flat next to mine feels ___.",
+    "options": [
+     "empty",
+     "different",
+     "dirty"
+    ],
+    "answer": 1,
+    "why": "different = مختلف، الشقة اللي جنبه بقت حاجة تانية بعد ما بقوا أصحاب."
    }
   ]
  },
@@ -498,6 +580,44 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "will للقرار في اللحظة",
     "b": "لما تقرر حاجة وقت الكلام: “I will take one kilo”. مش تخطيط من قبل، ده قرار لحظي، وبنستخدم will + الفعل المجرد."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The tomatoes are very good today.",
+    "words": [
+     "The",
+     "tomatoes",
+     "are",
+     "very",
+     "good",
+     "today."
+    ],
+    "why": "الترتيب: الفاعل + are + وصف + الوقت."
+   },
+   {
+    "type": "mcq",
+    "q": "How much are the oranges today?",
+    "options": [
+     "Eight pounds for one kilo",
+     "Ten pounds for one kilo",
+     "Six pounds for one kilo"
+    ],
+    "answer": 1,
+    "why": "البرتقان النهاردة بعشرة جنيه الكيلو."
+   },
+   {
+    "type": "fill",
+    "q": "They are from my ___.",
+    "options": [
+     "farm",
+     "shop",
+     "city"
+    ],
+    "answer": 0,
+    "why": "farm = مزرعة، الطماطم من مزرعته."
+   }
   ]
  },
  "words": 135
@@ -664,6 +784,46 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "could not + الفعل",
     "b": "“I woke up at five and could not eat” — مقدرتش آكل. could هي ماضي can، والفعل بعدها بيفضل مجرد من غير to."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "I started a new job on Sunday morning.",
+    "words": [
+     "I",
+     "started",
+     "a",
+     "new",
+     "job",
+     "on",
+     "Sunday",
+     "morning."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول + الوقت."
+   },
+   {
+    "type": "mcq",
+    "q": "What was his first job at the office?",
+    "options": [
+     "To drive his brother to work",
+     "To write five emails",
+     "To read ten names"
+    ],
+    "answer": 1,
+    "why": "أول شغل كان يكتب خمس إيميلات."
+   },
+   {
+    "type": "fill",
+    "q": "I read every email three ___.",
+    "options": [
+     "days",
+     "times",
+     "cars"
+    ],
+    "answer": 1,
+    "why": "times = مرات، قرا كل إيميل تلات مرات."
+   }
   ]
  },
  "words": 130
@@ -825,6 +985,62 @@ var STORIES_ORIGINAL_BATCH1=[
    {
     "t": "الماضي البسيط + كلمات الربط (and / but)",
     "b": "“The train was not there, and the platform was almost empty”. الأفعال كلها ماضي (ran, sat, wrote, arrived)، والروابط بتنظم الحكاية من غير ما تغيّر الزمن."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "I ran to the station with my bag open and my shoes untied.",
+    "words": [
+     "I",
+     "ran",
+     "to",
+     "the",
+     "station",
+     "with",
+     "my",
+     "bag",
+     "open",
+     "and",
+     "my",
+     "shoes",
+     "untied."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان + وصف الحال."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did the writer wake up late?",
+    "options": [
+     "The bus to the station was late",
+     "He forgot to set his alarm clock",
+     "His phone was dead all night"
+    ],
+    "answer": 2,
+    "why": "تليفونه كان مبطّن طول الليل، فما صحّاهوش."
+   },
+   {
+    "type": "mcq",
+    "q": "What did he do while he waited for the slow train?",
+    "options": [
+     "He called his office and said sorry",
+     "He cleaned the platform with the old man",
+     "He drank coffee and wrote three ideas in his notebook"
+    ],
+    "answer": 2,
+    "why": "قعد على بنش وكتب تلات أفكار في النوتبوك."
+   },
+   {
+    "type": "fill",
+    "q": "Nobody was ___, because the meeting started late too.",
+    "options": [
+     "busy",
+     "ready",
+     "angry"
+    ],
+    "answer": 2,
+    "why": "angry = زعلان، ومحدش زعل لأنه الاجتماع نفسه اتأخر."
    }
   ]
  },
@@ -988,6 +1204,60 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "المقارنة: more / less / than",
     "b": "“He works more hours than before” و“he earns less money”. more وless بيقارنوا الكمية، وthan بتجيب الطرف التاني للمقارنة."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Every evening, he walked past a small restaurant near his house.",
+    "words": [
+     "Every",
+     "evening,",
+     "he",
+     "walked",
+     "past",
+     "a",
+     "small",
+     "restaurant",
+     "near",
+     "his",
+     "house."
+    ],
+    "why": "الترتيب: الوقت + الفاعل + الفعل + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Hassan leave his job?",
+    "options": [
+     "The restaurant owner asked him to work there",
+     "He wanted to cook, not to sit in an office all day",
+     "The company gave him less money"
+    ],
+    "answer": 1,
+    "why": "كان عايز يطبخ مش يقعد في مكتب طول اليوم."
+   },
+   {
+    "type": "mcq",
+    "q": "How is Hassan's life now?",
+    "options": [
+     "He works more hours and earns less money, but he is happy",
+     "He works less and earns more money",
+     "He works at the same company and cooks at night"
+    ],
+    "answer": 0,
+    "why": "بيشتغل ساعات أكتر وبياخد فلوس أقل، بس مبسوط."
+   },
+   {
+    "type": "fill",
+    "q": "He ___ money for a year and left his job in June.",
+    "options": [
+     "spent",
+     "lost",
+     "saved"
+    ],
+    "answer": 2,
+    "why": "saved = حَوّش، حَوّش فلوس سنة وبعدها ساب الشغل."
+   }
   ]
  },
  "words": 185
@@ -1149,6 +1419,64 @@ var STORIES_ORIGINAL_BATCH1=[
    {
     "t": "شكل الجواب (letter form)",
     "b": "الجواب بيبدأ بمنادى: “Dear Karim”، وبيخلص باسم الكاتب: “Your brother, Youssef”. وبعد Dear بييجي اسم أو Mr./Mrs. + الاسم، وبعدها فاصلة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The envelope was yellow and open, and the date on it was six years old.",
+    "words": [
+     "The",
+     "envelope",
+     "was",
+     "yellow",
+     "and",
+     "open,",
+     "and",
+     "the",
+     "date",
+     "on",
+     "it",
+     "was",
+     "six",
+     "years",
+     "old."
+    ],
+    "why": "الترتيب: الفاعل + was + وصف، وبعده and + جملة تانية."
+   },
+   {
+    "type": "mcq",
+    "q": "Who wrote the letter?",
+    "options": [
+     "His brother Youssef",
+     "A young teacher named Mariam",
+     "The old teacher, Mr. Adel"
+    ],
+    "answer": 2,
+    "why": "الجواب كان من المدرس القديم مستر عادل."
+   },
+   {
+    "type": "mcq",
+    "q": "What did he get instead of the certificate?",
+    "options": [
+     "He found his old story in the office",
+     "He remembered that someone believed in his writing",
+     "He got a new job at the school"
+    ],
+    "answer": 1,
+    "why": "ما خدش الشهادة، بس افتكر إن في حد كان واثق في كتابته."
+   },
+   {
+    "type": "fill",
+    "q": "A young teacher named Mariam listened to my story and looked at the letter ___.",
+    "options": [
+     "again",
+     "twice",
+     "slowly"
+    ],
+    "answer": 1,
+    "why": "twice = مرتين، بصّت على الجواب مرتين."
    }
   ]
  },
@@ -1312,6 +1640,60 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "before + جملة",
     "b": "“before my train” (اسم)، و“before the train comes” (جملة). before بتربط حدثين وبتحدد أنهي واحد الأول."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "They laughed, and the train left the station ten minutes late.",
+    "words": [
+     "They",
+     "laughed,",
+     "and",
+     "the",
+     "train",
+     "left",
+     "the",
+     "station",
+     "ten",
+     "minutes",
+     "late."
+    ],
+    "why": "الترتيب: الفاعل + الفعل، وبعده and + جملة تانية."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Youssef leave the city?",
+    "options": [
+     "He wanted to study in another city",
+     "He was angry with Tarek",
+     "His father got a job in the south"
+    ],
+    "answer": 2,
+    "why": "أبوه لاقى شغل في الجنوب، فانتقلوا في أسبوع."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Youssef think about Tarek?",
+    "options": [
+     "He thought Tarek was angry with him",
+     "He thought Tarek was still at school",
+     "He thought Tarek moved to the south"
+    ],
+    "answer": 0,
+    "why": "كان فاكر إن طارق زعلان منه، عشان الجوابات رجعت."
+   },
+   {
+    "type": "fill",
+    "q": "I wrote to you twice, but the letters came ___.",
+    "options": [
+     "back",
+     "out",
+     "away"
+    ],
+    "answer": 0,
+    "why": "came back = رجعت، يعني الجوابات ما وصلتش."
+   }
   ]
  },
  "words": 155
@@ -1474,6 +1856,60 @@ var STORIES_ORIGINAL_BATCH1=[
     "t": "if + المضارع في الكلام المنقول",
     "b": "“if you do not know the answer, start with what you do know”. بعد if بنستخدم المضارع البسيط، والجزء التاني بيبقى أمر أو will، ومبنستخدمش will بعد if."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The first question was about a chapter I had skipped completely.",
+    "words": [
+     "The",
+     "first",
+     "question",
+     "was",
+     "about",
+     "a",
+     "chapter",
+     "I",
+     "had",
+     "skipped",
+     "completely."
+    ],
+    "why": "الترتيب: الفاعل + was about + الاسم + الجملة الوصفية."
+   },
+   {
+    "type": "mcq",
+    "q": "How much time did he waste before the exam?",
+    "options": [
+     "Two of the three months",
+     "One month",
+     "Three months"
+    ],
+    "answer": 0,
+    "why": "كان عنده تلات شهور وضيّع منهم شهرين."
+   },
+   {
+    "type": "mcq",
+    "q": "What did he do with the first question?",
+    "options": [
+     "He asked the teacher for help",
+     "He left it and answered the other nine carefully",
+     "He answered it first"
+    ],
+    "answer": 1,
+    "why": "ساب السؤال الأول وجاوب التسعة الباقيين بهدوء."
+   },
+   {
+    "type": "fill",
+    "q": "On the morning of the exam, I woke up before the ___ and could not eat anything.",
+    "options": [
+     "phone",
+     "alarm",
+     "bell"
+    ],
+    "answer": 1,
+    "why": "alarm = المنبه، صحى قبل المنبه وما قدرش ياكل."
+   }
   ]
  },
  "words": 227
@@ -1631,6 +2067,62 @@ var STORIES_ORIGINAL_BATCH1=[
    {
     "t": "الماضي التام مع before / when",
     "b": "“nobody could open his old desk, because the key was lost” و“written in a hand I had never seen”. الماضي التام (had + التصريف التالت) بيوضح الحدث الأقدم، والماضي البسيط اللي بعده."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "I opened it in front of everyone and found an old key inside.",
+    "words": [
+     "I",
+     "opened",
+     "it",
+     "in",
+     "front",
+     "of",
+     "everyone",
+     "and",
+     "found",
+     "an",
+     "old",
+     "key",
+     "inside."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان + and + فعل تاني."
+   },
+   {
+    "type": "mcq",
+    "q": "What was inside the wooden box?",
+    "options": [
+     "A small photo",
+     "An old key",
+     "A letter from his grandfather"
+    ],
+    "answer": 1,
+    "why": "جوه الصندوق كان في مفتاح قديم."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the key open?",
+    "options": [
+     "The door of the shop",
+     "A small room above the shop",
+     "His grandfather's old desk"
+    ],
+    "answer": 2,
+    "why": "المفتاح بيفتح مكتب جده القديم اللي فوق المحل."
+   },
+   {
+    "type": "fill",
+    "q": "Inside there were ___ letters, written in a hand I had never seen.",
+    "options": [
+     "forty",
+     "four",
+     "fourteen"
+    ],
+    "answer": 0,
+    "why": "forty = أربعين، كان في أربعين جواب جوه المكتب."
    }
   ]
  },

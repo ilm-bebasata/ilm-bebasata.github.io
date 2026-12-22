@@ -605,13 +605,18 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "The man pays in cash.",
+     "answer": "The person pays in cash and takes the cover home.",
      "words": [
       "The",
-      "man",
+      "person",
       "pays",
       "in",
-      "cash."
+      "cash",
+      "and",
+      "takes",
+      "the",
+      "cover",
+      "home."
      ],
      "why": "الترتيب: الفاعل + الفعل + طريقة الدفع."
     },
@@ -977,13 +982,19 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "Adam designs a simple site.",
+     "answer": "Adam opens a program and adds the figures for the month.",
      "words": [
       "Adam",
-      "designs",
+      "opens",
       "a",
-      "simple",
-      "site."
+      "program",
+      "and",
+      "adds",
+      "the",
+      "figures",
+      "for",
+      "the",
+      "month."
      ],
      "why": "الترتيب: الفاعل + الفعل + a + الصفة + الاسم."
     },
@@ -1333,13 +1344,19 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "His body is cool again.",
+     "answer": "One morning, he cannot get up, and his body is hot.",
      "words": [
-      "His",
+      "One",
+      "morning,",
+      "he",
+      "cannot",
+      "get",
+      "up,",
+      "and",
+      "his",
       "body",
       "is",
-      "cool",
-      "again."
+      "hot."
      ],
      "why": "الترتيب: الفاعل + is + الصفة + again."
     },
@@ -1696,12 +1713,19 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "The captain goes forward.",
+     "answer": "The team plays a big event this week: the cup final.",
      "words": [
       "The",
-      "captain",
-      "goes",
-      "forward."
+      "team",
+      "plays",
+      "a",
+      "big",
+      "event",
+      "this",
+      "week:",
+      "the",
+      "cup",
+      "final."
      ],
      "why": "الترتيب: الفاعل + الفعل + الاتجاه."
     },
@@ -2065,13 +2089,19 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "The town will grow fast.",
+     "answer": "They say the road will bring more cars and more noise.",
      "words": [
-      "The",
-      "town",
+      "They",
+      "say",
+      "the",
+      "road",
       "will",
-      "grow",
-      "fast."
+      "bring",
+      "more",
+      "cars",
+      "and",
+      "more",
+      "noise."
      ],
      "why": "الترتيب: الفاعل + will + الفعل + الصفة."
     },
@@ -2432,14 +2462,18 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "He sends a letter every month.",
+     "answer": "The letter is short, but it is full of news.",
      "words": [
-      "He",
-      "sends",
-      "a",
+      "The",
       "letter",
-      "every",
-      "month."
+      "is",
+      "short,",
+      "but",
+      "it",
+      "is",
+      "full",
+      "of",
+      "news."
      ],
      "why": "الترتيب: الفاعل + الفعل + a + الاسم + every + month."
     },
@@ -2811,14 +2845,18 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "Adam reads about a new position.",
+     "answer": "Adam reads about a new position in a big company.",
      "words": [
       "Adam",
       "reads",
       "about",
       "a",
       "new",
-      "position."
+      "position",
+      "in",
+      "a",
+      "big",
+      "company."
      ],
      "why": "الترتيب: الفاعل + الفعل + about + a + الصفة + الاسم."
     },
@@ -3175,13 +3213,17 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "Adam finds an old book.",
+     "answer": "Adam finds an old book in a small bookshop.",
      "words": [
       "Adam",
       "finds",
       "an",
       "old",
-      "book."
+      "book",
+      "in",
+      "a",
+      "small",
+      "bookshop."
      ],
      "why": "الترتيب: الفاعل + الفعل + an + الصفة + الاسم."
     },
@@ -3542,12 +3584,20 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "He calls the shop.",
+     "answer": "Adam has an idea: a cake with the man's name on it.",
      "words": [
-      "He",
-      "calls",
+      "Adam",
+      "has",
+      "an",
+      "idea:",
+      "a",
+      "cake",
+      "with",
       "the",
-      "shop."
+      "man's",
+      "name",
+      "on",
+      "it."
      ],
      "why": "الترتيب: الفاعل + الفعل + المفعول."
     },
@@ -3915,14 +3965,18 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "They go on a boat trip.",
+     "answer": "Adam and two friends go on a boat trip today.",
      "words": [
-      "They",
+      "Adam",
+      "and",
+      "two",
+      "friends",
       "go",
       "on",
       "a",
       "boat",
-      "trip."
+      "trip",
+      "today."
      ],
      "why": "الترتيب: الفاعل + الفعل + on + a + boat trip."
     },
@@ -4294,14 +4348,17 @@ var STORIES_A1_CORE=[
     {
      "type": "order",
      "q": "Put the words in order.",
-     "answer": "The bus moves against the wind.",
+     "answer": "In winter, Adam travels north to see his parents.",
      "words": [
-      "The",
-      "bus",
-      "moves",
-      "against",
-      "the",
-      "wind."
+      "In",
+      "winter,",
+      "Adam",
+      "travels",
+      "north",
+      "to",
+      "see",
+      "his",
+      "parents."
      ],
      "why": "الترتيب: الفاعل + الفعل + against + the wind."
     },

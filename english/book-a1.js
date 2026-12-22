@@ -3422,6 +3422,68 @@ var BOOKS_A1=[
     "t": "in / on / under / near",
     "b": "in = جوه، on = على سطح، under = تحت، near = جنب أو قريب. من القصة: \"The wallet is still in his pocket.\" / \"He drops the lamp on the floor.\" / \"He hides the box under the bed again.\" / \"An old car stands near the door.\""
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Every morning, Youssef sells tissues at the station.",
+    "words": [
+     "Every",
+     "morning,",
+     "Youssef",
+     "sells",
+     "tissues",
+     "at",
+     "the",
+     "station."
+    ],
+    "why": "الترتيب: الوقت + الفاعل + الفعل + المفعول + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "How much is the blue bicycle?",
+    "options": [
+     "Forty pounds",
+     "Three hundred pounds",
+     "Nine hundred pounds"
+    ],
+    "answer": 2,
+    "why": "العجلة الزرقا تمنها تسعمية جنيه."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Youssef do with Adel's wallet?",
+    "options": [
+     "He sells it at the station",
+     "He gives it back to him",
+     "He keeps the money"
+    ],
+    "answer": 1,
+    "why": "رجّع الفلوس والمحفظة لصاحبها عادل."
+   },
+   {
+    "type": "mcq",
+    "q": "How much does Adel pay Youssef for the week?",
+    "options": [
+     "Nine hundred pounds",
+     "Forty pounds",
+     "A new bicycle"
+    ],
+    "answer": 1,
+    "why": "عادل كان بيديه أربعين جنيه في الأسبوع."
+   },
+   {
+    "type": "fill",
+    "q": "He parks the bicycle near his door and ___ it.",
+    "options": [
+     "sells",
+     "locks",
+     "washes"
+    ],
+    "answer": 1,
+    "why": "locks = بيقفلها، بيركن العجلة ويقفلها."
+   }
   ]
  }
 }

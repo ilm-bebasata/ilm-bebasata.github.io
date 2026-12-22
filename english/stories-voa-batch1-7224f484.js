@@ -191,6 +191,45 @@ var STORIES_VOA_BATCH1=[
     "t": "can + الفعل (القدرة)",
     "b": "بنستخدم can + فعل مجرد من غير to عشان نقول حد يقدر يعمل حاجة: “It can see if the grass is too short” و“SwagBot can drive by itself”. النفي can’t / cannot، ومفيش s بعد can مهما كان الفاعل."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The cows walk behind the red robot.",
+    "words": [
+     "The",
+     "cows",
+     "walk",
+     "behind",
+     "the",
+     "red",
+     "robot."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "What does SwagBot do with the cows?",
+    "options": [
+     "It washes them every day",
+     "It moves them to a better field",
+     "It gives them milk"
+    ],
+    "answer": 1,
+    "why": "بينقل البقر لحقل أحسن قبل ما الحشيش يخلص."
+   },
+   {
+    "type": "fill",
+    "q": "It is a small red robot with four ___.",
+    "options": [
+     "windows",
+     "wheels",
+     "wings"
+    ],
+    "answer": 1,
+    "why": "wheels = عجلات، الروبوت عنده أربع عجلات."
+   }
   ]
  },
  "words": 155
@@ -368,6 +407,46 @@ var STORIES_VOA_BATCH1=[
     "t": "المضارع البسيط للأحداث المتكررة",
     "b": "بنستخدم المضارع البسيط للحاجات اللي بتحصل كل سنة أو كل يوم: “Whales come to California in summer” و“It listens for whales”. الفعل بياخد s مع it، وبيرجع من غير s مع they."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Big ships sail near the coast of California.",
+    "words": [
+     "Big",
+     "ships",
+     "sail",
+     "near",
+     "the",
+     "coast",
+     "of",
+     "California."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Whale Safe do?",
+    "options": [
+     "It listens for whales and sends news to the ships",
+     "It moves the whales to a new place",
+     "It catches whales for science"
+    ],
+    "answer": 0,
+    "why": "بيسمع صوت الحيتان ويبلغ المراكب."
+   },
+   {
+    "type": "fill",
+    "q": "The message says: ___ down, whales are here.",
+    "options": [
+     "fast",
+     "slow",
+     "cold"
+    ],
+    "answer": 1,
+    "why": "slow = بطيء، الرسالة بتقول للمركب يهدّي السرعة."
+   }
   ]
  },
  "words": 127
@@ -537,6 +616,44 @@ var STORIES_VOA_BATCH1=[
     "t": "الماضي البسيط (landed / said / went)",
     "b": "بنحكي بيه عن حاجة خلصت: “The spacecraft landed on March second” و“The engineer said”. لاحظ إن الأفعال المنتظمة بتاخد ed (land → landed)، والشاذة بتتغير لوحدها (go → went)."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The spacecraft landed on March second.",
+    "words": [
+     "The",
+     "spacecraft",
+     "landed",
+     "on",
+     "March",
+     "second."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + التاريخ."
+   },
+   {
+    "type": "mcq",
+    "q": "Who built Blue Ghost?",
+    "options": [
+     "NASA",
+     "A school in Texas",
+     "A company called Firefly"
+    ],
+    "answer": 2,
+    "why": "شركة اسمها Firefly هي اللي بنته."
+   },
+   {
+    "type": "fill",
+    "q": "The spacecraft will study the ___ and rock.",
+    "options": [
+     "water",
+     "trees",
+     "dust"
+    ],
+    "answer": 2,
+    "why": "dust = تراب، هيدرس التراب والصخر على القمر."
+   }
   ]
  },
  "words": 120
@@ -693,6 +810,47 @@ var STORIES_VOA_BATCH1=[
    {
     "t": "could not + الفعل (القدرة في الماضي)",
     "b": "عشان نقول إن حد ما قدرش يعمل حاجة في الماضي: “Argentina could not score again”. can بتبقى could في الماضي، والفعل بعدها بيفضل مجرد من غير to."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "In the second half, Saudi Arabia scored two goals.",
+    "words": [
+     "In",
+     "the",
+     "second",
+     "half,",
+     "Saudi",
+     "Arabia",
+     "scored",
+     "two",
+     "goals."
+    ],
+    "why": "الترتيب: الوقت + الفاعل + الفعل + المفعول."
+   },
+   {
+    "type": "mcq",
+    "q": "What was the result of the game?",
+    "options": [
+     "Argentina won two to one",
+     "The game ended with no goals",
+     "Saudi Arabia won two to one"
+    ],
+    "answer": 2,
+    "why": "الماتش خلص 2-1 للسعودية."
+   },
+   {
+    "type": "fill",
+    "q": "Messi scored a ___ for his team.",
+    "options": [
+     "book",
+     "bus",
+     "goal"
+    ],
+    "answer": 2,
+    "why": "goal = هدف، ميسي سجل هدف لفريقه."
    }
   ]
  },
@@ -887,6 +1045,60 @@ var STORIES_VOA_BATCH1=[
     "t": "الماضي البسيط للأفعال الشاذة (catch / take / come)",
     "b": "أفعال كتير مش بتاخد ed: catch → caught، take → took، come → came، find → found. كلهم ظاهرين في القصة: “Jim Smiley caught a frog” و“The stranger took the money”."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He trained the frog for three months in his small garden.",
+    "words": [
+     "He",
+     "trained",
+     "the",
+     "frog",
+     "for",
+     "three",
+     "months",
+     "in",
+     "his",
+     "small",
+     "garden."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول + المدة + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the stranger do while Jim Smiley was away?",
+    "options": [
+     "He put heavy pieces of metal inside the frog",
+     "He took the frog and ran away",
+     "He caught a bigger frog for himself"
+    ],
+    "answer": 0,
+    "why": "الغريب حط قطع معدن تقيلة جوه الضفدع."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Simon Wheeler tell a story about Jim Smiley?",
+    "options": [
+     "He wanted to sell the frog",
+     "He was the stranger in the story",
+     "He did not answer the question about Leonidas W. Smiley"
+    ],
+    "answer": 2,
+    "why": "ما جاوبش على السؤال، وحكى حكاية تانية عن جيم سمايلي."
+   },
+   {
+    "type": "fill",
+    "q": "The frog could jump ___ than any other frog in the camp.",
+    "options": [
+     "higher",
+     "longer",
+     "faster"
+    ],
+    "answer": 0,
+    "why": "higher = أعلى، كان بينط أعلى من أي ضفدع تاني."
+   }
   ]
  },
  "words": 281
@@ -1060,6 +1272,62 @@ var STORIES_VOA_BATCH1=[
     "t": "how much / how many",
     "b": "how much للسؤال عن كمية غير معدودة (أكل، ميه، وقت)، وhow many للعدد: “how much food such a big animal needs”. الأكل هنا غير معدود، عشان كده استخدمنا much مش many."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A group of scientists decided to study this question a few years ago.",
+    "words": [
+     "A",
+     "group",
+     "of",
+     "scientists",
+     "decided",
+     "to",
+     "study",
+     "this",
+     "question",
+     "a",
+     "few",
+     "years",
+     "ago."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول + الوقت."
+   },
+   {
+    "type": "mcq",
+    "q": "How much krill does a blue whale eat a day?",
+    "options": [
+     "About 45 tons",
+     "About 14.5 tons",
+     "About 4.5 tons"
+    ],
+    "answer": 1,
+    "why": "الحوت الأزرق بياكل حوالي 14.5 طن كريل في اليوم."
+   },
+   {
+    "type": "mcq",
+    "q": "Why are whales important for the ocean?",
+    "options": [
+     "They eat the plants that make the water dirty",
+     "Their waste feeds tiny plants that take carbon from the air",
+     "They carry small animals across the ocean"
+    ],
+    "answer": 1,
+    "why": "زبالة الحيتان بتغذي نباتات صغيرة بتاخد الكربون وتنضف المية."
+   },
+   {
+    "type": "fill",
+    "q": "Krill are very small animals that look like ___ shrimp.",
+    "options": [
+     "fast",
+     "tiny",
+     "heavy"
+    ],
+    "answer": 1,
+    "why": "tiny = صغير جدًا، زي الجمبري الصغير."
+   }
   ]
  },
  "words": 203
@@ -1225,6 +1493,60 @@ var STORIES_VOA_BATCH1=[
     "t": "before + الماضي البسيط للمقارنة بالحاضر",
     "b": "عشان نقارن بين دلوقتي وزمان: “Before the robot, farmers walked the fields”. الجزء الأول بيفضل مضارع (uses)، والجزء اللي عن الماضي بياخد الماضي البسيط (walked، looked)."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Every spring, the robot walks slowly between the rows of flowers.",
+    "words": [
+     "Every",
+     "spring,",
+     "the",
+     "robot",
+     "walks",
+     "slowly",
+     "between",
+     "the",
+     "rows",
+     "of",
+     "flowers."
+    ],
+    "why": "الترتيب: الوقت + الفاعل + الفعل + الحال + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "What does Theo do in the tulip fields?",
+    "options": [
+     "He finds the sick tulips and takes them out",
+     "He plants new tulips every spring",
+     "He gives water to all the flowers"
+    ],
+    "answer": 0,
+    "why": "بيبص على كل زهرة ويطلع المريضة بره الحقل."
+   },
+   {
+    "type": "mcq",
+    "q": "How much does the robot cost?",
+    "options": [
+     "About 20,000 dollars",
+     "About 45,000 dollars",
+     "About 200,000 dollars"
+    ],
+    "answer": 2,
+    "why": "الروبوت غالي جدًا، تمنه حوالي 200 ألف دولار."
+   },
+   {
+    "type": "fill",
+    "q": "Allan says the robot saves him time and ___.",
+    "options": [
+     "water",
+     "money",
+     "flowers"
+    ],
+    "answer": 1,
+    "why": "saves = بيوفّر، يعني بيوفّر له الوقت والفلوس."
+   }
   ]
  },
  "words": 163
@@ -1389,6 +1711,59 @@ var STORIES_VOA_BATCH1=[
    {
     "t": "الماضي البسيط في تقرير عن دراسة",
     "b": "بنحكي عن دراسة خلصت بالماضي: “Researchers found about 300 older people” و“the memory tests showed”. الأفعال الشاذة: find → found، get → got، show → showed."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Half of them did aerobic exercise several times a week.",
+    "words": [
+     "Half",
+     "of",
+     "them",
+     "did",
+     "aerobic",
+     "exercise",
+     "several",
+     "times",
+     "a",
+     "week."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + نوع الرياضة + عدد المرات."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the other half of the people do?",
+    "options": [
+     "Nothing at all",
+     "Aerobic exercise every day",
+     "Stretching and balance movements"
+    ],
+    "answer": 2,
+    "why": "النص التاني عمل تمارين إطالة وتوازن."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the memory tests show after one year?",
+    "options": [
+     "Only the aerobic group got better",
+     "Both groups got much worse",
+     "Neither group got worse, and some people got a little better"
+    ],
+    "answer": 2,
+    "why": "ولا مجموعة ساءت، وفي ناس اتحسنت شوية."
+   },
+   {
+    "type": "fill",
+    "q": "You do not need to run a ___ to keep your memory.",
+    "options": [
+     "race",
+     "gym",
+     "marathon"
+    ],
+    "answer": 2,
+    "why": "marathon = ماراثون، يعني مش لازم تجري مسافة طويلة."
    }
   ]
  },
@@ -1575,6 +1950,61 @@ var STORIES_VOA_BATCH1=[
     "t": "المقارنة بـ than",
     "b": "“the cold of the north was much stronger than the man”. الصفة القصيرة بتاخد er + than، والطويلة بتاخد more + than."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He wore heavy clothes and fur boots, but he still felt cold.",
+    "words": [
+     "He",
+     "wore",
+     "heavy",
+     "clothes",
+     "and",
+     "fur",
+     "boots,",
+     "but",
+     "he",
+     "still",
+     "felt",
+     "cold."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + اللبس، وبعدها but + النتيجة."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did the dog not like the weather?",
+    "options": [
+     "It knew the cold was dangerous",
+     "It was hungry and tired",
+     "It wanted to stay at the camp"
+    ],
+    "answer": 0,
+    "why": "الكلب كان حاسس إن البرد خطر، والراجل ما سمعش كلامه."
+   },
+   {
+    "type": "mcq",
+    "q": "What put out the fire?",
+    "options": [
+     "The wind from the frozen stream",
+     "Snow from a tree above him fell down",
+     "His gloves fell into the fire"
+    ],
+    "answer": 1,
+    "why": "تلج من شجرة فوقه وقع وطفي النار."
+   },
+   {
+    "type": "fill",
+    "q": "He ___ to reach his friends at the camp by six o'clock that evening.",
+    "options": [
+     "expected",
+     "refused",
+     "forgot"
+    ],
+    "answer": 0,
+    "why": "expected = كان متوقع، كان متوقع يوصل لأصحابه الساعة ستة."
+   }
   ]
  },
  "words": 272
@@ -1747,6 +2177,65 @@ var STORIES_VOA_BATCH1=[
    {
     "t": "الماضي البسيط للأفعال الشاذة في السرد",
     "b": "القصة بتحكي أحداث خلصت: break → broke، throw → threw، hear → heard، make → made. لاحظ “Two men threw him out of the door” — الشكل الشاذ هو اللي بيعمل الحكاية، مش ed."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He walked to a shop with a bright window and broke the glass with a stone.",
+    "words": [
+     "He",
+     "walked",
+     "to",
+     "a",
+     "shop",
+     "with",
+     "a",
+     "bright",
+     "window",
+     "and",
+     "broke",
+     "the",
+     "glass",
+     "with",
+     "a",
+     "stone."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المكان + and + فعل تاني."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Soapy want to go to prison?",
+    "options": [
+     "He wanted to meet his friends there",
+     "He wanted a bed every night and food every day in the winter",
+     "The judge had ordered him to go"
+    ],
+    "answer": 1,
+    "why": "كان عايز سرير و أكل في برد الشتا."
+   },
+   {
+    "type": "mcq",
+    "q": "What happened after Soapy ate dinner without money?",
+    "options": [
+     "The waiter called a cop",
+     "Two men threw him out into the cold street",
+     "The restaurant manager gave him a job"
+    ],
+    "answer": 1,
+    "why": "الويتر ما ناداش بوليس، راجلين رمّوه في الشارع."
+   },
+   {
+    "type": "fill",
+    "q": "The music was beautiful, and it made him ___ his young life.",
+    "options": [
+     "change",
+     "remember",
+     "forget"
+    ],
+    "answer": 1,
+    "why": "remember = يفتكر، الموسيقى خلّته يفتكر شبابه."
    }
   ]
  },
@@ -1921,6 +2410,63 @@ var STORIES_VOA_BATCH1=[
     "t": "could not + الفعل",
     "b": "“I could not arrest my old friend myself”. could هو ماضي can، وبييجي بعدها الفعل مجرد، وبنستخدمها لما نتكلم عن قدرة أو إمكانية في الماضي."
    }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Twenty minutes later, a tall man in a long coat came up the street.",
+    "words": [
+     "Twenty",
+     "minutes",
+     "later,",
+     "a",
+     "tall",
+     "man",
+     "in",
+     "a",
+     "long",
+     "coat",
+     "came",
+     "up",
+     "the",
+     "street."
+    ],
+    "why": "الترتيب: الوقت + الفاعل + وصفه + الفعل + المكان."
+   },
+   {
+    "type": "mcq",
+    "q": "What did Bob and Jimmy agree twenty years ago?",
+    "options": [
+     "To write to each other every year",
+     "To open a restaurant together",
+     "To meet at the same place at the same time"
+    ],
+    "answer": 2,
+    "why": "اتفقوا يتقابلوا في نفس المكان بعد عشرين سنة."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did the tall man arrest Bob?",
+    "options": [
+     "Bob had broken the shop door",
+     "Bob was a man wanted in Chicago",
+     "Bob had stolen the restaurant's money"
+    ],
+    "answer": 1,
+    "why": "جيمي شاف وشه في النور وعرفه إنه مطلوب في شيكاغو."
+   },
+   {
+    "type": "fill",
+    "q": "The cop walked along the street at about ten o'clock on a ___ night.",
+    "options": [
+     "hot",
+     "cold",
+     "short"
+    ],
+    "answer": 1,
+    "why": "cold = بارد، كانت ليلة باردة الساعة عشرة."
+   }
   ]
  },
  "words": 244
@@ -2085,6 +2631,63 @@ var STORIES_VOA_BATCH1=[
    {
     "t": "because / so (السبب والنتيجة)",
     "b": "because بتشرح السبب، وso بتشرح النتيجة: “Bill could not sleep, because the boy never stopped talking”، و“So we decided to take the only child”. الاتنين بيربطوا جملتين، واللي بعدهم جملة كاملة بفاعل وفعل."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "We took him to a cave in the mountain and hid the horse outside.",
+    "words": [
+     "We",
+     "took",
+     "him",
+     "to",
+     "a",
+     "cave",
+     "in",
+     "the",
+     "mountain",
+     "and",
+     "hid",
+     "the",
+     "horse",
+     "outside."
+    ],
+    "why": "الترتيب: الفاعل + الفعل + المفعول + المكان + and + فعل تاني."
+   },
+   {
+    "type": "mcq",
+    "q": "Why did Bill and his friend take the boy?",
+    "options": [
+     "They wanted a son",
+     "The father asked them to take him",
+     "They needed two thousand dollars for a land deal"
+    ],
+    "answer": 2,
+    "why": "كانوا محتاجين ألفين دولار لصفقة أرض."
+   },
+   {
+    "type": "mcq",
+    "q": "What did the father's answer say?",
+    "options": [
+     "He had called the police",
+     "He would pay two thousand dollars at once",
+     "He would take the boy back only if they paid him 250 dollars"
+    ],
+    "answer": 2,
+    "why": "الأب طلب منهم هما اللي يدفعوا 250 دولار عشان ياخد الولد."
+   },
+   {
+    "type": "fill",
+    "q": "By the second day, Bill could not ___, because the boy never stopped talking.",
+    "options": [
+     "sleep",
+     "eat",
+     "run"
+    ],
+    "answer": 0,
+    "why": "sleep = ينام، بيل ما قدرش ينام من كتر كلام الولد."
    }
   ]
  },
