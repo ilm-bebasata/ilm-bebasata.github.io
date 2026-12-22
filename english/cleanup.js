@@ -538,3 +538,50 @@
   document.addEventListener('DOMContentLoaded',fixAzkar);
   setInterval(fixAzkar,900);
 }catch(e){} })();
+
+
+/* v89: grammar bidi isolation, header label shortening, azkar pill on words screen */
+(function(){ try{
+  var css=document.createElement('style');
+  css.textContent=[
+    '.gb bdi,.gt bdi{unicode-bidi:isolate}',
+    '@media (max-width:430px){ .ptop .pchip{white-space:nowrap!important} }',
+    'html.hk-nowords #hkazHome{display:none!important}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  function fixText(el){
+    var t=el.textContent||'';
+    if(!/[A-Za-z]/.test(t)) return;
+    if(el.getAttribute('data-hkbdi')===t) return;
+    el.setAttribute('data-hkbdi',t);
+    var s=t.replace(/"([^"]*)"/g,'«$1»');
+    var out='',re=/[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*/g,m,last=0;
+    while((m=re.exec(s))){
+      if(m.index>last) out+=s.slice(last,m.index);
+      out+='<bdi dir="ltr">'+m[0].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</bdi>';
+      last=m.index+m[0].length;
+    }
+    out+=s.slice(last);
+    el.innerHTML=out;
+  }
+
+  function fixAll(){
+    var gs=document.querySelectorAll('.gram .gb,.gram .gt');
+    for(var i=0;i<gs.length;i++){ try{ fixText(gs[i]); }catch(e){} }
+    var nodes=document.querySelectorAll('.ptop .pchip,.ptop span,.ptop b');
+    for(var j=0;j<nodes.length;j++){
+      var n=nodes[j];
+      for(var k=0;k<n.childNodes.length;k++){
+        var c=n.childNodes[k];
+        if(c.nodeType===3&&/Mistake book/.test(c.nodeValue)) c.nodeValue=c.nodeValue.replace('Mistake book','Mistakes');
+      }
+    }
+    var mine=document.getElementById('s-mine');
+    var onMine=mine&&(' '+mine.className+' ').indexOf(' on ')>-1;
+    if(onMine) document.documentElement.classList.add('hk-nowords');
+    else document.documentElement.classList.remove('hk-nowords');
+  }
+  document.addEventListener('DOMContentLoaded',fixAll);
+  setInterval(fixAll,900);
+}catch(e){} })();
