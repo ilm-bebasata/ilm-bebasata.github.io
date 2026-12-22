@@ -39,12 +39,14 @@ function renderIntro(les){
     gHtml+='<div class="card gram"><div class="gt">'+g.t+'</div><div class="gb">'+g.b+'</div></div>';
   });
   document.getElementById("introTitle").textContent=st.titleAr;
+  var hasEx = !!(les.ex && les.ex.length);
   document.getElementById("introBody").innerHTML=
-    '<div class="lessonstep">الخطوة 1 من 3 · قبل القصة</div>'+
+    (hasEx ? '<div class="lessonstep">الخطوة 1 من 3 · قبل القصة</div>' : '<div class="lessonstep">قبل القصة</div>')+
     '<div class="sec-title" style="margin-top:6px">كلمات الدرس</div>'+listHtml+
     '<div class="sec-title">قواعد الدرس</div>'+gHtml+
-    '<div class="chapnav" style="padding:16px 0 4px"><button class="primary" id="startEx">ابدأ التمارين ›</button></div>';
-  document.getElementById("startEx").onclick=function(){startExercises(les.ex,"ex");};
+    (hasEx ? '<div class="chapnav" style="padding:16px 0 4px"><button class="primary" id="startEx">ابدأ التمارين ›</button></div>' : '');
+  var exBtn=document.getElementById("startEx");
+  if(exBtn){ exBtn.onclick=function(){startExercises(les.ex,"ex");}; }
 }
 
 /* ---------- 2) محرك التمارين ---------- */

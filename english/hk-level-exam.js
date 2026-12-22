@@ -529,6 +529,9 @@
     return d;
   }
   function ensureRoot() {
+    /* لو الروت اتشال من الصفحة (سكربت تاني نضّف body) نبنيه من جديد،
+       عشان open() ما ترجعش true على أوفرلاي مش موجود في المستند. */
+    if (UI.root && !document.body.contains(UI.root)) { UI.root = null; UI.body = null; UI.title = null; }
     if (UI.root) { return UI.root; }
     var r = mk('div', '');
     r.id = 'hkexRoot';
@@ -549,14 +552,17 @@
     return r;
   }
   function openRoot() {
-    ensureRoot();
+    var root = ensureRoot();
     UI.prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    UI.root.classList.add('on');
+    root.classList.add('on');
+    root.style.display = 'block';
+    try { root.scrollTop = 0; } catch (e) {}
+    return root;
   }
   function closeExam() {
     if (UI.timer) { clearTimeout(UI.timer); UI.timer = null; }
-    if (UI.root) { UI.root.classList.remove('on'); }
+    if (UI.root) { UI.root.classList.remove('on'); UI.root.style.display = ''; }
     document.body.style.overflow = UI.prevOverflow || '';
     UI.answered = false;
     UI.ex = null;
@@ -1001,11 +1007,29 @@
     }, false);
   }
 
+  /* قبل ما نفتح الاختبار: نقفل أي أوفرلاي ظاهر (الدليل · المستويات الأقدم · المراجعة)
+     عشان الاختبار يفتح من أي شاشة حتى لو فيه حاجة مفتوحة فوقها. */
+  function clearOverlays() {
+    var ids = ['hkGuide', 'hklOldSheet', 'hklOldBg', 'hksOv', 'hktOv', 'hkOverlay'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (!el) { continue; }
+      try { el.classList.remove('on'); } catch (e) {}
+      try { if (getComputedStyle(el).display !== 'none') { el.style.display = 'none'; } } catch (e2) {}
+    }
+    try { document.documentElement.classList.remove('hklk-lock', 'hkdc-lock'); } catch (e3) {}
+    try { document.body.style.overflow = ''; } catch (e4) {}
+  }
+  function openExam(scope, unit) {
+    clearOverlays();
+    return startExam(scope, unit);
+  }
+
   window.HKExam = {
     __v: VERSION,
-    open: function () { return startExam('level'); },
-    openLevel: function () { return startExam('level'); },
-    openUnit: function (u) { return startExam('unit', (u == null) ? currentUnit(currentLevel()) : u); },
+    open: function () { return openExam('level'); },
+    openLevel: function () { return openExam('level'); },
+    openUnit: function (u) { return openExam('unit', (u == null) ? currentUnit(currentLevel()) : u); },
     mount: mountIn,
     passed: levelPassed,
     unitPassed: unitPassed,

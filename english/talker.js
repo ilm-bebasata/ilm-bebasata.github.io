@@ -589,7 +589,9 @@
       '.hkt-acts .hkt-big{flex:1 1 44%;width:auto;text-align:center;padding:10px}',
       '#hktPanel.hkt-lang-en .hkt-note,#hktPanel.hkt-lang-en .hkt-plead{direction:ltr;text-align:left}',
       '#hktPanel.hkt-lang-en .hkt-hint{direction:rtl;text-align:right}',
-      '#hktQuick{font-weight:800}',
+      '#hktQuick{font-weight:800;flex:1 1 auto;min-width:0;white-space:nowrap;gap:5px;padding-inline:8px}',
+      '#hktQuick .hkt-tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}',
+      '#hktQuick>span:first-child{font-size:15px;line-height:1}',
       '#hktQuick .hkt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#58CC02;margin-inline-start:5px;vertical-align:middle}'
     ].join("\n");
     document.head.appendChild(st);
@@ -956,7 +958,7 @@
     var b = document.createElement("button");
     b.id = "hktQuick";
     b.type = "button";
-    b.innerHTML = '<span aria-hidden="true">🎙</span> <span>' + esc(lang() === "en" ? "Speaking coach" : "مدرب الكلام") + '</span><span class="hkt-dot" id="hktDot" style="display:none"></span>';
+    b.innerHTML = '<span aria-hidden="true">🎙</span><span class="hkt-tx">' + esc(lang() === "en" ? "Speaking coach" : "مدرب الكلام") + '</span><span class="hkt-dot" id="hktDot" style="display:none"></span>';
     b.onclick = function () { open(); };
     row.appendChild(b);
     updateQuick();

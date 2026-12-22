@@ -393,16 +393,18 @@
     return card;
   }
 
+  function isEn(){ try { return String(localStorage.getItem('hk_lang_v1')||'').toLowerCase().indexOf('en')===0; } catch(e){ return false; } }
+  function E(ar,en){ return isEn()? en : ar; }
   function noteFor(r) {
     var sup = notifSupport();
     if (!sup.hasN || !sup.hasSW) {
-      return 'التنبيهات محتاجة التطبيق متسطّب على الشاشة الرئيسية. الوقت اللي اخترته محفوظ.';
+      return E('التنبيهات محتاجة التطبيق متسطّب على الشاشة الرئيسية. الوقت اللي اخترته محفوظ.', 'Notifications need the app installed on your home screen. Your chosen time is saved.');
     }
     if (sup.permission === 'denied') {
-      return 'التنبيهات مقفولة من إعدادات المتصفح — فعّلها عشان يوصلك التذكير.';
+      return E('التنبيهات مقفولة من إعدادات المتصفح — فعّلها عشان يوصلك التذكير.', 'Notifications are blocked in your browser settings — turn them on to get the reminder.');
     }
-    if (!r.on) { return 'اختار وقت، ولمّا تشغّل التذكير هنطلب إذن التنبيهات.'; }
-    if (sup.permission !== 'granted') { return 'مستنيين إذن التنبيهات من المتصفح.'; }
+    if (!r.on) { return E('اختار وقت، ولمّا تشغّل التذكير هنطلب إذن التنبيهات.', 'Pick a time; when you turn the reminder on we will ask for notification permission.'); }
+    if (sup.permission !== 'granted') { return E('مستنيين إذن التنبيهات من المتصفح.', 'Waiting for notification permission from the browser.'); }
     if (!isInstalled()) {
       return 'التذكير بيوصلك والتطبيق مفتوح. سطّب التطبيق على الشاشة الرئيسية عشان يوصلك وهو مقفول.';
     }

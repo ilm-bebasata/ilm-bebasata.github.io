@@ -293,7 +293,7 @@
 
     var wk = sumDays(weekStart(t), t);
     var week = {
-      stories: Math.floor(wk.ch / avgCh),
+      stories: Math.min(Math.floor(wk.ch / avgCh), tStories),
       words: wk.w,
       quiz: wk.q,
       daysLeft: 6 - weekIndex(t)

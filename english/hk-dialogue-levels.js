@@ -15,7 +15,7 @@
    المستويات: A1 مبتدئ · A2 ما قبل المتوسط · B1 متوسط · B2 فوق المتوسط · C1 متقدم · C2 إتقان
    ================================================================ */
 (function () {
-  var MAP = {"street-b2-airport": "B1", "street-b2-bank": "B1", "street-b2-restaurant-complaint": "B1", "street-c1-raise": "B2", "street-c1-videocall": "B2", "street-c2-handover": "B2", "street-c2-mechanic": "C1", "street-s4-b2-interview": "B1", "street-s5-c1-meeting": "B2", "street-s6-c2-football": "B2"};
+  var MAP = {"street-b2-airport": "B1", "street-b2-bank": "B1", "street-b2-restaurant-complaint": "B1", "street-c1-raise": "B2", "street-c1-videocall": "B2", "street-c2-handover": "B2", "street-c2-mechanic": "C1", };
   var AR = {A1:"مبتدئ",A2:"ما قبل المتوسط",B1:"متوسط",B2:"فوق المتوسط",C1:"متقدم",C2:"إتقان"};
   function fix(list) {
     if (!list || !list.length) return 0;

@@ -201,30 +201,11 @@
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('.hkl-ov')) return;
-    var w = t.closest('#rText .w');
-    if (w) {
-      var raw = String(w.textContent || '');
-      var word = raw.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g, '');
-      if (!word) return;
-      var key = word.toLowerCase();
-      var def = WORD[key];
-      var st = curStory(), ci = curCh();
-      var si = parseInt(w.getAttribute('data-s'), 10);
-      var sen = (st && st.chapters[ci] && st.chapters[ci].sentences[si]) ? st.chapters[ci].sentences[si].en : '';
-      if (def) {
-        e.preventDefault(); e.stopPropagation();
-        popup({ word: word, sentence: sen, label: 'WORD IN SIMPLE ENGLISH', text: def, speak: word });
-        return;
-      }
-      if (/^[A-Z]/.test(word)) {
-        e.preventDefault(); e.stopPropagation();
-        popup({ word: word, sentence: sen, label: 'NAME IN THIS STORY', text: 'A proper name — the name of a person or place in this story. It is not a word you need to learn.', speak: word });
-        return;
-      }
-      /* مفيش تعريف حقيقي: منعرضش نافذة فاضية ولا نص افتراضي */
-      e.preventDefault(); e.stopPropagation();
-      return;
-    }
+    /* الضغط على كلمة واحدة: بنسيبها للتطبيق (شيت الكلمة + «أضف للمكتبة»)
+       في كل المستويات. قبل كده كان الهاندلر ده بياكل الكليك في B2 وفوق
+       ويمنع الشيت إنه يفتح في قصص زي b2-openwindow. الشرح المبسّط بقى
+       على مستوى الجملة (تحت) بس. */
+    if (t.closest('#rText .w')) { return; }
     var s = t.closest('#rText .sent');
     if (s) {
       var si2 = parseInt(s.getAttribute('data-s'), 10);

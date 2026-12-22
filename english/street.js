@@ -4265,19 +4265,23 @@ var STREET=[
 ]
 
 /* ---- دمج الباكدج في التطبيق الحالي (لو STORIES موجود) ---- */
-if(typeof STORIES!=="undefined"){
-  for(var _si=0;_si<STREET.length;_si++){ STORIES.push(STREET[_si]); }
-}
-if(typeof LEVELS!=="undefined"){
-  var _streetLv=[{code:"A1",name:"مبتدئ",desc:"جمل قصيرة وكلمات أساسية"},
+;(function () {
+  var i;
+  if (typeof STORIES !== "undefined") {
+    for (i = 0; i < STREET.length; i++) { STORIES.push(STREET[i]); }
+  }
+  if (typeof LEVELS === "undefined") { return; }
+  var extraLevels = [{code:"A1",name:"مبتدئ",desc:"جمل قصيرة وكلمات أساسية"},
     {code:"A2",name:"ما قبل المتوسط",desc:"جمل أطول وحوارات بسيطة"},
     {code:"B1",name:"متوسط",desc:"قصة أطول وجمل مركبة"},
     {code:"B2",name:"فوق المتوسط",desc:"قصص أطول بلغة طبيعية"},
     {code:"C1",name:"متقدم",desc:"لغة أدبية وتعبيرات"},
     {code:"C2",name:"إتقان",desc:"نصوص أصلية كاملة"}];
-  for(var _li=0;_li<_streetLv.length;_li++){
-    var _found=false;
-    for(var _lj=0;_lj<LEVELS.length;_lj++){ if(LEVELS[_lj].code===_streetLv[_li].code){_found=true;break;} }
-    if(!_found) LEVELS.push(_streetLv[_li]);
+  for (i = 0; i < extraLevels.length; i++) {
+    var found = false, j;
+    for (j = 0; j < LEVELS.length; j++) {
+      if (LEVELS[j].code === extraLevels[i].code) { found = true; break; }
+    }
+    if (!found) { LEVELS.push(extraLevels[i]); }
   }
-}
+})();

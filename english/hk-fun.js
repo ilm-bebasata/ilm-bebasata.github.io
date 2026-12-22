@@ -484,6 +484,21 @@
   }
 
   /* ---------- الثعلب: 3 مواضع بس ---------- */
+  var SAY_EN = {
+    wel: ['Hey! I am the Hakayat fox. One short story a day and I am happy.',
+      'Good to see you! Shall we read the story of the day?',
+      'Missed you! Five minutes of reading and you are a lion.',
+      'I am waiting for you. Open any story and I am right here.'],
+    bad: ['No worries, mistakes are part of the story.',
+      'Close! Try again, I am with you.',
+      'Even the fox gets it wrong sometimes. Look at the right answer.',
+      'Take a breath and read the sentence again, you will get it.'],
+    win: ['Nice! That chapter is really done.',
+      'Clean work! I am proud of you.',
+      'Exactly like that, keep going.',
+      'Great! That score deserves a celebration.']
+  };
+  function sayList(k){ try { if (String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en') return SAY_EN[k]||SAY[k]; } catch(e){} return SAY[k]; }
   var SAY = {
     wel: ['أهلاً بيك! أنا ثعلب حكايات، قصة صغيرة كل يوم وأنا مبسوط.',
       'نوّرت! يلا نقرا حكاية النهاردة؟',
@@ -500,7 +515,7 @@
   };
   var at = { wel: -1, bad: -1, win: -1 };
   function pick(kind) {
-    var l = SAY[kind] || SAY.wel, prev = at[kind], n = prev;
+    var l = sayList(kind) || SAY[kind] || SAY.wel, prev = at[kind], n = prev;
     if (l.length < 2) { return l[0] || ''; }
     while (n === prev) { n = Math.floor(Math.random() * l.length); }
     at[kind] = n;
@@ -547,7 +562,8 @@
     if (o.wel === t || !isOn($('s-path'))) { return; }
     o.wel = t;
     save(o);
-    bubble('<b>أهلاً!</b> ' + pick('wel'), 8500, 56);
+    var _hi = (function(){ try { return String(localStorage.getItem('hk_lang_v1')||'').toLowerCase().indexOf('en')===0 ? 'Hello!' : 'أهلاً!'; } catch(e){ return 'أهلاً!'; } })();
+    bubble('<b>' + _hi + '</b> ' + pick('wel'), 8500, 56);
   }
 
   /* ---------- الدقة ---------- */

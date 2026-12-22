@@ -106,7 +106,7 @@ function renderLevels(){
       '<div class="badge">'+L.code+'</div>'+
       '<div style="flex:1;min-width:0">'+
         '<h3>'+L.name+'</h3>'+
-        '<p>'+L.desc+' · '+arr.length+' قصة</p>'+
+        '<p>'+L.desc+' <span class="lvl-n" dir="rtl">· '+arr.length+' قصة</span></p>'+
         '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="lvlmeta">'+cov.learned+' من '+cov.total+' كلمة · '+pct+'%</div>'+
       '</div>'+
@@ -565,11 +565,16 @@ function nextChapter(){
   renderChapter(); window.scrollTo(0,0);
 }
 document.getElementById("rNext").addEventListener("click",nextChapter);
-document.getElementById("rText").addEventListener("click",function(e){
-  var el=e.target.closest(".w"); if(!el)return;
-  var si=+el.dataset.s, wi=+el.dataset.w;
-  var sen=R.story.chapters[R.ch].sentences[si].en;
-  openSheet(el.textContent,si,sen);
+/* كليك الكلمة متربط على المستند (event delegation) مش على #rText،
+   عشان أي قصة بتعيد بناء حاوية النص ما تفقدش الربط. */
+document.addEventListener("click",function(e){
+  var el=e.target && e.target.closest ? e.target.closest(".w") : null;
+  if(!el || !el.closest("#rText")) return;
+  if(!R.story || !R.story.chapters || !R.story.chapters[R.ch]) return;
+  var si=+el.getAttribute("data-s");
+  var senEl=R.story.chapters[R.ch].sentences[si];
+  if(!senEl) return;
+  openSheet(el.textContent,si,senEl.en);
 });
 
 /* ===== «بتفهم X% من الإنجليزي اليومي» ===== */

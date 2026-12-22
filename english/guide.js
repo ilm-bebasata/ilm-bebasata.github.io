@@ -194,7 +194,7 @@
 
   /* ---------------- CSS ---------------- */
   var CSS = [
-    "#hkGuide{position:fixed;inset:0;z-index:95000;background:#131F24;overflow-y:auto;-webkit-overflow-scrolling:touch;",
+    "#hkGuide{position:fixed;inset:0;z-index:99000;background:#131F24;overflow-y:auto;-webkit-overflow-scrolling:touch;",
     "padding:calc(14px + env(safe-area-inset-top)) 0 calc(26px + env(safe-area-inset-bottom));",
     "font-family:'Cairo','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;color:#F1F7FB;line-height:1.6}",
     "body.hk-en #hkGuide{font-family:'Nunito','Cairo','Segoe UI',Tahoma,sans-serif}",
@@ -202,7 +202,7 @@
     "#hkGuide .hg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}",
     "#hkGuide .hg-brand{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:#9BB0BA}",
     "#hkGuide .hg-brand i{width:14px;height:14px;border-radius:5px;background:#FF9600;display:inline-block}",
-    "#hkGuide .hg-x{width:36px;height:36px;border-radius:12px;background:#1B2A31;border:1px solid #37464F;color:#F1F7FB;font-size:16px;font-weight:900;line-height:1;display:grid;place-items:center;flex:0 0 auto}",
+    "#hkGuide .hg-x{position:relative;z-index:2;touch-action:manipulation;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;background:#1B2A31;border:1px solid #37464F;color:#F1F7FB;font-size:16px;font-weight:900;line-height:1;display:grid;place-items:center;flex:0 0 auto}",
     "#hkGuide .hg-x:active{background:#202F36}",
     "#hkGuide h1{font-size:25px;font-weight:900;margin:2px 0 8px;color:#F1F7FB;line-height:1.35}",
     "#hkGuide .hg-sub{font-size:13.5px;color:#9BB0BA;font-weight:700;margin:0 0 14px}",
@@ -335,7 +335,13 @@
         '<button type="button" class="hg-done" id="hgDone">' + esc(l.done) + "</button>" +
       "</div>";
     overlay.scrollTop = 0;
-    document.getElementById("hgX").onclick = function () { markRead(); hideOverlay(); };
+    var hgx = document.getElementById("hgX");
+    function closeGuide(e) { if (e && e.preventDefault) { e.preventDefault(); } markRead(); hideOverlay(); }
+    hgx.onclick = closeGuide;
+    if (hgx.addEventListener) { hgx.addEventListener("pointerdown", closeGuide, { passive: false }); }
+    hgx.setAttribute("role", "button");
+    hgx.setAttribute("tabindex", "0");
+    hgx.onkeydown = function (e) { if (e && (e.key === "Enter" || e.key === " ")) { closeGuide(e); } };
     document.getElementById("hgDone").onclick = function () { markRead(); hideOverlay(); };
     document.getElementById("hgStart").onclick = function () { markRead(); hideOverlay(); startNow(); };
   }
@@ -507,6 +513,10 @@
       var pick = document.getElementById("hkLang");
       if (!chosen) return;
       if (pick && !pick.classList.contains("hide")) return;
+      /* الأونبوردنغ لسه مفتوح؟ الدليل يستنى لحد ما يقفل، عشان مايبقوش فوق بعض
+         وزر الإغلاق يبقى هو اللي فوق فعلًا. */
+      var onb = document.getElementById("onb");
+      if (onb && !onb.classList.contains("hide") && getComputedStyle(onb).display !== "none") return;
       clearInterval(t);
       showOverlay();
     }, 400);

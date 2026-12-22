@@ -486,6 +486,12 @@
       "The level stories come with the app from your first visit. This button checks they are stored on your device and downloads what is missing.");
     var sz = bar.querySelector("[data-s]");
     sz.textContent = "≈ " + kb(est);
+    /* الرقم المعروض = نفس اللي بيتحمّل فعليًا (حجم ملفات المستوى).
+       لو المقاس الحقيقي لسه مش معروف، بنعرض تقدير حجم نص القصص. */
+    var realSize = 0, realKnown = 0;
+    function paintSize() {
+      sz.textContent = "≈ " + kb(realKnown >= files.length ? realSize : est);
+    }
     var pill = bar.querySelector("[data-p]");
     var act = bar.querySelector("[data-go]");
     if (!nSt) { pill.textContent = L("مفيش قصص", "No stories yet"); act.style.display = "none"; return; }
@@ -510,7 +516,10 @@
       (function (file) {
         probe(file).then(function (p) {
           known++;
+          realKnown++;
+          if (p.size) { realSize += p.size; }
           if (p.cached) cached[file] = 1;
+          paintSize();
           count();
         });
       })(files[i]);
@@ -527,7 +536,7 @@
           known = files.length;
           for (var k = 0; k < files.length; k++) { cached[files[k]] = 1; }
           count();
-          say(got ? "المستوى اتحمل (" + kb(got) + ")" : "المستوى كله متخزن على جهازك ✓");
+          say(got ? "المستوى اتحمل (" + kb(realSize || got) + ")" : "المستوى كله متخزن على جهازك ✓");
           decorateLib(true);
           return;
         }

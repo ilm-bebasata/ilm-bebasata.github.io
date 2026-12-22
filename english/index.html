@@ -749,9 +749,12 @@ body.hk-en .ar,body.hk-en .hkp-ar,body.hk-en .hkp-big,body.hk-en #shMean,body.hk
 body.hk-en .aboutp{text-align:left}
 
 </style>
+
+
 </head>
 <body>
 <div class="app">
+<div id="hkBootSk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <section id="s-levels" class="screen">
     <div class="top">
@@ -989,7 +992,7 @@ body.hk-en .aboutp{text-align:left}
   <button class="on" data-nav="s-path" onclick="go('s-path')"><i><i class=ic-home></i></i>المسار</button>
   <button data-nav="s-vocab" onclick="go('s-vocab')"><i><i class=ic-target></i></i>المكتبة</button>
   <button data-nav="s-mine" onclick="go('s-mine')"><i><i class=ic-books></i></i>كلماتي</button>
-  <button data-nav="s-cards" onclick="HK_SRS.open()"><i><i class=ic-cards></i></i>مراجعة</button>
+  <button data-nav="s-cards" onclick="go('s-cards')"><i><i class=ic-cards></i></i>مراجعة</button>
 </nav>
 
 <script id="hkLangJS">
@@ -1650,8 +1653,8 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-b2.js?v=12"></script>
 <script src="hk-vocab-cefr.js?v=1"></script>
 <script src="stories-C2-new.js?v=1"></script>
-<script src="street.js?v=1"></script>
-<script src="hk-dialogue-levels.js?v=1"></script>
+<script src="street.js?v=2"></script>
+<script src="hk-dialogue-levels.js?v=2"></script>
 <script src="hk-dialogues.js?v=3"></script>
 <script src="book-a1.js?v=1"></script>
 <script src="book-a2.js?v=1"></script>
@@ -1659,12 +1662,12 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-voa-batch1-7224f484.js?v=1"></script>
 <script src="stories-original-batch1-f8861317.js?v=1"></script>
 <script src="stories-classics-batch1-2ad3c165.js?v=1"></script>
-<script src="app.v5.js?v=4"></script>
+<script src="app.v5.js?v=6"></script>
 <script src="progress.js?v=11"></script>
-<script src="lesson.js?v=11"></script>
+<script src="lesson.js?v=12"></script>
 <script src="extra.js?v=11"></script>
 <script src="knowlearn.js?v=1"></script>
-<script src="guide.js?v=1"></script>
+<script src="guide.js?v=3"></script>
 <link rel="stylesheet" href="practice.css?v=1">
 <link rel="stylesheet" href="hk-cardbg.css?v=1">
 <script src="practice.js?v=1"></script>
@@ -2075,17 +2078,17 @@ body.hk-en .aboutp{text-align:left}
   setTimeout(fixPunct,1200);
 })();
 </script>
-<script src="platform.js?v=5"></script>
+<script src="platform.js?v=6"></script>
 <script src="hk-books-shelf.js?v=2"></script>
 <script src="leveltest.js?v=1" defer></script>
-<script src="streakfreeze.js?v=1" defer></script>
+<script src="streakfreeze.js?v=2" defer></script>
 <script src="cleanup.js"></script>
 <script src="reading.js?v=1"></script>
 <script src="explain.js?v=1"></script>
-<script src="hk-lv-explain.js?v=1"></script>
+<script src="hk-lv-explain.js?v=2"></script>
 <script src="hk-chapter-session.js?v=1"></script>
 <script src="hk-ngsl-stories.js?v=3"></script>
-<script src="talker.js?v=1"></script>
+<script src="talker.js?v=3"></script>
 <!-- azkar -->
 <script src="azkar.js?v=1" defer></script>
 <script src="listenbook.js?v=1"></script>
@@ -2096,17 +2099,81 @@ body.hk-en .aboutp{text-align:left}
 <link rel="stylesheet" href="hk-chat-theme.css" id="hkChatTheme">
 <link rel="stylesheet" href="hk-reader-header.css">
 <script src="hakayat-ds.js" defer></script>
-<script src="hk-declutter.js" defer></script>
+<script src="hk-declutter.js?v=2" defer></script>
 <script src="hk-reader-header.js" defer></script>
 <script src="hk-levels-lock.js?v=7"></script>
-<script src="hk-level-exam.js?v=5"></script>
+<script src="hk-level-exam.js?v=6"></script>
 <script src="hk-copy-fix.js?v=4"></script>
-<script src="hk-plan.js?v=2"></script>
-<script src="hk-fun.js?v=2"></script>
+<script src="hk-plan.js?v=3"></script>
+<script src="hk-fun.js?v=4"></script>
 <script src="hk-order-fix.js?v=1"></script>
 <script src="hk-level-fix.js?v=1"></script>
 <script src="hk-story-levels.js?v=1"></script>
 <script src="hk-cardbg.js?v=2"></script>
 <script src="hk-ui-en.js?v=1"></script>
+
+<script id="hk-v108-boot">
+/* v108: بوابة عرض — شاشة المسار تظهر بعد ما الكروت المحقونة (hkplPath · hkd-card ·
+   hksf-card · hkCont) تتوجد والتخطيط يهدى، فمفيش قفزات (CLS) للمستخدم. */
+(function(){
+  var b=document.body; if(!b) return;
+  var path=document.getElementById('s-path');
+  if(!path || !path.classList.contains('on')) return;
+  b.classList.add('hk-boot');
+  var done=false, lastShift=Date.now(), t0=Date.now();
+  function ready(){ if(done) return; done=true; b.classList.remove('hk-boot'); }
+  try {
+    new PerformanceObserver(function(list){
+      for (var i=0;i<list.getEntries().length;i++){ if(!list.getEntries()[i].hadRecentInput) lastShift=Date.now(); }
+    }).observe({type:'layout-shift', buffered:true});
+  } catch(e) {}
+  function widgetsIn(){
+    var pl=document.getElementById('pathList');
+    if(!pl || !pl.children.length) return false;
+    /* التلاتة بيتحقنوا فوق #pathList في أوقات مختلفة، وكل حقنة بتزق المحتوى */
+    return !!(document.getElementById('hkplPath') && document.querySelector('.hkd-card') && document.getElementById('hksf-card'));
+  }
+  /* تباين مضمون: بنكتب الألوان inline بـimportant عشان تغلب أي ستايل أقدم */
+  function fixContrast(){
+    try {
+      var i=document.querySelector('.hk-brand-lock i');
+      if(i){ i.style.setProperty('background','none','important'); i.style.setProperty('width','auto','important');
+             i.style.setProperty('height','auto','important'); i.style.setProperty('border-radius','0','important');
+             i.style.setProperty('color','#C9D8DF','important'); i.style.setProperty('font-size','10px','important');
+             i.style.setProperty('letter-spacing','1.1px','important'); i.style.setProperty('display','block','important'); }
+      var labs=document.querySelectorAll('#s-path .pn-lab, #s-path .pn-lab bdi, #s-path .pn-lab b');
+      for(var k=0;k<labs.length;k++){ labs[k].style.setProperty('color','#06302B','important'); }
+    } catch(e){}
+  }
+  var iv=setInterval(function(){ fixContrast();
+    var now=Date.now(), el=now-t0;
+    if(!path.classList.contains('on')){ clearInterval(iv); ready(); return; }
+    if(el>2600 && widgetsIn() && now-lastShift>900){ clearInterval(iv); ready(); }
+    else if(el>4200){ clearInterval(iv); ready(); }
+  },80);
+  setTimeout(ready,5000);
+  setInterval(fixContrast,1200);
+})();
+</script>
+<style id="hk-v108-fixes">
+/* v108: تباين الهيدر — كلمة Hekayat كانت 1.09:1 جوه دايرة برتقالية وراكبة على الأيقونة */
+.hk-brand-lock{position:relative;z-index:1;min-width:0}
+.hk-brand-lock img{flex:0 0 auto;position:relative;z-index:2}
+.hk-brand-lock>span{min-width:0}
+
+/* v108: نود المسار — «الكلمات» ورقم النود كانوا #A9BDC4 على تركواز (1.06:1) */
+
+/* v108: كارت المستوى — منع «،» المعلّقة بعد العدد */
+.lvl p{unicode-bidi:plaintext}
+.lvl p .lvl-n{unicode-bidi:isolate;white-space:nowrap}
+/* v108: CLS — بنحجز مساحة المسار قبل ما الكروت تتحقن، والشاشة تظهر بعد ما تستقر */
+body.hk-boot #s-path{display:none!important}
+#hkBootSk{display:none}
+body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
+#hkBootSk i{display:block;height:14px;border-radius:8px;background:#1B2A31;margin:10px 0;opacity:.7}
+#hkBootSk i:nth-child(2){width:70%}#hkBootSk i:nth-child(3){width:85%}#hkBootSk i:nth-child(4){height:64px}
+#hkBootSk i:nth-child(5){width:60%}#hkBootSk i:nth-child(6){height:96px}
+#pathList{min-height:420px}
+</style>
 </body>
 </html>

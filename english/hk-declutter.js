@@ -160,7 +160,8 @@
     var time = q('#hksf-time');
     var lab = top.querySelector('.hksf-rem-t');
     if (lab && time) {
-      var want = '· تذكير ' + (time.value || '20:00');
+      var en = false; try { en = String(localStorage.getItem('hk_lang_v1')||'').toLowerCase().indexOf('en')===0; } catch(e) {}
+      var want = (en ? '· reminder ' : '· تذكير ') + (time.value || '20:00');
       if (lab.textContent !== want) { lab.textContent = want; }
     }
     if (!top.__hkdc) {
