@@ -475,6 +475,7 @@
     '.hkWords .spk{min-width:40px!important;min-height:40px!important;width:40px!important;height:40px!important}',
     '.hkWords .ar{overflow-wrap:anywhere}',
     '#hksIn button,.hkg-ov button,.hkl-pop button,#hkmRoot button{min-height:44px!important}',
+    'html.hk-nofab .hkg-fab{display:none!important}',
     '.hkg-fab{width:56px!important;height:56px!important;min-width:56px!important;padding:0!important;border-radius:50%!important;left:auto!important;right:14px!important;bottom:76px!important;font-size:0!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}',
     '.hkg-fab>*{display:none!important}',
     '.hkg-fab::after{content:"📚";font-size:24px!important;line-height:1!important}',
@@ -496,7 +497,7 @@
       if(r.height<44) b.style.setProperty('min-height','44px','important');
     }
     var fab=document.querySelector('.hkg-fab');
-    if(fab){ if(on('s-read')||on('s-intro')||on('s-ex')||on('s-quiz')) fab.style.setProperty('display','none','important'); else fab.style.removeProperty('display'); }
+    if(on('s-read')||on('s-intro')||on('s-ex')||on('s-quiz')) document.documentElement.classList.add('hk-nofab'); else document.documentElement.classList.remove('hk-nofab');
     var pop=document.querySelector('.hkl-pop');
     if(pop&&!on('s-read')&&pop.style.display!=='none') pop.style.display='none';
   }
