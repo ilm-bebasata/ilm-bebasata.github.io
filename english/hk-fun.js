@@ -265,7 +265,7 @@
     var l = document.createElement('link');
     l.id = 'hkf-css';
     l.rel = 'stylesheet';
-    l.href = 'hk-fun.css';
+    l.href = 'hk-fun.css?v=2';
     document.head.appendChild(l);
   }
 
@@ -507,12 +507,31 @@
     return l[n];
   }
   var foxT = null, lastBad = 0;
+  /* مكان الفقاعة: جوه محتوى الشاشة نفسها، مش عايمة فوق الكروت.
+     بنحطها في أول .wrap (المسار/المكتبة/محادثات/كلماتي/عن التطبيق)
+     أو بعد هيدر القارئ. لو الشاشة ملهاش محتوى بيتقري (زي شاشة
+     الاحتفال) بنسيبها عايمة زي الأول. */
+  function bubbleHost() {
+    var s = qs('.screen.on');
+    if (!s) { return null; }
+    var w = s.querySelector('.wrap');
+    if (w) { return { node: w, after: null }; }
+    var head = s.querySelector('.rhead') || s.querySelector('.top');
+    if (head && head.parentNode === s) { return { node: s, after: head }; }
+    return { node: s, after: null };
+  }
   function bubble(html, ms, size) {
     kill(qs('.hkf-fox'));
-    var d = el('div', 'hkf-fox');
+    var d = el('div', 'hkf-fox'), host = bubbleHost();
     d.setAttribute('role', 'status');
     d.innerHTML = '<span class="hkf-foximg">' + fox(size || 54, false) + '</span><div class="hkf-foxin">' + html + '</div>';
-    document.body.appendChild(d);
+    if (host) {
+      d.className = 'hkf-fox hkf-flow';
+      if (host.after) { host.node.insertBefore(d, host.after.nextSibling); }
+      else { host.node.insertBefore(d, host.node.firstChild); }
+    } else {
+      document.body.appendChild(d);
+    }
     if (foxT) { clearTimeout(foxT); }
     foxT = setTimeout(function () { kill(d); foxT = null; }, ms || 6000);
     d.addEventListener('click', function () { kill(d); });

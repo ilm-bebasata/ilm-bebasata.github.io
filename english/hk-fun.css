@@ -16,6 +16,8 @@
 .hkf-rbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ds-accent),var(--ds-warm));transition:width .28s ease}
 .hkf-rbar.full i{background:var(--ds-accent)}
 .hkf-fox{position:fixed;left:10px;right:10px;bottom:84px;z-index:9990;display:flex;align-items:flex-end;gap:6px;direction:rtl;pointer-events:none;max-width:520px;margin:0 auto}
+/* الفقاعة جوه المحتوى: بتدفع الكروت لتحت ومش بتغطي حاجة */
+.hkf-fox.hkf-flow{position:relative;left:auto;right:auto;bottom:auto;top:auto;z-index:1;max-width:none;width:auto;margin:0 0 14px}
 .hkf-foximg{flex:0 0 auto;line-height:0;animation:hkfBob 1.6s ease-in-out infinite}
 .hkf-foxin{pointer-events:auto;min-width:0;background:var(--ds-raised);border:1px solid var(--ds-border);color:var(--ds-ink);border-radius:16px 16px 4px 16px;padding:10px 12px;font:700 13px/1.65 Cairo,system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);animation:hkfPop .28s cubic-bezier(.2,.9,.3,1.3) both;overflow-wrap:break-word;word-wrap:break-word}
 .hkf-foxin b{color:var(--ds-warm)}

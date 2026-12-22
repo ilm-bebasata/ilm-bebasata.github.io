@@ -131,9 +131,15 @@
     if (i === u + 1) { return 'next'; }
     return 'above';
   }
+  /* قصص المستوى الحقيقية بس — الحوارات في تاب «محادثات» والكتب ليها عدّاد لوحده */
   function storiesOf(code) {
-    var all = window.STORIES || [], out = [], i;
-    for (i = 0; i < all.length; i++) { if (all[i] && all[i].level === code) { out.push(all[i]); } }
+    var all = window.STORIES || [], out = [], i, s;
+    for (i = 0; i < all.length; i++) {
+      s = all[i];
+      if (!s || s.level !== code) { continue; }
+      if (s.kind === 'dialogue' || s.isBook || s.book) { continue; }
+      out.push(s);
+    }
     return out;
   }
   function storyById(id) {

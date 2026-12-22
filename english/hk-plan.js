@@ -119,23 +119,30 @@
     for (i = 0; i < a.length; i++) { if (a[i].code === code) { return a[i].name || code; } }
     return code;
   }
+  /* القصص = كل حاجة مش كتاب ومش حوار. الحوارات بقيت في تاب «محادثات»،
+     فمينفعش تتعدّ قصة في أي رقم هنا. */
+  function isDialogue(s) { return !!(s && s.kind === 'dialogue'); }
+  function isBook(s) { return !!(s && (s.isBook || s.book)); }
   function storiesIn(code, realOnly) {
-    return allStories().filter(function (s) { return s && s.level === code && (!realOnly || !s.isBook); });
+    return allStories().filter(function (s) {
+      if (!s || s.level !== code || isDialogue(s)) { return false; }
+      return realOnly ? !isBook(s) : true;
+    });
   }
   function readMap() { var S = appS(); return (S.read && typeof S.read === 'object') ? S.read : {}; }
   function posMap() { var S = appS(); return (S.pos && typeof S.pos === 'object') ? S.pos : {}; }
   function wordsMap() { var S = appS(); return (S.words && typeof S.words === 'object') ? S.words : {}; }
   function storiesReadIn(code) {
     var r = readMap();
-    return storiesIn(code, false).filter(function (s) { return !!r[s.id]; }).length;
+    return storiesIn(code, true).filter(function (s) { return !!r[s.id]; }).length;
   }
   function booksRead() {
     var r = readMap();
-    return allStories().filter(function (s) { return s && s.isBook && r[s.id]; }).length;
+    return allStories().filter(function (s) { return isBook(s) && r[s.id]; }).length;
   }
   function storiesReadAll() {
     var r = readMap();
-    return allStories().filter(function (s) { return s && r[s.id]; }).length;
+    return allStories().filter(function (s) { return !isDialogue(s) && !isBook(s) && r[s.id]; }).length;
   }
   function chaptersDone() {
     var r = readMap(), p = posMap(), n = 0;
@@ -345,7 +352,7 @@
   function snapshot() {
     var lv = getLevel();
     var per = levelList().filter(function (L) {
-      var a = storiesIn(L.code, false);
+      var a = storiesIn(L.code, true);
       return a.length && a.every(function (s) { return !!readMap()[s.id]; });
     });
     return {

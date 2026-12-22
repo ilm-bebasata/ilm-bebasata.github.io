@@ -196,6 +196,21 @@ function celebrate(xp,msg,stars){
 }
 
 function pathList(){var c=libLevel||"A1";return STORIES.filter(function(s){return s.level===c;});}
+/* عدّ عربي مصري للفقاعة: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد */
+function arWords(n){
+  n=Math.round(Number(n)||0);
+  if(n===1) return "كلمة جديدة واحدة";
+  if(n===2) return "كلمتين جديدتين";
+  if(n>=3&&n<=10) return n+" كلمات جديدة";
+  return n+" كلمة جديدة";
+}
+function arMins(n){
+  n=Math.round(Number(n)||0);
+  if(n===1) return "دقيقة واحدة";
+  if(n===2) return "دقيقتين";
+  if(n>=3&&n<=10) return n+" دقايق";
+  return n+" دقيقة";
+}
 function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return i;}return L.length;}
 function toastMsg(msg){
   var d=document.getElementById("hkToast");
@@ -236,7 +251,10 @@ function renderPath(){
   });
   box.innerHTML=html;
   var fm=document.getElementById("foxMsg");
-  if(fm) fm.textContent=(doneSteps?"Keep going! ":"Let us start! ")+Object.keys(st.gloss||{}).length+" new words in "+(st.minutes||5)+" minutes.";
+  if(fm){
+    var nw=Object.keys(st.gloss||{}).length, nm=Number(st.minutes)||5;
+    fm.textContent=(doneSteps?"كمّل! ":"يلا نبدأ! ")+arWords(nw)+" في "+arMins(nm);
+  }
 }
 function pathStart(){ pathTapStep(1); }
 function pathTapStep(i){

@@ -51,10 +51,26 @@
 
   /* ---------- بيانات المستوى ---------- */
   var POOLC = {};
+  /* القصص بس: مفيش كتب ومفيش حوارات (الحوارات في تاب «محادثات»)
+     عشان أي عدّاد في المسار يطابق عدد قصص المستوى الحقيقي. */
   function levelStories(lv) {
-    var all = window.STORIES || [], out = [], i;
-    for (i = 0; i < all.length; i++) { if (all[i] && all[i].level === lv) { out.push(all[i]); } }
+    var all = window.STORIES || [], out = [], i, s;
+    for (i = 0; i < all.length; i++) {
+      s = all[i];
+      if (!s || s.level !== lv) { continue; }
+      if (s.kind === 'dialogue' || s.isBook || s.book) { continue; }
+      out.push(s);
+    }
     return out;
+  }
+  /* عدّ عربي: 1 مفرد · 2 مثنى · 3-10 جمع · 11+ مفرد */
+  var F_STORY = ['قصة واحدة', 'قصتين', 'قصص', 'قصة'];
+  function arCount(n, forms) {
+    n = Math.round(Number(n) || 0);
+    if (n === 1) { return forms[0]; }
+    if (n === 2) { return forms[1]; }
+    if (n >= 3 && n <= 10) { return n + ' ' + forms[2]; }
+    return n + ' ' + forms[3];
   }
   function levelVocab(lv) {
     var v = window.VOCAB, b = window.VOCAB_B2, list = null;
@@ -803,11 +819,11 @@
       var nx = nextLevel(lv);
       var h = '';
       h += '<div id="hkExamCard" class="hkex-card-path">';
-      h += '<div style="font-size:12px;font-weight:800;color:#8FA6B0;margin:0 0 6px">آخر المسار · قرأت ' + readCount + ' من ' + st.length + ' قصة في ' + lv + '</div>';
+      h += '<div style="font-size:12px;font-weight:800;color:#8FA6B0;margin:0 0 6px">آخر المسار · قرأت ' + arCount(readCount, F_STORY) + ' من ' + arCount(st.length, F_STORY) + ' في ' + lv + '</div>';
       /* Checkpoint */
       h += '<div class="row"><div class="tx">';
       h += '<b>اختبار الجزء ' + (u + 1) + ' <span style="font-size:11px;color:#3FD4C0;font-weight:800">Checkpoint</span></b>';
-      h += '<span>' + (cp ? 'عدّيته ✓' : (up.complete ? '5 أسئلة من الجزء ده · دقيقة واحدة · يفتح الجزء اللي بعده' : ('لسه فاضل ' + (up.total - up.done) + ' قصص في الجزء ده'))) + '</span>';
+      h += '<span>' + (cp ? 'عدّيته ✓' : (up.complete ? '5 أسئلة من الجزء ده · دقيقة واحدة · يفتح الجزء اللي بعده' : ('لسه فاضل ' + arCount(up.total - up.done, F_STORY) + ' في الجزء ده'))) + '</span>';
       h += '</div>';
       h += '<button class="go' + (cp ? ' done' : '') + '" id="hkexCpGo"' + ((!cp && !up.complete) ? ' disabled' : '') + '>' + (cp ? 'أعد' : (up.complete ? 'ابدأ' : 'مقفول')) + '</button>';
       h += '</div>';

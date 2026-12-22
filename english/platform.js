@@ -433,6 +433,17 @@
     row._hkxRepaint();
   }
 
+  /* قصص المستوى الحقيقية (مش حوارات ومش كتب) — نفس وحدة العنوان والعدّاد */
+  function levelStoryList(code) {
+    var st = levelOf(code), out = [], i, s;
+    for (i = 0; i < st.length; i++) {
+      s = st[i];
+      if (!s || s.kind === "dialogue" || s.isBook || s.book) continue;
+      out.push(s);
+    }
+    return out;
+  }
+
   /* ---------- شريط المستوى ---------- */
   function paintBar(bar, code) {
     if (bar.getAttribute("data-lvl") !== code) {
@@ -442,30 +453,41 @@
     }
     var st = levelOf(code), files = levelFiles(code), est = 0, i;
     for (i = 0; i < st.length; i++) est += bytes(JSON.stringify(st[i]));
-    var nSt = 0, si;
-    for (si = 0; si < st.length; si++) if (!(st[si] && st[si].kind === "dialogue")) nSt++;
-    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + nSt + " قصة في " + files.length + " ملفات";
-    bar.querySelector("p").textContent = "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إنها متخزنة على جهازك ويحمّل أي ملف ناقص.";
+    /* وحدة واحدة في الشريط كله: «قصة». عدد الملفات داخلي ومش بيتعرض كرقم للقارئ. */
+    var stories = levelStoryList(code), nSt = stories.length;
+    var perFile = {}, f, j;
+    for (j = 0; j < stories.length; j++) {
+      f = storyFile(stories[j].id);
+      perFile[f] = (perFile[f] || 0) + 1;
+    }
+    bar.querySelector("h4").textContent = "تحميل المستوى " + code + " · " + nSt + " قصة";
+    bar.querySelector("p").textContent = "القصص بتيجي مع التطبيق من أول زيارة. الزرار بيتأكد إن قصص المستوى متخزنة على جهازك ويحمّل اللي ناقص.";
     var sz = bar.querySelector("[data-s]");
     sz.textContent = "≈ " + kb(est);
     var pill = bar.querySelector("[data-p]");
     var act = bar.querySelector("[data-go]");
-    if (!st.length) { pill.textContent = "مفيش قصص"; act.style.display = "none"; return; }
+    if (!nSt) { pill.textContent = "مفيش قصص"; act.style.display = "none"; return; }
     act.style.display = "";
-    var done = 0, total = 0, known = 0;
+    var cached = {}, known = 0;
+    function doneStories() {
+      var n = 0, k;
+      for (k in perFile) { if (cached[k]) n += perFile[k]; }
+      return n;
+    }
     function count() {
-      pill.className = "hkx-pill" + (known && done === files.length ? " hkx-ok" : "");
+      var n = doneStories(), full = known >= files.length && n >= nSt;
+      pill.className = "hkx-pill" + (full ? " hkx-ok" : "");
       if (!known) { pill.textContent = "بيفحص…"; return; }
-      pill.textContent = (done === files.length ? "✓ متخزن " : "") + done + "/" + files.length + " ملفات";
-      act.textContent = done === files.length ? "متخزن ✓" : "حمّل المستوى";
-      act.className = "hkx-act" + (done === files.length ? " hkx-ghost" : "");
+      pill.textContent = (full ? "✓ متخزن " : "متخزن ") + n + "/" + nSt + " قصة";
+      act.textContent = full ? "متخزن ✓" : "حمّل المستوى";
+      act.className = "hkx-act" + (full ? " hkx-ghost" : "");
     }
     count();
     for (i = 0; i < files.length; i++) {
-      (function (f) {
-        probe(f).then(function (p) {
+      (function (file) {
+        probe(file).then(function (p) {
           known++;
-          if (p.cached) { done++; total += (p.size || 0); }
+          if (p.cached) cached[file] = 1;
           count();
         });
       })(files[i]);
@@ -475,12 +497,12 @@
       if (act.getAttribute("aria-busy") === "true") return;
       act.setAttribute("aria-busy", "true");
       var got = 0, i = 0;
-      act.textContent = "بيحمّل 0/" + files.length;
+      act.textContent = "بيحمّل…";
       (function next() {
         if (i >= files.length) {
           act.removeAttribute("aria-busy");
-          done = 0; known = 0;
-          for (var k = 0; k < files.length; k++) { known++; done++; }
+          known = files.length;
+          for (var k = 0; k < files.length; k++) { cached[files[k]] = 1; }
           count();
           say(got ? "المستوى اتحمل (" + kb(got) + ")" : "المستوى كله متخزن على جهازك ✓");
           decorateLib(true);
@@ -489,7 +511,9 @@
         var f = files[i++];
         ensure(f).then(function (r) {
           if (r && r.got) got += r.got;
-          act.textContent = "بيحمّل " + i + "/" + files.length;
+          if (r && r.cached) cached[f] = 1;
+          known = Math.max(known, i);
+          count();
           next();
         }).catch(function () {
           act.removeAttribute("aria-busy");
