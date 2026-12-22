@@ -92,9 +92,16 @@ var DASHBOARD = (function () {
     var p = read(K_PRACT, null);
     return (p && p.stats && p.stats.quizzes) ? Number(p.stats.quizzes) || 0 : 0;
   }
+  /* دقايق اليوم: المصدر الوحيد HK_GOAL (hk_time_v1 بالثواني)، وhk_daily_v1 ميرور */
+  function goalSecondsToday() {
+    try { if (window.HK_GOAL && HK_GOAL.seconds) { return Math.max(0, Number(HK_GOAL.seconds()) || 0); } } catch (e) {}
+    return null;
+  }
   function appMinutes(k) {
+    var key = k || today();
+    if (key === today()) { var s = goalSecondsToday(); if (s != null) return Math.floor(s / 60); }
     var d = read(K_DAILY, null);
-    if (!d || d.date !== (k || today())) return 0;
+    if (!d || d.date !== key) return 0;
     return Math.max(0, Number(d.minutes) || 0);
   }
   /* مستوى كامل = كل قصص المستوى اتقرت · بيرجع {done:[codes], b1:bool} */
@@ -156,6 +163,8 @@ var DASHBOARD = (function () {
     var onb = read(K_ONB, null);
     if (!onb || !Number(onb.mins)) return false;
     var g = goal();
+    /* هدف المستخدم المحفوظ في hk_goal_v1 هو الحاكم — قيمة onb القديمة ما تكتبش فوقه */
+    if (g.src === 'user') return false;
     if (g.type !== 'minutes') return false;
     if (Number(g.value) === Number(onb.mins)) return false;
     write(K_GOAL, { type: 'minutes', value: Number(onb.mins), src: 'onb', updated: today() });
@@ -206,7 +215,9 @@ var DASHBOARD = (function () {
   }
   function touchActive() { RT.last = Date.now(); }
   function minutesOf(k) {
-    var L = logOf(k);
+    var key = k || today();
+    if (key === today()) { var s = goalSecondsToday(); if (s != null) return Math.floor(s / 60); }
+    var L = logOf(key);
     return Math.max(L.m || 0, L.am || 0);
   }
 
@@ -436,14 +447,15 @@ var DASHBOARD = (function () {
     '.hkd-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;background:' + C.card + '}' +
     '.hkd-ring b{position:relative;z-index:1;font-size:15px;font-weight:800;color:' + C.text + ';direction:ltr}' +
     '.hkd-ring.gold{background:conic-gradient(' + C.gold + ' calc(var(--p,0) * 1%), #2B3B43 0)}' +
-    '.hkd-cmain{flex:1;min-width:0}' +
+    '.hkd-cmain{flex:1 1 auto;min-width:0;padding-inline-end:8px}' +
     '.hkd-ct{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}' +
-    '.hkd-cs{font-size:11.5px;color:' + C.soft + ';margin-top:3px}' +
+    '.hkd-cs{font-size:11.5px;color:' + C.soft + ';margin-top:3px;overflow-wrap:anywhere;line-height:1.35}' +
     '.hkd-dots{display:flex;gap:4px;margin-top:7px}' +
     '.hkd-dots i{width:14px;height:6px;border-radius:3px;background:#2B3B43;display:block}' +
     '.hkd-dots i.on{background:' + C.green + '}' +
     '.hkd-dots i.some{background:' + C.gold + '}' +
     '.hkd-dots i.off{background:' + C.blue + '}' +
+    '@media (max-width:360px){.hkd-card{gap:8px;padding:10px}.hkd-ring{width:56px;height:56px;flex-basis:56px}.hkd-go{padding:7px 8px;font-size:11.5px}}' +
     '.hkd-go{flex:0 0 auto;background:' + C.card2 + ';border:1px solid ' + C.line + ';color:' + C.text + ';' +
       'border-radius:12px;padding:8px 10px;font:800 12px/1 inherit;font-family:inherit;cursor:pointer}' +
     '.hkd-fire{display:inline-flex;align-items:center;gap:4px;background:#2A2417;border:1px solid ' + C.goldD + ';' +
@@ -610,7 +622,8 @@ var DASHBOARD = (function () {
   function cardLine(p, g) {
     if (p.left <= 0) return 'خلصت هدف اليوم ✓';
     var total = g.type === 'chapters' ? chAr(g.value) : durAr(g.value);
-    if (Math.round(p.left) === Math.round(g.value)) return 'هدف اليوم ' + total;
+    /* العنوان فوقه بيقول «هدف اليوم» — مش بنكررها هنا */
+    if (Math.round(p.left) === Math.round(g.value)) return total;
     var left = p.type === 'chapters' ? chAr(p.left) : durAr(p.left);
     return 'باقي ' + left + ' من ' + total;
   }
