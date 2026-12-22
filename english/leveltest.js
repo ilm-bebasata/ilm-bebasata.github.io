@@ -6,9 +6,9 @@
  */
 (function(){
 "use strict";
-if (window.HKLevelTest && window.HKLevelTest.__v === 1) return;
+if (window.HKLevelTest && window.HKLevelTest.__v >= 2) return;
 
-var VERSION = 1;
+var VERSION = 2;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
 var TOTAL = 12;
 var START = 1; /* A2 */
@@ -84,7 +84,9 @@ var T = {
     cancel: "إلغاء",
     attempts: "محاولة",
     none: "مفيش",
-    saved: "اتحفظ"
+    saved: "اتحفظ",
+    lockNote: "المستويات الأعلى بتتفتح لما تعدّي اختبار المستوى في المسار.",
+    lockNoteResult: "مستوى {X} بيتفتح لما تعدّي اختبار المستوى في المسار. مستواك زي ما هو: {Y}."
   },
   en: {
     entryTitle: "Not sure of your level?",
@@ -148,7 +150,9 @@ var T = {
     cancel: "Cancel",
     attempts: "attempts",
     none: "none",
-    saved: "Saved"
+    saved: "Saved",
+    lockNote: "Higher levels open when you pass the level exam on the path.",
+    lockNoteResult: "{X} opens when you pass the level exam on the path. Your level stays {Y}."
   }
 };
 function langKey(){
@@ -214,6 +218,33 @@ function currentLevel(){
   try { v = localStorage.getItem(K_LAST); } catch(e){}
   if (v && ORDER.indexOf(v) >= 0) return v;
   return "A1";
+}
+
+/* ---------- القفل: hk_unlocked_v1 هو المصدر الوحيد للحقيقة ---------- */
+/* أعلى مستوى اتفتح بنجاح اختبار المستوى في المسار (hk-level-exam.js بيكتبه). */
+function unlockedIdx(){
+  var v = null;
+  try { v = String(localStorage.getItem("hk_unlocked_v1") || "").toUpperCase(); } catch(e){ v = ""; }
+  return ORDER.indexOf(v);
+}
+function hasLevel(){
+  var v = null;
+  try { v = localStorage.getItem(K_LEVEL); } catch(e){}
+  if (v && ORDER.indexOf(v) >= 0) return true;
+  try { v = localStorage.getItem(K_LAST); } catch(e){}
+  return !!(v && ORDER.indexOf(v) >= 0);
+}
+/* المستويات المسموح النقل ليها: مستواك الحالي أو أعلى مستوى مفتوح، أيهما أعلى.
+   لسه مفيش مستوى محفوظ = اختيار أول، كله متاح (زي شاشة اختيار المستوى). */
+function maxAllowedIdx(){
+  if (!hasLevel()) return ORDER.length - 1;
+  var u = ORDER.indexOf(currentLevel()), un = unlockedIdx();
+  return un > u ? un : u;
+}
+function canGo(code){
+  var i = ORDER.indexOf(String(code || "").toUpperCase());
+  if (i < 0) return false;
+  return i <= maxAllowedIdx();
 }
 
 /* ---------- بنك الأسئلة: 6 مفردات + فقرة قراءة لكل مستوى ---------- */
@@ -415,7 +446,10 @@ function recordResult(res){
 
 /* ---------- تغيير المستوى (من غير أي مسح) ---------- */
 function setLevel(code, why){
+  code = String(code || "").toUpperCase();
   if (ORDER.indexOf(code) < 0) return null;
+  /* قفل: مفيش نقل لمستوى أعلى من المسموح — بيرجع لمستواه بهدوء من غير أي كتابة */
+  if (!canGo(code)) return null;
   var from = currentLevel();
   var kept = appCounts();
   try { localStorage.setItem(K_LEVEL, code); } catch(e){}
@@ -734,12 +768,19 @@ function viewResult(){
   h += '</div>';
   h += '<div class="hkl-card"><p style="margin:0;font-size:15px">' + esc(resultText(res.level)) + '</p></div>';
   h += '<p class="hkl-note">' + esc(keepLine()) + '</p>';
-  h += '<button class="hkl-btn" id="hklGo">' + esc(t("resultBtn") + res.level) + '</button>';
+  var goOk = canGo(res.level);
+  if (goOk) {
+    h += '<button class="hkl-btn" id="hklGo">' + esc(t("resultBtn") + res.level) + '</button>';
+  } else {
+    h += '<p class="hkl-note" id="hklLockNote">' + esc(t("lockNoteResult").replace("{X}", res.level).replace("{Y}", cur)) + '</p>';
+    h += '<button class="hkl-btn" id="hklGo">' + esc(t("done")) + '</button>';
+  }
   h += '<button class="hkl-btn ghost" id="hklAgain">' + esc(t("again")) + '</button>';
   h += '<button class="hkl-btn ghost" id="hklChange2">' + esc(t("change")) + '</button>';
   UI.body.innerHTML = h;
   document.getElementById("hklGo").onclick = function(){
-    setLevel(res.level, "test");
+    if (!goOk) { close(); return; }
+    if (!setLevel(res.level, "test")) { close(); return; }
     close();
     if (typeof window.openLevel === "function") window.openLevel(res.level);
   };
@@ -750,7 +791,8 @@ function viewResult(){
 /* ---------- تغيير المستوى ---------- */
 function viewChange(){
   var cur = currentLevel();
-  if (!UI.chosen || ORDER.indexOf(UI.chosen) < 0) UI.chosen = cur;
+  var maxI = maxAllowedIdx();
+  if (!UI.chosen || ORDER.indexOf(UI.chosen) < 0 || ORDER.indexOf(UI.chosen) > maxI) UI.chosen = cur;
   var names = {};
   var L = window.LEVELS || [];
   for (var i = 0; i < L.length; i++) names[L[i].code] = L[i].name;
@@ -758,6 +800,7 @@ function viewChange(){
   h += '<h1 class="hkl-h1">' + esc(t("changeTitle")) + '</h1>';
   h += '<p class="hkl-sub">' + esc(t("changeHint")) + '</p>';
   for (i = 0; i < ORDER.length; i++) {
+    if (i > maxI) { break; }                    /* المقفول مبيتعرضش أصلاً */
     var c = ORDER[i], w = levelWords(c), s = levelStories(c);
     h += '<button class="hkl-lvl' + (c === UI.chosen ? " on" : "") + '" data-c="' + c + '">';
     h += '<span class="code">' + c + '</span>';
@@ -767,6 +810,7 @@ function viewChange(){
     h += '</button>';
   }
   h += '<div class="hkl-keep">' + esc(keepLine()) + '</div>';
+  if (maxI < ORDER.length - 1) { h += '<p class="hkl-note" id="hklLockNote">' + esc(t("lockNote")) + '</p>'; }
   h += '<button class="hkl-btn" id="hklConfirm"' + (UI.chosen === cur ? " disabled" : "") + '>' + esc(t("confirmChange") + UI.chosen) + '</button>';
   h += '<button class="hkl-btn ghost" id="hklCancel">' + esc(t("cancel")) + '</button>';
   UI.body.innerHTML = h;
@@ -778,6 +822,8 @@ function viewChange(){
   var cf = document.getElementById("hklConfirm");
   if (cf) cf.onclick = function(){
     var kept = setLevel(UI.chosen, "manual");
+    /* اترفض: بنرجع لنفس المستوى من غير أي تغيير */
+    if (!kept) { UI.chosen = currentLevel(); render(); return; }
     UI.keptNow = kept;
     UI.view = "changed";
     render();
