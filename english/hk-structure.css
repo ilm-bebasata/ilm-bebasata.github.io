@@ -467,3 +467,9 @@
   .stat{padding:var(--hks-2) var(--hks-1)!important}
   .stat span{font-size:10.5px!important}
 }
+
+/* locked path-node labels: the node's .42 opacity dimmed the label too, so a
+   locked label sat at ~2.9:1. Keep the label at full opacity and lift its ink
+   so it stays readable while the node itself still reads as locked. */
+#pathList .pnode.locked .pn-lab{opacity:1!important;color:#8FA6AE!important}
+#pathList .pnode.locked .pn-lab .pn-lab-t{color:#8FA6AE!important}
