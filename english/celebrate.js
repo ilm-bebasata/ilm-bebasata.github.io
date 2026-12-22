@@ -301,14 +301,26 @@ var CELEBRATE = (function () {
 
   /* ---------- daily goal (minutes) — hk_daily_v1 ---------- */
   var lastDaily = null;
+  /* hk_daily_v1 ميرور للقراية بس: الدقايق الحقيقية في hk_time_v1 (HK_GOAL) */
+  function goalMinutes() {
+    try { if (window.HK_GOAL && HK_GOAL.minutes) { return Math.max(0, Number(HK_GOAL.minutes()) || 0); } } catch (e) {}
+    return null;
+  }
   function dailyState() {
     var d = read(DAILY_KEY, null) || {};
     if (!d || d.date !== today()) d = { date: today(), minutes: 0, goal: (d && d.goal) || 20 };
     if (!d.goal) d.goal = 20;
-    d.minutes = Number(d.minutes) || 0;
+    var m = goalMinutes();
+    d.minutes = (m == null) ? (Number(d.minutes) || 0) : m;
     return d;
   }
-  function saveDaily(d) { d.date = today(); write(DAILY_KEY, d); return d; }
+  function saveDaily(d) {
+    d.date = today();
+    var m = goalMinutes();
+    if (m != null) { d.minutes = m; }
+    write(DAILY_KEY, d);
+    return d;
+  }
 
   function daily(opts) {
     opts = opts || {};
@@ -333,10 +345,10 @@ var CELEBRATE = (function () {
     lastDaily = { host: host || null, el: el };
     return el;
   }
-  function addMinutes(n) {
+  /* no-op: الدقايق مصدرها الوحيد hk_time_v1 (HK_GOAL).
+     أي حد بينادي addMinutes مش هيقدر يزوّد أو يصفّر الرقم. */
+  function addMinutes() {
     var d = dailyState();
-    d.minutes = Math.max(0, d.minutes + (Number(n) || 0));
-    saveDaily(d);
     if (lastDaily && lastDaily.el && lastDaily.el.parentNode) daily({ mount: lastDaily.host || lastDaily.el.parentNode, goal: d.goal, minutes: d.minutes });
     return d;
   }
