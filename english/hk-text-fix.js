@@ -305,7 +305,11 @@
     bar.id = 'hktfBar';
     var ttl = doc.createElement('span');
     ttl.className = 'hktf-ttl';
-    ttl.appendChild(doc.createTextNode('الترجمة'));
+    /* اللابل يتبع لغة الواجهة (hk_lang_v1) */
+    var _en = false;
+    try { _en = document.body && document.body.classList.contains('hk-en'); } catch (e) {}
+    if (!_en) { try { _en = String(localStorage.getItem('hk_lang_v1') || '').toLowerCase() === 'en'; } catch (e) {} }
+    ttl.appendChild(doc.createTextNode(_en ? 'Translation' : 'الترجمة'));
     var bEn = doc.createElement('button');
     bEn.type = 'button'; bEn.className = 'hktf-en-b'; bEn.appendChild(doc.createTextNode('English only'));
     var bAr = doc.createElement('button');
