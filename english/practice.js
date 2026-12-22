@@ -202,7 +202,8 @@
           if(!wrap || document.getElementById('hkpPathBtn')) return;
           var b=document.createElement('button');
           b.type='button'; b.id='hkpPathBtn'; b.className='hkp-pathbtn';
-          b.innerHTML='<span class="hkp-ic">✎</span><span>تدريب: اختبار كلمات ومراجعة</span>';
+          var EN=false; try{ EN = document.body.classList.contains('hk-en') || String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en'; }catch(e){}
+          b.innerHTML='<span class="hkp-ic">✎</span><span>'+(EN?'Practice: word test and review':'تدريب: اختبار كلمات ومراجعة')+'</span>';
           b.addEventListener('click', open);
           var mascot=wrap.querySelector('.mascotrow');
           if(mascot) wrap.insertBefore(b, mascot); else wrap.appendChild(b);
