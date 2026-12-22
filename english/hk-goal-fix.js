@@ -120,6 +120,17 @@ var HK_GOAL = (function () {
       pct: pctOf(s), left: leftOf(s), done: pctOf(s) >= 100
     };
   }
+  /* لغة الواجهة (hk_lang_v1) */
+  function enUI() {
+    try { if (document.body && document.body.classList.contains('hk-en')) { return true; } } catch (e) {}
+    try { return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase() === 'en'; } catch (e) {}
+    return false;
+  }
+  function T(ar, e) { return enUI() ? e : ar; }
+  function enMins(n) {
+    n = Math.round(Number(n) || 0);
+    return n + (n === 1 ? ' min' : ' min');
+  }
   function arMins(n) {
     n = Math.round(Number(n) || 0);
     if (n === 1) return 'دقيقة';
@@ -131,9 +142,10 @@ var HK_GOAL = (function () {
   function cardSub() {
     var v = view();
     if (v.goalType !== 'minutes') return '';
-    if (v.done) return 'خلصت هدف اليوم ✓';
-    if (v.left <= 0) return 'خلصت هدف اليوم ✓';
-    return 'باقي ' + v.left + ' من ' + arMins(v.goalValue);
+    if (v.done) return T('خلصت هدف اليوم ✓', "Today's goal is done ✓");
+    if (v.left <= 0) return T('خلصت هدف اليوم ✓', "Today's goal is done ✓");
+    return T('باقي ' + v.left + ' من ' + arMins(v.goalValue),
+      v.left + ' of ' + enMins(v.goalValue) + ' left');
   }
 
   /* ---------------- مزامنة الودجت القديم (hk_daily_v1) ---------------- */
@@ -155,14 +167,15 @@ var HK_GOAL = (function () {
     try {
       if (window.CELEBRATE && CELEBRATE.done) {
         CELEBRATE.done({
-          message: 'خلصت هدف اليوم!',
-          sub: v.goalValue + ' دقايق قراية وتمارين النهاردة — شوف تقدمك',
+          message: T('خلصت هدف اليوم!', "Today's goal is done!"),
+          sub: T(v.goalValue + ' دقايق قراية وتمارين النهاردة — شوف تقدمك',
+            enMins(v.goalValue) + ' of reading and practice today. See your progress'),
           xp: 0
         });
         return true;
       }
     } catch (e) {}
-    try { if (typeof window.toast === 'function') window.toast('خلصت هدف اليوم ✓'); } catch (e) {}
+    try { if (typeof window.toast === 'function') window.toast(T('خلصت هدف اليوم ✓', "Today's goal is done ✓")); } catch (e) {}
     return true;
   }
 

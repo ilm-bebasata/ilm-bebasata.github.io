@@ -117,13 +117,21 @@
     }
   }
 
+  /* ---------- لغة الواجهة ---------- */
+  function enUI() {
+    try { if (document.body && document.body.classList.contains("hk-en")) { return true; } } catch (e) {}
+    try { return String(localStorage.getItem("hk_lang_v1") || "").toLowerCase() === "en"; } catch (e) {}
+    return false;
+  }
+  function navLabel() { return '<i><i class="ic-chat"></i></i>' + (enUI() ? "Chats" : "محادثات"); }
+
   /* ---------- زرار الناف بار ---------- */
   function buildNav() {
     var nav = document.querySelector(".nav");
     if (!nav || nav.querySelector('[data-nav="s-talk"]')) return;
     var b = document.createElement("button");
     b.setAttribute("data-nav", "s-talk");
-    b.innerHTML = '<i><i class="ic-chat"></i></i>محادثات';
+    b.innerHTML = navLabel();
     b.onclick = function () { if (typeof go === "function") go("s-talk"); };
     var vocabBtn = nav.querySelector('[data-nav="s-vocab"]');
     if (vocabBtn && vocabBtn.nextSibling) nav.insertBefore(b, vocabBtn.nextSibling);
@@ -163,6 +171,14 @@
 
   function boot() {
     buildScreen(); buildNav(); buildList(); hideInLibrary(); fixBack();
+    /* تبديل اللغة: اسم التاب يتغيّر مع اللغة */
+    var lg = enUI() ? "en" : "ar";
+    setInterval(function () {
+      var n = enUI() ? "en" : "ar";
+      if (n === lg) { return; }
+      lg = n;
+      try { var b = document.querySelector('.nav [data-nav="s-talk"]'); if (b) { b.innerHTML = navLabel(); } } catch (e) {}
+    }, 800);
     window.hkDialogues = { groups: GROUPS, order: OF, open: function () { if (typeof go === "function") go("s-talk"); } };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

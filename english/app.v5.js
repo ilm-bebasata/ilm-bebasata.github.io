@@ -211,6 +211,11 @@ function arMins(n){
   if(n>=3&&n<=10) return n+" دقايق";
   return n+" دقيقة";
 }
+/* لغة الواجهة (hk_lang_v1) — نصوص شاشة المسار */
+function hkEnUI(){ try{ if(document.body&&document.body.classList.contains('hk-en')) return true; }catch(e){} try{ return String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en'; }catch(e){} return false; }
+function hkT(ar,en){ return hkEnUI()?en:ar; }
+function enWords(n){ n=Math.round(Number(n)||0); return n+(n===1?" new word":" new words"); }
+function enMins(n){ n=Math.round(Number(n)||0); return n+(n===1?" min":" min"); }
 function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return i;}return L.length;}
 function toastMsg(msg){
   var d=document.getElementById("hkToast");
@@ -218,24 +223,37 @@ function toastMsg(msg){
   d.textContent=msg;d.className="on";
   clearTimeout(d._t);d._t=setTimeout(function(){d.className="";},1600);
 }
+/* تبديل اللغة: فقاعة الثعلب وخطوات المسار ترجع تترسم بالنص الصح */
+(function(){
+  var lg=hkEnUI()?'en':'ar';
+  setInterval(function(){
+    var n=hkEnUI()?'en':'ar';
+    if(n===lg) return;
+    lg=n;
+    try{ if(typeof renderPath==='function') renderPath(); }catch(e){}
+  },900);
+})();
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
   var L=pathList(); if(!L.length){box.innerHTML="";return;}
   var st=L[0];
   var fo=pathFirstOpen(L);
-  var el=document.getElementById("pUnit"); if(el) el.textContent="الوحدة 1 · "+(st.titleAr||st.title);
+  var el=document.getElementById("pUnit");
+  if(el) el.textContent=hkT("الوحدة 1 · "+(st.titleAr||st.title), "Unit 1 · "+(st.title||st.titleAr));
   var mt=document.getElementById("pMeta");
   if(mt){
     var lsn=st.chapters.length+3, wds=Object.keys(st.gloss||{}).length;
-    mt.textContent=(st.level||"A1")+" · "+lsn+" "+((lsn>=3&&lsn<=10)?"دروس":"درس")+" · "+wds+" "+((wds>=3&&wds<=10)?"كلمات":"كلمة");
+    mt.textContent=hkEnUI()
+      ? ((st.level||"A1")+" · "+lsn+(lsn===1?" lesson":" lessons")+" · "+wds+(wds===1?" word":" words"))
+      : ((st.level||"A1")+" · "+lsn+" "+((lsn>=3&&lsn<=10)?"دروس":"درس")+" · "+wds+" "+((wds>=3&&wds<=10)?"كلمات":"كلمة"));
   }
   var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
   var steps=[
-    {k:"words", label:"الكلمات", open:true},
-    {k:"story", label:"القصة · الجزء 1", open:true},
-    {k:"test",  label:"اختبار الكلمات", open:false},
-    {k:"quiz",  label:"الفهم", open:false}
+    {k:"words", label:hkT("الكلمات","Words"), open:true},
+    {k:"story", label:hkT("القصة · الجزء 1","Story · part 1"), open:true},
+    {k:"test",  label:hkT("اختبار الكلمات","Word test"), open:false},
+    {k:"quiz",  label:hkT("الفهم","Comprehension"), open:false}
   ];
   var doneSteps=S.read[st.id]?1:0;
   var html="";
@@ -253,7 +271,9 @@ function renderPath(){
   var fm=document.getElementById("foxMsg");
   if(fm){
     var nw=Object.keys(st.gloss||{}).length, nm=Number(st.minutes)||5;
-    fm.textContent=(doneSteps?"كمّل! ":"يلا نبدأ! ")+arWords(nw)+" في "+arMins(nm);
+    fm.textContent=hkEnUI()
+      ? ((doneSteps?"Keep going! ":"Let's start! ")+enWords(nw)+" in "+enMins(nm))
+      : ((doneSteps?"كمّل! ":"يلا نبدأ! ")+arWords(nw)+" في "+arMins(nm));
   }
 }
 function pathStart(){ pathTapStep(1); }

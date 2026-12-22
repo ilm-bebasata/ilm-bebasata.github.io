@@ -27,6 +27,39 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  /* لغة الواجهة (hk_lang_v1) */
+  function enUI() {
+    try { if (document.body && document.body.classList.contains('hk-en')) { return true; } } catch (e) {}
+    try { return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase() === 'en'; } catch (e) {}
+    return false;
+  }
+  function T(ar, e) { return enUI() ? e : ar; }
+  var LNAME_EN = { A1: 'Beginner', A2: 'Pre-intermediate', B1: 'Intermediate', B2: 'Upper intermediate', C1: 'Advanced', C2: 'Mastery' };
+  function lname(lv) { return enUI() ? (LNAME_EN[lv] || lv) : (LNAME[lv] || lv); }
+  /* أسئلة الاختبار بتتبني بنص عربي مرة واحدة، فبنتنرجمها وقت العرض */
+  var QMAP = {
+    'كلمة في جملة': 'Word in a sentence',
+    'الكلمة الناقصة': 'Missing word',
+    'رتّب الجملة': 'Order the sentence',
+    'فهم من القصة': 'Story understanding'
+  };
+  function trQ(s) {
+    if (!enUI() || !s) { return s; }
+    if (QMAP[s]) { return QMAP[s]; }
+    var m = /^إيه معنى «(.+)» في الجملة دي؟$/.exec(s);
+    if (m) { return 'What does “' + m[1] + '” mean in this sentence?'; }
+    if (s === 'اختار الكلمة اللي تكمّل الجملة') { return 'Choose the word that completes the sentence'; }
+    if (s === 'دوس على الكلمات بالترتيب الصح') { return 'Tap the words in the right order'; }
+    if (s === 'بعد الجملتين دول، إيه اللي جاي في القصة؟') { return 'After these two sentences, what comes next in the story?'; }
+    if (s === 'الجملة دي من أنهي قصة؟') { return 'Which story is this sentence from?'; }
+    m = /^الجملة اللي بعدها: (.+)$/.exec(s);
+    if (m) { return 'Next sentence: ' + m[1]; }
+    m = /^الجملة: (.+)$/.exec(s);
+    if (m) { return 'Sentence: ' + m[1]; }
+    m = /^من قصة: (.+)$/.exec(s);
+    if (m) { return 'From the story: ' + m[1]; }
+    return s;
+  }
   /* اسم القصة زي كروت المكتبة: الإنجليزي الأول والعربي بعده */
   function storyLabel(s) {
     if (!s) { return ''; }
@@ -451,6 +484,13 @@
     '.hkex-wrong .q{display:block;color:#DCEAEF;font-weight:700;}',
     '.hkex-wrong .a{display:block;color:#7DE04A;font-weight:800;margin-top:2px;}',
     /* كارت آخر المسار */
+    '.hkex-card-path[dir=ltr]{direction:ltr;text-align:left;}',
+    '.hkex-card-path[dir=ltr] .tx,.hkex-card-path[dir=ltr] .k,.hkex-card-path[dir=ltr] .l,.hkex-card-path[dir=ltr] .t{text-align:left;}',
+    '#hkexRoot[dir=ltr] .hkex-pad{direction:ltr;}',
+    '#hkexRoot[dir=ltr] .hkex-card,#hkexRoot[dir=ltr] .hkex-h1,#hkexRoot[dir=ltr] .hkex-sub,',
+    '#hkexRoot[dir=ltr] .hkex-note,#hkexRoot[dir=ltr] .hkex-kick,#hkexRoot[dir=ltr] .hkex-q,',
+    '#hkexRoot[dir=ltr] .hkex-meta,#hkexRoot[dir=ltr] .hkex-fb,#hkexRoot[dir=ltr] .hkex-pass{text-align:left;direction:ltr;}',
+    '#hkexRoot[dir=ltr] .hkex-top{direction:ltr;}',
     '.hkex-card-path{direction:rtl;background:var(--ds-surface,#17292F);border:1px solid var(--ds-border,#223C45);border-radius:18px;padding:16px;margin:16px 0 6px;color:var(--ds-ink,#EAF2F5);font-family:var(--ds-ar,Cairo,"Segoe UI",Tahoma,sans-serif);}',
     '.hkex-card-path .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ds-border,#223C45);}',
     '.hkex-card-path .row:first-of-type{border-top:0;padding-top:2px;}',
@@ -494,13 +534,13 @@
     r.id = 'hkexRoot';
     r.setAttribute('role', 'dialog');
     r.setAttribute('aria-modal', 'true');
-    r.setAttribute('dir', 'rtl');
+    r.setAttribute('dir', enUI() ? 'ltr' : 'rtl');
     var top = mk('div', 'hkex-top');
     var x = mk('button', 'hkex-x', '✕');
     x.type = 'button';
-    x.setAttribute('aria-label', 'إغلاق');
+    x.setAttribute('aria-label', T('إغلاق', 'Close'));
     x.onclick = closeExam;
-    var t = mk('div', 'hkex-ttl', 'اختبار');
+    var t = mk('div', 'hkex-ttl', T('اختبار', 'Test'));
     top.appendChild(x); top.appendChild(t);
     var pad = mk('div', 'hkex-pad');
     r.appendChild(top); r.appendChild(pad);
@@ -532,10 +572,10 @@
     var lv = currentLevel();
     var stories = (scope === 'unit') ? unitStories(lv, unitIdx) : levelStories(lv);
     var p = pool(lv, stories);
-    if (!p.sents.length) { toast('محتوى المستوى ده لسه مش جاهز'); return false; }
+    if (!p.sents.length) { toast(T('محتوى المستوى ده لسه مش جاهز', 'This level has no content yet')); return false; }
     var total = (scope === 'unit') ? CP_TOTAL : LV_TOTAL;
     var qs = buildQuestions(p, planFor(total, scope));
-    if (qs.length < 3) { toast('محتوى المستوى ده لسه مش جاهز'); return false; }
+    if (qs.length < 3) { toast(T('محتوى المستوى ده لسه مش جاهز', 'This level has no content yet')); return false; }
     var prev = lastIdsFor(lv, scope, unitIdx);
     var ids = qs.map(function (q) { return q.key; }).join('|');
     if (prev === ids && qs.length === prev.split('|').length) { qs = buildQuestions(p, planFor(total, scope)); }
@@ -550,6 +590,7 @@
 
   function render() {
     if (!UI.root) { return; }
+    try { UI.root.setAttribute('dir', enUI() ? 'ltr' : 'rtl'); } catch (e) {}
     if (UI.timer) { clearTimeout(UI.timer); UI.timer = null; }
     UI.root.scrollTop = 0;
     if (UI.view === 'intro') { viewIntro(); }
@@ -561,18 +602,25 @@
     var ex = UI.ex;
     var lv = ex.lv, isUnit = ex.scope === 'unit';
     var passN = isUnit ? CP_PASS : LV_PASS, total = isUnit ? CP_TOTAL : LV_TOTAL;
-    UI.title.textContent = isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + lv);
+    UI.title.textContent = isUnit
+      ? T('اختبار الجزء ' + (ex.unit + 1), 'Part ' + (ex.unit + 1) + ' test')
+      : T('اختبار ' + lv, lv + ' test');
     var h = '';
     h += '<div class="hkex-card">';
-    h += '<p class="hkex-kick">' + (isUnit ? 'Checkpoint · آخر الجزء' : 'آخر المستوى') + '</p>';
-    h += '<h1 class="hkex-h1">' + (isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + lv + ' · ' + LNAME[lv])) + '</h1>';
+    h += '<p class="hkex-kick">' + (isUnit ? T('Checkpoint · آخر الجزء', 'Checkpoint · end of part') : T('آخر المستوى', 'Level test')) + '</p>';
+    h += '<h1 class="hkex-h1">' + (isUnit
+      ? T('اختبار الجزء ' + (ex.unit + 1), 'Part ' + (ex.unit + 1) + ' test')
+      : T('اختبار ' + lv + ' · ' + LNAME[lv], lv + ' · ' + lname(lv) + ' test')) + '</h1>';
     h += '<p class="hkex-sub">' + (isUnit
-      ? ('5 أسئلة من اللي قريته في الجزء ده بس. تعدّي ' + passN + ' من ' + total + ' وتفتح الجزء اللي بعده.')
-      : (total + ' سؤال من كل اللي في ' + lv + '. تعدّي ' + passN + ' من ' + total + ' (70%) وتفتح ' + (nextLevel(lv) || 'آخر مستوى') + '.')) + '</p>';
-    h += '<p class="hkex-note" style="margin-top:0">مفيش قلوب · مفيش انتظار · تعدّي أو تغلط تقدر تعيد على طول</p>';
+      ? T('5 أسئلة من اللي قريته في الجزء ده بس. تعدّي ' + passN + ' من ' + total + ' وتفتح الجزء اللي بعده.',
+          '5 questions from what you read in this part only. Pass ' + passN + ' of ' + total + ' to open the next part.')
+      : T(total + ' سؤال من كل اللي في ' + lv + '. تعدّي ' + passN + ' من ' + total + ' (70%) وتفتح ' + (nextLevel(lv) || 'آخر مستوى') + '.',
+          total + ' questions from all of ' + lv + '. Pass ' + passN + ' of ' + total + ' (70%) to open ' + (nextLevel(lv) || 'the last level') + '.')) + '</p>';
+    h += '<p class="hkex-note" style="margin-top:0">' + T('مفيش قلوب · مفيش انتظار · تعدّي أو تغلط تقدر تعيد على طول',
+      'No hearts · no waiting · pass or miss, you can retry right away') + '</p>';
     h += '</div>';
-    h += '<button class="hkex-btn" id="hkexStart">ابدأ</button>';
-    h += '<button class="hkex-btn ghost" id="hkexLater">مش دلوقتي</button>';
+    h += '<button class="hkex-btn" id="hkexStart">' + T('ابدأ', 'Start') + '</button>';
+    h += '<button class="hkex-btn ghost" id="hkexLater">' + T('مش دلوقتي', 'Not now') + '</button>';
     UI.body.innerHTML = h;
     document.getElementById('hkexStart').onclick = function () { UI.view = 'q'; UI.i = 0; UI.answered = false; render(); };
     document.getElementById('hkexLater').onclick = closeExam;
@@ -585,18 +633,18 @@
     var q = ex.qs[ex.i];
     var total = ex.qs.length;
     var pct = Math.round(ex.i / total * 100);
-    UI.title.textContent = q.kicker;
+    UI.title.textContent = trQ(q.kicker);
     var h = '';
     h += '<div class="hkex-bar"><i style="width:' + pct + '%"></i></div>';
-    h += '<div class="hkex-meta"><span>سؤال ' + (ex.i + 1) + ' من ' + total + '</span><span>' + esc(ex.lv) + '</span></div>';
+    h += '<div class="hkex-meta"><span>' + T('سؤال ' + (ex.i + 1) + ' من ' + total, 'Question ' + (ex.i + 1) + ' of ' + total) + '</span><span>' + esc(ex.lv) + '</span></div>';
     h += '<div class="hkex-card">';
-    h += '<p class="hkex-kick">' + esc(q.kicker) + '</p>';
+    h += '<p class="hkex-kick">' + esc(trQ(q.kicker)) + '</p>';
     if (q.passage) { h += '<div class="hkex-pass">' + esc(q.passage).replace(/____/g, '<b>____</b>') + '</div>'; }
-    h += '<p class="hkex-q">' + esc(q.prompt) + '</p>';
+    h += '<p class="hkex-q">' + esc(trQ(q.prompt)) + '</p>';
     if (q.type === 'order') {
       h += '<div class="hkex-slot" id="hkexSlot"></div>';
       h += '<div class="hkex-bank" id="hkexBank"></div>';
-      h += '<button class="hkex-btn" id="hkexCheck" disabled>تحقق</button>';
+      h += '<button class="hkex-btn" id="hkexCheck" disabled>' + T('تحقق', 'Check') + '</button>';
     } else {
       for (var i = 0; i < q.options.length; i++) {
         h += '<button class="hkex-opt' + (q.ltrOpts ? ' ltr' : '') + '" data-i="' + i + '">' +
@@ -672,7 +720,7 @@
     var fb = document.getElementById('hkexFb');
     if (fb) {
       fb.className = 'hkex-fb ' + (ok ? 'good' : 'bad');
-      fb.innerHTML = ok ? '✓ تمام، كده صح' : ('✗ الترتيب الصح: ' + esc(q.explain));
+      fb.innerHTML = ok ? T('✓ تمام، كده صح', '✓ Correct') : (T('✗ الترتيب الصح: ', '✗ Correct order: ') + esc(trQ(q.explain)));
     }
     UI.ex.answers.push({ q: q, ok: ok, mine: o.placed.map(function (x) { return x.t; }).join(' '), right: q.explain });
     var chk = document.getElementById('hkexCheck');
@@ -695,7 +743,7 @@
     var fb = document.getElementById('hkexFb');
     if (fb) {
       fb.className = 'hkex-fb ' + (ok ? 'good' : 'bad');
-      fb.innerHTML = ok ? '✓ صح' : ('✗ الصح: ' + esc(q.options[q.answer]));
+      fb.innerHTML = ok ? T('✓ صح', '✓ Correct') : (T('✗ الصح: ', '✗ Right answer: ') + esc(q.options[q.answer]));
     }
     ex.answers.push({ q: q, ok: ok, mine: q.options[i], right: q.options[q.answer] });
     UI.timer = setTimeout(function () { UI.timer = null; ex.i++; UI.answered = false; render(); }, ok ? 850 : 1700);
@@ -742,11 +790,14 @@
       h += '<li>';
       h += '<span class="k">' + esc(a.q.kicker) + '</span>';
       h += '<span class="q">' + esc(a.q.prompt) + '</span>';
-      h += '<span class="a">الصح: ' + esc(a.right) + '</span>';
+      h += '<span class="a">' + T('الصح: ', 'Answer: ') + esc(a.right) + '</span>';
       h += '</li>';
     }
     if (!n) { return ''; }
-    if (n > shown) { h += '<li style="color:#8FA6B0;font-weight:700">وكمان ' + (n - shown) + ' سؤال تاني</li>'; }
+    if (n > shown) {
+      h += '<li style="color:#8FA6B0;font-weight:700">' + T('وكمان ' + (n - shown) + ' سؤال تاني',
+        'and ' + (n - shown) + ((n - shown) === 1 ? ' more question' : ' more questions')) + '</li>';
+    }
     return '<ul class="hkex-wrong">' + h + '</ul>';
   }
   function firstWrongSid(ex) {
@@ -760,29 +811,34 @@
     if (!ex || !ex.result) { UI.view = 'intro'; render(); return; }
     var r = ex.result, isUnit = ex.scope === 'unit';
     var nx = nextLevel(ex.lv);
-    UI.title.textContent = isUnit ? ('اختبار الجزء ' + (ex.unit + 1)) : ('اختبار ' + ex.lv);
+    UI.title.textContent = isUnit
+      ? T('اختبار الجزء ' + (ex.unit + 1), 'Part ' + (ex.unit + 1) + ' test')
+      : T('اختبار ' + ex.lv, ex.lv + ' test');
     var h = '';
     h += '<div class="hkex-card" style="text-align:center">';
-    h += '<p class="hkex-kick">' + (r.pass ? (isUnit ? 'الجزء خلص' : 'المستوى خلص') : 'لسه') + '</p>';
+    h += '<p class="hkex-kick">' + (r.pass ? (isUnit ? T('الجزء خلص', 'Part done') : T('المستوى خلص', 'Level done')) : T('لسه', 'Not yet')) + '</p>';
     h += '<div class="hkex-big ' + (r.pass ? 'hkex-ok' : 'hkex-no') + '"><span dir="ltr">' + r.score + ' / ' + r.total + '</span></div>';
     h += '<p class="hkex-sub" style="margin:0">' + (r.pass
-      ? (isUnit ? ('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.')
-        : ('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح بالكامل.') : 'ده آخر مستوى في التطبيق.')))
-      : ('محتاج ' + (isUnit ? CP_PASS : LV_PASS) + ' عشان تعدّي. جرب تاني على طول، مفيش انتظار.')) + '</p>';
+      ? (isUnit ? T('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.',
+            'You passed part ' + (ex.unit + 1) + ' — the next part is open.')
+        : T('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح بالكامل.') : 'ده آخر مستوى في التطبيق.'),
+            'You passed ' + ex.lv + ' — ' + (nx ? ('the next level, ' + nx + ', is fully open.') : 'this is the last level in the app.')))
+      : T('محتاج ' + (isUnit ? CP_PASS : LV_PASS) + ' عشان تعدّي. جرب تاني على طول، مفيش انتظار.',
+          'You need ' + (isUnit ? CP_PASS : LV_PASS) + ' to pass. Try again right away, there is no waiting.')) + '</p>';
     h += '</div>';
     if (!r.pass) {
       var wl = wrongList(ex);
       if (wl) {
-        h += '<div class="hkex-card"><p class="hkex-kick" style="color:#FF9A93">اللي غلطت فيه بس</p>' + wl + '</div>';
+        h += '<div class="hkex-card"><p class="hkex-kick" style="color:#FF9A93">' + T('اللي غلطت فيه بس', 'What you missed') + '</p>' + wl + '</div>';
       }
     }
     if (r.pass) {
-      h += '<button class="hkex-btn" id="hkexGo">' + (isUnit ? 'كمّل المسار' : (nx ? ('يلا على ' + nx) : 'تمام')) + '</button>';
+      h += '<button class="hkex-btn" id="hkexGo">' + (isUnit ? T('كمّل المسار', 'Continue the path') : (nx ? T('يلا على ' + nx, 'Go to ' + nx) : T('تمام', 'OK'))) + '</button>';
     } else {
-      h += '<button class="hkex-btn" id="hkexAgain">جرب تاني</button>';
-      if (firstWrongSid(ex)) { h += '<button class="hkex-btn ghost" id="hkexReview">راجع اللي ضعيف فيه</button>'; }
+      h += '<button class="hkex-btn" id="hkexAgain">' + T('جرب تاني', 'Try again') + '</button>';
+      if (firstWrongSid(ex)) { h += '<button class="hkex-btn ghost" id="hkexReview">' + T('راجع اللي ضعيف فيه', 'Review your weak spots') + '</button>'; }
     }
-    h += '<button class="hkex-btn ghost" id="hkexBack">رجّعني للمسار</button>';
+    h += '<button class="hkex-btn ghost" id="hkexBack">' + T('رجّعني للمسار', 'Back to the path') + '</button>';
     UI.body.innerHTML = h;
     if (r.pass) {
       document.getElementById('hkexGo').onclick = function () { closeExam(); try { go('s-path'); } catch (e) {} };
@@ -815,7 +871,7 @@
       var read = readMap(), readCount = 0, i;
       for (i = 0; i < st.length; i++) { if (read[st[i].id]) { readCount++; } }
       var u = checkpointUnit(lv), up = unitProgress(lv, u), cp = unitPassed(lv, u), lp = levelPassed(lv);
-      var sig = [lv, u, up.done, up.total, cp, lp, readCount, st.length, !!lockNextCard()].join('|');
+      var sig = [lv, u, up.done, up.total, cp, lp, readCount, st.length, !!lockNextCard(), enUI() ? 'en' : 'ar'].join('|');
       if (!force && sig === cardSig && document.getElementById('hkExamCard')) { return; }
       cardSig = sig;
       var old = document.getElementById('hkExamCard');
@@ -827,33 +883,44 @@
       }
       var nx = nextLevel(lv);
       var h = '';
-      h += '<div id="hkExamCard" class="hkex-card-path">';
-      h += '<div style="font-size:12px;font-weight:800;color:#8FA6B0;margin:0 0 6px">آخر المسار · قرأت ' + arCount(readCount, F_STORY) + ' من ' + arCount(st.length, F_STORY) + ' في ' + lv + '</div>';
+      h += '<div id="hkExamCard" class="hkex-card-path"' + (enUI() ? ' dir="ltr"' : '') + '>';
+      h += '<div style="font-size:12px;font-weight:800;color:#8FA6B0;margin:0 0 6px">' +
+        T('آخر المسار · قرأت ' + arCount(readCount, F_STORY) + ' من ' + arCount(st.length, F_STORY) + ' في ' + lv,
+          'End of the path · read ' + readCount + ' of ' + st.length + ' stories in ' + lv) + '</div>';
       /* Checkpoint */
       h += '<div class="row"><div class="tx">';
-      h += '<b>اختبار الجزء ' + (u + 1) + ' <span style="font-size:11px;color:#3FD4C0;font-weight:800">Checkpoint</span></b>';
-      h += '<span>' + (cp ? 'عدّيته ✓' : (up.complete ? '5 أسئلة من الجزء ده · دقيقة واحدة · يفتح الجزء اللي بعده' : ('لسه فاضل ' + arCount(up.total - up.done, F_STORY) + ' في الجزء ده'))) + '</span>';
+      h += '<b>' + T('اختبار الجزء ' + (u + 1), 'Part ' + (u + 1) + ' test') + ' <span style="font-size:11px;color:#3FD4C0;font-weight:800">Checkpoint</span></b>';
+      h += '<span>' + (cp ? T('عدّيته ✓', 'Passed ✓')
+        : (up.complete ? T('5 أسئلة من الجزء ده · دقيقة واحدة · يفتح الجزء اللي بعده',
+            '5 questions from this part · about a minute · opens the next part')
+        : T('لسه فاضل ' + arCount(up.total - up.done, F_STORY) + ' في الجزء ده',
+            (up.total - up.done) + ((up.total - up.done) === 1 ? ' story' : ' stories') + ' left in this part'))) + '</span>';
       h += '</div>';
-      h += '<button class="go' + (cp ? ' done' : '') + '" id="hkexCpGo"' + ((!cp && !up.complete) ? ' disabled' : '') + '>' + (cp ? 'أعد' : (up.complete ? 'ابدأ' : 'مقفول')) + '</button>';
+      h += '<button class="go' + (cp ? ' done' : '') + '" id="hkexCpGo"' + ((!cp && !up.complete) ? ' disabled' : '') + '>' +
+        (cp ? T('أعد', 'Retake') : (up.complete ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
       h += '</div>';
       /* Level exam */
       h += '<div class="row"><div class="tx">';
-      h += '<b>اختبار ' + lv + '</b>';
-      h += '<span>' + (lp ? ('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20') : ('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx + ' كله') : ''))) + '</span>';
+      h += '<b>' + T('اختبار ' + lv, lv + ' test') + '</b>';
+      h += '<span>' + (lp
+        ? T('عدّيت ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' من 20',
+            'Passed ' + lv + ' ✓ ' + (examState().levels[lv].best || '') + ' of 20')
+        : T('20 سؤال من كل المستوى · تعدّي 14 (70%)' + (nx ? (' وتفتح ' + nx + ' كله') : ''),
+            '20 questions from the whole level · pass 14 (70%)' + (nx ? (' and open all of ' + nx) : ''))) + '</span>';
       h += '</div>';
-      h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo">' + (lp ? 'أعد' : 'ابدأ') + '</button>';
+      h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo">' + (lp ? T('أعد', 'Retake') : T('ابدأ', 'Start')) + '</button>';
       h += '</div>';
       /* كارت المستوى اللي بعده (بيتعرض بس لو مفيش كارت من إيجنت القفل) */
       if (nx && !document.getElementById('hklNextCard')) {
         var nStories = levelStories(nx), first = nStories[0], second = nStories[1];
         h += '<div class="hkex-next">';
-        h += '<div class="k">الجاي بعد ' + lv + '</div>';
-        h += '<div class="t">' + nx + ' · ' + (LNAME[nx] || '') + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#8FA6B0" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>';
+        h += '<div class="k">' + T('الجاي بعد ' + lv, 'Next after ' + lv) + '</div>';
+        h += '<div class="t">' + nx + ' · ' + lname(nx) + ' <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#8FA6B0" stroke-width="2" style="vertical-align:-2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>';
         if (first) {
           var two = storyLabel(first) + (second ? (' · ' + storyLabel(second)) : '');
-          h += '<div class="l">أول قصتين: ' + two + '</div>';
+          h += '<div class="l">' + T('أول قصتين: ', 'First 2 stories: ') + two + '</div>';
         }
-        h += '<div class="l" style="margin-top:4px">الباقي بيفتح لما تخلص ' + lv + '</div>';
+        h += '<div class="l" style="margin-top:4px">' + T('الباقي بيفتح لما تخلص ' + lv, 'The rest open when you finish ' + lv) + '</div>';
         h += '<div class="hkex-chips">';
         for (i = ORDER.indexOf(nx); i < ORDER.length; i++) {
           h += '<span class="' + (ORDER[i] === nx ? 'on' : '') + '">' + ORDER[i] + '</span>';
@@ -875,7 +942,7 @@
     try {
       if (!el || el.querySelector('#hkexLockBtn')) { return; }
       var lv = currentLevel();
-      var b = mk('button', 'go', 'اعمل اختبار ' + lv);
+      var b = mk('button', 'go', T('اعمل اختبار ' + lv, 'Take the ' + lv + ' test'));
       b.id = 'hkexLockBtn';
       b.type = 'button';
       b.style.marginTop = '10px';
@@ -901,6 +968,15 @@
   function boot() {
     injectCSS();
     hookPath();
+    /* تبديل اللغة: الكارت والشاشة المفتوحة يرجعوا يترسموا بالنص الصح */
+    var _lg = enUI() ? 'en' : 'ar';
+    setInterval(function () {
+      var n = enUI() ? 'en' : 'ar';
+      if (n === _lg) { return; }
+      _lg = n;
+      try { refreshCard(true); } catch (e) {}
+      try { if (UI.root && UI.view) { render(); } } catch (e) {}
+    }, 700);
     refreshCard(true);
     var n = 0;
     var iv = setInterval(function () {
