@@ -517,6 +517,11 @@
          وزر الإغلاق يبقى هو اللي فوق فعلًا. */
       var onb = document.getElementById("onb");
       if (onb && !onb.classList.contains("hide") && getComputedStyle(onb).display !== "none") return;
+      /* فلو الترحيب الجديد (hk-onb.js) لسه شغال؟ الدليل يستنى برضه */
+      var onb2 = document.getElementById("hkOnb");
+      var onbDone = false;
+      try { var o2 = JSON.parse(lsGet("hk_onb_v1") || "null"); onbDone = !!(o2 && o2.done); } catch (e) {}
+      if (!onbDone && onb2 && !onb2.classList.contains("hide")) return;
       clearInterval(t);
       showOverlay();
     }, 400);

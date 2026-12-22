@@ -266,6 +266,8 @@
   }
 
   function finish(withAccount) {
+    /* الدليل (guide.js) مش هيفتح فوق الفلو ده — الفلو نفسه بيشرح كل حاجة */
+    try { lset('hk_guide_v1', '1'); } catch (e) {}
     lset(K_ONB, JSON.stringify({done: true, v: 2, level: ST.level || 'A1', why: ST.why, mins: ST.mins || 20, goal: ST.why, account: !!withAccount, at: Date.now()}));
     close();
     try { if (window.go) { go('s-path'); } } catch (e) {}
