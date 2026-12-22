@@ -1,8 +1,8 @@
 var STORIES_A1_CORE=[
  {
   "id": "course",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "classroom",
   "title": "The First Lesson",
@@ -27,6 +27,30 @@ var STORIES_A1_CORE=[
    {
     "w": "report",
     "ar": "تقرير"
+   },
+   {
+    "w": "say",
+    "ar": "يقول"
+   },
+   {
+    "w": "want",
+    "ar": "عايز"
+   },
+   {
+    "w": "work",
+    "ar": "شغل / يشتغل"
+   },
+   {
+    "w": "learn",
+    "ar": "يتعلم"
+   },
+   {
+    "w": "day",
+    "ar": "يوم"
+   },
+   {
+    "w": "question",
+    "ar": "سؤال"
    }
   ],
   "chapters": [
@@ -353,8 +377,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "shopnextdoor",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 5,
   "art": "shopfront",
   "title": "The Shop Next Door",
@@ -379,6 +403,30 @@ var STORIES_A1_CORE=[
    {
     "w": "deal",
     "ar": "صفقة / اتفاق"
+   },
+   {
+    "w": "shop",
+    "ar": "محل"
+   },
+   {
+    "w": "price",
+    "ar": "سعر"
+   },
+   {
+    "w": "pay",
+    "ar": "يدفع"
+   },
+   {
+    "w": "small",
+    "ar": "صغير"
+   },
+   {
+    "w": "man",
+    "ar": "راجل"
+   },
+   {
+    "w": "day",
+    "ar": "يوم"
    }
   ],
   "chapters": [
@@ -462,8 +510,8 @@ var STORIES_A1_CORE=[
   "lesson": {
    "grammar": [
     {
-     "t": "الأسئلة والنفي بـ does",
-     "b": "مع he / she / it بنستخدم does والفعل يرجع زي ما هو: Does he sell covers? / He does not allow that. مش بنقول does not allows."
+     "t": "النفي بـ does",
+     "b": "مع he / she / it بنستخدم does not والفعل يرجع لأصله من غير s: Ali does not allow that = علي مش بيسمح بكده. مش بنقول does not allows."
     },
     {
      "t": "for + السعر",
@@ -718,8 +766,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "oldcomputer",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "office",
   "title": "The Old Computer",
@@ -735,7 +783,7 @@ var STORIES_A1_CORE=[
    },
    {
     "w": "record",
-    "ar": "سجل / تسجيل"
+    "ar": "سجل"
    },
    {
     "w": "design",
@@ -744,6 +792,30 @@ var STORIES_A1_CORE=[
    {
     "w": "account",
     "ar": "حساب"
+   },
+   {
+    "w": "work",
+    "ar": "شغل / يشتغل"
+   },
+   {
+    "w": "new",
+    "ar": "جديد"
+   },
+   {
+    "w": "old",
+    "ar": "قديم"
+   },
+   {
+    "w": "number",
+    "ar": "رقم"
+   },
+   {
+    "w": "use",
+    "ar": "يستخدم"
+   },
+   {
+    "w": "price",
+    "ar": "سعر"
    }
   ],
   "chapters": [
@@ -827,8 +899,8 @@ var STORIES_A1_CORE=[
      "b": "it للشيء الواحد: The computer is old, but it still works. وthey للجمع: The figures are ready, and they are right."
     },
     {
-     "t": "can / cannot",
-     "b": "can = يقدر: no one can change it. وcannot = مش قادر: He cannot get up."
+     "t": "can = يقدر",
+     "b": "can + الفعل زي ما هو: no one can change it = مفيش حد يقدر يغيّره. الفعل بعد can بييجي من غير to ومن غير s."
     },
     {
      "t": "in / on مع الكمبيوتر",
@@ -1052,8 +1124,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "twodays",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "door",
   "title": "Two Days in Bed",
@@ -1078,6 +1150,30 @@ var STORIES_A1_CORE=[
    {
     "w": "pulse",
     "ar": "نبض"
+   },
+   {
+    "w": "father",
+    "ar": "أب / أبو"
+   },
+   {
+    "w": "doctor",
+    "ar": "دكتور"
+   },
+   {
+    "w": "body",
+    "ar": "جسم"
+   },
+   {
+    "w": "pain",
+    "ar": "وجع"
+   },
+   {
+    "w": "bed",
+    "ar": "سرير"
+   },
+   {
+    "w": "rest",
+    "ar": "يستريح"
    }
   ],
   "chapters": [
@@ -1388,8 +1484,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "cupfinal",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "school",
   "title": "The Cup Final",
@@ -1405,7 +1501,7 @@ var STORIES_A1_CORE=[
    },
    {
     "w": "support",
-    "ar": "يشجع / يدعم"
+    "ar": "يشجع"
    },
    {
     "w": "event",
@@ -1414,6 +1510,30 @@ var STORIES_A1_CORE=[
    {
     "w": "individual",
     "ar": "فرد"
+   },
+   {
+    "w": "team",
+    "ar": "فريق"
+   },
+   {
+    "w": "win",
+    "ar": "يكسب"
+   },
+   {
+    "w": "play",
+    "ar": "يلعب"
+   },
+   {
+    "w": "big",
+    "ar": "كبير"
+   },
+   {
+    "w": "small",
+    "ar": "صغير"
+   },
+   {
+    "w": "game",
+    "ar": "ماتش / لعبة"
    }
   ],
   "chapters": [
@@ -1501,8 +1621,8 @@ var STORIES_A1_CORE=[
      "b": "one = واحد، the others = الباقيين: One man leads the team, and the others listen."
     },
     {
-     "t": "has / have",
-     "b": "مع he / she / it بنقول has: Adam has a role. ومع I / we / they / you بنقول have: they have a big cup."
+     "t": "give + شخص + حاجة (مفعولين)",
+     "b": "بعض الأفعال بتاخد مفعولين: give + الشخص + الحاجة. One good action from Adam gives the team the equaliser = حركة حلوة من آدم إدّت الفريق هدف التعادل. الأول الشخص (the team) وبعده الحاجة (the equaliser)."
     },
     {
      "t": "each + اسم مفرد",
@@ -1733,8 +1853,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "newroad",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "station",
   "title": "The New Road",
@@ -1759,6 +1879,30 @@ var STORIES_A1_CORE=[
    {
     "w": "public",
     "ar": "عام / الناس"
+   },
+   {
+    "w": "town",
+    "ar": "بلدة / مدينة صغيرة"
+   },
+   {
+    "w": "road",
+    "ar": "طريق"
+   },
+   {
+    "w": "plan",
+    "ar": "خطة"
+   },
+   {
+    "w": "people",
+    "ar": "ناس"
+   },
+   {
+    "w": "new",
+    "ar": "جديد"
+   },
+   {
+    "w": "build",
+    "ar": "يبني"
    }
   ],
   "chapters": [
@@ -2073,8 +2217,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "letterfar",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "envelope",
   "title": "A Letter from Far Away",
@@ -2099,6 +2243,30 @@ var STORIES_A1_CORE=[
    {
     "w": "remain",
     "ar": "يفضل"
+   },
+   {
+    "w": "friend",
+    "ar": "صاحب"
+   },
+   {
+    "w": "letter",
+    "ar": "جواب"
+   },
+   {
+    "w": "city",
+    "ar": "مدينة"
+   },
+   {
+    "w": "people",
+    "ar": "ناس"
+   },
+   {
+    "w": "music",
+    "ar": "مزيكا"
+   },
+   {
+    "w": "old",
+    "ar": "قديم"
    }
   ],
   "chapters": [
@@ -2428,8 +2596,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "newjob",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "decision",
   "title": "The New Job",
@@ -2449,11 +2617,39 @@ var STORIES_A1_CORE=[
    },
    {
     "w": "research",
-    "ar": "بحث / يبحث"
+    "ar": "بحث"
    },
    {
     "w": "situation",
     "ar": "موقف / حالة"
+   },
+   {
+    "w": "job",
+    "ar": "شغل"
+   },
+   {
+    "w": "work",
+    "ar": "شغل / يشتغل"
+   },
+   {
+    "w": "office",
+    "ar": "مكتب"
+   },
+   {
+    "w": "company",
+    "ar": "شركة"
+   },
+   {
+    "w": "manager",
+    "ar": "مدير"
+   },
+   {
+    "w": "plan",
+    "ar": "خطة"
+   },
+   {
+    "w": "month",
+    "ar": "شهر"
    }
   ],
   "chapters": [
@@ -2763,8 +2959,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "oldbook",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "bookshop",
   "title": "The Old Book",
@@ -2789,6 +2985,34 @@ var STORIES_A1_CORE=[
    {
     "w": "however",
     "ar": "لكن / مع ذلك"
+   },
+   {
+    "w": "book",
+    "ar": "كتاب"
+   },
+   {
+    "w": "find",
+    "ar": "يلاقي"
+   },
+   {
+    "w": "old",
+    "ar": "قديم"
+   },
+   {
+    "w": "read",
+    "ar": "يقرا"
+   },
+   {
+    "w": "story",
+    "ar": "حكاية"
+   },
+   {
+    "w": "money",
+    "ar": "فلوس"
+   },
+   {
+    "w": "town",
+    "ar": "بلدة / مدينة صغيرة"
    }
   ],
   "chapters": [
@@ -3102,8 +3326,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "cakegift",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 5,
   "art": "cake",
   "title": "A Cake for the Neighbor",
@@ -3128,6 +3352,34 @@ var STORIES_A1_CORE=[
    {
     "w": "perhaps",
     "ar": "يمكن"
+   },
+   {
+    "w": "neighbor",
+    "ar": "جار"
+   },
+   {
+    "w": "birthday",
+    "ar": "عيد ميلاد"
+   },
+   {
+    "w": "cake",
+    "ar": "كيكة"
+   },
+   {
+    "w": "father",
+    "ar": "أب / أبو"
+   },
+   {
+    "w": "shop",
+    "ar": "محل"
+   },
+   {
+    "w": "open",
+    "ar": "فاتح / يفتح"
+   },
+   {
+    "w": "happy",
+    "ar": "مبسوط"
    }
   ],
   "chapters": [
@@ -3215,8 +3467,8 @@ var STORIES_A1_CORE=[
      "b": "كلهم بيجوا قبل الفعل. perhaps = يمكن (مش متأكد)، probably = غالبًا، sometimes = ساعات، often = كتير: perhaps he will make cakes / he often helps his father."
     },
     {
-     "t": "either ... or",
-     "b": "either A or B = يا إما A يا إما B: either a fruit cake or a chocolate one."
+     "t": "either + اسم مفرد = أي واحد من الاتنين",
+     "b": "either بتيجي قبل اسم مفرد ومعناها «أي واحد من الاتنين»: either cake is good = أي كيكة منهم حلوة. ولو عايزين نحدد بنقول either ... or: either the fruit one or the chocolate one."
     },
     {
      "t": "whether",
@@ -3447,8 +3699,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "seatrip",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 4,
   "art": "sea",
   "title": "A Day at Sea",
@@ -3460,7 +3712,7 @@ var STORIES_A1_CORE=[
    },
    {
     "w": "such",
-    "ar": "زي ده / كده"
+    "ar": "زي ده"
    },
    {
     "w": "continue",
@@ -3473,6 +3725,34 @@ var STORIES_A1_CORE=[
    {
     "w": "case",
     "ar": "حالة / موقف"
+   },
+   {
+    "w": "boat",
+    "ar": "مركب"
+   },
+   {
+    "w": "sea",
+    "ar": "بحر"
+   },
+   {
+    "w": "water",
+    "ar": "ميّة"
+   },
+   {
+    "w": "wind",
+    "ar": "هوا"
+   },
+   {
+    "w": "wave",
+    "ar": "موجة"
+   },
+   {
+    "w": "big",
+    "ar": "كبير"
+   },
+   {
+    "w": "help",
+    "ar": "يساعد"
    }
   ],
   "chapters": [
@@ -3798,8 +4078,8 @@ var STORIES_A1_CORE=[
  },
  {
   "id": "winterjourney",
-  "level": "A1",
-  "levelAr": "مبتدئ",
+  "level": "A2",
+  "levelAr": "ما قبل المتوسط",
   "minutes": 5,
   "art": "winter",
   "title": "The Winter Journey",
@@ -3824,6 +4104,34 @@ var STORIES_A1_CORE=[
    {
     "w": "causes",
     "ar": "يسبب"
+   },
+   {
+    "w": "road",
+    "ar": "طريق"
+   },
+   {
+    "w": "weather",
+    "ar": "جو / طقس"
+   },
+   {
+    "w": "snow",
+    "ar": "تلج"
+   },
+   {
+    "w": "cold",
+    "ar": "برد / بارد"
+   },
+   {
+    "w": "bus",
+    "ar": "أتوبيس / باص"
+   },
+   {
+    "w": "night",
+    "ar": "ليل"
+   },
+   {
+    "w": "morning",
+    "ar": "صباح"
    }
   ],
   "chapters": [
@@ -3915,8 +4223,8 @@ var STORIES_A1_CORE=[
      "b": "by + الوسيلة: by law = بالقانون، by bus = بالباص، by hand = بالإيد."
     },
     {
-     "t": "each other",
-     "b": "each other = بعض: people help each other = الناس بتساعد بعض. وthemselves = هم نفسهم: they warm themselves."
+     "t": "themselves = هم نفسهم",
+     "b": "themselves بترجع على الجمع اللي قبلها: they warm themselves near the fire = بيدفّوا نفسهم جنب النار. بتيجي بعد الفعل، والفاعل هو نفسه اللي بياخد الفعل."
     }
    ],
    "synonyms": {
