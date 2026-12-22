@@ -270,16 +270,7 @@
 
   /* ---------- الستايل ---------- */
   var CSS = [
-    "#gcFab{position:fixed;z-index:310;inset-inline-start:14px;bottom:calc(80px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;",
-    "padding:11px 14px;border:1px solid rgba(255,157,85,.35);border-radius:999px;",
-    "background-color:#f4701f;background-image:linear-gradient(160deg,#ff9d55,#f4701f);color:#20140a;font:inherit;font-weight:800;font-size:13px;",
-    "font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;box-shadow:0 10px 24px rgba(244,112,31,.35);cursor:pointer;",
-    "-webkit-tap-highlight-color:transparent}",
-    "#gcFab:active{transform:scale(.96)}",
-    "#gcFab .gc-fic{display:inline-block;width:15px;height:12px;border-radius:4px;background:#20140a;position:relative}",
-    "#gcFab .gc-fic:after{content:'';position:absolute;bottom:-2px;left:3px;width:5px;height:5px;background:#20140a;border-radius:1px;transform:rotate(45deg)}",
-    "#gcFab .gc-fbd{background:#20140a;color:#ffb066;border-radius:999px;padding:1px 6px;font-size:11px;font-weight:800}",
-    "#gcWrap{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;direction:rtl;",
+    "#gcWrap{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;direction:rtl;",
     "background:linear-gradient(180deg,#0a1030,#0d1740 45%,#0a1030);color:#eef2ff;",
     "font-family:'Cairo','Segoe UI',Tahoma,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}",
     "#gcWrap.gc-hide{display:none}",
@@ -296,6 +287,8 @@
     "#gcWrap .gc-me{display:inline-flex;align-items:center;gap:5px;max-width:40%;padding:7px 10px;border-radius:999px;",
     "background:#1c2957;color:#dfe6ff;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     "#gcWrap .gc-me i{font-style:normal;color:#ffb066;font-weight:800}",
+    "#gcWrap .gc-acct{width:36px;height:36px;flex:0 0 auto;border-radius:12px;background:#1c2957;color:#dfe6ff;font-size:15px;display:grid;place-items:center}",
+    "#gcWrap .gc-acct:active{transform:scale(.95)}",
     "#gcWrap .gc-rule{padding:8px 14px;background:#14204d;color:#c7d1ee;font-size:11px;line-height:1.5;border-bottom:1px solid #24305e;text-align:center}",
     "#gcWrap .gc-mode{padding:6px 14px;background:#101a44;color:#a9b6dd;font-size:11px;text-align:center;border-bottom:1px solid #1b2650}",
     "#gcWrap .gc-mode[hidden]{display:none}",
@@ -322,6 +315,10 @@
     "#gcWrap .gc-state b{display:block;font-size:14px;font-weight:800;color:#eef2ff;margin-bottom:5px}",
     "#gcWrap .gc-state span{display:block;font-size:12px;color:#b9c3e2;line-height:1.7}",
     "#gcWrap .gc-state button{margin-top:12px;padding:11px 16px;border-radius:12px;background:#26356b;color:#dfe6ff;font-size:12.5px;font-weight:800}",
+    "#gcWrap .gc-state .gc-go{background-color:#f4701f;background-image:linear-gradient(160deg,#ff9d55,#f4701f);color:#20140a;width:100%;padding:13px 16px;border-radius:14px;font-size:14px}",
+    "#gcWrap .gc-state .gc-alt{background:transparent;border:1px solid #2c3a70;color:#b9c3e2;width:100%;padding:11px 16px;font-size:12.5px}",
+    "#gcWrap .gc-state .gc-age{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #2c3a70;background:#0f1a44;color:#eef2ff;font:inherit;font-size:16px;text-align:center;outline:none}",
+    "#gcWrap .gc-state .gc-age:focus{border-color:#ff9d55}",
     "#gcWrap .gc-hidden-note{margin:0 2px 10px;padding:8px 10px;border-radius:12px;background:#1b2350;color:#a9b6dd;font-size:11px;text-align:center}",
     "#gcWrap .gc-hidden-note button{color:#ffb066;font-weight:800;font-size:11px;text-decoration:underline;margin-inline-start:4px}",
     "#gcWrap .gc-pill{position:absolute;inset-inline:0;bottom:108px;margin:0 auto;width:max-content;padding:8px 14px;border-radius:999px;",
@@ -378,29 +375,8 @@
     st.appendChild(document.createTextNode(CSS));
     document.head.appendChild(st);
 
-    var fab = document.createElement("button");
-    fab.id = "gcFab";
-    fab.type = "button";
-    fab.setAttribute("aria-label", "غرفة المستوى — اتكلم مع اللي في مستواك");
-    fab.innerHTML = '<span class="gc-fic"></span><span>غرفة</span><span class="gc-fbd" id="gcFabLv">A1</span>';
-    fab.addEventListener("click", function () { open(); });
-    document.body.appendChild(fab);
-    U.fab = fab;
-
-    /* الزرار العايم كان بيغطي كروت المكتبة وزراير التنقل في القارئ.
-       نخفيه في الشاشات اللي مفيهاش ناف بار، ونرجّعه في الباقي. */
-    (function () {
-      var HIDE = { "s-read": 1, "s-lib": 1, "s-intro": 1, "s-ex": 1, "s-quiz": 1, "s-words": 1, "s-celebrate": 1, "s-result": 1 };
-      function sync() {
-        var cur = (typeof window.current === "string") ? window.current : "";
-        var hide = !!HIDE[cur] || document.documentElement.classList.contains("hk-lock");
-        var want = hide ? "none" : "inline-flex";
-        if (fab.style.display !== want) { fab.style.display = want; }
-      }
-      setInterval(sync, 400);
-      document.addEventListener("click", function () { setTimeout(sync, 120); }, true);
-      sync();
-    })();
+    /* مفيش زرار عايم للغرفة: الغرفة بتفتح من زرار الحساب في الـnav (auth.js)،
+       فالزرار العايم مكانش بيغطي المحتوى وكانت الـCSS بتخبيه في أغلب الشاشات. */
 
     var wrap = document.createElement("div");
     wrap.id = "gcWrap";
@@ -418,6 +394,10 @@
             '<div class="gc-sub" id="gcSub">اتكلم مع اللي في مستواك</div>' +
           '</div>' +
           '<button class="gc-me" id="gcMe" type="button" aria-label="اسمك في الغرفة"><i>✎</i><span id="gcMeNick">—</span></button>' +
+          '<button class="gc-acct" id="gcAcct" type="button" aria-label="حسابي">' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+            '<circle cx="12" cy="8.4" r="3.5"/><path d="M4.9 20c1.4-3.5 4.1-5.3 7.1-5.3s5.7 1.8 7.1 5.3"/></svg>' +
+          '</button>' +
         '</div>' +
         '<div class="gc-rule" id="gcRule">احترام · ممنوع معلومات شخصية · إنجليزي أو عربي، الاتنين تمام</div>' +
         '<div class="gc-mode" id="gcMode" hidden></div>' +
@@ -488,6 +468,7 @@
       }
     });
     $("#gcMe", wrap).addEventListener("click", function () { openNick(true); });
+    $("#gcAcct", wrap).addEventListener("click", openAccount);
     $("#gcSignup", wrap).addEventListener("click", openAuth);
     U.sheetWrap.addEventListener("click", function (e) { if (e.target === U.sheetWrap) closeSheet(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.open) { if (!U.sheetWrap.classList.contains("gc-hide")) closeSheet(); else close(); } });
@@ -568,8 +549,8 @@
     try { setMode(""); } catch (e) {}
     U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641\u0629 \u0628\u062a\u0641\u062a\u062d \u0628\u0639\u062f \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644</b>' +
       '<span>\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0639\u0634\u0627\u0646 \u062a\u0642\u0631\u0627 \u0648\u062a\u0643\u062a\u0628 \u0641\u064a \u063a\u0631\u0641\u0629 \u0645\u0633\u062a\u0648\u0627\u0643. \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0643\u0631\u0648\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0645\u064a\u0633 \u0634\u063a\u0627\u0644\u0629 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628 \u0639\u0627\u062f\u064a.</span>' +
-      '<button type="button" class="hk-keep" data-act="signin">\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644</button>' +
-      '<button type="button" class="hk-keep" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628</button></div>';
+      '<button type="button" class="gc-go" data-act="signin">\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644</button>' +
+      '<button type="button" class="gc-alt" data-act="later">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u062d\u0633\u0627\u0628</button></div>';
     var bs = U.list.querySelectorAll("[data-act]"), i;
     for (i = 0; i < bs.length; i++) {
       bs[i].onclick = function () {
@@ -578,6 +559,43 @@
         if (act === "signin") openAuth();
       };
     }
+  }
+
+  /* السن مش موجود (حساب جوجل): بنسأله مرة واحدة ونحفظه في الحساب */
+  function gateAskAge() {
+    S.open = true;
+    S.level = detectLevel();
+    U.wrap.classList.remove("gc-hide");
+    document.documentElement.classList.add("gc-lock");
+    paintHead();
+    paintCompose();
+    if (U.cta) U.cta.hidden = true;
+    if (U.compose) U.compose.hidden = true;
+    try { setMode(""); } catch (e) {}
+    U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83c\udf9f\ufe0f</div><b>\u0627\u0644\u063a\u0631\u0641 \u0645\u0646 13 \u0633\u0646\u0629</b>' +
+      '<span>\u0642\u0648\u0644\u0646\u0627 \u0633\u0646\u0643 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629 \u0639\u0634\u0627\u0646 \u0646\u0641\u062a\u062d \u063a\u0631\u0641\u0629 \u0645\u0633\u062a\u0648\u0627\u0643 \u2014 \u0648\u0628\u062a\u062a\u062d\u0641\u0638 \u0641\u064a \u062d\u0633\u0627\u0628\u0643 \u0628\u0633\u060c \u0645\u0634 \u0628\u062a\u062a\u0634\u0627\u0631\u0643 \u0645\u0639 \u062d\u062f.</span>' +
+      '<input class="gc-age" id="gcAgeIn" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="\u0633\u0646\u0643">' +
+      '<button type="button" class="gc-go" data-act="saveage">\u0643\u0645\u0651\u0644</button>' +
+      '<button type="button" class="gc-alt" data-act="later">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u063a\u0631\u0641\u0629</button></div>';
+    var inp = document.getElementById("gcAgeIn");
+    var go = U.list.querySelector('[data-act="saveage"]');
+    var later = U.list.querySelector('[data-act="later"]');
+    if (later) later.onclick = function () { close(); };
+    function submit() {
+      var n = parseInt(trim(inp && inp.value), 10);
+      if (!n || n < 1 || n > 99) { toast("\u0627\u0643\u062a\u0628 \u0633\u0646\u0643"); return; }
+      if (!window.HKAuth || typeof window.HKAuth.setAge !== "function") { toast("\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062d\u0641\u0638 \u0627\u0644\u0633\u0646 \u062f\u0644\u0648\u0642\u062a\u064a"); return; }
+      go.disabled = true; go.textContent = "\u0628\u0646\u062d\u0641\u0638\u2026";
+      window.HKAuth.setAge(n).then(function () {
+        close();
+        open();
+      }).catch(function (e) {
+        go.disabled = false; go.textContent = "\u0643\u0645\u0651\u0644";
+        toast("\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062d\u0641\u0638: " + ((e && e.message) || ""));
+      });
+    }
+    if (go) go.onclick = submit;
+    if (inp) { inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } }); inp.focus(); }
   }
 
   function gateAge() {
@@ -592,7 +610,7 @@
     try { setMode(""); } catch (e) {}
     U.list.innerHTML = '<div class="gc-state"><div class="gc-sic">\ud83d\udd12</div><b>\u0627\u0644\u063a\u0631\u0641 \u0645\u062a\u0627\u062d\u0629 \u0645\u0646 13 \u0633\u0646\u0629</b>' +
       '<span>\u063a\u0631\u0641 \u0627\u0644\u0645\u0633\u062a\u0648\u064a\u0627\u062a \u0641\u064a\u0647\u0627 \u0645\u062d\u0627\u062f\u062b\u0629 \u0645\u0639 \u0645\u062a\u0639\u0644\u0645\u064a\u0646 \u062a\u0627\u0646\u064a\u064a\u0646\u060c \u0639\u0634\u0627\u0646 \u0643\u062f\u0647 \u0645\u062a\u0627\u062d\u0629 \u0645\u0646 13 \u0633\u0646\u0629 \u0623\u0648 \u0623\u0643\u062a\u0631. \u0627\u0644\u0642\u0635\u0635 \u0648\u0627\u0644\u0643\u0631\u0648\u062a \u0648\u0627\u0644\u0642\u0648\u0627\u0645\u064a\u0633 \u0634\u063a\u0627\u0644\u0629 \u0639\u0627\u062f\u064a.</span>' +
-      '<button type="button" class="hk-keep" data-act="later" style="background:transparent;border:1px solid #26356b;color:#b9c3e2">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u063a\u0631\u0641\u0629</button></div>';
+      '<button type="button" class="gc-alt" data-act="later">\u0643\u0645\u0651\u0644 \u0645\u0646 \u063a\u064a\u0631 \u063a\u0631\u0641\u0629</button></div>';
     var bs = U.list.querySelectorAll("[data-act]"), i;
     for (i = 0; i < bs.length; i++) {
       bs[i].onclick = function () { close(); };
@@ -603,7 +621,8 @@
     build();
     if (!sess()) { gate(); return; }
     var _age = ageOf();
-    if (_age === null || _age < 13) { gateAge(); return; }
+    if (_age === null) { gateAskAge(); return; }
+    if (_age < 13) { gateAge(); return; }
     S.level = detectLevel();
     S.nick = nick();
     S.uid = uidOf(sess());
@@ -655,7 +674,6 @@
     U.titleLv.textContent = S.level;
     U.sub.textContent = (CFG.levelNames[S.level] || "") + " · للناس اللي في نفس مستواك";
     U.meNick.textContent = S.nick || "اختار اسم";
-    if (U.fab) { var b = $("#gcFabLv"); if (b) b.textContent = S.level; }
   }
 
   function paintCompose() {
@@ -936,6 +954,14 @@
     });
   }
 
+  /* ---------- الحساب: نقفل الغرفة ونفتح ورقة الحساب ---------- */
+  function openAccount() {
+    if (!sess()) { openAuth(); return; }
+    close();
+    if (window.HKAuth && typeof window.HKAuth.account === "function") window.HKAuth.account();
+    else openAuth();
+  }
+
   /* ---------- تسجيل الدخول ---------- */
   function openAuth() {
     close();
@@ -1090,9 +1116,6 @@
   ready(function () {
     if (!CFG.url || CFG.url.indexOf("http") !== 0) return;
     build();
-    var lv = detectLevel();
-    var b = $("#gcFabLv");
-    if (b) b.textContent = lv;
   });
 
   window.GROUPCHAT = {
