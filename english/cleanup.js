@@ -685,3 +685,19 @@
                  '.rbar{background:#4E7A88!important}';
   (document.head||document.documentElement).appendChild(st);
 }catch(e){}})();
+
+/* ===== v99: شريط تقدم القارئ =====
+   .rbar بياخد لونه من var(--raised) (#223C45) بقاعدة !important جوه hakayat-ds،
+   فقاعدة الستايل العادية مش بتغلبه. بنحطه inline !important — ده بيغلب الكل. */
+;(function(){try{
+  function paint(){
+    try{
+      var b=document.querySelector('#s-read .rbar');
+      if(b&&b.getAttribute('data-hkb')!=='1'){
+        b.style.setProperty('background-color','#4E7A88','important');
+        b.setAttribute('data-hkb','1');
+      }
+    }catch(e){}
+  }
+  setInterval(paint,1200); paint();
+}catch(e){}})();
