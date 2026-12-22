@@ -484,8 +484,13 @@ var DASHBOARD = (function () {
     '.hkd-big{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}' +
     '.hkd-bigring{position:relative;width:150px;height:150px;border-radius:50%;' +
       'background:conic-gradient(' + C.green + ' calc(var(--p,0) * 1%), #2B3B43 0);display:flex;align-items:center;justify-content:center}' +
-    '.hkd-bigring:after{content:"";position:absolute;inset:13px;border-radius:50%;background:' + C.card + '}' +
-    '.hkd-bin{position:relative;z-index:1;text-align:center;line-height:1.15}' +
+    '.hkd-bigring:after{content:"";position:absolute;inset:13px;border-radius:50%!important;background:' + C.card + '}' +
+    /* الحلقة الكبيرة كانت بتطلع مربع لأن border-radius كان بيتغلب من ستايل تاني */
+    /* ستايل التوكِنز [class*="hkd-"] بيغلب border-radius، فبنرفع الأولوية */
+    'html body .hkd-bigring{border-radius:50%!important;overflow:hidden}' +
+    'html body .hkd-bigring:after{border-radius:50%!important}' +
+    'html body .hkd-bin{background:transparent!important;border-radius:50%!important}' +
+    '.hkd-bin{position:relative;z-index:1;text-align:center;line-height:1.15;background:transparent!important;border-radius:50%!important}' +
     '.hkd-bin b{display:block;font-size:30px;font-weight:800;direction:ltr}' +
     '.hkd-bin span{font-size:11px;color:' + C.soft + '}' +
     '.hkd-left{font-size:13.5px;font-weight:800}' +
@@ -772,7 +777,7 @@ var DASHBOARD = (function () {
       '<div class="hkd-big">' +
         '<div class="hkd-bigring" style="--p:' + p.pct + '"><div class="hkd-bin"><b>' + p.pct + '%</b><span>من هدف اليوم</span></div></div>' +
         '<div class="hkd-left' + (p.left <= 0 ? ' done' : '') + '">' + esc(leftLabel(p)) + '</div>' +
-        '<div class="hkd-sub">' + esc(p.have + ' من ' + g.value + (p.type === 'chapters' ? ' فصل' : ' دقيقة')) + '</div>' +
+        '<div class="hkd-sub">' + esc(p.have + ' من ' + (p.type === 'chapters' ? (g.value + ' فصل') : durAr(g.value))) + '</div>' +
       '</div>' +
       '<div class="hkd-chips">' +
         '<div class="hkd-chip"><b>' + s.min + '</b><span>دقيقة قراءة</span></div>' +
