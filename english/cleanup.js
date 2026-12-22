@@ -322,7 +322,7 @@
   css.textContent=[
     '.hkWords{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 4px}',
     '@media(min-width:360px){.hkWords{grid-template-columns:1fr 1fr}}',
-    '.hkWords>.vrow:nth-child(n+13){display:none!important}',
+    '.hkWords.hkCap>.vrow:nth-child(n+13){display:none!important}',
     '.hkWords.hkOpen>.vrow{display:flex!important}',
     '.hkMore{width:100%;min-height:44px;margin:10px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;font-size:14px}',
     '#s-intro .chapnav{position:sticky;bottom:0;z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(to top,#0b1620 60%,rgba(11,22,32,.86))}',
@@ -390,12 +390,12 @@
     if(cur && cur.getAttribute('data-for')===String(st.id)+'|'+w.list.length && cur.childElementCount===w.list.length) return;
     [].forEach.call(body.querySelectorAll('.vrow'),function(r){ r.parentNode.removeChild(r); });
     var old=body.querySelector('.hkWords'); if(old) old.parentNode.removeChild(old);
-    var grid=document.createElement('div'); grid.className='hkWords'; grid.setAttribute('data-for',String(st.id)+'|'+w.list.length);
+    var grid=document.createElement('div'); grid.className='hkWords'+(w.list.length>16?' hkCap':''); grid.setAttribute('data-for',String(st.id)+'|'+w.list.length);
     w.list.forEach(function(k){ grid.appendChild(card(k.w,k.ar)); });
     var anchor=body.querySelector('.sec-title');
     if(anchor&&anchor.nextSibling) body.insertBefore(grid,anchor.nextSibling);
     else body.insertBefore(grid,body.firstChild);
-    if(w.list.length>12){
+    if(w.list.length>16){
       var more=document.createElement('button');
       more.type='button'; more.className='hkMore';
       more.textContent='شوف الباقي ('+(w.list.length-12)+' كلمة)';
