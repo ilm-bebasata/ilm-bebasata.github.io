@@ -27,7 +27,7 @@
     s.id = 'hkPagesCSS';
     s.textContent = [
       /* القارئ بقى شاشة واحدة مقفولة: مفيش سكرول */
-      '#s-read.hk-paged{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-bottom:0}',
+      '#s-read.hk-paged.on{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-bottom:0}',
       '#s-read.hk-paged .reader-art{display:none}',
       '#s-read.hk-paged #rAudio .audsync,#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
       '#s-read.hk-paged #rAudio{display:none}',
@@ -37,9 +37,9 @@
       '#s-read.hk-paged .controls{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;padding:6px 10px!important;flex:0 0 auto!important;height:56px!important;min-height:56px!important;overflow-x:auto!important;overflow-y:hidden!important}',
       '#s-read.hk-paged .controls .ctl{display:flex!important;flex-wrap:nowrap!important;gap:8px}',
       '#s-read.hk-paged .controls button{flex:0 0 auto!important;white-space:nowrap!important}',
-      'body:has(#s-read.hk-paged) nav.nav{display:none!important}',
-      'body:has(#s-read.hk-paged) #hkpFab{display:none!important}',
-      'body:has(#s-read.hk-paged) #s-read.hk-paged{padding-bottom:0!important}',
+      'body:has(#s-read.hk-paged.on) nav.nav{display:none!important}',
+      'body:has(#s-read.hk-paged.on) #hkpFab{display:none!important}',
+      'body:has(#s-read.hk-paged.on) #s-read.hk-paged{padding-bottom:0!important}',
       '#s-read.hk-paged #hktfBar{flex:0 0 auto;margin:0 12px}',
       /* شريط الفصول لازم يفضل ظاهر: التنقل بين الصفحات جوه الفصل بس، والقصة ممكن يكون فيها 3 فصول */
       '#s-read.hk-paged .chapnav{display:flex!important;flex:0 0 auto}',
