@@ -77,13 +77,29 @@
   function num(n, kind) { return en() ? countEn(n, kind) : count(n, kind); }
 
   /* "44 قصة + كتاب" · "10 قصص" · "44 stories + 1 book" */
+  /* العدّاد = قصص بس: الحوارات ليها تاب لوحدها، والكتب بتروح رفّ الكتب.
+     ده نفس اللي بيترسم كروت في المكتبة، فالرقم مايختلفش عن الشاشة. */
+  function dataCount(code) {
+    var a = allStories(), n = 0, i;
+    for (i = 0; i < a.length; i++) {
+      if (!a[i] || a[i].level !== code) continue;
+      if (a[i].kind === "dialogue" || a[i].isBook || a[i].book) continue;
+      n++;
+    }
+    return n;
+  }
+  /* عدد الكروت اللي مرسومة فعلاً في المكتبة — ده الرقم الوحيد المسموح يظهر */
+  function drawnCount() {
+    try {
+      var box = document.getElementById("libList");
+      if (!box) return 0;
+      return box.querySelectorAll(".card.story").length;
+    } catch (e) { return 0; }
+  }
   function levelLabel(code) {
-    var s = levelStats(code);
-    var out = num(s.stories, "story");
-    if (s.books === 1) out += " + " + (en() ? "1 book" : "كتاب");
-    else if (s.books === 2) out += " + " + (en() ? "2 books" : "كتابين");
-    else if (s.books > 2) out += " + " + num(s.books, "book");
-    return out;
+    /* لو المكتبة معروضة على نفس المستوى، الرقم = الكروت المرسومة بالعدّ */
+    var n = (window.libLevel === code) ? drawnCount() : 0;
+    return num(n || dataCount(code), "story");
   }
 
   function findStory(id) {
@@ -197,7 +213,9 @@
     for (i = 0; i < LEVELS.length; i++) if (LEVELS[i].code === code) LV = LEVELS[i];
     if (!LV) return;
     var nm = en() ? (EN_NAME[code] || LV.name) : LV.name;
-    txt(sub, code + " · " + nm + " · " + levelLabel(code));
+    /* الرقم من الكروت اللي على الشاشة نفسها، مش من حساب */
+    var drawn = drawnCount();
+    txt(sub, code + " · " + nm + " · " + num(drawn || dataCount(code), "story"));
     /* عنوان شاشة المكتبة: «مكتبة متوسط» / «Intermediate library» */
     var ttl = document.getElementById("libTitle");
     if (ttl) txt(ttl, en() ? ((EN_NAME[code] || LV.name) + " library") : ("مكتبة " + LV.name));

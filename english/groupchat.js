@@ -467,7 +467,11 @@
         else if (a === "unblock") { openBlocks(); }
       }
     });
-    $("#gcMe", wrap).addEventListener("click", function () { openNick(true); });
+    $("#gcMe", wrap).addEventListener("click", function () {
+      /* البوابة: من غير جلسة الزرار بيفتح الدخول، مش شيت الاسم المستعار */
+      if (!sess()) { openAuth(); return; }
+      openNick(true);
+    });
     $("#gcAcct", wrap).addEventListener("click", openAccount);
     $("#gcSignup", wrap).addEventListener("click", openAuth);
     U.sheetWrap.addEventListener("click", function (e) { if (e.target === U.sheetWrap) closeSheet(); });

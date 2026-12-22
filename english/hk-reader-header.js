@@ -153,7 +153,19 @@
     window.renderChapter = wrapped;
   }
 
+  /* سطر المصدر (#hkSrc) بيتعمل من cleanup.js وقت فتح القصة، فالرأس كان
+     بينط من 81 لـ109px أول ما يفتح. هنا بنحجز مكانه من أول رسم. */
+  function reserveSrc() {
+    var head = q('#s-read .rhead');
+    if (!head || document.getElementById('hkSrc')) return;
+    var d = document.createElement('div');
+    d.id = 'hkSrc';
+    d.setAttribute('data-reserve', '1');
+    head.appendChild(d);
+  }
+
   function init() {
+    reserveSrc();
     var ttl = q(TTL), chap = q(CHAP);
     if (!ttl || !chap) return;
     watch(ttl);

@@ -46,6 +46,14 @@
     sbLoading: null
   };
 
+  /* ---------- اللغة: اللوحة بتتبع لغة الواجهة ---------- */
+  function uiEn() {
+    try { if (document.body && document.body.classList.contains("hk-en")) { return true; } } catch (e) {}
+    try { return String(localStorage.getItem("hk_lang_v1") || "").toLowerCase() === "en"; } catch (e) {}
+    return false;
+  }
+  function T(ar, en) { return uiEn() ? en : ar; }
+
   /* ---------- أدوات صغيرة ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function esc(s) {
@@ -306,22 +314,33 @@
     syncAcct();
   }
 
+  /* ---------- مصدر واحد للحقيقة: متسجل ولا لأ ----------
+     الزرار واللوحة والغرفة كلهم بيقروا من هنا، مش من متغير داخلي ممكن يبقى
+     قديم (الجلسة بتتكتب في localStorage من auth.js ومن groupchat.js). */
+  function isSignedIn() {
+    if (!ST.session) { try { loadSession(); } catch (e) {} }
+    if (!ST.session && window.HKAuth && typeof window.HKAuth.session === "function") {
+      try { var s = window.HKAuth.session(); if (s && s.access_token) { ST.session = s; } } catch (e) {}
+    }
+    return !!(ST.session && ST.session.access_token);
+  }
+
   function syncAcct() {
     var b = UI.acct || document.getElementById(ACCT_ID);
     if (!b) return;
     var av = document.getElementById("hkAcctAv");
     var tx = document.getElementById("hkAcctT");
     if (!av || !tx) return;
-    var signed = !!ST.session;
+    var signed = isSignedIn();
     /* الشاشات اللي التطبيق نفسه بيعتبرها "شاشة واحدة، شغل واحد":
        الأونبوردنج — الزرار يستخبى معاه */
     var busy = document.body.classList.contains("onb");
     imp(b, "display", busy ? "none" : "flex");
 
-    var label = "سجّل دخول";
+    var label = T("سجّل دخول", "Sign in");
     if (signed) {
       var nm = ((ST.profile && ST.profile.nick) || "").replace(/^\s+|\s+$/g, "");
-      label = nm || "حسابي";
+      label = nm || T("حسابي", "My account");
       var initial = esc((nm || userEmail() || "?").charAt(0).toUpperCase());
       if (av.getAttribute("data-kind") !== "letter") {
         av.innerHTML = "<b>" + initial + "</b>";
@@ -344,7 +363,7 @@
     }
     if (tx.textContent !== label) tx.textContent = label;
     av.setAttribute("aria-hidden", "true");
-    b.setAttribute("aria-label", signed ? ("حسابي — " + label) : "سجّل دخول أو اعمل حساب");
+    b.setAttribute("aria-label", signed ? (T("حسابي — ", "My account — ") + label) : T("سجّل دخول أو اعمل حساب", "Sign in or create an account"));
     b.setAttribute("data-signed", signed ? "1" : "0");
   }
 
@@ -374,7 +393,7 @@
     UI.overlay = ov; UI.body = $("#hkBody", ov); UI.title = $("#hkTitle", ov);
     $("#hkClose", ov).addEventListener("click", closePanel);
     $("#hkAcct", ov).addEventListener("click", function () {
-      if (!ST.session) return render();
+      if (!isSignedIn()) return render();
       ST.view = "account"; render();
     });
     ov.addEventListener("click", function (e) { if (e.target === ov) closePanel(); });
@@ -384,7 +403,13 @@
   function openPanel() {
     UI.overlay.classList.remove("hk-hide");
     document.documentElement.classList.add("hk-lock");
-    if (ST.session) { ST.view = "chat"; loadAll(); } else if (ST.view === "chat" || ST.view === "account" || ST.view === "age") { ST.view = "login"; }
+    if (isSignedIn()) {
+      /* متسجل: اللوحة بتفتح على الحساب (خروج + مدخل الغرف) */
+      ST.view = "account";
+      try { loadAll().catch(function () {}); } catch (e) {}
+    } else if (ST.view === "chat" || ST.view === "account" || ST.view === "age") {
+      ST.view = "login";
+    }
     render();
   }
   /* فتح ورقة الحساب على طول (من جوه الغرفة) */
@@ -417,83 +442,73 @@
 
   function render() {
     if (!UI.body) return;
-    if (!ST.session) {
-      UI.title.textContent = ST.view === "signup" ? "حساب جديد" : "دخول";
+    if (!isSignedIn()) {
+      UI.title.textContent = ST.view === "signup" ? T("حساب جديد", "New account") : T("دخول", "Sign in");
       UI.body.innerHTML = viewAuth();
       bindAuth();
       syncAcct();
       return;
     }
     var age = myAge();
-    if (ST.view !== "account" && age === null) {
-      UI.title.textContent = "قبل ما ندخل";
-      UI.body.innerHTML = viewAge();
-      bindAge();
-      syncAcct();
-      return;
+    /* السن مطلوب للغرفة بس؛ لوحة الحساب بتتفتح دايماً */
+    if (ST.view === "chat") {
+      if (age === null) {
+        UI.title.textContent = T("قبل ما ندخل", "One thing first");
+        UI.body.innerHTML = viewAge();
+        bindAge();
+        syncAcct();
+        return;
+      }
+      if (age >= 13 && window.GROUPCHAT && typeof window.GROUPCHAT.open === "function") {
+        closePanel();
+        window.GROUPCHAT.open();
+        return;
+      }
     }
-    /* أقل من 13: الحساب شغال والتعلم شغال، الغرف لأ — من غير ما نقفل اللوحة عليهم */
-    if (ST.view !== "account" && age < 13) {
-      UI.title.textContent = "حسابي";
-      UI.body.innerHTML = viewAccount();
-      bindAccount();
-      syncAcct();
-      return;
-    }
-    if (ST.view === "account") {
-      UI.title.textContent = "حسابي";
-      UI.body.innerHTML = viewAccount();
-      bindAccount();
-      syncAcct();
-      return;
-    }
-    /* الغرفة نفسها بقت في groupchat.js — نسلّمها ونقفل لوحتنا */
-    if (window.GROUPCHAT && typeof window.GROUPCHAT.open === "function") {
-      closePanel();
-      window.GROUPCHAT.open();
-      return;
-    }
-    UI.title.textContent = "غرف الشات";
-    UI.body.innerHTML = viewChat();
-    bindChat();
+    UI.title.textContent = T("حسابي", "My account");
+    UI.body.innerHTML = viewAccount();
+    bindAccount();
     syncAcct();
   }
 
   /* ---- شاشة الدخول / حساب جديد ---- */
+  var GOOGLE_SVG = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2.1 1.4-4.9 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+
   function viewAuth() {
     var isSignup = ST.view === "signup";
     var g = CFG.google
       ? '<button class="hk-oauth hk-g" type="button" data-act="google">' +
-          '<span class="hk-oauth-ic" aria-hidden="true">' +
-            '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4.1H24v8.4h12.5c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.6-10.3 6.6-17.5z"/><path fill="#FBBC05" d="M10.4 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2.1 1.4-4.9 2.4-8.3 2.4-6.4 0-11.7-3.7-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>' +
-          '</span>كمّل بحساب جوجل</button>'
+          '<span class="hk-oauth-ic" aria-hidden="true">' + GOOGLE_SVG + '</span>' +
+          T("كمّل بحساب جوجل", "Continue with Google") + '</button>'
       : "";
     var f = CFG.facebook
       ? '<button class="hk-oauth hk-f" type="button" data-act="facebook">' +
           '<span class="hk-oauth-ic" aria-hidden="true" style="font-weight:900;color:#1877F2">f</span>' +
-          'الدخول بفيسبوك</button>'
+          T("الدخول بفيسبوك", "Continue with Facebook") + '</button>'
       : "";
     return '' +
       '<div class="hk-hero hk-hero-sm">' +
-        '<h3>دخول الحساب</h3>' +
-        '<p>الحساب بيفتح غرفة مستواك (A1 → C2). مفيش اسم حقيقي ولا رقم تليفون — الإيميل للدخول بس.</p>' +
+        '<h3>' + T("دخول الحساب", "Sign in") + '</h3>' +
+        '<p>' + T("الحساب بيفتح غرفة مستواك (A1 → C2). مفيش اسم حقيقي ولا رقم تليفون — الإيميل للدخول بس.",
+                  "An account opens the room for your level (A1 to C2). No real name, no phone number - the email is only for signing in.") + '</p>' +
       '</div>' +
-      (g || f ? '<div class="hk-oauth-wrap">' + g + f + '</div><div class="hk-or"><span>أو بالإيميل</span></div>' : '') +
+      (g || f ? '<div class="hk-oauth-wrap">' + g + f + '</div><div class="hk-or"><span>' + T("أو بالإيميل", "or with email") + '</span></div>' : '') +
       '<form id="hkAuthForm" class="hk-form">' +
-        '<label class="hk-lbl" for="hkEmail">الإيميل</label>' +
+        '<label class="hk-lbl" for="hkEmail">' + T("الإيميل", "Email") + '</label>' +
         '<input id="hkEmail" class="hk-input" type="email" inputmode="email" autocomplete="email" ' +
           'dir="ltr" placeholder="you@example.com" value="' + esc(ST.email) + '" required>' +
-        '<label class="hk-lbl" for="hkPass">كلمة السر</label>' +
+        '<label class="hk-lbl" for="hkPass">' + T("كلمة السر", "Password") + '</label>' +
         '<input id="hkPass" class="hk-input" type="password" autocomplete="' + (isSignup ? "new-password" : "current-password") + '" ' +
-          'dir="ltr" placeholder="' + (isSignup ? "8 حروف على الأقل" : "••••••••") + '" minlength="8" required>' +
-        (isSignup ? '<label class="hk-lbl" for="hkAge">سنك</label>' +
+          'dir="ltr" placeholder="' + (isSignup ? T("8 حروف على الأقل", "8 characters or more") : "••••••••") + '" minlength="8" required>' +
+        (isSignup ? '<label class="hk-lbl" for="hkAge">' + T("سنك", "Your age") + '</label>' +
           '<input id="hkAge" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' : '') +
-        '<button class="hk-btn" type="submit" id="hkGo">' + (isSignup ? "اعمل حساب" : "دخول") + '</button>' +
+        '<button class="hk-btn" type="submit" id="hkGo">' + (isSignup ? T("اعمل حساب", "Create account") : T("دخول", "Sign in")) + '</button>' +
       '</form>' +
-      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">كمّل من غير حساب</button>' +
+      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">' + T("كمّل من غير حساب", "Continue without an account") + '</button>' +
       '<button class="hk-link" type="button" data-act="' + (isSignup ? "toLogin" : "toSignup") + '">' +
-        (isSignup ? "عندك حساب؟ ادخل" : "معندكش حساب؟ اعمل واحد") + '</button>' +
-      '<p class="hk-note">القصص والكروت والقواميس شغالة من غير حساب خالص. الحساب بس لو عايز غرفة مستواك. بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف — مفيش اسم حقيقي ولا رقم تليفون ولا صورة.</p>';
+        (isSignup ? T("عندك حساب؟ ادخل", "Already have an account? Sign in") : T("معندكش حساب؟ اعمل واحد", "No account? Create one")) + '</button>' +
+      '<p class="hk-note">' + T("القصص والكروت والقواميس شغالة من غير حساب خالص. الحساب بس لو عايز غرفة مستواك. بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف — مفيش اسم حقيقي ولا رقم تليفون ولا صورة.",
+        "Stories, cards and the word lists work with no account at all. The account is only for the room at your level. We store your email (sign-in only), a nickname you choose, and your room messages - no real name, no phone number, no photo.") + '</p>';
   }
 
   /* ---- خطوة السن (لحساب جاي من جوجل، مفيش معاه سن) ---- */
@@ -501,16 +516,18 @@
     return '' +
       '<div class="hk-hero hk-hero-sm">' +
         '<div class="hk-hero-ic">🔒</div>' +
-        '<h3>الغرف من 13 سنة</h3>' +
-        '<p>حسابك اتفعّل. قولنا سنك مرة واحدة بس، عشان نفتح غرفة مستواك — والباقي شغال عادي من غير أي حاجة.</p>' +
+        '<h3>' + T("الغرف من 13 سنة", "Rooms are 13+") + '</h3>' +
+        '<p>' + T("حسابك اتفعّل. قولنا سنك مرة واحدة بس، عشان نفتح غرفة مستواك — والباقي شغال عادي من غير أي حاجة.",
+                  "Your account is active. Tell us your age once so we can open the room for your level - everything else already works.") + '</p>' +
       '</div>' +
       '<form id="hkAgeForm" class="hk-form">' +
-        '<label class="hk-lbl" for="hkAgeOnly">سنك</label>' +
+        '<label class="hk-lbl" for="hkAgeOnly">' + T("سنك", "Your age") + '</label>' +
         '<input id="hkAgeOnly" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' +
-        '<button class="hk-btn" type="submit" id="hkAgeGo">كمّل</button>' +
+        '<button class="hk-btn" type="submit" id="hkAgeGo">' + T("كمّل", "Continue") + '</button>' +
       '</form>' +
-      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">كمّل من غير غرف</button>' +
-      '<p class="hk-note">القصص والكروت والقواميس مش محتاجة سن ولا حساب — بتفتح عادي.</p>';
+      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">' + T("كمّل من غير غرف", "Continue without rooms") + '</button>' +
+      '<p class="hk-note">' + T("القصص والكروت والقواميس مش محتاجة سن ولا حساب — بتفتح عادي.",
+        "Stories, cards and the word lists need no age and no account - they open as usual.") + '</p>';
   }
 
   /* ---- الشات ---- */
@@ -559,8 +576,9 @@
     var age = myAge();
     var lv = ST.level || detectLevel();
     var roomBtn = (age !== null && age >= 13)
-      ? '<button class="hk-btn" type="button" data-act="room">ادخل غرفة مستواك (' + esc(lv) + ')</button>'
-      : '<p class="hk-note">الغرف متاحة من 13 سنة. القصص والكروت والقواميس شغالة عادي.</p>';
+      ? '<button class="hk-btn" type="button" data-act="room">' + T("ادخل غرفة مستواك (" + esc(lv) + ")", "Open your level room (" + esc(lv) + ")") + '</button>'
+      : '<p class="hk-note">' + T("الغرف متاحة من 13 سنة. القصص والكروت والقواميس شغالة عادي.",
+          "Rooms are for ages 13 and up. Stories, cards and the word lists work as usual.") + '</p>';
     return '' +
       '<div class="hk-acct-card">' +
         '<div class="hk-avatar">' + esc((p.nick || "م").trim().charAt(0)) + '</div>' +
@@ -568,16 +586,18 @@
       '</div>' +
       roomBtn +
       '<form id="hkNickForm" class="hk-form">' +
-        '<label class="hk-lbl" for="hkNick">اسمك في الشات (اسم مستعار، اختياري)</label>' +
+        '<label class="hk-lbl" for="hkNick">' + T("اسمك في الشات (اسم مستعار، اختياري)", "Your chat name (a nickname, optional)") + '</label>' +
         '<input id="hkNick" class="hk-input" maxlength="20" value="' + esc(p.nick) + '">' +
-        '<button class="hk-btn hk-ghost" type="submit">احفظ الاسم</button>' +
+        '<button class="hk-btn hk-ghost" type="submit">' + T("احفظ الاسم", "Save name") + '</button>' +
       '</form>' +
       '<div class="hk-priv">' +
-        '<b>اللي بنحفظه عنك</b>' +
-        '<span>الإيميل (للدخول بس) + اسم مستعار تختاره + رسايلك في الغرف. مفيش اسم حقيقي ولا رقم تليفون ولا صورة.</span>' +
-        '<span>أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا (في المتصفح وفي السيرفر)، وفي زر «إبلاغ» على كل رسالة.</span>' +
+        '<b>' + T("اللي بنحفظه عنك", "What we store about you") + '</b>' +
+        '<span>' + T("الإيميل (للدخول بس) + اسم مستعار تختاره + رسايلك في الغرف. مفيش اسم حقيقي ولا رقم تليفون ولا صورة.",
+          "Your email (sign-in only), a nickname you choose, and your room messages. No real name, no phone number, no photo.") + '</span>' +
+        '<span>' + T("أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا (في المتصفح وفي السيرفر)، وفي زر «إبلاغ» على كل رسالة.",
+          "Any message with a link, a phone number or a social handle is rejected automatically (in the browser and on the server), and every message has a Report button.") + '</span>' +
       '</div>' +
-      '<button class="hk-btn hk-ghost" type="button" data-act="logout">خروج</button>';
+      '<button class="hk-btn hk-ghost" type="button" data-act="logout">' + T("خروج", "Sign out") + '</button>';
   }
 
   /* ---------- الأحداث ---------- */
@@ -605,7 +625,7 @@
       call.then(function (j) {
         if (!j || !j.access_token) throw new Error("مفيش جلسة راجعة");
         saveSession(makeSession(j));
-        ST.view = "chat";
+        ST.view = "account";
         return loadAll();
       }).then(function () { render(); syncAcct(); toast("أهلاً بيك 👋"); })
         .catch(function (err) {
@@ -637,7 +657,7 @@
       var b = $("#hkAgeGo");
       if (b) { b.disabled = true; b.textContent = "بنحفظ…"; }
       saveAge(n).then(function () {
-        ST.view = n >= 13 ? "chat" : "account";
+        ST.view = "account";
         if (n < 13) toast("التعلم شغال عادي — الغرف من 13 سنة.");
         render();
       }).catch(function (err) {
@@ -944,7 +964,7 @@
     if (p.error) { toast("الدخول مش تمام: " + (p.error_description || p.error)); return true; }
     if (!p.access_token) return false;
     saveSession(makeSession({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: p.expires_in }));
-    ST.view = "chat";
+    ST.view = "account";
     openPanel();
     loadAll().then(function () { render(); syncAcct(); }).catch(function () { syncAcct(); });
     return true;

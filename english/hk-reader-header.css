@@ -140,6 +140,9 @@ body.hk-en #s-read .rhead .chap{text-align:left}
 }
 body.hk-en #s-read .rhead #hkSrc{text-align:left}
 
+/* --- سطر المصدر: مكانه محجوز من أول رسم (كان الهيدر بينط من 81 لـ109px) - */
+#s-read .rhead #hkSrc{min-height:1.35em}
+
 /* --- 320px: خط أصغر شوية عشان السطرين يبقوا مقروئين -------------------- */
 @media (max-width:339px){
   #s-read .rhead .ttl{font-size:13.5px!important}
