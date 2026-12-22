@@ -46,7 +46,7 @@
 }
 #hkFab:active { transform: scale(.96); }
 #hkFab .hk-ic { font-size: 15px; line-height: 1; }
-#hkFab .hk-fab-txt { letter-spacing: .2px; }
+#hkFab .hk-fab-txt { letter-spacing: 0; }
 
 /* ---------- الطبقة واللوحة ---------- */
 #hkOverlay {

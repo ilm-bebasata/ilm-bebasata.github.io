@@ -59,7 +59,7 @@
   font-weight:800!important;
   line-height:1.4!important;
   color:var(--hks-ink2)!important;
-  letter-spacing:.2px;
+  letter-spacing:0;
   margin:var(--hks-5) 0 var(--hks-2)!important;
   display:flex;align-items:baseline;justify-content:space-between;gap:var(--hks-2);
 }

@@ -24,6 +24,14 @@
   function done() {
     try { var o = JSON.parse(ls(K_ONB) || 'null'); return !!(o && o.done); } catch (e) { return false; }
   }
+  function onbData() { try { return JSON.parse(ls(K_ONB) || 'null'); } catch (e) { return null; } }
+  /* تسجيل اللي المستخدم اختاره، من غير ما نجبره يكمّل القصة */
+  function saveDone(withAccount, deferred) {
+    lset(K_ONB, JSON.stringify({
+      done: true, v: 2, level: ST.level || 'A1', why: ST.why, mins: ST.mins || 20,
+      goal: ST.why, account: !!withAccount, deferred: !!deferred, at: Date.now()
+    }));
+  }
   function en() {
     try { if (document.body && document.body.classList.contains('hk-en')) { return true; } } catch (e) {}
     return String(ls('hk_lang_v1') || '').toLowerCase() === 'en';
@@ -216,6 +224,37 @@
     } catch (e) {}
   }
 
+  /* خروج المستخدم من القصة قبل ما يخلّصها: يتسجل كل اللي اختاره، والأونبوردنغ ميتكررش */
+  function abandon() {
+    if (done()) { return; }
+    savePrefs();
+    try { lset('hk_guide_v1', '1'); } catch (e) {}
+    saveDone(false, true);
+    close();
+  }
+
+  function hookExit() {
+    if (ST.exitHooked) { return; }
+    ST.exitHooked = true;
+    /* أي تنقّل بره القارئ وأونبوردنغ لسه في خطوة القصة */
+    var prevGo = window.go;
+    if (typeof prevGo === 'function' && !prevGo.__hkObWrapped) {
+      var wrapped = function (name) {
+        if (ST.step === 5 && name !== 's-read') { abandon(); }
+        return prevGo.apply(this, arguments);
+      };
+      wrapped.__hkObWrapped = true;
+      window.go = wrapped;
+    }
+    /* قفل التطبيق من الـrecents أو تبديل التطبيق */
+    var onHide = function () { if (ST.step === 5) { abandon(); } };
+    window.addEventListener('pagehide', onHide);
+    window.addEventListener('beforeunload', onHide);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') { onHide(); }
+    });
+  }
+
   function step5() {
     ST.step = 5;
     savePrefs();
@@ -225,6 +264,7 @@
     var s = appState();
     ST.base = {words: s && s.words ? Object.keys(s.words).length : 0};
     close();
+    hookExit();
     try { if (window.openStory) { openStory(st.id); } } catch (e) {}
     setTimeout(function () {
       try { if (window.startStory) { startStory(st.id); } } catch (e) {}
@@ -285,12 +325,31 @@
   function finish(withAccount) {
     /* الدليل (guide.js) مش هيفتح فوق الفلو ده — الفلو نفسه بيشرح كل حاجة */
     try { lset('hk_guide_v1', '1'); } catch (e) {}
-    lset(K_ONB, JSON.stringify({done: true, v: 2, level: ST.level || 'A1', why: ST.why, mins: ST.mins || 20, goal: ST.why, account: !!withAccount, at: Date.now()}));
+    saveDone(withAccount, false);
     close();
     try { if (window.go) { go('s-path'); } } catch (e) {}
   }
 
+  /* الحساب المؤجّل: بعد أول قصة يخلّصها المستخدم من أي مكان */
+  function watchDeferredAccount() {
+    var prev = window.finishExercises;
+    if (typeof prev !== 'function' || prev.__hkObDefer) { return; }
+    var wrapped = function () {
+      var r;
+      try { r = prev.apply(this, arguments); } catch (e) {}
+      setTimeout(function () {
+        if (ST.step === 5 || ST.step === 6 || ST.step === 7) { return; }  /* الأونبوردنغ نفسه بيتصرف */
+        var o = onbData();
+        if (o && o.done && o.deferred && !o.account) { ST.deferredAcct = true; step7(); }
+      }, 1400);
+      return r;
+    };
+    wrapped.__hkObDefer = true;
+    window.finishExercises = wrapped;
+  }
+
   function boot() {
+    watchDeferredAccount();
     if (done()) { return; }
     setTimeout(step1, 400);
   }

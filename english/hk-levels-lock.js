@@ -254,7 +254,7 @@
     'border:1px solid #37464F;text-align:right;direction:rtl;position:relative;overflow:hidden}',
     '#hklNextCard[dir=ltr]{direction:ltr;text-align:left}',
     '#hklNextCard[dir=ltr] .hkl-nc-kicker,#hklNextCard[dir=ltr] .hkl-nc-lab,#hklNextCard[dir=ltr] .hkl-nc-foot{text-align:left}',
-    '#hklNextCard .hkl-nc-kicker{font-size:11.5px;font-weight:800;color:#9BB0BA;letter-spacing:.2px}',
+    '#hklNextCard .hkl-nc-kicker{font-size:11.5px;font-weight:800;color:#9BB0BA;letter-spacing:0}',
     '#hklNextCard .hkl-nc-row{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}',
     '#hklNextCard .hkl-nc-lv{font-size:16px;font-weight:900;color:#F1F7FB}',
     '#hklNextCard .hkl-nc-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;',
