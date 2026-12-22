@@ -545,30 +545,40 @@
   var css=document.createElement('style');
   css.textContent=[
     '.gb bdi,.gt bdi{unicode-bidi:isolate}',
+    '.gram .gb,.gram .gt{font-size:15px!important;line-height:1.65!important}',
+    '.hkg-en{margin-top:9px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:3px solid #3dd6c4;border-radius:9px;direction:ltr;text-align:left}',
+    '.hkg-en .hkg-line{font-size:15px;line-height:1.5;color:#e9f2f5}',
+    '.hkg-en .hkg-line+.hkg-line{margin-top:5px}',
     '@media (max-width:430px){ .ptop .pchip{white-space:nowrap!important} }',
     'html.hk-nowords #hkazHome{display:none!important}'
   ].join('\n');
   document.head.appendChild(css);
 
   function fixText(el){
+    if(el.querySelector('.hkg-en')) return;
     var t=el.textContent||'';
     if(!/[A-Za-z]/.test(t)) return;
-    if(el.getAttribute('data-hkbdi')===t) return;
-    el.setAttribute('data-hkbdi',t);
-    var s=t.replace(/"([^"]*)"/g,'«$1»').replace(/"/g,'');
     function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-    var out='',parts=s.split(/(«[^»]*»)/);
-    for(var i=0;i<parts.length;i++){
-      var p=parts[i];
-      if(!p) continue;
-      if(p.charAt(0)==='«'){ out+='<bdi dir="ltr">'+esc(p)+'</bdi>'; continue; }
-      var re=/[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*/g,m,last=0;
-      while((m=re.exec(p))){
-        if(m.index>last) out+=esc(p.slice(last,m.index));
-        out+='<bdi dir="ltr">'+esc(m[0])+'</bdi>';
-        last=m.index+m[0].length;
+    var s=t.replace(/"([^"]*)"/g,'\u00ab$1\u00bb');
+    var en=[];
+    var ar=s.replace(/\u00ab([^\u00bb]*)\u00bb/g,function(m,q){ en.push(q); return '\u0000'; });
+    ar=ar.replace(/\u0000\s*/g,'').replace(/\s{2,}/g,' ').replace(/\s+([\u060c.:\u061b])/g,'$1').trim();
+    ar=ar.replace(/[\s\u060c,]*\u0648\s*$/,'').replace(/\s{2,}/g,' ').trim();
+    ar=ar.replace(/[:\uff1a]\s*$/,'.').replace(/[\u060c,]\s*$/,'.');
+    var out='';
+    if(ar){
+      var parts=ar.split(/([A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*)/),i,p;
+      for(i=0;i<parts.length;i++){
+        p=parts[i];
+        if(!p) continue;
+        if(/^[A-Za-z]/.test(p)) out+='<bdi dir="ltr">'+esc(p)+'</bdi>';
+        else out+=esc(p);
       }
-      out+=esc(p.slice(last));
+    }
+    if(en.length){
+      var lines=[],k;
+      for(k=0;k<en.length;k++) lines.push('<div class="hkg-line">'+esc(en[k])+'</div>');
+      out+='<div class="hkg-en">'+lines.join('')+'</div>';
     }
     el.innerHTML=out;
   }
