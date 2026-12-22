@@ -207,6 +207,7 @@
   function syncFab() {
     if (!UI) return;
     var cur = window.current || "";
+    if (!cur) { var se = document.querySelector(".screen.on"); cur = se ? se.id : ""; }
     UI.fab.hidden = !!HIDE_ON[cur];
   }
   function paintBadge() {
