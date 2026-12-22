@@ -23,7 +23,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.HKLevelsLock && window.HKLevelsLock.v >= 4) { return; }
+  if (window.HKLevelsLock && window.HKLevelsLock.v >= 5) { return; }
 
   var ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   var NAME = {
@@ -224,6 +224,18 @@
     return allow === null || allow.indexOf(s.id) >= 0;
   }
   function levelOpen(code) { return stateOf(code) !== 'above'; }
+  /* أعلى مستوى مسموح بالنقل ليه = مستواه الحالي أو أعلى مستوى مفتوح (أيهما أعلى).
+     لسه مفيش مستوى محفوظ = اختيار أول، كله متاح زي ما كان. */
+  function maxAllowedIdx() {
+    if (!chosenLevel()) { return ORDER.length - 1; }
+    var u = idx(userLevel()), un = unlockedIdx();
+    return un > u ? un : u;
+  }
+  function canMoveTo(code) {
+    var i = idx(norm(code));
+    if (i < 0) { return false; }
+    return i <= maxAllowedIdx();
+  }
   function teaserCount(code) {
     var allow = allowedIds(code);
     return allow === null ? storiesOf(code).length : allow.length;
@@ -755,6 +767,29 @@
     w.__hklk = 1;
     window.openLevel = w;
   }
+  /* أي كتابة للمستوى من أي موديول: مفيش طلوع فوق المسموح — بيرجع لمستواه بهدوء */
+  function wrapLevelWriters() {
+    var HL = window.HKLevel;
+    if (HL && typeof HL.set === 'function' && !HL.set.__hklk) {
+      var o1 = HL.set;
+      var w1 = function (code) {
+        if (!canMoveTo(code)) { return chosenLevel(); }
+        return o1.apply(this, arguments);
+      };
+      w1.__hklk = 1;
+      HL.set = w1;
+    }
+    var LT = window.HKLevelTest;
+    if (LT && typeof LT.changeLevel === 'function' && !LT.changeLevel.__hklk) {
+      var o2 = LT.changeLevel;
+      var w2 = function (code) {
+        if (!canMoveTo(code)) { return null; }
+        return o2.apply(this, arguments);
+      };
+      w2.__hklk = 1;
+      LT.changeLevel = w2;
+    }
+  }
   function wrapPath() {
     if (typeof window.renderPath !== 'function' || window.renderPath.__hklk) { return; }
     var orig = window.renderPath;
@@ -848,6 +883,7 @@
     wrapPath();
     wrapLevels();
     wrapLib();
+    try { wrapLevelWriters(); } catch (e0) {}
     try { enforceReader(); } catch (e) {}
     try { if (document.getElementById('s-path') && document.getElementById('s-path').classList.contains('on')) { paintPath(); } } catch (e2) {}
     try { if (document.getElementById('s-levels') && document.getElementById('s-levels').classList.contains('on')) { paintLevels(); } } catch (e3) {}
@@ -871,7 +907,9 @@
   setInterval(function () { try { tick(); } catch (e) {} }, 900);
 
   window.HKLevelsLock = {
-    v: 4,
+    v: 5,
+    canMoveTo: canMoveTo,
+    maxAllowedIdx: maxAllowedIdx,
     userLevel: userLevel,
     nextLevel: nextLevel,
     lowerLevels: lowerLevels,
