@@ -62,6 +62,7 @@
   if (FLAGS.HIDE_STORY_DOWNLOAD) {
     /* .hkx-dl = صف التحميل جوه كارت القصة · .hkx-bar = شريط المستوى (بنسيبه) */
     css += ".hkx-dl{display:none!important}";
+    css += ".srcchip{display:none!important}";
   }
 
   if (FLAGS.ARABIC_TWO_MODES) {
@@ -171,17 +172,29 @@
 })();
 
 
-/* v54: normalize graded books so the reader accepts them */
+/* v54/v69: normalize every story so reader + lesson intro never throw */
 (function(){ try{
   var list=(typeof STORIES!=='undefined')?STORIES:[];
   list.forEach(function(s){
-    if(!s||!s.isBook) return;
-    if(!s.gloss){ s.gloss={}; (s.key||[]).forEach(function(k){ if(k&&k.w) s.gloss[k.w]=k.ar||''; }); }
-    s.lesson=s.lesson||{};
-    if(!Array.isArray(s.lesson.ex)) s.lesson.ex=[];
-    if(!Array.isArray(s.lesson.quiz)) s.lesson.quiz=[];
-    if(!s.lesson.synonyms||Array.isArray(s.lesson.synonyms)) s.lesson.synonyms={};
-    if(!s.lesson.grammar) s.lesson.grammar=[];
+    try{
+      if(!s) return;
+      var k=s.key;
+      if(k&&typeof k==='object'&&Object.prototype.toString.call(k)!=='[object Array]'){
+        var arr=[]; for(var w in k){ if(Object.prototype.hasOwnProperty.call(k,w)) arr.push({w:w,ar:k[w]}); }
+        s.key=arr;
+      }
+      if(!s.key||Object.prototype.toString.call(s.key)!=='[object Array]') s.key=[];
+      if(!s.gloss||typeof s.gloss!=='object'){
+        var g={};
+        s.key.forEach(function(x){ if(x&&x.w) g[x.w]=x.ar||''; });
+        s.gloss=g;
+      }
+      if(!s.lesson||typeof s.lesson!=='object') s.lesson={};
+      if(!Array.isArray(s.lesson.ex)) s.lesson.ex=[];
+      if(!Array.isArray(s.lesson.quiz)) s.lesson.quiz=[];
+      if(!s.lesson.synonyms||Array.isArray(s.lesson.synonyms)) s.lesson.synonyms={};
+      if(!Array.isArray(s.lesson.grammar)) s.lesson.grammar=[];
+    }catch(e){}
   });
 }catch(e){} })();
 
@@ -243,15 +256,22 @@
 }catch(e){} })();
 
 
-/* v67: سطر المصدر/الترخيص جوه صفحة القصة */
+/* v69: سطر المصدر/الترخيص في شاشة الدرس وشاشة القراءة (مش على الكارت) */
 (function(){ try{
   var css=document.createElement('style');
   css.textContent='#hkSrc{font-size:12px;line-height:1.7;margin:6px 2px 12px;opacity:.72;text-align:start}#hkSrc b{font-weight:600;opacity:.95}';
   document.head.appendChild(css);
 
+  function nameOf(s){
+    if(!s||!s.source) return '';
+    var src=s.source;
+    if(typeof src==='string') return src;
+    return src.name||'';
+  }
   function srcOf(s){
     if(!s) return '';
-    if(s.source) return String(s.source);
+    var n=nameOf(s);
+    if(n) return /ملك/.test(n)?n:(n+' — ملك عام');
     if(s.isBook) return 'تأليف حكايات';
     var id=String(s.id||'');
     if(/^voa-/.test(id)) return 'VOA Learning English — ملك عام';
@@ -259,21 +279,35 @@
     if(/^hk-/.test(id)) return 'تأليف حكايات';
     return '';
   }
-
-  function fix(){
-    var rd=document.getElementById('s-read');
-    if(!rd||!rd.className||(' '+rd.className+' ').indexOf(' on ')<0) return;
-    var st=(window.R&&window.R.story)||null;
-    if(!st) return;
-    var head=rd.querySelector('.rhead');
-    if(!head||!head.parentNode) return;
+  function isOn(id){
+    var el=document.getElementById(id);
+    return !!(el&&el.className&&(' '+el.className+' ').indexOf(' on ')>-1);
+  }
+  function place(anchor,after){
     var el=document.getElementById('hkSrc');
-    if(!el){
-      el=document.createElement('div');
-      el.id='hkSrc';
-      head.parentNode.insertBefore(el,head.nextSibling);
+    if(!el){ el=document.createElement('div'); el.id='hkSrc'; }
+    if(anchor && anchor.parentNode){
+      var want=after?anchor.nextSibling:anchor;
+      if(el.parentNode!==anchor.parentNode||el.previousSibling!==(after?anchor:null)||el.nextSibling!==(after?null:anchor)){
+        anchor.parentNode.insertBefore(el,after?anchor.nextSibling:anchor);
+      }
     }
-    var t=srcOf(st);
+    return el;
+  }
+  function fix(){
+    var st=(window.R&&window.R.story)||null;
+    var les=(window.LES&&window.LES.story)||null;
+    var anchor=null,after=false,s=null;
+    if(isOn('s-read')){
+      var read=document.getElementById('s-read');
+      anchor=read.querySelector('.rhead'); after=true; s=st||les;
+    } else if(isOn('s-intro')){
+      var intro=document.getElementById('s-intro');
+      anchor=intro.querySelector('.top'); after=true; s=les||st;
+    }
+    if(!anchor) return;
+    var el=place(anchor,after);
+    var t=srcOf(s);
     var want=t?('المصدر: '+t):'';
     if(el.getAttribute('data-src')===want) return;
     el.setAttribute('data-src',want);
@@ -285,7 +319,6 @@
       el.appendChild(b);
     }
   }
-
   document.addEventListener('DOMContentLoaded',fix);
   setInterval(fix,900);
 }catch(e){} })();
