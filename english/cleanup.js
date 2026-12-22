@@ -186,7 +186,7 @@
 }catch(e){} })();
 
 
-/* v60: reader layout — controls in flow, banner out of the way, 3 main buttons + More */
+/* v61: reader layout — controls in flow, banner out of the way, 3 main buttons + More */
 (function(){
   try{
     var css=document.createElement('style');
@@ -210,6 +210,7 @@
           b.addEventListener('click',function(){ c.classList.toggle('more-open'); });
           c.appendChild(b);
         }
+        c.querySelectorAll('.ctl').forEach(function(x){ if(!x.classList.contains('morebtn')) x.classList.remove('hk-extra'); });
         c.querySelectorAll('button').forEach(function(x){
           if(x.classList.contains('morebtn')) return;
           var tx=(x.textContent||'').trim();
