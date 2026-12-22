@@ -90,6 +90,26 @@
     return 'A1';
   }
   /* المستوى يتفتح بعد ما تخلص قصصه (أو تعدّي آخر Checkpoint) */
+  /* ---------------- «أعلى مستوى مفتوح» (hk_unlocked_v1) ----------------
+     النجاح في اختبار المستوى بيفتح اللي بعده، ومش بينقل المستخدم.
+     hk_level_v1 بيفضل مكان المستخدم لحد ما هو نفسه يضغط «روح لـX». */
+  var K_UNLOCKED = 'hk_unlocked_v1';
+  function unlockedCode() {
+    var v = null;
+    try { v = String(lsGet(K_UNLOCKED) || '').toUpperCase(); } catch (e) { v = ''; }
+    if (!v || ORDER.indexOf(v) < 0) { return null; }
+    return v;
+  }
+  function setUnlocked(code) {
+    if (!code || ORDER.indexOf(code) < 0) { return false; }
+    var cur = unlockedCode() || currentLevel();
+    if (ORDER.indexOf(code) <= ORDER.indexOf(cur)) { return false; }   /* مفيش رجوع لورا */
+    lsSet(K_UNLOCKED, code);
+    try { window.dispatchEvent(new CustomEvent('hk:level-unlocked', { detail: { level: code } })); } catch (e) {}
+    try { if (typeof window.hkLevelLockRefresh === 'function') { window.hkLevelLockRefresh(); } } catch (e) {}
+    try { if (typeof window.renderLevels === 'function') { window.renderLevels(); } } catch (e) {}
+    return true;
+  }
   function lastUnit(lv) { return Math.max(0, unitCount(lv) - 1); }
   function levelUnlocked(lv) {
     try {
@@ -794,9 +814,9 @@
     else { recordLevel(ex.lv, score); }
     rememberIds(ex.lv, ex.scope, { unit: ex.unit, list: ex.qs.map(function (q) { return q.key; }) });
     if (pass && ex.scope === 'level') {
-      var nx = nextLevel(ex.lv), cur = currentLevel();
-      /* بنفتح بس لو المستوى الجديد أعلى من اللي المستخدم واقف عليه — مفيش رجوع لورا */
-      if (nx && (!cur || ORDER.indexOf(nx) > ORDER.indexOf(cur))) { applyLevel(nx); }
+      var nx = nextLevel(ex.lv);
+      /* بنفتح المستوى اللي بعده بس — من غير ما ننقل المستخدم من مكانه */
+      if (nx) { ex.unlocked = setUnlocked(nx) ? nx : (unlockedCode() || ''); }
     }
     UI.view = 'result';
     render();
@@ -865,8 +885,8 @@
     h += '<p class="hkex-sub" style="margin:0">' + (r.pass
       ? (isUnit ? T('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.',
             'You passed part ' + (ex.unit + 1) + ' — the next part is open.')
-        : T('عدّيت ' + ex.lv + ' — ' + (nx ? ('المستوى اللي بعده ' + nx + ' اتفتح بالكامل.') : 'ده آخر مستوى في التطبيق.'),
-            'You passed ' + ex.lv + ' — ' + (nx ? ('the next level, ' + nx + ', is fully open.') : 'this is the last level in the app.')))
+        : T('عدّيت ' + ex.lv + ' — ' + (nx ? (nx + ' اتفتح ✓ وتقدر تكمّل من مكانك هنا.') : 'ده آخر مستوى في التطبيق.'),
+            'You passed ' + ex.lv + ' — ' + (nx ? (nx + ' is unlocked ✓. You can keep going where you are.') : 'this is the last level in the app.')))
       : T('محتاج ' + (isUnit ? CP_PASS : LV_PASS) + ' عشان تعدّي. جرب تاني على طول، مفيش انتظار.',
           'You need ' + (isUnit ? CP_PASS : LV_PASS) + ' to pass. Try again right away, there is no waiting.')) + '</p>';
     h += '</div>';
@@ -877,7 +897,10 @@
       }
     }
     if (r.pass) {
-      h += '<button class="hkex-btn" id="hkexGo">' + (isUnit ? T('كمّل المسار', 'Continue the path') : (nx ? T('يلا على ' + nx, 'Go to ' + nx) : T('تمام', 'OK'))) + '</button>';
+      h += '<button class="hkex-btn" id="hkexGo">' + (isUnit ? T('كمّل المسار', 'Continue the path') : (nx ? T('كمّل من مكاني', 'Stay where I am') : T('تمام', 'OK'))) + '</button>';
+      if (!isUnit && nx && (unlockedCode() === nx || (ex.unlocked === nx))) {
+        h += '<button class="hkex-btn ghost" id="hkexSwitch">' + T('روح لـ' + nx, 'Go to ' + nx) + '</button>';
+      }
     } else {
       h += '<button class="hkex-btn" id="hkexAgain">' + T('جرب تاني', 'Try again') + '</button>';
       if (firstWrongSid(ex)) { h += '<button class="hkex-btn ghost" id="hkexReview">' + T('راجع اللي ضعيف فيه', 'Review your weak spots') + '</button>'; }
@@ -886,6 +909,15 @@
     UI.body.innerHTML = h;
     if (r.pass) {
       document.getElementById('hkexGo').onclick = function () { closeExam(); try { go('s-path'); } catch (e) {} };
+      var sw = document.getElementById('hkexSwitch');
+      if (sw) {
+        sw.onclick = function () {
+          /* الزرار بس هو اللي بينقل المستخدم — بيكتب hk_level_v1 عبر HKLevel.set */
+          applyLevel(nx);
+          closeExam();
+          try { go('s-path'); } catch (e) {}
+        };
+      }
     } else {
       document.getElementById('hkexAgain').onclick = function () { startExam(ex.scope, ex.unit); };
       var rv = document.getElementById('hkexReview');
@@ -980,8 +1012,20 @@
       }
       h += '</div>';
       var anchor = document.getElementById('pathList');
-      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(mk('div', '', h), anchor.nextSibling); }
-      else { host.insertAdjacentHTML('beforeend', h); }
+      var hostBox = (anchor && anchor.parentNode) || host;
+      /* نمسح أي غلاف فاضي سايبه رسمة قديمة (كان بيسرّب <div> كل مرة) */
+      try {
+        var kids = hostBox.children, j;
+        for (j = kids.length - 1; j >= 0; j--) {
+          var k = kids[j];
+          if (k && k.tagName === 'DIV' && !k.id && !k.childNodes.length) { hostBox.removeChild(k); }
+        }
+      } catch (e) {}
+      var tmp = document.createElement('div');
+      tmp.innerHTML = h;
+      var cardEl = tmp.firstChild;
+      if (anchor && anchor.parentNode && cardEl) { anchor.parentNode.insertBefore(cardEl, anchor.nextSibling); }
+      else if (cardEl) { host.appendChild(cardEl); }
       var cpBtn = document.getElementById('hkexCpGo');
       if (cpBtn) { cpBtn.onclick = function () { startExam('unit', u); }; }
       var lvBtn = document.getElementById('hkexLvGo');
@@ -1034,15 +1078,16 @@
       n++;
       hookPath();
       refreshCard(false);
-      if (n > 40) { clearInterval(iv); }
-    }, 500);
+      if (n > 8) { clearInterval(iv); }
+    }, 1200);
     if (window.MutationObserver) {
       var t = null;
       var mo = new MutationObserver(function () {
         if (t) { return; }
         t = setTimeout(function () { t = null; hookPath(); refreshCard(false); }, 200);
       });
-      mo.observe(document.body, { childList: true, subtree: true });
+      var pathHost = document.querySelector('#s-path .pathwrap') || document.getElementById('pathList');
+      mo.observe(pathHost || document.body, { childList: true, subtree: true });
     }
     window.addEventListener('storage', function (e) {
       if (e && (e.key === K_LEVEL || e.key === K_EXAM)) { refreshCard(true); }
