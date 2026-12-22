@@ -170,8 +170,11 @@ function finishExercises(){
 /* ---------- 3) الكويز آخر القصة ---------- */
 function startQuiz(){
   var les=lessonOf(R.story.id);
-  if(!les||!les.quiz||!les.quiz.length){ go("s-levels"); return; }
-  startExercises(les.quiz,"quiz");
+  if(!les){ go("s-levels"); return; }
+  /* كويز القصة لو موجود، وإلا تمارين الدرس — مش نرجع لشاشة المستويات ونسيب المستخدم في نص الطريق */
+  if(les.quiz && les.quiz.length){ startExercises(les.quiz,"quiz"); return; }
+  if(les.ex && les.ex.length){ startExercises(les.ex,"ex"); return; }
+  go("s-levels");
 }
 /* ---------- SRS بسيط ---------- */
 function srsMark(word){
