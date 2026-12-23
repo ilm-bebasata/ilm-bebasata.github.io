@@ -118,11 +118,20 @@
       freq[k] = (freq[k] || 0) + 1;
       if (/^[a-z]/.test(w)) lowerSeen[k] = 1;
     });
-    var floor = FLOOR[st.level] || 1200;
+    /* الفلترة على مستوى المستخدم مش مستوى القصة (طلب محمد) */
+    var uLv = "";
+    try { uLv = (typeof window.currentLevel === "function") ? window.currentLevel() : ""; } catch (e) {}
+    if (!uLv) { try { uLv = localStorage.getItem("hk_level_v1") || ""; } catch (e) {} }
+    if (!FLOOR[uLv]) uLv = st.level;
+    var floor = FLOOR[uLv] || 1200;
+    /* كلمات المستخدم المحفوظة = عارفها، مبتظهرش */
+    var mine = {};
+    try { Object.keys((window.S && S.words) || {}).forEach(function (k) { mine[k] = 1; }); } catch (e) {}
     var gloss = st.gloss || {};
     var cands = [];
     Object.keys(freq).forEach(function (w) {
       if (!lowerSeen[w]) return;                 /* أسماء العلم */
+      if (mine[w]) return;                       /* المستخدم عارفها */
       var rank = rankOf(w);
       if (rank && rank <= floor) return;         /* من أشهر كلمات الإنجليزي = مش مهم */
       var ar = arabicOf(w, gloss);
@@ -139,6 +148,7 @@
     var gloss = st.gloss || {};
     var kept = [];
     oldKeys.forEach(function (w) {
+      if (mine[w]) return;                         /* عارفها = نشيلها */
       var r = rankOf(w);
       if (r && r <= floor) return;                 /* سهلة = نشيلها */
       if (BASIC[w]) return;
