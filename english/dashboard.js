@@ -373,6 +373,20 @@ var DASHBOARD = (function () {
     return fresh;
   }
   function celebrateBadge(b) {
+    /* ما نزعجش المستخدم وهو بيقرأ أو في تمرين — البوب أب كان بيطلع فوق القارئ
+       وبيرجع تاني بعد ما يتقفل. بنأجّله لما يرجع لشاشة عادية. */
+    try {
+      var cur = window.current || '';
+      if (cur === 's-read' || cur === 's-quiz' || cur === 's-ex' || cur === 's-cards' || cur === 's-intro') {
+        setTimeout(function () {
+          try {
+            var c2 = window.current || '';
+            if (c2 !== 's-read' && c2 !== 's-quiz' && c2 !== 's-ex' && c2 !== 's-cards' && c2 !== 's-intro') celebrateBadge(b);
+          } catch (e) {}
+        }, 4000);
+        return;
+      }
+    } catch (e) {}
     try {
       if (window.CELEBRATE && CELEBRATE.done) {
         CELEBRATE.done({ message: 'فتحت شارة: ' + b.title, sub: b.desc + ' · افتح «تقدمي» تشوف كل الشارات', xp: 0 });
