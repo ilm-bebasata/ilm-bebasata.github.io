@@ -76,10 +76,10 @@ function renderExercise(){
         if(b.disabled) return;
         box.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});
         b.classList.add("sel"); picked=+b.dataset.i;
-        var cb=document.getElementById("checkMcq"); if(cb) cb.disabled=false;
+        var cb=box.querySelector("#checkMcq"); if(cb) cb.disabled=false;
       };
     });
-    var cb0=document.getElementById("checkMcq");
+    var cb0=box.querySelector("#checkMcq");
     if(cb0){ cb0.onclick=function(){ if(picked===null) return; answerMcq(it, picked, box); }; }
   } else if(it.type==="match"){
     var left=it.pairs.map(function(p,i){return '<button class="mleft" data-i="'+i+'">'+p[0]+'</button>';}).join('');
@@ -111,14 +111,14 @@ function renderExercise(){
     var picked=[];
     box.querySelectorAll(".chip2").forEach(function(b){
       b.onclick=function(){ if(b.disabled)return; picked.push(b.dataset.w); b.disabled=true; b.classList.add("used");
-        document.getElementById("line").textContent=picked.join(" "); };
+        box.querySelector("#line").textContent=picked.join(" "); };
     });
-    document.getElementById("checkOrder").onclick=function(){
+    box.querySelector("#checkOrder").onclick=function(){
       var ans=picked.join(" ").replace(/\s+/g," ").trim();
       var ok=(ans.toLowerCase()===it.answer.toLowerCase().replace(/\s+/g," ").trim());
       feedback(ok, it.why||"", box);
       if(ok){LES.correct++;} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة"});}
-      continueBtn();
+      continueBtn(box);
     };
   }
 }
@@ -130,11 +130,11 @@ function answerMcq(it, i, box){
   if(it.say) speak(it.say,"en-US",0.85);
   if(ok){ LES.correct++; } else { LES.wrong.push({word:it.word||it.q, why:it.why||""}); if(it.word)srsMark(it.word); }
   feedback(ok, it.why||"", box);
-  continueBtn();
+  continueBtn(box);
 }
 /* زرار «تحقق» بيتحول «كمّل» بعد الإجابة — مفيش تقدّم أوتوماتيك */
-function continueBtn(){
-  var b=document.getElementById("checkMcq")||document.getElementById("checkOrder");
+function continueBtn(box){
+  var b=(box||document).querySelector("#checkMcq")||(box||document).querySelector("#checkOrder");
   if(!b) return;
   b.disabled=false;
   b.textContent="كمّل ›";
@@ -142,7 +142,7 @@ function continueBtn(){
 }
 function feedback(ok, why, box){
   try{ if(window.CELEBRATE){ ok?CELEBRATE.correct():CELEBRATE.wrong(); } }catch(e){}
-  var f=document.getElementById("fb"); if(!f)return;
+  var f=(box||document).querySelector("#fb"); if(!f)return;
   f.className="fb on "+(ok?"good":"bad");
   f.style.padding="12px 14px";
   f.style.borderRadius="14px";

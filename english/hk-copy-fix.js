@@ -96,10 +96,34 @@
       return box.querySelectorAll(".card.story").length;
     } catch (e) { return 0; }
   }
+  /* المكتبة مخفية أغلب الوقت، و#libList بيحتفظ بآخر رسم (كتب · حوارات · مستوى تاني)،
+     فمينفعش ناخد الرقم منه إلا لو المكتبة ظاهرة فعلاً وعلى نفس المستوى.
+     غير كده الرقم من البيانات نفسها. (كان بيطلع «26 قصة» لمستوى فيه 40) */
+  function libShown() {
+    try {
+      var s = document.getElementById("s-lib");
+      if (!s || s.hidden || s.offsetParent === null) return false;
+      var cs = getComputedStyle(s);
+      return cs.display !== "none" && cs.visibility !== "hidden";
+    } catch (e) { return false; }
+  }
   function levelLabel(code) {
     /* لو المكتبة معروضة على نفس المستوى، الرقم = الكروت المرسومة بالعدّ */
-    var n = (window.libLevel === code) ? drawnCount() : 0;
+    var n = (window.libLevel === code && libShown()) ? drawnCount() : 0;
     return num(n || dataCount(code), "story");
+  }
+  /* لو الرسم القديم لسه في #libList ومش مطابق للبيانات، نعيد رسمه مرة واحدة */
+  function syncLib() {
+    try {
+      if (!window.renderLib) return;
+      var code = window.libLevel || "A1";
+      var want = dataCount(code);
+      if (!want) return;
+      if (drawnCount() === want) return;
+      if (window.__hkcfLibSync === code + ":" + want) return;
+      window.__hkcfLibSync = code + ":" + want;
+      window.renderLib();
+    } catch (e) {}
   }
 
   function findStory(id) {
@@ -393,7 +417,8 @@
     wrapGlobal("openLevel", patchLibAll);
     wrapGlobal("renderVocab", patchCovline);
     wrapGlobal("renderLevels", patchLevelCards);
-    try { window.addEventListener("load", pass); } catch (e) {}
+    try { window.addEventListener("load", function () { pass(); syncLib(); }); } catch (e) {}
+    try { setTimeout(syncLib, 1800); } catch (e) {}
     /* أي رسم جديد في الصفحة (بار التحميل · شيت الشات · تبديل اللغة) */
     try {
       var t = null;
