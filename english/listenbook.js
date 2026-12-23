@@ -423,11 +423,20 @@
       "<small>" + esc(T("الفصل كله بالصوت من غير شاشة", "Whole chapter by voice, screen off")) +
       "</small></span>";
     b.onclick = function () { openListen(); };
-    var au = byId("rAudio");
-    if (au && au.parentNode) { au.parentNode.insertBefore(b, au.nextSibling); return; }
+    /* كان بيتحط جوه #rAudio اللي بيتخفي لما مفيش صوت أصلي → زرار 0×0.
+       بنحطه قبل نص القصة، ولو لسه مش ظاهر بننقله لأول الـwrap. */
     var txt = byId("rText");
-    if (txt && txt.parentNode) { txt.parentNode.insertBefore(b, txt); return; }
-    read.appendChild(b);
+    if (txt && txt.parentNode) txt.parentNode.insertBefore(b, txt);
+    else read.appendChild(b);
+    setTimeout(function () {
+      try {
+        if (!b.offsetWidth || !b.offsetHeight) {
+          var w = read.querySelector(".wrap");
+          if (w && w.firstChild) w.insertBefore(b, w.firstChild);
+          else if (w) w.appendChild(b);
+        }
+      } catch (e) {}
+    }, 400);
   }
 
   function paintChip() {
