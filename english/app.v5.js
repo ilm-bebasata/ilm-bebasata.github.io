@@ -35,6 +35,119 @@ function hkDhikr(){
   return HK_DHIKR[i];
 }
 /* احتفال نهاية الدرس: يظهر مرة، وزراره يودّي على النتيجة */
+/* ===== خلفية كلمات متحركة (اختيارية، مقفولة افتراضياً) ===== */
+var WBG={layer:null,timer:null,nodes:0};
+function wbgOn(){ try{ return localStorage.getItem('hk_wordbg_on')==='true'; }catch(e){ return false; } }
+function wbgConsent(){ try{ return localStorage.getItem('hk_wordbg_consent')==='true'; }catch(e){ return false; } }
+function wbgWords(){
+  var lv='A1';
+  try{ lv=localStorage.getItem('hk_level_v1')||'A1'; }catch(e){}
+  var list=[];
+  try{ list=(typeof vocabList==='function')?vocabList(lv):[]; }catch(e){ list=[]; }
+  return list.map(function(it){ return it.w; }).filter(Boolean);
+}
+function wbgCSS(){
+  if(document.getElementById('hkWbgCSS')) return;
+  var st=document.createElement('style'); st.id='hkWbgCSS';
+  st.textContent=[
+    '#hkWbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}',
+    '#hkWbg.on{display:block}',
+    '#hkWbg span{position:absolute;font-family:"Nunito","Cairo",system-ui,sans-serif;font-weight:800;color:#EAF2F5;opacity:0;will-change:opacity,transform;animation:hkwbFloat linear forwards}',
+    '@keyframes hkwbFloat{0%{opacity:0;transform:translate3d(0,14px,0) scale(.96)}18%{opacity:.10}75%{opacity:.10}100%{opacity:0;transform:translate3d(0,-34px,0) scale(1.02)}}',
+    '@media (prefers-reduced-motion: reduce){#hkWbg span{animation:none!important;opacity:.08}}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
+function wbgSpawn(){
+  if(!wbgOn()||!WBG.layer) return;
+  var L=WBG.layer;
+  if(L.children.length>=20) return;
+  var words=wbgWords();
+  if(!words.length) return;
+  var el=document.createElement('span');
+  el.textContent=words[Math.floor(Math.random()*words.length)];
+  el.style.fontSize=(13+Math.round(Math.random()*12))+'px';
+  el.style.left=Math.round(Math.random()*82)+'%';
+  el.style.top=Math.round(8+Math.random()*78)+'%';
+  el.style.animationDuration=(9+Math.random()*7).toFixed(1)+'s';
+  L.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 18000);
+}
+function wbgStart(){
+  if(!wbgOn()) return;
+  wbgCSS();
+  if(!WBG.layer){
+    WBG.layer=document.createElement('div');
+    WBG.layer.id='hkWbg';
+    document.body.appendChild(WBG.layer);
+  }
+  WBG.layer.classList.add('on');
+  if(WBG.timer) return;
+  wbgSpawn();
+  WBG.timer=setInterval(wbgSpawn, 1400);
+}
+function wbgStop(){
+  if(WBG.timer){ clearInterval(WBG.timer); WBG.timer=null; }
+  if(WBG.layer){ WBG.layer.classList.remove('on'); WBG.layer.innerHTML=''; }
+}
+function wbgSet(on){
+  try{ localStorage.setItem('hk_wordbg_on', on?'true':'false'); }catch(e){}
+  if(on) wbgStart(); else wbgStop();
+  wbgPaint();
+}
+function wbgPaint(){
+  var sw=document.getElementById('hkWbgSw');
+  if(sw){ sw.classList.toggle('on', wbgOn()); sw.setAttribute('aria-checked', wbgOn()?'true':'false'); }
+}
+function wbgConsentDialog(){
+  var d=document.createElement('div');
+  d.id='hkWbgAsk';
+  d.style.cssText='position:fixed;inset:0;z-index:100002;background:rgba(6,14,18,.72);display:flex;align-items:center;justify-content:center;padding:22px;font-family:"Nunito","Cairo",system-ui,sans-serif';
+  d.innerHTML='<div style="max-width:420px;width:100%;background:#13232B;border:1px solid #274049;border-radius:18px;padding:20px;color:#EAF2F5;text-align:right;direction:rtl">'+
+    '<h3 style="margin:0 0 10px;font-size:18px;font-weight:900">خلفية كلمات متحركة</h3>'+
+    '<p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#B9CCD3">كلمات من مستواك الحالي بتظهر وتتحرك في الخلفية بهدوء.</p>'+
+    '<p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#B9CCD3">مش بتستهلك نت ومش بتاخد أي بيانات منك.</p>'+
+    '<div style="display:flex;gap:10px"><button id="hkWbgYes" style="flex:1;min-height:48px;border:0;border-radius:14px;background:#3FD4C0;color:#07201D;font-weight:900;font-size:15px">موافق</button>'+
+    '<button id="hkWbgNo" style="flex:1;min-height:48px;border:1px solid #274049;border-radius:14px;background:transparent;color:#B9CCD3;font-weight:800;font-size:15px">مش دلوقتي</button></div></div>';
+  document.body.appendChild(d);
+  document.getElementById('hkWbgNo').onclick=function(){ d.remove(); };
+  document.getElementById('hkWbgYes').onclick=function(){
+    try{ localStorage.setItem('hk_wordbg_consent','true'); }catch(e){}
+    d.remove(); wbgSet(true);
+  };
+}
+function hkWbgSettings(){
+  var host=document.getElementById('s-about');
+  if(!host || document.getElementById('hkWbgRow')) return;
+  var wrap=host.querySelector('.wrap') || host;
+  var row=document.createElement('div');
+  row.id='hkWbgRow';
+  row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:12px 14px;border:1px solid var(--line,#22323a);border-radius:14px;background:var(--card,#101c22)';
+  row.innerHTML='<div style="flex:1"><div style="font-weight:800;font-size:14.5px;color:var(--ink,#EAF2F5)">خلفية كلمات متحركة</div>'+
+    '<div style="font-size:12.5px;color:var(--muted,#7C8B90);margin-top:2px">كلمات من مستواك بتتحرك بهدوء في الخلفية</div></div>'+
+    '<button id="hkWbgSw" role="switch" aria-checked="false" style="width:52px;height:30px;border-radius:99px;border:1px solid #2b4149;background:#1b2c33;position:relative;cursor:pointer;flex:0 0 auto">'+
+    '<i style="position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:99px;background:#7C8B90;transition:all .18s"></i></button>';
+  wrap.appendChild(row);
+  var sw=document.getElementById('hkWbgSw');
+  var paint=function(){
+    var on=wbgOn();
+    sw.classList.toggle('on',on);
+    sw.setAttribute('aria-checked',on?'true':'false');
+    sw.style.background=on?'#3FD4C0':'#1b2c33';
+    var knob=sw.querySelector('i');
+    knob.style.background=on?'#07201D':'#7C8B90';
+    knob.style.insetInlineStart=on?'27px':'3px';
+  };
+  paint();
+  sw.onclick=function(){
+    if(wbgOn()){ wbgSet(false); paint(); return; }
+    if(wbgConsent()){ wbgSet(true); paint(); return; }
+    wbgConsentDialog();
+    var t=setInterval(function(){
+      if(!document.getElementById('hkWbgAsk')){ clearInterval(t); paint(); }
+    },300);
+  };
+}
 /* مدخل لشاشة الحصيلة الكاملة (s-vocab) من «كلماتي» — كانت مفيش طريقة توصلها */
 function hkVocabEntry(){
   var host=document.getElementById('s-mine');
@@ -94,6 +207,9 @@ function go(id){
   if(id==="s-path") renderPath();
   try{ hkDecorate(id); }catch(e){}
   try{ if(id==='s-mine') hkVocabEntry(); }catch(e){}
+  try{ if(id==='s-about') hkWbgSettings(); }catch(e){}
+  /* الخلفية مش في القارئ ولا التمارين — تركيز */
+  try{ if(id==='s-read'||id==='s-quiz'||id==='s-ex'||id==='s-cards'||id==='s-celebrate'||id==='s-result') wbgStop(); else if(wbgOn()) wbgStart(); }catch(e){}
   /* زرار «تدريب» العايم كان بيغطي محتوى الكروت في شاشات الدرس */
   try{
     var fab=document.getElementById('hkpFab');
@@ -789,6 +905,16 @@ function onChapterFinished(){
   }
 }
 document.getElementById("rPlay").addEventListener("click",startPlay);
+/* تشغيل الخلفية لو المستخدم مفعّلها (مش في القارئ/التمارين) */
+try{
+  if(typeof wbgOn==='function' && wbgOn()){
+    var bootBg=function(){
+      var cur=window.current||'s-path';
+      if(cur!=='s-read'&&cur!=='s-quiz'&&cur!=='s-ex'&&cur!=='s-cards'&&cur!=='s-celebrate'&&cur!=='s-result') wbgStart();
+    };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bootBg); else bootBg();
+  }
+}catch(e){}
 document.getElementById("rSpeed").addEventListener("click",function(){
   R.rate=R.rate===1?0.8:(R.rate===0.8?1.2:1);
   this.textContent="سرعة "+R.rate+"×";
