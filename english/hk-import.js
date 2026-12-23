@@ -289,6 +289,14 @@
       (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
       '</div>' +
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
+      (function () {
+        try {
+          var st = vocabStats(S.text);
+          if (!st.total) return '';
+          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.fresh + '</b> كلمة جديدة · <b>' + st.known +
+            '</b> كلمة موجودة عندك أصلاً اتخطيناها</p>';
+        } catch (e) { return ''; }
+      })() +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
       '<textarea id="hkimpText"></textarea></div>' +
       '<div class="card"><h3>بيانات الدرس</h3>' +
@@ -455,6 +463,31 @@
     return out;
   }
 
+  /* كل كلمة موجودة في التطبيق أصلاً: مفردات القصص/الكتب/الحوارات + بنك المستويات + كلمات المستخدم.
+     الدروس المستوردة بتستبعدها عشان الطالب مايتعلمش كلمة يعرفها. */
+  function appWordSet() {
+    var set = {};
+    function add(w) { var k = String(w || "").toLowerCase().trim(); if (k.length > 2) set[k] = 1; }
+    try { (window.STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(add); }); } catch (e) {}
+    try { if (window.VOCAB) Object.keys(VOCAB).forEach(function (lv) { (VOCAB[lv] || []).forEach(function (p) { add(p && p[0]); }); }); } catch (e) {}
+    try { if (window.S && S.words) Object.keys(S.words).forEach(add); } catch (e) {}
+    return set;
+  }
+  /* إحصاء سريع للنص: كام كلمة جديدة وكام موجودة أصلاً */
+  function vocabStats(text) {
+    var t = cleanText(text), sents = sentencesOf(t), freq = {};
+    sents.forEach(function (s) {
+      (s.match(/[A-Za-z']{4,}/g) || []).forEach(function (w) {
+        var k = w.toLowerCase().replace(/'s$/, "");
+        if (STOP.indexOf(k) >= 0) return;
+        freq[k] = (freq[k] || 0) + 1;
+      });
+    });
+    var known = appWordSet(), fresh = [], old = 0;
+    Object.keys(freq).forEach(function (k) { if (known[k]) old++; else fresh.push(k); });
+    return { fresh: fresh.length, known: old, total: Object.keys(freq).length };
+  }
+
   function buildLesson() {
     S.busy = true;
     title("بنبني الدرس…");
@@ -485,7 +518,9 @@
        (كان ١٠ كلمات لكتاب كامل — قليل جدًا). */
     var uniqN = Object.keys(freq).length;
     var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
+    var appKnown = appWordSet();
     var picked = Object.keys(freq)
+      .filter(function (w) { return !appKnown[w]; })
       .sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); })
       .slice(0, want);
 
