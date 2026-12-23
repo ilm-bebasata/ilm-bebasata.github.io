@@ -110,15 +110,36 @@
   function body(html) { var b = $("hkimpBody"); if (b) b.innerHTML = html; }
   function title(t) { var e = $("hkimpTitle"); if (e) e.textContent = t; }
 
+  /* إفصاح واضح: إيه اللي بيفضل على الجهاز وإيه اللي بيطلع برة.
+     بيظهر مرة (بيتخزن hk_import_privacy_ack)، وبعد كده سطر صغير. */
+  function privacyNotice() {
+    var ack = false;
+    try { ack = localStorage.getItem("hk_import_privacy_ack") === "1"; } catch (e) {}
+    if (ack) {
+      return '<p class="stat" style="margin-top:8px;font-size:12.5px">فاكرينك: الملف والدرس على جهازك، والترجمة/القاموس بيبعتوا كلمات وجمل لخدمات على النت. <a href="/privacy/" target="_blank" rel="noopener">التفاصيل</a></p>';
+    }
+    return '<div class="card" id="hkimpPriv" style="border-color:rgba(255,138,60,.45)">' +
+      '<h3 style="margin:0 0 6px">قبل ما ترفع</h3>' +
+      '<p style="margin:0 0 8px">قراءة الملف وتخزين الدرس بيحصل <b>على جهازك</b>. لكن الترجمة والقاموس بيبعتوا الكلمات والجمل لخدمات على النت (Google Translate، MyMemory، Free Dictionary). لو الملف فيه حاجة خاصة، متستوردوش.</p>' +
+      '<p style="margin:0 0 10px"><a href="/privacy/" target="_blank" rel="noopener">تفاصيل الخصوصية</a></p>' +
+      '<button class="ghost" id="hkimpPrivOk" style="margin:0">تمام، فهمت</button></div>';
+  }
   function stepPick() {
     title("ارفع كتاب أو قصة PDF");
     body(
       '<div class="card"><h3>من ملف PDF لدرس كامل</h3>' +
       '<p>اختار ملف PDF من جهازك. لو الملف نص عادي، النص بيتقرا على طول. لو الملف صور صفحات (كتب ممسوحة)، التطبيق بيحوّل الصور لنص (OCR) وبعدها بتشوف النص وتعدّله قبل ما يتحوّل درس.</p>' +
       '<p class="stat">الحد الحالي: ' + MAX_PAGES + ' صفحة · ' + Math.round(MAX_CHARS / 1000) + ' ألف حرف.</p></div>' +
+      privacyNotice() +
       '<button class="big" id="hkimpPick">اختار ملف PDF</button>' +
       '<button class="ghost" id="hkimpCancel">إلغاء</button>'
     );
+    var okBtn = document.getElementById("hkimpPrivOk");
+    if (okBtn) okBtn.onclick = function () {
+      try { localStorage.setItem("hk_import_privacy_ack", "1"); } catch (e) {}
+      var c = document.getElementById("hkimpPriv");
+      if (c && c.parentNode) c.parentNode.removeChild(c);
+    };
     $("hkimpPick").onclick = function () { $("hkimpFile").click(); };
     $("hkimpCancel").onclick = close;
   }
