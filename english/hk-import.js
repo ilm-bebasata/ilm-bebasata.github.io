@@ -514,12 +514,36 @@
     var sents = sentencesOf(text);
     if (sents.length < 4) { S.busy = false; fail("النص مش كفاية لبناء درس (لازم 4 جمل على الأقل)"); return; }
 
-    /* فصول: كل ~9 جمل */
+    /* فصول على حدود الفقرات — مش ٩ جمل عشوائية.
+       بنمشي فقرة فقرة: نقفل الجزء عند نهاية فقرة لو فيه ٤ جمل على الأقل،
+       وبالكتير ٨ جمل في الجزء عشان القراءة تفضل مريحة. */
     var chapters = [];
-    var per = Math.max(4, Math.min(9, Math.ceil(sents.length / 6)));
-    for (var i = 0; i < sents.length; i += per) {
-      chapters.push({ title: "الجزء " + (chapters.length + 1), sentences: sents.slice(i, i + per).map(function (s) { return { en: s }; }) });
-    }
+    (function () {
+      var paras = text.split(/\n\s*\n/).map(function (p) { return p.replace(/\n/g, " ").trim(); }).filter(Boolean);
+      if (!paras.length) paras = [text];
+      var cur = [];
+      function push() {
+        if (!cur.length) return;
+        chapters.push({ title: "الجزء " + (chapters.length + 1), sentences: cur.map(function (x) { return { en: x }; }) });
+        cur = [];
+      }
+      paras.forEach(function (p) {
+        var ss = sentencesOf(p);
+        if (!ss.length) return;
+        ss.forEach(function (sn) {
+          cur.push(sn);
+          if (cur.length >= 8) push();
+        });
+        if (cur.length >= 4) push();
+      });
+      push();
+      if (!chapters.length) {
+        var per = Math.max(4, Math.min(9, Math.ceil(sents.length / 6)));
+        for (var i = 0; i < sents.length; i += per) {
+          chapters.push({ title: "الجزء " + (chapters.length + 1), sentences: sents.slice(i, i + per).map(function (x) { return { en: x }; }) });
+        }
+      }
+    })();
 
     /* مفردات: كلمات محتوى متكررة/طويلة */
     var freq = {};
