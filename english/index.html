@@ -774,6 +774,18 @@ body.hk-en .aboutp{text-align:left}
 </head>
 <body>
 <div class="app">
+<script>
+/* الفلاش: مفيش شاشة محتوى قبل ما التطبيق يبقى جاهز. الـskeleton بيغطي أول لحظات،
+   وبيتشال أول ما أي طبقة (لغة/ترحيب) تظهر أو بعد 1.8 ثانية كحد أقصى. */
+(function(){var b=document.body; if(!b) return; b.classList.add('hk-boot');
+ var done=false;
+ function off(){ if(done)return; done=true; b.classList.remove('hk-boot'); }
+ function vis(el){ if(!el) return false; var c=getComputedStyle(el); return c.display!=='none' && c.opacity!=='0'; }
+ function check(){ if(vis(document.getElementById('hkLang'))||vis(document.getElementById('hkOnb'))) off(); }
+ try{ new MutationObserver(check).observe(b,{attributes:true,subtree:true,attributeFilter:['class','style']}); }catch(e){}
+ setTimeout(check,250); setTimeout(check,700); setTimeout(off,1800);
+})();
+</script>
 <div id="hkBootSk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <section id="s-levels" class="screen">
@@ -817,7 +829,7 @@ body.hk-en .aboutp{text-align:left}
     </div>
   </section>
 
-  <section id="s-path" class="screen on" dir="ltr">
+  <section id="s-path" class="screen" dir="ltr">
     <div class="ptop">
       <span class="pchip pchip-fire"><svg viewBox="0 0 24 24" width="15" height="15" fill="#FF9600" stroke="none"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.5.7-2.7 1.6-3.8C9.4 9.6 10 8.6 10 7c1 .8 1.6 1.8 1.8 3 .4-1.2.4-3 .2-7z"/></svg><b id="pStreak">0</b></span>
       <span class="pchip pchip-gem"><svg viewBox="0 0 24 24" width="15" height="15" fill="#1CB0F6" stroke="none"><path d="M12 3l8 6-8 12L4 9z"/></svg><b id="pGems">120</b></span>
@@ -1684,7 +1696,7 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-voa-batch1-7224f484.js?v=2"></script>
 <script src="stories-original-batch1-f8861317.js?v=2"></script>
 <script src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script src="app.v5.js?v=102"></script>
+<script src="app.v5.js?v=103"></script>
 <script src="progress.js?v=13"></script>
 <script src="lesson.js?v=27"></script>
 <script src="extra.js?v=11"></script>
@@ -2207,6 +2219,7 @@ body.hk-en .aboutp{text-align:left}
 .lvl p .lvl-n{unicode-bidi:isolate;white-space:nowrap}
 /* v108: CLS — بنحجز مساحة المسار قبل ما الكروت تتحقن، والشاشة تظهر بعد ما تستقر */
 body.hk-boot #s-path{display:none!important}
+body.hk-picking #hkpSheet,body.hkonb-on #hkpSheet,body.hk-picking #hkLang .hk-note{display:none!important}
 #hkBootSk{display:none}
 body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 #hkBootSk i{display:block;height:14px;border-radius:8px;background:#1B2A31;margin:10px 0;opacity:.7}

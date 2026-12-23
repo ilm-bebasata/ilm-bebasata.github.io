@@ -432,12 +432,37 @@ function listenFirst(au,st,btn){
   if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك…";
   speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني"; });
 }
+/* زرار «اسمع الأول» جوه القارئ: نشغّل القراءة بالتظليل.
+   index.html بيربطه على #listenFirst اللي بيشغّل كليب ١٠ ثواني من غير أي تظليل. */
+function wireReaderListen(){
+  var b=document.getElementById('rListen');
+  if(!b) return;
+  b.dataset.w='1';
+  b.onclick=function(){
+    if(!(window.R && R.story)) return;
+    R.playing=true;
+    speakSentence(0);
+  };
+}
+function hkReaderCSS(){
+  if(document.getElementById('hkRdrCSS')) return;
+  var st=document.createElement('style'); st.id='hkRdrCSS';
+  st.textContent=[
+    '#s-read .controls{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}',
+    '#s-read .controls .play{flex:0 0 auto;font-size:13px;padding:8px 12px}',
+    '#s-read .controls .ctl{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}',
+    '#s-read .controls .ctl button{flex:1 1 calc(33% - 6px);min-width:0;font-size:11.5px;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}'
+  ].join('\n');
+  document.head.appendChild(st);
+}
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
+  try{ hkReaderCSS(); }catch(e){}
   document.getElementById("rTitle").textContent=st.title;
   document.getElementById("rChap").textContent=ch.title;
   document.getElementById("rProg").style.width=Math.round((R.ch+1)/st.chapters.length*100)+"%";
   document.getElementById("rArt").innerHTML=ART[st.art];
+  try{ wireReaderListen(); }catch(e){}
   var ab=document.getElementById("rAudio");
   if(ab){
     if(st.source&&st.source.audio){

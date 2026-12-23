@@ -125,6 +125,24 @@
     body.insertBefore(mid, body.firstChild);
     try { document.body.classList.add('hkonb-on'); } catch (e) {}
     try { document.documentElement.classList.add('hk-lock'); } catch (e) {}
+    /* ما نفتحش الترحيب فوق شاشة اختيار اللغة — نستنى المستخدم يختار الأول */
+    try {
+      var lg = document.getElementById('hkLang');
+      if (lg) {
+        var cs = getComputedStyle(lg);
+        if (cs.display !== 'none' && cs.opacity !== '0') {
+          var tries = 0;
+          var wait = setInterval(function () {
+            tries++;
+            var c2 = getComputedStyle(lg);
+            if (c2.display === 'none' || c2.opacity === '0' || tries > 60) {
+              clearInterval(wait);
+              if (ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; }
+            }
+          }, 200);
+        }
+      }
+    } catch (e) {}
     try { if (ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; } } catch (e) {}
   }
 
