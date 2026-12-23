@@ -494,6 +494,8 @@ function setActive(words,i){
   clearHL();
   if(!words[i])return;
   words[i].el.classList.add("on");
+  /* كلمة واحدة بس منوّرة في أي لحظة */
+  document.querySelectorAll("#rText .w.on").forEach(function(e){ if(e!==words[i].el) e.classList.remove("on"); });
   var r=words[i].el.getBoundingClientRect();
   if(r.top<120||r.bottom>window.innerHeight-140){words[i].el.scrollIntoView({block:"center",behavior:"smooth"});}
 }
