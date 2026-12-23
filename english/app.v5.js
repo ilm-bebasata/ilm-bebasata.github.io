@@ -258,6 +258,18 @@ function drawPathLink(box){
   box.insertBefore(svg, box.firstChild);
   box.classList.add('has-plink');
 }
+/* المسار يتعاد رسمه كل مرة يتفتح — قبل كده كان بيفضل بحالة قديمة (عقد مفتوحة/مقفولة غلط) */
+(function(){
+  var g=window.go;
+  if(typeof g!=='function' || g.__hkpath) return;
+  var w=function(id){
+    var r=g.apply(this,arguments);
+    try{ if(id==='s-levels'){ setTimeout(function(){ if(typeof renderPath==='function') renderPath(); },0); } }catch(e){}
+    return r;
+  };
+  w.__hkpath=1;
+  window.go=w;
+})();
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
