@@ -785,9 +785,12 @@ body.hk-en .aboutp{text-align:left}
  var done=false;
  function off(){ if(done)return; done=true; b.classList.remove('hk-boot'); }
  function vis(el){ if(!el) return false; var c=getComputedStyle(el); return c.display!=='none' && c.opacity!=='0'; }
- function check(){ if(vis(document.getElementById('hkLang'))||vis(document.getElementById('hkOnb'))) off(); }
+ function anyScreen(){ var a=document.querySelectorAll('section.screen.on'); return a.length>0; }
+ function check(){ if(vis(document.getElementById('hkLang'))||vis(document.getElementById('hkOnb'))||anyScreen()) off(); }
  try{ new MutationObserver(check).observe(b,{attributes:true,subtree:true,attributeFilter:['class','style']}); }catch(e){}
- setTimeout(check,250); setTimeout(check,700); setTimeout(off,1800);
+ setTimeout(check,150); setTimeout(check,400); setTimeout(check,900);
+ setInterval(function(){ if(done){ return; } check(); }, 200);
+ setTimeout(off,4000); /* شبكة أمان: مايفضلش skeleton أكتر من 4 ثواني */
 })();
 </script>
 <div id="hkBootSk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1700,7 +1703,7 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-voa-batch1-7224f484.js?v=2"></script>
 <script src="stories-original-batch1-f8861317.js?v=2"></script>
 <script src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script src="app.v5.js?v=112"></script>
+<script src="app.v5.js?v=113"></script>
 <script src="progress.js?v=13"></script>
 <script src="lesson.js?v=13"></script>
 <script src="extra.js?v=13"></script>

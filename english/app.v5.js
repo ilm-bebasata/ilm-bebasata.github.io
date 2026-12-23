@@ -905,6 +905,23 @@ function onChapterFinished(){
   }
 }
 document.getElementById("rPlay").addEventListener("click",startPlay);
+/* مستخدم راجع: مفيش شاشة `on` في الـHTML (شلناها عشان الفلاش)، فمحتاجين
+   نفتح المسار بأنفسنا أول ما التطبيق يبقى جاهز — وإلا الشاشة تفضل فاضية. */
+function hkBootScreen(){
+  try{
+    var any=document.querySelectorAll('section.screen.on').length>0;
+    if(any) return;
+    var vis=function(el){ if(!el) return false; var c=getComputedStyle(el); return c.display!=='none'&&c.opacity!=='0'; };
+    if(vis(document.getElementById('hkLang'))||vis(document.getElementById('hkOnb'))) return; /* الطبقة بتغطي */
+    go(window.current||'s-path');
+  }catch(e){}
+}
+try{
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ hkBootScreen(); setTimeout(hkBootScreen,250); });
+  else { hkBootScreen(); setTimeout(hkBootScreen,250); }
+  setTimeout(hkBootScreen,800);
+}catch(e){}
+
 /* تشغيل الخلفية لو المستخدم مفعّلها (مش في القارئ/التمارين) */
 try{
   if(typeof wbgOn==='function' && wbgOn()){
