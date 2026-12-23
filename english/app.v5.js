@@ -518,6 +518,9 @@ function wireReaderListen(){
   b.onclick=function(){
     if(!(window.R && R.story)) return;
     R.playing=true;
+    var pb=document.getElementById('rPlay');
+    if(pb) pb.textContent='⏸ وقف'; /* الحالة والزرار لازم يتطابقوا */
+    try{ wakeOn(); mediaSetup(); mediaState(true); }catch(e){}
     speakSentence(0);
   };
 }
