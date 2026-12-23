@@ -655,7 +655,7 @@ var DASHBOARD = (function () {
     /* العنوان فوقه بيقول «هدف اليوم» — مش بنكررها هنا */
     if (Math.round(p.left) === Math.round(g.value)) return total;
     var left = p.type === 'chapters' ? chAr(p.left) : durAr(p.left);
-    return 'باقي ' + left + ' من ' + total;
+    return 'باقي ' + left + ' من ' + total + ' · مفيش قلوب ولا حجب — تقدر تكمّل في أي وقت';
   }
   function leftLabel(p) {
     if (p.left <= 0) return 'خلصت هدف اليوم ✓';

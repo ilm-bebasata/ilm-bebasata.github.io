@@ -860,6 +860,59 @@
     return { local: local, net: picked.length - local, picked: picked.length, total: uniqN };
   }
 
+  var LV_IDX = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  var levelMap = null;
+  function buildLevelMap() {
+    if (levelMap) return levelMap;
+    levelMap = {};
+    try {
+      var V = window.VOCAB || {};
+      ["A1", "A2", "B1", "B2", "C1", "C2"].forEach(function (lv) {
+        (V[lv] || []).forEach(function (pair) {
+          var w = String(pair && pair[0] || "").toLowerCase().trim();
+          if (w && !levelMap[w]) levelMap[w] = LV_IDX[lv];
+        });
+      });
+    } catch (e) {}
+    return levelMap;
+  }
+  /* الكلمة المشتقة (carried / lamps / walking) مش في EVP، بس أصلها فيه */
+  function levelOfWord(w, lm) {
+    if (lm[w]) return lm[w];
+    var forms = [];
+    if (/ies$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/es$/.test(w)) forms.push(w.slice(0, -2));
+    if (/s$/.test(w)) forms.push(w.slice(0, -1));
+    if (/ied$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/ed$/.test(w)) { forms.push(w.slice(0, -2)); forms.push(w.slice(0, -1)); }
+    if (/ing$/.test(w)) { forms.push(w.slice(0, -3)); forms.push(w.slice(0, -3) + "e"); }
+    if (/er$/.test(w)) forms.push(w.slice(0, -2));
+    if (/est$/.test(w)) forms.push(w.slice(0, -3));
+    for (var i = 0; i < forms.length; i++) { if (lm[forms[i]]) return lm[forms[i]]; }
+    return 0;
+  }
+  function pickHardest(freq, opts) {
+    opts = opts || {};
+    var lm = buildLevelMap();
+    var storyLv = LV_IDX[opts.level] || 3;
+    var floor = Math.max(1, storyLv - 1); /* أقل من مستواه بكتير = مش مهم */
+    var known = opts.known || {};
+    var haveGloss = opts.gloss || {};
+    var minN = opts.min || 15, maxN = opts.max || 20;
+    var cands = [];
+    Object.keys(freq).forEach(function (w) {
+      if (STOP.indexOf(w) >= 0) return;
+      if (known[w]) return;            /* المستخدم عارفها */
+      var lv = levelOfWord(w, lm) || storyLv;   /* مش في EVP = غالبًا صعبة/نادرة */
+      if (lv < floor) return;           /* أسهل من مستواه بكتير */
+      var score = lv * 100 + (haveGloss[w] ? 0 : 25) + Math.min(freq[w], 5) * 4 + Math.min(w.length, 12);
+      cands.push({ w: w, s: score, lv: lv });
+    });
+    cands.sort(function (a, b) { return b.s - a.s; });
+    var n = Math.max(minN, Math.min(maxN, Math.round(cands.length * 0.25) || minN));
+    return cands.slice(0, n).map(function (c) { return c.w; });
+  }
+
   function buildLesson() {
     if (!extraGloss && !S.glossTried) {
       S.glossTried = true;
@@ -1017,58 +1070,6 @@
      قبل كده كنا بنختار الأكثر تكرارًا + الأطول، وده بيطلّع كلمات سهلة.
      دلوقتي: الأصعب الأول (مستوى أعلى)، وبعدها اللي مالهاش معنى عندنا،
      وبعدها الأكثر تكرارًا في القصة، وبعدها الأطول. */
-  var LV_IDX = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
-  var levelMap = null;
-  function buildLevelMap() {
-    if (levelMap) return levelMap;
-    levelMap = {};
-    try {
-      var V = window.VOCAB || {};
-      ["A1", "A2", "B1", "B2", "C1", "C2"].forEach(function (lv) {
-        (V[lv] || []).forEach(function (pair) {
-          var w = String(pair && pair[0] || "").toLowerCase().trim();
-          if (w && !levelMap[w]) levelMap[w] = LV_IDX[lv];
-        });
-      });
-    } catch (e) {}
-    return levelMap;
-  }
-  /* الكلمة المشتقة (carried / lamps / walking) مش في EVP، بس أصلها فيه */
-  function levelOfWord(w, lm) {
-    if (lm[w]) return lm[w];
-    var forms = [];
-    if (/ies$/.test(w)) forms.push(w.slice(0, -3) + "y");
-    if (/es$/.test(w)) forms.push(w.slice(0, -2));
-    if (/s$/.test(w)) forms.push(w.slice(0, -1));
-    if (/ied$/.test(w)) forms.push(w.slice(0, -3) + "y");
-    if (/ed$/.test(w)) { forms.push(w.slice(0, -2)); forms.push(w.slice(0, -1)); }
-    if (/ing$/.test(w)) { forms.push(w.slice(0, -3)); forms.push(w.slice(0, -3) + "e"); }
-    if (/er$/.test(w)) forms.push(w.slice(0, -2));
-    if (/est$/.test(w)) forms.push(w.slice(0, -3));
-    for (var i = 0; i < forms.length; i++) { if (lm[forms[i]]) return lm[forms[i]]; }
-    return 0;
-  }
-  function pickHardest(freq, opts) {
-    opts = opts || {};
-    var lm = buildLevelMap();
-    var storyLv = LV_IDX[opts.level] || 3;
-    var floor = Math.max(1, storyLv - 1); /* أقل من مستواه بكتير = مش مهم */
-    var known = opts.known || {};
-    var haveGloss = opts.gloss || {};
-    var minN = opts.min || 15, maxN = opts.max || 20;
-    var cands = [];
-    Object.keys(freq).forEach(function (w) {
-      if (STOP.indexOf(w) >= 0) return;
-      if (known[w]) return;            /* المستخدم عارفها */
-      var lv = levelOfWord(w, lm) || storyLv;   /* مش في EVP = غالبًا صعبة/نادرة */
-      if (lv < floor) return;           /* أسهل من مستواه بكتير */
-      var score = lv * 100 + (haveGloss[w] ? 0 : 25) + Math.min(freq[w], 5) * 4 + Math.min(w.length, 12);
-      cands.push({ w: w, s: score, lv: lv });
-    });
-    cands.sort(function (a, b) { return b.s - a.s; });
-    var n = Math.max(minN, Math.min(maxN, Math.round(cands.length * 0.25) || minN));
-    return cands.slice(0, n).map(function (c) { return c.w; });
-  }
 
   /* ---- معاني المفردات: مكتبتنا الأول، وبعدها القاموس، وبعدها السياق ----
          الكتب الحديثة فيها عامية (dork / jerk / screwed up) القاموس بيقصّر معاها
