@@ -884,7 +884,9 @@
     wrapLevels();
     wrapLib();
     try { wrapLevelWriters(); } catch (e0) {}
-    try { enforceReader(); } catch (e) {}
+    /* اتشال بقرار محمد: مفيش أي حاجة تطلّع المستخدم من قارئ دخل فيه بنفسه.
+       القفل عند الباب بس (wrapOpenStory / onCaptureClick)، مش في نص الأوضة. */
+    // try { enforceReader(); } catch (e) {}
     try { if (document.getElementById('s-path') && document.getElementById('s-path').classList.contains('on')) { paintPath(); } } catch (e2) {}
     try { if (document.getElementById('s-levels') && document.getElementById('s-levels').classList.contains('on')) { paintLevels(); } } catch (e3) {}
     try { if (document.getElementById('s-lib') && document.getElementById('s-lib').classList.contains('on')) { paintLib(); } } catch (e4) {}
