@@ -43,17 +43,23 @@ function renderVocab(){
     '<button class="ghost" onclick="startCards()">راجع كلماتك 🃏</button></div>';
   renderVocabList();
 }
-function setVocabLevel(code){vocabLevel=code;renderVocab();}
+function setVocabLevel(code){vocabLevel=code;vocabShown=VOCAB_PAGE;renderVocab();}
+var VOCAB_PAGE=30, vocabShown=30, vocabLastQ="";
 function renderVocabList(){
   var box=document.getElementById("vocabList");
   if(!box) return;
-  var q=((document.getElementById("vocabSearch")||{}).value||"").trim().toLowerCase();
+  var qEl=document.getElementById("vocabSearch");
+  var q=((qEl||{}).value||"").trim().toLowerCase();
+  if(q!==vocabLastQ){ vocabLastQ=q; vocabShown=VOCAB_PAGE; }
   var list=vocabList(vocabLevel).filter(function(it){
     return !q || it.key.indexOf(q)>-1 || (it.ar||"").indexOf(q)>-1;
   });
   if(!list.length){box.innerHTML='<div class="card empty">مفيش كلمة بالبحث ده</div>';return;}
   var html="";
-  list.forEach(function(it){
+  /* 608 كلمة في قايمة واحدة = 65 شاشة سكرول. 30 في المرة + «شوف المزيد» */
+  if(vocabShown<=0) vocabShown=VOCAB_PAGE;
+  var shownList=list.slice(0,vocabShown);
+  shownList.forEach(function(it){
     var saved=!!S.words[it.key];
     html+='<div class="card rowcard vrow'+(saved?" saved":"")+'">'+
       '<div style="flex:1;min-width:0"><div class="en">'+it.w+'</div><div class="ar">'+it.ar+'</div></div>'+
@@ -61,8 +67,12 @@ function renderVocabList(){
       '<button class="spk'+(saved?" on":"")+'" onclick="toggleVocabWord(\''+it.key+'\',\''+it.w.replace(/'/g,"")+'\',this)">'+(saved?"✓":"＋")+'</button>'+
     '</div>';
   });
+  if(list.length>shownList.length){
+    html+='<button class="ghost" style="width:100%;margin:10px 0 4px" onclick="vocabMore()">شوف المزيد ('+(list.length-shownList.length)+' فاضل)</button>';
+  }
   box.innerHTML=html;
 }
+function vocabMore(){ vocabShown+=VOCAB_PAGE; renderVocabList(); }
 function toggleVocabWord(key,en,btn){
   if(S.words[key]){delete S.words[key];toast("اتشالت من مكتبتك");}
   else{S.words[key]={en:en,ar:(VOCAB[vocabLevel]||[]).filter(function(p){return norm(p[0])===key;}).map(function(p){return p[1];})[0]||"",story:"",ctx:"",ts:Date.now()};toast("اتضافت لمكتبتك ✓");}

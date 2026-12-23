@@ -25,6 +25,23 @@
     return null;
   }
 
+  var LIB_PAGE = 20, libExpanded = false;
+  function paginate(list, storyCards) {
+    if (!storyCards.length) return;
+    var limit = libExpanded ? storyCards.length : LIB_PAGE;
+    storyCards.forEach(function (c, i) { c.style.display = (i < limit) ? "" : "none"; });
+    var old = document.getElementById("hkLibMore");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (storyCards.length > limit && storyCards[limit]) {
+      var b = document.createElement("button");
+      b.id = "hkLibMore"; b.className = "ghost";
+      b.style.cssText = "width:100%;margin:10px 0 4px";
+      b.textContent = "شوف المزيد (" + (storyCards.length - limit) + " قصة فاضلة)";
+      b.onclick = function () { libExpanded = true; reorder(); };
+      storyCards[limit].parentNode.insertBefore(b, storyCards[limit]);
+    }
+  }
+
   function reorder() {
     var list = document.getElementById("libList");
     if (!list || BUSY) return;
@@ -48,6 +65,7 @@
     /* أي عنصر تاني يفضل في آخره */
     kids.forEach(function (k) { if (want.indexOf(k) < 0) want.push(k); });
 
+    paginate(list, storyCards);
     var same = want.length === kids.length && want.every(function (el, i) { return el === kids[i]; });
     if (same) return;
 
