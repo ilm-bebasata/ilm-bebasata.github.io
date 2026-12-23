@@ -2219,7 +2219,9 @@ body.hk-en .aboutp{text-align:left}
 .lvl p .lvl-n{unicode-bidi:isolate;white-space:nowrap}
 /* v108: CLS — بنحجز مساحة المسار قبل ما الكروت تتحقن، والشاشة تظهر بعد ما تستقر */
 body.hk-boot #s-path{display:none!important}
-body.hk-picking #hkpSheet,body.hkonb-on #hkpSheet,body.hk-picking #hkLang .hk-note{display:none!important}
+body.hk-picking #hkpSheet,body.hkonb-on #hkpSheet{display:none!important}
+/* طبقة واحدة في المرة: الترحيب يستنى اختيار اللغة */
+body.hk-picking #hkOnb{display:none!important}
 #hkBootSk{display:none}
 body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 #hkBootSk i{display:block;height:14px;border-radius:8px;background:#1B2A31;margin:10px 0;opacity:.7}
