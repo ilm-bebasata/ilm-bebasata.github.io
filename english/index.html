@@ -1969,7 +1969,18 @@ body.hk-en .aboutp{text-align:left}
   // mute button
   function wireAmb(){
     var l=document.getElementById('rListen');
-    if(l && !l.dataset.w){ l.dataset.w='1'; l.onclick=function(){ var x=document.getElementById('listenFirst'); if(x) x.click(); }; }
+    if(l && !l.dataset.w){ l.dataset.w='1'; l.onclick=function(){
+      /* جوه القارئ مفيش #listenFirst، فالزرار كان بيعمل ولا حاجة.
+         نوصّله بمحرك القراءة نفسه اللي بيحرّك التظليل. */
+      var x=document.getElementById('listenFirst');
+      if(x){ x.click(); return; }
+      try{
+        if(window.R && window.R.story && typeof window.speakSentence==='function'){
+          if(!window.R.playing){ window.R.playing=true; }
+          window.speakSentence(0); return;
+        }
+      }catch(e){}
+    }; }
     /* زرار الموسيقى اتشال */
   }
   // chapter art + page sound + streak
