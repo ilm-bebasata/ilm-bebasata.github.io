@@ -299,7 +299,7 @@ function renderLevels(){
     var arr=STORIES.filter(function(s){return s.level===L.code && !s.imported && !s.isBook && !s.book;});
     var cov=levelCoverage(L.code);
     var pct=cov.total?Math.round(cov.learned/cov.total*100):0;
-    html+='<button class="card lvl '+L.code.toLowerCase()+'" onclick="openLevel(\''+L.code+'\')">'+
+    html+='<div class="lvl-wrap"><button class="card lvl '+L.code.toLowerCase()+'" onclick="openLevel(\''+L.code+'\')">'+
       '<div class="badge">'+L.code+'</div>'+
       '<div style="flex:1;min-width:0">'+
         '<h3>'+L.name+'</h3>'+
@@ -307,7 +307,8 @@ function renderLevels(){
         '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="lvlmeta">'+cov.learned+' من '+cov.total+' كلمة · '+pct+'%</div>'+
       '</div>'+
-      '<div class="arrow">›</div></button>';
+      '<div class="arrow">›</div></button>'+
+      '<a class="lvl-seo" href="/english/levels/'+L.code.toLowerCase()+'/" style="display:inline-block;margin:0 4px 10px;font-size:12px;color:#6b7280;text-decoration:underline">صفحة المستوى · شرح ومفردات</a></div>';
   });
   box.innerHTML=html;
   hydrateIcons(box);
