@@ -374,6 +374,7 @@
         S.text = all;
         S.ocr = false;
         S.chars = all.length;
+        try { S.hand = guessHandwriting(all); } catch (e) { S.hand = null; }
         saveDraft();
         var perPage = all.length / Math.max(1, n);
         if (all.length < 120 || perPage < 60) { stepScanned(); return; }
@@ -561,6 +562,10 @@
       (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
       '</div>' +
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
+      (S.hand && S.hand.hand ? '<div class="card warn" style="margin:8px 0;border-color:rgba(255,138,60,.6)">' +
+        '<h3 style="margin:0 0 6px">يبدو إن الكتاب مكتوب بخط إيد ✍️</h3>' +
+        '<p class="stat" style="margin:0">التعرف على الحروف في الخط اليدوي بيتلخبط — من كل الكلمات في النص، <b>' + S.hand.known +
+        '%</b> بس كلمات معروفة (المطبوع بيعدّي ٧٥٪ عادة). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.n ? '<p class="stat" style="color:#9BE3A8">صحّحنا <b>' + S.ocrFix.n + '</b> كلمة OCR مش متأكدين منها: ' +
         S.ocrFix.fixes.slice(0, 8).map(function (f) { return '<bdi dir="ltr">' + esc(f[0]) + '→' + esc(f[1]) + '</bdi>'; }).join(" · ") + '</p>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.unsure && S.ocrFix.unsure.length ? '<p class="stat" style="color:#FFC48A">كلمات مش متأكدين منها (راجعها): <bdi dir="ltr">' + esc(S.ocrFix.unsure.slice(0, 12).join(" · ")) + '</bdi></p>' : '') +
@@ -754,18 +759,72 @@
       .join("\n");
   }
 
+  /* سطور العنوان/الحقوق/أرقام الصفحات — مش من القصة */
+  var JUNK = /^(page\s*\d+|\d+\s*[\/|]\s*\d+|copyright|\u00a9|\(c\)|all rights reserved|isbn|printed in|حقوق الطبع|جميع الحقوق)/i;
+  function isJunkLine(l) {
+    var t = String(l || "").trim();
+    if (!t) { return true; }
+    if (JUNK.test(t)) { return true; }
+    if (/^[\d\s.\-\u2013\u2014]+$/.test(t)) { return true; }   /* أرقام صفحات */
+    if (t.length < 3) { return true; }
+    return false;
+  }
+
+  /* جملة واحدة = نهاية بعلامة ترقيم. السطر المكسور في نص الجملة يتلزق،
+     والسطر اللي خلص بعلامة ترقيم يبقى جملة جديدة (مش بيتدمج مع اللي بعده). */
   function sentencesOf(t) {
-    var flat = t.replace(/\n+/g, " ").replace(/\s+/g, " ");
-    var parts = flat.split(/(?<=[.!?])\s+(?=[A-Z"“'])/);
+    var lines = String(t || "").split(/\n/);
+    var logical = [], buf = "", i, l;
+    for (i = 0; i < lines.length; i++) {
+      l = lines[i].replace(/\s+/g, " ").trim();
+      if (isJunkLine(l)) { if (buf) { logical.push(buf); buf = ""; } continue; }
+      if (!buf) { buf = l; continue; }
+      if (/[.!?:;]["'\u201d\u2019)]?$/.test(buf)) { logical.push(buf); buf = l; }
+      else { buf = buf + " " + l; }         /* سطر مكسور في نص الجملة */
+    }
+    if (buf) { logical.push(buf); }
+
     var out = [];
-    parts.forEach(function (p) {
-      p = p.trim();
-      if (p.length < 12) return;
-      var w = (p.match(/[A-Za-z']+/g) || []).length;
-      if (w < 3) return;
-      out.push(p.length > 320 ? p.slice(0, 320) : p);
+    logical.forEach(function (para) {
+      var parts = para.split(/(?<=[.!?:])\s+(?=["\u201c'(]?[A-Z])/);
+      parts.forEach(function (p) {
+        p = p.trim();
+        if (p.length < 12) { return; }
+        var w = (p.match(/[A-Za-z']+/g) || []).length;
+        if (w < 3) { return; }
+        out.push(p.length > 320 ? p.slice(0, 320) : p);
+      });
     });
     return out;
+  }
+
+  /* كشف خط الإيد: نسبة الكلمات المعروفة في النص. نص مطبوع بيبقى عالي،
+     وخط الإيد بعد الـOCR بيطلع مليان كلمات مش موجودة. */
+  var KNOWN_WORDS = null;
+  function knownWords() {
+    if (KNOWN_WORDS) { return KNOWN_WORDS; }
+    var m = {};
+    try {
+      if (window.VOCAB) {
+        Object.keys(VOCAB).forEach(function (lv) {
+          (VOCAB[lv] || []).forEach(function (p) { if (p && p[0]) { m[String(p[0]).toLowerCase()] = 1; } });
+        });
+      }
+    } catch (e) {}
+    try {
+      var w = (window.NGSL && NGSL.w) || "";
+      w.split(/\s+/).forEach(function (x) { if (x) { m[x] = 1; } });
+    } catch (e) {}
+    KNOWN_WORDS = m;
+    return m;
+  }
+  function guessHandwriting(text) {
+    var toks = (String(text || "").match(/[A-Za-z']{2,}/g) || []).map(function (w) { return w.toLowerCase(); });
+    if (toks.length < 80) { return null; }
+    var m = knownWords(), known = 0, i;
+    for (i = 0; i < toks.length; i++) { if (m[toks[i]]) { known++; } }
+    var pct = Math.round(known / toks.length * 100);
+    return { known: pct, hand: pct < 65 };
   }
 
   /* ---- ملفات مفردات خارجية (اختيارية) ----
