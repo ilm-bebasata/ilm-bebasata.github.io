@@ -36,12 +36,24 @@ function fetchPos(word){
   var w=String(word||"").toLowerCase().trim();
   if(!w || POSCACHE[w]!==undefined) return;
   POSCACHE[w]=null;
+  var ctx=String((window.SH&&SH.ctx)||"");
+  var esc=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  var artNoun=new RegExp("\\b(a|an|the|my|your|his|her|their|this|that|some|any)\\s+"+esc+"\\b","i").test(ctx);
   try{
     fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w))
       .then(function(r){ return r.json(); })
       .then(function(j){
         var m=(j&&j[0]&&j[0].meanings)||[];
-        var ar=POSMAP[String(m.length?m[0].partOfSpeech:"").toLowerCase()]||"";
+        /* مش أول معنى: بنختار النوع اللي له أكبر عدد تعريفات (big → adjective مش noun) */
+        var best="", bestN=-1, nounN=0;
+        m.forEach(function(x){
+          var n=(x.definitions||[]).length;
+          if(x.partOfSpeech==="noun") nounN=n;
+          if(n>bestN){ bestN=n; best=x.partOfSpeech; }
+        });
+        /* لو الجملة فيها «a/the + الكلمة» والقاموس بيقول فعل، الاسم أقرب للصح */
+        if(artNoun && nounN>=2 && best!=="noun") best="noun";
+        var ar=POSMAP[String(best||"").toLowerCase()]||"";
         POSCACHE[w]=ar;
         var host=document.getElementById("shWord");
         if(ar && host && String(host.textContent||"").trim().toLowerCase()===w) showPos(ar);
