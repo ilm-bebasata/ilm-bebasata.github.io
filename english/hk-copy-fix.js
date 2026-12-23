@@ -83,7 +83,9 @@
     var a = allStories(), n = 0, i;
     for (i = 0; i < a.length; i++) {
       if (!a[i] || a[i].level !== code) continue;
-      if (a[i].kind === "dialogue" || a[i].isBook || a[i].book) continue;
+      /* عدّ محتوى المستوى = كل حاجة مش كتاب مرفوع من جهاز المستخدم.
+         الحوارات والكتب المبنية جزء من محتوى المستوى (قرار محمد، جدول 23 ديسمبر). */
+      if (a[i].imported) continue;
       n++;
     }
     return n;
