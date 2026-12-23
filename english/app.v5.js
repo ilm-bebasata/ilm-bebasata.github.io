@@ -302,7 +302,7 @@ function renderPath(){
     var inner=done?'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>'
              :(locked?'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#B9B9B9" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
              :'<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" stroke="none"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>');
-    html+='<button class="'+cls+'" onclick="pathTapStep('+i+')">'+inner+'<span class="pn-lab">'+s.label+'</span></button>';
+    html+='<button class="'+cls+'" data-sid="'+st.id+'" onclick="pathTapStep('+i+',\''+st.id+'\')">'+inner+'<span class="pn-lab">'+s.label+'</span></button>';
   });
   box.innerHTML=html;
   requestAnimationFrame(function(){ drawPathLink(box); });
@@ -316,13 +316,25 @@ function renderPath(){
   }
 }
 function pathStart(){ pathTapStep(1); }
-function pathTapStep(i){
+function pathTapStep(i,sid){
   var L=pathList(); if(!L.length) return;
-  var st=L[0];
+  /* القصة بتاعة العقدة نفسها — قبل كده كان بياخد L[0] لكل العقد،
+     فعقدة «القصة» كانت بتفتح قصة تانية خالص */
+  var st=null;
+  if(sid){ for(var q=0;q<L.length;q++){ if(L[q].id===sid){ st=L[q]; break; } } }
+  if(!st) st=L[0];
   var done=(typeof hkStepOf==='function')?hkStepOf(st.id):(S.read[st.id]?4:0);
   if(i>done){ toastMsg("خلّص الخطوة اللي قبلها الأول"); return; }
   if(i===2 && typeof startWordTest==='function'){ LES.story=st; if(startWordTest()) return; }
-  if(i===3 && typeof startQuiz==='function'){ LES.story=st; startQuiz(); return; }
+  if(i===3 && typeof startQuiz==='function'){
+    LES.story=st; LES.carry=LES.carry||[];
+    try{ startQuiz(); }catch(e){}
+    setTimeout(function(){
+      var sc=document.querySelector('section[id]:not([hidden])');
+      if(!sc || sc.id==='s-levels'){ try{ openStory(st.id); }catch(e){} }
+    },120);
+    return;
+  }
   if(i===0){ openStory(st.id); return; }          /* الكلمات: صفحة المفردات والقواعد */
   startStory(st.id);                              /* القصة: القارئ مباشرة */
 }

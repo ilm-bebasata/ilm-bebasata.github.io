@@ -290,32 +290,8 @@
   function step5() {
     ST.step = 5;
     savePrefs();
-    var st = pickStory();
-    if (!st) { finish(false); return; }
-    ST.storyId = st.id;
-    var s = appState();
-    ST.base = {words: s && s.words ? Object.keys(s.words).length : 0};
-    close();
-    hookExit();
-    try { if (window.openStory) { openStory(st.id); } } catch (e) {}
-    setTimeout(function () {
-      try { if (window.startStory) { startStory(st.id); } } catch (e) {}
-    }, 250);
-    /* لما يخلص تمارين القصة نرجّعه لخطوة 6 */
-    var prev = window.finishExercises;
-    window.finishExercises = function () {
-      var r;
-      try { r = prev && prev.apply(this, arguments); } catch (e) {}
-      setTimeout(function () {
-        var s2 = appState();
-        var words = (s2 && s2.words ? Object.keys(s2.words).length : 0) - (ST.base ? ST.base.words : 0);
-        var ex = (window.LES && LES.ex) ? LES.ex.length : 0;
-        var ok = (window.LES && typeof LES.correct === 'number') ? LES.correct : 0;
-        ST.res = {words: Math.max(0, words), acc: ex ? Math.round(ok / ex * 100) : null};
-        step6();
-      }, 900);
-      return r;
-    };
+    /* التهيئة تخلص على المسار — مش جوه قصة المستخدم ما اختارهاش */
+    finish(false);
   }
 
   /* ---------- 6) أنت متعلّم ---------- */
