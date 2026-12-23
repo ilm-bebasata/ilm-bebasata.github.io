@@ -1981,16 +1981,16 @@ var STORIES_ORIGINAL_BATCH1=[
    "title": "الفصل الأول · الصندوق الخشبي",
    "sentences": [
     {
-     "en": "On my eighteenth birthday, my uncle gave me a small wooden box and said nothing.",
-     "ar": "في عيد ميلادي الـ١٨، عمي إداني صندوق خشب صغير ومقالش حاجة."
+     "en": "On my eighteenth birthday, my uncle gave me a small wooden box, carved by hand, and said nothing.",
+     "ar": "في عيد ميلادي الـ١٨، عمي إداني صندوق خشب صغير منقوش بالإيد ومقالش حاجة."
     },
     {
      "en": "I opened it in front of everyone and found an old key inside.",
      "ar": "فتحته قدام الكل ولقيت جواه مفتاح قديم."
     },
     {
-     "en": "Everybody laughed, and I put the box in a drawer and forgot about it.",
-     "ar": "الكل ضحك، وأنا حطيت الصندوق في درج ونسيته."
+     "en": "Everybody laughed, and I shoved the box into a drawer and forgot about it.",
+     "ar": "الكل ضحك، وأنا زقّيت الصندوق في درج ونسيته."
     }
    ]
   },

@@ -893,8 +893,8 @@ var STORIES_B2 = [
       "ar": "مدام سومرز عدّت الفلوس اللي على الترابيزة للمرة التالتة: خمستاشر دولار بتوع عيلتها."
      },
      {
-      "en": "She had two children, a small flat, and a job that paid very little.",
-      "ar": "كان عندها طفلين وشقة صغيرة وشغل بيدفع قليل جدًا."
+      "en": "She had two children, a small flat, and a job that paid a pittance.",
+      "ar": "كان عندها طفلين وشقة صغيرة وشغل بيدفع ملاليم."
      },
      {
       "en": "For two days she had been planning how to spend the money, because the children needed shoes and the flat needed coal for the winter.",
@@ -2345,8 +2345,8 @@ var STORIES_B2 = [
       "ar": "مدموزيل أوريلي كان عندها أربعين سنة، وعمرها ماتجوزت، ومن زمان بطلت تستنى حد يطلب إيديها."
      },
      {
-      "en": "She lived alone on a small farm with a dog and four cows, and she worked from morning to night.",
-      "ar": "كانت عايشة لوحدها في مزرعة صغيرة مع كلب وأربع بقرات، وبتشتغل من الصبح للليل."
+      "en": "She lived alone on a small farm with a dog and four cows, and she worked tirelessly from morning to night.",
+      "ar": "كانت عايشة لوحدها في مزرعة صغيرة مع كلب وأربع بقرات، وبتشتغل بلا كلل من الصبح للليل."
      },
      {
       "en": "She wore a man's hat and boots, and she said, whenever the subject came up, that she did not want children.",
@@ -2382,8 +2382,8 @@ var STORIES_B2 = [
       "ar": "كانوا خايفين من الكلب، والكلب كان خايف منهم."
      },
      {
-      "en": "She gave them bread and milk, and they ate standing up, watching her.",
-      "ar": "إدتهم عيش ولبن، وأكلوا وهم واقفين وباصين لها."
+      "en": "She gave them bread and milk, at first reluctantly, and they ate standing up, watching her.",
+      "ar": "إدتهم عيش ولبن، على غير رغبة في الأول، وأكلوا وهم واقفين وباصين لها."
      },
      {
       "en": "In the afternoon she took them to the field and showed them the cows.",

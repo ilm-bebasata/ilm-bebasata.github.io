@@ -2311,12 +2311,12 @@ var STORIES_VOA_BATCH1=[
    "title": "الفصل الأول · الشرطي في الشارع",
    "sentences": [
     {
-     "en": "The cop walked along the street at about ten o'clock on a cold night.",
-     "ar": "الشرطي كان ماشي في الشارع حوالي الساعة ١٠ في ليلة باردة."
+     "en": "The cop walked along the street at about ten o'clock on a cold, damp night.",
+     "ar": "الشرطي كان ماشي في الشارع حوالي الساعة ١٠ في ليلة باردة ومبللة."
     },
     {
-     "en": "He stopped at every door and checked that it was closed for the night.",
-     "ar": "وقف عند كل باب وتأكد إنه مقفول لليل."
+     "en": "He stopped at every door and checked that it was securely closed for the night.",
+     "ar": "وقف عند كل باب وتأكد إنه مقفول كويس لليل."
     },
     {
      "en": "Then he saw a man standing near the door of a dark shop.",
