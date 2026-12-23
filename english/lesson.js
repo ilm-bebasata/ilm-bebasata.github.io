@@ -110,7 +110,9 @@ function renderExercise(){
         if(sel.dataset.i===b.dataset.i){
           var pr=it.pairs[+sel.dataset.i];
           sel.classList.add("ok"); b.classList.add("ok"); sel.disabled=true; b.disabled=true; sel=null; done++;
-          feedback(true, pr[0]+" = "+pr[1]+" · "+done+" من "+it.pairs.length, box);
+          /* كان بيعرض «2 من 4» جنب عدّاد الأسئلة «3 / 4» — رقمين مختلفين جنب بعض.
+             عدّاد الأسئلة في الشريط فوق كفاية. */
+          feedback(true, pr[0]+" = "+pr[1], box);
           if(done>=it.pairs.length){ LES.correct++; setTimeout(nextExercise,600); }
         } else {
           var pr2=it.pairs[+sel.dataset.i];
