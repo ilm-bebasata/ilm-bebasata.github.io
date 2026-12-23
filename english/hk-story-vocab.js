@@ -123,7 +123,9 @@
     try { uLv = (typeof window.currentLevel === "function") ? window.currentLevel() : ""; } catch (e) {}
     if (!uLv) { try { uLv = localStorage.getItem("hk_level_v1") || ""; } catch (e) {} }
     if (!FLOOR[uLv]) uLv = st.level;
-    var floor = FLOOR[uLv] || 1200;
+    /* أرضية صلبة: أي كلمة من أهم 1000 كلمة إنجليزي تتشال مهما كان مصدرها
+       (حتى لو كانت من كلمات الكاتب القديمة) — قرار محمد. */
+    var floor = Math.max(FLOOR[uLv] || 1200, 1000);
     /* كلمات المستخدم المحفوظة = عارفها، مبتظهرش */
     var mine = {};
     try { Object.keys((window.S && S.words) || {}).forEach(function (k) { mine[k] = 1; }); } catch (e) {}

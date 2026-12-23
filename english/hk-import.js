@@ -313,7 +313,12 @@
         }).catch(function () { pages.push(""); i++; setTimeout(nextPage, 0); });
       }
       function done() {
-        var all = joinPages(stripRunningHeads(pages)).trim();
+        try { finishRead(); } catch (err) { fail("مشكلة في قراءة الصفحات", String(err && err.message || err).slice(0, 140)); }
+      }
+      function finishRead() {
+        /* joinPages بترجّع مصفوفة — .trim() عليها بيرمي TypeError كان بيسيب
+           البانل واقف على «بنقرا صفحة X من Y» للأبد. */
+        var all = joinPages(stripRunningHeads(pages)).join("\n\n").trim();
         S.text = all;
         S.ocr = false;
         S.chars = all.length;
