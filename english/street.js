@@ -119,31 +119,31 @@ var STREET=[
   "key": [
    {
     "w": "What can I get you?",
-    "ar": "تطلب إيه؟"
+    "ar": "ماذا أقدّم لك؟"
    },
    {
     "w": "Here you go",
-    "ar": "اتفضل"
+    "ar": "تفضّل"
    },
    {
     "w": "Take a seat",
-    "ar": "اقعد"
+    "ar": "اجلس"
    },
    {
     "w": "See you",
-    "ar": "سلام"
+    "ar": "إلى اللقاء"
    },
    {
     "w": "Thanks a lot",
-    "ar": "شكرًا جزيلاً"
+    "ar": "شكراً جزيلاً"
    },
    {
     "w": "Milk and sugar",
-    "ar": "لبن وسكر"
+    "ar": "حليب وسكر"
    },
    {
     "w": "Have a good day",
-    "ar": "يومك سعيد"
+    "ar": "طاب يومك"
    },
    {
     "w": "small",
@@ -155,7 +155,7 @@ var STREET=[
    },
    {
     "w": "milk",
-    "ar": "لبن"
+    "ar": "حليب"
    },
    {
     "w": "sugar",
@@ -163,22 +163,22 @@ var STREET=[
    },
    {
     "w": "hot",
-    "ar": "سخن"
+    "ar": "ساخن"
    }
   ],
   "gloss": {
-   "What can I get you?": "تطلب إيه؟",
-   "Here you go": "اتفضل",
-   "Take a seat": "اقعد",
-   "See you": "سلام",
-   "thanks a lot": "شكرًا جزيلاً",
-   "milk and sugar": "لبن وسكر",
-   "have a good day": "يومك سعيد",
+   "What can I get you?": "ماذا أقدّم لك؟",
+   "Here you go": "تفضّل",
+   "Take a seat": "اجلس",
+   "See you": "إلى اللقاء",
+   "thanks a lot": "شكراً جزيلاً",
+   "milk and sugar": "حليب وسكر",
+   "have a good day": "طاب يومك",
    "small": "صغير",
    "big": "كبير",
-   "milk": "لبن",
+   "milk": "حليب",
    "sugar": "سكر",
-   "hot": "سخن"
+   "hot": "ساخن"
   },
   "section": "series",
   "sectionAr": "حكايات من الشارع",
@@ -293,58 +293,58 @@ var STREET=[
    },
    {
     "w": "give or take",
-    "ar": "تقريبًا"
+    "ar": "تقريباً"
    },
    {
     "w": "keep the change",
-    "ar": "خلي الباقي"
+    "ar": "احتفظ بالباقي"
    },
    {
     "w": "mind the step",
-    "ar": "خد بالك من الدرجة"
+    "ar": "احترس من الدرجة"
    },
    {
     "w": "Where to?",
-    "ar": "رايح فين؟"
+    "ar": "إلى أين؟"
    },
    {
     "w": "drop me at",
-    "ar": "نزّلني عند"
+    "ar": "أنزلني عند"
    },
    {
     "w": "go the back way",
-    "ar": "يمشي من طريق ورا"
+    "ar": "يسلك الطريق الخلفي"
    },
    {
     "w": "traffic",
-    "ar": "زحمة"
+    "ar": "زحام"
    },
    {
     "w": "bridge",
-    "ar": "كوبري"
+    "ar": "جسر"
    },
    {
     "w": "corner",
-    "ar": "ناصية"
+    "ar": "زاوية"
    },
    {
     "w": "meter",
-    "ar": "عداد"
+    "ar": "عدّاد"
    }
   ],
   "gloss": {
    "hop in": "اركب",
    "in a hurry": "مستعجل",
-   "give or take": "تقريبًا",
-   "keep the change": "خلي الباقي",
-   "mind the step": "خد بالك من الدرجة",
-   "where to": "رايح فين؟",
-   "drop me at": "نزّلني عند",
-   "go the back way": "يمشي من طريق ورا",
-   "traffic": "زحمة",
-   "bridge": "كوبري",
-   "corner": "ناصية",
-   "meter": "عداد"
+   "give or take": "تقريباً",
+   "keep the change": "احتفظ بالباقي",
+   "mind the step": "احترس من الدرجة",
+   "where to": "إلى أين؟",
+   "drop me at": "أنزلني عند",
+   "go the back way": "يسلك الطريق الخلفي",
+   "traffic": "زحام",
+   "bridge": "جسر",
+   "corner": "زاوية",
+   "meter": "عدّاد"
   },
   "section": "series",
   "sectionAr": "حكايات من الشارع",
@@ -451,35 +451,35 @@ var STREET=[
   "key": [
    {
     "w": "snowed under",
-    "ar": "غرقان في شغل"
+    "ar": "غارق في العمل"
    },
    {
     "w": "taking the mickey",
-    "ar": "استهبال"
+    "ar": "استهزاء"
    },
    {
     "w": "fall out with",
-    "ar": "اتخانق مع"
+    "ar": "يتخاصم مع"
    },
    {
     "w": "knock something off",
-    "ar": "أخصم حاجة"
+    "ar": "أخصم شيئاً"
    },
    {
     "w": "fair enough",
-    "ar": "كلام معقول"
+    "ar": "كلام منصف"
    },
    {
     "w": "pin him down",
-    "ar": "يظبط معاه ميعاد نهائي"
+    "ar": "يلزمه بموعد نهائي"
    },
    {
     "w": "get it in writing",
-    "ar": "خدها مكتوبة"
+    "ar": "خُذها مكتوبة"
    },
    {
     "w": "keep it civil",
-    "ar": "خلينا مؤدبين"
+    "ar": "لنبقَ مؤدبين"
    },
    {
     "w": "rent",
@@ -487,11 +487,11 @@ var STREET=[
    },
    {
     "w": "boiler",
-    "ar": "سخان"
+    "ar": "سخّان"
    },
    {
     "w": "plumber",
-    "ar": "سباك"
+    "ar": "سبّاك"
    },
    {
     "w": "cold",
@@ -499,17 +499,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "snowed under": "غرقان في شغل",
-   "taking the mickey": "استهبال",
-   "fall out with": "اتخانق مع",
-   "knock something off": "أخصم حاجة",
-   "fair enough": "كلام معقول",
-   "pin him down": "يظبط معاه ميعاد نهائي",
-   "get it in writing": "خدها مكتوبة",
-   "keep it civil": "خلينا مؤدبين",
+   "snowed under": "غارق في العمل",
+   "taking the mickey": "استهزاء",
+   "fall out with": "يتخاصم مع",
+   "knock something off": "أخصم شيئاً",
+   "fair enough": "كلام منصف",
+   "pin him down": "يلزمه بموعد نهائي",
+   "get it in writing": "خُذها مكتوبة",
+   "keep it civil": "لنبقَ مؤدبين",
    "rent": "إيجار",
-   "boiler": "سخان",
-   "plumber": "سباك",
+   "boiler": "سخّان",
+   "plumber": "سبّاك",
    "cold": "بارد"
   },
   "section": "series",
@@ -617,7 +617,7 @@ var STREET=[
   "key": [
    {
     "w": "move on",
-    "ar": "تتحرك من مكانك"
+    "ar": "الانتقال من مكانه"
    },
    {
     "w": "in charge of",
@@ -625,11 +625,11 @@ var STREET=[
    },
    {
     "w": "shy away from",
-    "ar": "أهرب من"
+    "ar": "يتهرّب من"
    },
    {
     "w": "short-staffed",
-    "ar": "ناقصين ناس"
+    "ar": "ناقصو عدد"
    },
    {
     "w": "in touch",
@@ -637,23 +637,23 @@ var STREET=[
    },
    {
     "w": "hands-on experience",
-    "ar": "خبرة عملية بالإيد"
+    "ar": "خبرة عملية"
    },
    {
     "w": "keep an eye on",
-    "ar": "يبص على / يتابع"
+    "ar": "يتابع"
    },
    {
     "w": "thanks for your time",
-    "ar": "شكرًا على وقتك"
+    "ar": "شكراً على وقتك"
    },
    {
     "w": "challenge",
-    "ar": "تحدي"
+    "ar": "تحدٍّ"
    },
    {
     "w": "role",
-    "ar": "دور / وظيفة"
+    "ar": "وظيفة"
    },
    {
     "w": "example",
@@ -665,16 +665,16 @@ var STREET=[
    }
   ],
   "gloss": {
-   "move on": "تتحرك من مكانك",
+   "move on": "الانتقال من مكانه",
    "in charge of": "مسؤول عن",
-   "shy away from": "أهرب من",
-   "short-staffed": "ناقصين ناس",
+   "shy away from": "يتهرّب من",
+   "short-staffed": "ناقصو عدد",
    "in touch": "على تواصل",
-   "hands-on experience": "خبرة عملية بالإيد",
-   "keep an eye on": "يبص على / يتابع",
-   "thanks for your time": "شكرًا على وقتك",
-   "challenge": "تحدي",
-   "role": "دور / وظيفة",
+   "hands-on experience": "خبرة عملية",
+   "keep an eye on": "يتابع",
+   "thanks for your time": "شكراً على وقتك",
+   "challenge": "تحدٍّ",
+   "role": "وظيفة",
    "example": "مثال",
    "team": "فريق"
   },
@@ -783,23 +783,23 @@ var STREET=[
   "key": [
    {
     "w": "I'd flag the timeline",
-    "ar": "كنت هنبهك للموضوع ده"
+    "ar": "كنت سأنبّه إلى الجدول الزمني"
    },
    {
     "w": "with the greatest respect",
-    "ar": "بكل احترام (وأنا مش معاك)"
+    "ar": "بكل احترام (وأنا أخالفك)"
    },
    {
     "w": "stack up",
-    "ar": "تظبط ومنطقية"
+    "ar": "تتّسق"
    },
    {
     "w": "revisit",
-    "ar": "نراجع"
+    "ar": "يراجع"
    },
    {
     "w": "park the timeline",
-    "ar": "نأجل الموضوع ده"
+    "ar": "يؤجّل الجدول"
    },
    {
     "w": "heads in the sand",
@@ -807,15 +807,15 @@ var STREET=[
    },
    {
     "w": "come back to it",
-    "ar": "نرجع له بعدين"
+    "ar": "نعود إليه لاحقاً"
    },
    {
     "w": "a polite way of saying",
-    "ar": "طريقة مؤدبة تقول بيها"
+    "ar": "طريقة مؤدبة للقول"
    },
    {
     "w": "take another look",
-    "ar": "يبص عليه تاني"
+    "ar": "ينظر إليه مرة أخرى"
    },
    {
     "w": "numbers",
@@ -823,7 +823,7 @@ var STREET=[
    },
    {
     "w": "footnote",
-    "ar": "حاشية / ملاحظة تحت"
+    "ar": "حاشية"
    },
    {
     "w": "assumptions",
@@ -831,17 +831,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "I'd flag it": "كنت هنبهك",
-   "with the greatest respect": "بكل احترام (وأنا مش معاك)",
-   "stack up": "تظبط ومنطقية",
-   "revisit": "نراجع",
-   "park it": "أجله مؤقتًا",
+   "I'd flag it": "كنت سأنبّه إليه",
+   "with the greatest respect": "بكل احترام (وأنا أخالفك)",
+   "stack up": "تتّسق",
+   "revisit": "يراجع",
+   "park it": "أجّله مؤقتاً",
    "heads in the sand": "نتجاهل المشكلة",
-   "come back to it": "نرجع له بعدين",
-   "a polite way of saying": "طريقة مؤدبة تقول بيها",
-   "take another look": "يبص عليه تاني",
+   "come back to it": "نعود إليه لاحقاً",
+   "a polite way of saying": "طريقة مؤدبة للقول",
+   "take another look": "ينظر إليه مرة أخرى",
    "numbers": "أرقام",
-   "footnote": "حاشية / ملاحظة تحت",
+   "footnote": "حاشية",
    "assumptions": "افتراضات"
   },
   "section": "series",
@@ -943,7 +943,7 @@ var STREET=[
   "key": [
    {
     "w": "come off it",
-    "ar": "بلاش كلام"
+    "ar": "كُفّ عن هذا"
    },
    {
     "w": "making the most of it",
@@ -951,15 +951,15 @@ var STREET=[
    },
    {
     "w": "gone soft",
-    "ar": "بقت لينة"
+    "ar": "أصبحت ليّنة"
    },
    {
     "w": "we were robbed",
-    "ar": "اتسرقنا"
+    "ar": "لقد سُرِقنا"
    },
    {
     "w": "cruising",
-    "ar": "ماشي براحة"
+    "ar": "نمضي بارتياح"
    },
    {
     "w": "dream on",
@@ -967,7 +967,7 @@ var STREET=[
    },
    {
     "w": "hanging on",
-    "ar": "ماسك في النتيجة"
+    "ar": "يتشبّث"
    },
    {
     "w": "one shot on target",
@@ -975,11 +975,11 @@ var STREET=[
    },
    {
     "w": "rolling about",
-    "ar": "بيتقلب على الأرض"
+    "ar": "يتقلّب على الأرض"
    },
    {
     "w": "penalty",
-    "ar": "ضربة جزاء"
+    "ar": "ركلة جزاء"
    },
    {
     "w": "ref",
@@ -987,22 +987,22 @@ var STREET=[
    },
    {
     "w": "bitter",
-    "ar": "مضايق / مفيش نفس"
+    "ar": "سيّئ المزاج"
    }
   ],
   "gloss": {
-   "come off it": "بلاش كلام",
+   "come off it": "كُفّ عن هذا",
    "making the most of it": "استغلالها",
-   "gone soft": "بقت لينة",
-   "we were robbed": "اتسرقنا",
-   "cruising": "ماشي براحة",
+   "gone soft": "أصبحت ليّنة",
+   "we were robbed": "لقد سُرِقنا",
+   "cruising": "نمضي بارتياح",
    "dream on": "احلم",
-   "hanging on": "ماسك في النتيجة",
+   "hanging on": "يتشبّث",
    "one shot on target": "تسديدة واحدة على المرمى",
-   "rolling about": "بيتقلب على الأرض",
-   "penalty": "ضربة جزاء",
+   "rolling about": "يتقلّب على الأرض",
+   "penalty": "ركلة جزاء",
    "ref": "الحكم",
-   "bitter": "مضايق / مفيش نفس"
+   "bitter": "سيّئ المزاج"
   },
   "section": "series",
   "sectionAr": "حكايات من الشارع",
@@ -1097,56 +1097,56 @@ var STREET=[
   "key": [
    {
     "w": "How much",
-    "ar": "بكام"
+    "ar": "بكم"
    },
    {
     "w": "Here you go",
-    "ar": "اتفضل"
+    "ar": "تفضّل"
    },
    {
     "w": "Take care",
-    "ar": "خد بالك من نفسك"
+    "ar": "اعتنِ بنفسك"
    },
    {
     "w": "Anything else?",
-    "ar": "حاجة تانية؟"
+    "ar": "أي شيء آخر؟"
    },
    {
     "w": "a bag of",
-    "ar": "كيس / بكت"
+    "ar": "كيس من"
    },
    {
     "w": "no, thanks",
-    "ar": "لأ، شكرًا"
+    "ar": "لا، شكراً"
    },
    {
     "w": "water",
-    "ar": "مية"
+    "ar": "مياه"
    },
    {
     "w": "chips",
-    "ar": "شيبسي"
+    "ar": "رقائق"
    },
    {
     "w": "fifteen",
-    "ar": "خمستاشر"
+    "ar": "خمسة عشر"
    },
    {
     "w": "bye",
-    "ar": "سلام"
+    "ar": "مع السلامة"
    }
   ],
   "gloss": {
-   "How much": "بكام",
-   "Here you go": "اتفضل",
-   "Take care": "خد بالك من نفسك",
-   "anything else": "حاجة تانية؟",
-   "a bag of": "كيس / بكت",
-   "no, thanks": "لأ، شكرًا",
-   "water": "مية",
-   "chips": "شيبسي",
-   "fifteen": "خمستاشر",
-   "bye": "سلام"
+   "How much": "بكم",
+   "Here you go": "تفضّل",
+   "Take care": "اعتنِ بنفسك",
+   "anything else": "أي شيء آخر؟",
+   "a bag of": "كيس من",
+   "no, thanks": "لا، شكراً",
+   "water": "مياه",
+   "chips": "رقائق",
+   "fifteen": "خمسة عشر",
+   "bye": "مع السلامة"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -1241,27 +1241,27 @@ var STREET=[
   "key": [
    {
     "w": "small money",
-    "ar": "فكة"
+    "ar": "نقود صغيرة"
    },
    {
     "w": "Where to?",
-    "ar": "رايح فين؟"
+    "ar": "إلى أين؟"
    },
    {
     "w": "How many stops",
-    "ar": "كام محطة"
+    "ar": "كم محطة"
    },
    {
     "w": "Excuse me",
-    "ar": "لو سمحت / آسف"
+    "ar": "عن إذنك"
    },
    {
     "w": "One ticket, please",
-    "ar": "تذكرة واحدة لو سمحت"
+    "ar": "تذكرة واحدة، من فضلك"
    },
    {
     "w": "at the front",
-    "ar": "قدام"
+    "ar": "في المقدمة"
    },
    {
     "w": "ticket",
@@ -1269,11 +1269,11 @@ var STREET=[
    },
    {
     "w": "change",
-    "ar": "يفكّ / يرجّع الباقي"
+    "ar": "يفكّ"
    },
    {
     "w": "sorry",
-    "ar": "آسف"
+    "ar": "عذراً"
    },
    {
     "w": "university",
@@ -1281,7 +1281,7 @@ var STREET=[
    },
    {
     "w": "tell",
-    "ar": "يقول / يبلّغ"
+    "ar": "يخبر"
    },
    {
     "w": "great",
@@ -1289,17 +1289,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "small money": "فكة",
-   "Where to?": "رايح فين؟",
-   "How many stops": "كام محطة",
-   "excuse me": "لو سمحت / آسف",
-   "one ticket, please": "تذكرة واحدة لو سمحت",
-   "at the front": "قدام",
+   "small money": "نقود صغيرة",
+   "Where to?": "إلى أين؟",
+   "How many stops": "كم محطة",
+   "excuse me": "عن إذنك",
+   "one ticket, please": "تذكرة واحدة، من فضلك",
+   "at the front": "في المقدمة",
    "ticket": "تذكرة",
-   "change": "يفكّ / يرجّع الباقي",
-   "sorry": "آسف",
+   "change": "يفكّ",
+   "sorry": "عذراً",
    "university": "الجامعة",
-   "tell": "يقول / يبلّغ",
+   "tell": "يخبر",
    "great": "عظيم"
   },
   "section": "situations",
@@ -1395,7 +1395,7 @@ var STREET=[
   "key": [
    {
     "w": "Where's",
-    "ar": "فين"
+    "ar": "أين"
    },
    {
     "w": "This way",
@@ -1403,19 +1403,19 @@ var STREET=[
    },
    {
     "w": "You're welcome",
-    "ar": "العفو"
+    "ar": "على الرحب والسعة"
    },
    {
     "w": "Is it far?",
-    "ar": "هي بعيدة؟"
+    "ar": "هل هو بعيد؟"
    },
    {
     "w": "next to",
-    "ar": "جنب"
+    "ar": "بجانب"
    },
    {
     "w": "go left",
-    "ar": "خد شمال"
+    "ar": "اذهب يساراً"
    },
    {
     "w": "metro",
@@ -1431,20 +1431,20 @@ var STREET=[
    },
    {
     "w": "open",
-    "ar": "مفتوح / بيفتح"
+    "ar": "مفتوح"
    }
   ],
   "gloss": {
-   "Where's": "فين",
+   "Where's": "أين",
    "This way": "من هنا",
-   "You're welcome": "العفو",
-   "is it far": "هي بعيدة؟",
-   "next to": "جنب",
-   "go left": "خد شمال",
+   "You're welcome": "على الرحب والسعة",
+   "is it far": "هل هو بعيد؟",
+   "next to": "بجانب",
+   "go left": "اذهب يساراً",
    "metro": "مترو",
    "bank": "بنك",
    "far": "بعيد",
-   "open": "مفتوح / بيفتح"
+   "open": "مفتوح"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -1551,15 +1551,15 @@ var STREET=[
   "key": [
    {
     "w": "I'll have",
-    "ar": "هاخد"
+    "ar": "سآخذ"
    },
    {
     "w": "on the side",
-    "ar": "جنبه"
+    "ar": "على الجانب"
    },
    {
     "w": "coming up",
-    "ar": "جاي حالًا"
+    "ar": "حاضر"
    },
    {
     "w": "the bill",
@@ -1567,15 +1567,15 @@ var STREET=[
    },
    {
     "w": "a table for two",
-    "ar": "ترابيزة لاتنين"
+    "ar": "طاولة لشخصين"
    },
    {
     "w": "Anything to drink?",
-    "ar": "حاجة تشربها؟"
+    "ar": "أي شيء للشرب؟"
    },
    {
     "w": "No problem",
-    "ar": "ولا يهمك"
+    "ar": "لا مشكلة"
    },
    {
     "w": "grilled",
@@ -1583,7 +1583,7 @@ var STREET=[
    },
    {
     "w": "chicken",
-    "ar": "فراخ"
+    "ar": "دجاج"
    },
    {
     "w": "salad",
@@ -1591,26 +1591,26 @@ var STREET=[
    },
    {
     "w": "popular",
-    "ar": "مشهور / مطلوب"
+    "ar": "مطلوب"
    },
    {
     "w": "kitchen",
-    "ar": "مطبخ"
+    "ar": "المطبخ"
    }
   ],
   "gloss": {
-   "I'll have": "هاخد",
-   "on the side": "جنبه",
-   "coming up": "جاي حالًا",
+   "I'll have": "سآخذ",
+   "on the side": "على الجانب",
+   "coming up": "حاضر",
    "the bill": "الفاتورة",
-   "a table for two": "ترابيزة لاتنين",
-   "anything to drink": "حاجة تشربها؟",
-   "no problem": "ولا يهمك",
+   "a table for two": "طاولة لشخصين",
+   "anything to drink": "أي شيء للشرب؟",
+   "no problem": "لا مشكلة",
    "grilled": "مشوي",
-   "chicken": "فراخ",
+   "chicken": "دجاج",
    "salad": "سلطة",
-   "popular": "مشهور / مطلوب",
-   "kitchen": "مطبخ"
+   "popular": "مطلوب",
+   "kitchen": "المطبخ"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -1717,31 +1717,31 @@ var STREET=[
   "key": [
    {
     "w": "have you got",
-    "ar": "عندك"
+    "ar": "هل لديك"
    },
    {
     "w": "work well",
-    "ar": "بتجيب نتيجة"
+    "ar": "فعّالة"
    },
    {
     "w": "easy on the stomach",
-    "ar": "مش بيوجع المعدة"
+    "ar": "لا تزعج المعدة"
    },
    {
     "w": "feel better",
-    "ar": "ألف سلامة"
+    "ar": "شفاءً عاجلاً"
    },
    {
     "w": "sore throat",
-    "ar": "زور تعبان"
+    "ar": "التهاب الحلق"
    },
    {
     "w": "make you sleepy",
-    "ar": "ينعّسك"
+    "ar": "تسبب النعاس"
    },
    {
     "w": "How much altogether?",
-    "ar": "كام الكل؟"
+    "ar": "كم الإجمالي؟"
    },
    {
     "w": "lozenges",
@@ -1749,7 +1749,7 @@ var STREET=[
    },
    {
     "w": "cough",
-    "ar": "كحة"
+    "ar": "سعال"
    },
    {
     "w": "swallow",
@@ -1761,22 +1761,22 @@ var STREET=[
    },
    {
     "w": "receipt",
-    "ar": "إيصال"
+    "ar": "فاتورة"
    }
   ],
   "gloss": {
-   "have you got": "عندك",
-   "work well": "بتجيب نتيجة",
-   "easy on the stomach": "مش بيوجع المعدة",
-   "feel better": "ألف سلامة",
-   "sore throat": "زور تعبان",
-   "make you sleepy": "ينعّسك",
-   "how much altogether": "كام الكل؟",
+   "have you got": "هل لديك",
+   "work well": "فعّالة",
+   "easy on the stomach": "لا تزعج المعدة",
+   "feel better": "شفاءً عاجلاً",
+   "sore throat": "التهاب الحلق",
+   "make you sleepy": "تسبب النعاس",
+   "how much altogether": "كم الإجمالي؟",
    "lozenges": "أقراص استحلاب",
-   "cough": "كحة",
+   "cough": "سعال",
    "swallow": "يبلع",
    "headache": "صداع",
-   "receipt": "إيصال"
+   "receipt": "فاتورة"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -1883,39 +1883,39 @@ var STREET=[
   "key": [
    {
     "w": "swap it for",
-    "ar": "أبدله بـ"
+    "ar": "أستبدله بـ"
    },
    {
     "w": "in stock",
-    "ar": "موجود"
+    "ar": "متوفر"
    },
    {
     "w": "take your time",
-    "ar": "خد راحتك"
+    "ar": "خذ وقتك"
    },
    {
     "w": "ring it up",
-    "ar": "سجله على الكاشير"
+    "ar": "يسجّله"
    },
    {
     "w": "have a good one",
-    "ar": "يوم سعيد"
+    "ar": "طاب يومك"
    },
    {
     "w": "the wrong size",
-    "ar": "مقاس غلط"
+    "ar": "مقاس خاطئ"
    },
    {
     "w": "no questions asked",
-    "ar": "من غير أسئلة"
+    "ar": "دون أسئلة"
    },
    {
     "w": "bring it back",
-    "ar": "رجّعه"
+    "ar": "أعده"
    },
    {
     "w": "receipt",
-    "ar": "إيصال"
+    "ar": "فاتورة"
    },
    {
     "w": "price",
@@ -1923,7 +1923,7 @@ var STREET=[
    },
    {
     "w": "fit",
-    "ar": "يطلع على المقاس"
+    "ar": "يناسب المقاس"
    },
    {
     "w": "blue",
@@ -1931,17 +1931,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "swap it for": "أبدله بـ",
-   "in stock": "موجود",
-   "take your time": "خد راحتك",
-   "ring it up": "سجله على الكاشير",
-   "have a good one": "يوم سعيد",
-   "the wrong size": "مقاس غلط",
-   "no questions asked": "من غير أسئلة",
-   "bring it back": "رجّعه",
-   "receipt": "إيصال",
+   "swap it for": "أستبدله بـ",
+   "in stock": "متوفر",
+   "take your time": "خذ وقتك",
+   "ring it up": "يسجّله",
+   "have a good one": "طاب يومك",
+   "the wrong size": "مقاس خاطئ",
+   "no questions asked": "دون أسئلة",
+   "bring it back": "أعده",
+   "receipt": "فاتورة",
    "price": "سعر",
-   "fit": "يطلع على المقاس",
+   "fit": "يناسب المقاس",
    "blue": "أزرق"
   },
   "section": "situations",
@@ -2049,23 +2049,23 @@ var STREET=[
   "key": [
    {
     "w": "recommend",
-    "ar": "تنصح"
+    "ar": "ينصح"
    },
    {
     "w": "data",
-    "ar": "نت/باقة"
+    "ar": "إنترنت"
    },
    {
     "w": "top-up",
-    "ar": "شحن"
+    "ar": "شحن الرصيد"
    },
    {
     "w": "set it up",
-    "ar": "شغله"
+    "ar": "يشغّلها"
    },
    {
     "w": "all done",
-    "ar": "خلص"
+    "ar": "تم كل شيء"
    },
    {
     "w": "SIM card",
@@ -2073,11 +2073,11 @@ var STREET=[
    },
    {
     "w": "How much a month?",
-    "ar": "بكام في الشهر؟"
+    "ar": "بكم شهرياً؟"
    },
    {
     "w": "Give me five minutes",
-    "ar": "اديني خمس دقايق"
+    "ar": "أعطني خمس دقائق"
    },
    {
     "w": "network",
@@ -2097,14 +2097,14 @@ var STREET=[
    }
   ],
   "gloss": {
-   "recommend": "تنصح",
-   "data": "نت/باقة",
-   "top-up": "شحن",
-   "set it up": "شغله",
-   "all done": "خلص",
+   "recommend": "ينصح",
+   "data": "إنترنت",
+   "top-up": "شحن الرصيد",
+   "set it up": "يشغّلها",
+   "all done": "تم كل شيء",
    "sim card": "شريحة",
-   "how much a month": "بكام في الشهر؟",
-   "give me five minutes": "اديني خمس دقايق",
+   "how much a month": "بكم شهرياً؟",
+   "give me five minutes": "أعطني خمس دقائق",
    "network": "شبكة",
    "unlimited": "غير محدود",
    "cheap": "رخيص",
@@ -2215,66 +2215,66 @@ var STREET=[
   "key": [
    {
     "w": "tell me about it",
-    "ar": "ما تقوليش، عارف"
+    "ar": "لا تسأل، أعرف"
    },
    {
     "w": "fingers crossed",
-    "ar": "يا رب"
+    "ar": "لنرجُ ذلك"
    },
    {
     "w": "can't complain",
-    "ar": "الحمد لله"
+    "ar": "لا شكوى"
    },
    {
     "w": "settling in",
-    "ar": "بيتعود"
+    "ar": "يتأقلم"
    },
    {
     "w": "give me a shout",
-    "ar": "كلمني"
+    "ar": "نادِني"
    },
    {
     "w": "take you up on that",
-    "ar": "آخدك بالكلمة"
+    "ar": "أستفيد من ذلك"
    },
    {
     "w": "a bit of a shock",
-    "ar": "صدمة شوية"
+    "ar": "صدمة بعض الشيء"
    },
    {
     "w": "See you around",
-    "ar": "أشوفك بعدين"
+    "ar": "أراك لاحقاً"
    },
    {
     "w": "I'd better get going",
-    "ar": "الأحسن أمشي"
+    "ar": "من الأفضل أن أذهب"
    },
    {
     "w": "hours",
-    "ar": "ساعات الشغل"
+    "ar": "ساعات العمل"
    },
    {
     "w": "pay",
-    "ar": "المرتب"
+    "ar": "الأجر"
    },
    {
     "w": "job",
-    "ar": "شغل"
+    "ar": "عمل"
    }
   ],
   "gloss": {
-   "tell me about it": "ما تقوليش، عارف",
-   "fingers crossed": "يا رب",
-   "can't complain": "الحمد لله",
-   "settling in": "بيتعود",
-   "give me a shout": "كلمني",
-   "take you up on that": "آخدك بالكلمة",
-   "a bit of a shock": "صدمة شوية",
-   "see you around": "أشوفك بعدين",
-   "i'd better get going": "الأحسن أمشي",
-   "hours": "ساعات الشغل",
-   "pay": "المرتب",
-   "job": "شغل"
+   "tell me about it": "لا تسأل، أعرف",
+   "fingers crossed": "لنرجُ ذلك",
+   "can't complain": "لا شكوى",
+   "settling in": "يتأقلم",
+   "give me a shout": "نادِني",
+   "take you up on that": "أستفيد من ذلك",
+   "a bit of a shock": "صدمة بعض الشيء",
+   "see you around": "أراك لاحقاً",
+   "i'd better get going": "من الأفضل أن أذهب",
+   "hours": "ساعات العمل",
+   "pay": "الأجر",
+   "job": "عمل"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -2381,19 +2381,19 @@ var STREET=[
   "key": [
    {
     "w": "on and off",
-    "ar": "على فترات"
+    "ar": "على فترات متقطعة"
    },
    {
     "w": "take it easy",
-    "ar": "خفف"
+    "ar": "خفّف"
    },
    {
     "w": "form",
-    "ar": "أداء وحركة صح"
+    "ar": "أداء سليم"
    },
    {
     "w": "give out",
-    "ar": "توقف من التعب"
+    "ar": "تتوقف من التعب"
    },
    {
     "w": "pace yourself",
@@ -2413,7 +2413,7 @@ var STREET=[
    },
    {
     "w": "session",
-    "ar": "حصة تمرين"
+    "ar": "حصة"
    },
    {
     "w": "beginner",
@@ -2421,7 +2421,7 @@ var STREET=[
    },
    {
     "w": "gym",
-    "ar": "جيم"
+    "ar": "صالة رياضية"
    },
    {
     "w": "training",
@@ -2429,17 +2429,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "on and off": "على فترات",
-   "take it easy": "خفف",
-   "form": "أداء وحركة صح",
-   "give out": "توقف من التعب",
+   "on and off": "على فترات متقطعة",
+   "take it easy": "خفّف",
+   "form": "أداء سليم",
+   "give out": "تتوقف من التعب",
    "pace yourself": "وزّع مجهودك",
-   "signed up": "يسجّل",
+   "signed up": "سجّل",
    "warm up": "تسخين",
-   "rest days": "يوم راحة",
-   "session": "حصة تمرين",
+   "rest days": "أيام راحة",
+   "session": "حصة",
    "beginner": "مبتدئ",
-   "gym": "جيم",
+   "gym": "صالة رياضية",
    "training": "تمرين"
   },
   "section": "situations",
@@ -2551,31 +2551,31 @@ var STREET=[
    },
    {
     "w": "pull it up",
-    "ar": "أطلعه على الشاشة"
+    "ar": "أعرضه على الشاشة"
    },
    {
     "w": "late checkout",
-    "ar": "خروج متأخر"
+    "ar": "مغادرة متأخرة"
    },
    {
     "w": "subject to availability",
-    "ar": "حسب التوفر"
+    "ar": "حسب التوفّر"
    },
    {
     "w": "on file",
-    "ar": "مسجل عندنا"
+    "ar": "مسجّل"
    },
    {
     "w": "Enjoy your stay",
-    "ar": "استمتع بإقامتك"
+    "ar": "طاب إقامتك"
    },
    {
     "w": "be charged",
-    "ar": "يتحسب عليك"
+    "ar": "تُحاسَب"
    },
    {
     "w": "on the top floor",
-    "ar": "في آخر دور"
+    "ar": "في الطابق الأخير"
    },
    {
     "w": "deposit",
@@ -2583,30 +2583,30 @@ var STREET=[
    },
    {
     "w": "room",
-    "ar": "أوضة"
+    "ar": "غرفة"
    },
    {
     "w": "nights",
-    "ar": "ليالي"
+    "ar": "ليالٍ"
    },
    {
     "w": "breakfast",
-    "ar": "فطار"
+    "ar": "فطور"
    }
   ],
   "gloss": {
    "a booking under": "حجز باسم",
-   "pull it up": "أطلعه على الشاشة",
-   "late checkout": "خروج متأخر",
-   "subject to availability": "حسب التوفر",
-   "on file": "مسجل عندنا",
-   "enjoy your stay": "استمتع بإقامتك",
-   "be charged": "يتحسب عليك",
-   "on the top floor": "في آخر دور",
+   "pull it up": "أعرضه على الشاشة",
+   "late checkout": "مغادرة متأخرة",
+   "subject to availability": "حسب التوفّر",
+   "on file": "مسجّل",
+   "enjoy your stay": "طاب إقامتك",
+   "be charged": "تُحاسَب",
+   "on the top floor": "في الطابق الأخير",
    "deposit": "تأمين",
-   "room": "أوضة",
-   "nights": "ليالي",
-   "breakfast": "فطار"
+   "room": "غرفة",
+   "nights": "ليالٍ",
+   "breakfast": "فطور"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -2713,35 +2713,35 @@ var STREET=[
   "key": [
    {
     "w": "a bit steep",
-    "ar": "غالي شوية"
+    "ar": "غالٍ بعض الشيء"
    },
    {
     "w": "throw in",
-    "ar": "يزود ببلاش"
+    "ar": "يضيف مجاناً"
    },
    {
     "w": "it's a deal",
-    "ar": "اتفاق"
+    "ar": "اتفقنا"
    },
    {
     "w": "pick them out",
-    "ar": "أختار"
+    "ar": "أنتقيهم"
    },
    {
     "w": "don't miss a thing",
-    "ar": "ما بيفوتكش حاجة"
+    "ar": "لا يفوتك شيء"
    },
    {
     "w": "go up",
-    "ar": "يغلى"
+    "ar": "يرتفع"
    },
    {
     "w": "cut my own throat",
-    "ar": "أضر نفسي بإيدي"
+    "ar": "أضرّ بنفسي"
    },
    {
     "w": "How much are these?",
-    "ar": "دول بكام؟"
+    "ar": "بكم هذه؟"
    },
    {
     "w": "kilo",
@@ -2753,26 +2753,26 @@ var STREET=[
    },
    {
     "w": "cash",
-    "ar": "كاش"
+    "ar": "نقداً"
    },
    {
     "w": "oranges",
-    "ar": "برتقان"
+    "ar": "برتقال"
    }
   ],
   "gloss": {
-   "a bit steep": "غالي شوية",
-   "throw in": "يزود ببلاش",
-   "it's a deal": "اتفاق",
-   "pick out": "أختار",
-   "don't miss a thing": "ما بيفوتكش حاجة",
-   "gone up": "يغلى",
-   "cutting my own throat": "أضر نفسي بإيدي",
-   "how much are these": "دول بكام؟",
+   "a bit steep": "غالٍ بعض الشيء",
+   "throw in": "يضيف مجاناً",
+   "it's a deal": "اتفقنا",
+   "pick out": "ينتقي",
+   "don't miss a thing": "لا يفوتك شيء",
+   "gone up": "ارتفع",
+   "cutting my own throat": "أضرّ بنفسي",
+   "how much are these": "بكم هذه؟",
    "kilo": "كيلو",
    "lemon": "ليمونة",
-   "cash": "كاش",
-   "oranges": "برتقان"
+   "cash": "نقداً",
+   "oranges": "برتقال"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -2879,7 +2879,7 @@ var STREET=[
   "key": [
    {
     "w": "hang about",
-    "ar": "أستنى"
+    "ar": "أنتظر"
    },
    {
     "w": "drops",
@@ -2887,35 +2887,35 @@ var STREET=[
    },
    {
     "w": "signed for",
-    "ar": "يتوقّع عليه"
+    "ar": "يُوقَّع عليه"
    },
    {
     "w": "on my way",
-    "ar": "في السكة"
+    "ar": "في الطريق"
    },
    {
     "w": "no rush",
-    "ar": "مفيش استعجال"
+    "ar": "لا عجلة"
    },
    {
     "w": "no bother",
-    "ar": "مفيش إزعاج"
+    "ar": "لا إزعاج"
    },
    {
     "w": "Sorry to keep you waiting",
-    "ar": "آسف على الانتظار"
+    "ar": "عذراً لإبقائك منتظراً"
    },
    {
     "w": "I'm not allowed to",
-    "ar": "مش مسموح لي"
+    "ar": "غير مسموح لي"
    },
    {
     "w": "thanks for waiting",
-    "ar": "شكرًا على استناني"
+    "ar": "شكراً على الانتظار"
    },
    {
     "w": "parcel",
-    "ar": "طرد / باكو"
+    "ar": "طرد"
    },
    {
     "w": "signature",
@@ -2923,22 +2923,22 @@ var STREET=[
    },
    {
     "w": "doorman",
-    "ar": "بواب"
+    "ar": "بوّاب"
    }
   ],
   "gloss": {
-   "hang about": "أستنى",
+   "hang about": "أنتظر",
    "drops": "توصيلات",
-   "signed for": "يتوقّع عليه",
-   "on my way": "في السكة",
-   "no rush": "مفيش استعجال",
-   "no bother": "مفيش إزعاج",
-   "sorry to keep you waiting": "آسف على الانتظار",
-   "i'm not allowed to": "مش مسموح لي",
-   "thanks for waiting": "شكرًا على استناني",
-   "parcel": "طرد / باكو",
+   "signed for": "يُوقَّع عليه",
+   "on my way": "في الطريق",
+   "no rush": "لا عجلة",
+   "no bother": "لا إزعاج",
+   "sorry to keep you waiting": "عذراً لإبقائك منتظراً",
+   "i'm not allowed to": "غير مسموح لي",
+   "thanks for waiting": "شكراً على الانتظار",
+   "parcel": "طرد",
    "signature": "توقيع",
-   "doorman": "بواب"
+   "doorman": "بوّاب"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -3045,31 +3045,31 @@ var STREET=[
   "key": [
    {
     "w": "if there's one going",
-    "ar": "لو في واحد متاح"
+    "ar": "إن توفّر واحد"
    },
    {
     "w": "go ahead",
-    "ar": "اتفضل"
+    "ar": "تفضّل"
    },
    {
     "w": "sorted",
-    "ar": "اتحلت"
+    "ar": "انتهى الأمر"
    },
    {
     "w": "spot on",
-    "ar": "بالمظبوط"
+    "ar": "مضبوط تماماً"
    },
    {
     "w": "all the way through",
-    "ar": "لحد آخر الرحلة"
+    "ar": "حتى الوجهة النهائية"
    },
    {
     "w": "plenty",
-    "ar": "كتير"
+    "ar": "وقت كافٍ"
    },
    {
     "w": "check in",
-    "ar": "يعمل إجراءات السفر"
+    "ar": "يسجّل الوصول"
    },
    {
     "w": "two kilos over",
@@ -3077,7 +3077,7 @@ var STREET=[
    },
    {
     "w": "How long have I got?",
-    "ar": "فاضل لي وقت قد إيه؟"
+    "ar": "كم بقي لي من وقت؟"
    },
    {
     "w": "aisle",
@@ -3085,26 +3085,26 @@ var STREET=[
    },
    {
     "w": "departure",
-    "ar": "مغادرة / قيام الرحلة"
+    "ar": "الإقلاع"
    },
    {
     "w": "connection",
-    "ar": "ترانزيت / رحلة وصل"
+    "ar": "رحلة مواصلة"
    }
   ],
   "gloss": {
-   "if there's one going": "لو في واحد متاح",
-   "go ahead": "اتفضل",
-   "sorted": "اتحلت",
-   "spot on": "بالمظبوط",
-   "all the way through": "لحد آخر الرحلة",
-   "plenty": "كتير",
-   "checking in": "يعمل إجراءات السفر",
+   "if there's one going": "إن توفّر واحد",
+   "go ahead": "تفضّل",
+   "sorted": "انتهى الأمر",
+   "spot on": "مضبوط تماماً",
+   "all the way through": "حتى الوجهة النهائية",
+   "plenty": "وقت كافٍ",
+   "checking in": "تسجيل الوصول",
    "two kilos over": "زيادة كيلوين",
-   "how long have i got": "فاضل لي وقت قد إيه؟",
+   "how long have i got": "كم بقي لي من وقت؟",
    "aisle": "الممر",
-   "departure": "مغادرة / قيام الرحلة",
-   "connection": "ترانزيت / رحلة وصل"
+   "departure": "الإقلاع",
+   "connection": "رحلة مواصلة"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -3211,39 +3211,39 @@ var STREET=[
   "key": [
    {
     "w": "declined",
-    "ar": "اترفض"
+    "ar": "رُفضت"
    },
    {
     "w": "figure out",
-    "ar": "أفهم السبب"
+    "ar": "أفهم"
    },
    {
     "w": "hang on",
-    "ar": "استنى"
+    "ar": "انتظر"
    },
    {
     "w": "flag",
-    "ar": "إنذار"
+    "ar": "إجراء أمني"
    },
    {
     "w": "go through",
-    "ar": "يعدي"
+    "ar": "يمرّ"
    },
    {
     "w": "within the hour",
-    "ar": "في خلال ساعة"
+    "ar": "خلال ساعة"
    },
    {
     "w": "sorry to hear that",
-    "ar": "متأسف أسمع كده"
+    "ar": "آسف لسماع ذلك"
    },
    {
     "w": "lift the block",
-    "ar": "يشيل الحظر"
+    "ar": "يرفع الحظر"
    },
    {
     "w": "call back",
-    "ar": "يتصل تاني"
+    "ar": "يعاود الاتصال"
    },
    {
     "w": "account",
@@ -3251,7 +3251,7 @@ var STREET=[
    },
    {
     "w": "security",
-    "ar": "أمان / حماية"
+    "ar": "أمان"
    },
    {
     "w": "payment",
@@ -3259,17 +3259,17 @@ var STREET=[
    }
   ],
   "gloss": {
-   "declined": "اترفض",
-   "figure out": "أفهم السبب",
-   "hang on": "استنى",
-   "flag": "إنذار",
-   "go through": "يعدي",
-   "within the hour": "في خلال ساعة",
-   "sorry to hear that": "متأسف أسمع كده",
-   "lift the block": "يشيل الحظر",
-   "call back": "يتصل تاني",
+   "declined": "رُفضت",
+   "figure out": "أفهم",
+   "hang on": "انتظر",
+   "flag": "إجراء أمني",
+   "go through": "يمرّ",
+   "within the hour": "خلال ساعة",
+   "sorry to hear that": "آسف لسماع ذلك",
+   "lift the block": "يرفع الحظر",
+   "call back": "يعاود الاتصال",
    "account": "حساب",
-   "security": "أمان / حماية",
+   "security": "أمان",
    "payment": "دفعة"
   },
   "section": "situations",
@@ -3377,15 +3377,15 @@ var STREET=[
   "key": [
    {
     "w": "mix-up",
-    "ar": "لبس في الطلب"
+    "ar": "خطأ في الطلب"
    },
    {
     "w": "sort it out",
-    "ar": "أظبطها"
+    "ar": "يصلح الأمر"
    },
    {
     "w": "that's on us",
-    "ar": "الغلط علينا"
+    "ar": "الخطأ علينا"
    },
    {
     "w": "on the house",
@@ -3393,7 +3393,7 @@ var STREET=[
    },
    {
     "w": "off the bill",
-    "ar": "من الحساب"
+    "ar": "من الفاتورة"
    },
    {
     "w": "to be honest",
@@ -3401,15 +3401,15 @@ var STREET=[
    },
    {
     "w": "I'd rather not",
-    "ar": "أفضّل لأ"
+    "ar": "أفضّل ألا"
    },
    {
     "w": "it's the least I can do",
-    "ar": "أقل حاجة أقدر أعملها"
+    "ar": "هذا أقل ما أفعله"
    },
    {
     "w": "soup",
-    "ar": "شوربة"
+    "ar": "حساء"
    },
    {
     "w": "fish",
@@ -3417,21 +3417,21 @@ var STREET=[
    },
    {
     "w": "chicken",
-    "ar": "فراخ"
+    "ar": "دجاج"
    }
   ],
   "gloss": {
-   "mix-up": "لبس في الطلب",
-   "sort it out": "أظبطها",
-   "that's on us": "الغلط علينا",
+   "mix-up": "خطأ في الطلب",
+   "sort it out": "يصلح الأمر",
+   "that's on us": "الخطأ علينا",
    "on the house": "على حساب المطعم",
-   "off the bill": "من الحساب",
+   "off the bill": "من الفاتورة",
    "to be honest": "بصراحة",
-   "i'd rather not": "أفضّل لأ",
-   "it's the least i can do": "أقل حاجة أقدر أعملها",
-   "soup": "شوربة",
+   "i'd rather not": "أفضّل ألا",
+   "it's the least i can do": "هذا أقل ما أفعله",
+   "soup": "حساء",
    "fish": "سمك",
-   "chicken": "فراخ"
+   "chicken": "دجاج"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -3538,27 +3538,27 @@ var STREET=[
   "key": [
    {
     "w": "comes and goes",
-    "ar": "بيجي ويروح"
+    "ar": "يأتي ويذهب"
    },
    {
     "w": "nothing major",
-    "ar": "مش حاجة كبيرة"
+    "ar": "لا شيء كبير"
    },
    {
     "w": "rule things out",
-    "ar": "يستبعد"
+    "ar": "يستبعد الاحتمالات"
    },
    {
     "w": "cut down on",
-    "ar": "يقلل من"
+    "ar": "يقلّل من"
    },
    {
     "w": "fair enough",
-    "ar": "تمام"
+    "ar": "كلام منصف"
    },
    {
     "w": "What brings you in today?",
-    "ar": "إيه اللي جابك النهاردة؟"
+    "ar": "ما الذي جاء بك اليوم؟"
    },
    {
     "w": "blood test",
@@ -3566,7 +3566,7 @@ var STREET=[
    },
    {
     "w": "come straight in",
-    "ar": "تعالى على طول"
+    "ar": "تعال فوراً"
    },
    {
     "w": "symptoms",
@@ -3574,30 +3574,30 @@ var STREET=[
    },
    {
     "w": "fever",
-    "ar": "سخونية"
+    "ar": "حرارة"
    },
    {
     "w": "nausea",
-    "ar": "لوعان / غثيان"
+    "ar": "غثيان"
    },
    {
     "w": "pain",
-    "ar": "وجع"
+    "ar": "ألم"
    }
   ],
   "gloss": {
-   "comes and goes": "بيجي ويروح",
-   "nothing major": "مش حاجة كبيرة",
+   "comes and goes": "يأتي ويذهب",
+   "nothing major": "لا شيء كبير",
    "rule out": "يستبعد",
-   "cut down on": "يقلل من",
-   "fair enough": "تمام",
-   "what brings you in today": "إيه اللي جابك النهاردة؟",
+   "cut down on": "يقلّل من",
+   "fair enough": "كلام منصف",
+   "what brings you in today": "ما الذي جاء بك اليوم؟",
    "blood test": "تحليل دم",
-   "come straight in": "تعالى على طول",
+   "come straight in": "تعال فوراً",
    "symptoms": "أعراض",
-   "fever": "سخونية",
-   "nausea": "لوعان / غثيان",
-   "pain": "وجع"
+   "fever": "حرارة",
+   "nausea": "غثيان",
+   "pain": "ألم"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -3704,11 +3704,11 @@ var STREET=[
   "key": [
    {
     "w": "a sight for sore eyes",
-    "ar": "وحشتني"
+    "ar": "لقد اشتقت إليك"
    },
    {
     "w": "gone native",
-    "ar": "بقى زيهم"
+    "ar": "صار كأنه منهم"
    },
    {
     "w": "rosy",
@@ -3716,15 +3716,15 @@ var STREET=[
    },
    {
     "w": "cracked up to be",
-    "ar": "زي ما بيتقال"
+    "ar": "كما يُقال عنه"
    },
    {
     "w": "spill",
-    "ar": "احكي"
+    "ar": "احكِ"
    },
    {
     "w": "run off my feet",
-    "ar": "مش لاقي وقت"
+    "ar": "لا ألحق بنفسي"
    },
    {
     "w": "my treat",
@@ -3732,15 +3732,15 @@ var STREET=[
    },
    {
     "w": "change a bit",
-    "ar": "يتغير خالص"
+    "ar": "يتغيّر كثيراً"
    },
    {
     "w": "pencilled in",
-    "ar": "متحدد مبدئيًا"
+    "ar": "محدّد مبدئياً"
    },
    {
     "w": "don't let me down",
-    "ar": "متخيبش أملي"
+    "ar": "لا تخيّب أملي"
    },
    {
     "w": "accent",
@@ -3752,16 +3752,16 @@ var STREET=[
    }
   ],
   "gloss": {
-   "a sight for sore eyes": "وحشتني",
-   "gone native": "بقى زيهم",
+   "a sight for sore eyes": "لقد اشتقت إليك",
+   "gone native": "صار كأنه منهم",
    "rosy": "وردي",
-   "cracked up to be": "زي ما بيتقال",
-   "spill": "احكي",
-   "run off my feet": "مش لاقي وقت",
+   "cracked up to be": "كما يُقال عنه",
+   "spill": "احكِ",
+   "run off my feet": "لا ألحق بنفسي",
    "my treat": "على حسابي",
-   "changed a bit": "يتغير خالص",
-   "pencilled in": "متحدد مبدئيًا",
-   "don't let me down": "متخيبش أملي",
+   "changed a bit": "يتغيّر كثيراً",
+   "pencilled in": "محدّد مبدئياً",
+   "don't let me down": "لا تخيّب أملي",
    "accent": "لكنة",
    "miss": "يشتاق"
   },
@@ -3870,15 +3870,15 @@ var STREET=[
   "key": [
    {
     "w": "package",
-    "ar": "المرتب والمزايا"
+    "ar": "الراتب والمزايا"
    },
    {
     "w": "straight to the point",
-    "ar": "على طول في الموضوع"
+    "ar": "مباشرة إلى الموضوع"
    },
    {
     "w": "asking for the moon",
-    "ar": "بطلب المستحيل"
+    "ar": "أطلب المستحيل"
    },
    {
     "w": "in writing",
@@ -3890,15 +3890,15 @@ var STREET=[
    },
    {
     "w": "off the record",
-    "ar": "بينّا وبينك"
+    "ar": "بيننا"
    },
    {
     "w": "in line with the market",
-    "ar": "على نفس مستوى السوق"
+    "ar": "بحسب السوق"
    },
    {
     "w": "make time",
-    "ar": "يفضي وقت"
+    "ar": "يفضي وقتاً"
    },
    {
     "w": "a strong case",
@@ -3918,14 +3918,14 @@ var STREET=[
    }
   ],
   "gloss": {
-   "package": "المرتب والمزايا",
-   "straight to the point": "على طول في الموضوع",
-   "asking for the moon": "بطلب المستحيل",
+   "package": "الراتب والمزايا",
+   "straight to the point": "مباشرة إلى الموضوع",
+   "asking for the moon": "أطلب المستحيل",
    "in writing": "مكتوب",
    "a big ask": "طلب كبير",
-   "off the record": "بينّا وبينك",
-   "in line with the market": "على نفس مستوى السوق",
-   "making time": "يفضي وقت",
+   "off the record": "بيننا",
+   "in line with the market": "بحسب السوق",
+   "making time": "إفضاء وقت",
    "a strong case": "حجة قوية",
    "budgets": "ميزانيات",
    "quarter": "ربع سنة",
@@ -4036,11 +4036,11 @@ var STREET=[
   "key": [
    {
     "w": "well-oiled machine",
-    "ar": "ماكينة شغالة بسلاسة"
+    "ar": "آلة تعمل بسلاسة"
    },
    {
     "w": "held together with tape",
-    "ar": "ماسكة بالعافية"
+    "ar": "متماسكة بشريط لاصق"
    },
    {
     "w": "quick wins",
@@ -4048,27 +4048,27 @@ var STREET=[
    },
    {
     "w": "keep your CV warm",
-    "ar": "خليك جاهز تسيب"
+    "ar": "أبقِ سيرتك حاضرة"
    },
    {
     "w": "noted",
-    "ar": "خدت بالي"
+    "ar": "فهمت"
    },
    {
     "w": "a big fan of",
-    "ar": "معجب بـ / بيحب"
+    "ar": "معجب بـ"
    },
    {
     "w": "get on with it",
-    "ar": "يكمل شغله"
+    "ar": "يكمل عمله"
    },
    {
     "w": "say one thing and mean another",
-    "ar": "يقول حاجة ويقصد حاجة"
+    "ar": "يقول شيئاً ويعني آخر"
    },
    {
     "w": "officially",
-    "ar": "رسميًا"
+    "ar": "رسمياً"
    },
    {
     "w": "boss",
@@ -4080,15 +4080,15 @@ var STREET=[
    }
   ],
   "gloss": {
-   "well-oiled machine": "ماكينة شغالة بسلاسة",
-   "held together with tape": "ماسكة بالعافية",
+   "well-oiled machine": "آلة تعمل بسلاسة",
+   "held together with tape": "متماسكة بشريط لاصق",
    "quick wins": "مكاسب سريعة",
-   "keep your CV warm": "خليك جاهز تسيب",
-   "noted": "خدت بالي",
-   "a big fan of": "معجب بـ / بيحب",
-   "get on with it": "يكمل شغله",
-   "says one thing and means another": "يقول حاجة ويقصد حاجة",
-   "officially": "رسميًا",
+   "keep your CV warm": "أبقِ سيرتك حاضرة",
+   "noted": "فهمت",
+   "a big fan of": "معجب بـ",
+   "get on with it": "يكمل عمله",
+   "says one thing and means another": "يقول شيئاً ويعني آخر",
+   "officially": "رسمياً",
    "boss": "المدير",
    "intentions": "نوايا"
   },
@@ -4197,39 +4197,39 @@ var STREET=[
   "key": [
    {
     "w": "quoted me",
-    "ar": "قلتلي السعر"
+    "ar": "قدّر لي السعر"
    },
    {
     "w": "funny, that",
-    "ar": "غريبة، ساخر"
+    "ar": "غريب هذا"
    },
    {
     "w": "doesn't add up",
-    "ar": "مش مظبوطة"
+    "ar": "لا تتّسق"
    },
    {
     "w": "knock off",
-    "ar": "أخصم"
+    "ar": "احذف"
    },
    {
     "w": "call it even",
-    "ar": "نبقى خالصين"
+    "ar": "نكون خالصين"
    },
    {
     "w": "come crying",
-    "ar": "تعيّط وتشكي"
+    "ar": "تأتي شاكياً"
    },
    {
     "w": "a business to run",
-    "ar": "شغل لازم يمشي"
+    "ar": "عمل أديره"
    },
    {
     "w": "call me a liar",
-    "ar": "تقول عليّا كداب"
+    "ar": "تقول إنني كاذب"
    },
    {
     "w": "if you're lucky",
-    "ar": "لو حظك حلو"
+    "ar": "إن حالفك الحظ"
    },
    {
     "w": "parts",
@@ -4241,22 +4241,22 @@ var STREET=[
    },
    {
     "w": "labour",
-    "ar": "مصنعية"
+    "ar": "أجرة العمل"
    }
   ],
   "gloss": {
-   "quoted me": "قلتلي السعر",
-   "funny, that": "غريبة، ساخر",
-   "doesn't add up": "مش مظبوطة",
-   "knock off": "أخصم",
-   "call it even": "نبقى خالصين",
-   "come crying": "تعيّط وتشكي",
-   "a business to run": "شغل لازم يمشي",
-   "calling me a liar": "تقول عليّا كداب",
-   "if you're lucky": "لو حظك حلو",
+   "quoted me": "قدّر لي السعر",
+   "funny, that": "غريب هذا",
+   "doesn't add up": "لا تتّسق",
+   "knock off": "احذف",
+   "call it even": "نكون خالصين",
+   "come crying": "تأتي شاكياً",
+   "a business to run": "عمل أديره",
+   "calling me a liar": "تقول إنني كاذب",
+   "if you're lucky": "إن حالفك الحظ",
    "parts": "قطع غيار",
    "invoice": "فاتورة",
-   "labour": "مصنعية"
+   "labour": "أجرة العمل"
   },
   "section": "situations",
   "sectionAr": "مواقف",
