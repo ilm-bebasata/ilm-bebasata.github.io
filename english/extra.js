@@ -52,7 +52,8 @@ function fetchPos(word){
           if(n>bestN){ bestN=n; best=x.partOfSpeech; }
         });
         /* لو الجملة فيها «a/the + الكلمة» والقاموس بيقول فعل، الاسم أقرب للصح */
-        if(artNoun && nounN>=2 && best!=="noun") best="noun";
+        /* القرينة تصلح حالة «فعل» بس (a box) — متغلبش «صفة» زي a big thing */
+        if(artNoun && best==="verb" && nounN>=2) best="noun";
         var ar=POSMAP[String(best||"").toLowerCase()]||"";
         POSCACHE[w]=ar;
         var host=document.getElementById("shWord");
