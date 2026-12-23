@@ -210,6 +210,13 @@ var CELEBRATE = (function () {
   /* ---------- done(): chapter / exercise finished ---------- */
   function done(opts) {
     opts = opts || {};
+    /* البوب-أب مكانه المسار/القارئ بس — مش فوق شاشة نتيجة ولا شاشة حساب ولا أونبوردنغ */
+    try {
+      if (window.HKONB && HKONB.active && HKONB.active()) { return; }
+      var _s = document.querySelector('.screen.on');
+      var _id = _s ? _s.id : '';
+      if (_id === 's-result' || _id === 's-quiz' || _id === 's-ex' || _id === 's-intro') { return; }
+    } catch (e) {}
     var msg = opts.message || 'خلصت الفصل!';
     var sub = opts.sub || 'خطوة كمان وتبقى أقرب من هدفك';
     var xpVal = opts.xp == null ? 20 : opts.xp;
