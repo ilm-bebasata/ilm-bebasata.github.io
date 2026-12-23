@@ -33,7 +33,9 @@
     });
   }
   function levelOf(w) {
-    if (lvMap[w]) return lvMap[w];
+    /* أدنى مستوى في البنك للكلمة أو لجذرها — «minutes» متسجلة C2 في البنك
+       لكن «minute» A1، فالمعنى الحقيقي للمستخدم إنها سهلة. */
+    var best = lvMap[w] || 0;
     var f = [];
     if (/ies$/.test(w)) f.push(w.slice(0, -3) + "y");
     if (/es$/.test(w)) f.push(w.slice(0, -2));
@@ -43,8 +45,11 @@
     if (/ing$/.test(w)) { f.push(w.slice(0, -3)); f.push(w.slice(0, -3) + "e"); }
     if (/er$/.test(w)) f.push(w.slice(0, -2));
     if (/est$/.test(w)) f.push(w.slice(0, -3));
-    for (var i = 0; i < f.length; i++) if (lvMap[f[i]]) return lvMap[f[i]];
-    return 0;
+    for (var i = 0; i < f.length; i++) {
+      var l = lvMap[f[i]];
+      if (l && (!best || l < best)) best = l;
+    }
+    return best;
   }
   function arabicOf(w, gloss) {
     if (gloss && gloss[w]) return gloss[w];
@@ -134,11 +139,14 @@
     Object.keys(freq).forEach(function (w) {
       if (!lowerSeen[w]) return;                 /* أسماء العلم */
       if (mine[w]) return;                       /* المستخدم عارفها */
+      var bl = levelOf(w);
+      if (bl && bl <= LV[uLv]) return;           /* بنك EVP: ≤ مستوى المستخدم = سهلة، تتشال */
       var rank = rankOf(w);
-      if (rank && rank <= floor) return;         /* من أشهر كلمات الإنجليزي = مش مهم */
+      if (rank && rank <= floor) return;          /* فلتر مساعد: من أشهر كلمات الإنجليزي */
       var ar = arabicOf(w, gloss);
       if (!ar) return;                           /* مفيش معنى متأكد = مانعرضهاش */
-      var hard = rank ? (rank / 2000) * 100 : 160;  /* برّه القايمة = الأصعب */
+      /* الترتيب: مستوى البنك الأول (الأعلى = أصعب)، وبعده التردد للكلمات اللي مش في البنك */
+      var hard = bl ? (7 - bl) * 1000 : (rank ? 600 + (rank / 2000) * 100 : 900);
       var score = hard + Math.min(w.length, 12) + (freq[w] >= 2 ? 8 : 0);
       cands.push({ w: w, ar: ar, s: score });
     });
@@ -151,8 +159,10 @@
     var kept = [];
     oldKeys.forEach(function (w) {
       if (mine[w]) return;                         /* عارفها = نشيلها */
+      var bl2 = levelOf(w);
+      if (bl2 && bl2 <= LV[uLv]) return;           /* البنك: ≤ مستوى المستخدم = سهلة */
       var r = rankOf(w);
-      if (r && r <= floor) return;                 /* سهلة = نشيلها */
+      if (r && r <= floor) return;                  /* التردد المساعد */
       if (BASIC[w]) return;
       kept.push({ w: w, ar: arabicOf(w, gloss) || "" });
     });
@@ -163,7 +173,7 @@
     cands.forEach(function (c) { if (out.length < 10 && !have[c.w]) { out.push({ w: c.w, ar: c.ar }); have[c.w] = 1; } });
     /* مش بنكمّل العدد بكلمات سهلة: لو القصة فيها ٤ كلمات صعبة بس، نعرض ٤.
        (٤ صعبة أنفع من ١٠ نصهم سهل.) بنرجع للقديم بس لو الناتج أقل من ٣. */
-    if (out.length < 3) return null;
+    if (!out.length) return null;               /* مفيش ولا كلمة صعبة = نسيب الأصل */
     return out.slice(0, 10);
   }
   function run() {
@@ -173,7 +183,7 @@
     list.forEach(function (st) {
       if (!st || st.imported) return;      /* المستورد بيتحسب وقت البناء */
       var picked = pick(st);
-      if (!picked || picked.length < 6) return;
+      if (!picked || !picked.length) return;
       var old = (st.key || []).map(function (k) { return k && k.w; }).join("|");
       var neu = picked.map(function (p) { return p.w; }).join("|");
       if (old === neu) return;
@@ -186,6 +196,7 @@
     });
     try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 1 }; } catch (e) {}
   }
+  try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();

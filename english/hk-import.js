@@ -1225,6 +1225,10 @@
     var old = document.getElementById("hkimpMine");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var mine = loadImported();
+    /* كتبك المرفوعة تظهر في مستوى الكتاب بس — مش في كل المستويات (وإلا بتتكرر وتتحسب غلط) */
+    var cur = "";
+    try { cur = String(window.libLevel || "A1"); } catch (e) {}
+    if (cur) mine = mine.filter(function (s) { return String(s.level || "A1") === cur; });
     if (!mine.length) return;
     var box = el("div", null, "hkimpMine");
     box.innerHTML = '<h3 class="hkbs-h">قصصك المرفوعة <span class="stat">(' + mine.length + ")</span></h3>";
