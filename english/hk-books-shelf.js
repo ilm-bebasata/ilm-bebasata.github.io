@@ -110,6 +110,22 @@
     return { pos: pos, read: read, pct: read ? 100 : Math.round((pos / tot) * 100) };
   }
 
+  /* غلاف افتراضي: كتب مالهاش ART كانت بتطلع مربع لون فاضي */
+  function fbArt(st) {
+    var id = String(st.id || st.title || "book");
+    var h = 0;
+    for (var i = 0; i < id.length; i++) { h = (h * 31 + id.charCodeAt(i)) % 360; }
+    var c1 = "hsl(" + h + ",42%,34%)", c2 = "hsl(" + ((h + 28) % 360) + ",48%,22%)";
+    var t = esc(String(st.title || st.titleAr || "").slice(0, 16));
+    return '<svg viewBox="0 0 84 112" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="hkg' + h + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+      '<rect width="84" height="112" fill="url(#hkg' + h + ')"/>' +
+      '<rect x="0" y="0" width="5" height="112" fill="rgba(0,0,0,.38)"/>' +
+      '<text x="46" y="60" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,.9)" font-family="Cairo,Tahoma,sans-serif">' + t + '</text>' +
+      '</svg>';
+  }
+
   /* ---------- كارت كتاب ---------- */
   function bookCard(st, code) {
     var pr = progressOf(st), tot = chaptersOf(st), words = wordsOf(st);
@@ -119,7 +135,7 @@
     el.setAttribute("onclick", "openStory('" + st.id + "')");
     el.setAttribute("aria-label", L("كتاب " + (st.titleAr || st.title || "") + " — " + tot + " فصول",
       "Book: " + (st.title || st.titleAr || "") + ", " + tot + (tot === 1 ? " chapter" : " chapters")));
-    var art = (window.ART && ART[st.art]) || "";
+    var art = (window.ART && ART[st.art]) || fbArt(st);
     var stt = pr.read ? L("خلصت الكتاب ✓", "Book finished ✓")
       : (pr.pos > 0 ? L("كمّل من الفصل " + (pr.pos + 1) + " ›", "Continue from chapter " + (pr.pos + 1) + " ›")
       : L("اقرا الكتاب ›", "Read the book ›"));
