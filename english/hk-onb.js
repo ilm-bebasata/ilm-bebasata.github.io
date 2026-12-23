@@ -125,10 +125,11 @@
     body.insertBefore(mid, body.firstChild);
     try { document.body.classList.add('hkonb-on'); } catch (e) {}
     try { document.documentElement.classList.add('hk-lock'); } catch (e) {}
+    try { if (ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; } } catch (e) {}
   }
 
   function close() {
-    if (ST.root) { ST.root.classList.add('hide'); }
+    if (ST.root) { ST.root.classList.add('hide'); try { ST.root.style.display = 'none'; } catch (e) {} }
     try { document.documentElement.classList.remove('hk-lock'); } catch (e) {}
   }
 
