@@ -172,6 +172,47 @@
     var b = $("hkimpBack"); if (b) b.onclick = stepPick;
   }
 
+  /* سطر بيتكرر في أول/آخر أكتر من صفحتين = هيدر/فوتر الكتاب، مش نص القصة */
+  function stripRunningHeads(pages) {
+    var head = {}, foot = {}, i, lines, k;
+    function key(l) { return l.toLowerCase().replace(/\s+/g, " ").replace(/[0-9]+/g, "#").trim(); }
+    for (i = 0; i < pages.length; i++) {
+      lines = String(pages[i] || "").split("\n").filter(function (x) { return x.trim(); });
+      if (lines.length > 1) {
+        k = key(lines[0]); if (k.length > 2) head[k] = (head[k] || 0) + 1;
+        k = key(lines[lines.length - 1]); if (k.length > 2) foot[k] = (foot[k] || 0) + 1;
+      }
+    }
+    function isHead(l, m) { var k = key(l); return k.length > 2 && m[k] >= 3 && k.split(" ").length <= 12; }
+    return pages.map(function (pg) {
+      var ls = String(pg || "").split("\n");
+      return ls.filter(function (l, idx) {
+        if (!l.trim()) return true;
+        if (idx === 0 && isHead(l, head)) return false;
+        if (idx === ls.length - 1 && isHead(l, foot)) return false;
+        return true;
+      }).join("\n").trim();
+    });
+  }
+
+  /* الجملة اللي بتقطع على نهاية الصفحة بتكمّل في اللي بعدها */
+  function joinPages(pages) {
+    var out = [];
+    for (var i = 0; i < pages.length; i++) {
+      var p = String(pages[i] || "").trim();
+      if (!p) continue;
+      if (out.length) {
+        var prev = out[out.length - 1];
+        if (!/[.!?:;…"'”’)\]]$/.test(prev) && /^["“'(\[]?[a-z]/.test(p)) {
+          out[out.length - 1] = prev.replace(/\s+$/, "") + " " + p;
+          continue;
+        }
+      }
+      out.push(p);
+    }
+    return out;
+  }
+
   /* سطور الصفحة من إحداثيات pdf.js: كل عنصر ليه transform=[a,b,c,d,x,y].
      بنجمع العناصر اللي على نفس الخط (y متقارب) ونرتّبهم بالعرض. */
   function linesOf(tc) {
@@ -265,7 +306,7 @@
         }).catch(function () { pages.push(""); i++; setTimeout(nextPage, 0); });
       }
       function done() {
-        var all = pages.join("\n\n").trim();
+        var all = joinPages(stripRunningHeads(pages)).trim();
         S.text = all;
         S.ocr = false;
         S.chars = all.length;
@@ -309,6 +350,47 @@
     return tessReady;
   }
 
+  /* تصحيح أخطاء الـOCR: كلمة نادرة (مرة واحدة) ↔ كلمة متكررة بمسافة تعديل صغيرة.
+     بنصلح بس لو فيه مرشح واحد واضح، والباقي بنعلّمه للمستخدم في شاشة المراجعة. */
+  function fixOcr(text) {
+    var t = String(text || "");
+    var words = t.match(/[A-Za-z][A-Za-z']*/g) || [];
+    var freq = {};
+    words.forEach(function (w) { var k = w.toLowerCase(); freq[k] = (freq[k] || 0) + 1; });
+    var vocab = {};
+    Object.keys(freq).forEach(function (k) { if (freq[k] >= 2 && k.length >= 3) vocab[k] = freq[k]; });
+    try { var g = localGloss(); Object.keys(g).forEach(function (k) { if (k.length >= 3) vocab[k] = Math.max(vocab[k] || 0, 3); }); } catch (e) {}
+    var vlist = Object.keys(vocab);
+    function dist1(a, b) {
+      if (Math.abs(a.length - b.length) > 1) return false;
+      var i = 0, j = 0, diff = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++diff > 1) return false;
+        if (a.length > b.length) i++;
+        else if (a.length < b.length) j++;
+        else { i++; j++; }
+      }
+      if (i < a.length || j < b.length) diff++;
+      return diff <= 1;
+    }
+    var fixes = [], unsure = [];
+    var map = {};
+    Object.keys(freq).forEach(function (w) {
+      if (freq[w] > 1 || vocab[w] || w.length < 3) return;
+      var cands = vlist.filter(function (v) { return v !== w && vocab[v] >= 3 && dist1(w, v); });
+      if (cands.length === 1) { map[w] = cands[0]; fixes.push([w, cands[0]]); }
+      else if (cands.length > 1) unsure.push(w);
+    });
+    var out = t.replace(/[A-Za-z][A-Za-z']*/g, function (w) {
+      var k = w.toLowerCase();
+      if (!map[k]) return w;
+      var r = map[k];
+      return (w[0] === w[0].toUpperCase()) ? (r[0].toUpperCase() + r.slice(1)) : r;
+    });
+    return { text: out, fixes: fixes.slice(0, 40), unsure: unsure.slice(0, 40), n: fixes.length };
+  }
+
   function runOcr() {
     if (S.busy) return;
     S.busy = true;
@@ -336,7 +418,9 @@
           return (function loop() {
             if (i > n) {
               return worker.terminate().then(function () {
-                S.text = out.join("\n\n");
+                var fixed = fixOcr(out.join("\n\n"));
+                S.text = fixed.text;
+                S.ocrFix = fixed;
                 S.chars = S.text.length;
                 S.conf = confs.length ? Math.round(confs.reduce(function (a, b) { return a + b; }, 0) / confs.length) : null;
                 S.ocrMs = Math.round(performance.now() - t0);
@@ -383,6 +467,9 @@
       (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
       '</div>' +
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
+      (S.ocr && S.ocrFix && S.ocrFix.n ? '<p class="stat" style="color:#9BE3A8">صحّحنا <b>' + S.ocrFix.n + '</b> كلمة OCR مش متأكدين منها: ' +
+        S.ocrFix.fixes.slice(0, 8).map(function (f) { return '<bdi dir="ltr">' + esc(f[0]) + '→' + esc(f[1]) + '</bdi>'; }).join(" · ") + '</p>' : '') +
+      (S.ocr && S.ocrFix && S.ocrFix.unsure && S.ocrFix.unsure.length ? '<p class="stat" style="color:#FFC48A">كلمات مش متأكدين منها (راجعها): <bdi dir="ltr">' + esc(S.ocrFix.unsure.slice(0, 12).join(" · ")) + '</bdi></p>' : '') +
       (function () {
         try {
           var st = vocabStats(S.text);
@@ -776,9 +863,32 @@
         var t = ch.sentences.map(function (s) { return s.en; }).join(" ");
         return translateTextRetry(t).then(function (ar) {
           ar = cleanAr(ar);
+          /* التطابق بالـindex لازم يكون بالظبط. لو عدد الجمل في الترجمة مش
+             مساوي لعدد الجمل عندنا، منوزعش غلط (ده اللي كان بيزحلق الترجمة
+             جملتين لجوه) — بنترجم الجملة جملة. */
           if (ar) {
-            var bits = ar.split(/(?<=[.!؟])\s+/);
-            ch.sentences.forEach(function (s, k) { if (bits[k] && cleanAr(bits[k])) s.ar = cleanAr(bits[k]); });
+            var bits = ar.split(/(?<=[.!؟])\s+/).map(cleanAr).filter(Boolean);
+            if (bits.length === ch.sentences.length) {
+              ch.sentences.forEach(function (s, k) { if (bits[k]) s.ar = bits[k]; });
+            } else {
+              return (function seq() {
+                var idx = 0;
+                function step() {
+                  if (idx >= ch.sentences.length) {
+                    ch.sentences.forEach(function (s) { if (s.ar) doneSents++; });
+                    tick("ترجمة " + doneSents + " من " + totalSents + " جملة");
+                    return sleep(150);
+                  }
+                  var sn = ch.sentences[idx++];
+                  return translateTextRetry(sn.en).then(function (one) {
+                    one = cleanAr(one);
+                    if (one) sn.ar = one;
+                    return sleep(120).then(step);
+                  }, function () { return sleep(120).then(step); });
+                }
+                return step();
+              })();
+            }
           }
           ch.sentences.forEach(function (s) { if (s.ar) doneSents++; });
           tick("ترجمة " + doneSents + " من " + totalSents + " جملة");

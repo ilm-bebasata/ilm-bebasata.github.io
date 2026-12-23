@@ -732,7 +732,10 @@ function renderChapter(){
         html+=tk.t;
       }
     });
-    html+='<span class="ar">'+sen.ar+'</span></span>';
+    /* الترجمة الغايبة تختفي بدل ما تطبع «undefined» (كان بيظهر في الكتب المستوردة) */
+    var arT=(sen.ar && String(sen.ar).trim() && String(sen.ar).trim()!=="undefined" && String(sen.ar).trim()!=="null") ? String(sen.ar).trim() : "";
+    if(arT) html+='<span class="ar">'+arT+'</span>';
+    html+='</span>';
     si++;
   });
   var box=document.getElementById("rText");
