@@ -1578,7 +1578,7 @@
       mo.observe(box, { childList: true });
     } catch (e) {}
   }
-  setInterval(function () { try { watchReader(); decorateReader(); } catch (e) {} }, 1500);
+  setInterval(function () { try { watchReader(); decorateReader(); refreshBanner(); } catch (e) {} }, 1500);
   window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
 
   window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
