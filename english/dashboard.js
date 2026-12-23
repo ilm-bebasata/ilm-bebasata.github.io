@@ -305,7 +305,7 @@ var DASHBOARD = (function () {
   /* ---------------- الشارات (10) ---------------- */
   var BADGES = [
     { id: 'first_story', title: 'أول قصة', desc: 'خلصت أول قصة كاملة', test: function (x) { return x.stories >= 1; } },
-    { id: 'streak_3', title: '٣ أيام', desc: 'ستريك ٣ أيام ورا بعض', test: function (x) { return x.streak >= 3; } },
+    { id: 'streak_3', title: '٣ أيام', desc: 'ستريك ٣ أيام', test: function (x) { return x.streak >= 3; } },
     { id: 'streak_7', title: '٧ أيام', desc: 'ستريك ٧ أيام', test: function (x) { return x.streak >= 7; } },
     { id: 'words_50', title: '٥٠ كلمة', desc: '٥٠ كلمة في مكتبتك', test: function (x) { return x.words >= 50; } },
     { id: 'words_100', title: '١٠٠ كلمة', desc: '١٠٠ كلمة في مكتبتك', test: function (x) { return x.words >= 100; } },
@@ -794,7 +794,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-chip"><b>' + s.ch + '</b><span>فصل النهاردة</span></div>' +
         '<div class="hkd-chip"><b>' + s.w + '</b><span>كلمة جديدة</span></div>' +
         '<div class="hkd-chip"><b>' + s.q + '</b><span>كويز</span></div>' +
-        '<div class="hkd-chip"><b>' + n + '</b><span>ستريك يوم</span></div>' +
+        '<div class="hkd-chip"><b>' + n + '</b><span>ستريك</span></div>' +
       '</div>' +
     '</div>';
     /* 7 أيام */
@@ -862,7 +862,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-chip"><b>' + w.met + '/' + w.elapsed + '</b><span>أيام حققت الهدف</span></div>' +
         '<div class="hkd-chip"><b>' + chs + '</b><span>فصل الأسبوع</span></div>' +
         '<div class="hkd-chip"><b>' + wds + '</b><span>كلمة الأسبوع</span></div>' +
-        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>ستريك حالي</span></div>' +
+        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>ستريك</span></div>' +
       '</div></div>' +
       '<div class="hkd-sec"><h3>يوم بيوم <span>من السبت</span></h3>' + rows + '</div>';
     UI.tab.innerHTML = h;
@@ -897,7 +897,7 @@ var DASHBOARD = (function () {
     '</div>' +
     '<div class="hkd-sec"><h3>الستريك</h3>' +
       '<div class="hkd-chips">' +
-        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>أيام ورا بعض</span></div>' +
+        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>ستريك</span></div>' +
         '<div class="hkd-chip"><b>' + (ST.restored || 0) + '</b><span>مرات الاسترجاع</span></div>' +
       '</div>' +
       '<div class="hkd-note">الستريك بيحميه يوم الراحة اللي بتحجزه، أو استرجاع مرة واحدة مجانًا لو فات يوم واحد خلال ٤٨ ساعة.</div>' +

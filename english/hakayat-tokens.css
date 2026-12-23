@@ -223,6 +223,8 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 .iconbtn{border-radius:var(--ds-r-sm)!important;font-size:var(--ds-fs-md);color:var(--ds-ink)!important;background:var(--ds-raised)!important}
 .iconbtn.light{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important}
 .chip,.chip2,.lvchip,.choice{border-radius:var(--ds-r-pill)!important;font-size:var(--ds-fs-sm)!important;color:var(--ds-ink-2)!important}
+/* .chip2 = توكنات التمارين (بتتداس) → 16px · .chip بادج معلوماتي → 14px */
+.chip2{font-size:16px!important}
 .chip.on,.chip2.on,.lvchip.on,.choice.on,.lvchip.on b{
   background:var(--ds-accent-16)!important;border-color:var(--ds-accent-32)!important;color:var(--ds-accent)!important;
 }
@@ -315,10 +317,10 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 }
 .text .w.speaking{background:var(--ds-warm-08)!important;color:var(--ds-warm)!important;box-shadow:0 0 0 2px var(--ds-warm-32)!important}
 .controls{background:var(--ds-surface)!important;border-top:1px solid var(--ds-border)!important}
-.controls button,.ctl button{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-xs)!important}
+.controls button,.ctl button{color:var(--ds-ink-2)!important;font-size:16px!important}
 .ctl button.on,#rAmb.on{background:var(--ds-accent-16)!important;border-color:var(--ds-accent-32)!important;color:var(--ds-accent)!important}
 #listenFirst{background:var(--ds-raised)!important;color:var(--ds-ink)!important}
-.chapnav button{font-size:var(--ds-fs-sm)!important;padding:var(--ds-s3)}
+.chapnav button{font-size:16px!important;padding:var(--ds-s3)}
 .audwrap{background:var(--ds-surface)!important;border:1px solid var(--ds-border)!important}
 .audttl{color:var(--ds-ink);font-size:var(--ds-fs-sm)}
 .audsync,.audcred{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-xs)}
@@ -640,12 +642,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 #gcFabLv{font-size:var(--ds-fs-xs)!important}
 #shWord{font-size:var(--ds-fs-2xl)!important}
 #shMean{font-size:var(--ds-fs-lg)!important}
-#shAdd{font-size:var(--ds-fs-sm)!important;min-height:44px;border-radius:var(--ds-r-sm)!important}
+#shAdd{font-size:16px!important;min-height:44px;border-radius:var(--ds-r-sm)!important}
 #hkpX{font-size:var(--ds-fs-lg)!important;min-width:44px;min-height:44px;border-radius:var(--ds-r-sm)!important;background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important}
 .hkd-cmain b,.hkd-card b{font-size:var(--ds-fs-md)!important}
 .hkd-ring b{font-size:var(--ds-fs-lg)!important}
 .hkd-big{font-size:var(--ds-fs-3xl)!important}
-.hkd-body button,.hkd-sheet button{font-size:var(--ds-fs-sm)!important}
+.hkd-body button,.hkd-sheet button{font-size:16px!important}
 .hkd-body button{min-height:40px;border-radius:var(--ds-r-sm)!important;background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important}
 .hkd-body button.on{background:var(--ds-accent-16)!important;border-color:var(--ds-accent-32)!important;color:var(--ds-accent)!important}
 .hkd-body .nm,.hkd-body .pr{font-size:var(--ds-fs-xs)!important;color:var(--ds-ink-2)!important}

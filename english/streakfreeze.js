@@ -334,7 +334,7 @@
     refs.num = el('span', 'hksf-num', '0');
     refs.num.setAttribute('dir', 'ltr');
     top.appendChild(refs.num);
-    refs.unit = el('span', 'hksf-unit', 'يوم متواصل');
+    refs.unit = el('span', 'hksf-unit', 'ستريك');
     top.appendChild(refs.unit);
     card.appendChild(top);
 
@@ -421,7 +421,7 @@
     var r = remState();
 
     refs.num.textContent = String(s.n);
-    refs.unit.textContent = s.n === 0 ? 'لسه ما بدأتش' : 'يوم متواصل';
+    refs.unit.textContent = s.n === 0 ? 'لسه ما بدأتش' : 'ستريك';
 
     if (d.usedDay) {
       refs.dayoff.className = 'hksf-line is-on';

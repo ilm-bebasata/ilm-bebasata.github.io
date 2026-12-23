@@ -134,7 +134,7 @@
     fixed("#pMeta", "لسه مفيش مستوى متحفظ", "No level saved yet");
 
     /* كارت الستريك */
-    fixed(".hksf-unit", "يوم متواصل", "day streak");
+    fixed(".hksf-unit", "ستريك", "day streak");
     pattern(".hksf-rem-t", /^·\s*تذكير\s*(\d{1,2}:\d{2})?$/, function (m) { return "· reminder " + (m[1] || ""); });
     fixed(".hksf-rem-lab", "تذكير يومي", "Daily reminder");
     fixed(".hksf-note", "اختار وقت، ولمّا تشغّل التذكير هنطلب إذن التنبيهات.",

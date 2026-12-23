@@ -194,24 +194,38 @@
     document.body.appendChild(bg);
     document.body.appendChild(sheet);
     document.body.appendChild(fab);
-    /* نسخة ثابتة جوه المسار: المسار طويل والزرار العايم كان بيقعد فوق آخر كارت */
+    /* نسخ ثابتة جوه الصفحة (مش عايمة): المسار والمكتبة. الزرار العايم بيقعد فوق الكروت على الشاشة الضيقة */
     (function mountPathButton(){
+      function mk(id, txtAr, txtEn){
+        var b=document.createElement('button');
+        b.type='button'; b.id=id; b.className='hkp-pathbtn';
+        var EN=false; try{ EN = document.body.classList.contains('hk-en') || String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en'; }catch(e){}
+        b.innerHTML='<span class="hkp-ic">✎</span><span>'+(EN?txtEn:txtAr)+'</span>';
+        b.addEventListener('click', open);
+        return b;
+      }
       function put(){
         try{
+          var EN=false; try{ EN = document.body.classList.contains('hk-en'); }catch(e){}
           var wrap=document.querySelector('#s-path .pathwrap');
-          if(!wrap || document.getElementById('hkpPathBtn')) return;
-          var b=document.createElement('button');
-          b.type='button'; b.id='hkpPathBtn'; b.className='hkp-pathbtn';
-          var EN=false; try{ EN = document.body.classList.contains('hk-en') || String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en'; }catch(e){}
-          b.innerHTML='<span class="hkp-ic">✎</span><span>'+(EN?'Practice: word test and review':'تدريب: اختبار كلمات ومراجعة')+'</span>';
-          b.addEventListener('click', open);
-          var mascot=wrap.querySelector('.mascotrow');
-          if(mascot) wrap.insertBefore(b, mascot); else wrap.appendChild(b);
+          if(wrap && !document.getElementById('hkpPathBtn')){
+            var b=mk('hkpPathBtn','تدريب: اختبار كلمات ومراجعة','Practice: word test and review');
+            var mascot=wrap.querySelector('.mascotrow');
+            if(mascot) wrap.insertBefore(b, mascot); else wrap.appendChild(b);
+          }
+          var lib=document.querySelector('#s-lib .wrap#libList');
+          if(lib && !document.getElementById('hkpLibBtn')){
+            var b2=mk('hkpLibBtn','تدريب: اختبار كلمات ومراجعة','Practice: word test and review');
+            b2.style.margin='4px 0 14px';
+            lib.parentNode.insertBefore(b2, lib);
+          }
         }catch(e){}
       }
       put();
       setTimeout(put, 1200);
       setTimeout(put, 3000);
+      /* المكتبة بتترسم بعد كده كمان (فلترة/تحديث) */
+      document.addEventListener('click', function(){ setTimeout(put, 400); }, true);
     })();
 
     sheet.querySelector("#hkpX").addEventListener("click", close);

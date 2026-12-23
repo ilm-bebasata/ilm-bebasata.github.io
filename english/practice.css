@@ -21,6 +21,9 @@
 .hkp-pathbtn:active{transform:translateY(1px)}
 /* على المسار مفيش زرار عايم — النسخة الثابتة فوق شريط التابات */
 body:has(#s-path.on) .hkp-fab{display:none!important}
+/* المكتبة كمان: الزرار العايم بيقعد فوق الكروت على الشاشة الضيقة */
+body:has(#s-lib.on) .hkp-fab{display:none!important}
+#s-lib .hkp-pathbtn{margin:4px 0 14px;border-radius:16px}
 .hkp-fab{
   position:fixed; z-index:60;
   inset-inline-end:12px; bottom:76px;
