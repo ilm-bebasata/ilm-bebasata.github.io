@@ -15,11 +15,12 @@ function posAr(word,key){
   }
   return map[p]||"";
 }
-function paintPos(word,key){
+var POSCACHE={};
+var POSMAP={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"حال",pronoun:"ضمير",preposition:"حرف جر",conjunction:"حرف عطف"};
+function showPos(txt){
   var host=document.getElementById("shWord");
   if(!host) return;
   var el=document.getElementById("shPos");
-  var txt=posAr(word,key);
   if(!txt){ if(el) el.style.display="none"; return; }
   if(!el){
     el=document.createElement("div");
@@ -29,6 +30,29 @@ function paintPos(word,key){
   }
   el.style.display="inline-block";
   el.textContent=txt;
+}
+/* قاموس مجاني بدون مفتاح — بيسد النوع لما الاستنتاج من اللاحقة يفشل */
+function fetchPos(word){
+  var w=String(word||"").toLowerCase().trim();
+  if(!w || POSCACHE[w]!==undefined) return;
+  POSCACHE[w]=null;
+  try{
+    fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w))
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var m=(j&&j[0]&&j[0].meanings)||[];
+        var ar=POSMAP[String(m.length?m[0].partOfSpeech:"").toLowerCase()]||"";
+        POSCACHE[w]=ar;
+        var host=document.getElementById("shWord");
+        if(ar && host && String(host.textContent||"").trim().toLowerCase()===w) showPos(ar);
+      })
+      .catch(function(){});
+  }catch(e){}
+}
+function paintPos(word,key){
+  var txt=posAr(word,key);
+  showPos(txt);
+  if(!txt) fetchPos(word);
 }
 function openSheet(word,si,sentence){
   SH.word=word; SH.key=norm(word);
