@@ -4296,7 +4296,278 @@ var STORIES_B2 = [
    ]
   }
  }
-];
+,
+{
+ "id": "b2-the-receipt",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Receipt",
+ "titleAr": "الإيصال",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الخطأ",
+   "sentences": [
+    {
+     "en": "Omar had worked in the accounts office for four years, and he knew every line of every invoice by heart.",
+     "ar": "كان عمر يعمل في مكتب الحسابات منذ أربع سنوات، وكان يحفظ كل بند في كل فاتورة عن ظهر قلب."
+    },
+    {
+     "en": "On a quiet Tuesday he noticed that one supplier had been paid twice for the same delivery.",
+     "ar": "في ثلاثاء هادئ لاحظ أن أحد المورّدين قُبض له مرتين عن التسليمة نفسها."
+    },
+    {
+     "en": "The second payment was small enough to pass unnoticed, but it was not small for the man who supplied the cement.",
+     "ar": "كانت الدفعة الثانية صغيرة بما يكفي لتمرّ دون أن يلاحظها أحد، لكنها لم تكن صغيرة عند الرجل الذي ورّد الأسمنت."
+    },
+    {
+     "en": "Omar printed the page, folded it twice, and put it in his pocket.",
+     "ar": "طبع عمر الصفحة، وطواها مرتين، ووضعها في جيبه."
+    },
+    {
+     "en": "He told himself that the mistake was not his, and that somebody else would find it.",
+     "ar": "قال لنفسه إن الخطأ ليس خطأه، وإن غيره سيكتشفه."
+    },
+    {
+     "en": "But the folded page stayed in his pocket all afternoon, and he could feel it there.",
+     "ar": "لكن الصفحة المطوية بقيت في جيبه طوال العصر، وكان يشعر بها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · السؤال",
+   "sentences": [
+    {
+     "en": "The next morning he went to Fathy, the supplier, whose office was a small room above a workshop.",
+     "ar": "في الصباح التالي ذهب إلى فتحي المورّد، وكان مكتبه غرفة صغيرة فوق ورشة."
+    },
+    {
+     "en": "Fathy listened without interrupting, and when Omar finished, he did not look pleased; he looked tired.",
+     "ar": "سمع فتحي دون أن يقاطعه، وحين انتهى عمر لم يبدُ مسروراً؛ بدا متعباً."
+    },
+    {
+     "en": "\"I knew the numbers did not match,\" he said, \"but I thought I had made the mistake.\"",
+     "ar": "قال: «كنت أعلم أن الأرقام لا تتطابق، لكنني ظننت أن الخطأ منّي»."
+    },
+    {
+     "en": "He opened a drawer and showed Omar a letter from the company asking for the money back.",
+     "ar": "فتح درجاً وأرى عمر خطاباً من الشركة يطالب باسترداد المال."
+    },
+    {
+     "en": "Omar read the letter twice, and then he understood why Fathy's hands were shaking.",
+     "ar": "قرأ عمر الخطاب مرتين، ثم فهم لماذا كانت يدا فتحي ترتجفان."
+    },
+    {
+     "en": "\"If I pay this,\" Fathy said quietly, \"my workers do not get paid this month.\"",
+     "ar": "قال فتحي بهدوء: «إن دفعت هذا، لن يقبض عمّالي رواتبهم هذا الشهر»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الثمن",
+   "sentences": [
+    {
+     "en": "Back at the office, Omar asked for a meeting with Nabil, the manager, and took the printed page with him.",
+     "ar": "عاد عمر إلى المكتب وطلب موعداً مع نبيل المدير، وأخذ الصفحة المطبوعة معه."
+    },
+    {
+     "en": "Nabil listened politely, then said that the matter was old and that opening it would make the office look careless.",
+     "ar": "سمع نبيل بأدب، ثم قال إن الأمر قديم وإن فتحه سيجعل المكتب يبدو مهملاً."
+    },
+    {
+     "en": "\"The promotion list goes out on Sunday,\" he added, without looking up.",
+     "ar": "وأضاف دون أن يرفع عينيه: «قائمة الترقيات تصدر يوم الأحد»."
+    },
+    {
+     "en": "Omar understood the sentence exactly as it was meant.",
+     "ar": "فهم عمر الجملة كما قُصدت تماماً."
+    },
+    {
+     "en": "That evening he sat in his car outside the office and did not start the engine for a long time.",
+     "ar": "في ذلك المساء جلس في سيارته أمام المكتب ولم يُشغّل المحرك وقتاً طويلاً."
+    },
+    {
+     "en": "Then he wrote one short email to the director, attached the page, and pressed send before he could change his mind.",
+     "ar": "ثم كتب بريداً إلكترونياً قصيراً إلى المدير، وأرفق الصفحة، وضغط «إرسال» قبل أن يغيّر رأيه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الاسم",
+   "sentences": [
+    {
+     "en": "The director replied within an hour, asking for the full file.",
+     "ar": "ردّ المدير خلال ساعة يطلب الملف كاملاً."
+    },
+    {
+     "en": "By Thursday the error was corrected, the debt was cancelled, and Fathy's workers were paid on time.",
+     "ar": "بحلول الخميس صُحّح الخطأ، وأُلغي الدين، وقبض عمّال فتحي رواتبهم في موعدها."
+    },
+    {
+     "en": "Nabil did not speak to Omar for two weeks, and the promotion went to another man.",
+     "ar": "لم يكلّم نبيل عمر لأسبوعين، وذهبت الترقية إلى رجل آخر."
+    },
+    {
+     "en": "On the first of the next month, Fathy came to the office with a small box of sweets and put it on Omar's desk.",
+     "ar": "في أول الشهر التالي جاء فتحي إلى المكتب بعلبة حلوى صغيرة ووضعها على مكتب عمر."
+    },
+    {
+     "en": "\"I cannot pay you back for this,\" he said, \"but I will not forget it.\"",
+     "ar": "قال: «لا أستطيع أن أكافئك على هذا، لكنني لن أنساه»."
+    },
+    {
+     "en": "Omar kept the empty box in his drawer for years, after the sweets were long gone.",
+     "ar": "احتفظ عمر بالعلبة الفارغة في درجه سنوات، بعد أن اختفت الحلوى بزمن طويل."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "omar": "عمر (اسم)",
+  "fathy": "فتحي (اسم)",
+  "nabil": "نبيل (اسم)",
+  "accounts": "حسابات",
+  "office": "مكتب",
+  "invoice": "فاتورة",
+  "supplier": "مورّد",
+  "delivery": "تسليمة",
+  "cement": "أسمنت",
+  "payment": "دفعة",
+  "unnoticed": "دون أن يُلاحظ",
+  "folded": "طواها",
+  "pocket": "جيب",
+  "mistake": "خطأ",
+  "afternoon": "بعد الظهر",
+  "workshop": "ورشة",
+  "interrupting": "مقاطعة",
+  "pleased": "مسرور",
+  "tired": "متعب",
+  "match": "تتطابق",
+  "drawer": "درج",
+  "letter": "خطاب",
+  "debt": "دين",
+  "shaking": "ترتجف",
+  "workers": "عمّال",
+  "manager": "مدير",
+  "politely": "بأدب",
+  "careless": "مهمل",
+  "promotion": "ترقية",
+  "sentence": "جملة",
+  "engine": "محرك",
+  "director": "المدير العام",
+  "attached": "أرفق",
+  "replied": "ردّ",
+  "corrected": "صُحّح",
+  "cancelled": "أُلغي",
+  "sweets": "حلوى",
+  "forget": "ينسى",
+  "empty": "فارغة",
+  "evidence": "دليل",
+  "courage": "شجاعة",
+  "salary": "راتب",
+  "contract": "عقد",
+  "honest": "صادق",
+  "quietly": "بهدوء",
+  "pressed": "ضغط",
+  "weeks": "أسابيع",
+  "month": "شهر",
+  "years": "سنوات",
+  "money": "مال",
+  "page": "صفحة",
+  "printed": "طبع",
+  "nervous": "متوتر"
+ },
+ "key": [
+  {
+   "w": "invoice",
+   "ar": "فاتورة"
+  },
+  {
+   "w": "supplier",
+   "ar": "مورّد"
+  },
+  {
+   "w": "payment",
+   "ar": "دفعة"
+  },
+  {
+   "w": "unnoticed",
+   "ar": "دون أن يُلاحظ"
+  },
+  {
+   "w": "debt",
+   "ar": "دين"
+  },
+  {
+   "w": "promotion",
+   "ar": "ترقية"
+  },
+  {
+   "w": "careless",
+   "ar": "مهمل"
+  },
+  {
+   "w": "attached",
+   "ar": "أرفق"
+  },
+  {
+   "w": "evidence",
+   "ar": "دليل"
+  },
+  {
+   "w": "honest",
+   "ar": "صادق"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "المبني للمجهول في الماضي (was/were + التصريف الثالث)",
+    "b": "نستخدمه حين يكون الحدث أهم من الفاعل: the error was corrected / the debt was cancelled / the workers were paid. الفاعل قد لا يُذكر أصلاً، لأن السياق يوضح من فعله."
+   },
+   {
+    "t": "الماضي التام المستمر (had been + ing)",
+    "b": "يصف حدثاً استمر حتى لحظة في الماضي: one supplier had been paid twice / he had been working there for four years. يربط مدة سابقة بلحظة الحكاية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The second payment was small enough to pass unnoticed."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Nabil warn Omar about the promotion list?",
+    "options": [
+     "Because he wanted Omar to stay silent",
+     "Because the list was late",
+     "Because Omar asked for a promotion"
+    ],
+    "answer": "Because he wanted Omar to stay silent"
+   },
+   {
+    "type": "choice",
+    "q": "What did Fathy bring to the office?",
+    "options": [
+     "A letter from the company",
+     "A small box of sweets",
+     "A new contract"
+    ],
+    "answer": "A small box of sweets"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Omar send the email even though he knew the cost?",
+    "answer": "Because the supplier's workers would not be paid, and the mistake was not theirs."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 10
+}];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
 if(typeof LEVELS!=='undefined'){
