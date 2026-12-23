@@ -87,6 +87,9 @@
         if (meta && meta.parentNode) meta.parentNode.insertBefore(line, meta.nextSibling);
         else card.appendChild(line);
       }
+      /* الرقم اللي فوق (· N قصة) بيتحسب وقت الرسم وممكن يبقى قديم؛ نحدّثه من نفس المصفوفة */
+      var nEl = card.querySelector(".lvl-n");
+      if (nEl) nEl.textContent = "· " + s.stories + " قصة";
       line.textContent = "خلصت " + s.read + " من " + s.stories + " قصة · " + s.known + " من " + s.words + " كلمة";
       if (s.storyDone && s.wordDone && !card.querySelector(".hk-goal-done")) {
         var d = document.createElement("div");
