@@ -779,15 +779,44 @@
 
   /* جملة واحدة = نهاية بعلامة ترقيم. السطر المكسور في نص الجملة يتلزق،
      والسطر اللي خلص بعلامة ترقيم يبقى جملة جديدة (مش بيتدمج مع اللي بعده). */
+  /* كلمات لا تنتهي بها جملة إنجليزي: لو السطر خلص بواحدة فيهم يبقى السطر مقطوع */
+  var NO_END = {};
+  ("a an the of to in on at by for with from and or but if so as that this these those his her their our my your its " +
+   "is are was were be been being am do does did have has had will would can could should may might must not no very " +
+   "he she it they we you i him them us me there here what which who when where why how").split(/\s+/).forEach(function (w) { if (w) { NO_END[w] = 1; } });
+
+  function endsOpen(buf) {
+    var m = String(buf || "").trim().match(/([A-Za-z']+)$/);
+    if (!m) { return false; }
+    return !!NO_END[m[1].toLowerCase()];
+  }
+  function cutMidWord(buf, next) {
+    /* السطر اللي قبله بينتهي بحرف واللي بعده بيبدأ بحرف صغير = كلمة مقطوعة */
+    return /[A-Za-z]$/.test(buf) && /^[a-z]/.test(next) && !/[.!?:;,]$/.test(buf);
+  }
   function sentencesOf(t) {
-    var lines = String(t || "").split(/\n/);
-    var logical = [], buf = "", i, l;
+    var raw = String(t || "").split(/\n/);
+    var lines = [], i, l;
+    for (i = 0; i < raw.length; i++) {
+      l = raw[i].replace(/\s+/g, " ").trim();
+      if (!l) { lines.push(""); continue; }
+      if (isJunkLine(l)) { lines.push(""); continue; }
+      lines.push(l);
+    }
+    var logical = [], buf = "", bufLen = 0;
     for (i = 0; i < lines.length; i++) {
-      l = lines[i].replace(/\s+/g, " ").trim();
-      if (isJunkLine(l)) { if (buf) { logical.push(buf); buf = ""; } continue; }
-      if (!buf) { buf = l; continue; }
-      if (/[.!?:;]["'\u201d\u2019)]?$/.test(buf)) { logical.push(buf); buf = l; }
-      else { buf = buf + " " + l; }         /* سطر مكسور في نص الجملة */
+      l = lines[i];
+      if (!l) { if (buf) { logical.push(buf); buf = ""; bufLen = 0; } continue; }
+      if (!buf) { buf = l; bufLen = l.length; continue; }
+      /* (٢) كلمة مقطوعة في نصها → تتلزق بدون مسافة */
+      if (cutMidWord(buf, l)) { buf = buf + l; bufLen = Math.max(bufLen, l.length); continue; }
+      var closed = /[.!?:;]["'\u201d\u2019)]?$/.test(buf);
+      var startsCap = /^["\u201c'(]?[A-Z]/.test(l);
+      if (closed) { logical.push(buf); buf = l; bufLen = l.length; continue; }
+      /* (١) السطر الجديد بيبدأ بحرف كبير واللي فات مفيهوش ترقيم = جملة جديدة.
+         لو الجملة اللي فاتت مقطوعة (مفيش ترقيم) هتتشال في الفلتر (٣) بدل ما تتلزق غلط. */
+      if (startsCap) { logical.push(buf); buf = l; bufLen = l.length; continue; }
+      buf = buf + " " + l; bufLen = bufLen + 1 + l.length;   /* سطر مكسور في نص الجملة */
     }
     if (buf) { logical.push(buf); }
 
@@ -799,6 +828,10 @@
         if (p.length < 12) { return; }
         var w = (p.match(/[A-Za-z']+/g) || []).length;
         if (w < 3) { return; }
+        /* (٣) ارفض أي جملة مش مكتملة: تبدأ بحرف كبير وتنتهي بعلامة ترقيم */
+        if (!/^["\u201c'(]?[A-Z]/.test(p)) { return; }
+        if (!/[.!?"'\u201d\u2019)]$/.test(p)) { return; }
+        if (/[A-Za-z]$/.test(p) && !/[.!?]/.test(p.slice(-1))) { return; }
         out.push(p.length > 320 ? p.slice(0, 320) : p);
       });
     });
