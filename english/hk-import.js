@@ -1318,16 +1318,19 @@
   /* لافتة صريحة لما الترجمة تبقى ناقصة — الصمت أسوأ من النقص */
   function showPartialBanner(storyId, missing, doneN, totalN) {
     var old = document.getElementById("hkimpPartial");
+    var sig = storyId + ":" + doneN + "/" + totalN;
+    if (old && old.getAttribute("data-sig") === sig) return;   /* مفيش تغيير: متعملش رندر تاني */
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var d = document.createElement("div");
     d.id = "hkimpPartial";
+    d.setAttribute("data-sig", sig);
     d.setAttribute("dir", "rtl");
     d.style.cssText = "position:fixed;left:12px;right:12px;bottom:96px;z-index:9000;background:#2B1D12;border:1px solid #7A4A1E;color:#FFD9A8;border-radius:14px;padding:10px 12px;font:700 13px/1.6 inherit;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.35)";
     d.innerHTML = '<span>الترجمة ناقصة: <b>' + doneN + "</b> من <b>" + totalN + "</b> جملة</span>" +
-      '<button type="button" id="hkimpPartialGo" style="flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:#FF9600;color:#20140A;font:800 13px/1 inherit;cursor:pointer">كمّل الترجمة</button>';
+      '<button type="button" id="hkimpPartialGo" style="flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:#FF9600;color:#20140A;font:800 13px/1 inherit;cursor:pointer">كمّل ترجمة الباقي</button>';
     document.body.appendChild(d);
     var go = document.getElementById("hkimpPartialGo");
-    if (go) go.onclick = function () { bgTranslate(storyId, missing); say("بنجهز الترجمة…"); };
+    if (go) go.onclick = function () { translateAllMissing(storyId); say("بنجهز الترجمة…"); };
   }
   function killPartialBanner() {
     var d = document.getElementById("hkimpPartial");
@@ -1428,6 +1431,155 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+
+
+  /* ---------------- ترجمة على الطلب — خطة احتياطية ----------------
+     1) زرار «ترجم» على أي جملة مستوردة لسه من غير ترجمة.
+     2) زرار «كمّل ترجمة الباقي» في اللافتة، بيشتغل جملة جملة.
+     الحاجة دي بتشتغل لو الترجمة الخلفية وقفت أو النت قطع. */
+  function storyById(id) {
+    var all = loadImported();
+    for (var i = 0; i < all.length; i++) { if (all[i] && all[i].id === id) return all[i]; }
+    return null;
+  }
+  function missingCount(st) {
+    var miss = [], total = 0;
+    (st && st.chapters ? st.chapters : []).forEach(function (ch, ci) {
+      (ch.sentences || []).forEach(function (s, si) { total++; if (!s.ar) miss.push([ci, si]); });
+    });
+    return { miss: miss, total: total };
+  }
+  function currentImported() {
+    try { var st = window.R && window.R.story; return (st && st.imported && st.chapters) ? st : null; } catch (e) { return null; }
+  }
+  function setArEverywhere(storyId, ci, si, ar) {
+    var all = loadImported();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i] && all[i].id === storyId) {
+        try {
+          var sn = all[i].chapters[ci].sentences[si];
+          if (sn) sn.ar = ar;
+          all[i].partial = missingCount(all[i]).miss.length > 0;
+        } catch (e) {}
+        saveImported(all);
+        break;
+      }
+    }
+    try {
+      if (window.R && window.R.story && window.R.story.id === storyId) {
+        var s2 = window.R.story.chapters[ci].sentences[si];
+        if (s2) s2.ar = ar;
+      }
+    } catch (e) {}
+  }
+  function translateOne(storyId, ci, si, btn) {
+    var st = storyById(storyId); if (!st) return;
+    var ch = st.chapters[ci]; if (!ch) return;
+    var sen = ch.sentences[si]; if (!sen) return;
+    if (btn) { btn.disabled = true; btn.textContent = "بنجهز…"; }
+    translateTextRetry(sen.en).then(function (ar) {
+      ar = cleanAr(ar);
+      if (!ar) throw new Error("empty");
+      setArEverywhere(storyId, ci, si, ar);
+      var box = document.getElementById("rText");
+      var span = box ? box.querySelector('.sent[data-s="' + si + '"]') : null;
+      if (span) {
+        var old = span.querySelector(".ar");
+        if (old) old.parentNode.removeChild(old);
+        var a = document.createElement("span");
+        a.className = "ar";
+        a.textContent = ar;
+        a.style.display = "block";   /* تظهر فوراً حتى لو «الترجمة» مقفولة */
+        span.appendChild(a);
+      }
+      if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+      refreshBanner();
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "ترجم"; }
+      say("الترجمة مش راجعة دلوقتي — جرّب تاني");
+    });
+  }
+  var bulkRunning = {};
+  function translateAllMissing(storyId) {
+    if (bulkRunning[storyId]) return;
+    bulkRunning[storyId] = true;
+    var st = storyById(storyId);
+    if (!st) { bulkRunning[storyId] = false; return; }
+    var q = missingCount(st).miss, i = 0;
+    function step() {
+      if (i >= q.length) {
+        bulkRunning[storyId] = false;
+        refreshBanner();
+        say("الترجمة كملت");
+        return;
+      }
+      var pair = q[i++];
+      var cur = storyById(storyId);
+      if (!cur || !cur.chapters[pair[0]]) { setTimeout(step, 150); return; }
+      var sen = cur.chapters[pair[0]].sentences[pair[1]];
+      if (!sen || sen.ar) { setTimeout(step, 80); return; }
+      translateTextRetry(sen.en).then(function (ar) {
+        ar = cleanAr(ar);
+        if (ar) setArEverywhere(storyId, pair[0], pair[1], ar);
+        refreshBanner();
+        setTimeout(step, 350);
+      }, function () { setTimeout(step, 350); });
+    }
+    setTimeout(step, 150);
+  }
+  function refreshBanner() {
+    var st = currentImported();
+    if (!st) { killPartialBanner(); return; }
+    var m = missingCount(st);
+    if (!m.miss.length) { killPartialBanner(); return; }
+    var done = m.total - m.miss.length;
+    showPartialBanner(st.id, m.miss.map(function (p) { return p[0]; }), done, m.total);
+  }
+  function decorateReader() {
+    var st = currentImported(); if (!st) return;
+    var box = document.getElementById("rText"); if (!box) return;
+    var ci = (window.R && typeof window.R.ch === "number") ? window.R.ch : 0;
+    var ch = st.chapters[ci]; if (!ch) return;
+    var spans = box.querySelectorAll(".sent[data-s]");
+    for (var i = 0; i < spans.length; i++) {
+      var sp = spans[i];
+      var si = parseInt(sp.getAttribute("data-s"), 10);
+      if (isNaN(si)) continue;
+      var sen = ch.sentences[si]; if (!sen) continue;
+      var has = sp.querySelector(".ar");
+      var btn = sp.querySelector(".hki-tr");
+      if (has) { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); continue; }
+      if (btn) continue;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "hki-tr";
+      b.textContent = "ترجم";
+      b.setAttribute("dir", "rtl");
+      b.style.cssText = "margin:6px 6px 0 0;padding:4px 10px;border-radius:9px;border:1px solid #2DD4BF55;background:#0F2A2E;color:#7FE7DA;font:700 12px/1.4 inherit;cursor:pointer";
+      b.onclick = (function (cid, sid, bb) {
+        return function (ev) {
+          if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+          translateOne(st.id, cid, sid, bb);
+        };
+      })(ci, si, b);
+      sp.appendChild(b);
+    }
+  }
+  function watchReader() {
+    var box = document.getElementById("rText");
+    if (!box || box.__hkiWatch) return;
+    box.__hkiWatch = 1;
+    var t = null;
+    try {
+      var mo = new MutationObserver(function () {
+        clearTimeout(t);
+        t = setTimeout(function () { decorateReader(); refreshBanner(); }, 120);
+      });
+      mo.observe(box, { childList: true });
+    } catch (e) {}
+  }
+  setInterval(function () { try { watchReader(); decorateReader(); } catch (e) {} }, 1500);
+  window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
 
   window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
 })();
