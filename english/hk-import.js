@@ -46,16 +46,31 @@
     if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
     if (pdfReady) return pdfReady;
     pdfReady = new Promise(function (res, rej) {
-      var s = document.createElement("script");
-      s.src = "vendor/pdf.min.js";
-      s.onload = function () {
+      var done = false;
+      function ok() {
+        if (done) return;
+        done = true;
         try {
+          if (!window.pdfjsLib) throw new Error("pdf.js ما اتحمّلش");
           window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
           res(window.pdfjsLib);
-        } catch (e) { rej(e); }
-      };
-      s.onerror = function () { rej(new Error("pdf.js ما اتحمّلش")); };
+        } catch (e) { fail(); }
+      }
+      function fail() {
+        if (done) return;
+        done = true;
+        /* فشل التحميل مايسيبش الوعد مسموم للأبد — نمسحه عشان المحاولة الجاية تحمّل تاني */
+        pdfReady = null;
+        rej(new Error("pdf.js ما اتحمّلش"));
+      }
+      var s = document.createElement("script");
+      s.src = "vendor/pdf.min.js";
+      s.onload = ok;
+      s.onerror = fail;
       document.head.appendChild(s);
+      /* 502 من الـCDN بييجي كصفحة HTML: onload بيحصل وpdfjsLib مش موجود،
+         وأحيانًا مفيش onload ولا onerror — فمهلة صريحة. */
+      setTimeout(function () { if (!done && !window.pdfjsLib) fail(); }, 10000);
     });
     return pdfReady;
   }
@@ -329,7 +344,9 @@
       }
       nextPage();
     }).catch(function (e) {
-      fail("الملف مش PDF مقروء أو فيه حماية", String(e && e.message || e).slice(0, 120));
+      var msg = String(e && e.message || e);
+      if (/pdf\.js/.test(msg)) fail("مكتبة قراءة الـPDF ما اتحمّلتش من السيرفر — جرّب تاني بعد شوية", msg.slice(0, 120));
+      else fail("الملف مش PDF مقروء أو فيه حماية", msg.slice(0, 120));
     });
   }
 
