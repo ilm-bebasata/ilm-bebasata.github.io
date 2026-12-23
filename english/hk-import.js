@@ -265,7 +265,11 @@
     function flush() { if (cur.length) { out.push(cur.join(" ")); cur = []; } }
     for (i = 0; i < lines.length; i++) {
       var l = lines[i], next = lines[i + 1];
-      cur.push(l.txt);
+      /* كلمة بتتقطع بشرطة على آخر السطر (walk- / ed) بتتوصل من غير مسافة،
+         وإلا بتطلع كلمتين مقطوعتين في نص الجملة. */
+      var pv = cur.length ? cur[cur.length - 1] : null;
+      if (pv && /[A-Za-z]-$/.test(pv) && /^[a-z]/.test(l.txt)) cur[cur.length - 1] = pv.slice(0, -1) + l.txt;
+      else cur.push(l.txt);
       if (!next) { flush(); break; }
       var gap = l.y - next.y;
       var shortLine = maxW > 0 && l.w < maxW * 0.8;
@@ -1038,13 +1042,37 @@
       S.busy = false;
       close();
       say(story.partial ? ("الدرس جاهز — الترجمة ناقصة، بتكمل في الخلفية") : ("الدرس جاهز: " + story.title));
-      if (missing.length) setTimeout(function () { bgTranslate(story.id, missing); }, 1200);
+      if (missing.length) {
+        var doneN = 0, totalN = 0;
+        chapters.forEach(function (ch) { ch.sentences.forEach(function (sn) { totalN++; if (sn.ar) doneN++; }); });
+        setTimeout(function () { showPartialBanner(story.id, missing, doneN, totalN); }, 1400);
+        setTimeout(function () { bgTranslate(story.id, missing); }, 1200);
+      }
       try { renderLib && renderLib(); } catch (e) {}
       setTimeout(function () { try { openStory(id); } catch (e) { try { go("s-lib"); } catch (e2) {} } }, 350);
     }).catch(function (e) {
       S.busy = false;
       fail("حصلت مشكلة وانت بتبني الدرس", String(e && e.message || e).slice(0, 140));
     });
+  }
+
+  /* لافتة صريحة لما الترجمة تبقى ناقصة — الصمت أسوأ من النقص */
+  function showPartialBanner(storyId, missing, doneN, totalN) {
+    var old = document.getElementById("hkimpPartial");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement("div");
+    d.id = "hkimpPartial";
+    d.setAttribute("dir", "rtl");
+    d.style.cssText = "position:fixed;left:12px;right:12px;bottom:96px;z-index:9000;background:#2B1D12;border:1px solid #7A4A1E;color:#FFD9A8;border-radius:14px;padding:10px 12px;font:700 13px/1.6 inherit;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.35)";
+    d.innerHTML = '<span>الترجمة ناقصة: <b>' + doneN + "</b> من <b>" + totalN + "</b> جملة</span>" +
+      '<button type="button" id="hkimpPartialGo" style="flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:#FF9600;color:#20140A;font:800 13px/1 inherit;cursor:pointer">كمّل الترجمة</button>';
+    document.body.appendChild(d);
+    var go = document.getElementById("hkimpPartialGo");
+    if (go) go.onclick = function () { bgTranslate(storyId, missing); say("بنجهز الترجمة…"); };
+  }
+  function killPartialBanner() {
+    var d = document.getElementById("hkimpPartial");
+    if (d && d.parentNode) d.parentNode.removeChild(d);
   }
 
   /* كمّل ترجمة الأجزاء الناقصة بعد ما الدرس يفتح — بهدوء، طلب واحد في المرة */
@@ -1077,7 +1105,7 @@
           var stillMissing = g.story.chapters.some(function (c) { return c.sentences.some(function (s) { return !s.ar; }); });
           g.story.partial = stillMissing;
           saveImported(g.list);
-          if (!stillMissing) { try { say("الترجمة كملت"); } catch (e) {} }
+          if (!stillMissing) { try { say("الترجمة كملت"); } catch (e) {} killPartialBanner(); }
         }
         setTimeout(step, 400);
       }, function () { setTimeout(step, 400); });
