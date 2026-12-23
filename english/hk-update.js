@@ -67,7 +67,10 @@
     Promise.all([serverVersion(), activeVersion()]).then(function (r) {
       var server = r[0], active = r[1];
       if (server == null || active == null) { return; }
-      if (server > active) { show(server); }
+      if (server > active) { show(server); return; }
+      /* النسخة اتحدّثت لوحدها؟ نخفي السطر بدل ما يفضل معلّق */
+      var bar = document.getElementById(BAR_ID);
+      if (bar && server != null && server <= active) { bar.parentNode.removeChild(bar); }
     });
   }
 
