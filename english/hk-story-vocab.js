@@ -51,15 +51,92 @@
     }
     return best;
   }
+  /* ---------- عربي فصحى، كلمة واحدة مختصرة (قرار محمد ٢٣/١٢) ---------- */
+  var MSA = {
+    "يبقى":"يصبح","بقى":"أصبح","بقت":"أصبحت","بقوا":"أصبحوا","يبقوا":"يصبحون",
+    "ينط":"يقفز","بتنط":"تقفز","ينطط":"يقفز","نط":"قفز",
+    "تاني":"مرة أخرى","دايمًا":"دائماً","دائما":"دائماً","علطول":"فوراً","علطول.":"فوراً",
+    "غضبان":"غاضب","دراع":"ذراع","ضهر":"ظهر","مبلول":"مبلل","صاحي":"مستيقظ",
+    "سبت":"سلّة","سلة":"سلّة","طرقة":"ممر","فاصل":"يساوم","بقوة":"بإحكام",
+    "فاضي":"فارغ","فاضية":"فارغة","حاجة":"شيء","حاجات":"أشياء","مش":"ليس",
+    "لسه":"ما زال","بعدين":"لاحقاً","دلوقتي":"الآن","كده":"هكذا","كدا":"هكذا",
+    "عشان":"لأجل","زي":"مثل","برضه":"أيضاً","خلاص":"انتهى","معلش":"لا بأس",
+    "عايز":"يريد","عاوز":"يريد","بيحب":"يحب","بيقول":"يقول","بياخد":"يأخذ",
+    "بيكتب":"يكتب","بيمشي":"يسير","بيشتري":"يشتري","بيبيع":"يبيع","بيروح":"يذهب",
+    "يجري":"يركض","بيجري":"يركض","يستنى":"ينتظر","مستني":"ينتظر","يصحى":"يستيقظ",
+    "يفضل":"يبقى","يحط":"يضع","بيحط":"يضع","يشيل":"يرفع","بيشيل":"يرفع",
+    "يوصل":"يصل","بيوصل":"يصل","يرجع":"يعود","بيرجع":"يعود","يقفل":"يغلق",
+    "يفتح":"يفتح","يسيب":"يترك","بيسيب":"يترك","يلم":"يجمع","يلاقي":"يجد",
+    "بيلاقي":"يجد","يعرف":"يعرف","يفكر":"يفكر","يحس":"يشعر","بيحس":"يشعر",
+    "كبير":"كبير","صغير":"صغير","وحش":"سيئ","حلو":"جميل","شكله":"مظهره",
+    "بسرعة":"سريعاً","براحة":"بهدوء","بالراحة":"بهدوء","كتير":"كثيراً",
+    "شوية":"قليلاً","أوي":"جداً","قوي":"جداً","كمان":"أيضاً","بس":"لكن",
+    "قماشة":"قماش","بلكونة":"شرفة","جعان":"جائع","عيش":"خبز","عجلة":"دراجة","رفيع":"نحيل",
+    "خناقة":"شجار","كوباية":"كوب","قطر":"قطار","لبن":"حليب","خدامة":"خادمة","جواهر":"مجوهرات",
+    "قفل":"مشبك","يساوم":"يساوم","بقال":"بقال","موظف":"موظف","انتصار":"انتصار",
+    "مسافر":"مسافر","رصيف":"رصيف","سقف":"سقف","رف":"رف","سلّة":"سلّة","مستيقظ":"مستيقظ",
+    "مبلل":"مبلل","شرفة":"شرفة","ليس قادر":"عاجز","مرارة":"مرارة","ألماس":"ألماس",
+    "فرنك":"فرنك","يسحب":"يسحب","يقفز":"يقفز","يلمس":"يلمس","يبتسم":"يبتسم","يشتري":"يشتري",
+    "يكتب":"يكتب","يصحى":"يستيقظ","يحط":"يضع","يشيل":"يرفع","يوصل":"يصل","يقفل":"يغلق",
+    "يسيب":"يترك","يلاقي":"يجد","يعرف":"يعرف","يحس":"يشعر","حلو":"جميل","وحش":"سيئ",
+    "بسرعة":"بسرعة","كتير":"كثيراً","شوية":"قليلاً","كمان":"أيضاً","مفيش":"لا يوجد",
+    "زي ما":"كما","علشان":"لأجل","مفيش":"لا يوجد","فيه":"يوجد","فيها":"فيها"
+  };
+  function msa(ar) {
+    var t = String(ar || "").trim();
+    if (!t) return "";
+    t = t.split("/")[0].trim();                 /* كلمة واحدة: أول معنى */
+    t = t.replace(/\([^)]*\)/g, "").trim();      /* من غير شرح بين قوسين */
+    if (MSA[t]) return MSA[t];
+    var parts = t.split(/\s+/);
+    if (parts.length > 1) {
+      var out = parts.map(function (x) { return MSA[x] || x; });
+      t = out.join(" ");
+    }
+    return t;
+  }
+  /* lemma في أهم ٢٠٠٠ كلمة إنجليزي = أساسية، تتشال (fell→fall · became→become) */
+  function lemmaBasic(w) {
+    var r = buildRank();
+    var forms = [w];
+    if (IRREG[w]) forms.push(IRREG[w]);
+    if (/ies$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/es$/.test(w)) forms.push(w.slice(0, -2));
+    if (/s$/.test(w)) forms.push(w.slice(0, -1));
+    if (/ied$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/ed$/.test(w)) {
+      var e1 = w.slice(0, -2); forms.push(e1); forms.push(w.slice(0, -1));
+      if (/([bcdfgklmnprstvz])\1$/.test(e1)) forms.push(e1.slice(0, -1));   /* admitted→admit */
+      forms.push(e1 + "e");
+    }
+    if (/ing$/.test(w)) {
+      var g1 = w.slice(0, -3); forms.push(g1); forms.push(g1 + "e");
+      if (/([bcdfgklmnprstvz])\1$/.test(g1)) forms.push(g1.slice(0, -1));   /* running→run */
+    }
+    if (/er$/.test(w)) { forms.push(w.slice(0, -2)); forms.push(w.slice(0, -1)); }
+    if (/es$/.test(w)) { forms.push(w.slice(0, -1)); forms.push(w.slice(0, -2)); }
+    if (/est$/.test(w)) forms.push(w.slice(0, -3));
+    if (/ly$/.test(w)) forms.push(w.slice(0, -2));
+    for (var i = 0; i < forms.length; i++) {
+      var k = forms[i];
+      if (BASIC[k]) return true;
+      if (r[k] && r[k] <= 2000) return true;
+    }
+    return false;
+  }
+
   function arabicOf(w, gloss) {
-    if (gloss && gloss[w]) return gloss[w];
+    if (gloss && gloss[w]) return msa(gloss[w]);
     var base = w;
     var forms = [base];
     if (/ies$/.test(w)) forms.push(w.slice(0, -3) + "y");
     if (/s$/.test(w)) forms.push(w.slice(0, -1));
     if (/ed$/.test(w)) { forms.push(w.slice(0, -2)); forms.push(w.slice(0, -1)); }
     if (/ing$/.test(w)) { forms.push(w.slice(0, -3)); forms.push(w.slice(0, -3) + "e"); }
-    for (var i = 0; i < forms.length; i++) { if (gloss && gloss[forms[i]]) return gloss[forms[i]]; if (arMap[forms[i]]) return arMap[forms[i]]; }
+    for (var i = 0; i < forms.length; i++) {
+      if (gloss && gloss[forms[i]]) return msa(gloss[forms[i]]);
+      if (arMap[forms[i]]) return msa(arMap[forms[i]]);
+    }
     return "";
   }
   function textOf(st) {
@@ -88,7 +165,17 @@
     thought:"think", brought:"bring", bought:"buy", caught:"catch", taught:"teach", felt:"feel", left:"leave",
     kept:"keep", held:"hold", stood:"stand", sat:"sit", ran:"run", ate:"eat", eaten:"eat", drank:"drink", slept:"sleep",
     wrote:"write", written:"write", read:"read", heard:"hear", lost:"lose", paid:"pay", met:"meet", sent:"send",
-    spent:"spend", built:"build", began:"begin", begun:"begin", broke:"break", broken:"break", wore:"wear", won:"win" };
+    spent:"spend", built:"build", began:"begin", begun:"begin", broke:"break", broken:"break", wore:"wear", won:"win",
+    became:"become", fell:"fall", fallen:"fall", forgot:"forget", forgotten:"forget", understood:"understand",
+    stood:"stand", hid:"hide", hidden:"hide", rose:"rise", risen:"rise", drove:"drive", driven:"drive",
+    chose:"choose", chosen:"choose", flew:"fly", flown:"fly", grew:"grow", grown:"grow", knew:"know",
+    threw:"throw", thrown:"throw", shook:"shake", shaken:"shake", swam:"swim", swam2:"swim", stole:"steal",
+    stolen:"steal", spoke:"speak", spoken:"speak", woke:"wake", woken:"wake", wore2:"wear", torn:"tear",
+    sold:"sell", told:"tell", fed:"feed", led:"lead", fought:"fight", caught:"catch", taught:"teach",
+    thought:"think", brought:"bring", bought:"buy", felt:"feel", kept:"keep", held:"hold", met:"meet",
+    sent:"send", lent:"lend", meant:"mean", paid:"pay", said:"say", made:"make", had:"have", did:"do",
+    was:"be", were:"be", been:"be", am:"be", is:"be", are:"be", came:"come", got:"get", gotten:"get",
+    gave:"give", given:"give", went:"go", gone:"go", saw:"see", seen:"see", took:"take", taken:"take" };
   var BASIC = {};
   ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty " +
    "thirty forty fifty sixty seventy eighty ninety hundred thousand million first second third fourth fifth " +
@@ -143,6 +230,7 @@
       if (bl && bl <= LV[uLv]) return;           /* بنك EVP: ≤ مستوى المستخدم = سهلة، تتشال */
       var rank = rankOf(w);
       if (rank && rank <= floor) return;          /* فلتر مساعد: من أشهر كلمات الإنجليزي */
+      if (lemmaBasic(w)) return;                   /* lemma في أهم ٢٠٠٠ = أساسية */
       var ar = arabicOf(w, gloss);
       if (!ar) return;                           /* مفيش معنى متأكد = مانعرضهاش */
       /* الترتيب: مستوى البنك الأول (الأعلى = أصعب)، وبعده التردد للكلمات اللي مش في البنك */
@@ -151,6 +239,29 @@
       cands.push({ w: w, ar: ar, s: score });
     });
     cands.sort(function (a, b) { return b.s - a.s; });
+
+    /* ------- سلّم التكميل (قرار محمد ٢٣/١٢): مفيش قصة أقل من ٥ كلمات -------
+       (١) كلمات أعلى من مستوى المستخدم  (٢) كلمات على مستواه  (٣) أندر كلمات النص.
+       ممنوع التكميل بكلمات تحت مستواه. */
+    var midCands = [], rareCands = [], rareAll = [];
+    Object.keys(freq).forEach(function (w) {
+      if (!lowerSeen[w]) return;
+      if (mine[w]) return;
+      if (STOP[w] || BASIC[w]) return;
+      var ar2 = arabicOf(w, gloss);
+      if (!ar2) return;
+      var rk0 = rankOf(w);
+      rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+      if (lemmaBasic(w)) return;                  /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
+      if (rk0 && rk0 <= floor) return;
+      var bl3 = levelOf(w);
+      if (bl3 && bl3 === LV[uLv]) { midCands.push({ w: w, ar: ar2, s: 0 }); }
+      var rk = rankOf(w);
+      rareCands.push({ w: w, ar: ar2, s: rk ? rk : 5000 });   /* برّه NGSL = أندر */
+    });
+    midCands.sort(function (a, b) { return b.w.length - a.w.length; });
+    rareAll.sort(function (a, b) { return b.s - a.s; });
+    rareCands.sort(function (a, b) { return b.s - a.s; });
     /* الأمان أولًا: كلمات القايمة القديمة اللي لسه صعبة بتفضل زي ما هي
        (كاتبها إنسان)، وبنشيل السهل بس، وبعدين نكمّل من المحسوب.
        لو مفيش بديل كفاية، بنرجّع القديم كله — مانخسرش حاجة. */
@@ -163,6 +274,7 @@
       if (bl2 && bl2 <= LV[uLv]) return;           /* البنك: ≤ مستوى المستخدم = سهلة */
       var r = rankOf(w);
       if (r && r <= floor) return;                  /* التردد المساعد */
+      if (lemmaBasic(w)) return;                    /* lemma في أهم ٢٠٠٠ = أساسية */
       if (BASIC[w]) return;
       kept.push({ w: w, ar: arabicOf(w, gloss) || "" });
     });
@@ -170,10 +282,19 @@
     var have = {};
     kept.forEach(function (k) { have[k.w] = 1; });
     var out = kept.slice();
-    cands.forEach(function (c) { if (out.length < 10 && !have[c.w]) { out.push({ w: c.w, ar: c.ar }); have[c.w] = 1; } });
-    /* مش بنكمّل العدد بكلمات سهلة: لو القصة فيها ٤ كلمات صعبة بس، نعرض ٤.
-       (٤ صعبة أنفع من ١٠ نصهم سهل.) بنرجع للقديم بس لو الناتج أقل من ٣. */
-    if (!out.length) return null;               /* مفيش ولا كلمة صعبة = نسيب الأصل */
+    function addTier(arr, limit) {
+      for (var i = 0; i < arr.length && out.length < limit; i++) {
+        var c = arr[i];
+        if (have[c.w]) continue;
+        out.push({ w: c.w, ar: c.ar }); have[c.w] = 1;
+      }
+    }
+    addTier(cands, 10);      /* (١) أصعب من مستواه — لحد ١٠ */
+    addTier(midCands, 8);    /* (٢) على مستواه — لحد ٨ */
+    addTier(rareCands, 8);   /* (٣) أندر كلمات النص (بعد استبعاد الأساسي) — لحد ٨ */
+    addTier(rareAll, 5);     /* (٤) شبكة أمان: الحد الأدنى المطلق ٥ كلمات */
+    addTier(rareAll, 8);     /* (٥) كمّل لحد ٨ لو ممكن */
+    if (!out.length) return null;               /* نص مفيهوش ولا كلمة قابلة للعرض */
     return out.slice(0, 10);
   }
   function run() {
@@ -194,7 +315,15 @@
       picked.forEach(function (p) { if (!st.gloss[p.w]) st.gloss[p.w] = p.ar; });
       changed++;
     });
-    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 1 }; } catch (e) {}
+    /* حارس البناء: أي قصة أقل من ٥ كلمات بتتسجل — مفيش قصة فاضية */
+    var shortList = [];
+    list.forEach(function (st) {
+      if (!st || st.imported) return;
+      var n = (st.key || []).filter(function (k) { return k && k.w; }).length;
+      if (n < 5) shortList.push(st.id + ' (' + n + ')');
+    });
+    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 2, short: shortList.length, shortList: shortList.slice(0, 40) }; } catch (e) {}
+    if (shortList.length) { try { console.warn('HK_VOCAB_GUARD: ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
