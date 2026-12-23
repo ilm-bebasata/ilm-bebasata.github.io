@@ -137,17 +137,28 @@
             var c2 = getComputedStyle(lg);
             if (c2.display === 'none' || c2.opacity === '0' || tries > 60) {
               clearInterval(wait);
-              if (ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; }
+              if (!CLOSED && !done() && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; }
             }
           }, 200);
         }
       }
     } catch (e) {}
-    try { if (ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; } } catch (e) {}
+    try { if (!CLOSED && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; } } catch (e) {}
   }
 
+  /* اتقفل خلاص: ممنوع أي حاجة ترجّعه تاني (كان فيه interval بيرجّع display:flex
+     بعد الإغلاق، فالترحيب يطلع فوق القارئ والتمارين في نص الجلسة). */
+  var CLOSED = false;
   function close() {
-    if (ST.root) { ST.root.classList.add('hide'); try { ST.root.style.display = 'none'; } catch (e) {} }
+    CLOSED = true;
+    if (ST.root) {
+      ST.root.classList.add('hide');
+      try { ST.root.style.display = 'none'; } catch (e) {}
+      try { ST.root.style.pointerEvents = 'none'; } catch (e) {}
+      var r = ST.root;
+      setTimeout(function () { try { if (r && r.parentNode) r.parentNode.removeChild(r); } catch (e) {} }, 400);
+    }
+    try { document.body.classList.remove('hkonb-on'); } catch (e) {}
     try { document.documentElement.classList.remove('hk-lock'); } catch (e) {}
   }
 
