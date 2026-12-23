@@ -280,7 +280,7 @@ function renderPath(){
     {k:"test",  label:hkT("اختبار الكلمات","Word test"), open:false},
     {k:"quiz",  label:hkT("الفهم","Comprehension"), open:false}
   ];
-  var doneSteps=S.read[st.id]?1:0;
+  var doneSteps=(typeof hkStepOf==='function')?hkStepOf(st.id):(S.read[st.id]?4:0);
   var html="";
   steps.forEach(function(s,i){
     var done=(i<doneSteps);
@@ -307,7 +307,10 @@ function pathStart(){ pathTapStep(1); }
 function pathTapStep(i){
   var L=pathList(); if(!L.length) return;
   var st=L[0];
-  if(i===0){ go("s-lib"); return; }
+  var done=(typeof hkStepOf==='function')?hkStepOf(st.id):(S.read[st.id]?4:0);
+  if(i>done){ toastMsg("خلّص الخطوة اللي قبلها الأول"); return; }
+  if(i===2 && typeof startWordTest==='function'){ LES.story=st; if(startWordTest()) return; }
+  if(i===3 && typeof startQuiz==='function'){ LES.story=st; startQuiz(); return; }
   openStory(st.id);
 }
 function pathTap(id){
@@ -449,7 +452,7 @@ function renderChapter(){
   document.getElementById("rPlay").textContent="▶ اتكلم";
   document.getElementById("rPrev").disabled=R.ch===0;
   document.getElementById("rPrev").style.opacity=R.ch===0?".4":"1";
-  document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"كويز القصة ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
+  document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"اختبار الكلمات ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
   mediaSetup();
   R.sent=0;
 }
@@ -538,18 +541,34 @@ function speakSentence(i){
     for(var k=0;k<words.length;k++){if(words[k].start<=ci)idx=k;}
     setActive(words,idx);
   };
-  u.onstart=function(){if(!usedB)runTimers(words,i);};
-  u.onend=function(){clearTimers();if(R.playing)speakSentence(i+1);};
+  u.onstart=function(){
+    R.sentStart=performance.now();
+    if(usedB) return;
+    setActive(words,0);
+    runTimers(words,i,R.syncScale||1);
+  };
+  u.onend=function(){
+    clearTimers();
+    try{
+      var act=(performance.now()-(R.sentStart||performance.now()))/1000;
+      var est=0; words.forEach(function(w){est+=durOf(w.text);});
+      if(act>0.4 && est>0.3){
+        var k=act/est;
+        if(k>0.6 && k<1.8){ R.syncScale=Math.round(((R.syncScale||1)*0.5 + k*0.5)*1000)/1000; }
+      }
+    }catch(e){}
+    if(R.playing)speakSentence(i+1);
+  };
   u.onerror=function(){clearTimers();if(R.playing){stopPlay();}};
   try{synth.cancel();}catch(e){}
   synth.speak(u);
 }
-function runTimers(words,i){
+function runTimers(words,i,scale){
   clearTimers();
-  var t=0;
+  var t=0, sc=scale||1;
   words.forEach(function(w,k){
     playTimers.push(setTimeout(function(){setActive(words,k);},t));
-    t+=durOf(w.text);
+    t+=durOf(w.text)*sc;
   });
   playTimers.push(setTimeout(function(){ if(R.playing && !synth) speakSentence(i+1); },t+250));
 }
@@ -585,7 +604,13 @@ function nextChapter(){
   if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
-    if(lessonOf(R.story.id)){startQuiz();}else{openWords(R.story.id);}
+    S.pos[R.story.id]=R.story.chapters.length; save();
+    if(lessonOf(R.story.id)){
+      if(typeof hkStepMark==='function') hkStepMark(R.story.id,2);
+      if(typeof startWordTest==='function' && startWordTest()){ return; }
+      startQuiz(); return;
+    }
+    openWords(R.story.id);
     return;
   }
   R.ch++; S.pos[R.story.id]=Math.max(S.pos[R.story.id]||0,R.ch); save();

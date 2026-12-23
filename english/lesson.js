@@ -1,6 +1,19 @@
 /* ============ الدرس: مقدمة → تمارين → قصة → كويز ============ */
 var LES={story:null, ex:[], qi:0, correct:0, wrong:[], phase:"ex"};
 
+/* تقدّم خطوات المسار لكل قصة: 0 مفيش · 1 الكلمات · 2 القصة · 3 اختبار الكلمات · 4 الفهم */
+function hkStepMark(id,n){
+  try{
+    if(!id) return;
+    S.step=S.step||{};
+    if((S.step[id]||0)<n){ S.step[id]=n; if(typeof save==='function') save(); }
+    if(typeof renderPath==='function') renderPath();
+  }catch(e){}
+}
+function hkStepOf(id){
+  try{ if(S.read&&S.read[id]) return 4; return (S.step&&S.step[id])||0; }catch(e){ return 0; }
+}
+
 function lessonOf(id){
   var s=STORIES.filter(function(x){return x.id===id;})[0];
   return (s && s.lesson) ? s.lesson : null;
@@ -40,13 +53,14 @@ function renderIntro(les){
   });
   document.getElementById("introTitle").textContent=st.titleAr;
   var hasEx = !!(les.ex && les.ex.length);
+  /* زر واحد دايماً: بعد المفردات والقواعد ندخل القصة (الاختبار بقى بعد القصة) */
   document.getElementById("introBody").innerHTML=
     (hasEx ? '<div class="lessonstep">الخطوة 1 من 3 · قبل القصة</div>' : '<div class="lessonstep">قبل القصة</div>')+
     '<div class="sec-title" style="margin-top:6px">كلمات الدرس</div>'+listHtml+
     '<div class="sec-title">قواعد الدرس</div>'+gHtml+
-    (hasEx ? '<div class="chapnav" style="padding:16px 0 4px"><button class="primary" id="startEx">ابدأ التمارين ›</button></div>' : '');
+    '<div class="chapnav" style="padding:16px 0 4px"><button class="primary" id="startEx">'+(hasEx?"ابدأ القصة ›":"ابدأ القراءة ›")+'</button></div>';
   var exBtn=document.getElementById("startEx");
-  if(exBtn){ exBtn.onclick=function(){startExercises(les.ex,"ex");}; }
+  if(exBtn){ exBtn.onclick=function(){ hkStepMark(st.id,1); startStory(st.id); }; }
 }
 
 /* ---------- 2) محرك التمارين ---------- */
@@ -156,8 +170,9 @@ function finishExercises(){
   var onbOn = false;
   try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
   if(LES.phase==="ex"){
-    /* الـXP يتسجل في المسار بصمت — مفيش بوب-أب على شاشات الدرس */
-    go("s-read"); startStory(LES.story.id); return;
+    /* اختبار الكلمات خلص → كويز الفهم آخر القصة */
+    hkStepMark(LES.story && LES.story.id,3);
+    startQuiz(); return;
   }
   /* كويز النهاية: النتيجة نفسها فيها الأرقام — نقفل أي بوب-أب مفتوح قبل ما نعرضها */
   try {
@@ -171,6 +186,7 @@ function finishExercises(){
   try {
     if (window.S && LES.story && LES.story.id) {
       S.read[LES.story.id] = true;
+      S.step = S.step || {}; S.step[LES.story.id] = 4;
       S.pos[LES.story.id] = LES.story.chapters ? LES.story.chapters.length : (S.pos[LES.story.id] || 0);
       if (typeof save === "function") { save(); }
       if (typeof renderHome === "function") { renderHome(); }
@@ -186,15 +202,36 @@ function finishExercises(){
     '<div class="chapnav" style="padding:16px 0"><button class="primary" onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>';
   go("s-result");
 }
-/* ---------- 3) الكويز آخر القصة ---------- */
+/* ---------- 3) اختبار الكلمات (مفردات + قواعد بس) ثم كويز الفهم ---------- */
+/* جُمل القصة (رتّب/املا) بتتأجل لآخر القصة — المستخدم ما قراهاش لسه */
+function hkSplitEx(les){
+  var first=[], carry=[];
+  (les.ex||[]).forEach(function(it){
+    if(it && (it.type==="order" || it.type==="fill")) carry.push(it); else first.push(it);
+  });
+  return {first:first, carry:carry};
+}
+function startWordTest(){
+  var st=LES.story||R.story;
+  var les=st?lessonOf(st.id):null;
+  if(!les) return false;
+  LES.story=st;
+  var sp=hkSplitEx(les);
+  if(!sp.first.length) return false;
+  LES.carry=sp.carry;
+  startExercises(sp.first,"ex");
+  return true;
+}
 function startQuiz(){
-  var les=lessonOf(R.story.id);
+  var st=LES.story||R.story;
+  var les=st?lessonOf(st.id):null;
   if(!les){ go("s-levels"); return; }
-  /* كويز القصة لو موجود، وإلا تمارين الدرس — مش نرجع لشاشة المستويات ونسيب المستخدم في نص الطريق */
-  if(les.quiz && les.quiz.length){ startExercises(les.quiz,"quiz"); return; }
-  /* من غير كويز: نعمل التمارين بطور "quiz" عشان تنتهي بشاشة النتيجة، مش ترجع للقصة تاني */
-  if(les.ex && les.ex.length){ startExercises(les.ex,"quiz"); return; }
-  go("s-levels");
+  LES.story=st;
+  var q=(les.quiz&&les.quiz.length)?les.quiz.slice():[];
+  q=q.concat(LES.carry||[]);
+  if(!q.length){ q=hkSplitEx(les).carry; }
+  if(!q.length){ go("s-levels"); return; }
+  startExercises(q,"quiz");
 }
 /* ---------- SRS بسيط ---------- */
 function srsMark(word){
