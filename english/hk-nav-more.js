@@ -88,7 +88,7 @@
     w.id = SHEET_ID;
     w.setAttribute('dir', 'rtl');
     w.innerHTML = '<div class="bg"></div><div class="box"><button class="x" type="button" aria-label="اقفل">✕</button>' +
-      '<h3>المزيد</h3><div class="grid"></div></div>';
+      '<h3>المزيد</h3><div class="grid"></div><div class="extra"></div></div>';
     document.body.appendChild(w);
     var grid = w.querySelector('.grid');
 
@@ -112,6 +112,26 @@
     grid.appendChild(item('ℹ️', 'عن التطبيق', 'مجاني بالكامل', function () {
       if (typeof window.go === 'function') { go('s-about'); }
     }));
+    grid.appendChild(item('🎚️', 'المستويات', 'A1 → C2 · اختار مستواك', function () {
+      if (typeof window.go === 'function') { go('s-levels'); }
+    }));
+    grid.appendChild(item('✎', 'تدريب', 'اختبار كلمات ومراجعة', function () {
+      var b = document.getElementById('hkpPathBtn');
+      if (b) { b.click(); return; }
+      if (typeof window.go === 'function') { go('s-cards'); }
+    }));
+
+    /* «تذكير يومي» بننقله من كارت الستريك (اللي اتشال) للشيت — نفس العنصر
+       وبنفس معالجاتها، مش نسخة جديدة. */
+    var rem = w.querySelector('.extra');
+    var src = document.querySelector('#hksf-card .hksf-rem');
+    if (rem && src && !rem.querySelector('.hksf-rem')) {
+      var ttl = document.createElement('div');
+      ttl.style.cssText = 'margin:16px 2px 6px;font:800 13px/1.3 Cairo,system-ui,sans-serif;opacity:.85';
+      ttl.textContent = 'تذكير يومي';
+      rem.appendChild(ttl);
+      rem.appendChild(src);
+    }
 
     w.querySelector('.x').onclick = closeSheet;
     w.querySelector('.bg').onclick = closeSheet;
