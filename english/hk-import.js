@@ -293,8 +293,8 @@
         try {
           var st = vocabStats(S.text);
           if (!st.total) return '';
-          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.fresh + '</b> كلمة جديدة · <b>' + st.known +
-            '</b> كلمة موجودة عندك أصلاً اتخطيناها</p>';
+          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.local + '</b> كلمة من مكتبتنا · <b>' + st.net +
+            '</b> كلمة ترجمة جديدة</p>';
         } catch (e) { return ''; }
       })() +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
@@ -463,15 +463,28 @@
     return out;
   }
 
-  /* كل كلمة موجودة في التطبيق أصلاً: مفردات القصص/الكتب/الحوارات + بنك المستويات + كلمات المستخدم.
-     الدروس المستوردة بتستبعدها عشان الطالب مايتعلمش كلمة يعرفها. */
-  function appWordSet() {
-    var set = {};
-    function add(w) { var k = String(w || "").toLowerCase().trim(); if (k.length > 2) set[k] = 1; }
-    try { (window.STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(add); }); } catch (e) {}
-    try { if (window.VOCAB) Object.keys(VOCAB).forEach(function (lv) { (VOCAB[lv] || []).forEach(function (p) { add(p && p[0]); }); }); } catch (e) {}
-    try { if (window.S && S.words) Object.keys(S.words).forEach(add); } catch (e) {}
-    return set;
+  /* مكتبة المعاني الموجودة في التطبيق: مفردات القصص/الكتب/الحوارات + بنك كلمات كل المستويات
+     + كلمات المستخدم. بنستخدمها الأول قبل أي نداء ترجمة خارجي. */
+  function localGloss() {
+    var m = {};
+    function put(w, ar) {
+      var k = String(w || "").toLowerCase().trim();
+      if (k.length > 2 && ar && String(ar).trim()) m[k] = String(ar).trim();
+    }
+    try { (window.STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(function (k) { put(k, st.gloss[k]); }); }); } catch (e) {}
+    try {
+      if (window.VOCAB) Object.keys(VOCAB).forEach(function (lv) {
+        (VOCAB[lv] || []).forEach(function (p) { if (p && p[0]) put(p[0], p[1]); });
+      });
+    } catch (e) {}
+    try {
+      if (window.S && S.words) Object.keys(S.words).forEach(function (k) {
+        var v = S.words[k];
+        var ar = v && v.ar ? v.ar : (typeof v === "string" ? v : "");
+        put(k, ar);
+      });
+    } catch (e) {}
+    return m;
   }
   /* إحصاء سريع للنص: كام كلمة جديدة وكام موجودة أصلاً */
   function vocabStats(text) {
@@ -483,9 +496,14 @@
         freq[k] = (freq[k] || 0) + 1;
       });
     });
-    var known = appWordSet(), fresh = [], old = 0;
-    Object.keys(freq).forEach(function (k) { if (known[k]) old++; else fresh.push(k); });
-    return { fresh: fresh.length, known: old, total: Object.keys(freq).length };
+    var gloss = localGloss();
+    var sorted = Object.keys(freq).sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); });
+    var uniqN = sorted.length;
+    var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
+    var picked = sorted.slice(0, want);
+    var local = 0;
+    picked.forEach(function (k) { if (gloss[k]) local++; });
+    return { local: local, net: picked.length - local, picked: picked.length, total: uniqN };
   }
 
   function buildLesson() {
@@ -512,15 +530,13 @@
         freq[k] = (freq[k] || 0) + 1;
       });
     });
-    var known = {};
-    try { (STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(function (g) { known[g] = st.gloss[g]; }); }); } catch (e) {}
+    /* المكتبة المحلية الأول — مفيش نداء شبكة للكلمة اللي عندنا معناها */
+    var known = localGloss();
     /* عدد كلمات المفردات: ٥٪ من الكلمات المختلفة، بحد أدنى ٢٠ وبحد أقصى ٦٠
        (كان ١٠ كلمات لكتاب كامل — قليل جدًا). */
     var uniqN = Object.keys(freq).length;
     var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
-    var appKnown = appWordSet();
     var picked = Object.keys(freq)
-      .filter(function (w) { return !appKnown[w]; })
       .sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); })
       .slice(0, want);
 
