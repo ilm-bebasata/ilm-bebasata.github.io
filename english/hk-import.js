@@ -104,7 +104,10 @@
     $("hkimpX").addEventListener("click", close);
   }
 
-  function open() { ui(); $("hkimp").classList.add("on"); stepPick(); }
+  function open() {
+    ui(); $("hkimp").classList.add("on"); stepPick();
+    try { loadExtraGloss(); } catch (e) {}
+  }
   function close() { var b = $("hkimp"); if (b) b.classList.remove("on"); S.busy = false; }
 
   function body(html) { var b = $("hkimpBody"); if (b) b.innerHTML = html; }
@@ -584,6 +587,47 @@
     return out;
   }
 
+  /* ---- ملفات مفردات خارجية (اختيارية) ----
+     بنقراها من مسار التطبيق: vocab/terms.json · vocab/idioms.json · vocab/colloquial.json
+     الشكل: [{"en":"dork","ar":"غبي","pos":"noun","src":"open"}]
+     تحميل lazy: أول ما الاستيراد يفتح، مش مع فتح التطبيق. أي ملف مش موجود = بنكمّل عادي. */
+  var EXTRA_FILES = ["terms.json", "idioms.json", "colloquial.json"];
+  var extraGloss = null, extraLoading = null;
+  function loadExtraGloss() {
+    if (extraGloss) return Promise.resolve(extraGloss);
+    if (extraLoading) return extraLoading;
+    var m = {};
+    function one(path) {
+      return fetchT(path, 8000).then(function (r) {
+        if (!r || !r.ok) return null;
+        return r.json();
+      }).catch(function () { return null; });
+    }
+    var reqs = [];
+    EXTRA_FILES.forEach(function (f) {
+      reqs.push(one("vocab/" + f));
+      reqs.push(one("data/vocab/" + f));
+    });
+    extraLoading = Promise.all(reqs).then(function (arr) {
+      arr.forEach(function (j) {
+        if (!j) return;
+        var rows = Array.isArray(j) ? j : (j.words || j.items || j.data || []);
+        if (!Array.isArray(rows)) return;
+        rows.forEach(function (it) {
+          if (!it) return;
+          var en = it.en || it.word || it.term || it[0];
+          var ar = it.ar || it.meaning || it[1];
+          if (!en || !ar) return;
+          var k = String(en).toLowerCase().trim();
+          if (k && !m[k]) m[k] = String(ar).trim();
+        });
+      });
+      extraGloss = m;
+      return m;
+    }, function () { extraGloss = {}; return extraGloss; });
+    return extraLoading;
+  }
+
   /* مكتبة المعاني الموجودة في التطبيق: مفردات القصص/الكتب/الحوارات + بنك كلمات كل المستويات
      + كلمات المستخدم. بنستخدمها الأول قبل أي نداء ترجمة خارجي. */
   function localGloss() {
@@ -598,6 +642,9 @@
         (VOCAB[lv] || []).forEach(function (p) { if (p && p[0]) put(p[0], p[1]); });
       });
     } catch (e) {}
+    if (extraGloss) {
+      Object.keys(extraGloss).forEach(function (k) { put(k, extraGloss[k]); });
+    }
     try {
       if (window.S && S.words) Object.keys(S.words).forEach(function (k) {
         var v = S.words[k];
@@ -628,6 +675,12 @@
   }
 
   function buildLesson() {
+    if (!extraGloss && !S.glossTried) {
+      S.glossTried = true;
+      title("بنجهز القاموس…");
+      loadExtraGloss().then(function () { buildLesson(); }, function () { buildLesson(); });
+      return;
+    }
     S.busy = true;
     title("بنبني الدرس…");
     prog(8, "بنقسّم النص…");
