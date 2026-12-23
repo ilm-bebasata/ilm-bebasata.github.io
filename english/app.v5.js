@@ -406,6 +406,13 @@ function syncAudio(au,st){
 /* ===== اسمع الأول: مشهد صوتي قصير قبل القراءة ===== */
 var LF={timer:null};
 function listenFirst(au,st,btn){
+  /* جوه القارئ: «اسمع الأول» لازم يشغّل القراءة بالتظليل،
+     مش كليب ١٠ ثواني من غير أي تظليل. */
+  if(btn && btn.id==='rListen' && window.R && R.story){
+    R.playing=true;
+    speakSentence(0);
+    return;
+  }
   if(LF.timer){ clearTimeout(LF.timer); LF.timer=null; }
   if(window.speechSynthesis) speechSynthesis.cancel();
   if(au){
