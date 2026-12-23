@@ -98,6 +98,11 @@
     grid.appendChild(item('☾', 'الأذكار', 'صباح ومساء وبعد الصلاة', function () {
       if (window.HKAzkar) { HKAzkar.open(); }
     }));
+    grid.appendChild(item('💬', 'المحادثات', '26 موقف من الحياة اليومية', function () {
+      var b = document.querySelector('.nav [data-nav="s-talk"]');
+      if (b) { b.click(); return; }
+      if (typeof window.go === 'function') { go('s-talk'); }
+    }));
     grid.appendChild(item('🔁', 'المراجعة', 'الكلمات المستحقة', function () {
       if (typeof window.go === 'function') { go('s-cards'); }
     }));
