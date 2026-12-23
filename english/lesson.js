@@ -108,12 +108,16 @@ function renderExercise(){
       b.onclick=function(){
         if(!sel) return;
         if(sel.dataset.i===b.dataset.i){
+          var pr=it.pairs[+sel.dataset.i];
           sel.classList.add("ok"); b.classList.add("ok"); sel.disabled=true; b.disabled=true; sel=null; done++;
+          feedback(true, pr[0]+" = "+pr[1]+" · "+done+" من "+it.pairs.length, box);
           if(done>=it.pairs.length){ LES.correct++; setTimeout(nextExercise,600); }
         } else {
+          var pr2=it.pairs[+sel.dataset.i];
           b.classList.add("bad"); setTimeout(function(){b.classList.remove("bad");},600);
-          LES.wrong.push({word:it.pairs[+sel.dataset.i][0], why:"توصيل غلط"});
-          srsMark(it.pairs[+sel.dataset.i][0]);
+          feedback(false, pr2[0]+" = "+pr2[1], box);
+          LES.wrong.push({word:pr2[0], why:"توصيل غلط"});
+          srsMark(pr2[0]);
         }
       };
     });

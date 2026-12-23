@@ -30,7 +30,7 @@ function go(id){
   current=id;
   var nav=NAVMAP[id]||"s-path";
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
-  var hideNav=(id==="s-celebrate"||id==="s-read"||id==="s-words"||id==="s-lib"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
+  var hideNav=(id==="s-celebrate"||id==="s-read"||id==="s-words"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
   var nb=document.querySelector(".nav");
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";

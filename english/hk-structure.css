@@ -523,3 +523,9 @@ body.reading #toast{
 #hksf-card .hksf-top{font-size:14px!important;line-height:1.6!important}
 #hksf-card .hksf-note{line-height:1.6!important}
 .hkf-xp{font-size:14px!important}
+
+/* شريط أدوات القارئ: كان scrollWidth 718 على شاشة 390 — 3 أزرار برة الشاشة */
+@media (max-width:520px){
+  .controls{flex-wrap:wrap;justify-content:center;gap:6px;overflow:visible;max-width:100%}
+  .controls>*{flex:0 0 auto;max-width:100%}
+}
