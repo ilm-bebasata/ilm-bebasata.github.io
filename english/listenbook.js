@@ -430,6 +430,9 @@
     else read.appendChild(b);
     setTimeout(function () {
       try {
+        /* أي قاعدة تانية بتحطه display:none — بنفرض الظهور inline */
+        b.style.setProperty("display", "flex", "important");
+        b.style.setProperty("visibility", "visible", "important");
         if (!b.offsetWidth || !b.offsetHeight) {
           var w = read.querySelector(".wrap");
           if (w && w.firstChild) w.insertBefore(b, w.firstChild);

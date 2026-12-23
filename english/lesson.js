@@ -76,6 +76,8 @@ function hkReviewWrong(){
   var items=(LES.wrong||[]).map(function(w){ return w.ex; }).filter(Boolean);
   if(!items.length) return;
   HKREV.on=true; HKREV.total=items.length;
+  /* نحفظ نتيجة الدرس الأصلية عشان نرجع لها بعد الجولة */
+  HKREV.saved={ex:LES.ex, correct:LES.correct, wrong:LES.wrong};
   LES.ex=items; LES.qi=0; LES.correct=0; LES.wrong=[];
   LES.phase="ex";
   try{ renderExercise(); }catch(e){}
@@ -196,6 +198,15 @@ function feedback(ok, why, box){
 }
 function nextExercise(){ LES.qi++; renderExercise(); }
 function finishExercises(){
+  /* جولة المراجعة خلصت: نرجّع نتيجة الدرس الأصلية ونقفل الجولة —
+     قبل كده كانت الشاشة ترجع لكويز كامل من الأول. */
+  if(HKREV && HKREV.on && HKREV.saved){
+    HKREV.on=false;
+    LES.ex=HKREV.saved.ex; LES.correct=HKREV.saved.correct; LES.wrong=HKREV.saved.wrong;
+    HKREV.saved=null;
+    go("s-result");
+    return;
+  }
   /* البوب-أب مش يغطّي شاشة الأونبوردنغ ولا شاشة النتيجة */
   var onbOn = false;
   try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
