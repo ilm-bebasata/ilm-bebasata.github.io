@@ -448,10 +448,10 @@ function hkReaderCSS(){
   if(document.getElementById('hkRdrCSS')) return;
   var st=document.createElement('style'); st.id='hkRdrCSS';
   st.textContent=[
-    '#s-read .controls{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}',
-    '#s-read .controls .play{flex:0 0 auto;font-size:13px;padding:8px 12px}',
-    '#s-read .controls .ctl{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}',
-    '#s-read .controls .ctl button{flex:1 1 calc(33% - 6px);min-width:0;font-size:11.5px;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}'
+    '#s-read .controls{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;overflow:hidden;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}',
+    '#s-read .controls .play{flex:1 1 100%;font-size:13px;padding:8px 12px}',
+    '#s-read .controls .ctl{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:ltr;width:100%;max-width:100%}',
+    '#s-read .controls .ctl button{min-width:0;width:100%;font-size:11px;padding:7px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}'
   ].join('\n');
   document.head.appendChild(st);
 }
