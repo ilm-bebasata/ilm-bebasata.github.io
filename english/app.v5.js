@@ -238,12 +238,17 @@ var current="s-path";
 
 /* ============ الأصوات ============ */
 var synth=window.speechSynthesis||null;
-var voiceUS=null,voiceGB=null;
+var voiceUS=null,voiceGB=null,chosenVoice=null;
+function lsGet(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function ratePref(){var v=parseFloat(lsGet("hk_rate_v1"));return (v===0.8||v===1||v===1.2)?v:1;}
 function pickVoices(){
   if(!synth) return;
   var vs=synth.getVoices()||[];
   voiceUS=vs.filter(function(v){return /en[-_]US/i.test(v.lang);})[0]||vs.filter(function(v){return /^en/i.test(v.lang);})[0]||null;
   voiceGB=vs.filter(function(v){return /en[-_]GB/i.test(v.lang);})[0]||voiceUS;
+  var sv=lsGet("hk_voice_v1");
+  chosenVoice=(sv?vs.filter(function(v){return v.name===sv;})[0]:null)||chosenVoice||voiceUS||null;
 }
 if(synth){pickVoices();synth.onvoiceschanged=pickVoices;}
 function speak(text,accent,rate,cb){
@@ -251,7 +256,7 @@ function speak(text,accent,rate,cb){
   try{synth.cancel();}catch(e){}
   var u=new SpeechSynthesisUtterance(text);
   u.lang=(accent||"en-US");
-  u.voice=(accent==="en-GB"?voiceGB:voiceUS);
+  u.voice=chosenVoice||(accent==="en-GB"?voiceGB:voiceUS);
   u.rate=rate||1; u.pitch=1;
   if(cb)u.onend=cb;
   synth.speak(u);
@@ -547,7 +552,7 @@ function pathTap(id){
 function openStory(id){
   R.story=STORIES.filter(function(s){return s.id===id;})[0];
   R.ch=Math.min(S.pos[id]||0,R.story.chapters.length-1);
-  R.showAr=false; R.rate=1; R.playing=false;
+  R.showAr=false; R.rate=ratePref(); R.playing=false;
   renderChapter(); go("s-read");
 }
 function closeReader(){stopPlay(); if(R.story)renderLib(); go("s-lib");}
@@ -689,6 +694,43 @@ function hkReaderCSS(){
   ].join('\n');
   document.head.appendChild(st);
 }
+
+/* اختيار الصوت + تذكّر السرعة */
+function fillVoicePicker(sel){
+  if(!sel||!synth) return;
+  var vs=(synth.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang);});
+  if(!vs.length) return;
+  sel.innerHTML=vs.map(function(v){
+    return '<option value="'+String(v.name).replace(/"/g,"&quot;")+'">'+v.name+' · '+v.lang+'</option>';
+  }).join("");
+  if(chosenVoice) sel.value=chosenVoice.name;
+}
+function buildVoicePicker(){
+  var host=document.querySelector("#s-read .controls");
+  if(!host) return;
+  var sel=document.getElementById("rVoice");
+  if(!sel){
+    sel=document.createElement("select");
+    sel.id="rVoice";
+    sel.setAttribute("aria-label","صوت القراءة");
+    sel.title="صوت القراءة";
+    sel.style.cssText="max-width:150px;min-height:32px;padding:2px 6px;border-radius:9px;border:1px solid #2A464E;background:#0F2126;color:#CFE3E6;font:700 12px/1.3 inherit";
+    sel.onchange=function(){
+      var vs=(synth?synth.getVoices():[])||[];
+      chosenVoice=vs.filter(function(v){return v.name===sel.value;})[0]||null;
+      if(sel.value) lsSet("hk_voice_v1",sel.value);
+      if(R.playing){stopPlay();startPlay();}
+    };
+    host.appendChild(sel);
+  }
+  fillVoicePicker(sel);
+  if(synth&&!synth.__hkVoiceHook){
+    synth.__hkVoiceHook=1;
+    var prev=synth.onvoiceschanged;
+    synth.onvoiceschanged=function(){ try{pickVoices();}catch(e){} var x=document.getElementById("rVoice"); if(x) fillVoicePicker(x); if(prev) try{prev();}catch(e){} };
+  }
+}
+
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
   try{ hkReaderCSS(); }catch(e){}
@@ -750,6 +792,7 @@ function renderChapter(){
   document.getElementById("rNext").textContent=(R.ch===st.chapters.length-1)?(lessonOf(st.id)?"اختبار الكلمات ›":"كلمات القصة ›"):"الفصل اللي بعده ›";
   mediaSetup();
   R.sent=0;
+  try{buildVoicePicker();}catch(e){}
 }
 function wordsOf(si){
   var els=document.querySelectorAll('#rText .w[data-s="'+si+'"]');
@@ -829,7 +872,7 @@ function speakSentence(i){
     runTimers(words,i); return;
   }
   var u=new SpeechSynthesisUtterance(sen);
-  u.lang="en-US"; u.voice=voiceUS; u.rate=R.rate;
+  u.lang="en-US"; u.voice=chosenVoice||voiceUS; u.rate=R.rate;
   var usedB=false, WD=null;
   u.onboundary=function(e){
     if(e.name&&e.name!=="word")return;
@@ -951,6 +994,7 @@ try{
 }catch(e){}
 document.getElementById("rSpeed").addEventListener("click",function(){
   R.rate=R.rate===1?0.8:(R.rate===0.8?1.2:1);
+  lsSet("hk_rate_v1",String(R.rate));
   this.textContent="سرعة "+R.rate+"×";
   if(R.playing){stopPlay();startPlay();}
 });
