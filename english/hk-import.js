@@ -218,6 +218,7 @@
     if (S.busy) return;
     S.busy = true;
     S.ocr = true;
+    var pages = 0; /* عدد الصفحات — كان معرّف جوه .then فاللوجر بيرمي ReferenceError */
     title("بنحوّل الصور لنص…");
     prog(3, "بنحمّل أداة الـOCR (أول مرة بس)…");
     var t0 = performance.now();
@@ -233,7 +234,7 @@
       return loadPdfJs().then(function (pdfjsLib) {
         return pdfjsLib.getDocument({ data: S._data.slice() }).promise.then(function (pdf) {
           var n = Math.min(pdf.numPages, MAX_PAGES);
-          var pages = n;
+          pages = n;
           var out = [], confs = [];
           var i = 1;
           return (function loop() {
@@ -282,7 +283,7 @@
       '<div class="row" style="margin-bottom:8px">' +
       '<span class="pill">' + S.pages + ' صفحة</span>' +
       '<span class="pill">' + words + ' كلمة إنجليزي</span>' +
-      (S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
+      (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
       '</div>' +
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
