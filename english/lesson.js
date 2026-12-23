@@ -161,7 +161,7 @@ function finishExercises(){
   }
   /* كويز النهاية: النتيجة نفسها فيها الأرقام — نقفل أي بوب-أب مفتوح قبل ما نعرضها */
   try {
-    var _ce = document.querySelectorAll('.hk-ce-wrap');
+    var _ce = document.querySelectorAll('.hk-ce, .hk-ce-wrap');
     for (var _i = 0; _i < _ce.length; _i++) { if (_ce[_i].parentNode) { _ce[_i].parentNode.removeChild(_ce[_i]); } }
   } catch (e) {}
   // نتيجة الكويز

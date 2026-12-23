@@ -99,10 +99,12 @@
 
   function killCeleb() {
     try {
-      var nodes = document.querySelectorAll('.hk-ce-wrap, .hk-ce-card');
+      /* الطبقة اللي بتعمّي الشاشة اسمها .hk-ce مش .hk-ce-wrap — لازم تتشال كلها */
+      var nodes = document.querySelectorAll('.hk-ce, .hk-ce-wrap, .hk-ce-card');
       for (var i = 0; i < nodes.length; i++) {
-        var w = nodes[i].closest ? (nodes[i].closest('.hk-ce-wrap') || nodes[i]) : nodes[i];
-        if (w && w.parentNode) { w.parentNode.removeChild(w); }
+        var w = nodes[i];
+        var root = w.closest ? (w.closest('.hk-ce') || w.closest('.hk-ce-wrap') || w) : w;
+        if (root && root.parentNode) { root.parentNode.removeChild(root); }
       }
     } catch (e) {}
   }
