@@ -786,10 +786,15 @@
       });
     });
     var gloss = localGloss();
-    var sorted = Object.keys(freq).sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); });
-    var uniqN = sorted.length;
-    var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
-    var picked = sorted.slice(0, want);
+    var uniqN = Object.keys(freq).length;
+    /* نفس منطق الاختيار بتاع الدرس — عشان الرقم اللي في المراجعة يطابق الواقع */
+    var picked = pickHardest(freq, {
+      level: S.level,
+      known: (function () { var o = {}; Object.keys(S.words || {}).forEach(function (k) { o[k] = 1; }); return o; })(),
+      gloss: gloss,
+      min: 15, max: 20
+    });
+    var want = picked.length;
     var local = 0;
     picked.forEach(function (k) { if (gloss[k]) local++; });
     return { local: local, net: picked.length - local, picked: picked.length, total: uniqN };
@@ -851,13 +856,19 @@
     });
     /* المكتبة المحلية الأول — مفيش نداء شبكة للكلمة اللي عندنا معناها */
     var known = localGloss();
-    /* عدد كلمات المفردات: ٥٪ من الكلمات المختلفة، بحد أدنى ٢٠ وبحد أقصى ٦٠
-       (كان ١٠ كلمات لكتاب كامل — قليل جدًا). */
-    var uniqN = Object.keys(freq).length;
-    var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
-    var picked = Object.keys(freq)
-      .sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); })
-      .slice(0, want);
+    /* اختيار المفردات: أصعب كلمات القصة اللي المستخدم مش عارفها (٨–١٢ للقصة
+       القصيرة، ١٥–٢٠ للدرس المستورد) — مش الأكثر تكرارًا. */
+    var userKnown = {};
+    try { Object.keys(S.words || {}).forEach(function (k) { userKnown[k] = 1; }); } catch (e) {}
+    Object.keys(known).forEach(function (k) { userKnown[k] = userKnown[k] || 0; });
+    var picked = pickHardest(freq, {
+      level: S.level,
+      known: (function () { var o = {}; Object.keys(S.words || {}).forEach(function (k) { o[k] = 1; }); return o; })(),
+      gloss: known,
+      min: sents.length < 12 ? 8 : 15,
+      max: sents.length < 12 ? 12 : 20
+    });
+    var want = picked.length;
 
     var done = 0;
     var total = picked.length + Math.max(1, chapters.length);
@@ -932,7 +943,64 @@
     });
 
     Promise.all([seq, synSeq, transSeq]).then(function () {
-      /* ---- معاني المفردات: مكتبتنا الأول، وبعدها القاموس، وبعدها السياق ----
+      /* ---- ترتيب الصعوبة: مستوى الكلمة من VOCAB (Cambridge EVP) ----
+     قبل كده كنا بنختار الأكثر تكرارًا + الأطول، وده بيطلّع كلمات سهلة.
+     دلوقتي: الأصعب الأول (مستوى أعلى)، وبعدها اللي مالهاش معنى عندنا،
+     وبعدها الأكثر تكرارًا في القصة، وبعدها الأطول. */
+  var LV_IDX = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+  var levelMap = null;
+  function buildLevelMap() {
+    if (levelMap) return levelMap;
+    levelMap = {};
+    try {
+      var V = window.VOCAB || {};
+      ["A1", "A2", "B1", "B2", "C1", "C2"].forEach(function (lv) {
+        (V[lv] || []).forEach(function (pair) {
+          var w = String(pair && pair[0] || "").toLowerCase().trim();
+          if (w && !levelMap[w]) levelMap[w] = LV_IDX[lv];
+        });
+      });
+    } catch (e) {}
+    return levelMap;
+  }
+  /* الكلمة المشتقة (carried / lamps / walking) مش في EVP، بس أصلها فيه */
+  function levelOfWord(w, lm) {
+    if (lm[w]) return lm[w];
+    var forms = [];
+    if (/ies$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/es$/.test(w)) forms.push(w.slice(0, -2));
+    if (/s$/.test(w)) forms.push(w.slice(0, -1));
+    if (/ied$/.test(w)) forms.push(w.slice(0, -3) + "y");
+    if (/ed$/.test(w)) { forms.push(w.slice(0, -2)); forms.push(w.slice(0, -1)); }
+    if (/ing$/.test(w)) { forms.push(w.slice(0, -3)); forms.push(w.slice(0, -3) + "e"); }
+    if (/er$/.test(w)) forms.push(w.slice(0, -2));
+    if (/est$/.test(w)) forms.push(w.slice(0, -3));
+    for (var i = 0; i < forms.length; i++) { if (lm[forms[i]]) return lm[forms[i]]; }
+    return 0;
+  }
+  function pickHardest(freq, opts) {
+    opts = opts || {};
+    var lm = buildLevelMap();
+    var storyLv = LV_IDX[opts.level] || 3;
+    var floor = Math.max(1, storyLv - 1); /* أقل من مستواه بكتير = مش مهم */
+    var known = opts.known || {};
+    var haveGloss = opts.gloss || {};
+    var minN = opts.min || 15, maxN = opts.max || 20;
+    var cands = [];
+    Object.keys(freq).forEach(function (w) {
+      if (STOP.indexOf(w) >= 0) return;
+      if (known[w]) return;            /* المستخدم عارفها */
+      var lv = levelOfWord(w, lm) || storyLv;   /* مش في EVP = غالبًا صعبة/نادرة */
+      if (lv < floor) return;           /* أسهل من مستواه بكتير */
+      var score = lv * 100 + (haveGloss[w] ? 0 : 25) + Math.min(freq[w], 5) * 4 + Math.min(w.length, 12);
+      cands.push({ w: w, s: score, lv: lv });
+    });
+    cands.sort(function (a, b) { return b.s - a.s; });
+    var n = Math.max(minN, Math.min(maxN, Math.round(cands.length * 0.25) || minN));
+    return cands.slice(0, n).map(function (c) { return c.w; });
+  }
+
+  /* ---- معاني المفردات: مكتبتنا الأول، وبعدها القاموس، وبعدها السياق ----
          الكتب الحديثة فيها عامية (dork / jerk / screwed up) القاموس بيقصّر معاها
          أو بيجيب معنى أكاديمي غلط، فبناخد معنى الجملة المترجمة نفسها.
          مفيش اختراع معنى: لو مفيش قاموس ولا سياق، المعنى بيتخفي. */
