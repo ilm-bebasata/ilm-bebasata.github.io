@@ -256,19 +256,11 @@
 
   /* ---------------- التوصيل ---------------- */
   function wire() {
+    /* زرار «اتكلم» بقى ملك app.v5.js: هو اللي بيشغّل الصوت وبيحرّك التظليل
+       وبيعمل تسلسل الجمل. hk-pages كان بيسرق الضغطة وstopSpeak() بتحط
+       R.playing=false فالسلسلة كلها تقف والزرار يفضل «وقف» وهو واقف. */
     var play = el('rPlay');
-    if (play && !play.getAttribute('data-hkpages')) {
-      play.setAttribute('data-hkpages', '1');
-      play.addEventListener('click', function (e) {
-        /* كان بيسرق زرار «اتكلم» في الوضع العادي كمان: stopSpeak() بتحط
-           R.playing=false فالسلسلة كلها تقف. نتصرّف بس في وضع الصفحات. */
-        var rd = document.getElementById('s-read');
-        if (!P.pages.length || !rd || !rd.classList.contains('hk-paged')) { return; }
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (P.speaking) { stopSpeak(); } else { speakPage(); }
-      }, true);
-    }
+    if (play) { play.setAttribute('data-hkpages', '1'); }
     var ar = el('rAr'), w2w = el('rW2W');
     [ar, w2w].forEach(function (b) {
       if (!b || b.getAttribute('data-hkpages')) { return; }
