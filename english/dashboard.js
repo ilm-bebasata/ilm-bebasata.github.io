@@ -6,6 +6,7 @@
           (+ hk_streak_v1 نفسه للاسترجاع وحماية يوم الراحة، مش ستريك تاني)
    ES5 · بدون مكتبات · RTL · ثيم غامق
    ============================================================ */
+function dayWord(n){ if(n===1) return 'يوم'; if(n===2) return 'يومين'; if(n>=3&&n<=10) return n+' أيام'; return n+' يوم'; }
 var DASHBOARD = (function () {
   'use strict';
 
@@ -794,7 +795,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-chip"><b>' + s.ch + '</b><span>فصل النهاردة</span></div>' +
         '<div class="hkd-chip"><b>' + s.w + '</b><span>كلمة جديدة</span></div>' +
         '<div class="hkd-chip"><b>' + s.q + '</b><span>كويز</span></div>' +
-        '<div class="hkd-chip"><b>' + n + '</b><span>ستريك</span></div>' +
+        '<div class="hkd-chip"><b>ستريك</b><span>' + dayWord(n) + '</span></div>' +
       '</div>' +
     '</div>';
     /* 7 أيام */
@@ -862,7 +863,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-chip"><b>' + w.met + '/' + w.elapsed + '</b><span>أيام حققت الهدف</span></div>' +
         '<div class="hkd-chip"><b>' + chs + '</b><span>فصل الأسبوع</span></div>' +
         '<div class="hkd-chip"><b>' + wds + '</b><span>كلمة الأسبوع</span></div>' +
-        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>ستريك</span></div>' +
+        '<div class="hkd-chip"><b>ستريك</b><span>' + dayWord(streakRaw().n) + '</span></div>' +
       '</div></div>' +
       '<div class="hkd-sec"><h3>يوم بيوم <span>من السبت</span></h3>' + rows + '</div>';
     UI.tab.innerHTML = h;
@@ -897,7 +898,7 @@ var DASHBOARD = (function () {
     '</div>' +
     '<div class="hkd-sec"><h3>الستريك</h3>' +
       '<div class="hkd-chips">' +
-        '<div class="hkd-chip"><b>' + streakRaw().n + '</b><span>ستريك</span></div>' +
+        '<div class="hkd-chip"><b>ستريك</b><span>' + dayWord(streakRaw().n) + '</span></div>' +
         '<div class="hkd-chip"><b>' + (ST.restored || 0) + '</b><span>مرات الاسترجاع</span></div>' +
       '</div>' +
       '<div class="hkd-note">الستريك بيحميه يوم الراحة اللي بتحجزه، أو استرجاع مرة واحدة مجانًا لو فات يوم واحد خلال ٤٨ ساعة.</div>' +

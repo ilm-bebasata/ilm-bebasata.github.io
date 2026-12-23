@@ -322,6 +322,19 @@
 
   var refs = {};
 
+  /* صيغة عربية سليمة: يوم / يومين / 3-10 أيام / 11+ يوم */
+  function dayWord(n) {
+    if (n === 1) { return 'يوم'; }
+    if (n === 2) { return 'يومين'; }
+    if (n >= 3 && n <= 10) { return n + ' أيام'; }
+    return n + ' يوم';
+  }
+  function streakLabel(n, en) {
+    if (!n) { return en ? 'not started yet' : 'لسه ما بدأتش'; }
+    if (en) { return 'streak · ' + n + (n === 1 ? ' day' : ' days'); }
+    return 'ستريك · ' + dayWord(n);
+  }
+
   function build() {
     var card = el('div', 'hksf');
     card.id = 'hksf-card';
@@ -420,8 +433,12 @@
     var rs = restoreFacts();
     var r = remState();
 
-    refs.num.textContent = String(s.n);
-    refs.unit.textContent = s.n === 0 ? 'لسه ما بدأتش' : 'ستريك';
+    /* الاسم الأول وبعده النقطة وبعده العدد بصيغته: «ستريك · يومين» مش «2 ستريك» */
+    var ENx = false;
+    try { ENx = document.body.classList.contains('hk-en'); } catch (e) {}
+    refs.num.textContent = '';
+    refs.num.style.display = 'none';
+    refs.unit.textContent = streakLabel(s.n, ENx);
 
     if (d.usedDay) {
       refs.dayoff.className = 'hksf-line is-on';
