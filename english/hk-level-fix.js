@@ -198,7 +198,7 @@
     } catch (e) {}
     try {
       var onbS = JSON.parse(localStorage.getItem('hk_onb_v1') || 'null');
-      if (onbS && !onbS.done) return false;
+      if (!onbS || !onbS.done) return false;
     } catch (e) {}
     try { if (typeof window.go === 'function') window.go('s-levels'); } catch (e) {}
     return true;
