@@ -212,6 +212,8 @@ function go(id){
   var nav=NAVMAP[id]||"s-path";
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
   var hideNav=(id==="s-celebrate"||id==="s-read"||id==="s-words"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
+  /* زرار «تدريب» العايم مبيظهرش في «كلماتي» كمان (كان بيلزق جوه عنصر عايم بحجم 37×14) */
+  var hideFab=hideNav||id==="s-mine";
   var nb=document.querySelector(".nav");
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";
@@ -224,7 +226,7 @@ function go(id){
   /* زرار «تدريب» العايم كان بيغطي محتوى الكروت في شاشات الدرس */
   try{
     var fab=document.getElementById('hkpFab');
-    if(fab) fab.style.display = hideNav ? 'none' : '';
+    if(fab) fab.style.display = hideFab ? 'none' : '';
   }catch(e){}
   /* بانل اختبار المستوى كان بيفضل مغطي الشاشة بعد التنقل */
   try{

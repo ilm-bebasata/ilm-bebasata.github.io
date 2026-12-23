@@ -524,6 +524,10 @@
       try { if (!onbDone && window.HKONB && typeof HKONB.active === "function" && HKONB.active()) return; } catch (e) {}
       var onb2 = document.getElementById("hkOnb");
       if (!onbDone && onb2 && !onb2.classList.contains("hide")) return;
+      /* مايفتحش والدليل فوق تمرين أو قراءة — كان بيغطي الشاشة ويمنع كل الدوسات */
+      var cur = window.current || "";
+      if (cur === "s-read" || cur === "s-ex" || cur === "s-quiz" || cur === "s-result" ||
+          cur === "s-celebrate" || cur === "s-intro" || cur === "s-cards" || cur === "s-guide") return;
       clearInterval(t);
       showOverlay();
     }, 400);
