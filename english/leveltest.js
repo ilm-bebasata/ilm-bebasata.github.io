@@ -434,6 +434,13 @@ function grade(st){
   return {level:ORDER[idx], ok:ok, total:st.answers.length, per:per, ability:Math.round(ab * 100) / 100, at:Date.now()};
 }
 function recordResult(res){
+  /* نتيجة الاختبار دليل على المستوى: لازم تفتح المستوى اللي وصله،
+     وإلا كان القفل بيمنع تطبيق النتيجة فالمستخدم يشوف C2 ومستواه يفضل B1. */
+  try {
+    var un = unlockedIdx(), ri = ORDER.indexOf(res.level);
+    if (ri > un) localStorage.setItem("hk_unlocked_v1", res.level);
+  } catch (e) {}
+  try { if (ORDER.indexOf(res.level) >= 0) setLevel(res.level, "test"); } catch (e) {}
   var p = prog(), rec = levelRec(p, res.level);
   rec.tests++;
   rec.last = res.ok;
@@ -448,8 +455,9 @@ function recordResult(res){
 function setLevel(code, why){
   code = String(code || "").toUpperCase();
   if (ORDER.indexOf(code) < 0) return null;
-  /* قفل: مفيش نقل لمستوى أعلى من المسموح — بيرجع لمستواه بهدوء من غير أي كتابة */
-  if (!canGo(code)) return null;
+  /* قفل: مفيش نقل لمستوى أعلى من المسموح — بيرجع لمستواه بهدوء من غير أي كتابة.
+     استثناء: نتيجة اختبار تحديد المستوى بتفتح المستوى بنفسها. */
+  if (why !== "test" && !canGo(code)) return null;
   var from = currentLevel();
   var kept = appCounts();
   try { localStorage.setItem(K_LEVEL, code); } catch(e){}
