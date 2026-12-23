@@ -56,6 +56,11 @@
     var missing = findBlock(list, ["قصص كلماتك الناقصة", "Stories for your missing"]);
     var bar = list.querySelector(".hkx-bar");
 
+    /* نضّف أي زرار «شوف المزيد» مكرر (كان كل لفة ترتيب تسيب واحد زيادة في الآخر) */
+    [].slice.call(list.querySelectorAll(".ghost")).filter(function (b) {
+      return /شوف المزيد/.test(b.textContent || "");
+    }).forEach(function (b, i) { if (i > 0 && b.parentNode) b.parentNode.removeChild(b); });
+
     /* الترقيم الأول، عشان زرار «شوف المزيد» يبقى موجود قبل الترتيب
        (كان بيطلع فوق خالص قبل عنوان «قصص» لأنه ماكانش جوه قايمة الترتيب) */
     paginate(list, storyCards);
