@@ -380,7 +380,7 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
   background:var(--ds-surface)!important;border-top:1px solid var(--ds-border)!important;
   padding:var(--ds-s2) 0 calc(var(--ds-s2) + env(safe-area-inset-bottom));
 }
-.nav button{color:var(--ds-ink-2)!important;font-size:var(--ds-fs-xs)!important;font-weight:700}
+.nav button{color:var(--ds-ink-2)!important;font-size:16px!important;font-weight:700}
 .nav button.on{color:var(--ds-accent)!important}
 .nav svg{width:22px;height:22px}
 
@@ -680,7 +680,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .brand{font-size:var(--ds-fs-xs)!important}
 .sec-title{font-size:var(--ds-fs-md)!important}
 .sec-title span{font-size:var(--ds-fs-xs)!important}
-.nav button{font-size:var(--ds-fs-xs)!important}
+.nav button{font-size:16px!important}
 .hintline,.story .meta,.story .sub,.lvl .d,.lvl p,.hkd-cs,.hks-sub,.hks-due,.hkx-note,
 .pn-lab,.exmeta,.rhead .chap{font-size:var(--ds-fs-sm)!important}
 .nm,.pr,.hkd-fire,.hkx-pill,.hks-tag,.hkr-hint,.hkl-note,.gc-fabd{font-size:var(--ds-fs-xs)!important}
