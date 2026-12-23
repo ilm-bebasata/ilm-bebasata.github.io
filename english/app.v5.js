@@ -35,6 +35,20 @@ function hkDhikr(){
   return HK_DHIKR[i];
 }
 /* احتفال نهاية الدرس: يظهر مرة، وزراره يودّي على النتيجة */
+/* مدخل لشاشة الحصيلة الكاملة (s-vocab) من «كلماتي» — كانت مفيش طريقة توصلها */
+function hkVocabEntry(){
+  var host=document.getElementById('s-mine');
+  if(!host) return;
+  var wrap=host.querySelector('.wrap');
+  if(!wrap || wrap.querySelector('#hkVocabEntry')) return;
+  var b=document.createElement('button');
+  b.id='hkVocabEntry';
+  b.className='ghost';
+  b.style.cssText='width:100%;margin:10px 0 4px';
+  b.textContent='حصيلة مستواك كاملة ›';
+  b.onclick=function(){ go('s-vocab'); };
+  wrap.appendChild(b);
+}
 function hkShowCelebrate(){
   try{
     var t=window.LES&&LES.ex?LES.ex.length:0, k=window.LES?LES.correct:0;
@@ -79,6 +93,7 @@ function go(id){
   document.body.style.paddingBottom=hideNav?"0px":"86px";
   if(id==="s-path") renderPath();
   try{ hkDecorate(id); }catch(e){}
+  try{ if(id==='s-mine') hkVocabEntry(); }catch(e){}
   window.scrollTo(0,0);
 }
 var current="s-path";
