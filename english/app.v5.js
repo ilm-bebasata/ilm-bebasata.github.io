@@ -296,7 +296,7 @@ function renderLevels(){
   if(!box) return;
   var html="";
   LEVELS.forEach(function(L){
-    var arr=STORIES.filter(function(s){return s.level===L.code && !s.imported && !s.isBook && !s.book;});
+    var arr=STORIES.filter(function(s){return s.level===L.code && !s.imported;});
     var cov=levelCoverage(L.code);
     var pct=cov.total?Math.round(cov.learned/cov.total*100):0;
     html+='<button class="card lvl '+L.code.toLowerCase()+'" onclick="openLevel(\''+L.code+'\')">'+
@@ -314,7 +314,7 @@ function renderLevels(){
 }
 function openLevel(code){libLevel=code;renderLib();go("s-lib");}
 function renderLib(){
-  var arr=STORIES.filter(function(s){return s.level===libLevel && !s.imported && !s.isBook && !s.book;});
+  var arr=STORIES.filter(function(s){return s.level===libLevel && !s.imported;});
   var LV=LEVELS.filter(function(x){return x.code===libLevel;})[0]||{name:"",desc:""};
   document.getElementById("libTitle").textContent="قصص "+LV.name;
   document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+arr.length+" قصة";
@@ -392,7 +392,7 @@ function celebrate(xp,msg,stars){
   go("s-celebrate");
 }
 
-function pathList(){var c=libLevel||"A1";return STORIES.filter(function(s){return s.level===c && !s.imported && !s.isBook && !s.book;});}
+function pathList(){var c=libLevel||"A1";return STORIES.filter(function(s){return s.level===c && !s.imported;});}
 /* عدّ عربي مصري للفقاعة: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد */
 function arWords(n){
   n=Math.round(Number(n)||0);
