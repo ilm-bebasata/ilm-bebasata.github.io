@@ -125,6 +125,20 @@
     return false;
   }
 
+  /* مستوى الكلمة: بنك EVP الأول، ولو مش موجود نقدّره من ترددها في NGSL */
+  function impliedLevel(w) {
+    var bl = levelOf(w);
+    if (bl) return bl;
+    var r = rankOf(w);
+    if (!r) return 6;                 /* برّه NGSL = الأصعب */
+    if (r <= 500) return 1;
+    if (r <= 1000) return 2;
+    if (r <= 2000) return 3;
+    if (r <= 3000) return 4;
+    if (r <= 4000) return 5;
+    return 6;
+  }
+
   function arabicOf(w, gloss) {
     var bank = (window.HK_MSA || {});
     if (bank[w]) return bank[w];                     /* قاموس الفصحى أولاً */
@@ -236,15 +250,16 @@
     Object.keys(freq).forEach(function (w) {
       if (!lowerSeen[w]) return;                 /* أسماء العلم */
       if (mine[w]) return;                       /* المستخدم عارفها */
-      var bl = levelOf(w);
-      if (bl && bl <= LV[uLv]) return;           /* بنك EVP: ≤ مستوى المستخدم = سهلة، تتشال */
+      var stLv = LV[st.level] || LV[uLv];
+      if (impliedLevel(w) < stLv) return;        /* أسهل من مستوى القصة = تتشال */
       var rank = rankOf(w);
       if (rank && rank <= floor) return;          /* فلتر مساعد: من أشهر كلمات الإنجليزي */
       if (lemmaBasic(w)) return;                   /* lemma في أهم ٢٠٠٠ = أساسية */
       var ar = arabicOf(w, gloss);
       if (!ar) return;                           /* مفيش معنى متأكد = مانعرضهاش */
+      var bl3lvl = levelOf(w);
       /* الترتيب: مستوى البنك الأول (الأعلى = أصعب)، وبعده التردد للكلمات اللي مش في البنك */
-      var hard = bl ? (7 - bl) * 1000 : (rank ? 600 + (rank / 2000) * 100 : 900);
+      var hard = bl3lvl ? (7 - bl3lvl) * 1000 : (rank ? 600 + (rank / 2000) * 100 : 900);
       var score = hard + Math.min(w.length, 12) + (freq[w] >= 2 ? 8 : 0);
       cands.push({ w: w, ar: ar, s: score });
     });
@@ -253,7 +268,7 @@
     /* ------- سلّم التكميل (قرار محمد ٢٣/١٢): مفيش قصة أقل من ٥ كلمات -------
        (١) كلمات أعلى من مستوى المستخدم  (٢) كلمات على مستواه  (٣) أندر كلمات النص.
        ممنوع التكميل بكلمات تحت مستواه. */
-    var midCands = [], rareCands = [], rareAll = [];
+    var midCands = [], rareCands = [], rareAll = [], rareOk = [];
     Object.keys(freq).forEach(function (w) {
       if (!lowerSeen[w]) return;
       if (mine[w]) return;
@@ -261,16 +276,19 @@
       var ar2 = arabicOf(w, gloss);
       if (!ar2) return;
       var rk0 = rankOf(w);
+      var il0 = impliedLevel(w);
       rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+      if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
       if (lemmaBasic(w)) return;                  /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
       if (rk0 && rk0 <= floor) return;
-      var bl3 = levelOf(w);
-      if (bl3 && bl3 === LV[uLv]) { midCands.push({ w: w, ar: ar2, s: 0 }); }
+      var il = impliedLevel(w);
+      if (il === (LV[st.level] || LV[uLv])) { midCands.push({ w: w, ar: ar2, s: 0 }); }
       var rk = rankOf(w);
       rareCands.push({ w: w, ar: ar2, s: rk ? rk : 5000 });   /* برّه NGSL = أندر */
     });
     midCands.sort(function (a, b) { return b.w.length - a.w.length; });
     rareAll.sort(function (a, b) { return b.s - a.s; });
+    rareOk.sort(function (a, b) { return b.s - a.s; });
     rareCands.sort(function (a, b) { return b.s - a.s; });
     /* الأمان أولًا: كلمات القايمة القديمة اللي لسه صعبة بتفضل زي ما هي
        (كاتبها إنسان)، وبنشيل السهل بس، وبعدين نكمّل من المحسوب.
@@ -280,8 +298,8 @@
     var kept = [];
     oldKeys.forEach(function (w) {
       if (mine[w]) return;                         /* عارفها = نشيلها */
-      var bl2 = levelOf(w);
-      if (bl2 && bl2 <= LV[uLv]) return;           /* البنك: ≤ مستوى المستخدم = سهلة */
+      var stLv2 = LV[st.level] || LV[uLv];
+      if (impliedLevel(w) < stLv2) return;         /* أسهل من مستوى القصة = تتشال */
       var r = rankOf(w);
       if (r && r <= floor) return;                  /* التردد المساعد */
       if (lemmaBasic(w)) return;                    /* lemma في أهم ٢٠٠٠ = أساسية */
@@ -302,8 +320,8 @@
     addTier(cands, 10);      /* (١) أصعب من مستواه — لحد ١٠ */
     addTier(midCands, 8);    /* (٢) على مستواه — لحد ٨ */
     addTier(rareCands, 8);   /* (٣) أندر كلمات النص (بعد استبعاد الأساسي) — لحد ٨ */
-    addTier(rareAll, 5);     /* (٤) شبكة أمان: الحد الأدنى المطلق ٥ كلمات */
-    addTier(rareAll, 8);     /* (٥) كمّل لحد ٨ لو ممكن */
+    addTier(rareOk, 8);      /* (٤) كمّل لحد ٨ بكلمات على مستوى القصة أو أصعب */
+    addTier(rareAll, 5);     /* (٥) شبكة أمان: الحد الأدنى المطلق ٥ كلمات */
     if (!out.length) return null;               /* نص مفيهوش ولا كلمة قابلة للعرض */
     return out.slice(0, 10);
   }
