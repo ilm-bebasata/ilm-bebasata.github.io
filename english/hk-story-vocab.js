@@ -283,11 +283,13 @@
       if (rk0 && rk0 <= floor) return;
       var il = impliedLevel(w);
       if (il === (LV[st.level] || LV[uLv])) { midCands.push({ w: w, ar: ar2, s: 0 }); }
+      if (il < (LV[st.level] || LV[uLv])) return;             /* أسهل من مستوى القصة = ممنوع */
       var rk = rankOf(w);
       rareCands.push({ w: w, ar: ar2, s: rk ? rk : 5000 });   /* برّه NGSL = أندر */
     });
     midCands.sort(function (a, b) { return b.w.length - a.w.length; });
     rareAll.sort(function (a, b) { return b.s - a.s; });
+    rareOk.sort(function (a, b) { return b.s - a.s; });
     rareOk.sort(function (a, b) { return b.s - a.s; });
     rareCands.sort(function (a, b) { return b.s - a.s; });
     /* الأمان أولًا: كلمات القايمة القديمة اللي لسه صعبة بتفضل زي ما هي
@@ -321,7 +323,8 @@
     addTier(midCands, 8);    /* (٢) على مستواه — لحد ٨ */
     addTier(rareCands, 8);   /* (٣) أندر كلمات النص (بعد استبعاد الأساسي) — لحد ٨ */
     addTier(rareOk, 8);      /* (٤) كمّل لحد ٨ بكلمات على مستوى القصة أو أصعب */
-    addTier(rareAll, 5);     /* (٥) شبكة أمان: الحد الأدنى المطلق ٥ كلمات */
+    /* قرار محمد: ممنوع التكميل بكلمة أسهل من مستوى القصة.
+       لو القصة مفيهاش غير ٣-٤ كلمات فوق الأرضية، نعرضهم — أربعة صعبة أنفع من عشرة نصهم سهل. */
     if (!out.length) return null;               /* نص مفيهوش ولا كلمة قابلة للعرض */
     return out.slice(0, 10);
   }
@@ -351,7 +354,7 @@
       if (n < 5) shortList.push(st.id + ' (' + n + ')');
     });
     try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 2, short: shortList.length, shortList: shortList.slice(0, 40) }; } catch (e) {}
-    if (shortList.length) { try { console.warn('HK_VOCAB_GUARD: ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
+    if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
