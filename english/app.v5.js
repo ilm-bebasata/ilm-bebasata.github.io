@@ -311,7 +311,8 @@ function pathTapStep(i){
   if(i>done){ toastMsg("خلّص الخطوة اللي قبلها الأول"); return; }
   if(i===2 && typeof startWordTest==='function'){ LES.story=st; if(startWordTest()) return; }
   if(i===3 && typeof startQuiz==='function'){ LES.story=st; startQuiz(); return; }
-  openStory(st.id);
+  if(i===0){ openStory(st.id); return; }          /* الكلمات: صفحة المفردات والقواعد */
+  startStory(st.id);                              /* القصة: القارئ مباشرة */
 }
 function pathTap(id){
   var L=pathList(); var gi=-1;
