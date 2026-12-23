@@ -186,6 +186,20 @@
   }
 
   /* ---------- مفيش مستوى مختار؟ شاشة الاختيار بدل افتراض A1 ---------- */
+  /* الأونبوردنغ لسه شغّال؟ (شاشة الترحيب أو حالة مش مكتملة) */
+  function onbBlocking() {
+    try { if (window.HKONB && typeof HKONB.active === 'function' && HKONB.active()) return true; } catch (e) {}
+    try {
+      var ob = document.getElementById('hkOnb');
+      if (ob && !ob.classList.contains('hide') && getComputedStyle(ob).display !== 'none') return true;
+    } catch (e) {}
+    try {
+      var onbS = JSON.parse(localStorage.getItem('hk_onb_v1') || 'null');
+      if (!onbS || !onbS.done) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function gate() {
     if (get()) return false;
     /* الأونبوردنغ نفسه بيسأل عن المستوى (سؤال 1 من 2)، فمينفعش نقلب الشاشة
@@ -302,6 +316,7 @@
     if (!get()) {
       setTimeout(function () {
         if (get()) return;
+        if (onbBlocking()) return;
         try { if (typeof window.go === 'function') window.go('s-levels'); } catch (e) {}
         try { if (typeof window.toastMsg === 'function') window.toastMsg('اختار مستواك الأول عشان نبدأ من مكانك الصح'); } catch (e) {}
       }, 60);

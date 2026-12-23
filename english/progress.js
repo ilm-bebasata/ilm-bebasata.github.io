@@ -68,11 +68,17 @@ function renderVocabList(){
     '</div>';
   });
   if(list.length>shownList.length){
-    html+='<button class="ghost" style="width:100%;margin:10px 0 4px" onclick="vocabMore()">شوف المزيد ('+(list.length-shownList.length)+' فاضل)</button>';
+    html+='<button class="ghost" style="width:100%;margin:10px 0 4px" onclick="vocabMore()">شوف المزيد ('+leftWords(list.length-shownList.length)+')</button>';
   }
   box.innerHTML=html;
 }
 function vocabMore(){ vocabShown+=VOCAB_PAGE; renderVocabList(); }
+function leftWords(n){
+  if(n===1) return 'كلمة واحدة فاضلة';
+  if(n===2) return 'كلمتين فاضلتين';
+  if(n>=3&&n<=10) return n+' كلمات فاضلة';
+  return n+' كلمة فاضلة';
+}
 function toggleVocabWord(key,en,btn){
   if(S.words[key]){delete S.words[key];toast("اتشالت من مكتبتك");}
   else{S.words[key]={en:en,ar:(VOCAB[vocabLevel]||[]).filter(function(p){return norm(p[0])===key;}).map(function(p){return p[1];})[0]||"",story:"",ctx:"",ts:Date.now()};toast("اتضافت لمكتبتك ✓");}

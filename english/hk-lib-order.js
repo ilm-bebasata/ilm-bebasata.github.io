@@ -25,6 +25,13 @@
     return null;
   }
 
+  function leftStories(n) {
+    if (n === 1) return "قصة واحدة فاضلة";
+    if (n === 2) return "قصتان فاضلتان";
+    if (n >= 3 && n <= 10) return n + " قصص فاضلة";
+    return n + " قصة فاضلة";
+  }
+
   var LIB_PAGE = 20, libExpanded = false;
   function paginate(list, storyCards) {
     if (!storyCards.length) return;
@@ -36,7 +43,7 @@
       var b = document.createElement("button");
       b.id = "hkLibMore"; b.className = "ghost";
       b.style.cssText = "width:100%;margin:10px 0 4px";
-      b.textContent = "شوف المزيد (" + (storyCards.length - limit) + " قصة فاضلة)";
+      b.textContent = "شوف المزيد (" + leftStories(storyCards.length - limit) + ")";
       b.onclick = function () { libExpanded = true; reorder(); };
       storyCards[limit].parentNode.insertBefore(b, storyCards[limit]);
     }
