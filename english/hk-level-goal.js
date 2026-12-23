@@ -104,6 +104,20 @@
       }
       var nEl = card.querySelector(".lvl-n");
       if (nEl) nEl.textContent = "· " + s.stories + " قصة";
+      else {
+        /* كارت اتبنى من ريندرر تاني (من غير span) — نصلّح رقمه من نفس المصدر */
+        var pEl = card.querySelector("p");
+        if (pEl) {
+          var parts = (pEl.textContent || "").split(" · ");
+          if (parts.length >= 2) {
+            var cnt = s.stories + " " + (s.stories === 1 ? "قصة" : (s.stories === 2 ? "قصتين" : "قصة"));
+            if (parts[parts.length - 1].replace(/\s+/g, " ").trim() !== cnt) {
+              parts[parts.length - 1] = cnt;
+              pEl.textContent = parts.join(" · ");
+            }
+          }
+        }
+      }
       line.textContent = "خلصت " + s.read + " من " + s.stories + " قصة · " + s.known + " من " + s.words + " كلمة";
       if (s.storyDone && s.wordDone && !card.querySelector(".hk-goal-done")) {
         var d = document.createElement("div");
