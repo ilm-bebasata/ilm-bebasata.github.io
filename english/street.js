@@ -39,37 +39,37 @@ var STREET=[
      {
       "sp": "Barista",
       "en": "Hi! What can I get you?",
-      "ar": "أهلاً! أطلب إيه؟",
+      "ar": "مرحباً! ماذا أقدّم لك؟",
       "note": "What can I get you؟ معناها «تطلب إيه؟»، مش سؤال عن اللي هتجيبه."
      },
      {
       "sp": "Salem",
       "en": "Hi. One coffee, please.",
-      "ar": "أهلاً. قهوة واحدة لو سمحت.",
+      "ar": "مرحباً. قهوة واحدة، من فضلك.",
       "note": ""
      },
      {
       "sp": "Barista",
       "en": "Small or big?",
-      "ar": "صغير ولا كبير؟",
+      "ar": "صغيرة أم كبيرة؟",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Big, please. How much?",
-      "ar": "كبير لو سمحت. بكام؟",
+      "ar": "كبيرة، من فضلك. بكم؟",
       "note": ""
      },
      {
       "sp": "Barista",
       "en": "Thirty.",
-      "ar": "تلاتين.",
+      "ar": "ثلاثون.",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Okay. Here you are.",
-      "ar": "ماشي. اتفضل.",
+      "ar": "حسناً. تفضّل.",
       "note": "Here you are = اتفضل، بتتقال وإحنا بندي حاجة."
      }
     ]
@@ -80,37 +80,37 @@ var STREET=[
      {
       "sp": "Barista",
       "en": "Thanks. Milk and sugar?",
-      "ar": "شكرًا. لبن وسكر؟",
+      "ar": "شكراً. حليب وسكر؟",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Milk, no sugar.",
-      "ar": "لبن، من غير سكر.",
+      "ar": "حليب، بلا سكر.",
       "note": ""
      },
      {
       "sp": "Barista",
       "en": "Take a seat. Two minutes.",
-      "ar": "اقعد. دقيقتين.",
+      "ar": "اجلس. دقيقتان.",
       "note": "Take a seat = اقعد، ألطف من Sit down."
      },
      {
       "sp": "Salem",
       "en": "Okay. I'll wait here.",
-      "ar": "ماشي. هستنى هنا.",
+      "ar": "حسناً. سأنتظر هنا.",
       "note": ""
      },
      {
       "sp": "Barista",
       "en": "Here you go. Careful, it's hot.",
-      "ar": "اتفضل. خد بالك، سخن.",
+      "ar": "تفضّل. احترس، إنها ساخنة.",
       "note": "Here you go = اتفضل. Careful = خد بالك."
      },
      {
       "sp": "Salem",
       "en": "Thanks a lot. Have a good day. See you.",
-      "ar": "شكرًا جزيلاً. يومك سعيد. أشوفك.",
+      "ar": "شكراً جزيلاً. طاب يومك. إلى اللقاء.",
       "note": "See you = سلام، وداع بسيط."
      }
     ]
@@ -205,37 +205,37 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Are you free?",
-      "ar": "فاضي؟",
+      "ar": "هل أنت متفرّغ؟",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Yeah, hop in. Where to?",
-      "ar": "آه، اتفضل اركب. رايح فين؟",
+      "ar": "نعم، اركب. إلى أين؟",
       "note": "hop in = اركب بسرعة، بنقولها للتاكسي والعربية."
      },
      {
       "sp": "Salem",
       "en": "Tahrir Square, near the metro.",
-      "ar": "التحرير، جنب المترو.",
+      "ar": "التحرير، قرب المترو.",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Right. Twenty minutes with this traffic.",
-      "ar": "طيب. عشرين دقيقة بالزحمة دي.",
+      "ar": "حسناً. عشرون دقيقة مع هذا الزحام.",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Can you take the bridge? I'm in a hurry.",
-      "ar": "ممكن تاخد الكوبري؟ أنا مستعجل.",
+      "ar": "هل يمكنك أن تسلك الجسر؟ أنا مستعجل.",
       "note": "in a hurry = مستعجل، مش «في سرعة»."
      },
      {
       "sp": "Driver",
       "en": "The bridge is jammed. I'll go the back way.",
-      "ar": "الكوبري واقف. هاخد الطريق الجانبي.",
+      "ar": "الجسر مزدحم. سأسلك الطريق الخلفي.",
       "note": "jammed = واقف زحمة خالص. the back way = الطريق الجانبي."
      }
     ]
@@ -246,37 +246,37 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "How much will that cost me?",
-      "ar": "هيكلفني كام؟",
+      "ar": "كم سيكلّفني ذلك؟",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Sixty, give or take.",
-      "ar": "ستين، زي كده.",
+      "ar": "ستون، تقريباً.",
       "note": "give or take = تقريبًا، بزيادة أو نقص شوية."
      },
      {
       "sp": "Salem",
       "en": "Fine. Drop me at the corner.",
-      "ar": "ماشي. نزلني على الناصية.",
+      "ar": "حسناً. أنزلني عند الزاوية.",
       "note": "Drop me = نزلني."
      },
      {
       "sp": "Driver",
       "en": "Here we are. Sixty-five on the meter.",
-      "ar": "وصلنا. خمسة وستين على العداد.",
+      "ar": "وصلنا. خمسة وستون على العدّاد.",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Keep the change.",
-      "ar": "خلي الباقي.",
+      "ar": "احتفظ بالباقي.",
       "note": "Keep the change = سيب الباقي ليك."
      },
      {
       "sp": "Driver",
       "en": "Cheers. Mind the step.",
-      "ar": "تسلم. خد بالك من الدرجة.",
+      "ar": "شكراً. احترس من الدرجة.",
       "note": "Mind the step = خد بالك من الدرجة، تحذير ودود."
      }
     ]
@@ -371,37 +371,37 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Fikry, the boiler's been out for nine days. I've had cold showers all week.",
-      "ar": "يا فكري، البويلر باظ من تسع أيام. أخدت دش بارد طول الأسبوع.",
+      "ar": "يا فكري، السخّان معطّل منذ تسعة أيام. استحممت بماء بارد طوال الأسبوع.",
       "note": "out = باظ ووقف عن الشغل، مش «برة»."
      },
      {
       "sp": "Fikry",
       "en": "I've been meaning to sort it. The plumber's been snowed under.",
-      "ar": "كنت ناوي أظبطها. السباك عنده شغل فوق طاقته.",
+      "ar": "كنت أنوي إصلاحه. السبّاك غارق في العمل.",
       "note": "been meaning to = كنت ناوي. snowed under = غرقان في شغل."
      },
      {
       "sp": "Salem",
       "en": "That's what you said last Tuesday. Meanwhile I'm paying full rent.",
-      "ar": "ده اللي قلته التلات اللي فات. وأنا بدفع الإيجار كامل في نفس الوقت.",
+      "ar": "هذا ما قلته الثلاثاء الماضي. وفي الوقت نفسه أدفع الإيجار كاملاً.",
       "note": ""
      },
      {
       "sp": "Fikry",
       "en": "It'll get fixed. These things take time.",
-      "ar": "هتتصلح. الحاجات دي بتاخد وقت.",
+      "ar": "سيُصلَح. هذه الأمور تستغرق وقتاً.",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Nine days isn't time, it's taking the mickey.",
-      "ar": "تسع أيام مش وقت، ده استهبال.",
+      "ar": "تسعة أيام ليست وقتاً، هذا استهزاء.",
       "note": "taking the mickey = بيستهبل عليك، عامية بريطانية."
      },
      {
       "sp": "Fikry",
       "en": "There's no need for that.",
-      "ar": "مفيش داعي للكلام ده.",
+      "ar": "لا داعي لهذا الكلام.",
       "note": ""
      }
     ]
@@ -412,37 +412,37 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Look, I'm not trying to fall out with you.",
-      "ar": "بص، أنا مش عايز أتخانق معاك.",
+      "ar": "انظر، أنا لا أريد أن أتخاصم معك.",
       "note": "fall out with = أتخانق أو أزعل من حد."
      },
      {
       "sp": "Fikry",
       "en": "Then let's keep it civil. I'll call him again today.",
-      "ar": "يبقى خلينا محترمين. هكلمه تاني النهاردة.",
+      "ar": "إذن لنبقَ مؤدبين. سأتصل به اليوم مرة أخرى.",
       "note": "keep it civil = خلينا مؤدبين."
      },
      {
       "sp": "Salem",
       "en": "I'd rather have a date than a promise. Can he come Thursday?",
-      "ar": "أنا عايز ميعاد مش وعد. يقدر يجي الخميس؟",
+      "ar": "أريد موعداً لا وعداً. هل يستطيع المجيء الخميس؟",
       "note": "I'd rather have X than Y = أفضل X على Y."
      },
      {
       "sp": "Fikry",
       "en": "I'll pin him down for Thursday. If he doesn't show, I'll knock something off the rent.",
-      "ar": "هجبره يحدد الخميس. ولو مجاش، هخصم من الإيجار.",
+      "ar": "سألزمه بالخميس. وإن لم يحضر، سأخصم من الإيجار.",
       "note": "pin him down = ألزمه بميعاد. knock something off = أخصم جزء."
      },
      {
       "sp": "Salem",
       "en": "Now we're talking. Get it in writing, yeah?",
-      "ar": "كده بنتكلم. اكتبها في ورقة، ماشي؟",
+      "ar": "الآن نتكلم بجدية. اكتبها في ورقة، اتفقنا؟",
       "note": "Now we're talking = كده بنتكلم. in writing = مكتوب."
      },
      {
       "sp": "Fikry",
       "en": "Fair enough. I'll text you tonight.",
-      "ar": "كلام معقول. هبعتلك رسالة بالليل.",
+      "ar": "كلام معقول. سأرسل لك رسالة الليلة.",
       "note": "Fair enough = تمام، كلام معقول."
      }
     ]
@@ -537,37 +537,37 @@ var STREET=[
      {
       "sp": "Mark",
       "en": "Thanks for coming in. Did you find us okay?",
-      "ar": "شكرًا إنك جيت. وصلت بسهولة؟",
+      "ar": "شكراً لحضورك. هل وصلت بسهولة؟",
       "note": "Did you find us okay؟ = وصلت بسهولة؟، مجاملة قبل المقابلة."
      },
      {
       "sp": "Salem",
       "en": "Yes, no trouble at all. The directions were clear.",
-      "ar": "أيوه، من غير أي مشكلة. الاتجاهات كانت واضحة.",
+      "ar": "نعم، بلا أي مشكلة. كانت الإرشادات واضحة.",
       "note": "no trouble at all = من غير أي مشكلة."
      },
      {
       "sp": "Mark",
       "en": "Good. Tell me a bit about what you're doing now.",
-      "ar": "كويس. احكيلي شوية بتعمل إيه دلوقتي.",
+      "ar": "جيد. حدّثني قليلاً عمّا تفعله الآن.",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "I'm in charge of a small support team. I've been there three years.",
-      "ar": "أنا مسؤول عن فريق دعم صغير. بقالي تلات سنين هناك.",
+      "ar": "أنا مسؤول عن فريق دعم صغير. أمضيت ثلاث سنوات هناك.",
       "note": ""
      },
      {
       "sp": "Mark",
       "en": "And why are you looking to move on?",
-      "ar": "وليه عايز تتحرك من مكانك؟",
+      "ar": "ولماذا تريد الانتقال؟",
       "note": "move on = تتحرك لمكان تاني، يعني تسيب الشغل."
      },
      {
       "sp": "Salem",
       "en": "I've taken it about as far as I can there. I need a bigger challenge.",
-      "ar": "وصلت لآخر حد ممكن هناك. محتاج تحدي أكبر.",
+      "ar": "بلغت أقصى ما يمكنني هناك. أحتاج تحدياً أكبر.",
       "note": "gone as far as I can = وصلت لآخر مدى ممكن."
      }
     ]
@@ -578,37 +578,37 @@ var STREET=[
      {
       "sp": "Mark",
       "en": "That's fair. What would you bring to this role?",
-      "ar": "كلام معقول. هتضيف إيه للوظيفة دي؟",
+      "ar": "هذا منطقي. ماذا ستضيف إلى هذه الوظيفة؟",
       "note": "bring to the role = تضيف إيه، سؤال مقابلات ثابت."
      },
      {
       "sp": "Salem",
       "en": "Hands-on experience, and I don't shy away from hard calls.",
-      "ar": "خبرة عملية، ومش بتهرب من القرارات الصعبة.",
+      "ar": "خبرة عملية، ولا أتهرّب من القرارات الصعبة.",
       "note": "hands-on = عملية بالممارسة. shy away from = أهرب من. hard calls = قرارات صعبة."
      },
      {
       "sp": "Mark",
       "en": "Can you give me an example?",
-      "ar": "تقدر تديني مثال؟",
+      "ar": "هل تعطيني مثالاً؟",
       "note": ""
      },
      {
       "sp": "Salem",
       "en": "Last year we were short-staffed, so I covered two roles for a month.",
-      "ar": "السنة اللي فاتت كنا ناقصين ناس، فغطيت دورين لمدة شهر.",
+      "ar": "العام الماضي كنّا ناقصين عدداً، فغطّيت وظيفتين لمدة شهر.",
       "note": "short-staffed = ناقصين عمالة."
      },
      {
       "sp": "Mark",
       "en": "That's not nothing. We'll be in touch by Friday.",
-      "ar": "ده مش حاجة صغيرة. هنكلمك قبل الجمعة.",
+      "ar": "هذا ليس بالأمر الهيّن. سنتواصل معك قبل الجمعة.",
       "note": "That's not nothing = ده مش حاجة صغيرة، إعجاب. in touch = على تواصل."
      },
      {
       "sp": "Salem",
       "en": "Thanks for your time. I'll keep an eye on my inbox.",
-      "ar": "شكرًا على وقتك. هتابع الإيميل.",
+      "ar": "شكراً على وقتك. سأتابع بريدي.",
       "note": "keep an eye on = أتابع وأبص على."
      }
     ]
@@ -703,37 +703,37 @@ var STREET=[
      {
       "sp": "Sherif",
       "en": "Salem, before we move on, I'd flag the timeline if I were you.",
-      "ar": "سالم، قبل ما نكمل، أنا كنت هنبهك على الجدول الزمني.",
+      "ar": "سالم، قبل أن نكمل، كنت سأنبّهك إلى الجدول الزمني.",
       "note": "I'd flag it = كنت هحذرك، نقد ملطف مش مباشر."
      },
      {
       "sp": "Salem",
       "en": "Flag it how?",
-      "ar": "تنبهني إزاي؟",
+      "ar": "تنبّهني كيف؟",
       "note": ""
      },
      {
       "sp": "Sherif",
       "en": "With the greatest respect, the numbers don't quite stack up.",
-      "ar": "بكل احترام، الأرقام مش ماشية.",
+      "ar": "بكل احترام، الأرقام لا تتّسق تماماً.",
       "note": "With the greatest respect = بكل احترام، وغالبًا معناها «أنا مش معاك خالص»."
      },
      {
       "sp": "Salem",
       "en": "They stack up if you read the footnote.",
-      "ar": "ماشية لو قريت الحاشية.",
+      "ar": "تتّسق إن قرأت الحاشية.",
       "note": "stack up = تظبط وتبقى منطقية."
      },
      {
       "sp": "Sherif",
       "en": "I did. That's precisely why I raised it.",
-      "ar": "قريتها. وده بالظبط سبب إني فتحت الموضوع.",
+      "ar": "قرأتها. وهذا بالضبط سبب إثارتي للموضوع.",
       "note": "raised it = فتحت الموضوع وطرحته."
      },
      {
       "sp": "Salem",
       "en": "So what are you saying?",
-      "ar": "يعني بتقول إيه؟",
+      "ar": "إذن ماذا تقول؟",
       "note": ""
      }
     ]
@@ -744,37 +744,37 @@ var STREET=[
      {
       "sp": "Sherif",
       "en": "I'm saying we might want to revisit the assumptions. Nothing more.",
-      "ar": "بقول إننا ممكن نحب نراجع الافتراضات. مش أكتر.",
+      "ar": "أقول إننا قد نرغب في مراجعة الافتراضات. لا أكثر.",
       "note": "might want to = ممكن نحب، تلطيف للطلب. revisit = نراجع."
      },
      {
       "sp": "Salem",
       "en": "That's a polite way of saying it's wrong.",
-      "ar": "دي طريقة مؤدبة تقول إنها غلط.",
+      "ar": "هذه طريقة مؤدبة للقول إنها خاطئة.",
       "note": "a polite way of saying = طريقة مؤدبة تقول بها."
      },
      {
       "sp": "Sherif",
       "en": "Let's just say I've seen it go wrong before.",
-      "ar": "خلينا نقول إني شفتها بتبوظ قبل كده.",
+      "ar": "لنقل إنني رأيتها تفشل من قبل.",
       "note": "Let's just say = خلينا نقول، تهرب لطيف من الجواب المباشر."
      },
      {
       "sp": "Salem",
       "en": "Fair. Can we park the timeline and come back to it Friday?",
-      "ar": "تمام. نقدر نأجل الجدول ونرجع له الجمعة؟",
+      "ar": "منصف. هل نؤجّل الجدول ونعود إليه الجمعة؟",
       "note": "park something = تأجله مؤقتًا."
      },
      {
       "sp": "Sherif",
       "en": "That works for me. But let's not bury our heads in the sand.",
-      "ar": "ده ينفع معايا. بس ما ندفنش راسنا في الرمل.",
+      "ar": "هذا يناسبني. لكن لا ندفن رؤوسنا في الرمل.",
       "note": "bury our heads in the sand = نتجاهل المشكلة."
      },
      {
       "sp": "Salem",
       "en": "Agreed. I'll take another look tonight.",
-      "ar": "متفقين. هبص عليه تاني بالليل.",
+      "ar": "متفقون. سأراجعه الليلة.",
       "note": "take a look = أبص وأراجع."
      }
     ]
@@ -869,25 +869,25 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "No way was that a penalty. The ref was conned.",
-      "ar": "عمرها ما كانت ضربة جزاء. الحكم اتنصب عليه.",
+      "ar": "لم تكن ركلة جزاء أبداً. لقد خُدع الحكم.",
       "note": "No way was that = عمرها ما كانت، تقديم النفي للتأكيد. conned = اتنصب عليه."
      },
      {
       "sp": "Hassan",
       "en": "Come off it. He went down like he'd been shot.",
-      "ar": "بلاش كلام. وقع كأنه اتضرب برصاصة.",
+      "ar": "كُفّ عن هذا. سقط كأنه أُصيب برصاصة.",
       "note": "Come off it = بلاش، مش معقول. went down = وقع."
      },
      {
       "sp": "Salem",
       "en": "He was clipped. You can't blame him for making the most of it.",
-      "ar": "اتلمس. ما تلومهوش إنه استغلها.",
+      "ar": "لقد لُمِس. لا تلُمه على استغلالها.",
       "note": "clipped = اتلمس خفيف. making the most of it = استغلها."
      },
      {
       "sp": "Hassan",
       "en": "Making the most of it? He was rolling about for five minutes. And the game's gone soft.",
-      "ar": "استغلها؟ كان بيتقلب على الأرض خمس دقايق. واللعبة بقت لينة أوي.",
+      "ar": "استغلالها؟ كان يتقلّب على الأرض خمس دقائق. واللعبة أصبحت ليّنة.",
       "note": "rolling about = بيتقلب على الأرض. gone soft = بقت لينة وسهلة، بنقولها عن حاجة بقت أقل جدية."
      }
     ]
@@ -898,37 +898,37 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Soft? You're just bitter because you lost.",
-      "ar": "لينة؟ إنت بس متضايق إنك خسرت.",
+      "ar": "ليّنة؟ أنت فقط سيّئ المزاج لأنك خسرت.",
       "note": "bitter = متضايق ومتجنن من الخسارة."
      },
      {
       "sp": "Hassan",
       "en": "I'm not bitter, I'm realistic. We were robbed.",
-      "ar": "أنا مش متضايق، أنا واقعي. اتسرقنا.",
+      "ar": "لست سيّئ المزاج، أنا واقعي. لقد سُرِقنا.",
       "note": "We were robbed = اتسرق مننا الماتش، تعبير شائع."
      },
      {
       "sp": "Salem",
       "en": "Robbed? You had one shot on target. One.",
-      "ar": "اتسرقتوا؟ إنت جبت كورة واحدة على المرمى. واحدة.",
+      "ar": "سُرِقتم؟ كان لديك تسديدة واحدة على المرمى. واحدة.",
       "note": ""
      },
      {
       "sp": "Hassan",
       "en": "And your lot were hanging on at the end.",
-      "ar": "وفريقك كان بيتشبث في الآخر.",
+      "ar": "وفريقك كان يتشبّث في النهاية.",
       "note": "your lot = فريقك وناسك. hanging on = متمسك بصعوبة."
      },
      {
       "sp": "Salem",
       "en": "Hanging on? We were cruising.",
-      "ar": "بيتشبث؟ إحنا كنا ماشيين براحتنا.",
+      "ar": "يتشبّث؟ كنّا نمضي بارتياح.",
       "note": "cruising = ماشي براحة ومن غير مجهود."
      },
      {
       "sp": "Hassan",
       "en": "Whatever. Next week we'll stuff you at home.",
-      "ar": "خلاص. الأسبوع الجاي هنغرقكم في ملعبكم.",
+      "ar": "لا يهم. الأسبوع القادم سنُغرقكم في ملعبكم.",
       "note": "stuff you = نغرقكم بالأهداف. at home = على ملعبكم."
      },
      {
@@ -1029,7 +1029,7 @@ var STREET=[
      {
       "sp": "Omar",
       "en": "Hi. How much is this water?",
-      "ar": "أهلاً. المية دي بكام؟",
+      "ar": "مرحباً. بكم هذه المياه؟",
       "note": ""
      },
      {
@@ -1041,7 +1041,7 @@ var STREET=[
      {
       "sp": "Omar",
       "en": "And the chips?",
-      "ar": "والشيبسي؟",
+      "ar": "والرقائق؟",
       "note": ""
      },
      {
@@ -1053,7 +1053,7 @@ var STREET=[
      {
       "sp": "Omar",
       "en": "Okay. One water and a bag of chips.",
-      "ar": "ماشي. مية وكيس شيبسي.",
+      "ar": "حسناً. مياه وكيس رقائق.",
       "note": ""
      }
     ]
@@ -1064,31 +1064,31 @@ var STREET=[
      {
       "sp": "Sameh",
       "en": "Fifteen.",
-      "ar": "خمستاشر.",
+      "ar": "خمسة عشر.",
       "note": ""
      },
      {
       "sp": "Omar",
       "en": "Here you go.",
-      "ar": "اتفضل.",
+      "ar": "تفضّل.",
       "note": ""
      },
      {
       "sp": "Sameh",
       "en": "Thanks. Anything else?",
-      "ar": "شكرًا. حاجة تانية؟",
+      "ar": "شكراً. أي شيء آخر؟",
       "note": ""
      },
      {
       "sp": "Omar",
       "en": "No, thanks. Bye.",
-      "ar": "لأ شكرًا. سلام.",
+      "ar": "لا، شكراً. مع السلامة.",
       "note": ""
      },
      {
       "sp": "Sameh",
       "en": "Bye. Take care.",
-      "ar": "سلام. خد بالك من نفسك.",
+      "ar": "مع السلامة. اعتنِ بنفسك.",
       "note": "Take care = خد بالك من نفسك، وداع ودود."
      }
     ]
@@ -1173,13 +1173,13 @@ var STREET=[
      {
       "sp": "Tarek",
       "en": "Excuse me. One ticket, please.",
-      "ar": "لو سمحت. تذكرة واحدة.",
+      "ar": "من فضلك. تذكرة واحدة.",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Where to?",
-      "ar": "رايح فين؟",
+      "ar": "إلى أين؟",
       "note": ""
      },
      {
@@ -1197,7 +1197,7 @@ var STREET=[
      {
       "sp": "Tarek",
       "en": "Sorry, I don't have small money.",
-      "ar": "معلش، معاييش فكة.",
+      "ar": "عذراً، ليس معي نقود صغيرة.",
       "note": "small money = فلوس صغيرة/فكة."
      }
     ]
@@ -1208,31 +1208,31 @@ var STREET=[
      {
       "sp": "Driver",
       "en": "That's okay. I can change a twenty.",
-      "ar": "مفيش مشكلة. أقدر أفك عشرين.",
+      "ar": "لا بأس. أستطيع تفكيك ورقة عشرين.",
       "note": "change = أفك وأدي باقي."
      },
      {
       "sp": "Tarek",
       "en": "Great. Here you go.",
-      "ar": "تمام. اتفضل.",
+      "ar": "عظيم. تفضّل.",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Here's your ticket. Sit at the front.",
-      "ar": "اتفضل التذكرة. اقعد قدام.",
+      "ar": "هذه تذكرتك. اجلس في المقدمة.",
       "note": ""
      },
      {
       "sp": "Tarek",
       "en": "Thanks. How many stops?",
-      "ar": "شكرًا. كام محطة؟",
+      "ar": "شكراً. كم محطة؟",
       "note": ""
      },
      {
       "sp": "Driver",
       "en": "Four. I'll tell you.",
-      "ar": "أربعة. هقولك.",
+      "ar": "أربع. سأخبرك.",
       "note": ""
      }
     ]
@@ -1327,31 +1327,31 @@ var STREET=[
      {
       "sp": "Bassem",
       "en": "Excuse me. Where's the metro?",
-      "ar": "لو سمحت. فين المترو؟",
+      "ar": "من فضلك. أين المترو؟",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "Go left. Two minutes.",
-      "ar": "خد شمال. دقيقتين.",
+      "ar": "اذهب يساراً. دقيقتان.",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "Left? This way?",
-      "ar": "شمال؟ من هنا؟",
+      "ar": "يساراً؟ من هنا؟",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "Yes. Next to the bank.",
-      "ar": "أيوه. جنب البنك.",
+      "ar": "نعم. بجانب البنك.",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "Is it far?",
-      "ar": "بعيد؟",
+      "ar": "هل هو بعيد؟",
       "note": ""
      }
     ]
@@ -1362,31 +1362,31 @@ var STREET=[
      {
       "sp": "Nader",
       "en": "No, it's close.",
-      "ar": "لأ، قريب.",
+      "ar": "لا، إنه قريب.",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "Is it open now?",
-      "ar": "مفتوح دلوقتي؟",
+      "ar": "هل هو مفتوح الآن؟",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "Yes, it's open.",
-      "ar": "أيوه، مفتوح.",
+      "ar": "نعم، إنه مفتوح.",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "Great. Thanks a lot.",
-      "ar": "تمام. شكرًا جدًا.",
+      "ar": "عظيم. شكراً جزيلاً.",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "You're welcome.",
-      "ar": "العفو.",
+      "ar": "على الرحب والسعة.",
       "note": "You're welcome = العفو، رد على الشكر."
      }
     ]
@@ -1471,37 +1471,37 @@ var STREET=[
      {
       "sp": "Karim",
       "en": "Can we get a table for two?",
-      "ar": "ممكن ترابيزة لاتنين؟",
+      "ar": "هل يمكننا الحصول على طاولة لشخصين؟",
       "note": "Can we get = ممكن ناخد، بنقولها في المطاعم."
      },
      {
       "sp": "Ashraf",
       "en": "Sure. This way.",
-      "ar": "أكيد. من هنا.",
+      "ar": "بالتأكيد. من هنا.",
       "note": ""
      },
      {
       "sp": "Karim",
       "en": "Thanks. What's good today?",
-      "ar": "شكرًا. إيه الحلو النهاردة؟",
+      "ar": "شكراً. ما الطيّب لديكم اليوم؟",
       "note": ""
      },
      {
       "sp": "Ashraf",
       "en": "The grilled chicken's popular.",
-      "ar": "الفراخ المشوية مطلوبة.",
+      "ar": "الدجاج المشوي مطلوب.",
       "note": "popular = مطلوبة وناس كتير بتطلبها."
      },
      {
       "sp": "Karim",
       "en": "I'll have that, with a salad on the side.",
-      "ar": "هاخد ده، وسلطة جنبه.",
+      "ar": "سآخذ ذلك، مع سلطة على الجانب.",
       "note": "I'll have = هاخد، في المطعم. on the side = جنب الأكل."
      },
      {
       "sp": "Ashraf",
       "en": "Anything to drink?",
-      "ar": "في حاجة تشربها؟",
+      "ar": "أي شيء للشرب؟",
       "note": ""
      }
     ]
@@ -1512,37 +1512,37 @@ var STREET=[
      {
       "sp": "Karim",
       "en": "Just water, please.",
-      "ar": "مية بس لو سمحت.",
+      "ar": "ماء فقط، من فضلك.",
       "note": "Just = بس، بنستخدمها كتير في الطلبات."
      },
      {
       "sp": "Ashraf",
       "en": "Coming up.",
-      "ar": "حالًا.",
+      "ar": "حاضر.",
       "note": "Coming up = جاي حالًا، رد الجرسون."
      },
      {
       "sp": "Karim",
       "en": "Sorry, no onions.",
-      "ar": "معلش، من غير بصل.",
+      "ar": "عذراً، بلا بصل.",
       "note": ""
      },
      {
       "sp": "Ashraf",
       "en": "No problem. I'll tell the kitchen.",
-      "ar": "مفيش مشكلة. هقول للمطبخ.",
+      "ar": "لا مشكلة. سأخبر المطبخ.",
       "note": ""
      },
      {
       "sp": "Karim",
       "en": "And could we get the bill after?",
-      "ar": "وممكن الفاتورة بعد كده؟",
+      "ar": "وهل يمكننا الحصول على الفاتورة بعد ذلك؟",
       "note": ""
      },
      {
       "sp": "Ashraf",
       "en": "Of course.",
-      "ar": "طبعًا.",
+      "ar": "بالطبع.",
       "note": ""
      }
     ]
@@ -1637,37 +1637,37 @@ var STREET=[
      {
       "sp": "Hany",
       "en": "Hi. Have you got anything for a sore throat?",
-      "ar": "أهلاً. عندك حاجة لالتهاب الزور؟",
+      "ar": "مرحباً. هل لديك شيء لالتهاب الحلق؟",
       "note": "Have you got = عندك، بنقولها كتير بدل Do you have."
      },
      {
       "sp": "Pharmacist",
       "en": "Sure. Just a sore throat, or a cough as well?",
-      "ar": "أكيد. الزور بس ولا كحة كمان؟",
+      "ar": "بالتأكيد. التهاب حلق فقط، أم سعال أيضاً؟",
       "note": ""
      },
      {
       "sp": "Hany",
       "en": "Mostly the throat. It hurts when I swallow.",
-      "ar": "الزور أكتر. بيوجعني لما أبلع.",
+      "ar": "الحلق غالباً. يؤلمني عند البلع.",
       "note": ""
      },
      {
       "sp": "Pharmacist",
       "en": "These lozenges work well. One every three hours.",
-      "ar": "الأقراص دي بتجيب نتيجة. واحدة كل تلات ساعات.",
+      "ar": "هذه الأقراص فعّالة. واحدة كل ثلاث ساعات.",
       "note": "work well هنا = بتجيب نتيجة، مش «بتشتغل»."
      },
      {
       "sp": "Hany",
       "en": "Do they make you sleepy?",
-      "ar": "بتنعّس؟",
+      "ar": "هل تسبب النعاس؟",
       "note": "make you sleepy = بتنعس، بتخليك تنام."
      },
      {
       "sp": "Pharmacist",
       "en": "No. But don't take more than six a day.",
-      "ar": "لأ. بس ما تاخدش أكتر من ستة في اليوم.",
+      "ar": "لا. لكن لا تأخذ أكثر من ست يومياً.",
       "note": ""
      }
     ]
@@ -1678,37 +1678,37 @@ var STREET=[
      {
       "sp": "Hany",
       "en": "And something for a headache?",
-      "ar": "وحاجة للصداع؟",
+      "ar": "وشيء للصداع؟",
       "note": ""
      },
      {
       "sp": "Pharmacist",
       "en": "Try these. They're easy on the stomach.",
-      "ar": "جرب دول. مش بيزعجوا المعدة.",
+      "ar": "جرّب هذه. لا تزعج المعدة.",
       "note": "easy on the stomach = مش بيوجعوا المعدة."
      },
      {
       "sp": "Hany",
       "en": "How much altogether?",
-      "ar": "الإجمالي كام؟",
+      "ar": "كم الإجمالي؟",
       "note": ""
      },
      {
       "sp": "Pharmacist",
       "en": "Ninety-five.",
-      "ar": "خمسة وتسعين.",
+      "ar": "خمسة وتسعون.",
       "note": ""
      },
      {
       "sp": "Hany",
       "en": "Fine. Could I have a receipt?",
-      "ar": "تمام. ممكن فاتورة؟",
+      "ar": "حسناً. هل يمكنني الحصول على فاتورة؟",
       "note": ""
      },
      {
       "sp": "Pharmacist",
       "en": "Here you go. Feel better soon.",
-      "ar": "اتفضل. ألف سلامة.",
+      "ar": "تفضّل. شفاءً عاجلاً.",
       "note": "Feel better soon = ألف سلامة، بتتقال لمريض."
      }
     ]
@@ -1803,37 +1803,37 @@ var STREET=[
      {
       "sp": "Bassem",
       "en": "Hi. I bought this shirt yesterday, but it's the wrong size.",
-      "ar": "أهلاً. اشتريت القميص ده امبارح، بس المقاس غلط.",
+      "ar": "مرحباً. اشتريت هذا القميص أمس، لكن المقاس خاطئ.",
       "note": ""
      },
      {
       "sp": "Assistant",
       "en": "Have you got the receipt?",
-      "ar": "معاك الفاتورة؟",
+      "ar": "هل معك الفاتورة؟",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "Yes, here. Can I swap it for a bigger one?",
-      "ar": "أيوه، اهي. ممكن أبدله بواحد أكبر؟",
+      "ar": "نعم، ها هي. هل يمكنني استبداله بآخر أكبر؟",
       "note": "swap it for = أبدله بـ."
      },
      {
       "sp": "Assistant",
       "en": "Let me check if we've got it in stock.",
-      "ar": "خليني أشوف لو موجود عندنا.",
+      "ar": "دعني أتحقق من توفره في المخزن.",
       "note": "in stock = موجود في المخزن."
      },
      {
       "sp": "Bassem",
       "en": "Sure, take your time.",
-      "ar": "ماشي، خد راحتك.",
+      "ar": "بالتأكيد، خذ وقتك.",
       "note": "take your time = خد راحتك، مش «خد وقتك» بالحرف."
      },
      {
       "sp": "Assistant",
       "en": "We've only got it in blue. Is that any good?",
-      "ar": "موجود أزرق بس. ينفع؟",
+      "ar": "لدينا منه الأزرق فقط. هل يناسبك؟",
       "note": "Is that any good = ينفع؟، سؤال ودود عن الرأي."
      }
     ]
@@ -1844,37 +1844,37 @@ var STREET=[
      {
       "sp": "Bassem",
       "en": "Blue's fine. Same price?",
-      "ar": "أزرق تمام. نفس السعر؟",
+      "ar": "الأزرق مناسب. نفس السعر؟",
       "note": ""
      },
      {
       "sp": "Assistant",
       "en": "Same price. I'll ring it up for you.",
-      "ar": "نفس السعر. هسجله على الكاشير.",
+      "ar": "نفس السعر. سأسجله لك.",
       "note": "ring it up = أسجله على الكاشير."
      },
      {
       "sp": "Bassem",
       "en": "What if it doesn't fit either?",
-      "ar": "ولو مقياسش برضه؟",
+      "ar": "وإن لم يناسب أيضاً؟",
       "note": "doesn't fit = مقياسش، مش على المقاس."
      },
      {
       "sp": "Assistant",
       "en": "Bring it back within fourteen days, no questions asked.",
-      "ar": "رجّعه في خلال أربعتاشر يوم، من غير أي كلام.",
+      "ar": "أعده خلال أربعة عشر يوماً، دون أي أسئلة.",
       "note": "no questions asked = من غير ما حد يسألك حاجة."
      },
      {
       "sp": "Bassem",
       "en": "That's fair. Cheers.",
-      "ar": "ده كلام معقول. تسلم.",
+      "ar": "هذا منصف. شكراً.",
       "note": ""
      },
      {
       "sp": "Assistant",
       "en": "No problem. Have a good one.",
-      "ar": "ولا يهمك. يوم سعيد.",
+      "ar": "لا مشكلة. طاب يومك.",
       "note": "Have a good one = يومك سعيد، تحية وداع ودودة."
      }
     ]
@@ -1969,37 +1969,37 @@ var STREET=[
      {
       "sp": "Mostafa",
       "en": "Hi. I need a new SIM card.",
-      "ar": "أهلاً. محتاج خط جديد.",
+      "ar": "مرحباً. أحتاج شريحة جديدة.",
       "note": ""
      },
      {
       "sp": "Rami",
       "en": "Sure. Which network?",
-      "ar": "أكيد. شبكة إيه؟",
+      "ar": "بالتأكيد. أي شبكة؟",
       "note": ""
      },
      {
       "sp": "Mostafa",
       "en": "What do you recommend?",
-      "ar": "تنصح بإيه؟",
+      "ar": "بماذا تنصح؟",
       "note": "What do you recommend = تنصح بإيه، بنسأل البايع."
      },
      {
       "sp": "Rami",
       "en": "This one's good. Cheap data.",
-      "ar": "ده كويس. نت رخيص.",
+      "ar": "هذه جيدة. إنترنت رخيص.",
       "note": ""
      },
      {
       "sp": "Mostafa",
       "en": "How much a month?",
-      "ar": "بكام في الشهر؟",
+      "ar": "بكم شهرياً؟",
       "note": ""
      },
      {
       "sp": "Rami",
       "en": "A hundred. Unlimited calls.",
-      "ar": "مية. مكالمات مفتوحة.",
+      "ar": "مئة. مكالمات غير محدودة.",
       "note": ""
      }
     ]
@@ -2010,37 +2010,37 @@ var STREET=[
      {
       "sp": "Mostafa",
       "en": "Does it work abroad?",
-      "ar": "بيشتغل برة البلد؟",
+      "ar": "هل تعمل في الخارج؟",
       "note": ""
      },
      {
       "sp": "Rami",
       "en": "Only with a top-up.",
-      "ar": "بس لو عملت شحن.",
+      "ar": "فقط مع شحن الرصيد.",
       "note": "top-up = شحن رصيد."
      },
      {
       "sp": "Mostafa",
       "en": "Okay, I'll take it. Can you set it up for me?",
-      "ar": "ماشي، هاخده. تقدر تشغله لي؟",
+      "ar": "حسناً، سآخذها. هل يمكنك تشغيلها لي؟",
       "note": "set it up = تشغله وتظبطه."
      },
      {
       "sp": "Rami",
       "en": "Give me five minutes. Bring your ID.",
-      "ar": "اديني خمس دقايق. هات البطاقة.",
+      "ar": "أعطني خمس دقائق. أحضر بطاقتك.",
       "note": ""
      },
      {
       "sp": "Mostafa",
       "en": "Here it is.",
-      "ar": "اهي.",
+      "ar": "ها هي.",
       "note": ""
      },
      {
       "sp": "Rami",
       "en": "All done. Try it now.",
-      "ar": "خلص. جربه دلوقتي.",
+      "ar": "تم كل شيء. جرّبها الآن.",
       "note": "All done = خلص كله."
      }
     ]
@@ -2135,37 +2135,37 @@ var STREET=[
      {
       "sp": "Adel",
       "en": "Morning, Nabil. You're up early.",
-      "ar": "صباح الخير يا نبيل. إنت صاحي بدري النهاردة.",
+      "ar": "صباح الخير يا نبيل. أنت مستيقظ مبكراً.",
       "note": ""
      },
      {
       "sp": "Nabil",
       "en": "Tell me about it. The water's been off since six.",
-      "ar": "ما تقوليش. المية مقطوعة من ستة.",
+      "ar": "لا تسأل. الماء مقطوع منذ السادسة.",
       "note": "Tell me about it = ما تقوليش، أنا عارف وعانيت نفس الحاجة، مش طلب حكاية."
      },
      {
       "sp": "Adel",
       "en": "Same here. I've been filling buckets all morning.",
-      "ar": "وأنا كمان. من الصبح بعبي جردل ورا جردل.",
+      "ar": "وأنا كذلك. كنت أملأ الدلاء طوال الصباح.",
       "note": ""
      },
      {
       "sp": "Nabil",
       "en": "They said it'd be back by nine.",
-      "ar": "قالوا هترجع الساعة تسعة.",
+      "ar": "قالوا إنه سيعود بحلول التاسعة.",
       "note": ""
      },
      {
       "sp": "Adel",
       "en": "Fingers crossed. Anyway, how's the new job going?",
-      "ar": "يا رب. المهم، الشغل الجديد عامل إيه؟",
+      "ar": "لنرجُ ذلك. على أي حال، كيف يسير العمل الجديد؟",
       "note": "Fingers crossed = ادعي/يا رب، بنقولها لما نتمنى حاجة."
      },
      {
       "sp": "Nabil",
       "en": "Can't complain. Long hours, but the pay's decent.",
-      "ar": "ما فيش شكوى. ساعات طويلة، بس المرتب كويس.",
+      "ar": "لا شكوى. ساعات طويلة، لكن الأجر جيد.",
       "note": "Can't complain = الحمد لله، مفيش حاجة أشتكي منها."
      }
     ]
@@ -2176,37 +2176,37 @@ var STREET=[
      {
       "sp": "Adel",
       "en": "That's the main thing. Are you settling in okay?",
-      "ar": "دي أهم حاجة. بتتأقلم تمام؟",
+      "ar": "هذا هو الأهم. هل تتأقلم؟",
       "note": "settling in = بتتعود على المكان الجديد."
      },
      {
       "sp": "Nabil",
       "en": "Getting there. The first week was a bit of a shock.",
-      "ar": "ماشي في السكة. أول أسبوع كان صدمة شوية.",
+      "ar": "في الطريق. الأسبوع الأول كان صدمة بعض الشيء.",
       "note": "Getting there = بنوصل بالتدريج. a bit of a shock = مفاجأة وحشة شوية."
      },
      {
       "sp": "Adel",
       "en": "I bet. If you ever need a hand, give me a shout.",
-      "ar": "أكيد. لو احتجت مساعدة في أي وقت، كلمني.",
+      "ar": "أصدّقك. إن احتجت مساعدة يوماً، نادِني.",
       "note": "need a hand = تحتاج مساعدة. give me a shout = كلمني، مش «زعق لي»."
      },
      {
       "sp": "Nabil",
       "en": "Cheers. I might take you up on that.",
-      "ar": "تسلم. ممكن آخدك بالكلمة.",
+      "ar": "شكراً. قد أستفيد من ذلك.",
       "note": "take you up on that = آخدك على كلامك وأستغل العرض."
      },
      {
       "sp": "Adel",
       "en": "Right, I'd better get going. The water won't wait.",
-      "ar": "طيب، الأحسن أمشي. المية مش هتستنى.",
+      "ar": "حسناً، من الأفضل أن أذهب. الماء لن ينتظر.",
       "note": "I'd better = الأحسن ليّا. get going = أمشي وأتحرك."
      },
      {
       "sp": "Nabil",
       "en": "See you around.",
-      "ar": "أشوفك في حتة.",
+      "ar": "أراك لاحقاً.",
       "note": "See you around = تحية وداع، مش موعد محدد."
      }
     ]
@@ -2301,37 +2301,37 @@ var STREET=[
      {
       "sp": "Tamer",
       "en": "Hi, I'm here for my first session. I signed up online.",
-      "ar": "أهلاً، أنا جاي أول حصة. سجلت أونلاين.",
+      "ar": "مرحباً، أنا هنا لحصتي الأولى. سجّلت عبر الإنترنت.",
       "note": ""
      },
      {
       "sp": "Fady",
       "en": "Welcome. Have you trained before?",
-      "ar": "أهلاً بيك. اتدربت قبل كده؟",
+      "ar": "أهلاً بك. هل تدربت من قبل؟",
       "note": ""
      },
      {
       "sp": "Tamer",
       "en": "On and off. I haven't been to a gym in years.",
-      "ar": "على فترات. مروحتش جيم من سنين.",
+      "ar": "على فترات متقطعة. لم أدخل صالة رياضية منذ سنوات.",
       "note": "On and off = على فترات متقطعة، مش بانتظام."
      },
      {
       "sp": "Fady",
       "en": "Then we'll take it easy today.",
-      "ar": "يبقى هنخفف النهاردة.",
+      "ar": "إذن سنخفف اليوم.",
       "note": "take it easy = خفف، ما تشدش على نفسك."
      },
      {
       "sp": "Tamer",
       "en": "Honestly, I don't want to look like a beginner.",
-      "ar": "بصراحة مش عايز أبان مبتدئ.",
+      "ar": "بصراحة، لا أريد أن أبدو مبتدئاً.",
       "note": ""
      },
      {
       "sp": "Fady",
       "en": "Everyone starts somewhere. Warm up first.",
-      "ar": "كلنا بدأنا من حتة. سخّن الأول.",
+      "ar": "كلنا بدأنا من مكان. سخّن أولاً.",
       "note": "Everyone starts somewhere = كلنا بدأنا من الصفر، بنقولها للتشجيع."
      }
     ]
@@ -2342,37 +2342,37 @@ var STREET=[
      {
       "sp": "Tamer",
       "en": "What should I start with?",
-      "ar": "أبدأ بإيه؟",
+      "ar": "بماذا أبدأ؟",
       "note": ""
      },
      {
       "sp": "Fady",
       "en": "Ten minutes on the bike, then we'll work on your form.",
-      "ar": "عشر دقايق على العجلة، وبعدين نشتغل على أدائك.",
+      "ar": "عشر دقائق على الدراجة، ثم سنعمل على أدائك.",
       "note": "form = طريقة حركة جسمك في التمرين، مش «فورمة»."
      },
      {
       "sp": "Tamer",
       "en": "My legs will give out after five minutes.",
-      "ar": "رجليا هتوقف بعد خمس دقايق.",
+      "ar": "ستتوقف ساقاي بعد خمس دقائق.",
       "note": "give out = توقف من التعب."
      },
      {
       "sp": "Fady",
       "en": "They won't. Pace yourself.",
-      "ar": "لأ مش هتوقف. وزّع مجهودك.",
+      "ar": "لن تتوقف. وزّع مجهودك.",
       "note": "Pace yourself = وزّع قوتك، ما تجريش من أول مرة."
      },
      {
       "sp": "Tamer",
       "en": "Deal. What's the plan for the week?",
-      "ar": "اتفقنا. خطة الأسبوع إيه؟",
+      "ar": "اتفقنا. ما خطة الأسبوع؟",
       "note": ""
      },
      {
       "sp": "Fady",
       "en": "Three sessions, no more. Rest days matter as much as training.",
-      "ar": "تلات حصص، مش أكتر. الراحة مهمة زي التمرين بالظبط.",
+      "ar": "ثلاث حصص، لا أكثر. أيام الراحة مهمة كالتمرين تماماً.",
       "note": "matter as much as = مهمة زي."
      }
     ]
@@ -2467,37 +2467,37 @@ var STREET=[
      {
       "sp": "Marwan",
       "en": "Good evening. I've got a booking under Marwan Adel.",
-      "ar": "مساء الخير. عندي حجز باسم مروان عادل.",
+      "ar": "مساء الخير. لدي حجز باسم مروان عادل.",
       "note": ""
      },
      {
       "sp": "Samir",
       "en": "Let me pull it up. Two nights, right?",
-      "ar": "خليني أشوفه. ليلتين صح؟",
+      "ar": "دعني أتحقق منه. ليلتان، صحيح؟",
       "note": "pull it up = أطلعه على الشاشة، مش «أشدّه»."
      },
      {
       "sp": "Marwan",
       "en": "Three, actually. I extended it last week.",
-      "ar": "تلاتة، أنا مددته الأسبوع اللي فات.",
+      "ar": "ثلاث في الحقيقة. مدّدته الأسبوع الماضي.",
       "note": ""
      },
      {
       "sp": "Samir",
       "en": "Ah, you're right. Sorry about that. Room 412, breakfast till ten.",
-      "ar": "آه، معاك حق. معلش. أوضة ٤١٢، الفطار لحد عشرة.",
+      "ar": "آه، معك حق. عذراً. الغرفة ٤١٢، الفطور حتى العاشرة.",
       "note": ""
      },
      {
       "sp": "Marwan",
       "en": "Is breakfast included?",
-      "ar": "الفطار داخل في السعر؟",
+      "ar": "هل الفطور مشمول؟",
       "note": "included = داخل في السعر."
      },
      {
       "sp": "Samir",
       "en": "It is. And the gym's on the top floor.",
-      "ar": "أيوه. والجيم في الدور الأخير.",
+      "ar": "نعم. والصالة الرياضية في الطابق الأخير.",
       "note": ""
      }
     ]
@@ -2508,37 +2508,37 @@ var STREET=[
      {
       "sp": "Marwan",
       "en": "Perfect. Could I get a late checkout on Sunday?",
-      "ar": "تمام. ممكن خروج متأخر يوم الحد؟",
+      "ar": "ممتاز. هل يمكنني مغادرة متأخرة يوم الأحد؟",
       "note": "late checkout = تسليم الأوضة متأخر."
      },
      {
       "sp": "Samir",
       "en": "We can do two o'clock, subject to availability.",
-      "ar": "نقدر نخليها الساعة اتنين، حسب لو الأوضة فاضية.",
+      "ar": "يمكننا حتى الثانية، حسب توفّر الغرف.",
       "note": "subject to availability = حسب التوفر، مش مضمون."
      },
      {
       "sp": "Marwan",
       "en": "That works. Is there a deposit?",
-      "ar": "ده ينفع. في تأمين؟",
+      "ar": "هذا يناسبني. هل هناك تأمين؟",
       "note": "That works = ده ينفع. deposit = تأمين."
      },
      {
       "sp": "Samir",
       "en": "Just a card on file. You won't be charged unless something's damaged.",
-      "ar": "كارت مسجل بس. مش هتتحاسب إلا لو حاجة اتكسرت.",
+      "ar": "بطاقة مسجّلة فقط. لن تُحاسَب إلا إذا تضرر شيء.",
       "note": "on file = محفوظ عندنا في النظام."
      },
      {
       "sp": "Marwan",
       "en": "Fair enough. Here's my card.",
-      "ar": "كلام معقول. اتفضل الكارت.",
+      "ar": "منصف. هذه بطاقتي.",
       "note": "Fair enough = تمام، كلام معقول."
      },
      {
       "sp": "Samir",
       "en": "Thank you. Enjoy your stay.",
-      "ar": "شكرًا. استمتع بإقامتك.",
+      "ar": "شكراً. طاب إقامتك.",
       "note": ""
      }
     ]
@@ -2633,37 +2633,37 @@ var STREET=[
      {
       "sp": "Khaled",
       "en": "How much are these oranges?",
-      "ar": "البرتقان ده بكام؟",
+      "ar": "بكم هذا البرتقال؟",
       "note": ""
      },
      {
       "sp": "Gamal",
       "en": "Twenty a kilo. Best in the market.",
-      "ar": "عشرين الكيلو. أحسن حاجة في السوق.",
+      "ar": "عشرون للكيلو. أفضل ما في السوق.",
       "note": ""
      },
      {
       "sp": "Khaled",
       "en": "Twenty? That's a bit steep, isn't it?",
-      "ar": "عشرين؟ ده غالي شوية، مش كده؟",
+      "ar": "عشرون؟ هذا غالٍ بعض الشيء، أليس كذلك؟",
       "note": "steep = غالي أكتر من اللازم، مش «منحدر»."
      },
      {
       "sp": "Gamal",
       "en": "It's the season's price. Everything's gone up.",
-      "ar": "ده سعر الموسم. كل حاجة غليت.",
+      "ar": "هذا سعر الموسم. كل شيء ارتفع.",
       "note": "gone up = غليت."
      },
      {
       "sp": "Khaled",
       "en": "I'll take three kilos if you do fifteen.",
-      "ar": "هاخد تلاتة كيلو لو عملتها بخمستاشر.",
+      "ar": "سآخذ ثلاثة كيلو إن جعلتها بخمسة عشر.",
       "note": ""
      },
      {
       "sp": "Gamal",
       "en": "I'd be cutting my own throat at fifteen. Eighteen, and I'll throw in a lemon.",
-      "ar": "أنا كده بقطع رزقي بنفسي بخمستاشر. تمنتاشر، وأديك لمونة زيادة.",
+      "ar": "بهذا أقطع رزقي بيدي. ثمانية عشر، وأضيف لك ليمونة.",
       "note": "cut your own throat = تضر نفسك بنفسك. throw in = أزود ببلاش."
      }
     ]
@@ -2674,37 +2674,37 @@ var STREET=[
      {
       "sp": "Khaled",
       "en": "Make it sixteen and it's a deal.",
-      "ar": "خليها ستاشر وخلاص اتفاق.",
+      "ar": "اجعلها ستة عشر ونكون اتفقنا.",
       "note": "Make it = خليها، في الفصال. it's a deal = اتفاق."
      },
      {
       "sp": "Gamal",
       "en": "You're a hard man. Fine, sixteen, but cash.",
-      "ar": "إنت راجل جامد في الفصال. طيب، ستاشر، بس كاش.",
+      "ar": "أنت رجل صعب في المساومة. حسناً، ستة عشر، لكن نقداً.",
       "note": "hard man = راجل بيفاصل جامد."
      },
      {
       "sp": "Khaled",
       "en": "Cash it is. Give me the good ones, not the ones at the bottom.",
-      "ar": "كاش. اديني الحلو، مش اللي في القاع.",
+      "ar": "نقداً. أعطني الجيد، لا الذي في القاع.",
       "note": "the ones at the bottom = اللي تحت، يعني البضاعة القديمة."
      },
      {
       "sp": "Gamal",
       "en": "Don't worry, I'll pick them out myself.",
-      "ar": "ما تقلقش، هختارهم بنفسي.",
+      "ar": "لا تقلق، سأنتقيهم بنفسي.",
       "note": "pick out = أختار وأفرز."
      },
      {
       "sp": "Khaled",
       "en": "And the lemon?",
-      "ar": "واللمونة؟",
+      "ar": "والليمونة؟",
       "note": ""
      },
      {
       "sp": "Gamal",
       "en": "You don't miss a thing, do you?",
-      "ar": "إنت ما بيفوتكش حاجة، صح؟",
+      "ar": "لا يفوتك شيء، أليس كذلك؟",
       "note": "You don't miss a thing = ما بيفوتكش حاجة."
      }
     ]
@@ -2799,37 +2799,37 @@ var STREET=[
      {
       "sp": "Ziad",
       "en": "Hi, I've got a parcel for you. I'm downstairs.",
-      "ar": "أهلاً، معايا طرد ليك. أنا تحت.",
+      "ar": "مرحباً، لديّ طرد لك. أنا في الأسفل.",
       "note": ""
      },
      {
       "sp": "Rami",
       "en": "Oh, I wasn't expecting anything today. Who's it from?",
-      "ar": "أنا مش كنت مستني حاجة النهاردة. من مين؟",
+      "ar": "لم أكن أنتظر شيئاً اليوم. ممن هو؟",
       "note": ""
      },
      {
       "sp": "Ziad",
       "en": "It says online store. I need a signature, though.",
-      "ar": "مكتوب متجر أونلاين. بس محتاج توقيع.",
+      "ar": "مكتوب متجر إلكتروني. لكنني أحتاج توقيعاً.",
       "note": "though في آخر الجملة = بس، بتخفف الكلام."
      },
      {
       "sp": "Rami",
       "en": "Give me two minutes, I'll come down.",
-      "ar": "اديني دقيقتين وأنزل.",
+      "ar": "أعطني دقيقتين وأنزل.",
       "note": ""
      },
      {
       "sp": "Ziad",
       "en": "I can't hang about, mate. I've got fifteen more drops.",
-      "ar": "مش هقدر أستنى يا صاحبي. معايا خمستاشر توصيلة كمان.",
+      "ar": "لا أستطيع الانتظار يا صاحبي. لديّ خمسة عشر توصيلاً آخر.",
       "note": "hang about = أستنى من غير هدف. drops = توصيلات."
      },
      {
       "sp": "Rami",
       "en": "Then leave it with the doorman, please.",
-      "ar": "يبقى سيبه مع البواب لو سمحت.",
+      "ar": "إذن اتركه مع البوّاب، من فضلك.",
       "note": ""
      }
     ]
@@ -2840,37 +2840,37 @@ var STREET=[
      {
       "sp": "Ziad",
       "en": "I'm not allowed to. It has to be signed for.",
-      "ar": "مش مسموح لي. لازم حد يوقّع عليه.",
+      "ar": "غير مسموح لي. لا بد أن يوقّع عليه أحد.",
       "note": "signed for = يتوقّع عليه اللي استلمه."
      },
      {
       "sp": "Rami",
       "en": "Right. I'm on my way down now.",
-      "ar": "طيب. أنا نازل دلوقتي.",
+      "ar": "حسناً. أنا نازل الآن.",
       "note": "on my way = في السكة وجاي."
      },
      {
       "sp": "Ziad",
       "en": "No rush. I'll wait by the gate.",
-      "ar": "خد وقتك. هستنى عند البوابة.",
+      "ar": "لا عجلة. سأنتظر عند البوابة.",
       "note": "No rush = مفيش استعجال."
      },
      {
       "sp": "Rami",
       "en": "Sorry to keep you waiting.",
-      "ar": "معلش خليتك تستنى.",
+      "ar": "عذراً لإبقائك منتظراً.",
       "note": ""
      },
      {
       "sp": "Ziad",
       "en": "It's no bother. Sign here, please.",
-      "ar": "ولا يهمك. وقّع هنا لو سمحت.",
+      "ar": "لا إزعاج. وقّع هنا، من فضلك.",
       "note": "It's no bother = مفيش إزعاج، عادي."
      },
      {
       "sp": "Rami",
       "en": "Here you go. Thanks for waiting.",
-      "ar": "اتفضل. شكرًا على الانتظار.",
+      "ar": "تفضّل. شكراً على الانتظار.",
       "note": ""
      }
     ]
@@ -2965,37 +2965,37 @@ var STREET=[
      {
       "sp": "Nader",
       "en": "Hi, I'm checking in for the six-forty to Rome.",
-      "ar": "أهلاً، بعمل تشيك إن لرحلة ستة وأربعين رايحة روما.",
+      "ar": "مرحباً، أسجّل الوصول لرحلة السادسة وأربعين إلى روما.",
       "note": ""
      },
      {
       "sp": "Peter",
       "en": "Passport, please. Any bags to check in?",
-      "ar": "الجواز لو سمحت. في شنط هتتشيك؟",
+      "ar": "جواز السفر، من فضلك. هل لديك حقائب لتسجيلها؟",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "Just the one. And I'd like an aisle seat if there's one going.",
-      "ar": "واحدة بس. وعايز كرسي على الممر لو في واحد فاضي.",
+      "ar": "واحدة فقط. وأريد مقعداً على الممر إن توفّر.",
       "note": "if there's one going = لو في واحد متاح، تعبير بريطاني."
      },
      {
       "sp": "Peter",
       "en": "I'll see what I can do. Your bag's two kilos over.",
-      "ar": "هشوف أقدر أعمل إيه. شنطتك زيادة كيلوين.",
+      "ar": "سأرى ما أستطيع. حقيبتك تزيد كيلوين.",
       "note": ""
      },
      {
       "sp": "Nader",
       "en": "Oh, really? Can I move something into my hand luggage?",
-      "ar": "بجد؟ ممكن أنقل حاجة للشنطة اليد؟",
+      "ar": "حقاً؟ هل يمكنني نقل شيء إلى حقيبة اليد؟",
       "note": ""
      },
      {
       "sp": "Peter",
       "en": "Go ahead. There's a table behind you.",
-      "ar": "اتفضل. في ترابيزة وراك.",
+      "ar": "تفضّل. هناك طاولة خلفك.",
       "note": "Go ahead = اتفضل واعمل، إذن ودود."
      }
     ]
@@ -3006,37 +3006,37 @@ var STREET=[
      {
       "sp": "Nader",
       "en": "Right, that's sorted. Could you weigh it again?",
-      "ar": "تمام، ظبطتها. ممكن توزنها تاني؟",
+      "ar": "حسناً، انتهيت. هل يمكنك وزنها مرة أخرى؟",
       "note": "sorted = اتحلت وخلصت، عامية بريطانية."
      },
      {
       "sp": "Peter",
       "en": "Spot on now. Would you like it checked all the way through?",
-      "ar": "مظبوطة دلوقتي. تحب تتشيك لآخر محطة؟",
+      "ar": "مضبوطة الآن. هل تريد تسجيلها حتى الوجهة النهائية؟",
       "note": "Spot on = بالمظبوط. all the way through = لحد آخر الرحلة."
      },
      {
       "sp": "Nader",
       "en": "Yes, please. I've got a connection in Athens.",
-      "ar": "أيوه لو سمحت. عندي ترانزيت في أثينا.",
+      "ar": "نعم، من فضلك. لديّ ترانزيت في أثينا.",
       "note": ""
      },
      {
       "sp": "Peter",
       "en": "Then it'll go straight through. The gate closes twenty minutes before departure.",
-      "ar": "يبقى هيروح على طول. البوابة بتقفل عشرين دقيقة قبل الإقلاع.",
+      "ar": "إذن ستمرّ مباشرة. تُغلق البوابة عشرين دقيقة قبل الإقلاع.",
       "note": "go straight through = يكمل على طول من غير ما تستلمها."
      },
      {
       "sp": "Nader",
       "en": "How long have I got?",
-      "ar": "عندي وقت قد إيه؟",
+      "ar": "كم بقي لي من وقت؟",
       "note": "How long have I got = عندي وقت قد إيه."
      },
      {
       "sp": "Peter",
       "en": "Plenty. Boarding starts at six.",
-      "ar": "وقت كتير. الركوب يبدأ ستة.",
+      "ar": "وقت كافٍ. يبدأ الصعود في السادسة.",
       "note": ""
      }
     ]
@@ -3131,43 +3131,43 @@ var STREET=[
      {
       "sp": "Daniel",
       "en": "Good afternoon, City Bank. How can I help?",
-      "ar": "مساء الخير، بنك سيتي. أساعدك إزاي؟",
+      "ar": "مساء الخير، بنك سيتي. كيف أساعدك؟",
       "note": ""
      },
      {
       "sp": "Mostafa",
       "en": "Hi. My card was declined twice this morning, and I can't figure out why.",
-      "ar": "أهلاً. الكارت اترفض مرتين الصبح، ومش فاهم ليه.",
+      "ar": "مرحباً. رُفضت بطاقتي مرتين هذا الصباح، ولا أفهم السبب.",
       "note": "declined = اترفض. figure out = أفهم وأعرف السبب."
      },
      {
       "sp": "Daniel",
       "en": "Sorry to hear that. Can I take your account number?",
-      "ar": "معلش على ده. ممكن رقم الحساب؟",
+      "ar": "آسف لسماع ذلك. هل تعطيني رقم حسابك؟",
       "note": "Sorry to hear that = معلش على اللي حصل، تعاطف."
      },
      {
       "sp": "Mostafa",
       "en": "Hang on, it's on the app.",
-      "ar": "استنى، موجود على التطبيق.",
+      "ar": "انتظر، إنه على التطبيق.",
       "note": "Hang on = استنى لحظة."
      },
      {
       "sp": "Daniel",
       "en": "Take your time.",
-      "ar": "خد راحتك.",
+      "ar": "خذ وقتك.",
       "note": "Take your time = خد راحتك، مش «خد وقتك» بالحرف."
      },
      {
       "sp": "Mostafa",
       "en": "Four-seven-two.",
-      "ar": "أربعة سبعة اتنين.",
+      "ar": "أربعة سبعة اثنان.",
       "note": ""
      },
      {
       "sp": "Daniel",
       "en": "Thanks. I can see a block on it. Looks like a security flag.",
-      "ar": "شكرًا. شايف عليه بلوك. يبان إنه إنذار أمان.",
+      "ar": "شكراً. أرى عليه حظراً. يبدو أنه إجراء أمني.",
       "note": "flag = علامة أو إنذار في النظام."
      }
     ]
@@ -3178,31 +3178,31 @@ var STREET=[
      {
       "sp": "Mostafa",
       "en": "A flag? I've been using the same card for years.",
-      "ar": "إنذار؟ أنا بستخدم نفس الكارت من سنين.",
+      "ar": "إجراء أمني؟ أستخدم البطاقة نفسها منذ سنوات.",
       "note": ""
      },
      {
       "sp": "Daniel",
       "en": "It was probably triggered by the payment to that travel site.",
-      "ar": "غالبًا اتفعّل بسبب الدفع لموقع السفر ده.",
+      "ar": "غالباً فعّله الدفع لموقع السفر ذلك.",
       "note": "triggered = اتفعّل واتسبب فيه."
      },
      {
       "sp": "Mostafa",
       "en": "So what do I do now? I'm meant to fly on Thursday.",
-      "ar": "أعمل إيه دلوقتي؟ أنا المفروض مسافر الخميس.",
+      "ar": "فماذا أفعل الآن؟ من المفترض أن أسافر الخميس.",
       "note": "I'm meant to = المفروض إني."
      },
      {
       "sp": "Daniel",
       "en": "I'll lift the block now. It should go through within the hour.",
-      "ar": "هشيل البلوك دلوقتي. المفروض يعدي في خلال ساعة.",
+      "ar": "سأرفع الحظر الآن. يجب أن يمرّ خلال ساعة.",
       "note": "lift the block = أشيل الحظر. go through = يعدي ويتم."
      },
      {
       "sp": "Mostafa",
       "en": "Great. If it doesn't, I'll call back.",
-      "ar": "تمام. ولو مشتغلش، هرجع أكلمكم.",
+      "ar": "عظيم. وإن لم ينجح، سأعاود الاتصال.",
       "note": ""
      }
     ]
@@ -3297,37 +3297,37 @@ var STREET=[
      {
       "sp": "Wael",
       "en": "Excuse me. I think there's been a mix-up with my order.",
-      "ar": "لو سمحت. أعتقد حصل لبس في طلبي.",
+      "ar": "من فضلك. أعتقد حدث خطأ في طلبي.",
       "note": "mix-up = لبس أو غلط في الطلب."
      },
      {
       "sp": "Sayed",
       "en": "Sorry about that. What did you order?",
-      "ar": "معلش. طلبت إيه؟",
+      "ar": "آسف لذلك. ماذا طلبت؟",
       "note": ""
      },
      {
       "sp": "Wael",
       "en": "The grilled chicken, but this is fish.",
-      "ar": "الفراخ المشوية، بس ده سمك.",
+      "ar": "الدجاج المشوي، لكن هذا سمك.",
       "note": ""
      },
      {
       "sp": "Sayed",
       "en": "You're right. I'll sort it out right away.",
-      "ar": "معاك حق. هظبطها حالًا.",
+      "ar": "معك حق. سأصلح الأمر فوراً.",
       "note": "sort it out = أظبط الموضوع وأحله."
      },
      {
       "sp": "Wael",
       "en": "Thanks. We've been waiting half an hour, to be honest.",
-      "ar": "شكرًا. بصراحة إحنا مستنيين نص ساعة.",
+      "ar": "شكراً. بصراحة ننتظر منذ نصف ساعة.",
       "note": "to be honest = بصراحة، بنقولها قبل كلام صريح."
      },
      {
       "sp": "Sayed",
       "en": "That's on us. The chicken will be out in ten minutes.",
-      "ar": "الغلط علينا. الفراخ هتطلع في عشر دقايق.",
+      "ar": "الخطأ علينا. سيخرج الدجاج في عشر دقائق.",
       "note": "That's on us = الغلط علينا وعلى حسابنا."
      }
     ]
@@ -3338,37 +3338,37 @@ var STREET=[
      {
       "sp": "Wael",
       "en": "I'd rather not wait another ten.",
-      "ar": "أفضل ما أستنى عشر كمان.",
+      "ar": "أفضّل ألا أنتظر عشراً أخرى.",
       "note": "I'd rather not = أفضل ما، رفض مؤدب."
      },
      {
       "sp": "Sayed",
       "en": "I understand. Something while you wait? On the house.",
-      "ar": "فاهمك. حاجة وإنت مستني؟ على حساب المطعم.",
+      "ar": "أفهمك. شيء ريثما تنتظر؟ على حساب المطعم.",
       "note": "On the house = على حساب المطعم، ببلاش."
      },
      {
       "sp": "Wael",
       "en": "A soup would go down well.",
-      "ar": "شوربة تبقى حلوة.",
+      "ar": "حساء سيكون لطيفاً.",
       "note": "go down well = تنزل حلوة، تعبير بريطاني."
      },
      {
       "sp": "Sayed",
       "en": "Coming right up. And I'll take the fish off the bill.",
-      "ar": "حالًا. وهشيل السمك من الفاتورة.",
+      "ar": "حاضر. وسأحذف السمك من الفاتورة.",
       "note": "take it off the bill = أشيله من الحساب."
      },
      {
       "sp": "Wael",
       "en": "That's fair. Thanks for sorting it out.",
-      "ar": "ده كلام معقول. شكرًا إنك ظبطتها.",
+      "ar": "هذا منصف. شكراً لإصلاح الأمر.",
       "note": ""
      },
      {
       "sp": "Sayed",
       "en": "It's the least I can do.",
-      "ar": "ده أقل حاجة أعملها.",
+      "ar": "هذا أقل ما أفعله.",
       "note": "It's the least I can do = ده أقل واجب، رد مؤدب على الشكر."
      }
     ]
@@ -3458,37 +3458,37 @@ var STREET=[
      {
       "sp": "Hassan",
       "en": "Come in, have a seat. What brings you in today?",
-      "ar": "اتفضل، اقعد. إيه اللي جابك النهاردة؟",
+      "ar": "تفضّل، اجلس. ما الذي جاء بك اليوم؟",
       "note": "What brings you in = إيه اللي جابك، سؤال طبيب ودود."
      },
      {
       "sp": "Amr",
       "en": "I've had this pain in my side for about a week. It comes and goes.",
-      "ar": "عندي وجع في جنبي من حوالي أسبوع. بيجي ويروح.",
+      "ar": "أشعر بهذا الألم في جنبي منذ نحو أسبوع. يأتي ويذهب.",
       "note": "comes and goes = بيجي ويروح، مش مستمر."
      },
      {
       "sp": "Hassan",
       "en": "Any other symptoms? Fever, nausea?",
-      "ar": "في أعراض تانية؟ سخونية، غثيان؟",
+      "ar": "أي أعراض أخرى؟ حرارة، غثيان؟",
       "note": ""
      },
      {
       "sp": "Amr",
       "en": "A bit of nausea after eating, but nothing major.",
-      "ar": "غثيان خفيف بعد الأكل، بس مش حاجة كبيرة.",
+      "ar": "غثيان خفيف بعد الأكل، لكن لا شيء كبير.",
       "note": "nothing major = مش حاجة كبيرة أو خطيرة."
      },
      {
       "sp": "Hassan",
       "en": "I'd like to run a couple of tests, just to rule things out.",
-      "ar": "عايز أعمل كام تحليل، بس عشان نستبعد حاجات.",
+      "ar": "أريد إجراء تحليلين، فقط لاستبعاد الاحتمالات.",
       "note": "rule things out = نستبعد الاحتمالات."
      },
      {
       "sp": "Amr",
       "en": "Do I need to fast before the blood test?",
-      "ar": "لازم أصوم قبل تحليل الدم؟",
+      "ar": "هل عليّ الصيام قبل تحليل الدم؟",
       "note": "fast = أصوم عن الأكل."
      }
     ]
@@ -3499,37 +3499,37 @@ var STREET=[
      {
       "sp": "Hassan",
       "en": "Yes, from midnight. And cut down on coffee for a few days.",
-      "ar": "أيوه، من نص الليل. وقلل القهوة كام يوم.",
+      "ar": "نعم، من منتصف الليل. وقلّل القهوة بضعة أيام.",
       "note": "cut down on = أقلل من."
      },
      {
       "sp": "Amr",
       "en": "That'll be the hard part.",
-      "ar": "دي هتبقى أصعب حاجة.",
+      "ar": "سيكون ذلك الجزء الصعب.",
       "note": ""
      },
      {
       "sp": "Hassan",
       "en": "You'll live.",
-      "ar": "هتعيش.",
+      "ar": "ستعيش.",
       "note": "You'll live = مش هتموت من كده، هزار خفيف بيطمن."
      },
      {
       "sp": "Amr",
       "en": "When will the results be back?",
-      "ar": "النتايج هتطلع إمتى؟",
+      "ar": "متى تظهر النتائج؟",
       "note": "be back = ترجع وتطلع."
      },
      {
       "sp": "Hassan",
       "en": "Within two days. If it gets worse, don't wait, come straight in.",
-      "ar": "في خلال يومين. لو زاد، ما تستناش، تعالى على طول.",
+      "ar": "خلال يومين. إن ساء الأمر، لا تنتظر، تعال فوراً.",
       "note": "come straight in = تعالى على طول من غير ميعاد."
      },
      {
       "sp": "Amr",
       "en": "Fair enough. Thanks, doctor.",
-      "ar": "تمام. شكرًا يا دكتور.",
+      "ar": "منصف. شكراً يا دكتور.",
       "note": "Fair enough = تمام، كلام معقول."
      }
     ]
@@ -3624,37 +3624,37 @@ var STREET=[
      {
       "sp": "Ziad",
       "en": "Tamer! You're a sight for sore eyes. How long's it been?",
-      "ar": "يا تامر! وحشتني. بقالنا قد إيه؟",
+      "ar": "يا تامر! لقد اشتقت إليك. كم مضى؟",
       "note": "a sight for sore eyes = منظر يفرح القلب، بتتقال للي وحشنا."
      },
      {
       "sp": "Tamer",
       "en": "Two years, give or take. You haven't changed a bit.",
-      "ar": "سنتين، زي كده. ما اتغيرتش خالص.",
+      "ar": "سنتان، تقريباً. لم تتغيّر قيد أنملة.",
       "note": "give or take = تقريبًا. not a bit = ولا شوية."
      },
      {
       "sp": "Ziad",
       "en": "You have. That accent's gone native.",
-      "ar": "إنت اتغيرت. لهجتك بقت زي بتوع هناك.",
+      "ar": "أنت تغيّرت. لكنتك صارت كأنها هناك.",
       "note": "gone native = اندمج وبقى زيهم، سخرية خفيفة."
      },
      {
       "sp": "Tamer",
       "en": "Ha! Everyone says that. Honestly, I still dream in Arabic.",
-      "ar": "هه! كل الناس بتقول كده. بصراحة لسه بحلم بالعربي.",
+      "ar": "ها! الجميع يقول ذلك. بصراحة ما زلت أحلم بالعربية.",
       "note": ""
      },
      {
       "sp": "Ziad",
       "en": "Do you miss home, or is it all rosy over there?",
-      "ar": "بتوحشك البلد، ولا كل حاجة هناك وردية؟",
+      "ar": "هل تشتاق للوطن، أم كل شيء هناك وردي؟",
       "note": "rosy = وردي وحلو من غير مشاكل، سخرية خفيفة."
      },
      {
       "sp": "Tamer",
       "en": "It's not all it's cracked up to be, if I'm honest.",
-      "ar": "مش حلو زي ما الناس فاكراه، بصراحة.",
+      "ar": "ليس كما يُقال عنه، بصراحة.",
       "note": "not all it's cracked up to be = مش زي ما بيتقال عنه."
      }
     ]
@@ -3665,37 +3665,37 @@ var STREET=[
      {
       "sp": "Ziad",
       "en": "Go on, spill. What's the catch?",
-      "ar": "يلا، احكي. إيه الحكاية المخبية؟",
+      "ar": "هيا، احكِ. ما الخفاء؟",
       "note": "spill = احكي وفضفض. What's the catch? = إيه المشكلة المخبية؟"
      },
      {
       "sp": "Tamer",
       "en": "The money's good, but the hours are brutal. I'm run off my feet.",
-      "ar": "الفلوس كويسة، بس الساعات قاسية. مش لاحق على نفسي.",
+      "ar": "المال جيد، لكن الساعات قاسية. لا ألحق بنفسي.",
       "note": "brutal = قاسية. run off my feet = مش لاحق، مشغول جدًا."
      },
      {
       "sp": "Ziad",
       "en": "That's the price of it, I suppose. Are you coming back at all?",
-      "ar": "ده تمنها على ما أظن. هترجع خالص؟",
+      "ar": "هذا ثمنها، على ما أظن. هل ستعود أصلاً؟",
       "note": "that's the price of it = ده تمنها."
      },
      {
       "sp": "Tamer",
       "en": "In the summer, God willing. I've got it pencilled in.",
-      "ar": "في الصيف إن شاء الله. حاططها في الحساب.",
+      "ar": "في الصيف إن شاء الله. وضعتها في الحساب.",
       "note": "pencilled in = محددها مبدئيًا، ممكن تتغير."
      },
      {
       "sp": "Ziad",
       "en": "Then we're doing a proper sit-down. My treat.",
-      "ar": "يبقى هنتقابل قعدة محترمة. على حسابي.",
+      "ar": "إذن سنلتقي لقعدة محترمة. على حسابي.",
       "note": "a sit-down = قعدة ولمة. My treat = على حسابي."
      },
      {
       "sp": "Tamer",
       "en": "You're on. Don't let me down.",
-      "ar": "اتفقنا. ما تخيبش أملي.",
+      "ar": "اتفقنا. لا تخيّب أملي.",
       "note": "You're on = اتفقنا. let me down = تخيب أملي."
      }
     ]
@@ -3790,37 +3790,37 @@ var STREET=[
      {
       "sp": "Ehab",
       "en": "Thanks for making time. I wanted to talk about my package.",
-      "ar": "شكرًا إنك لقيت وقت. عايز أتكلم عن مرتبي ومزاياي.",
+      "ar": "شكراً لتخصيص وقت. أردت الحديث عن راتبي ومزاياي.",
       "note": "package = المرتب والمزايا مع بعض."
      },
      {
       "sp": "Bassem",
       "en": "Go on.",
-      "ar": "اتفضل.",
+      "ar": "تفضّل.",
       "note": ""
      },
      {
       "sp": "Ehab",
       "en": "I'll get straight to the point. I'm doing two jobs and I'm paid for one.",
-      "ar": "هخش في الموضوع على طول. بعمل شغلتين وباخد مرتب واحدة.",
+      "ar": "سأدخل في الموضوع مباشرة. أعمل وظيفتين وأُدفع لواحدة.",
       "note": "get straight to the point = أدخل في الموضوع على طول."
      },
      {
       "sp": "Bassem",
       "en": "That's a fair point, but budgets are tight this quarter.",
-      "ar": "دي نقطة عادلة، بس الميزانية مضغوطة الربع ده.",
+      "ar": "هذه نقطة منصفة، لكن الميزانية ضيقة هذا الربع.",
       "note": "budgets are tight = الميزانية مضغوطة."
      },
      {
       "sp": "Ehab",
       "en": "I appreciate that. I'm not asking for the moon, just to be in line with the market.",
-      "ar": "فاهم ده. أنا مش بطلب المستحيل، بس أكون زي السوق.",
+      "ar": "أقدّر ذلك. لا أطلب المستحيل، فقط أن أكون بحسب السوق.",
       "note": "asking for the moon = بطلب المستحيل. in line with the market = زي السوق."
      },
      {
       "sp": "Bassem",
       "en": "What figure did you have in mind?",
-      "ar": "في رقم في دماغك؟",
+      "ar": "ما الرقم الذي في ذهنك؟",
       "note": ""
      }
     ]
@@ -3831,37 +3831,37 @@ var STREET=[
      {
       "sp": "Ehab",
       "en": "Fifteen percent, and I'd like it in writing before the next review.",
-      "ar": "خمستاشر في المية، وعايزها مكتوبة قبل التقييم الجاي.",
+      "ar": "خمسة عشر بالمئة، وأريدها مكتوبة قبل التقييم القادم.",
       "note": "in writing = مكتوب. review = تقييم."
      },
      {
       "sp": "Bassem",
       "en": "That's a big ask in the current climate.",
-      "ar": "ده طلب كبير في الظروف الحالية.",
+      "ar": "هذا طلب كبير في الظروف الحالية.",
       "note": "a big ask = طلب كبير. the current climate = الظروف الحالية."
      },
      {
       "sp": "Ehab",
       "en": "It is. But replacing me would cost more than that.",
-      "ar": "أيوه. بس بديلي هيكلف أكتر من كده.",
+      "ar": "نعم. لكن استبدالي سيكلّف أكثر من ذلك.",
       "note": ""
      },
      {
       "sp": "Bassem",
       "en": "You're not wrong. Let me put it to the board and see where we land.",
-      "ar": "معاك حق. خليني أعرضها على الإدارة ونشوف نوصل لإيه.",
+      "ar": "معك حق. دعني أعرضها على الإدارة ونرى أين نصل.",
       "note": "put it to the board = أعرضها على الإدارة. where we land = نوصل لإيه."
      },
      {
       "sp": "Ehab",
       "en": "I'd rather have an answer by Friday than a promise.",
-      "ar": "أنا عايز جواب الجمعة مش وعد.",
+      "ar": "أريد جواباً بحلول الجمعة لا وعداً.",
       "note": "I'd rather have X than Y = أفضل X على Y."
      },
      {
       "sp": "Bassem",
       "en": "You'll have one. And off the record, you've got a strong case.",
-      "ar": "هتاخد جواب. وبينّا وبينك، موقفك قوي.",
+      "ar": "ستحصل عليه. وبيننا، موقفك قوي.",
       "note": "off the record = بينّا وبينك ومش رسمي. a strong case = موقف قوي."
      }
     ]
@@ -3956,37 +3956,37 @@ var STREET=[
      {
       "sp": "Emad",
       "en": "So what am I actually walking into?",
-      "ar": "أنا داخل على إيه بالظبط؟",
+      "ar": "إذن إلى ماذا أدخل فعلاً؟",
       "note": "walking into = داخل على، هستلم إيه."
      },
      {
       "sp": "Hossam",
       "en": "Officially? A well-oiled machine.",
-      "ar": "رسميًا؟ ماكينة مزيّتة وشغالة.",
+      "ar": "رسمياً؟ آلة تعمل بسلاسة.",
       "note": "well-oiled machine = حاجة شغالة بسلاسة، وهنا ساخر."
      },
      {
       "sp": "Emad",
       "en": "And unofficially?",
-      "ar": "وبينّا وبينك؟",
+      "ar": "وغير رسمياً؟",
       "note": ""
      },
      {
       "sp": "Hossam",
       "en": "It's held together with tape and good intentions.",
-      "ar": "متمسكة بشريط لاصق ونوايا طيبة.",
+      "ar": "متماسكة بشريط لاصق وحسن نوايا.",
       "note": "held together with tape = ماسكة نفسها بالعافية."
      },
      {
       "sp": "Emad",
       "en": "Great. And the boss?",
-      "ar": "جامد. والمدير؟",
+      "ar": "عظيم. والمدير؟",
       "note": ""
      },
      {
       "sp": "Hossam",
       "en": "He's a big fan of quick wins that nobody's costed.",
-      "ar": "بيحب أوي المكاسب السريعة اللي محدش حسب تكلفتها.",
+      "ar": "معجب كبير بالمكاسب السريعة التي لم يحسب أحد كلفتها.",
       "note": "a big fan of = بيحب جدًا، سخرية. quick wins = مكاسب سريعة. costed = محسوبة."
      }
     ]
@@ -3997,37 +3997,37 @@ var STREET=[
      {
       "sp": "Emad",
       "en": "So I should nod and get on with it.",
-      "ar": "يعني أوافق وأكمل شغلي.",
+      "ar": "إذن أومئ وأكمل عملي.",
       "note": "nod and get on with it = وافق وكمل من غير نقاش."
      },
      {
       "sp": "Hossam",
       "en": "Nod, smile, and keep your CV warm.",
-      "ar": "وافق، ابتسم، وخلي السي في بتاعك سخن.",
+      "ar": "أومئ، ابتسم، وأبقِ سيرتك حاضرة.",
       "note": "keep your CV warm = خليك جاهز تسيب الشغل، سخرية."
      },
      {
       "sp": "Emad",
       "en": "That bad?",
-      "ar": "لدرجة دي؟",
+      "ar": "إلى هذا الحد؟",
       "note": ""
      },
      {
       "sp": "Hossam",
       "en": "Let's say I'm not leaving for the weather.",
-      "ar": "خلينا نقول إني مش ماشي عشان الجو.",
+      "ar": "لنقل إنني لا أرحل بسبب الطقس.",
       "note": "I'm not leaving for the weather = مش ماشي بسبب حاجة تافهة، تهكم."
      },
      {
       "sp": "Emad",
       "en": "Noted. Anything else I should know?",
-      "ar": "فهمت. في حاجة تانية أعرفها؟",
+      "ar": "فهمت. شيء آخر يجب أن أعرفه؟",
       "note": "Noted = خدت بالي وسجلت."
      },
      {
       "sp": "Hossam",
       "en": "Read every email twice. He says one thing and means another.",
-      "ar": "اقرا كل إيميل مرتين. بيقول حاجة ويقصد حاجة تانية.",
+      "ar": "اقرأ كل بريد مرتين. يقول شيئاً ويعني آخر.",
       "note": "says one thing and means another = بيقول حاجة ويقصد عكسها."
      }
     ]
@@ -4117,37 +4117,37 @@ var STREET=[
      {
       "sp": "Sherif",
       "en": "So the bill's double what you quoted me.",
-      "ar": "الفاتورة ضعف اللي قلتلي عليه.",
+      "ar": "الفاتورة ضعف ما قدّرته لي.",
       "note": "quoted me = قلتلي السعر قبل الشغل."
      },
      {
       "sp": "Abdo",
       "en": "Parts went up. Nothing I can do about that.",
-      "ar": "قطع الغيار غليت. مش بيدي حاجة في ده.",
+      "ar": "قطع الغيار ارتفعت. لا يد لي في ذلك.",
       "note": ""
      },
      {
       "sp": "Sherif",
       "en": "Funny, that. The parts went up the same day the job got done.",
-      "ar": "غريبة. القطع غليت نفس يوم ما خلصت الشغل.",
+      "ar": "غريب هذا. ارتفعت القطع في اليوم نفسه الذي انتهى فيه العمل.",
       "note": "Funny, that = غريبة، ساخر."
      },
      {
       "sp": "Abdo",
       "en": "You calling me a liar?",
-      "ar": "بتقولي كداب؟",
+      "ar": "هل تقول إنني كاذب؟",
       "note": "calling me a liar = بتتهمني بالكذب."
      },
      {
       "sp": "Sherif",
       "en": "I'm saying the invoice doesn't add up.",
-      "ar": "بقول إن الفاتورة مش مظبوطة.",
+      "ar": "أقول إن الفاتورة لا تتّسق.",
       "note": "doesn't add up = مش منطقية ومش مظبوطة."
      },
      {
       "sp": "Abdo",
       "en": "Look, I did the work. You saw the old pump.",
-      "ar": "بص، أنا عملت الشغل. شفت الطرمبة القديمة.",
+      "ar": "انظر، أنا أنجزت العمل. رأيت المضخة القديمة.",
       "note": ""
      }
     ]
@@ -4158,37 +4158,37 @@ var STREET=[
      {
       "sp": "Sherif",
       "en": "I saw a box. I didn't see what came out of it.",
-      "ar": "شفت كرتونة. مشفتش اللي طلع منها.",
+      "ar": "رأيت صندوقاً. لم أرَ ما خرج منه.",
       "note": ""
      },
      {
       "sp": "Abdo",
       "en": "So what do you want me to do?",
-      "ar": "عايزني أعمل إيه؟",
+      "ar": "فماذا تريدني أن أفعل؟",
       "note": ""
      },
      {
       "sp": "Sherif",
       "en": "Knock off the labour, and we'll call it even.",
-      "ar": "شيل المصنعية، وخلاص نبقى خالصين.",
+      "ar": "احذف أجرة العمل، ونكون خالصين.",
       "note": "knock off = أشيل وأخصم. call it even = نعتبرها خلصت بالتساوي."
      },
      {
       "sp": "Abdo",
       "en": "I can't do that. I've got a business to run.",
-      "ar": "مش هقدر. عندي ورشة بشغلها.",
+      "ar": "لا أستطيع. لديّ ورشة أديرها.",
       "note": "a business to run = عندي شغل وورشة أديرها."
      },
      {
       "sp": "Sherif",
       "en": "And I've got a car that'll be back here next month if you're lucky.",
-      "ar": "وأنا عندي عربية هترجع هنا الشهر الجاي لو حظك حلو.",
+      "ar": "ولديّ سيارة ستعود إلى هنا الشهر القادم إن حالفك الحظ.",
       "note": "if you're lucky = لو حظك حلو، تهديد ملطف ساخر."
      },
      {
       "sp": "Abdo",
       "en": "Fine. Labour's off. But don't come crying to me when it goes again.",
-      "ar": "طيب. المصنعية مشيلة. بس ما تجيش تعيّطلي لما تبوظ تاني.",
+      "ar": "حسناً. أجرة العمل محذوفة. لكن لا تأتِ تشكو لي إن تعطّلت مرة أخرى.",
       "note": "don't come crying to me = ما تجيش تزعقلي وتشكيله، ساخر."
      }
     ]
