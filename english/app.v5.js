@@ -238,7 +238,7 @@ var current="s-path";
 
 /* ============ الأصوات ============ */
 var synth=window.speechSynthesis||null;
-var voiceUS=null,voiceGB=null,chosenVoice=null;
+var voiceUS=null,voiceGB=null,chosenVoice=null,rateTouched=false;
 function lsGet(k){try{return localStorage.getItem(k)||"";}catch(e){return "";}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function ratePref(){var v=parseFloat(lsGet("hk_rate_v1"));return (v===0.8||v===1||v===1.2)?v:1;}
@@ -785,6 +785,7 @@ function renderChapter(){
   box.innerHTML=html;
   box.classList.toggle("showar",R.showAr);
   document.getElementById("rAr").classList.toggle("on",R.showAr);
+  if(!rateTouched){ R.rate=ratePref(); }
   document.getElementById("rSpeed").textContent="سرعة "+R.rate+"×";
   document.getElementById("rPlay").textContent="▶ اتكلم";
   document.getElementById("rPrev").disabled=R.ch===0;
@@ -994,6 +995,7 @@ try{
 }catch(e){}
 document.getElementById("rSpeed").addEventListener("click",function(){
   R.rate=R.rate===1?0.8:(R.rate===0.8?1.2:1);
+  rateTouched=true;
   lsSet("hk_rate_v1",String(R.rate));
   this.textContent="سرعة "+R.rate+"×";
   if(R.playing){stopPlay();startPlay();}
