@@ -901,8 +901,8 @@ var STORIES_B2 = [
       "ar": "يومين وهي بتخطط تصرف الفلوس إزاي، لأن الولاد محتاجين جزم والشقة محتاجة فحم للشتا."
      },
      {
-      "en": "She had written a list on the back of an envelope, and now she was tired, and her head hurt, and the list felt heavy.",
-      "ar": "كانت كتبت قايمة على ضهر مظروف، ودلوقتي كانت تعبانة ودماغها بتوجعها والقايمة بقت تقيلة."
+      "en": "She had written a list on the back of an envelope, and now she was tired, and her head hurt, and the list felt oppressive.",
+      "ar": "كانت كتبت قايمة على ضهر مظروف، ودلوقتي كانت تعبانة ودماغها بتوجعها والقايمة بقت خانقة."
      },
      {
       "en": "On Saturday she went to the shops with the money in her purse, and the street was hot and full of people and noise.",
@@ -922,8 +922,8 @@ var STORIES_B2 = [
       "ar": "لمستهم وبصت على السعر: دولار وتمانين وتسعين سنت."
      },
      {
-      "en": "She had never owned anything so fine in her life.",
-      "ar": "عمرها مامتلكت حاجة بالرقة دي في حياتها."
+      "en": "She had never owned anything so exquisite in her life.",
+      "ar": "عمرها مامتلكت حاجة بالجمال ده في حياتها."
      },
      {
       "en": "She bought them, and in the changing room she put them on, and her old cotton stockings went into her bag.",
@@ -2345,16 +2345,16 @@ var STORIES_B2 = [
       "ar": "مدموزيل أوريلي كان عندها أربعين سنة، وعمرها ماتجوزت، ومن زمان بطلت تستنى حد يطلب إيديها."
      },
      {
-      "en": "She lived alone on a small farm with a dog and four cows, and she worked tirelessly from morning to night.",
-      "ar": "كانت عايشة لوحدها في مزرعة صغيرة مع كلب وأربع بقرات، وبتشتغل بلا كلل من الصبح للليل."
+      "en": "She lived in deliberate solitude on a small farm with a dog and four cows, and she worked tirelessly from morning to night.",
+      "ar": "كانت عايشة في عزلة مختارة في مزرعة صغيرة مع كلب وأربع بقرات، وبتشتغل بلا كلل من الصبح للليل."
      },
      {
       "en": "She wore a man's hat and boots, and she said, whenever the subject came up, that she did not want children.",
       "ar": "كانت بتلبس طاقية وجزمة رجالي، وكانت بتقول، كل ما الموضوع يتفتح، إنها مش عايزة ولاد."
      },
      {
-      "en": "One afternoon a neighbour arrived with a wagon and four children.",
-      "ar": "عصر يوم، جار وصل بعربية وأربع ولاد."
+      "en": "One afternoon a neighbour arrived, as neighbours inevitably do, with a wagon and four children.",
+      "ar": "عصر يوم، جار وصل، كما يفعل الجيران دائماً، بعربية وأربع ولاد."
      },
      {
       "en": "His wife was ill, and he asked her to keep them for two days, and she said yes before she had thought about it.",
