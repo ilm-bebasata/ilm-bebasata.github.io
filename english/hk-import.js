@@ -13,7 +13,7 @@
 
   var LS = "hk_imported_v1";
   var LS_CACHE = "hk_tr_cache_v1";
-  var MAX_PAGES = 60;
+  var MAX_PAGES = 300;
   var MAX_CHARS = 120000;
 
   var S = { file: null, title: "", level: "A1", pages: 0, text: "", ocr: false, conf: null, busy: false, chars: 0 };
@@ -169,6 +169,75 @@
     var b = $("hkimpBack"); if (b) b.onclick = stepPick;
   }
 
+  /* سطور الصفحة من إحداثيات pdf.js: كل عنصر ليه transform=[a,b,c,d,x,y].
+     بنجمع العناصر اللي على نفس الخط (y متقارب) ونرتّبهم بالعرض. */
+  function linesOf(tc) {
+    var items = (tc && tc.items) || [], rows = [], i, it, tr, x, y, h, found, j;
+    for (i = 0; i < items.length; i++) {
+      it = items[i];
+      if (!it || typeof it.str !== "string" || !it.str) continue;
+      tr = it.transform || [1, 0, 0, 1, 0, 0];
+      x = tr[4] || 0; y = tr[5] || 0; h = Math.abs(tr[3]) || it.height || 10;
+      found = null;
+      for (j = rows.length - 1; j >= 0; j--) {
+        if (Math.abs(rows[j].y - y) <= Math.max(2, h * 0.45)) { found = rows[j]; break; }
+      }
+      if (!found) { found = { y: y, h: h, parts: [] }; rows.push(found); }
+      found.parts.push({ x: x, s: it.str, w: it.width || 0 });
+    }
+    rows.sort(function (a, b) { return b.y - a.y; });
+    var lines = [];
+    rows.forEach(function (r) {
+      r.parts.sort(function (a, b) { return a.x - b.x; });
+      var s = "", x0 = 1e9, x1 = -1e9;
+      r.parts.forEach(function (p) {
+        var t = p.s;
+        if (!t) return;
+        if (s && !/\s$/.test(s) && !/^\s/.test(t)) s += " ";
+        s += t;
+        if (p.x < x0) x0 = p.x;
+        if (p.x + p.w > x1) x1 = p.x + p.w;
+      });
+      var txt = s.replace(/\s+/g, " ").trim();
+      if (!txt) return;
+      if (x1 < x0) { x0 = 0; x1 = txt.length * 5; }
+      lines.push({ y: r.y, txt: txt, w: x1 - x0 });
+    });
+    return lines;
+  }
+
+  /* فصل فقرات حقيقي: نهاية الفقرة = سطر قصير عن عرض بلوك النص، أو فراغ رأسي
+     أكبر من المعتاد، أو سطر ملوش علامة ترقيم واللي بعده بيبدأ بحرف كبير
+     (وساعتها السطر مش ماكي العرض كله، يعني مش سطر ملفوف). */
+  function paragraphsOf(lines) {
+    if (!lines || !lines.length) return "";
+    var ws = lines.map(function (l) { return l.w; }).sort(function (a, b) { return a - b; });
+    var maxW = ws[ws.length - 1] || 0;
+    var gaps = [], i, g;
+    for (i = 1; i < lines.length; i++) { g = lines[i - 1].y - lines[i].y; if (g > 0) gaps.push(g); }
+    gaps.sort(function (a, b) { return a - b; });
+    var medGap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+    var out = [], cur = [];
+    function flush() { if (cur.length) { out.push(cur.join(" ")); cur = []; } }
+    for (i = 0; i < lines.length; i++) {
+      var l = lines[i], next = lines[i + 1];
+      cur.push(l.txt);
+      if (!next) { flush(); break; }
+      var gap = l.y - next.y;
+      var shortLine = maxW > 0 && l.w < maxW * 0.8;
+      var bigGap = medGap > 0 && gap > medGap * 1.45;
+      var term = /[.!?:;…"'”’)\]»]$/.test(l.txt);
+      var nextCaps = /^["“'(\[]?[A-Z0-9]/.test(next.txt);
+      var fullMeasure = maxW > 0 && l.w >= maxW * 0.9;
+      /* نهاية فقرة لو: فراغ رأسي كبير، أو سطر قصير خلص بعلامة ترقيم،
+         أو سطر ملوش علامة ترقيم واللي بعده بيبدأ بحرف كبير ومش ماكي العرض.
+         سطر ملفوف عادي (بيكمّل نفس الجملة) اللي بعده بيبدأ بحرف صغير مبيتقفلش. */
+      var breakIt = bigGap || (term && shortLine) || (nextCaps && (shortLine || (!term && !fullMeasure)));
+      if (breakIt) flush();
+    }
+    return out.join("\n\n");
+  }
+
   function readPdf(data) {
     loadPdfJs().then(function (pdfjsLib) {
       return pdfjsLib.getDocument({ data: data, isEvalSupported: false }).promise;
@@ -183,8 +252,9 @@
         prog(5 + Math.round((i / n) * 55), "بنقرا صفحة " + i + " من " + n);
         pdf.getPage(i).then(function (p) {
           return p.getTextContent().then(function (tc) {
-            var txt = (tc.items || []).map(function (it) { return it.str || ""; }).join(" ")
-              .replace(/\s+/g, " ").trim();
+            /* بنعيد بناء السطور والفقرات من إحداثيات النص، بدل ما نلزق كل
+               عناصر الصفحة في سطر واحد (كان بيلزق العنوان بأول جملة). */
+            var txt = paragraphsOf(linesOf(tc));
             pages.push(txt);
             i++;
             setTimeout(nextPage, 0);
@@ -444,8 +514,23 @@
     "under about after before again also because while would could should can will shall may might must one two").split(/\s+/);
 
   function cleanText(t) {
+    var raw = String(t || "").replace(/\r/g, "\n");
+    /* فقرة فقرة: الفواصل بين الفقرات لازم تفضل، وإلا كل النص بيتحول فقرة واحدة
+       والفصول بتتقطع ٨ جمل عشوائية بدل حدود الفقرات. */
+    var paras = raw.split(/\n\s*\n/);
+    if (paras.length > 1) {
+      var kept = [];
+      paras.forEach(function (pp) {
+        var one = cleanLines(pp);
+        if (one) kept.push(one);
+      });
+      return kept.join("\n\n");
+    }
+    return cleanLines(raw);
+  }
+
+  function cleanLines(t) {
     var raw = String(t || "");
-    /* سطور العنوان والحقوق في أول الملف كانت بتتحول أول جملة في الدرس */
     var lines = raw.replace(/\r/g, "\n").split("\n");
     var drop = /^(copyright|©|all rights reserved|all rights|by\s+[A-Z]|published|printed|isbn|this (book|ebook|work) is)/i;
     lines = lines.filter(function (l) {

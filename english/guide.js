@@ -342,6 +342,8 @@
     hgx.setAttribute("role", "button");
     hgx.setAttribute("tabindex", "0");
     hgx.onkeydown = function (e) { if (e && (e.key === "Enter" || e.key === " ")) { closeGuide(e); } };
+    /* دوسة برة المحتوى (على الخلفية) تقفل برضه — عشان محدش يتحبس */
+    overlay.onclick = function (e) { if (e && e.target === overlay) { markRead(); hideOverlay(); } };
     document.getElementById("hgDone").onclick = function () { markRead(); hideOverlay(); };
     document.getElementById("hgStart").onclick = function () { markRead(); hideOverlay(); startNow(); };
   }
@@ -507,7 +509,9 @@
     var tries = 0;
     var t = setInterval(function () {
       tries++;
-      if (tries > 240) { clearInterval(t); return; }
+      /* 20 ثانية بس: الدليل بيظهر في لحظة واحدة معروفة (بعد الأونبوردنغ على طول).
+         بعد كده مبيظهرش خالص، عشان مايفاجئش المستخدم وهو وسط حاجة. */
+      if (tries > 50) { clearInterval(t); return; }
       if (isRead()) { clearInterval(t); return; }
       var chosen = lsGet(K_LANG) !== null;
       var pick = document.getElementById("hkLang");
@@ -524,10 +528,10 @@
       try { if (!onbDone && window.HKONB && typeof HKONB.active === "function" && HKONB.active()) return; } catch (e) {}
       var onb2 = document.getElementById("hkOnb");
       if (!onbDone && onb2 && !onb2.classList.contains("hide")) return;
-      /* مايفتحش والدليل فوق تمرين أو قراءة — كان بيغطي الشاشة ويمنع كل الدوسات */
+      /* قائمة بيضا: الرئيسية بس. الدليل كان بيفتح فوق التمارين والقراءة وبيغطي
+         الشاشة بـposition:fixed inset:0 فيمنع كل دوسة (كل التمارين كانت ميتة). */
       var cur = window.current || "";
-      if (cur === "s-read" || cur === "s-ex" || cur === "s-quiz" || cur === "s-result" ||
-          cur === "s-celebrate" || cur === "s-intro" || cur === "s-cards" || cur === "s-guide") return;
+      if (cur !== "s-path" && cur !== "s-levels") return;
       clearInterval(t);
       showOverlay();
     }, 400);
