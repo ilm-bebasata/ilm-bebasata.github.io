@@ -1,0 +1,591 @@
+/* =====================================================================
+   حكايات · hk-import.js · استيراد كتاب أو قصة PDF وتحويلها لدرس
+   - pdf.js من vendor/ (محلي) لاستخراج النص
+   - لو الصفحات صور: OCR بـ Tesseract.js (مجاني، في المتصفح، بدون مفتاح)
+   - شاشة مراجعة: المستخدم يشوف النص ويعدّله قبل التحويل
+   - تحويل النص لدرس بنفس schema الدروس: مفردات · قصة · اختبار · كويز
+   - المعاني: قاموس القصص الموجود الأول، وبعده MyMemory ثم gtx (بدون مفاتيح)
+   - المرادفات: Datamuse
+   كل حاجة بتتخزن في localStorage، والقصص المرفوعة بتظهر في المكتبة تحت «قصصك».
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var LS = "hk_imported_v1";
+  var LS_CACHE = "hk_tr_cache_v1";
+  var MAX_PAGES = 60;
+  var MAX_CHARS = 120000;
+
+  var S = { file: null, title: "", level: "A1", pages: 0, text: "", ocr: false, conf: null, busy: false, chars: 0 };
+
+  /* ---------------- أدوات ---------------- */
+  function el(tag, cls, id) { var e = document.createElement(tag); if (cls) e.className = cls; if (id) e.id = id; return e; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function say(m) { try { if (typeof toast === "function") { toast(m); return; } } catch (e) {} }
+  function ls(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---------------- الحالة المخزنة ---------------- */
+  function loadImported() { var a = ls(LS, []); return Array.isArray(a) ? a : []; }
+  function saveImported(a) {
+    try { localStorage.setItem(LS, JSON.stringify(a)); return true; }
+    catch (e) { say("المساحة على الجهاز خلصت — امسح قصة مرفوعة قديمة الأول"); return false; }
+  }
+  function injectStories() {
+    if (typeof STORIES === "undefined") return;
+    loadImported().forEach(function (s) {
+      if (!s || !s.id) return;
+      if (!STORIES.some(function (x) { return x.id === s.id; })) STORIES.push(s);
+    });
+  }
+
+  /* ---------------- تحميل pdf.js ---------------- */
+  var pdfReady = null;
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfReady) return pdfReady;
+    pdfReady = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = "vendor/pdf.min.js";
+      s.onload = function () {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+          res(window.pdfjsLib);
+        } catch (e) { rej(e); }
+      };
+      s.onerror = function () { rej(new Error("pdf.js ما اتحمّلش")); };
+      document.head.appendChild(s);
+    });
+    return pdfReady;
+  }
+
+  /* ---------------- شاشة الاستيراد ---------------- */
+  function ui() {
+    if ($("hkimp")) return;
+    var st = el("style", null, "hkimpCSS");
+    st.textContent = [
+      "#hkimp{position:fixed;inset:0;z-index:99990;background:#0b1118;color:#e8eef5;display:none;flex-direction:column}",
+      "#hkimp.on{display:flex}",
+      "#hkimp .hdr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #1e2a37;background:#0e1620}",
+      "#hkimp .hdr b{font-size:16px;flex:1}",
+      "#hkimp .x{background:#1b2735;border:0;color:#e8eef5;border-radius:10px;width:36px;height:36px;font-size:18px}",
+      "#hkimp .body{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}",
+      "#hkimp .card{background:#111c27;border:1px solid #1e2a37;border-radius:14px;padding:14px}",
+      "#hkimp h3{margin:0 0 8px;font-size:16px}",
+      "#hkimp p{margin:0 0 8px;font-size:14px;line-height:1.7;color:#b9c6d4}",
+      "#hkimp .big{width:100%;padding:15px;border-radius:14px;border:0;background:#22d3b8;color:#04211d;font-size:16px;font-weight:700}",
+      "#hkimp .ghost{width:100%;padding:13px;border-radius:14px;border:1px solid #2a3a4b;background:#152130;color:#e8eef5;font-size:15px}",
+      "#hkimp textarea{width:100%;min-height:220px;box-sizing:border-box;background:#0b131b;color:#e8eef5;border:1px solid #24344a;border-radius:12px;padding:12px;font-size:14px;line-height:1.7;direction:ltr;text-align:left}",
+      "#hkimp .row{display:flex;gap:8px;flex-wrap:wrap}",
+      "#hkimp .pill{background:#16222f;border:1px solid #24344a;border-radius:999px;padding:6px 12px;font-size:13px}",
+      "#hkimp .bar{height:8px;background:#16222f;border-radius:99px;overflow:hidden}",
+      "#hkimp .bar i{display:block;height:100%;width:0;background:#22d3b8;transition:width .25s}",
+      "#hkimp .warn{background:#3a2410;border-color:#7a4a12;color:#ffd7a1}",
+      "#hkimp .stat{font-size:13px;color:#8fa3b8}",
+      "#hkimp .lvl{display:flex;gap:6px;flex-wrap:wrap}",
+      "#hkimp .lvl button{padding:9px 13px;border-radius:10px;border:1px solid #24344a;background:#152130;color:#e8eef5;font-size:14px}",
+      "#hkimp .lvl button.on{background:#22d3b8;color:#04211d;border-color:#22d3b8;font-weight:700}"
+    ].join("\n");
+    document.head.appendChild(st);
+
+    var box = el("div", null, "hkimp");
+    box.innerHTML =
+      '<div class="hdr"><b id="hkimpTitle">ارفع كتاب أو قصة PDF</b><button class="x" id="hkimpX">✕</button></div>' +
+      '<div class="body" id="hkimpBody"></div>';
+    document.body.appendChild(box);
+
+    var inp = el("input", null, "hkimpFile");
+    inp.type = "file"; inp.accept = "application/pdf,.pdf";
+    inp.style.display = "none";
+    document.body.appendChild(inp);
+    inp.addEventListener("change", function () { if (inp.files && inp.files[0]) startFile(inp.files[0]); });
+
+    $("hkimpX").addEventListener("click", close);
+  }
+
+  function open() { ui(); $("hkimp").classList.add("on"); stepPick(); }
+  function close() { var b = $("hkimp"); if (b) b.classList.remove("on"); S.busy = false; }
+
+  function body(html) { var b = $("hkimpBody"); if (b) b.innerHTML = html; }
+  function title(t) { var e = $("hkimpTitle"); if (e) e.textContent = t; }
+
+  function stepPick() {
+    title("ارفع كتاب أو قصة PDF");
+    body(
+      '<div class="card"><h3>من ملف PDF لدرس كامل</h3>' +
+      '<p>اختار ملف PDF من جهازك. لو الملف نص عادي، النص بيتقرا على طول. لو الملف صور صفحات (كتب ممسوحة)، التطبيق بيحوّل الصور لنص (OCR) وبعدها بتشوف النص وتعدّله قبل ما يتحوّل درس.</p>' +
+      '<p class="stat">الحد الحالي: ' + MAX_PAGES + ' صفحة · ' + Math.round(MAX_CHARS / 1000) + ' ألف حرف.</p></div>' +
+      '<button class="big" id="hkimpPick">اختار ملف PDF</button>' +
+      '<button class="ghost" id="hkimpCancel">إلغاء</button>'
+    );
+    $("hkimpPick").onclick = function () { $("hkimpFile").click(); };
+    $("hkimpCancel").onclick = close;
+  }
+
+  function prog(pct, msg) {
+    body('<div class="card"><h3>' + esc(msg || "شغال…") + '</h3><div class="bar"><i style="width:' + Math.max(2, Math.min(100, pct)) + '%"></i></div></div>');
+  }
+
+  /* ---------------- قراءة الـPDF ---------------- */
+  function startFile(file) {
+    if (S.busy) return;
+    S.busy = true;
+    S.file = file;
+    S.title = (file.name || "قصة").replace(/\.pdf$/i, "");
+    title("بنقرا الملف…");
+    prog(4, "بنفتح الملف…");
+    var fr = new FileReader();
+    fr.onload = function () { readPdf(new Uint8Array(fr.result)); };
+    fr.onerror = function () { S.busy = false; fail("الملف ما اتقراش من الجهاز"); };
+    fr.readAsArrayBuffer(file);
+  }
+
+  function fail(msg, extra) {
+    S.busy = false;
+    body('<div class="card warn"><h3>مشكلة</h3><p>' + esc(msg) + "</p>" + (extra ? '<p class="stat">' + esc(extra) + "</p>" : "") +
+      '</div><button class="ghost" id="hkimpBack">رجوع</button>');
+    var b = $("hkimpBack"); if (b) b.onclick = stepPick;
+  }
+
+  function readPdf(data) {
+    loadPdfJs().then(function (pdfjsLib) {
+      return pdfjsLib.getDocument({ data: data, isEvalSupported: false }).promise;
+    }).then(function (pdf) {
+      var n = Math.min(pdf.numPages, MAX_PAGES);
+      S.pages = n;
+      var pages = [];
+      var i = 1;
+      function nextPage() {
+        if (i > n) return done();
+        prog(5 + Math.round((i / n) * 55), "بنقرا صفحة " + i + " من " + n);
+        pdf.getPage(i).then(function (p) {
+          return p.getTextContent().then(function (tc) {
+            var txt = (tc.items || []).map(function (it) { return it.str || ""; }).join(" ")
+              .replace(/\s+/g, " ").trim();
+            pages.push(txt);
+            i++;
+            setTimeout(nextPage, 0);
+          });
+        }).catch(function () { pages.push(""); i++; setTimeout(nextPage, 0); });
+      }
+      function done() {
+        var all = pages.join("\n\n").trim();
+        S.text = all;
+        S.ocr = false;
+        S.chars = all.length;
+        var perPage = all.length / Math.max(1, n);
+        if (all.length < 120 || perPage < 60) { stepScanned(); return; }
+        if (all.length > MAX_CHARS) all = all.slice(0, MAX_CHARS);
+        stepReview();
+      }
+      nextPage();
+    }).catch(function (e) {
+      fail("الملف مش PDF مقروء أو فيه حماية", String(e && e.message || e).slice(0, 120));
+    });
+  }
+
+  /* ---------------- PDF صور → OCR ---------------- */
+  function stepScanned() {
+    S.busy = false;
+    title("الملف ده صور مش نص");
+    body(
+      '<div class="card warn"><h3>الصفحات دي صور</h3>' +
+      '<p>استخرجنا نص قليل جدًا (' + S.text.length + ' حرف من ' + S.pages + ' صفحة). ده معناه إن الملف صور صفحات — كتب مدرسية ممسوحة كتير بتبقى كده.</p>' +
+      '<p>نقدر نحوّل الصور لنص (OCR) جوه التطبيق. أول مرة هينزّل بيانات اللغة (~10 ميجا) وبتتخزن، والمرات الجاية تبقى أسرع وأشتغل أوفلاين.</p></div>' +
+      '<button class="big" id="hkimpOcr">حوّل الصور لنص (OCR)</button>' +
+      '<button class="ghost" id="hkimpBack2">رجوع</button>'
+    );
+    $("hkimpOcr").onclick = runOcr;
+    $("hkimpBack2").onclick = stepPick;
+  }
+
+  var tessReady = null;
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tessReady) return tessReady;
+    tessReady = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js";
+      s.onload = function () { res(window.Tesseract); };
+      s.onerror = function () { rej(new Error("Tesseract ما اتحمّلش")); };
+      document.head.appendChild(s);
+    });
+    return tessReady;
+  }
+
+  function runOcr() {
+    if (S.busy) return;
+    S.busy = true;
+    S.ocr = true;
+    title("بنحوّل الصور لنص…");
+    prog(3, "بنحمّل أداة الـOCR (أول مرة بس)…");
+    var t0 = performance.now();
+    loadTesseract().then(function (T) {
+      return T.createWorker("eng", 1, {
+        logger: function (m) {
+          if (m.status === "recognizing text") {
+            prog(20 + Math.round((m.progress || 0) * 70), "بنقرا الصفحة " + (curPage + 1) + " من " + pages);
+          }
+        }
+      });
+    }).then(function (worker) {
+      return loadPdfJs().then(function (pdfjsLib) {
+        return pdfjsLib.getDocument({ data: S._data || null, url: S._url || null }).promise.then(function (pdf) {
+          var n = Math.min(pdf.numPages, MAX_PAGES);
+          var pages = n;
+          var out = [], confs = [];
+          var i = 1;
+          return (function loop() {
+            if (i > n) {
+              return worker.terminate().then(function () {
+                S.text = out.join("\n\n");
+                S.chars = S.text.length;
+                S.conf = confs.length ? Math.round(confs.reduce(function (a, b) { return a + b; }, 0) / confs.length) : null;
+                S.ocrMs = Math.round(performance.now() - t0);
+                stepReview();
+              });
+            }
+            curPage = i - 1;
+            prog(20 + Math.round(((i - 1) / n) * 70), "بنقرا الصفحة " + i + " من " + n);
+            return pdf.getPage(i).then(function (p) {
+              var vp = p.getViewport({ scale: 1.7 });
+              var cv = document.createElement("canvas");
+              cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+              var ctx = cv.getContext("2d");
+              return p.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+                return worker.recognize(cv).then(function (r) {
+                  out.push((r.data && r.data.text || "").trim());
+                  if (r.data && typeof r.data.confidence === "number") confs.push(r.data.confidence);
+                  i++;
+                  return loop();
+                });
+              });
+            });
+          })();
+        });
+      });
+    }).catch(function (e) {
+      S.busy = false;
+      fail("الـOCR مشي", String(e && e.message || e).slice(0, 140));
+    });
+    var curPage = 0;
+  }
+
+  /* ---------------- مراجعة النص ---------------- */
+  function stepReview() {
+    S.busy = false;
+    var words = (S.text.match(/[A-Za-z']+/g) || []).length;
+    title("راجع النص قبل التحويل");
+    body(
+      '<div class="card"><h3>' + (S.ocr ? "نص الـOCR" : "نص الملف") + '</h3>' +
+      '<div class="row" style="margin-bottom:8px">' +
+      '<span class="pill">' + S.pages + ' صفحة</span>' +
+      '<span class="pill">' + words + ' كلمة إنجليزي</span>' +
+      (S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
+      '</div>' +
+      (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
+      '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
+      '<textarea id="hkimpText"></textarea></div>' +
+      '<div class="card"><h3>بيانات الدرس</h3>' +
+      '<p>عنوان القصة</p><input id="hkimpName" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #24344a;background:#0b131b;color:#e8eef5;font-size:15px">' +
+      '<p style="margin-top:10px">المستوى</p><div class="lvl" id="hkimpLvl">' +
+      ["A1", "A2", "B1", "B2", "C1", "C2"].map(function (c) { return '<button data-c="' + c + '">' + c + "</button>"; }).join("") +
+      "</div></div>" +
+      '<button class="big" id="hkimpBuild">اعمل الدرس</button>' +
+      '<button class="ghost" id="hkimpCancel2">إلغاء</button>'
+    );
+    var ta = $("hkimpText");
+    ta.value = S.text;
+    var nm = $("hkimpName");
+    nm.value = S.title;
+    var lv = $("hkimpLvl");
+    function paint() { [].forEach.call(lv.querySelectorAll("button"), function (b) { b.classList.toggle("on", b.dataset.c === S.level); }); }
+    paint();
+    lv.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; S.level = b.dataset.c; paint(); };
+    $("hkimpCancel2").onclick = close;
+    $("hkimpBuild").onclick = function () {
+      S.text = ta.value;
+      S.title = (nm.value || "قصة مرفوعة").trim().slice(0, 60);
+      if ((S.text.match(/[A-Za-z']+/g) || []).length < 40) { say("النص قصير جدًا — محتاج 40 كلمة على الأقل"); return; }
+      buildLesson();
+    };
+  }
+
+  /* ---------------- الترجمة والمرادفات ---------------- */
+  var trCache = ls(LS_CACHE, {});
+  function cacheGet(k) { return trCache[k]; }
+  function cacheSet(k, v) { trCache[k] = v; if (Object.keys(trCache).length > 1500) { trCache = {}; } lsSet(LS_CACHE, trCache); }
+
+  function translateWord(w) {
+    var k = "w:" + w.toLowerCase();
+    var c = cacheGet(k);
+    if (c) return Promise.resolve(c);
+    return fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(w) + "&langpair=en|ar")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var t = j && j.responseData && j.responseData.translatedText;
+        if (!t || /^[A-Za-z ,.]+$/.test(t)) throw new Error("no ar");
+        t = String(t).split(",")[0].trim();
+        cacheSet(k, t);
+        return t;
+      })
+      .catch(function () {
+        return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(w))
+          .then(function (r) { return r.json(); })
+          .then(function (j) { var t = j && j[0] && j[0][0] && j[0][0][0]; if (!t) throw 0; cacheSet(k, t); return t; })
+          .catch(function () { return ""; });
+      });
+  }
+
+  function translateText(txt) {
+    var k = "s:" + txt.slice(0, 60) + txt.length;
+    var c = cacheGet(k);
+    if (c) return Promise.resolve(c);
+    return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(txt))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var out = (j && j[0] || []).map(function (p) { return p && p[0] || ""; }).join("").trim();
+        if (out) cacheSet(k, out);
+        return out;
+      })
+      .catch(function () { return ""; });
+  }
+
+  function synonyms(w) {
+    var k = "y:" + w.toLowerCase();
+    var c = cacheGet(k);
+    if (c) return Promise.resolve(c);
+    return fetch("https://api.datamuse.com/words?rel_syn=" + encodeURIComponent(w) + "&max=3")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var a = (j || []).map(function (x) { return x.word; }).filter(Boolean).slice(0, 3);
+        cacheSet(k, a);
+        return a;
+      })
+      .catch(function () { return []; });
+  }
+
+  /* ---------------- بناء الدرس ---------------- */
+  var STOP = ("a an the and or but if so to of in on at by for with from as is are was were be been being am do does did " +
+    "have has had i you he she it we they me him her us them my your his its our their this that these those there here " +
+    "not no yes very just then than when what which who whom whose how why where all any some more most other into over " +
+    "under about after before again also because while would could should can will shall may might must one two").split(/\s+/);
+
+  function cleanText(t) {
+    return String(t || "")
+      .replace(/\r/g, "\n")
+      .replace(/-\n(?=[a-z])/g, "")
+      .replace(/\n{3,}/g, "\n\n")
+      .split("\n")
+      .map(function (l) { return l.replace(/\s+/g, " ").trim(); })
+      .filter(function (l) { return l && !/^\d+$/.test(l) && l.length > 2; })
+      .join("\n");
+  }
+
+  function sentencesOf(t) {
+    var flat = t.replace(/\n+/g, " ").replace(/\s+/g, " ");
+    var parts = flat.split(/(?<=[.!?])\s+(?=[A-Z"“'])/);
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim();
+      if (p.length < 12) return;
+      var w = (p.match(/[A-Za-z']+/g) || []).length;
+      if (w < 3) return;
+      out.push(p.length > 320 ? p.slice(0, 320) : p);
+    });
+    return out;
+  }
+
+  function buildLesson() {
+    S.busy = true;
+    title("بنبني الدرس…");
+    prog(8, "بنقسّم النص…");
+    var text = cleanText(S.text);
+    var sents = sentencesOf(text);
+    if (sents.length < 4) { S.busy = false; fail("النص مش كفاية لبناء درس (لازم 4 جمل على الأقل)"); return; }
+
+    /* فصول: كل ~9 جمل */
+    var chapters = [];
+    var per = Math.max(4, Math.min(9, Math.ceil(sents.length / 6)));
+    for (var i = 0; i < sents.length; i += per) {
+      chapters.push({ title: "الجزء " + (chapters.length + 1), sentences: sents.slice(i, i + per).map(function (s) { return { en: s }; }) });
+    }
+
+    /* مفردات: كلمات محتوى متكررة/طويلة */
+    var freq = {};
+    sents.forEach(function (s) {
+      (s.match(/[A-Za-z']{4,}/g) || []).forEach(function (w) {
+        var k = w.toLowerCase().replace(/'s$/, "");
+        if (STOP.indexOf(k) >= 0) return;
+        freq[k] = (freq[k] || 0) + 1;
+      });
+    });
+    var known = {};
+    try { (STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(function (g) { known[g] = st.gloss[g]; }); }); } catch (e) {}
+    var picked = Object.keys(freq)
+      .sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); })
+      .slice(0, 14);
+
+    var done = 0;
+    var total = picked.length + Math.min(chapters.length, 6);
+    function tick(msg) { done++; prog(15 + Math.round((done / Math.max(1, total)) * 78), msg); }
+
+    var meanings = {};
+    var seq = Promise.resolve();
+    picked.forEach(function (w) {
+      seq = seq.then(function () {
+        if (known[w]) { meanings[w] = known[w]; tick("معنى: " + w); return; }
+        return translateWord(w).then(function (ar) { meanings[w] = ar; tick("معنى: " + w); });
+      });
+    });
+
+    var syn = {};
+    var synSeq = Promise.resolve();
+    picked.slice(0, 8).forEach(function (w) {
+      synSeq = synSeq.then(function () { return synonyms(w).then(function (a) { if (a && a.length) syn[w] = a; }); });
+    });
+
+    var trans = {};
+    var transSeq = Promise.resolve();
+    chapters.slice(0, 6).forEach(function (ch) {
+      transSeq = transSeq.then(function () {
+        var t = ch.sentences.map(function (s) { return s.en; }).join(" ");
+        return translateText(t).then(function (ar) {
+          if (ar) { var bits = ar.split(/(?<=[.!؟])\s+/); ch.sentences.forEach(function (s, k) { if (bits[k]) s.ar = bits[k].trim(); }); }
+          tick("ترجمة الجزء");
+        });
+      });
+    });
+
+    Promise.all([seq, synSeq, transSeq]).then(function () {
+      var key = picked.filter(function (w) { return meanings[w]; }).slice(0, 10).map(function (w) { return { w: w, ar: meanings[w] }; });
+      var gloss = {};
+      key.forEach(function (k) { gloss[k.w] = k.ar; });
+
+      /* تمارين: معاني + وصل + املا */
+      var ex = [];
+      key.slice(0, 4).forEach(function (k, i) {
+        var others = key.filter(function (x) { return x.w !== k.w; }).map(function (x) { return x.ar; }).slice(0, 3);
+        var opts = [k.ar].concat(others);
+        while (opts.length < 3) opts.push("—");
+        opts = shuffle(opts);
+        ex.push({ type: "mcq", q: 'What does “' + k.w + '” mean?', options: opts, answer: opts.indexOf(k.ar), word: k.w, why: k.w + " = " + k.ar });
+      });
+      if (key.length >= 3) {
+        var pairs = key.slice(0, 4).map(function (k) { return [k.w, k.ar]; });
+        ex.push({ type: "match", pairs: pairs, q: "وصّل الكلمة بمعناها" });
+      }
+      var fillFrom = sents.filter(function (s) { return key.some(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(s); }); })[0];
+      if (fillFrom && key.length) {
+        var target = key.filter(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(fillFrom); })[0] || key[0];
+        var blanked = fillFrom.replace(new RegExp("\\b" + target.w + "\\b", "i"), "___");
+        var fopts = shuffle([target.w].concat(key.filter(function (x) { return x.w !== target.w; }).slice(0, 2).map(function (x) { return x.w; })));
+        ex.push({ type: "fill", q: blanked, options: fopts, answer: fopts.indexOf(target.w), word: target.w, why: target.w + " = " + target.ar });
+      }
+      var orderFrom = sents.filter(function (s) { var n = (s.match(/[A-Za-z']+/g) || []).length; return n >= 5 && n <= 11; })[0];
+      if (orderFrom) {
+        var ws = orderFrom.replace(/[.!?]$/, "").split(/\s+/);
+        ex.push({ type: "order", words: shuffle(ws.slice()), answer: ws.join(" "), why: "الترتيب: " + ws.join(" ") });
+      }
+
+      /* كويز الفهم: جُمل من النص فيها فراغ */
+      var quiz = [];
+      var laterSents = sents.slice(Math.floor(sents.length / 2));
+      laterSents.slice(0, 4).forEach(function (s) {
+        var words = (s.match(/[A-Za-z']{4,}/g) || []).filter(function (w) { return STOP.indexOf(w.toLowerCase()) < 0; });
+        if (!words.length) return;
+        var w0 = words[Math.floor(words.length / 2)];
+        var opts = shuffle([w0].concat(picked.filter(function (p) { return p !== w0; }).slice(0, 2)));
+        quiz.push({ type: "mcq", q: s.replace(new RegExp("\\b" + w0 + "\\b"), "___"), options: opts, answer: opts.indexOf(w0), word: w0, why: "من النص: " + s });
+      });
+      if (orderFrom) {
+        var ws2 = orderFrom.replace(/[.!?]$/, "").split(/\s+/);
+        quiz.push({ type: "order", words: shuffle(ws2.slice()), answer: ws2.join(" "), why: "الترتيب الصح" });
+      }
+
+      var lesson = { key: key, synonyms: syn, grammar: [], ex: ex, quiz: quiz };
+      var artKey = "book";
+      try { var ks = Object.keys(ART || {}); if (ks.length && !ART[artKey]) artKey = ks[0]; } catch (e) {}
+
+      var id = "imp-" + Date.now().toString(36);
+      var story = {
+        id: id, level: S.level, kind: "story", imported: true,
+        title: S.title, titleAr: S.title,
+        art: artKey, minutes: Math.max(3, Math.round((text.match(/\s+/g) || []).length / 120)),
+        gloss: gloss,
+        chapters: chapters,
+        lesson: lesson,
+        key: key.map(function (k) { return { w: k.w, ar: k.ar }; }),
+        src: { file: (S.file && S.file.name) || "", pages: S.pages, ocr: S.ocr, conf: S.conf, at: Date.now() }
+      };
+
+      var all = loadImported();
+      all.unshift(story);
+      if (!saveImported(all)) { S.busy = false; fail("مساحة التخزين مش كفاية"); return; }
+      injectStories();
+      S.busy = false;
+      close();
+      say("الدرس جاهز: " + story.title);
+      try { renderLib && renderLib(); } catch (e) {}
+      setTimeout(function () { try { openStory(id); } catch (e) { try { go("s-lib"); } catch (e2) {} } }, 350);
+    }).catch(function (e) {
+      S.busy = false;
+      fail("حصلت مشكلة وانت بتبني الدرس", String(e && e.message || e).slice(0, 140));
+    });
+  }
+
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ---------------- زر المكتبة + قسم «قصصك» ---------------- */
+  function addLibraryButton() {
+    var list = document.getElementById("libList");
+    if (!list) return;
+    if (document.getElementById("hkimpBtn")) return;
+    var b = el("button", "hkimp-open", "hkimpBtn");
+    b.innerHTML = "⬆️ ارفع كتاب أو قصة PDF";
+    b.onclick = open;
+    list.parentNode.insertBefore(b, list);
+  }
+
+  function renderMine() {
+    var list = document.getElementById("libList");
+    if (!list) return;
+    var old = document.getElementById("hkimpMine");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var mine = loadImported();
+    if (!mine.length) return;
+    var box = el("div", null, "hkimpMine");
+    box.innerHTML = '<h3 class="hkbs-h">قصصك المرفوعة <span class="stat">(' + mine.length + ")</span></h3>";
+    var grid = el("div", "hkimp-grid");
+    mine.forEach(function (s) {
+      var c = el("button", "card story hkimp-card");
+      c.innerHTML = '<div class="cover" style="background:#12202e;display:flex;align-items:center;justify-content:center;font-size:26px">📄</div>' +
+        '<div style="flex:1;min-width:0"><div class="en">' + esc(s.title) + "</div>" +
+        '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div></div>";
+      c.onclick = function () { try { openStory(s.id); } catch (e) {} };
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+    list.parentNode.insertBefore(box, list);
+  }
+
+  function boot() {
+    injectStories();
+    addLibraryButton();
+    renderMine();
+    try {
+      var orig = window.renderLib;
+      if (typeof orig === "function" && !orig.__hkimp) {
+        var w = function () { var r = orig.apply(this, arguments); setTimeout(function () { addLibraryButton(); renderMine(); }, 30); return r; };
+        w.__hkimp = 1; window.renderLib = w;
+      }
+    } catch (e) {}
+    setInterval(function () { addLibraryButton(); }, 2000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.HKImport = { open: open, load: loadImported, _state: S };
+})();
