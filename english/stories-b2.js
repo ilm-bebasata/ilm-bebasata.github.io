@@ -4567,6 +4567,273 @@ var STORIES_B2 = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 10
+},
+{
+ "id": "b2-the-shelter",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Night Shift",
+ "titleAr": "الوردية الليلية",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الشتاء",
+   "sentences": [
+    {
+     "en": "Every winter the city opened a shelter in an old school, and every winter it needed men to work the night shift.",
+     "ar": "كل شتاء كانت المدينة تفتح مأوى في مدرسة قديمة، وكل شتاء كانت تحتاج رجالاً يعملون في الوردية الليلية."
+    },
+    {
+     "en": "Karim signed his name on the list because his friend said it would look good on an application.",
+     "ar": "وقّع كريم اسمه في القائمة لأن صديقه قال إن هذا سيبدو جيداً في طلب تقديم."
+    },
+    {
+     "en": "He arrived on the first night with a new coat and no idea what to do with his hands.",
+     "ar": "وصل في الليلة الأولى بمعطف جديد ولا يعرف ماذا يفعل بيديه."
+    },
+    {
+     "en": "The supervisor, an old man called Hamza, gave him a broom and told him to start at the far end.",
+     "ar": "أعطاه المشرف، وهو رجل عجوز اسمه حمزة، مكنسة وقال له أن يبدأ من الطرف البعيد."
+    },
+    {
+     "en": "By midnight the hall was full, and the noise of forty men settling down filled the room.",
+     "ar": "بحلول منتصف الليل امتلأت القاعة، وملأ ضجيج أربعين رجلاً يستقرّون في أماكنهم الغرفة."
+    },
+    {
+     "en": "Karim swept the same corner three times, because it was the only thing he knew how to do.",
+     "ar": "كنّس كريم الزاوية نفسها ثلاث مرات، لأنها الشيء الوحيد الذي يعرف كيف يفعله."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الرجل الذي لا يتكلم",
+   "sentences": [
+    {
+     "en": "In the third week he noticed a man who came every night and never asked for anything.",
+     "ar": "في الأسبوع الثالث لاحظ رجلاً يأتي كل ليلة ولا يطلب شيئاً أبداً."
+    },
+    {
+     "en": "He sat on the same chair by the door, kept his bag on his knees, and watched the room.",
+     "ar": "كان يجلس على المقعد نفسه قرب الباب، ويضع حقيبته على ركبتيه، ويراقب الغرفة."
+    },
+    {
+     "en": "Karim brought him tea on the second night, and the man nodded but said nothing.",
+     "ar": "أحضر له كريم شاياً في الليلة الثانية، فأومأ الرجل ولم يقل شيئاً."
+    },
+    {
+     "en": "Hamza saw this and said only one sentence: \"He does not need tea; he needs somebody to sit with him.\"",
+     "ar": "رأى حمزة ذلك فقال جملة واحدة: «هو لا يحتاج الشاي، بل يحتاج من يجلس معه»."
+    },
+    {
+     "en": "Karim did not understand at first, and he said so.",
+     "ar": "لم يفهم كريم في البداية، وقال ذلك صراحة."
+    },
+    {
+     "en": "\"Then sit,\" Hamza said, \"and do not talk. That is the whole job.\"",
+     "ar": "قال حمزة: «إذن اجلس، ولا تتكلم. هذا هو العمل كله»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · نصف ساعة",
+   "sentences": [
+    {
+     "en": "So Karim sat, and for half an hour neither of them spoke.",
+     "ar": "فجلس كريم، ولم يتكلم أي منهما نصف ساعة."
+    },
+    {
+     "en": "It was the longest half hour of his life, and twice he almost stood up and left.",
+     "ar": "كانت أطول نصف ساعة في حياته، ومرتين كاد ينهض ويذهب."
+    },
+    {
+     "en": "Then the man said, without looking at him, that he had been a teacher for twenty-two years.",
+     "ar": "ثم قال الرجل، دون أن ينظر إليه، إنه كان معلماً اثنتين وعشرين سنة."
+    },
+    {
+     "en": "He talked for an hour about his students, and Karim listened to every word.",
+     "ar": "تحدّث ساعة عن طلابه، وسمع كريم كل كلمة."
+    },
+    {
+     "en": "When the man finished, he closed his eyes and slept in the chair for the first time in weeks.",
+     "ar": "حين انتهى الرجل، أغمض عينيه ونام على المقعد لأول مرة منذ أسابيع."
+    },
+    {
+     "en": "Karim stayed beside him until the morning light came through the high windows.",
+     "ar": "بقي كريم إلى جانبه حتى تسرّب ضوء الصباح من النوافذ العالية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الاسم على القائمة",
+   "sentences": [
+    {
+     "en": "In March the shelter closed, and Karim's name was taken off the list.",
+     "ar": "في مارس أُغلق المأوى، ورُفع اسم كريم من القائمة."
+    },
+    {
+     "en": "He never used the experience on any application, and he never told his friend what he had done.",
+     "ar": "لم يستخدم التجربة في أي طلب تقديم، ولم يخبر صديقه قط بما فعله."
+    },
+    {
+     "en": "But he kept the broom in the back of his car, and once a month he went back to help.",
+     "ar": "لكنه احتفظ بالمكنسة في مؤخرة سيارته، وكان يعود مرة في الشهر للمساعدة."
+    },
+    {
+     "en": "Hamza retired that summer and left him the keys of the storeroom.",
+     "ar": "تقاعد حمزة ذلك الصيف وترك له مفاتيح المخزن."
+    },
+    {
+     "en": "\"You learned the only lesson worth learning,\" the old man said at the door.",
+     "ar": "قال العجوز عند الباب: «لقد تعلّمت الدرس الوحيد الذي يستحق التعلّم»."
+    },
+    {
+     "en": "Karim still does not know exactly what he meant, but he repeats the sentence to every new volunteer.",
+     "ar": "ما زال كريم لا يعرف بالضبط ما كان يعنيه، لكنه يكرّر الجملة على كل متطوّع جديد."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "karim": "كريم (اسم)",
+  "hamza": "حمزة (اسم)",
+  "shelter": "مأوى",
+  "night shift": "وردية ليلية",
+  "application": "طلب تقديم",
+  "supervisor": "مشرف",
+  "broom": "مكنسة",
+  "midnight": "منتصف الليل",
+  "hall": "قاعة",
+  "noise": "ضجيج",
+  "corner": "زاوية",
+  "swept": "كنّس",
+  "noticed": "لاحظ",
+  "knees": "ركبتيه",
+  "nodded": "أومأ",
+  "sentence": "جملة",
+  "understand": "يفهم",
+  "neither": "لا أحد منهما",
+  "longest": "الأطول",
+  "almost": "كاد",
+  "stood up": "نهض",
+  "teacher": "معلم",
+  "students": "طلاب",
+  "listened": "سمع",
+  "closed his eyes": "أغمض عينيه",
+  "slept": "نام",
+  "weeks": "أسابيع",
+  "light": "ضوء",
+  "windows": "نوافذ",
+  "closed": "أُغلق",
+  "experience": "تجربة",
+  "back of the car": "مؤخرة السيارة",
+  "volunteer": "متطوّع",
+  "retired": "تقاعد",
+  "keys": "مفاتيح",
+  "storeroom": "مخزن",
+  "lesson": "درس",
+  "worth": "يستحق",
+  "repeat": "يكرّر",
+  "exactly": "بالضبط",
+  "still": "ما زال",
+  "March": "مارس",
+  "summer": "الصيف",
+  "empty": "فارغ",
+  "quiet": "هادئ",
+  "stranger": "غريب",
+  "patience": "صبر",
+  "silence": "صمت",
+  "kindness": "لطف"
+ },
+ "key": [
+  {
+   "w": "shelter",
+   "ar": "مأوى"
+  },
+  {
+   "w": "night shift",
+   "ar": "وردية ليلية"
+  },
+  {
+   "w": "supervisor",
+   "ar": "مشرف"
+  },
+  {
+   "w": "volunteer",
+   "ar": "متطوّع"
+  },
+  {
+   "w": "neither",
+   "ar": "لا أحد منهما"
+  },
+  {
+   "w": "retired",
+   "ar": "تقاعد"
+  },
+  {
+   "w": "storeroom",
+   "ar": "مخزن"
+  },
+  {
+   "w": "patience",
+   "ar": "صبر"
+  },
+  {
+   "w": "silence",
+   "ar": "صمت"
+  },
+  {
+   "w": "kindness",
+   "ar": "لطف"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "neither / so في الرد القصير",
+    "b": "neither of them spoke = لم يتكلم أي منهما. وso Karim sat = فجلس كريم. neither تنفي الاثنين معاً، وso تربط النتيجة بالفعل السابق."
+   },
+   {
+    "t": "الماضي التام (had + التصريف الثالث)",
+    "b": "he had been a teacher for twenty-two years / he never told his friend what he had done. الحدث الأقدم يأخذ had، والذي بعده ماضٍ بسيط."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He kept the broom in the back of his car."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Karim sign his name on the list at first?",
+    "options": [
+     "Because his friend said it would look good on an application",
+     "Because he needed the money",
+     "Because Hamza asked him to"
+    ],
+    "answer": "Because his friend said it would look good on an application"
+   },
+   {
+    "type": "choice",
+    "q": "What did Hamza say the man really needed?",
+    "options": [
+     "A cup of tea",
+     "Somebody to sit with him",
+     "A new coat"
+    ],
+    "answer": "Somebody to sit with him"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did Karim learn at the shelter?",
+    "answer": "That sitting with someone in silence can matter more than talking or giving things."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 11
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
