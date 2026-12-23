@@ -432,11 +432,24 @@
   function cacheGet(k) { return trCache[k]; }
   function cacheSet(k, v) { trCache[k] = v; if (Object.keys(trCache).length > 1500) { trCache = {}; } lsSet(LS_CACHE, trCache); }
 
+  /* كل نداء شبكة بمهلة. قبل كده طلب ترجمة واحد كان يقدر يعلّق الشيت
+     للأبد (شاشة «ترجمة الجزء 3 من 3» واقفة دقيقتين من غير إيرور). */
+  function fetchT(url, ms) {
+    ms = ms || 9000;
+    if (typeof AbortController === "undefined") return fetch(url);
+    var ac = new AbortController();
+    var to = setTimeout(function () { try { ac.abort(); } catch (e) {} }, ms);
+    return fetch(url, { signal: ac.signal }).then(function (r) {
+      clearTimeout(to); return r;
+    }, function (e) { clearTimeout(to); throw e; });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
   function translateWord(w) {
     var k = "w:" + w.toLowerCase();
     var c = cacheGet(k);
     if (c) return Promise.resolve(c);
-    return fetch("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(w) + "&langpair=en|ar")
+    return fetchT("https://api.mymemory.translated.net/get?q=" + encodeURIComponent(w) + "&langpair=en|ar")
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var t = j && j.responseData && j.responseData.translatedText;
@@ -446,7 +459,7 @@
         return t;
       })
       .catch(function () {
-        return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(w))
+        return fetchT("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(w))
           .then(function (r) { return r.json(); })
           .then(function (j) { var t = j && j[0] && j[0][0] && j[0][0][0]; if (!t) throw 0; cacheSet(k, t); return t; })
           .catch(function () { return ""; });
@@ -461,11 +474,13 @@
     return translateText(txt).then(function (ar) {
       ar = cleanAr(ar);
       if (ar) return ar;
-      if (tries < 2) {
-        return new Promise(function (r) { setTimeout(r, 800 * (tries + 1)); }).then(function () {
-          return translateTextRetry(txt, tries + 1);
-        });
+      /* محاولة واحدة زيادة، وبعدها نتخطى — مفيش انتظار لا نهائي */
+      if (tries < 1) {
+        return sleep(400).then(function () { return translateTextRetry(txt, tries + 1); });
       }
+      return "";
+    }, function () {
+      if (tries < 1) return sleep(400).then(function () { return translateTextRetry(txt, tries + 1); });
       return "";
     });
   }
@@ -473,7 +488,7 @@
     var k = "s:" + txt.slice(0, 60) + txt.length;
     var c = cacheGet(k);
     if (c) return Promise.resolve(c);
-    return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(txt))
+    return fetchT("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(txt))
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var out = cleanAr((j && j[0] || []).map(function (p) { return p && p[0] || ""; }).join(""));
@@ -490,7 +505,7 @@
     var k = "d:" + w.toLowerCase();
     var c = cacheGet(k);
     if (c) return Promise.resolve(c);
-    return fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(w))
+    return fetchT("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(w), 7000)
       .then(function (r) { return r.json(); })
       .then(function (j) {
         var m = (j && j[0] && j[0].meanings) || [];
@@ -695,11 +710,16 @@
       });
     });
 
-    var trans = {};
+    /* الترجمة: طلب واحد في المرة (rate limit) + تأخير بسيط بينهم + مهلة لكل
+       طلب + سقف زمني للبناء كله. اللي بيفشل بيتخطى والدرس بيطلع باللي اتترجم. */
+    var totalSents = 0;
+    chapters.forEach(function (ch) { totalSents += ch.sentences.length; });
+    var doneSents = 0;
+    var deadline = Date.now() + 60000;
     var transSeq = Promise.resolve();
-    /* كل الأجزاء — كان ٦ بس فالترجمة كانت بتقف عند ٥٣ جملة */
     chapters.forEach(function (ch, ci) {
       transSeq = transSeq.then(function () {
+        if (Date.now() > deadline) { tick("ترجمة " + doneSents + " من " + totalSents + " جملة"); return; }
         var t = ch.sentences.map(function (s) { return s.en; }).join(" ");
         return translateTextRetry(t).then(function (ar) {
           ar = cleanAr(ar);
@@ -707,34 +727,74 @@
             var bits = ar.split(/(?<=[.!؟])\s+/);
             ch.sentences.forEach(function (s, k) { if (bits[k] && cleanAr(bits[k])) s.ar = cleanAr(bits[k]); });
           }
-          tick("ترجمة الجزء " + (ci + 1) + " من " + chapters.length);
-        });
+          ch.sentences.forEach(function (s) { if (s.ar) doneSents++; });
+          tick("ترجمة " + doneSents + " من " + totalSents + " جملة");
+          return sleep(150);
+        }, function () { return sleep(150); });
       });
     });
 
     Promise.all([seq, synSeq, transSeq]).then(function () {
-      var key = picked.filter(function (w) { return meanings[w]; }).slice(0, want).map(function (w) { return { w: w, ar: meanings[w] }; });
-      var gloss = {};
-      key.forEach(function (k) { gloss[k.w] = k.ar; });
+      /* ---- معاني المفردات: مكتبتنا الأول، وبعدها القاموس، وبعدها السياق ----
+         الكتب الحديثة فيها عامية (dork / jerk / screwed up) القاموس بيقصّر معاها
+         أو بيجيب معنى أكاديمي غلط، فبناخد معنى الجملة المترجمة نفسها.
+         مفيش اختراع معنى: لو مفيش قاموس ولا سياق، المعنى بيتخفي. */
+      var ctxAr = {};
+      chapters.forEach(function (ch) {
+        ch.sentences.forEach(function (sn) {
+          if (!sn.ar) return;
+          (sn.en.match(/[A-Za-z']{4,}/g) || []).forEach(function (w) {
+            var k2 = w.toLowerCase().replace(/'s$/, "");
+            if (!ctxAr[k2]) ctxAr[k2] = sn.ar;
+          });
+        });
+      });
+      function shortAr(t) {
+        t = cleanAr(t);
+        if (t.length <= 90) return t;
+        var cut = t.slice(0, 90);
+        var sp = cut.lastIndexOf(" ");
+        return (sp > 40 ? cut.slice(0, sp) : cut) + "…";
+      }
+      var key = [], gloss = {}, ctxUsed = 0;
+      picked.slice(0, want).forEach(function (w) {
+        var ar = cleanAr(known[w] || "");
+        if (!ar) {
+          var wordAr = cleanAr(meanings[w] || "");
+          var clearDict = !!(defs[w] && String(defs[w]).length > 40);
+          if (wordAr && clearDict) {
+            ar = wordAr;
+          } else if (ctxAr[w]) {
+            ctxUsed++;
+            ar = "في السياق: " + shortAr(ctxAr[w]);
+            if (wordAr) ar += " · قاموس: " + wordAr;
+          } else if (wordAr) {
+            ar = wordAr;
+          }
+        }
+        if (ar) gloss[w] = ar;
+        key.push({ w: w, ar: ar });
+      });
+      var keyEx = key.filter(function (k) { return k.ar; });
 
       /* تمارين: معاني + وصل + املا */
       var ex = [];
-      key.slice(0, 4).forEach(function (k, i) {
-        var others = key.filter(function (x) { return x.w !== k.w; }).map(function (x) { return x.ar; }).slice(0, 3);
+      keyEx.slice(0, 4).forEach(function (k, i) {
+        var others = keyEx.filter(function (x) { return x.w !== k.w; }).map(function (x) { return x.ar; }).slice(0, 3);
         var opts = [k.ar].concat(others);
         while (opts.length < 3) opts.push("—");
         opts = shuffle(opts);
         ex.push({ type: "mcq", q: 'What does “' + k.w + '” mean?', options: opts, answer: opts.indexOf(k.ar), word: k.w, why: k.w + " = " + k.ar });
       });
-      if (key.length >= 3) {
-        var pairs = key.slice(0, 4).map(function (k) { return [k.w, k.ar]; });
+      if (keyEx.length >= 3) {
+        var pairs = keyEx.slice(0, 4).map(function (k) { return [k.w, k.ar]; });
         ex.push({ type: "match", pairs: pairs, q: "وصّل الكلمة بمعناها" });
       }
-      var fillFrom = sents.filter(function (s) { return key.some(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(s); }); })[0];
-      if (fillFrom && key.length) {
-        var target = key.filter(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(fillFrom); })[0] || key[0];
+      var fillFrom = sents.filter(function (s) { return keyEx.some(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(s); }); })[0];
+      if (fillFrom && keyEx.length) {
+        var target = keyEx.filter(function (k) { return new RegExp("\\b" + k.w + "\\b", "i").test(fillFrom); })[0] || keyEx[0];
         var blanked = fillFrom.replace(new RegExp("\\b" + target.w + "\\b", "i"), "___");
-        var fopts = shuffle([target.w].concat(key.filter(function (x) { return x.w !== target.w; }).slice(0, 2).map(function (x) { return x.w; })));
+        var fopts = shuffle([target.w].concat(keyEx.filter(function (x) { return x.w !== target.w; }).slice(0, 2).map(function (x) { return x.w; })));
         ex.push({ type: "fill", q: blanked, options: fopts, answer: fopts.indexOf(target.w), word: target.w, why: target.w + " = " + target.ar });
       }
       var orderFrom = sents.filter(function (s) { var n = (s.match(/[A-Za-z']+/g) || []).length; return n >= 5 && n <= 11; })[0];
@@ -774,19 +834,65 @@
         src: { file: (S.file && S.file.name) || "", pages: S.pages, ocr: S.ocr, conf: S.conf, at: Date.now() }
       };
 
+      /* أي جزء فاضي من الترجمة = الدرس ناقص، وبنكمّله في الخلفية بعد الفتح */
+      var missing = [];
+      chapters.forEach(function (ch, ci) {
+        var need = ch.sentences.some(function (s) { return !s.ar; });
+        if (need) missing.push(ci);
+      });
+      story.partial = missing.length > 0;
       var all = loadImported();
       all.unshift(story);
       if (!saveImported(all)) { S.busy = false; fail("مساحة التخزين مش كفاية"); return; }
       injectStories();
       S.busy = false;
       close();
-      say("الدرس جاهز: " + story.title);
+      say(story.partial ? ("الدرس جاهز — الترجمة ناقصة، بتكمل في الخلفية") : ("الدرس جاهز: " + story.title));
+      if (missing.length) setTimeout(function () { bgTranslate(story.id, missing); }, 1200);
       try { renderLib && renderLib(); } catch (e) {}
       setTimeout(function () { try { openStory(id); } catch (e) { try { go("s-lib"); } catch (e2) {} } }, 350);
     }).catch(function (e) {
       S.busy = false;
       fail("حصلت مشكلة وانت بتبني الدرس", String(e && e.message || e).slice(0, 140));
     });
+  }
+
+  /* كمّل ترجمة الأجزاء الناقصة بعد ما الدرس يفتح — بهدوء، طلب واحد في المرة */
+  var bgRunning = {};
+  function bgTranslate(storyId, idxs) {
+    if (bgRunning[storyId]) return;
+    bgRunning[storyId] = true;
+    function findStory() {
+      var all = loadImported();
+      for (var i = 0; i < all.length; i++) { if (all[i] && all[i].id === storyId) return { list: all, story: all[i] }; }
+      return null;
+    }
+    var i = 0;
+    function step() {
+      if (i >= idxs.length) { bgRunning[storyId] = false; return; }
+      var f = findStory();
+      if (!f) { bgRunning[storyId] = false; return; }
+      var ch = f.story.chapters && f.story.chapters[idxs[i]];
+      i++;
+      if (!ch) { setTimeout(step, 200); return; }
+      var t = ch.sentences.map(function (s) { return s.en; }).join(" ");
+      translateTextRetry(t).then(function (ar) {
+        ar = cleanAr(ar);
+        if (ar) {
+          var bits = ar.split(/(?<=[.!؟])\s+/);
+          ch.sentences.forEach(function (s, k) { if (!s.ar && bits[k] && cleanAr(bits[k])) s.ar = cleanAr(bits[k]); });
+        }
+        var g = findStory();
+        if (g) {
+          var stillMissing = g.story.chapters.some(function (c) { return c.sentences.some(function (s) { return !s.ar; }); });
+          g.story.partial = stillMissing;
+          saveImported(g.list);
+          if (!stillMissing) { try { say("الترجمة كملت"); } catch (e) {} }
+        }
+        setTimeout(step, 400);
+      }, function () { setTimeout(step, 400); });
+    }
+    setTimeout(step, 300);
   }
 
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

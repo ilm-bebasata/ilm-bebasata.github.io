@@ -504,37 +504,10 @@
       }
     }, true);
 
-    /* الشاشة الأولى: بعد اختيار اللغة، وقبل/مع الأونبوردنغ */
-    if (isRead()) return;
-    var tries = 0;
-    var t = setInterval(function () {
-      tries++;
-      /* 20 ثانية بس: الدليل بيظهر في لحظة واحدة معروفة (بعد الأونبوردنغ على طول).
-         بعد كده مبيظهرش خالص، عشان مايفاجئش المستخدم وهو وسط حاجة. */
-      if (tries > 50) { clearInterval(t); return; }
-      if (isRead()) { clearInterval(t); return; }
-      var chosen = lsGet(K_LANG) !== null;
-      var pick = document.getElementById("hkLang");
-      if (!chosen) return;
-      if (pick && !pick.classList.contains("hide")) return;
-      /* الأونبوردنغ لسه مفتوح؟ الدليل يستنى لحد ما يقفل، عشان مايبقوش فوق بعض
-         وزر الإغلاق يبقى هو اللي فوق فعلًا. */
-      var onb = document.getElementById("onb");
-      if (onb && !onb.classList.contains("hide") && getComputedStyle(onb).display !== "none") return;
-      /* فلو الترحيب الجديد (hk-onb.js) لسه شغال؟ الدليل يستنى برضه */
-      var onbDone = false;
-      try { var o2 = JSON.parse(lsGet("hk_onb_v1") || "null"); onbDone = !!(o2 && o2.done); } catch (e) {}
-      /* الفلو الجديد لسه شغال (حتى لو العنصر مخفي وقت القصة)؟ الدليل يستنى */
-      try { if (!onbDone && window.HKONB && typeof HKONB.active === "function" && HKONB.active()) return; } catch (e) {}
-      var onb2 = document.getElementById("hkOnb");
-      if (!onbDone && onb2 && !onb2.classList.contains("hide")) return;
-      /* قائمة بيضا: الرئيسية بس. الدليل كان بيفتح فوق التمارين والقراءة وبيغطي
-         الشاشة بـposition:fixed inset:0 فيمنع كل دوسة (كل التمارين كانت ميتة). */
-      var cur = window.current || "";
-      if (cur !== "s-path" && cur !== "s-levels") return;
-      clearInterval(t);
-      showOverlay();
-    }, 400);
+    /* ⛔ الطلب من محمد: الدليل مبيظهرش لوحده خالص.
+       كان overlay بـposition:fixed inset:0 z-index:99000 بيغطي الشاشة كلها
+       ويمنع كل دوسة (التمارين واختبار المستوى وقفوا بسببه). الدليل بقى
+       متاح من زر «الدليل · إزاي تستفيد أكتر» وعلى شاشة «عن التطبيق» بس. */
   }
 
   window.HKGuide = { open: openGuide, version: VERSION, isRead: isRead };
