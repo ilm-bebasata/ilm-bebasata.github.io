@@ -136,7 +136,7 @@
     title("بنقرا الملف…");
     prog(4, "بنفتح الملف…");
     var fr = new FileReader();
-    fr.onload = function () { readPdf(new Uint8Array(fr.result)); };
+    fr.onload = function () { S._data = new Uint8Array(fr.result); readPdf(S._data); };
     fr.onerror = function () { S.busy = false; fail("الملف ما اتقراش من الجهاز"); };
     fr.readAsArrayBuffer(file);
   }
@@ -231,7 +231,7 @@
       });
     }).then(function (worker) {
       return loadPdfJs().then(function (pdfjsLib) {
-        return pdfjsLib.getDocument({ data: S._data || null, url: S._url || null }).promise.then(function (pdf) {
+        return pdfjsLib.getDocument({ data: S._data }).promise.then(function (pdf) {
           var n = Math.min(pdf.numPages, MAX_PAGES);
           var pages = n;
           var out = [], confs = [];
