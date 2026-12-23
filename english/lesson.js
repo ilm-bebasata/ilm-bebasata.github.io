@@ -159,7 +159,11 @@ function finishExercises(){
     /* الـXP يتسجل في المسار بصمت — مفيش بوب-أب على شاشات الدرس */
     go("s-read"); startStory(LES.story.id); return;
   }
-  /* كويز النهاية: النتيجة نفسها فيها الأرقام، مفيش داعي لبوپ-أب فوقها */
+  /* كويز النهاية: النتيجة نفسها فيها الأرقام — نقفل أي بوب-أب مفتوح قبل ما نعرضها */
+  try {
+    var _ce = document.querySelectorAll('.hk-ce-wrap');
+    for (var _i = 0; _i < _ce.length; _i++) { if (_ce[_i].parentNode) { _ce[_i].parentNode.removeChild(_ce[_i]); } }
+  } catch (e) {}
   // نتيجة الكويز
   var total=LES.ex.length;
   document.getElementById("resultArea").innerHTML=

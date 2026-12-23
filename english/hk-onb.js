@@ -97,7 +97,18 @@
     return out;
   }
 
+  function killCeleb() {
+    try {
+      var nodes = document.querySelectorAll('.hk-ce-wrap, .hk-ce-card');
+      for (var i = 0; i < nodes.length; i++) {
+        var w = nodes[i].closest ? (nodes[i].closest('.hk-ce-wrap') || nodes[i]) : nodes[i];
+        if (w && w.parentNode) { w.parentNode.removeChild(w); }
+      }
+    } catch (e) {}
+  }
+
   function show(html, n, cur) {
+    killCeleb();
     var d = build();
     d.classList.remove('hide');
     document.getElementById('obDots').innerHTML = n ? dots(n, cur) : '';
