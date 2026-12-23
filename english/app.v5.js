@@ -330,9 +330,9 @@ function pathTapStep(i,sid){
     LES.story=st; LES.carry=LES.carry||[];
     try{ startQuiz(); }catch(e){}
     setTimeout(function(){
-      var sc=document.querySelector('section[id]:not([hidden])');
-      if(!sc || sc.id==='s-levels'){ try{ openStory(st.id); }catch(e){} }
-    },120);
+      var q=document.getElementById('s-quiz');
+      if(!q || !q.classList.contains('on')){ try{ openStory(st.id); }catch(e){} }
+    },150);
     return;
   }
   if(i===0){ openStory(st.id); return; }          /* الكلمات: صفحة المفردات والقواعد */

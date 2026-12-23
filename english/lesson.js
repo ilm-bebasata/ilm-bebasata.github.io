@@ -171,6 +171,7 @@ function finishExercises(){
   try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
   if(LES.phase==="ex"){
     /* اختبار الكلمات خلص → كويز الفهم آخر القصة */
+    LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
     hkStepMark(LES.story && LES.story.id,3);
     startQuiz(); return;
   }
