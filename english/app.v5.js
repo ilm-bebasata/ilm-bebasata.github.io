@@ -588,16 +588,29 @@ function speakSentence(i){
     }catch(e){}
     if(R.playing)speakSentence(i+1);
   };
-  u.onerror=function(){clearTimers();if(R.playing){stopPlay();}};
+  u.onerror=function(){clearTimers();if(R.playing){runVisual(words,i,R.syncScale||1);}};
   try{ if(synth.speaking||synth.pending) synth.cancel(); }catch(e){}
   /* cancel وبعدها speak في نفس اللحظة كانت بتلغى الكلام في كروم، فبنأجلها */
   setTimeout(function(){ try{ synth.speak(u); }catch(e){} }, 40);
-  /* لو المتصفح مابعتش onstart، نحرّك التظليل بالتوقيت برضه */
-  playTimers.push(setTimeout(function(){
+  /* لو المتصفح مابعتش onstart، نحرّك التظليل بالتوقيت برضه.
+     الموقّت ده بره playTimers عن قصد: clearTimers() كان بيشيله قبل ما يشتغل. */
+  setTimeout(function(){
     if(started) return;
-    setActive(words,0);
-    runTimers(words,i,R.syncScale||1);
-  },700));
+    started=true;
+    runVisual(words,i,R.syncScale||1);
+  },600);
+}
+/* تظليل بالتوقيت من غير صوت (لو المتصفح رفض الكلام أو مابعتش onstart) */
+function runVisual(words,i,scale){
+  clearTimers();
+  var t=0, sc=scale||1;
+  words.forEach(function(w,k){
+    playTimers.push(setTimeout(function(){setActive(words,k);},t));
+    t+=durOf(w.text)*sc;
+  });
+  playTimers.push(setTimeout(function(){
+    if(R.playing && R.sent===i) speakSentence(i+1);
+  },t+250));
 }
 function runTimers(words,i,scale){
   clearTimers();
