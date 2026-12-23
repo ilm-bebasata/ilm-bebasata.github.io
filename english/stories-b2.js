@@ -5553,6 +5553,708 @@ var STORIES_B2 = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 14
+},
+{
+ "id": "b2-the-cable",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Frayed Cable",
+ "titleAr": "الكابل التالف",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الورشة",
+   "sentences": [
+    {
+     "en": "Rashid had worked on building sites for twelve years, and he could hear a bad cable before he saw it.",
+     "ar": "كان راشد يعمل في مواقع البناء اثنتي عشرة سنة، وكان يسمع الكابل التالف قبل أن يراه."
+    },
+    {
+     "en": "That morning the crane made a sound he did not like, a short dry click every time it turned.",
+     "ar": "في ذلك الصباح أصدرت الرافعة صوتاً لم يعجبه، طقطقة قصيرة جافة كلما دارت."
+    },
+    {
+     "en": "He told the foreman, who told him to keep working until the load was down.",
+     "ar": "أخبر المشرف، فقال له أن يكمل حتى ينزل الحمل."
+    },
+    {
+     "en": "\"We finish this floor today,\" the foreman said, \"or the company pays a penalty.\"",
+     "ar": "قال المشرف: «ننهي هذا الطابق اليوم، وإلا تدفع الشركة غرامة»."
+    },
+    {
+     "en": "Rashid went back to his place and watched the cable instead of the load.",
+     "ar": "عاد راشد إلى مكانه وراقب الكابل بدل الحمل."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · القرار",
+   "sentences": [
+    {
+     "en": "At eleven the click became a longer sound, and one strand of the cable broke free.",
+     "ar": "في الحادية عشرة صارت الطقطقة صوتاً أطول، وانفصل خيط من الكابل."
+    },
+    {
+     "en": "Rashid put his hand up and stopped the crane himself, though he had no right to.",
+     "ar": "رفع راشد يده وأوقف الرافعة بنفسه، مع أنه لا يملك الحق في ذلك."
+    },
+    {
+     "en": "The foreman shouted at him in front of everyone and told him to leave the site.",
+     "ar": "صرخ المشرف في وجهه أمام الجميع وأمره بمغادرة الموقع."
+    },
+    {
+     "en": "Rashid took off his helmet slowly, put it on a box, and walked to the gate.",
+     "ar": "خلع راشد خوذته ببطء، ووضعها على صندوق، ومشى إلى البوابة."
+    },
+    {
+     "en": "He was still walking when the cable snapped behind him, thirty metres above the ground.",
+     "ar": "كان ما زال يمشي حين انقطع الكابل خلفه، على ارتفاع ثلاثين متراً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · التحقيق",
+   "sentences": [
+    {
+     "en": "The load fell on an empty part of the site, and nobody was hurt.",
+     "ar": "سقط الحمل على جزء فارغ من الموقع، ولم يُصب أحد."
+    },
+    {
+     "en": "The next day an inspector came and asked who had stopped the crane.",
+     "ar": "في اليوم التالي جاء مفتش وسأل من أوقف الرافعة."
+    },
+    {
+     "en": "Three men pointed at Rashid without saying a word.",
+     "ar": "أشار ثلاثة رجال إلى راشد دون أن ينطقوا بكلمة."
+    },
+    {
+     "en": "The inspector wrote his name in a small notebook and asked one question: \"Why did you stop it?\"",
+     "ar": "كتب المفتش اسمه في دفتر صغير وسأل سؤالاً واحداً: «لماذا أوقفتها؟»"
+    },
+    {
+     "en": "\"Because I heard it,\" Rashid said. \"I did not think about the penalty.\"",
+     "ar": "قال راشد: «لأنني سمعتها. لم أفكر في الغرامة»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الخوذة",
+   "sentences": [
+    {
+     "en": "Two weeks later the company changed the cable on every crane and put the old ones in a locked store.",
+     "ar": "بعد أسبوعين غيّرت الشركة الكابل في كل رافعة ووضعت القديمة في مخزن مغلق."
+    },
+    {
+     "en": "The foreman found Rashid's helmet where he had left it and brought it back to him.",
+     "ar": "وجد المشرف خوذة راشد حيث تركها وأعادها إليه."
+    },
+    {
+     "en": "\"I was wrong,\" he said, and did not explain further.",
+     "ar": "قال: «كنت مخطئاً»، ولم يفسّر أكثر."
+    },
+    {
+     "en": "Rashid wore the same helmet for another six years, and he never stopped a crane again.",
+     "ar": "لبس راشد الخوذة نفسها ست سنوات أخرى، ولم يوقف رافعة مرة أخرى."
+    },
+    {
+     "en": "But he still listens to machines in the morning before he looks at them.",
+     "ar": "لكنه ما زال يستمع إلى الآلات في الصباح قبل أن ينظر إليها."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "rashid": "راشد (اسم)",
+  "building site": "موقع بناء",
+  "cable": "كابل",
+  "crane": "رافعة",
+  "sound": "صوت",
+  "click": "طقطقة",
+  "foreman": "مشرف",
+  "load": "حِمل",
+  "penalty": "غرامة",
+  "strand": "خيط",
+  "broke free": "انفصل",
+  "shouted": "صرخ",
+  "helmet": "خوذة",
+  "gate": "بوابة",
+  "snapped": "انقطع",
+  "fell": "سقط",
+  "hurt": "يُصاب",
+  "inspector": "مفتش",
+  "pointed": "أشار",
+  "notebook": "دفتر",
+  "changed": "غيّر",
+  "locked store": "مخزن مغلق",
+  "found": "وجد",
+  "explain": "يفسّر",
+  "machines": "آلات",
+  "metres": "متر",
+  "empty": "فارغ",
+  "today": "اليوم",
+  "weeks": "أسابيع",
+  "years": "سنوات"
+ },
+ "key": [
+  {
+   "w": "crane",
+   "ar": "رافعة"
+  },
+  {
+   "w": "foreman",
+   "ar": "مشرف"
+  },
+  {
+   "w": "penalty",
+   "ar": "غرامة"
+  },
+  {
+   "w": "helmet",
+   "ar": "خوذة"
+  },
+  {
+   "w": "snapped",
+   "ar": "انقطع"
+  },
+  {
+   "w": "inspector",
+   "ar": "مفتش"
+  },
+  {
+   "w": "strand",
+   "ar": "خيط"
+  },
+  {
+   "w": "load",
+   "ar": "حِمل"
+  },
+  {
+   "w": "cable",
+   "ar": "كابل"
+  },
+  {
+   "w": "locked",
+   "ar": "مغلق"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "though + جملة معاكسة",
+    "b": "he stopped the crane himself, though he had no right to = أوقف الرافعة مع أنه لا يملك الحق. though تعارض الفكرة السابقة."
+   },
+   {
+    "t": "still + المضارع = ما زال",
+    "b": "he still listens = ما زال يستمع. still بين الفاعل والفعل، وتدل أن الحال مستمرة حتى الآن."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He could hear a bad cable before he saw it."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Rashid stop the crane?",
+    "options": [
+     "Because he heard a bad sound in the cable",
+     "Because the load was too heavy",
+     "Because the foreman asked him to"
+    ],
+    "answer": "Because he heard a bad sound in the cable"
+   },
+   {
+    "type": "choice",
+    "q": "What did the company do after the accident?",
+    "options": [
+     "It changed the cable on every crane",
+     "It paid the penalty",
+     "It closed the site for a year"
+    ],
+    "answer": "It changed the cable on every crane"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did Rashid risk by stopping the crane?",
+    "answer": "He risked his job, because he had no right to stop it and the foreman was angry."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 15
+},
+{
+ "id": "b2-spare-key",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Spare Key",
+ "titleAr": "المفتاح الاحتياطي",
+ "chapters": [
+  {
+   "t": "الفصل الأول · المفتاح",
+   "sentences": [
+    {
+     "en": "Hassan had kept his neighbour's spare key for three years and had never used it.",
+     "ar": "كان حسن يحتفظ بمفتاح جاره الاحتياطي ثلاث سنوات ولم يستخدمه قط."
+    },
+    {
+     "en": "The neighbour, Kamal, travelled often and always left the key \"for emergencies\".",
+     "ar": "وكان الجار كمال يسافر كثيراً ويترك المفتاح دائماً «للطوارئ»."
+    },
+    {
+     "en": "One Tuesday Hassan heard water running in the flat above him for four hours.",
+     "ar": "في ثلاثاء واحد سمع حسن ماءً يجري في الشقة فوقه أربع ساعات."
+    },
+    {
+     "en": "He stood in the stairwell with the key in his hand and did not move.",
+     "ar": "وقف في السلم والمفتاح في يده ولم يتحرك."
+    },
+    {
+     "en": "Entering another man's home without permission was not a small thing.",
+     "ar": "الدخول إلى بيت رجل آخر دون إذن ليس أمراً صغيراً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الماء",
+   "sentences": [
+    {
+     "en": "At six in the evening the water began to come through his own ceiling.",
+     "ar": "في السادسة مساءً بدأ الماء ينزل من سقفه هو."
+    },
+    {
+     "en": "He called Kamal, who did not answer, and called him again.",
+     "ar": "اتصل بكمال فلم يجب، ثم اتصل به مرة أخرى."
+    },
+    {
+     "en": "Then he called the building guard to come up with him and open the door.",
+     "ar": "ثم اتصل بحارس العمارة ليصعد معه ويفتح الباب."
+    },
+    {
+     "en": "They found a broken pipe in the bathroom and water covering the floor.",
+     "ar": "وجدوا أنبوباً مكسوراً في الحمام وماءً يغطي الأرضية."
+    },
+    {
+     "en": "Hassan closed the main valve and stood in the water, shaking.",
+     "ar": "أغلق حسن المحبس الرئيسي ووقف في الماء مرتجفاً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الاعتذار",
+   "sentences": [
+    {
+     "en": "Kamal arrived at midnight, tired and apologetic, and saw the damage.",
+     "ar": "وصل كمال في منتصف الليل متعباً ومعتذراً، ورأى الخراب."
+    },
+    {
+     "en": "\"You did the right thing,\" he said. \"The guard was with you. That is enough.\"",
+     "ar": "قال: «فعلت الصواب. الحارس كان معك. هذا يكفي»."
+    },
+    {
+     "en": "The two men spent the next day carrying wet furniture into the sun.",
+     "ar": "أمضى الرجلان اليوم التالي في حمل الأثاث المبلل إلى الشمس."
+    },
+    {
+     "en": "Hassan tried to pay for half of the repair, and Kamal refused three times.",
+     "ar": "حاول حسن أن يدفع نصف تكلفة الإصلاح، فرفض كمال ثلاث مرات."
+    },
+    {
+     "en": "In the end they agreed to split it, and they ate lunch on the roof.",
+     "ar": "في النهاية اتفقوا على تقسيمها، وتناولا الغداء على السطح."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · نفس القاعدة",
+   "sentences": [
+    {
+     "en": "A month later Kamal left for a long trip and put the key in Hassan's hand again.",
+     "ar": "بعد شهر سافر كمال في رحلة طويلة ووضع المفتاح في يد حسن مرة أخرى."
+    },
+    {
+     "en": "\"Same rule,\" he said. \"Emergencies.\"",
+     "ar": "قال: «القاعدة نفسها. الطوارئ»."
+    },
+    {
+     "en": "Hassan hung it on the same nail, and this time he did not feel its weight.",
+     "ar": "علّقه حسن على المسمار نفسه، وهذه المرة لم يشعر بثقله."
+    },
+    {
+     "en": "Years later, when Kamal moved away, he left the key with him anyway.",
+     "ar": "بعد سنوات، حين انتقل كمال، ترك المفتاح معه على أي حال."
+    },
+    {
+     "en": "Some things are kept not because they are needed, but because they mean something.",
+     "ar": "بعض الأشياء نحتفظ بها لا لأننا نحتاجها، بل لأن لها معنى."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "hassan": "حسن (اسم)",
+  "kamal": "كمال (اسم)",
+  "spare key": "مفتاح احتياطي",
+  "neighbour": "جار",
+  "travelled": "سافر",
+  "emergencies": "طوارئ",
+  "water": "ماء",
+  "running": "يجري",
+  "flat": "شقة",
+  "stairwell": "سلم",
+  "permission": "إذن",
+  "ceiling": "سقف",
+  "answer": "يجيب",
+  "guard": "حارس",
+  "broken": "مكسور",
+  "pipe": "أنبوب",
+  "bathroom": "حمام",
+  "floor": "أرضية",
+  "valve": "محبس",
+  "shaking": "مرتجفاً",
+  "midnight": "منتصف الليل",
+  "apologetic": "معتذراً",
+  "damage": "خراب",
+  "furniture": "أثاث",
+  "sun": "شمس",
+  "repair": "إصلاح",
+  "refused": "رفض",
+  "split": "تقسيم",
+  "roof": "سطح",
+  "nail": "مسمار",
+  "weight": "ثقل",
+  "moved away": "انتقل"
+ },
+ "key": [
+  {
+   "w": "spare key",
+   "ar": "مفتاح احتياطي"
+  },
+  {
+   "w": "neighbour",
+   "ar": "جار"
+  },
+  {
+   "w": "emergencies",
+   "ar": "طوارئ"
+  },
+  {
+   "w": "ceiling",
+   "ar": "سقف"
+  },
+  {
+   "w": "valve",
+   "ar": "محبس"
+  },
+  {
+   "w": "apologetic",
+   "ar": "معتذراً"
+  },
+  {
+   "w": "damage",
+   "ar": "خراب"
+  },
+  {
+   "w": "refused",
+   "ar": "رفض"
+  },
+  {
+   "w": "weight",
+   "ar": "ثقل"
+  },
+  {
+   "w": "permission",
+   "ar": "إذن"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "not because ... but because",
+    "b": "kept not because they are needed, but because they mean something = لا لأننا نحتاجها بل لأن لها معنى. التركيب ده يوازن سببين."
+   },
+   {
+    "t": "had kept — الماضي التام الممتد",
+    "b": "Hassan had kept the key for three years = ظل يحتفظ به ثلاث سنوات قبل لحظة الحكاية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He stood in the stairwell with the key in his hand."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Hassan finally open the flat?",
+    "options": [
+     "Water was coming through his own ceiling",
+     "Kamal asked him to",
+     "The guard had a spare key"
+    ],
+    "answer": "Water was coming through his own ceiling"
+   },
+   {
+    "type": "choice",
+    "q": "What did Kamal say about Hassan entering the flat?",
+    "options": [
+     "That he did the right thing",
+     "That he should have waited",
+     "That he had broken the door"
+    ],
+    "answer": "That he did the right thing"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Kamal leave the key with Hassan again?",
+    "answer": "Because he trusted him, and Hassan had shown that he used it only when it was truly needed."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 16
+},
+{
+ "id": "b2-returned-letter",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Returned Letter",
+ "titleAr": "الخطاب المرتجع",
+ "chapters": [
+  {
+   "t": "الفصل الأول · ختم أحمر",
+   "sentences": [
+    {
+     "en": "Nabil had worked in the post office for twenty years, and he knew every street in the district.",
+     "ar": "كان نبيل يعمل في مكتب البريد عشرين سنة، وكان يعرف كل شارع في الحي."
+    },
+    {
+     "en": "One morning a letter came back with a red stamp: address unknown.",
+     "ar": "في صباح أحد الأيام عاد خطاب بختم أحمر: العنوان غير معروف."
+    },
+    {
+     "en": "The name was old, and the street had been renamed twice since it was written.",
+     "ar": "كان الاسم قديماً، وقد تغيّر اسم الشارع مرتين منذ كتابته."
+    },
+    {
+     "en": "The rule said: return to sender after one attempt.",
+     "ar": "كانت القاعدة تقول: يُعاد إلى المرسل بعد محاولة واحدة."
+    },
+    {
+     "en": "Nabil put it in the return box and went on with his round.",
+     "ar": "وضع نبيل الخطاب في صندوق الإرجاع وأكمل جولته."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · البحث",
+   "sentences": [
+    {
+     "en": "At noon he took it out again and looked at the handwriting.",
+     "ar": "في الظهر أخرجه مرة أخرى ونظر إلى خط اليد."
+    },
+    {
+     "en": "It was careful and slow, the writing of an old man who had taken his time.",
+     "ar": "كان دقيقاً وبطيئاً، خط رجل عجوز أخذ وقته."
+    },
+    {
+     "en": "After work he walked to the old street and asked three shopkeepers about the name.",
+     "ar": "بعد العمل مشى إلى الشارع القديم وسأل ثلاثة من أصحاب الدكاكين عن الاسم."
+    },
+    {
+     "en": "The third one remembered: the man had moved to a building behind the market.",
+     "ar": "تذكّر الثالث: الرجل انتقل إلى عمارة خلف السوق."
+    },
+    {
+     "en": "Nabil found the building, climbed four floors, and knocked.",
+     "ar": "وجد نبيل العمارة، وصعد أربعة طوابق، وطرق الباب."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الأخ",
+   "sentences": [
+    {
+     "en": "An old man opened the door and looked at the envelope in silence for a long moment.",
+     "ar": "فتح عجوز الباب ونظر إلى المظروف في صمت لحظة طويلة."
+    },
+    {
+     "en": "\"This is from my brother,\" he said. \"He died in the summer.\"",
+     "ar": "قال: «هذا من أخي. توفي في الصيف»."
+    },
+    {
+     "en": "He read it standing in the doorway, and then he asked Nabil to come in.",
+     "ar": "قرأه واقفاً في المدخل، ثم طلب من نبيل أن يدخل."
+    },
+    {
+     "en": "The letter was short: an apology for something that had happened thirty years earlier.",
+     "ar": "كان الخطاب قصيراً: اعتذار عن شيء حدث قبل ثلاثين سنة."
+    },
+    {
+     "en": "\"I waited for this,\" the old man said, \"and I had stopped waiting.\"",
+     "ar": "قال العجوز: «انتظرت هذا، ثم توقفت عن الانتظار»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · تقرير",
+   "sentences": [
+    {
+     "en": "Nabil wrote on his report that the letter had been delivered.",
+     "ar": "كتب نبيل في تقريره أن الخطاب سُلّم."
+    },
+    {
+     "en": "His supervisor asked why he had spent two hours on one envelope.",
+     "ar": "سأله المشرف لماذا أمضى ساعتين على مظروف واحد."
+    },
+    {
+     "en": "Nabil said that the address had been found, which was true.",
+     "ar": "قال نبيل إن العنوان قد وُجد، وكان ذلك صحيحاً."
+    },
+    {
+     "en": "He never told the story to anyone at work.",
+     "ar": "ولم يحكِ القصة لأحد في العمل."
+    },
+    {
+     "en": "But for years he looked twice at every returned letter before putting it in the box.",
+     "ar": "لكنه ظل سنوات ينظر مرتين إلى كل خطاب مرتجع قبل أن يضعه في الصندوق."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "nabil": "نبيل (اسم)",
+  "post office": "مكتب البريد",
+  "district": "حي",
+  "letter": "خطاب",
+  "stamp": "ختم",
+  "address": "عنوان",
+  "unknown": "غير معروف",
+  "renamed": "تغيّر اسمه",
+  "attempt": "محاولة",
+  "sender": "المرسل",
+  "return box": "صندوق الإرجاع",
+  "round": "جولة",
+  "handwriting": "خط اليد",
+  "careful": "دقيق",
+  "slow": "بطيء",
+  "shopkeepers": "أصحاب دكاكين",
+  "remembered": "تذكّر",
+  "moved": "انتقل",
+  "market": "سوق",
+  "climbed": "صعد",
+  "knocked": "طرق",
+  "envelope": "مظروف",
+  "silence": "صمت",
+  "brother": "أخ",
+  "died": "توفّي",
+  "summer": "الصيف",
+  "doorway": "مدخل",
+  "apology": "اعتذار",
+  "waited": "انتظر",
+  "delivered": "سُلّم",
+  "supervisor": "مشرف",
+  "envelope ": "مظروف",
+  "true": "صحيح",
+  "story": "قصة"
+ },
+ "key": [
+  {
+   "w": "address",
+   "ar": "عنوان"
+  },
+  {
+   "w": "sender",
+   "ar": "المرسل"
+  },
+  {
+   "w": "handwriting",
+   "ar": "خط اليد"
+  },
+  {
+   "w": "envelope",
+   "ar": "مظروف"
+  },
+  {
+   "w": "apology",
+   "ar": "اعتذار"
+  },
+  {
+   "w": "supervisor",
+   "ar": "مشرف"
+  },
+  {
+   "w": "delivered",
+   "ar": "سُلّم"
+  },
+  {
+   "w": "district",
+   "ar": "حي"
+  },
+  {
+   "w": "attempt",
+   "ar": "محاولة"
+  },
+  {
+   "w": "silence",
+   "ar": "صمت"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "had been delivered — المبني للمجهول التام",
+    "b": "the letter had been delivered = الخطاب سُلّم قبل لحظة الكلام. had been + التصريف الثالث."
+   },
+   {
+    "t": "who / which — جملة واصلة",
+    "b": "an old man who had taken his time / the address had been found, which was true. who للعاقل، which للجملة كلها."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A letter came back with a red stamp."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the letter come back?",
+    "options": [
+     "The address was unknown",
+     "The stamp was missing",
+     "The sender had moved"
+    ],
+    "answer": "The address was unknown"
+   },
+   {
+    "type": "choice",
+    "q": "Who was the letter from?",
+    "options": [
+     "The old man's brother",
+     "The supervisor",
+     "A shopkeeper"
+    ],
+    "answer": "The old man's brother"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Nabil spend two hours on one envelope?",
+    "answer": "Because he felt the letter mattered, and he wanted to find the man it was written for."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 17
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
