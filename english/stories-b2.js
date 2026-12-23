@@ -4834,6 +4834,725 @@ var STORIES_B2 = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 11
+},
+{
+ "id": "b2-last-bus",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Last Bus",
+ "titleAr": "آخر أتوبيس",
+ "chapters": [
+  {
+   "t": "الفصل الأول · آخر خط",
+   "sentences": [
+    {
+     "en": "The last bus left the station at eleven, and Sabry had driven it for nineteen years.",
+     "ar": "كان آخر أتوبيس يخرج من المحطة في الحادية عشرة، وقد قاده صبري تسعة عشر عاماً."
+    },
+    {
+     "en": "The rule was simple: no stops between the marked ones, and no passengers after the depot.",
+     "ar": "كانت القاعدة بسيطة: لا توقف بين المحطات المحددة، ولا ركاب بعد المستودع."
+    },
+    {
+     "en": "That night the rain came down hard, and the road shone like a sheet of metal.",
+     "ar": "تلك الليلة نزل المطر بقوة، وكان الطريق يلمع كصفيحة معدن."
+    },
+    {
+     "en": "At the last corner before the depot he saw a man standing in the water, holding a plastic bag.",
+     "ar": "عند آخر منعطف قبل المستودع رأى رجلاً واقفاً في الماء يحمل كيساً بلاستيكياً."
+    },
+    {
+     "en": "Sabry checked the mirror, slowed down, and then drove past him.",
+     "ar": "تفقّد صبري المرآة، وأبطأ، ثم تجاوزه ومضى."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · المرآة",
+   "sentences": [
+    {
+     "en": "Two hundred metres later he stopped the bus and sat with the engine running.",
+     "ar": "بعد مئتي متر أوقف الأتوبيس وجلس والمحرك يعمل."
+    },
+    {
+     "en": "In the mirror the man was still standing there, getting smaller and smaller.",
+     "ar": "في المرآة كان الرجل ما زال واقفاً، يصغر أكثر فأكثر."
+    },
+    {
+     "en": "\"It is against the rules,\" he said aloud, to nobody.",
+     "ar": "قال بصوت عالٍ لمن لا أحد: «هذا ضد القواعد»."
+    },
+    {
+     "en": "Then he thought of his father, who had once walked eleven kilometres home in the rain.",
+     "ar": "ثم فكّر في والده، الذي مشى مرة أحد عشر كيلومتراً إلى البيت تحت المطر."
+    },
+    {
+     "en": "He turned the bus around.",
+     "ar": "أدار الأتوبيس وعاد."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الرجل",
+   "sentences": [
+    {
+     "en": "The man climbed in slowly, thanked him twice, and sat in the front seat.",
+     "ar": "صعد الرجل ببطء، وشكره مرتين، وجلس في المقعد الأمامي."
+    },
+    {
+     "en": "He was going to the hospital, he said, because his brother had been taken there an hour earlier.",
+     "ar": "قال إنه ذاهب إلى المستشفى، لأن أخاه نُقل إليها قبل ساعة."
+    },
+    {
+     "en": "\"I waited an hour for a taxi, and then I started walking.\"",
+     "ar": "«انتظرت ساعة سيارة أجرة، ثم بدأت المشي»."
+    },
+    {
+     "en": "Sabry said nothing for a while, and then he asked which hospital.",
+     "ar": "لم يقل صبري شيئاً لبعض الوقت، ثم سأله عن المستشفى."
+    },
+    {
+     "en": "It was four kilometres past the depot.",
+     "ar": "كان على أربعة كيلومترات بعد المستودع."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الصباح",
+   "sentences": [
+    {
+     "en": "He drove the man to the hospital door, which was also against the rules.",
+     "ar": "أوصل الرجل إلى باب المستشفى، وهذا أيضاً ضد القواعد."
+    },
+    {
+     "en": "On Monday the inspector called him into the office with a printed complaint.",
+     "ar": "يوم الاثنين استدعاه المفتش إلى المكتب ومعه شكوى مطبوعة."
+    },
+    {
+     "en": "Sabry explained in three sentences and did not defend himself more than that.",
+     "ar": "شرح صبري في ثلاث جمل، ولم يدافع عن نفسه أكثر من ذلك."
+    },
+    {
+     "en": "The inspector looked at the paper for a long time, then put it in the drawer and closed it.",
+     "ar": "نظر المفتش في الورقة طويلاً، ثم وضعها في الدرج وأغلقه."
+    },
+    {
+     "en": "\"The next time,\" he said, \"call me first.\"",
+     "ar": "قال: «في المرة القادمة، اتصل بي أولاً»."
+    },
+    {
+     "en": "Sabry still drives the last bus, and he still checks the mirror at that corner.",
+     "ar": "ما زال صبري يقود آخر أتوبيس، وما زال يتفقّد المرآة عند ذلك المنعطف."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "sabry": "صبري (اسم)",
+  "station": "محطة",
+  "rule": "قاعدة",
+  "stops": "توقفات",
+  "passengers": "ركاب",
+  "depot": "مستودع",
+  "rain": "مطر",
+  "road": "طريق",
+  "corner": "منعطف",
+  "plastic bag": "كيس بلاستيكي",
+  "mirror": "مرآة",
+  "slowed down": "أبطأ",
+  "engine": "محرك",
+  "against the rules": "ضد القواعد",
+  "aloud": "بصوت عالٍ",
+  "kilometres": "كيلومترات",
+  "turned around": "أدار وعاد",
+  "climbed in": "صعد",
+  "hospital": "مستشفى",
+  "brother": "أخ",
+  "taxi": "سيارة أجرة",
+  "inspector": "مفتش",
+  "complaint": "شكوى",
+  "printed": "مطبوعة",
+  "explained": "شرح",
+  "defend": "يدافع",
+  "drawer": "درج",
+  "still": "ما زال",
+  "checked": "تفقّد",
+  "waited": "انتظر",
+  "standing": "واقفاً",
+  "smaller": "أصغر",
+  "thought": "فكّر",
+  "drove": "قاد",
+  "years": "سنوات"
+ },
+ "key": [
+  {
+   "w": "depot",
+   "ar": "مستودع"
+  },
+  {
+   "w": "inspector",
+   "ar": "مفتش"
+  },
+  {
+   "w": "complaint",
+   "ar": "شكوى"
+  },
+  {
+   "w": "passengers",
+   "ar": "ركاب"
+  },
+  {
+   "w": "against the rules",
+   "ar": "ضد القواعد"
+  },
+  {
+   "w": "engine",
+   "ar": "محرك"
+  },
+  {
+   "w": "mirror",
+   "ar": "مرآة"
+  },
+  {
+   "w": "defend",
+   "ar": "يدافع"
+  },
+  {
+   "w": "aloud",
+   "ar": "بصوت عالٍ"
+  },
+  {
+   "w": "kilometres",
+   "ar": "كيلومترات"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "had driven — الماضي التام قبل مدة",
+    "b": "Sabry had driven it for nineteen years = قاده تسعة عشر عاماً قبل لحظة الحكاية. نستخدم had + التصريف الثالث لحدث انتهى قبل حدث آخر في الماضي."
+   },
+   {
+    "t": "which / who في الجملة الواصلة",
+    "b": "the man, who had once walked... / the hospital door, which was also against the rules. who للعاقل وwhich لغير العاقل، وتضيف معلومة من غير جملة جديدة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He turned the bus around and drove back."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Sabry stop the bus?",
+    "options": [
+     "Because the man was going to the hospital",
+     "Because a passenger asked him to",
+     "Because the road was closed"
+    ],
+    "answer": "Because the man was going to the hospital"
+   },
+   {
+    "type": "choice",
+    "q": "What did the inspector do with the complaint?",
+    "options": [
+     "He put it in the drawer",
+     "He sent it to the police",
+     "He read it to the passengers"
+    ],
+    "answer": "He put it in the drawer"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, was Sabry right to break the rule? Why?",
+    "answer": "Yes, because a man needed to reach his brother in hospital and the rule was less important than that."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 12
+},
+{
+ "id": "b2-broken-window",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Broken Window",
+ "titleAr": "الزجاج المكسور",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الكرة",
+   "sentences": [
+    {
+     "en": "The ball went over the wall at four in the afternoon and came down on the glass of the pharmacy.",
+     "ar": "ذهبت الكرة فوق السور في الرابعة بعد الظهر ونزلت على زجاج الصيدلية."
+    },
+    {
+     "en": "Youssef stood in the street with his friends and heard the sound he had been afraid of all afternoon.",
+     "ar": "وقف يوسف في الشارع مع أصدقائه وسمع الصوت الذي كان يخافه طوال العصر."
+    },
+    {
+     "en": "The other boys ran, and he ran with them, though he did not know why.",
+     "ar": "هرب بقية الأولاد، وهرب معهم، مع أنه لم يعرف لماذا."
+    },
+    {
+     "en": "At home he ate his dinner quietly and answered every question with one word.",
+     "ar": "في البيت تعشّى بهدوء وأجاب عن كل سؤال بكلمة واحدة."
+    },
+    {
+     "en": "That night he lay awake and listened to the street, waiting for a knock on the door.",
+     "ar": "تلك الليلة بقي مستيقظاً يستمع إلى الشارع، منتظراً طرقاً على الباب."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الثمن",
+   "sentences": [
+    {
+     "en": "In the morning he passed the pharmacy and saw the broken window covered with a sheet of wood.",
+     "ar": "في الصباح مرّ بالصيدلية ورأى الزجاج المكسور مغطى بلوح من الخشب."
+    },
+    {
+     "en": "The owner, an old man named Adly, was sweeping the glass from the pavement.",
+     "ar": "وكان صاحبها، رجل عجوز اسمه عدلي، يكنس الزجاج من الرصيف."
+    },
+    {
+     "en": "Youssef walked past quickly, and then he stopped and came back.",
+     "ar": "مرّ يوسف مسرعاً، ثم توقف وعاد."
+    },
+    {
+     "en": "\"I broke it,\" he said. \"The ball was mine.\"",
+     "ar": "قال: «أنا كسرته. الكرة كانت لي»."
+    },
+    {
+     "en": "Adly looked at him for a moment and asked only one question: \"Do you have any money?\"",
+     "ar": "نظر إليه عدلي لحظة وسأل سؤالاً واحداً: «هل معك نقود؟»"
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · العمل",
+   "sentences": [
+    {
+     "en": "He had eleven pounds and a bicycle that was worth almost nothing.",
+     "ar": "كان معه أحد عشر جنيهاً ودراجة لا تكاد تساوي شيئاً."
+    },
+    {
+     "en": "\"Then you will work,\" Adly said. \"Every day after school, for two weeks.\"",
+     "ar": "قال عدلي: «إذن ستعمل. كل يوم بعد المدرسة، لأسبوعين»."
+    },
+    {
+     "en": "For fourteen days Youssef carried boxes, swept the floor, and learned the names of medicines he could not pronounce.",
+     "ar": "أربعة عشر يوماً حمل يوسف الصناديق، وكنس الأرض، وتعلّم أسماء أدوية لم يستطع نطقها."
+    },
+    {
+     "en": "On the ninth day Adly asked him to read the label on a small bottle aloud.",
+     "ar": "في اليوم التاسع طلب منه عدلي أن يقرأ بصوت عالٍ ملصق زجاجة صغيرة."
+    },
+    {
+     "en": "Youssef read it slowly and correctly, and the old man nodded once.",
+     "ar": "قرأها يوسف ببطء وبصحة، فأومأ العجوز مرة واحدة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الزجاج الجديد",
+   "sentences": [
+    {
+     "en": "On the last day a man came to fit the new glass, and Youssef helped him carry it in.",
+     "ar": "في اليوم الأخير جاء رجل لتركيب الزجاج الجديد، وساعده يوسف في حمله إلى الداخل."
+    },
+    {
+     "en": "When the work was finished, Adly paid the man and turned to the boy.",
+     "ar": "حين انتهى العمل، دفع عدلي للرجل والتفت إلى الفتى."
+    },
+    {
+     "en": "\"You owe me nothing now,\" he said, \"but you can keep coming on Saturdays if you want.\"",
+     "ar": "قال: «لم يبقَ عليك شيء الآن، لكن يمكنك أن تظل تأتي أيام السبت إن أردت»."
+    },
+    {
+     "en": "Youssef came every Saturday for three years, and then he worked there in the summers.",
+     "ar": "ظل يوسف يأتي كل سبت ثلاث سنوات، ثم عمل هناك في الصيف."
+    },
+    {
+     "en": "When he opened his own pharmacy, the first thing he hung on the wall was a small piece of broken glass in a frame.",
+     "ar": "حين افتتح صيدليته، كان أول ما علّقه على الحائط قطعة صغيرة من الزجاج المكسور في إطار."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "youssef": "يوسف (اسم)",
+  "adly": "عدلي (اسم)",
+  "ball": "كرة",
+  "wall": "سور",
+  "glass": "زجاج",
+  "pharmacy": "صيدلية",
+  "street": "شارع",
+  "afraid": "خائف",
+  "ran": "هرب",
+  "quietly": "بهدوء",
+  "awake": "مستيقظاً",
+  "knock": "طرق",
+  "broken": "مكسور",
+  "owner": "صاحب",
+  "sweeping": "يكنس",
+  "pavement": "رصيف",
+  "broke": "كسر",
+  "money": "نقود",
+  "pounds": "جنيهات",
+  "bicycle": "دراجة",
+  "worth": "تساوي",
+  "work": "يعمل",
+  "boxes": "صناديق",
+  "floor": "أرضية",
+  "medicines": "أدوية",
+  "pronounce": "ينطق",
+  "label": "ملصق",
+  "bottle": "زجاجة",
+  "aloud": "بصوت عالٍ",
+  "nodded": "أومأ",
+  "fit": "يركّب",
+  "owe": "يدين",
+  "Saturdays": "أيام السبت",
+  "summers": "الصيف",
+  "hung": "علّق",
+  "frame": "إطار",
+  "piece": "قطعة",
+  "own": "الخاصة به"
+ },
+ "key": [
+  {
+   "w": "pavement",
+   "ar": "رصيف"
+  },
+  {
+   "w": "owe",
+   "ar": "يدين"
+  },
+  {
+   "w": "pronounce",
+   "ar": "ينطق"
+  },
+  {
+   "w": "label",
+   "ar": "ملصق"
+  },
+  {
+   "w": "pharmacy",
+   "ar": "صيدلية"
+  },
+  {
+   "w": "broke",
+   "ar": "كسر"
+  },
+  {
+   "w": "sweeping",
+   "ar": "يكنس"
+  },
+  {
+   "w": "frame",
+   "ar": "إطار"
+  },
+  {
+   "w": "worth",
+   "ar": "تساوي"
+  },
+  {
+   "w": "hung",
+   "ar": "علّق"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "had been afraid — الماضي التام المستمر",
+    "b": "the sound he had been afraid of all afternoon = الصوت الذي كان يخافه طوال العصر. يصف حالة استمرت قبل لحظة الحكاية."
+   },
+   {
+    "t": "if you want — الجملة الشرطية المختصرة",
+    "b": "you can keep coming on Saturdays if you want (to). نحذف الفعل المكرر بعد if ونتركه مفهوماً من السياق."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The ball came down on the glass of the pharmacy."
+   },
+   {
+    "type": "choice",
+    "q": "What did Adly ask Youssef first?",
+    "options": [
+     "Whether he had any money",
+     "Whether he was sorry",
+     "Whether he had a bicycle"
+    ],
+    "answer": "Whether he had any money"
+   },
+   {
+    "type": "choice",
+    "q": "How long did Youssef work after school?",
+    "options": [
+     "Two weeks",
+     "Two months",
+     "Three years"
+    ],
+    "answer": "Two weeks"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Youssef stop and go back?",
+    "answer": "Because he could not carry the secret, and the broken window was his doing."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 13
+},
+{
+ "id": "b2-last-order",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Last Order",
+ "titleAr": "الطلب الأخير",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الطاولة",
+   "sentences": [
+    {
+     "en": "Every evening at seven, the old man came into the restaurant and sat at the same table by the window.",
+     "ar": "كل مساء في السابعة كان الرجل العجوز يدخل المطعم ويجلس إلى الطاولة نفسها قرب النافذة."
+    },
+    {
+     "en": "He ordered the same dish, ate half of it, and left the rest untouched.",
+     "ar": "كان يطلب الطبق نفسه، ويأكل نصفه، ويترك الباقي دون أن يمسّه."
+    },
+    {
+     "en": "He always paid for two meals, though he came alone.",
+     "ar": "وكان يدفع دائماً ثمن وجبتين، مع أنه يأتي وحده."
+    },
+    {
+     "en": "The waiters learned not to ask questions, and the manager told them to leave him alone.",
+     "ar": "تعلّم النُدُل ألا يسألوا، وقال لهم المدير أن يتركوه في حاله."
+    },
+    {
+     "en": "Fouad, the youngest waiter, was the only one who watched him closely.",
+     "ar": "وكان فؤاد، أصغر نُدُل، الوحيد الذي يراقبه عن قرب."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · السؤال",
+   "sentences": [
+    {
+     "en": "One rainy night the restaurant was empty, and Fouad finally asked him.",
+     "ar": "في ليلة مطيرة كان المطعم فارغاً، فسأله فؤاد أخيراً."
+    },
+    {
+     "en": "\"Why do you pay for two?\"",
+     "ar": "«لماذا تدفع ثمن وجبتين؟»"
+    },
+    {
+     "en": "The old man looked at the empty chair and said that his wife had eaten here with him every Thursday for forty years.",
+     "ar": "نظر العجوز إلى الكرسي الفارغ وقال إن زوجته كانت تأكل هنا معه كل خميس أربعين سنة."
+    },
+    {
+     "en": "\"She died in March,\" he said. \"I still order for her. It is a habit, I know.\"",
+     "ar": "قال: «توفيت في مارس. ما زلت أطلب لها. أعرف أنها عادة»."
+    },
+    {
+     "en": "Fouad said nothing, but he brought two plates that night and put one in front of the empty chair.",
+     "ar": "لم يقل فؤاد شيئاً، لكنه أحضر طبقين تلك الليلة ووضع واحداً أمام الكرسي الفارغ."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الهدوء",
+   "sentences": [
+    {
+     "en": "The old man looked at the plate for a long time and then began to cry, without a sound.",
+     "ar": "نظر العجوز إلى الطبق طويلاً ثم بدأ يبكي دون صوت."
+    },
+    {
+     "en": "Fouad stood beside the table and did not move, because he did not know what to do.",
+     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك، لأنه لم يعرف ماذا يفعل."
+    },
+    {
+     "en": "Then the old man wiped his face and ate his half of the meal as usual.",
+     "ar": "ثم مسح العجوز وجهه وأكل نصف وجبته كعادته."
+    },
+    {
+     "en": "When he left, he shook Fouad's hand and said one sentence: \"Thank you for not talking.\"",
+     "ar": "وحين خرج صافح فؤاد وقال جملة واحدة: «شكراً لأنك لم تتكلم»."
+    },
+    {
+     "en": "The manager was angry, because two plates cost money and the rule was clear.",
+     "ar": "غضب المدير، لأن طبقين يكلّفان مالاً والقاعدة واضحة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · كل خميس",
+   "sentences": [
+    {
+     "en": "Fouad offered to pay for the second plate from his own wages.",
+     "ar": "عرض فؤاد أن يدفع ثمن الطبق الثاني من أجره."
+    },
+    {
+     "en": "The manager looked at him, then at the empty chair, and said nothing more about it.",
+     "ar": "نظر إليه المدير، ثم إلى الكرسي الفارغ، ولم يقل شيئاً بعد ذلك."
+    },
+    {
+     "en": "The old man came every Thursday for another two years.",
+     "ar": "ظل العجوز يأتي كل خميس سنتين أخريين."
+    },
+    {
+     "en": "Then one Thursday he did not come, and the table by the window stayed empty.",
+     "ar": "ثم في خميس ما لم يأتِ، وبقيت الطاولة قرب النافذة فارغة."
+    },
+    {
+     "en": "Fouad kept the second plate on the table that evening, and every Thursday after it, for a month.",
+     "ar": "أبقى فؤاد الطبق الثاني على الطاولة ذلك المساء، وكل خميس بعده، شهراً كاملاً."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "fouad": "فؤاد (اسم)",
+  "restaurant": "مطعم",
+  "table": "طاولة",
+  "window": "نافذة",
+  "ordered": "طلب",
+  "dish": "طبق",
+  "half": "نصف",
+  "untouched": "دون أن يمسّه",
+  "paid": "دفع",
+  "meals": "وجبات",
+  "alone": "وحده",
+  "waiters": "نُدُل",
+  "manager": "مدير",
+  "closely": "عن قرب",
+  "rainy": "مطير",
+  "empty": "فارغ",
+  "chair": "كرسي",
+  "wife": "زوجة",
+  "forty": "أربعين",
+  "died": "توفيت",
+  "habit": "عادة",
+  "plates": "أطباق",
+  "cry": "يبكي",
+  "sound": "صوت",
+  "wiped": "مسح",
+  "face": "وجه",
+  "shook hands": "صافح",
+  "angry": "غاضب",
+  "cost": "يكلّف",
+  "wages": "أجر",
+  "stayed": "بقيت",
+  "month": "شهر",
+  "years": "سنوات",
+  "learned": "تعلّم",
+  "began": "بدأ",
+  "sentence": "جملة"
+ },
+ "key": [
+  {
+   "w": "untouched",
+   "ar": "دون أن يمسّه"
+  },
+  {
+   "w": "waiters",
+   "ar": "نُدُل"
+  },
+  {
+   "w": "habit",
+   "ar": "عادة"
+  },
+  {
+   "w": "wiped",
+   "ar": "مسح"
+  },
+  {
+   "w": "wages",
+   "ar": "أجر"
+  },
+  {
+   "w": "shook hands",
+   "ar": "صافح"
+  },
+  {
+   "w": "closely",
+   "ar": "عن قرب"
+  },
+  {
+   "w": "manager",
+   "ar": "مدير"
+  },
+  {
+   "w": "ordered",
+   "ar": "طلب"
+  },
+  {
+   "w": "stayed",
+   "ar": "بقيت"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "though / although",
+    "b": "He paid for two meals, though he came alone = دفع ثمن وجبتين مع أنه جاء وحده. though تبدأ جملة تناقض ما قبلها."
+   },
+   {
+    "t": "الماضي البسيط في السرد المتكرر",
+    "b": "Every evening he came... he ordered... he paid. الماضي البسيط مع every يصف عادة في الماضي، لا حدثاً واحداً."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He always paid for two meals though he came alone."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the old man pay for two meals?",
+    "options": [
+     "He ordered for his wife who had died",
+     "He was saving a plate for a friend",
+     "He made a mistake every week"
+    ],
+    "answer": "He ordered for his wife who had died"
+   },
+   {
+    "type": "choice",
+    "q": "What did Fouad do on the rainy night?",
+    "options": [
+     "He brought two plates",
+     "He asked the manager to leave",
+     "He closed the restaurant early"
+    ],
+    "answer": "He brought two plates"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the old man thank Fouad?",
+    "answer": "Because Fouad stayed with him in silence instead of asking more questions."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 14
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
