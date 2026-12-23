@@ -25,12 +25,12 @@
   /* ---------------- نصوص الواجهة ---------------- */
   var TX = {
     ar: {
-      title: "مدرب الكلام",
-      sub: "محادثة إنجليزي على مقاس مستواك",
-      pick: "اختار طريقة الكلام",
-      pickSub: "أسئلة من قصص مستواك وحصيلته — إنت بتكتب، والمدرب بيكمّل معاك. مفيش اختيار من متعدد.",
-      session: "جلسة ٧ أسئلة",
-      sessionSub: "آخر كل مستوى · ملخص في الآخر",
+      title: "فهم المقروء",
+      sub: "أسئلة فهم على قصص مستواك",
+      pick: "اختار طريقة الأسئلة",
+      pickSub: "أسئلة فهم من قصص مستواك — بتقرا السؤال وتختار الإجابة الصح.",
+      session: "جلسة فهم",
+      sessionSub: "٣ أسئلة على كل فصل · ملخص في الآخر",
       chat: "شات مفتوح",
       chatSub: "كلام مستمر من غير نهاية",
       resume: "كمّل الجلسة",
@@ -79,12 +79,12 @@
       hintLbl: "تلميح"
     },
     en: {
-      title: "Speaking coach",
-      sub: "A real conversation at your level",
+      title: "Reading comprehension",
+      sub: "Comprehension questions on your level's stories",
       pick: "How do you want to talk?",
-      pickSub: "Questions from your level's stories and word list. You type, the coach keeps it going. No multiple choice.",
-      session: "7-question session",
-      sessionSub: "End of each level · summary at the end",
+      pickSub: "Comprehension questions from your level's stories. Read the question, pick the right answer.",
+      session: "Comprehension session",
+      sessionSub: "3 questions per chapter · summary at the end",
       chat: "Open chat",
       chatSub: "Keep talking, no end",
       resume: "Continue session",
@@ -958,7 +958,7 @@
     var b = document.createElement("button");
     b.id = "hktQuick";
     b.type = "button";
-    b.innerHTML = '<span aria-hidden="true">🎙</span><span class="hkt-tx">' + esc(lang() === "en" ? "Speaking coach" : "مدرب الكلام") + '</span><span class="hkt-dot" id="hktDot" style="display:none"></span>';
+    b.innerHTML = '<span aria-hidden="true">🎙</span><span class="hkt-tx">' + esc(lang() === "en" ? "Reading comprehension" : "فهم المقروء") + '</span><span class="hkt-dot" id="hktDot" style="display:none"></span>';
     b.onclick = function () { open(); };
     row.appendChild(b);
     updateQuick();
@@ -971,7 +971,7 @@
     b.id = "hktChatBtn";
     b.type = "button";
     b.className = "hk-acct";
-    b.title = lang() === "en" ? "Speaking coach" : "مدرب الكلام";
+    b.title = lang() === "en" ? "Reading comprehension" : "فهم المقروء";
     b.setAttribute("aria-label", b.title);
     b.innerHTML = "🎙";
     b.onclick = function () { open("open"); };

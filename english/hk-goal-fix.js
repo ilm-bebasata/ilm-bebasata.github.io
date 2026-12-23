@@ -144,8 +144,8 @@ var HK_GOAL = (function () {
     if (v.goalType !== 'minutes') return '';
     if (v.done) return T('خلصت هدف اليوم ✓', "Today's goal is done ✓");
     if (v.left <= 0) return T('خلصت هدف اليوم ✓', "Today's goal is done ✓");
-    return T('باقي ' + v.left + ' من ' + arMins(v.goalValue),
-      v.left + ' of ' + enMins(v.goalValue) + ' left');
+    return T('باقي ' + v.left + ' من ' + arMins(v.goalValue) + ' · مفيش قلوب ولا حجب — تقدر تكمّل في أي وقت',
+      v.left + ' of ' + enMins(v.goalValue) + ' left · No hearts, no locks. Keep going anytime');
   }
 
   /* ---------------- مزامنة الودجت القديم (hk_daily_v1) ---------------- */

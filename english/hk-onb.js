@@ -185,6 +185,7 @@
       '<img class="obfox" src="mascot/fox-happy.svg" alt="">' +
       '<h1>' + T('أهلاً! أنا التعلب.', "Hi! I'm the fox.") + '</h1>' +
       '<p class="sub">' + T('هعلّمك إنجليزي من غير حفظ. كل حاجة بالقصص، وعلى قد مستواك بالظبط.', "I'll teach you English without memorising. Everything through stories, at exactly your level.") + '</p>' +
+      '<p class="sub" style="opacity:.85;font-size:13.5px">' + T('مجاني بالكامل — مفيش اشتراك ولا إعلانات، ومن غير حساب.', "Completely free - no subscription, no ads, no account needed.") + '</p>' +
       '<button class="obbtn" id="obGo2">' + T('يلا بينا', "Let's go") + '</button>',
       7, 1);
     document.getElementById('obGo2').onclick = step3;

@@ -1263,7 +1263,8 @@
     if (!list) return;
     if (document.getElementById("hkimpBtn")) return;
     var b = el("button", "hkimp-open", "hkimpBtn");
-    b.innerHTML = "⬆️ ارفع كتاب أو قصة PDF";
+    b.innerHTML = "⬆️ ارفع كتاب أو قصة PDF" +
+      '<span class="hkimp-sub" style="display:block;font-size:12.5px;font-weight:600;opacity:.75;margin-top:2px">حوّل أي كتاب أو قصة PDF لدرس بترجمة ومفردات</span>';
     b.onclick = open;
     list.parentNode.insertBefore(b, list);
   }
