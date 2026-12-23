@@ -94,6 +94,15 @@ function go(id){
   if(id==="s-path") renderPath();
   try{ hkDecorate(id); }catch(e){}
   try{ if(id==='s-mine') hkVocabEntry(); }catch(e){}
+  /* زرار «تدريب» العايم كان بيغطي محتوى الكروت في شاشات الدرس */
+  try{
+    var fab=document.getElementById('hkpFab');
+    if(fab) fab.style.display = hideNav ? 'none' : '';
+  }catch(e){}
+  /* بانل اختبار المستوى كان بيفضل مغطي الشاشة بعد التنقل */
+  try{
+    if(id!=='s-levels' && window.HKLevelTest && typeof HKLevelTest.close==='function') HKLevelTest.close();
+  }catch(e){}
   window.scrollTo(0,0);
 }
 var current="s-path";
