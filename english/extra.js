@@ -1,12 +1,42 @@
 /* ============ شيت الكلمة ============ */
 var SH={word:"",ar:"",ctx:"",key:""};
 function norm(w){return w.replace(/[\u2019]/g,"'").toLowerCase();}
+/* نوع الكلمة: من بيانات الدرس، وإلا استنتاج من اللاحقة، وإلا نخفي السطر */
+function posAr(word,key){
+  var map={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"حال",pronoun:"ضمير",preposition:"حرف جر",conjunction:"حرف عطف",determiner:"أداة",interjection:"تعجب"};
+  var p="";
+  try{ if(window.LES&&LES.pos&&LES.pos[key]) p=String(LES.pos[key]).toLowerCase(); }catch(e){}
+  if(!p){
+    var w=String(word||"").toLowerCase();
+    if(/(ing|ed)$/.test(w)&&w.length>4) p="verb";
+    else if(/ly$/.test(w)&&w.length>4) p="adverb";
+    else if(/(ous|ful|able|ible|ive|al|ic|ish|less)$/.test(w)) p="adjective";
+    else if(/(tion|sion|ment|ness|ity|ship|ance|ence|er|or|ist)$/.test(w)) p="noun";
+  }
+  return map[p]||"";
+}
+function paintPos(word,key){
+  var host=document.getElementById("shWord");
+  if(!host) return;
+  var el=document.getElementById("shPos");
+  var txt=posAr(word,key);
+  if(!txt){ if(el) el.style.display="none"; return; }
+  if(!el){
+    el=document.createElement("div");
+    el.id="shPos";
+    el.style.cssText="display:inline-block;margin:2px 0 8px;padding:2px 9px;border-radius:999px;background:rgba(63,212,192,.12);border:1px solid rgba(63,212,192,.35);color:#3FD4C0;font-size:12px;font-weight:800";
+    if(host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+  }
+  el.style.display="inline-block";
+  el.textContent=txt;
+}
 function openSheet(word,si,sentence){
   SH.word=word; SH.key=norm(word);
   SH.ar=R.story?(R.story.gloss[SH.key]||""):"";
   if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
   SH.ctx=sentence||"";
   document.getElementById("shWord").textContent=word;
+  try{ paintPos(word, SH.key); }catch(e){}
   document.getElementById("shMean").textContent=SH.ar||"المعنى مش متسجل — أضفها لمكتبتك";
   document.getElementById("shCtx").textContent=SH.ctx;
   var btn=document.getElementById("shAdd");
