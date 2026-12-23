@@ -260,7 +260,10 @@
     if (play && !play.getAttribute('data-hkpages')) {
       play.setAttribute('data-hkpages', '1');
       play.addEventListener('click', function (e) {
-        if (!P.pages.length) { return; }
+        /* كان بيسرق زرار «اتكلم» في الوضع العادي كمان: stopSpeak() بتحط
+           R.playing=false فالسلسلة كلها تقف. نتصرّف بس في وضع الصفحات. */
+        var rd = document.getElementById('s-read');
+        if (!P.pages.length || !rd || !rd.classList.contains('hk-paged')) { return; }
         e.preventDefault();
         e.stopImmediatePropagation();
         if (P.speaking) { stopSpeak(); } else { speakPage(); }
