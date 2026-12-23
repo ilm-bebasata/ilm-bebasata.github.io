@@ -410,6 +410,12 @@
      2) زر الدخول في القارئ + شيب العدّاد في الرئيسية
      ============================================================ */
   function ensureEntry() {
+    /* زرار «اسمع وأنا ماشي» كان بيطلع مخفي 0×0 ومش بيتضغط. «▶ اتكلم» في شريط
+       القارئ بيعمل نفس الحاجة (صوت + تظليل + تسلسل)، فشلناه بدل ما يفضل مخفي. */
+    var old = byId("hklbEntry");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    return;
+    /* eslint-disable no-unreachable */
     var read = byId("s-read");
     if (!read) return;
     if (byId("hklbEntry")) return;
