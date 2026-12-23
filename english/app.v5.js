@@ -568,7 +568,9 @@ function speakSentence(i){
     for(var k=0;k<words.length;k++){if(words[k].start<=ci)idx=k;}
     setActive(words,idx);
   };
+  var started=false;
   u.onstart=function(){
+    started=true;
     R.sentStart=performance.now();
     if(usedB) return;
     setActive(words,0);
@@ -587,8 +589,15 @@ function speakSentence(i){
     if(R.playing)speakSentence(i+1);
   };
   u.onerror=function(){clearTimers();if(R.playing){stopPlay();}};
-  try{synth.cancel();}catch(e){}
-  synth.speak(u);
+  try{ if(synth.speaking||synth.pending) synth.cancel(); }catch(e){}
+  /* cancel وبعدها speak في نفس اللحظة كانت بتلغى الكلام في كروم، فبنأجلها */
+  setTimeout(function(){ try{ synth.speak(u); }catch(e){} }, 40);
+  /* لو المتصفح مابعتش onstart، نحرّك التظليل بالتوقيت برضه */
+  playTimers.push(setTimeout(function(){
+    if(started) return;
+    setActive(words,0);
+    runTimers(words,i,R.syncScale||1);
+  },700));
 }
 function runTimers(words,i,scale){
   clearTimers();
