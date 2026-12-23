@@ -299,7 +299,10 @@
         if (i > n) return done();
         prog(5 + Math.round((i / n) * 55), "بنقرا صفحة " + i + " من " + n);
         pdf.getPage(i).then(function (p) {
-          return p.getTextContent().then(function (tc) {
+          /* مهلة لكل صفحة: صفحة واحدة عالقة كانت بتوقف الاستيراد كله (busy للأبد) */
+          var to = new Promise(function (res) { setTimeout(function () { res(null); }, 8000); });
+          return Promise.race([p.getTextContent(), to]).then(function (tc) {
+            if (!tc) { pages.push(""); i++; setTimeout(nextPage, 0); return; }
             /* بنعيد بناء السطور والفقرات من إحداثيات النص، بدل ما نلزق كل
                عناصر الصفحة في سطر واحد (كان بيلزق العنوان بأول جملة). */
             var txt = paragraphsOf(linesOf(tc));
