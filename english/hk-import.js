@@ -32,6 +32,23 @@
     try { localStorage.setItem(LS, JSON.stringify(a)); return true; }
     catch (e) { say("المساحة على الجهاز خلصت — امسح قصة مرفوعة قديمة الأول"); return false; }
   }
+  /* مسودة آخر كتاب: النص المستخرج بيتحفظ أول ما القراءة تخلص، فلو البناء فشل
+     أو الصفحة اتقفلت، الكتاب مش بيضيع — بترجع تكمّل من المراجعة. */
+  var DRAFT = "hk_import_draft_v1";
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT, JSON.stringify({ t: S.title, lv: S.level, pages: S.pages, total: S.pdfTotal || S.pages, text: S.text, at: Date.now() }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadDraft() {
+    try {
+      var o = JSON.parse(localStorage.getItem(DRAFT) || "null");
+      return (o && o.text && o.text.length > 200) ? o : null;
+    } catch (e) { return null; }
+  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT); } catch (e) {} }
+
   function injectStories() {
     if (typeof STORIES === "undefined") return;
     loadImported().forEach(function (s) {
@@ -120,6 +137,9 @@
   }
 
   function open() {
+    /* فتح البانل = مفيش عملية شغالة. من غير كده لو عملية قديمة علّقت وسبت
+       S.busy = true، أي محاولة استيراد بعدها بتفشل في صمت (startFile بترجع فورًا). */
+    S.busy = false;
     ui(); $("hkimp").classList.add("on"); stepPick();
     try { loadExtraGloss(); } catch (e) {}
   }
@@ -142,6 +162,14 @@
       '<p style="margin:0 0 10px"><a href="/privacy/" target="_blank" rel="noopener">تفاصيل الخصوصية</a></p>' +
       '<button class="ghost" id="hkimpPrivOk" style="margin:0">تمام، فهمت</button></div>';
   }
+  function draftCard() {
+    var d = loadDraft();
+    if (!d) return "";
+    var w = (d.text.match(/[A-Za-z']+/g) || []).length;
+    return '<div class="card" style="border-color:rgba(88,204,2,.45)"><h3 style="margin:0 0 6px">فيه كتاب لسه مش متحوّل</h3>' +
+      '<p class="stat" style="margin:0 0 8px">' + esc(d.t || "قصة") + ' · ' + (d.pages || "?") + ' صفحة · ' + w + ' كلمة — النص محفوظ عندك.</p>' +
+      '<button class="big" id="hkimpResume">كمّل آخر كتاب</button></div>';
+  }
   function stepPick() {
     title("ارفع كتاب أو قصة PDF");
     body(
@@ -149,9 +177,18 @@
       '<p>اختار ملف PDF من جهازك. لو الملف نص عادي، النص بيتقرا على طول. لو الملف صور صفحات (كتب ممسوحة)، التطبيق بيحوّل الصور لنص (OCR) وبعدها بتشوف النص وتعدّله قبل ما يتحوّل درس.</p>' +
       '<p class="stat">الحد الحالي: ' + MAX_PAGES + ' صفحة · ' + Math.round(MAX_CHARS / 1000) + ' ألف حرف.</p></div>' +
       privacyNotice() +
+      draftCard() +
       '<button class="big" id="hkimpPick">اختار ملف PDF</button>' +
       '<button class="ghost" id="hkimpCancel">إلغاء</button>'
     );
+    var rs = document.getElementById("hkimpResume");
+    if (rs) rs.onclick = function () {
+      var d = loadDraft();
+      if (!d) { stepPick(); return; }
+      S.title = d.t || "قصة"; S.level = d.lv || "A1"; S.pages = d.pages || 0;
+      S.pdfTotal = d.total || d.pages || 0; S.text = d.text; S.chars = d.text.length; S.ocr = false;
+      stepReview();
+    };
     var okBtn = document.getElementById("hkimpPrivOk");
     if (okBtn) okBtn.onclick = function () {
       try { localStorage.setItem("hk_import_privacy_ack", "1"); } catch (e) {}
@@ -337,6 +374,7 @@
         S.text = all;
         S.ocr = false;
         S.chars = all.length;
+        saveDraft();
         var perPage = all.length / Math.max(1, n);
         if (all.length < 120 || perPage < 60) { stepScanned(); return; }
         if (all.length > MAX_CHARS) all = all.slice(0, MAX_CHARS);
@@ -832,13 +870,22 @@
     S.busy = true;
     title("بنبني الدرس…");
     prog(8, "بنقسّم النص…");
+    /* حرس زمني: قبل كده البناء كان يقدر يعلّق للأبد والبانل يفضل مفتوح من غير أي رسالة */
+    var watchdog = setTimeout(function () {
+      if (!S.busy) return;
+      S.busy = false;
+      fail("البناء خد وقت أطول من المتوقع (أكتر من ٣ دقايق). النص محفوظ عندك — اضغط «كمّل آخر كتاب» وهتلاقيه جاهز للمراجعة.",
+        "حاول تقسّم الكتاب لأجزاء أصغر لو حصل تاني");
+    }, 180000);
     var text = cleanText(S.text);
+    prog(9, "بنقسّم النص… (" + Math.round(text.length / 1000) + " ألف حرف)");
     var sents = sentencesOf(text);
     if (sents.length < 4) { S.busy = false; fail("النص مش كفاية لبناء درس (لازم 4 جمل على الأقل)"); return; }
 
     /* فصول على حدود الفقرات — مش ٩ جمل عشوائية.
        بنمشي فقرة فقرة: نقفل الجزء عند نهاية فقرة لو فيه ٤ جمل على الأقل،
        وبالكتير ٨ جمل في الجزء عشان القراءة تفضل مريحة. */
+    prog(10, "بنقسّم " + sents.length + " جملة على فصول…");
     var chapters = [];
     (function () {
       var paras = text.split(/\n\s*\n/).map(function (p) { return p.replace(/\n/g, " ").trim(); }).filter(Boolean);
@@ -868,6 +915,7 @@
     })();
 
     /* مفردات: كلمات محتوى متكررة/طويلة */
+    prog(11, "بنختار المفردات… (" + chapters.length + " فصل)");
     var freq = {};
     sents.forEach(function (s) {
       (s.match(/[A-Za-z']{4,}/g) || []).forEach(function (w) {
@@ -1131,6 +1179,7 @@
       var all = loadImported();
       all.unshift(story);
       if (!saveImported(all)) { S.busy = false; fail("مساحة التخزين مش كفاية"); return; }
+      clearDraft();
       injectStories();
       S.busy = false;
       close();
