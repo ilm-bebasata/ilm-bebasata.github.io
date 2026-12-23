@@ -66,3 +66,6 @@ body.hkf-lock #hkpFab,body.hkf-lock #hkFab{display:none!important}
 .hkf-about .hkf-sett b{font-size:15px;font-weight:900;color:var(--ds-ink)}
 .hkf-about .hkf-row{border-top:1px solid var(--ds-ink-06)}
 .hkf-about .hkf-row:first-of-type{border-top:0;padding-top:4px}
+
+/* عدّاد XP/Nقاط اتشال من الهيدر (قرار محمد) */
+.hkf-xp,.hkf-xp-home{display:none!important}

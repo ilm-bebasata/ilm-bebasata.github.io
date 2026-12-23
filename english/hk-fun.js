@@ -265,7 +265,7 @@
     var l = document.createElement('link');
     l.id = 'hkf-css';
     l.rel = 'stylesheet';
-    l.href = 'hk-fun.css?v=2';
+    l.href = 'hk-fun.css?v=3';
     document.head.appendChild(l);
   }
 
