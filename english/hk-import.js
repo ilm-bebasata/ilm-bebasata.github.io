@@ -790,9 +790,20 @@
     if (!m) { return false; }
     return !!NO_END[m[1].toLowerCase()];
   }
+  var SHORT_WORD = {};
+  ("a an am as at be by do go he if in is it me my no of on or so to up us we ye you the and for but not was " +
+   "his her its our all any can did get got had has have how may new now one out see she too two who why yes yet " +
+   "man men boy day way eye far few own put run say set sit six ten top try use").split(/\s+/).forEach(function (w) { if (w) { SHORT_WORD[w] = 1; } });
+
   function cutMidWord(buf, next) {
-    /* السطر اللي قبله بينتهي بحرف واللي بعده بيبدأ بحرف صغير = كلمة مقطوعة */
-    return /[A-Za-z]$/.test(buf) && /^[a-z]/.test(next) && !/[.!?:;,]$/.test(buf);
+    /* كلمة مقطوعة = آخر السطر حتة كلمة صغيرة (حروف صغيرة، 1-3 حروف) واللي بعده بيبدأ بحرف صغير.
+       «The» + «light» مش كلمة مقطوعة، لكن «ke» + «pt» أه. */
+    if (!/^[a-z]/.test(next)) { return false; }
+    var m = String(buf || "").match(/([A-Za-z]{1,3})$/);
+    if (!m) { return false; }
+    if (!/^[a-z]{1,3}$/.test(m[1])) { return false; }
+    if (SHORT_WORD[m[1]]) { return false; }       /* «in» و«at» كلمات كاملة، مش حتة كلمة */
+    return !/[.!?:;,'"]$/.test(buf);
   }
   function sentencesOf(t) {
     var raw = String(t || "").split(/\n/);
