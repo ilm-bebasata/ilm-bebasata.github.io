@@ -626,7 +626,7 @@ function speakSentence(i){
   }
   var u=new SpeechSynthesisUtterance(sen);
   u.lang="en-US"; u.voice=voiceUS; u.rate=R.rate;
-  var usedB=false;
+  var usedB=false, WD=null;
   u.onboundary=function(e){
     if(e.name&&e.name!=="word")return;
     usedB=true; clearTimers();
@@ -640,7 +640,13 @@ function speakSentence(i){
     R.sentStart=performance.now();
     if(usedB) return;
     setActive(words,0);
-    runTimers(words,i,R.syncScale||1);
+    /* onboundary هو التزامن الحقيقي (كروم وأندرويد بيبعتوه لكل كلمة).
+       مؤقت التوقيت خطة ب: بنستنى ثانية، ولو مفيش ولا boundary نبدأ نمشي بالتوقيت. */
+    clearTimeout(WD);
+    WD=setTimeout(function(){
+      if(usedB) return;
+      runTimers(words,i,R.syncScale||1);
+    },1000);
   };
   u.onend=function(){
     clearTimers();
@@ -664,7 +670,7 @@ function speakSentence(i){
     if(started) return;
     started=true;
     runVisual(words,i,R.syncScale||1);
-  },600);
+  },1200);
 }
 /* تظليل بالتوقيت من غير صوت (لو المتصفح رفض الكلام أو مابعتش onstart) */
 function runVisual(words,i,scale){
