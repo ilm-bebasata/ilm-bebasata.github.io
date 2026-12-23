@@ -187,7 +187,7 @@
     try {
       var LES = window.LES;
       if (ok) { if (LES) LES.correct++; }
-      else { if (LES && LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة" }); }
+      else { if (LES && LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة", ex: it }); }
     } catch (e) {}
 
     st.picked = [];

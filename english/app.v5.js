@@ -148,7 +148,18 @@ function hkWbgSettings(){
     },300);
   };
 }
-/* مدخل لشاشة الحصيلة الكاملة (s-vocab) من «كلماتي» — كانت مفيش طريقة توصلها */
+/* زرار «سجّل دخول» في «عن التطبيق» كان مخفي ومقاسه 0×0 */
+function hkShowAboutAcct(){
+  var b=document.querySelector('#s-about .hk-aboutacct')||document.getElementById('hkFab');
+  if(!b) return;
+  if(!b.classList.contains('hk-aboutacct')) return;
+  if(b.offsetWidth>0 && b.offsetHeight>0) return;
+  b.style.setProperty('display','inline-flex','important');
+  b.style.setProperty('position','static','important');
+  b.style.setProperty('visibility','visible','important');
+  b.style.setProperty('opacity','1','important');
+}
+/* مدخل لشاشة الحصيلة الكاملة (s-vocab) من «كاتي» — كانت مفيش طريقة توصلها */
 function hkVocabEntry(){
   var host=document.getElementById('s-mine');
   if(!host) return;
@@ -207,7 +218,7 @@ function go(id){
   if(id==="s-path") renderPath();
   try{ hkDecorate(id); }catch(e){}
   try{ if(id==='s-mine') hkVocabEntry(); }catch(e){}
-  try{ if(id==='s-about') hkWbgSettings(); }catch(e){}
+  try{ if(id==='s-about'){ hkWbgSettings(); hkShowAboutAcct(); } }catch(e){}
   /* الخلفية مش في القارئ ولا التمارين — تركيز */
   try{ if(id==='s-read'||id==='s-quiz'||id==='s-ex'||id==='s-cards'||id==='s-celebrate'||id==='s-result') wbgStop(); else if(wbgOn()) wbgStart(); }catch(e){}
   /* زرار «تدريب» العايم كان بيغطي محتوى الكروت في شاشات الدرس */
