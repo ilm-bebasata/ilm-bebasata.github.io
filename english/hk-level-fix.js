@@ -188,6 +188,18 @@
   /* ---------- مفيش مستوى مختار؟ شاشة الاختيار بدل افتراض A1 ---------- */
   function gate() {
     if (get()) return false;
+    /* الأونبوردنغ نفسه بيسأل عن المستوى (سؤال 1 من 2)، فمينفعش نقلب الشاشة
+       لـ«اختار مستواك» وهو لسه شغّال — ده كان بيخلي التطبيق يفتح على شاشة
+       المستوى ورا شاشة الترحيب بدل ما يفتح على المسار. */
+    try { if (window.HKONB && typeof HKONB.active === 'function' && HKONB.active()) return false; } catch (e) {}
+    try {
+      var ob = document.getElementById('hkOnb');
+      if (ob && !ob.classList.contains('hide') && getComputedStyle(ob).display !== 'none') return false;
+    } catch (e) {}
+    try {
+      var onbS = JSON.parse(localStorage.getItem('hk_onb_v1') || 'null');
+      if (onbS && !onbS.done) return false;
+    } catch (e) {}
     try { if (typeof window.go === 'function') window.go('s-levels'); } catch (e) {}
     return true;
   }
