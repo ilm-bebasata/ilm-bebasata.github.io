@@ -34,6 +34,18 @@ function hkDhikr(){
   try{ localStorage.setItem('hk_dhikr_i',String(i)); }catch(e){}
   return HK_DHIKR[i];
 }
+/* احتفال نهاية الدرس: يظهر مرة، وزراره يودّي على النتيجة */
+function hkShowCelebrate(){
+  try{
+    var t=window.LES&&LES.ex?LES.ex.length:0, k=window.LES?LES.correct:0;
+    var msg=document.getElementById('celMsg');
+    if(msg) msg.textContent = t? (k===t?'كل الإجابات صح — جامد!':'خلصت الدرس — '+k+' من '+t+' صح') : 'خلصت الدرس — جاي أحسن';
+    go('s-celebrate');
+    var c=document.getElementById('s-celebrate');
+    var btn=c?c.querySelector('.celbtn'):null;
+    if(btn){ btn.textContent='شوف النتيجة ›'; btn.onclick=function(){ go('s-result'); }; }
+  }catch(e){ try{ go('s-celebrate'); }catch(e2){} }
+}
 function hkDecorate(id){
   if(id==='s-celebrate'){
     var c=document.getElementById('s-celebrate');
@@ -703,6 +715,17 @@ function speakSentence(i){
     started=true;
     runVisual(words,i,R.syncScale||1);
   },1200);
+  /* ضمان السلسلة: لو الجملة خلصت والمتصفح مابعتش onend، نكمّل للجملة اللي بعدها.
+     الموقّت ده بره playTimers عشان clearTimers ميشيلهوش. */
+  (function(){
+    var est=0;
+    try{ words.forEach(function(w){ est+=durOf(w.text); }); }catch(e){ est=words.length*0.35; }
+    setTimeout(function(){
+      if(!R.playing) return;
+      if(R.sent!==i) return;
+      speakSentence(i+1);
+    }, Math.max(1200, est*1000) + 1800);
+  })();
 }
 /* تظليل بالتوقيت من غير صوت (لو المتصفح رفض الكلام أو مابعتش onstart) */
 function runVisual(words,i,scale){

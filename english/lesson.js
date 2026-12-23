@@ -210,7 +210,11 @@ function finishExercises(){
     '<div class="rtxt">'+(LES.correct===total?"ممتاز! كل الإجابات صح.":(LES.correct>=total*0.7?"كويس جدًا، شوية مراجعة وتوصل.":"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك."))+'</div></div>'+
     (LES.wrong.length?'<div class="sec-title">الأخطاء</div>'+LES.wrong.map(function(w){return '<div class="card rowcard"><div style="flex:1"><div class="en">'+w.word+'</div><div class="ar">'+(w.why||"")+'</div></div></div>';}).join(""):"")+
     '<div class="chapnav" style="padding:16px 0"><button class="primary" onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>';
-  go("s-result");
+  /* الاحتفال لازم يظهر مرة في كل درس — كان بيتخطى تماماً */
+  try {
+    if (typeof window.hkShowCelebrate === "function") { window.hkShowCelebrate(); }
+    else { go("s-celebrate"); setTimeout(function () { go("s-result"); }, 1600); }
+  } catch (e) { go("s-result"); }
 }
 /* ---------- 3) اختبار الكلمات (مفردات + قواعد بس) ثم كويز الفهم ---------- */
 /* جُمل القصة (رتّب/املا) بتتأجل لآخر القصة — المستخدم ما قراهاش لسه */
