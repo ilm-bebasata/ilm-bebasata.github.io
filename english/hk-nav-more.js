@@ -107,6 +107,7 @@
       if (typeof window.go === 'function') { go('s-cards'); }
     }));
     grid.appendChild(item('📊', 'إحصائياتك', 'تقدمك وكلماتك', function () {
+      closeSheet();                                   /* اقفل شيت المزيد الأول */
       var m = document.getElementById('hkMore');
       if (m) { m.click(); return; }
       if (typeof window.go === 'function') { go('s-levels'); }
