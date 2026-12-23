@@ -164,6 +164,18 @@ function finishExercises(){
     var _ce = document.querySelectorAll('.hk-ce, .hk-ce-wrap');
     for (var _i = 0; _i < _ce.length; _i++) { if (_ce[_i].parentNode) { _ce[_i].parentNode.removeChild(_ce[_i]); } }
   } catch (e) {}
+  /* خلّص القصة = قرأ الفصول + خلّص الكويز.
+     قبل كده العلامة كانت بتتكتب في onChapterFinished() بس، والفصل الأخير مش بيوصلها
+     (مكان زرار «الفصل اللي بعده» بيقف مكانه «كويز القصة»)، فالقصة مكانتش بتتعلّم
+     إنها خلصت: «قصص خلصتها» تفضل 0 والمسار يفضل واقف على نفس القصة. */
+  try {
+    if (window.S && LES.story && LES.story.id) {
+      S.read[LES.story.id] = true;
+      S.pos[LES.story.id] = LES.story.chapters ? LES.story.chapters.length : (S.pos[LES.story.id] || 0);
+      if (typeof save === "function") { save(); }
+      if (typeof renderHome === "function") { renderHome(); }
+    }
+  } catch (e) {}
   // نتيجة الكويز
   var total=LES.ex.length;
   document.getElementById("resultArea").innerHTML=
