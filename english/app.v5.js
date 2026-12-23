@@ -24,6 +24,37 @@ function toast(msg){var el=document.getElementById("toast");el.textContent=msg;e
 /* ============ التنقل ============ */
 var SCREENS=["s-celebrate","s-path","s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
 var NAVMAP={"s-celebrate":"s-path","s-path":"s-path","s-levels":"s-path","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
+/* سطر ذكر هادي — يتغير كل مرة، ومش بيتكرر مرتين ورا بعض */
+var HK_DHIKR=['صلّى الله عليه وسلّم','سبحان الله وبحمده','لا إله إلا الله','أستغفر الله','الحمد لله'];
+function hkDhikr(){
+  var last=-1;
+  try{ last=parseInt(localStorage.getItem('hk_dhikr_i')||'-1',10); }catch(e){}
+  var i=Math.floor(Math.random()*HK_DHIKR.length);
+  if(i===last) i=(i+1)%HK_DHIKR.length;
+  try{ localStorage.setItem('hk_dhikr_i',String(i)); }catch(e){}
+  return HK_DHIKR[i];
+}
+function hkDecorate(id){
+  if(id==='s-celebrate'){
+    var c=document.getElementById('s-celebrate');
+    if(!c) return;
+    var xp=c.querySelector('.celxp');
+    if(xp && !c.querySelector('.celacc')){
+      var acc=document.createElement('p');
+      acc.className='celacc';
+      var t=window.LES&&LES.ex?LES.ex.length:0, k=window.LES?LES.correct:0;
+      acc.textContent=t?('دقة '+Math.round(k/t*100)+'% · '+k+' من '+t+' صح'):'';
+      if(xp.parentNode) xp.parentNode.insertBefore(acc, xp.nextSibling);
+    }
+    var btn=c.querySelector('.celbtn');
+    if(btn && !c.querySelector('.dhikrline')){
+      var d=document.createElement('p');
+      d.className='dhikrline';
+      d.textContent=hkDhikr();
+      if(btn.parentNode) btn.parentNode.insertBefore(d, btn);
+    }
+  }
+}
 function go(id){
   if(current==="s-read" && id!=="s-read") stopPlay();
   SCREENS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle("on",s===id);});
@@ -35,6 +66,7 @@ function go(id){
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";
   if(id==="s-path") renderPath();
+  try{ hkDecorate(id); }catch(e){}
   window.scrollTo(0,0);
 }
 var current="s-path";

@@ -200,9 +200,13 @@ function finishExercises(){
   } catch (e) {}
   // نتيجة الكويز
   var total=LES.ex.length;
+  var pct=total?Math.round(LES.correct/total*100):0;
+  LES.acc=pct;
   document.getElementById("resultArea").innerHTML=
     '<div class="lessonstep">الخطوة 3 من 3 · نتيجة الدرس</div>'+
-    '<div class="card result"><div class="rnum">'+LES.correct+' / '+total+'</div>'+
+    '<div class="card result"><div class="rnum">'+pct+'%</div>'+
+    '<div class="rsub">'+LES.correct+' من '+total+' صح · دقة '+pct+'%</div>'+
+    '<p class="dhikrline">'+hkDhikr()+'</p>'+
     '<div class="rtxt">'+(LES.correct===total?"ممتاز! كل الإجابات صح.":(LES.correct>=total*0.7?"كويس جدًا، شوية مراجعة وتوصل.":"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك."))+'</div></div>'+
     (LES.wrong.length?'<div class="sec-title">الأخطاء</div>'+LES.wrong.map(function(w){return '<div class="card rowcard"><div style="flex:1"><div class="en">'+w.word+'</div><div class="ar">'+(w.why||"")+'</div></div></div>';}).join(""):"")+
     '<div class="chapnav" style="padding:16px 0"><button class="primary" onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>';
