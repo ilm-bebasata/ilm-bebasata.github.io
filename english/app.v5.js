@@ -434,6 +434,39 @@ function listenFirst(au,st,btn){
 }
 /* زرار «اسمع الأول» جوه القارئ: نشغّل القراءة بالتظليل.
    index.html بيربطه على #listenFirst اللي بيشغّل كليب ١٠ ثواني من غير أي تظليل. */
+/* شريط أدوات القارئ: 7 أزرار في 472px على شاشة 390. بنحط الستايل inline
+   بـimportant عشان يغلب أي قاعدة تانية (كانت .ctl بتفضل flex من ملف تاني). */
+function hkFixToolbar(){
+  var c=document.querySelector('#s-read .controls');
+  if(!c) return;
+  c.style.setProperty('display','flex','important');
+  c.style.setProperty('flex-wrap','wrap','important');
+  c.style.setProperty('gap','6px','important');
+  c.style.setProperty('max-width','100%','important');
+  c.style.setProperty('overflow','hidden','important');
+  var ctl=c.querySelector('.ctl');
+  if(ctl){
+    ctl.style.setProperty('display','grid','important');
+    ctl.style.setProperty('grid-template-columns','repeat(3,minmax(0,1fr))','important');
+    ctl.style.setProperty('direction','ltr','important');
+    ctl.style.setProperty('width','100%','important');
+    ctl.style.setProperty('max-width','100%','important');
+    ctl.style.setProperty('gap','6px','important');
+    [].forEach.call(ctl.children,function(b){
+      b.style.setProperty('width','auto','important');
+      b.style.setProperty('min-width','0','important');
+      b.style.setProperty('max-width','100%','important');
+      b.style.setProperty('flex','0 0 auto','important');
+      b.style.setProperty('font-size','11px','important');
+      b.style.setProperty('padding','7px 3px','important');
+      b.style.setProperty('overflow','hidden','important');
+      b.style.setProperty('text-overflow','ellipsis','important');
+      b.style.setProperty('white-space','nowrap','important');
+    });
+  }
+  var p=c.querySelector('.play');
+  if(p){ p.style.setProperty('flex','1 1 100%','important'); p.style.setProperty('font-size','13px','important'); }
+}
 function wireReaderListen(){
   var b=document.getElementById('rListen');
   if(!b) return;
@@ -463,6 +496,7 @@ function renderChapter(){
   document.getElementById("rProg").style.width=Math.round((R.ch+1)/st.chapters.length*100)+"%";
   document.getElementById("rArt").innerHTML=ART[st.art];
   try{ wireReaderListen(); }catch(e){}
+  try{ hkFixToolbar(); setTimeout(hkFixToolbar,60); setTimeout(hkFixToolbar,400); }catch(e){}
   var ab=document.getElementById("rAudio");
   if(ab){
     if(st.source&&st.source.audio){
