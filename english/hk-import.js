@@ -1313,5 +1313,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
-  window.HKImport = { open: open, load: loadImported, _state: S };
+  window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
 })();
