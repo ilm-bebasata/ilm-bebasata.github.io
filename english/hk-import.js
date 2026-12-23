@@ -519,6 +519,12 @@
                 S.chars = S.text.length;
                 S.conf = confs.length ? Math.round(confs.reduce(function (a, b) { return a + b; }, 0) / confs.length) : null;
                 S.ocrMs = Math.round(performance.now() - t0);
+                try {
+                  var h = guessHandwriting(S.text) || {};
+                  h.ocrConf = S.conf;
+                  h.hand = !!h.hand || (S.conf != null && S.conf < 75);
+                  S.hand = h;
+                } catch (e) { S.hand = null; }
                 stepReview();
               });
             }
@@ -564,8 +570,9 @@
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
       (S.hand && S.hand.hand ? '<div class="card warn" style="margin:8px 0;border-color:rgba(255,138,60,.6)">' +
         '<h3 style="margin:0 0 6px">يبدو إن الكتاب مكتوب بخط إيد ✍️</h3>' +
-        '<p class="stat" style="margin:0">التعرف على الحروف في الخط اليدوي بيتلخبط — من كل الكلمات في النص، <b>' + S.hand.known +
-        '%</b> بس كلمات معروفة (المطبوع بيعدّي ٧٥٪ عادة). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
+        '<p class="stat" style="margin:0">التعرف على الحروف هنا بيتلخبط — <b>' + S.hand.known +
+        '%</b> بس من الكلمات معروفة' + (S.hand.ocrConf != null ? '، ودقة الـOCR <b>' + S.hand.ocrConf + '%</b>' : '') +
+        ' (المطبوع النضيف بيعدّي ٧٥٪ ودقته فوق ٨٥٪). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.n ? '<p class="stat" style="color:#9BE3A8">صحّحنا <b>' + S.ocrFix.n + '</b> كلمة OCR مش متأكدين منها: ' +
         S.ocrFix.fixes.slice(0, 8).map(function (f) { return '<bdi dir="ltr">' + esc(f[0]) + '→' + esc(f[1]) + '</bdi>'; }).join(" · ") + '</p>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.unsure && S.ocrFix.unsure.length ? '<p class="stat" style="color:#FFC48A">كلمات مش متأكدين منها (راجعها): <bdi dir="ltr">' + esc(S.ocrFix.unsure.slice(0, 12).join(" · ")) + '</bdi></p>' : '') +
@@ -824,7 +831,13 @@
     var m = knownWords(), known = 0, i;
     for (i = 0; i < toks.length; i++) { if (m[toks[i]]) { known++; } }
     var pct = Math.round(known / toks.length * 100);
-    return { known: pct, hand: pct < 65 };
+    /* نسبة «الكلمات المشوّهة»: رموز أو حروف مخلوطة — سمة OCR الخط اليدوي */
+    var junk = 0;
+    for (i = 0; i < toks.length; i++) {
+      if (/[\[\]{}|_\\]/.test(toks[i]) || /^[a-z]{1,2}$/.test(toks[i])) { junk++; }
+    }
+    var junkPct = Math.round(junk / toks.length * 100);
+    return { known: pct, junk: junkPct, hand: pct < 65 || junkPct > 12 };
   }
 
   /* ---- ملفات مفردات خارجية (اختيارية) ----
