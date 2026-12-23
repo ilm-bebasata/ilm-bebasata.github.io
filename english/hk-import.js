@@ -154,6 +154,7 @@
     }).then(function (pdf) {
       var n = Math.min(pdf.numPages, MAX_PAGES);
       S.pages = n;
+      S.pdfTotal = pdf.numPages; /* العدد الحقيقي في الملف — عشان التحذير */
       var pages = [];
       var i = 1;
       function nextPage() {
@@ -234,6 +235,7 @@
       return loadPdfJs().then(function (pdfjsLib) {
         return pdfjsLib.getDocument({ data: S._data.slice() }).promise.then(function (pdf) {
           var n = Math.min(pdf.numPages, MAX_PAGES);
+          S.pdfTotal = pdf.numPages;
           pages = n;
           var out = [], confs = [];
           var i = 1;
@@ -282,6 +284,7 @@
       '<div class="card"><h3>' + (S.ocr ? "نص الـOCR" : "نص الملف") + '</h3>' +
       '<div class="row" style="margin-bottom:8px">' +
       '<span class="pill">' + S.pages + ' صفحة</span>' +
+      (S.pdfTotal && S.pdfTotal > S.pages ? '<span class="pill" style="background:rgba(255,138,60,.18);border-color:rgba(255,138,60,.5);color:#FFC48A">الملف ' + S.pdfTotal + ' صفحة — بنقرا أول ' + S.pages + ' بس</span>' : '') +
       '<span class="pill">' + words + ' كلمة إنجليزي</span>' +
       (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
       '</div>' +
@@ -351,6 +354,22 @@
       });
   }
 
+  function cleanAr(s) {
+    return String(s || "").replace(/\bundefined\b/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function translateTextRetry(txt, tries) {
+    tries = tries || 0;
+    return translateText(txt).then(function (ar) {
+      ar = cleanAr(ar);
+      if (ar) return ar;
+      if (tries < 2) {
+        return new Promise(function (r) { setTimeout(r, 800 * (tries + 1)); }).then(function () {
+          return translateTextRetry(txt, tries + 1);
+        });
+      }
+      return "";
+    });
+  }
   function translateText(txt) {
     var k = "s:" + txt.slice(0, 60) + txt.length;
     var c = cacheGet(k);
@@ -358,25 +377,35 @@
     return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=" + encodeURIComponent(txt))
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        var out = (j && j[0] || []).map(function (p) { return p && p[0] || ""; }).join("").trim();
+        var out = cleanAr((j && j[0] || []).map(function (p) { return p && p[0] || ""; }).join(""));
         if (out) cacheSet(k, out);
         return out;
       })
       .catch(function () { return ""; });
   }
 
-  function synonyms(w) {
-    var k = "y:" + w.toLowerCase();
+  /* dictionaryapi.dev: مجاني، بدون مفتاح، CORS مفتوح. بيرجّع نوع الكلمة (noun/verb/adj)
+     وتعريف إنجليزي. شلنا Datamuse لأنه كان بيرجّع «مرادفات» بمعاني تانية خالص
+     (john → bathroom) وده أسوأ من مفيش. */
+  function wordInfo(w) {
+    var k = "d:" + w.toLowerCase();
     var c = cacheGet(k);
     if (c) return Promise.resolve(c);
-    return fetch("https://api.datamuse.com/words?rel_syn=" + encodeURIComponent(w) + "&max=3")
+    return fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(w))
       .then(function (r) { return r.json(); })
       .then(function (j) {
-        var a = (j || []).map(function (x) { return x.word; }).filter(Boolean).slice(0, 3);
-        cacheSet(k, a);
-        return a;
+        var m = (j && j[0] && j[0].meanings) || [];
+        var pos = m.length ? m[0].partOfSpeech : "";
+        var def = "";
+        for (var i = 0; i < m.length && !def; i++) {
+          var d = (m[i].definitions || [])[0];
+          if (d && d.definition) def = String(d.definition);
+        }
+        var out = { pos: pos || "", def: def || "" };
+        if (out.pos || out.def) cacheSet(k, out);
+        return out;
       })
-      .catch(function () { return []; });
+      .catch(function () { return { pos: "", def: "" }; });
   }
 
   /* ---------------- بناء الدرس ---------------- */
@@ -386,7 +415,23 @@
     "under about after before again also because while would could should can will shall may might must one two").split(/\s+/);
 
   function cleanText(t) {
-    return String(t || "")
+    var raw = String(t || "");
+    /* سطور العنوان والحقوق في أول الملف كانت بتتحول أول جملة في الدرس */
+    var lines = raw.replace(/\r/g, "\n").split("\n");
+    var drop = /^(copyright|©|all rights reserved|all rights|by\s+[A-Z]|published|printed|isbn|this (book|ebook|work) is)/i;
+    lines = lines.filter(function (l) {
+      var x = l.replace(/\s+/g, " ").trim();
+      if (!x) return true;
+      if (drop.test(x)) return false;
+      if (/^(gutenberg|project gutenberg|produced by|transcriber|release date)/i.test(x)) return false;
+      return true;
+    });
+    /* أول سطر لو قصير (<= 60 حرف) وملوش علامة ترقيم = عنوان */
+    if (lines.length && lines[0]) {
+      var f = lines[0].trim();
+      if (f.length <= 60 && !/[.!?؟]$/.test(f)) lines.shift();
+    }
+    return lines.join("\n")
       .replace(/\r/g, "\n")
       .replace(/-\n(?=[a-z])/g, "")
       .replace(/\n{3,}/g, "\n\n")
@@ -436,12 +481,16 @@
     });
     var known = {};
     try { (STORIES || []).forEach(function (st) { if (st && st.gloss) Object.keys(st.gloss).forEach(function (g) { known[g] = st.gloss[g]; }); }); } catch (e) {}
+    /* عدد كلمات المفردات: ٥٪ من الكلمات المختلفة، بحد أدنى ٢٠ وبحد أقصى ٦٠
+       (كان ١٠ كلمات لكتاب كامل — قليل جدًا). */
+    var uniqN = Object.keys(freq).length;
+    var want = Math.max(20, Math.min(60, Math.round(uniqN * 0.05)));
     var picked = Object.keys(freq)
       .sort(function (a, b) { return (freq[b] * 2 + b.length) - (freq[a] * 2 + a.length); })
-      .slice(0, 14);
+      .slice(0, want);
 
     var done = 0;
-    var total = picked.length + Math.min(chapters.length, 6);
+    var total = picked.length + Math.max(1, chapters.length);
     function tick(msg) { done++; prog(15 + Math.round((done / Math.max(1, total)) * 78), msg); }
 
     var meanings = {};
@@ -453,26 +502,37 @@
       });
     });
 
-    var syn = {};
+    /* نوع الكلمة + تعريف إنجليزي من قاموس مجاني (بدل المرادفات الغلط) */
+    var pos = {}, defs = {};
     var synSeq = Promise.resolve();
-    picked.slice(0, 8).forEach(function (w) {
-      synSeq = synSeq.then(function () { return synonyms(w).then(function (a) { if (a && a.length) syn[w] = a; }); });
+    picked.slice(0, 24).forEach(function (w) {
+      synSeq = synSeq.then(function () {
+        return wordInfo(w).then(function (info) {
+          if (info.pos) pos[w] = info.pos;
+          if (info.def) defs[w] = info.def;
+        });
+      });
     });
 
     var trans = {};
     var transSeq = Promise.resolve();
-    chapters.slice(0, 6).forEach(function (ch) {
+    /* كل الأجزاء — كان ٦ بس فالترجمة كانت بتقف عند ٥٣ جملة */
+    chapters.forEach(function (ch, ci) {
       transSeq = transSeq.then(function () {
         var t = ch.sentences.map(function (s) { return s.en; }).join(" ");
-        return translateText(t).then(function (ar) {
-          if (ar) { var bits = ar.split(/(?<=[.!؟])\s+/); ch.sentences.forEach(function (s, k) { if (bits[k]) s.ar = bits[k].trim(); }); }
-          tick("ترجمة الجزء");
+        return translateTextRetry(t).then(function (ar) {
+          ar = cleanAr(ar);
+          if (ar) {
+            var bits = ar.split(/(?<=[.!؟])\s+/);
+            ch.sentences.forEach(function (s, k) { if (bits[k] && cleanAr(bits[k])) s.ar = cleanAr(bits[k]); });
+          }
+          tick("ترجمة الجزء " + (ci + 1) + " من " + chapters.length);
         });
       });
     });
 
     Promise.all([seq, synSeq, transSeq]).then(function () {
-      var key = picked.filter(function (w) { return meanings[w]; }).slice(0, 10).map(function (w) { return { w: w, ar: meanings[w] }; });
+      var key = picked.filter(function (w) { return meanings[w]; }).slice(0, want).map(function (w) { return { w: w, ar: meanings[w] }; });
       var gloss = {};
       key.forEach(function (k) { gloss[k.w] = k.ar; });
 
@@ -517,7 +577,7 @@
         quiz.push({ type: "order", words: shuffle(ws2.slice()), answer: ws2.join(" "), why: "الترتيب الصح" });
       }
 
-      var lesson = { key: key, synonyms: syn, grammar: [], ex: ex, quiz: quiz };
+      var lesson = { key: key, pos: pos, defs: defs, synonyms: {}, grammar: [], ex: ex, quiz: quiz };
       var artKey = "book";
       try { var ks = Object.keys(ART || {}); if (ks.length && !ART[artKey]) artKey = ks[0]; } catch (e) {}
 
