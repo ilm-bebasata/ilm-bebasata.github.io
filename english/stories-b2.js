@@ -4864,8 +4864,8 @@ var STORIES_B2 = [
      "ar": "عند آخر منعطف قبل المستودع رأى رجلاً واقفاً في الماء يحمل كيساً بلاستيكياً."
     },
     {
-     "en": "Sabry checked the mirror, slowed down, and then drove past him.",
-     "ar": "تفقّد صبري المرآة، وأبطأ، ثم تجاوزه ومضى."
+     "en": "Sabry checked the mirror, slowed down reluctantly, and then drove past him.",
+     "ar": "تفقّد صبري المرآة، وأبطأ على غير رغبة، ثم تجاوزه ومضى."
     }
    ]
   },
@@ -4898,8 +4898,8 @@ var STORIES_B2 = [
    "t": "الفصل الثالث · الرجل",
    "sentences": [
     {
-     "en": "The man climbed in slowly, thanked him twice, and sat in the front seat.",
-     "ar": "صعد الرجل ببطء، وشكره مرتين، وجلس في المقعد الأمامي."
+     "en": "The man climbed in slowly, thanked him twice, and insisted on paying; Sabry waved the money away.",
+     "ar": "صعد الرجل ببطء، وشكره مرتين، وأصرّ على الدفع؛ فأشار صبري بيده أن يمتنع."
     },
     {
      "en": "He was going to the hospital, he said, because his brother had been taken there an hour earlier.",
@@ -4951,6 +4951,8 @@ var STORIES_B2 = [
  ],
  "gloss": {
   "sabry": "صبري (اسم)",
+  "reluctantly": "على غير رغبة",
+  "insisted": "أصرّ",
   "station": "محطة",
   "rule": "قاعدة",
   "stops": "توقفات",
@@ -5122,8 +5124,8 @@ var STORIES_B2 = [
      "ar": "وكان صاحبها، رجل عجوز اسمه عدلي، يكنس الزجاج من الرصيف."
     },
     {
-     "en": "Youssef walked past quickly, and then he stopped and came back.",
-     "ar": "مرّ يوسف مسرعاً، ثم توقف وعاد."
+     "en": "Youssef walked past quickly, then stopped and came back, and said sheepishly that the ball had been his.",
+     "ar": "مرّ يوسف مسرعاً، ثم توقف وعاد، وقال بخجل إن الكرة كانت له."
     },
     {
      "en": "\"I broke it,\" he said. \"The ball was mine.\"",
@@ -5168,8 +5170,8 @@ var STORIES_B2 = [
      "ar": "في اليوم الأخير جاء رجل لتركيب الزجاج الجديد، وساعده يوسف في حمله إلى الداخل."
     },
     {
-     "en": "When the work was finished, Adly paid the man and turned to the boy.",
-     "ar": "حين انتهى العمل، دفع عدلي للرجل والتفت إلى الفتى."
+     "en": "When the work was finished, Adly settled the bill and turned to the boy.",
+     "ar": "حين انتهى العمل، سدّد عدلي الفاتورة والتفت إلى الفتى."
     },
     {
      "en": "\"You owe me nothing now,\" he said, \"but you can keep coming on Saturdays if you want.\"",
@@ -5188,6 +5190,8 @@ var STORIES_B2 = [
  ],
  "gloss": {
   "youssef": "يوسف (اسم)",
+  "sheepishly": "بخجل",
+  "settled": "سدّد",
   "adly": "عدلي (اسم)",
   "ball": "كرة",
   "wall": "سور",
@@ -5383,8 +5387,8 @@ var STORIES_B2 = [
      "ar": "نظر العجوز إلى الطبق طويلاً ثم بدأ يبكي دون صوت."
     },
     {
-     "en": "Fouad stood beside the table and did not move, because he did not know what to do.",
-     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك، لأنه لم يعرف ماذا يفعل."
+     "en": "Fouad stood beside the table and did not move; he hesitated, because he did not know what to do.",
+     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك؛ تردّد، لأنه لم يعرف ماذا يفعل."
     },
     {
      "en": "Then the old man wiped his face and ate his half of the meal as usual.",
@@ -5404,8 +5408,8 @@ var STORIES_B2 = [
    "t": "الفصل الرابع · كل خميس",
    "sentences": [
     {
-     "en": "Fouad offered to pay for the second plate from his own wages.",
-     "ar": "عرض فؤاد أن يدفع ثمن الطبق الثاني من أجره."
+     "en": "Fouad discreetly offered to pay for the second plate from his own wages.",
+     "ar": "عرض فؤاد بتحفّظ أن يدفع ثمن الطبق الثاني من أجره."
     },
     {
      "en": "The manager looked at him, then at the empty chair, and said nothing more about it.",
@@ -5428,6 +5432,8 @@ var STORIES_B2 = [
  ],
  "gloss": {
   "fouad": "فؤاد (اسم)",
+  "hesitated": "تردّد",
+  "discreetly": "بتحفّظ",
   "restaurant": "مطعم",
   "table": "طاولة",
   "window": "نافذة",
@@ -6281,8 +6287,8 @@ var STORIES_B2 = [
      "ar": "كان واجبه دائماً كاملاً، ودائماً صحيحاً."
     },
     {
-     "en": "But when Anwar asked him a question in class, he looked at the desk and said nothing.",
-     "ar": "لكن حين سأله أنور سؤالاً في الفصل، نظر إلى المقعد ولم يقل شيئاً."
+     "en": "But when Anwar asked him a question in class, he looked at the desk and deliberately said nothing.",
+     "ar": "لكن حين سأله أنور سؤالاً في الفصل، نظر إلى المقعد والتزم الصمت عن قصد."
     },
     {
      "en": "The other students laughed, and Anwar changed the subject quickly.",
@@ -6335,8 +6341,8 @@ var STORIES_B2 = [
      "ar": "قال أنور: «إذن لن نسألك في الفصل. ستكتب إجاباتك بدلاً من ذلك»."
     },
     {
-     "en": "The boy looked up for the first time.",
-     "ar": "رفع الفتى نظره لأول مرة."
+     "en": "The boy looked up for the first time, reluctant and surprised.",
+     "ar": "رفع الفتى نظره لأول مرة، متردداً ومندهشاً."
     }
    ]
   },
@@ -6368,6 +6374,8 @@ var STORIES_B2 = [
  ],
  "gloss": {
   "anwar": "أنور (اسم)",
+  "deliberately": "عن قصد",
+  "reluctant": "متردداً",
   "students": "طلاب",
   "names": "أسماء",
   "back row": "الصف الأخير",
