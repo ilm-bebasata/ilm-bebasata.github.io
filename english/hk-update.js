@@ -34,6 +34,10 @@
 
   function show(server) {
     if (document.getElementById(BAR_ID)) { return; }
+    /* مرة واحدة بس لكل نسخة — كان بيفضل على كل الشاشات وبياكل 62px من فوق */
+    var seen = 0;
+    try { seen = Number(localStorage.getItem('hk_upd_seen') || 0); } catch (e) {}
+    if (server && seen >= server) { return; }
     var bar = document.createElement('button');
     bar.type = 'button';
     bar.id = BAR_ID;
@@ -59,6 +63,8 @@
       setTimeout(reload, 4000);
     });
     document.body.appendChild(bar);
+    try { localStorage.setItem('hk_upd_seen', String(server || 0)); } catch (e) {}
+    setTimeout(function () { if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); } }, 8000);
   }
 
   function check() {
