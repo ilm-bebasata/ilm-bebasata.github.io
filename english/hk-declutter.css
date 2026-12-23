@@ -303,3 +303,6 @@ html.hkdc-on #vocabLevels{display:none!important}
 
 /* أمان: مفيش تمرير أفقي على 360 */
 html,body{max-width:100%}
+
+/* قاعدة عامة: أي طبقة مغطية الشاشة وهي مقفولة ما تحجبش دوس */
+#hkDeclBg:not(.on),#hkLvBg:not(.on),#hkDeclSheet:not(.on),#hkLvSheet:not(.on){pointer-events:none}

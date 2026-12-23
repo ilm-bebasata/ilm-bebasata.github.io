@@ -20,7 +20,7 @@
     var st = document.createElement('style');
     st.id = 'hknavCSS';
     st.textContent =
-      '#hkMoreSheet{position:fixed;inset:0;z-index:12000;display:none}' +
+      '#hkMoreSheet{position:fixed;inset:0;z-index:100002;display:none}' +
       '#hkMoreSheet.on{display:block}' +
       '#hkMoreSheet .bg{position:absolute;inset:0;background:rgba(3,10,16,.62)}' +
       '#hkMoreSheet .box{position:absolute;left:0;right:0;bottom:0;background:#0F1B24;border-top-left-radius:22px;' +
