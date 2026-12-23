@@ -107,7 +107,7 @@
     for (var i = 0; i < f.length; i++) if (r[f[i]]) return r[f[i]];
     return 0;
   }
-  var FLOOR = { A1: 400, A2: 800, B1: 1200, B2: 1600, C1: 2000, C2: 2000 };
+  var FLOOR = { A1: 500, A2: 1000, B1: 1500, B2: 2000, C1: 2500, C2: 3000 };
   function pick(st) {
     var text = textOf(st);
     if (!text) return null;
@@ -125,7 +125,7 @@
     if (!FLOOR[uLv]) uLv = st.level;
     /* أرضية صلبة: أي كلمة من أهم 1000 كلمة إنجليزي تتشال مهما كان مصدرها
        (حتى لو كانت من كلمات الكاتب القديمة) — قرار محمد. */
-    var floor = Math.max(FLOOR[uLv] || 1200, 1000);
+    var floor = FLOOR[uLv] || 1500;
     /* كلمات المستخدم المحفوظة = عارفها، مبتظهرش */
     var mine = {};
     try { Object.keys((window.S && S.words) || {}).forEach(function (k) { mine[k] = 1; }); } catch (e) {}
@@ -161,7 +161,9 @@
     kept.forEach(function (k) { have[k.w] = 1; });
     var out = kept.slice();
     cands.forEach(function (c) { if (out.length < 10 && !have[c.w]) { out.push({ w: c.w, ar: c.ar }); have[c.w] = 1; } });
-    if (out.length < 6) return null;
+    /* مش بنكمّل العدد بكلمات سهلة: لو القصة فيها ٤ كلمات صعبة بس، نعرض ٤.
+       (٤ صعبة أنفع من ١٠ نصهم سهل.) بنرجع للقديم بس لو الناتج أقل من ٣. */
+    if (out.length < 3) return null;
     return out.slice(0, 10);
   }
   function run() {
