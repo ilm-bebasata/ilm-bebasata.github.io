@@ -21,7 +21,7 @@
   }
   function stat(code) {
     var S = readSet();
-    var stories = (window.STORIES || []).filter(function (s) { return s.level === code && !s.imported && !s.isBook && !s.book; });
+    var stories = (window.STORIES || []).filter(function (s) { return s.level === code && !s.imported && s.kind !== "dialogue" && !s.isBook && !s.book; });
     var read = stories.filter(function (s) { return S.read[s.id] || (S.pos[s.id] || 0) > 0; }).length;
     var words = wordsOfLevel(code);
     var known = 0;

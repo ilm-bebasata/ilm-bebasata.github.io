@@ -85,8 +85,9 @@
       if (!a[i] || a[i].level !== code) continue;
       /* عدّ محتوى المستوى = كل حاجة مش كتاب مرفوع من جهاز المستخدم.
          الحوارات والكتب المبنية جزء من محتوى المستوى (قرار محمد، جدول 23 ديسمبر). */
-      if (a[i].imported) continue;
-      if (a[i].isBook || a[i].book) continue;   /* قراءة حرة — مش من محتوى المستوى */
+      if (a[i].imported) continue;                        /* مرفوع — قسمه لوحده */
+      if (a[i].kind === "dialogue") continue;             /* حوار — قسمه لوحده */
+      if (a[i].isBook || a[i].book) continue;             /* قراءة حرة — قسمها لوحدها */
       n++;
     }
     return n;
