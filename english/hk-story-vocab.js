@@ -126,6 +126,15 @@
   }
 
   function arabicOf(w, gloss) {
+    var bank = (window.HK_MSA || {});
+    if (bank[w]) return bank[w];                     /* قاموس الفصحى أولاً */
+    var base = [w];
+    if (/ies$/.test(w)) base.push(w.slice(0, -3) + "y");
+    if (/es$/.test(w)) base.push(w.slice(0, -2));
+    if (/s$/.test(w)) base.push(w.slice(0, -1));
+    if (/ed$/.test(w)) { base.push(w.slice(0, -2)); base.push(w.slice(0, -1)); }
+    if (/ing$/.test(w)) { base.push(w.slice(0, -3)); base.push(w.slice(0, -3) + "e"); }
+    for (var bi = 0; bi < base.length; bi++) { if (bank[base[bi]]) return bank[base[bi]]; }
     if (gloss && gloss[w]) return msa(gloss[w]);
     var base = w;
     var forms = [base];
@@ -199,7 +208,8 @@
     for (var i = 0; i < f.length; i++) if (r[f[i]]) return r[f[i]];
     return 0;
   }
-  var FLOOR = { A1: 500, A2: 1000, B1: 1500, B2: 2000, C1: 2500, C2: 3000 };
+  /* حد التردد متدرّج مع مستوى المستخدم (قرار محمد ٢٣/١٢) */
+  var FLOOR = { A1: 2000, A2: 2000, B1: 3000, B2: 3000, C1: 4000, C2: 4000 };
   function pick(st) {
     var text = textOf(st);
     if (!text) return null;
