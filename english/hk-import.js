@@ -294,6 +294,7 @@
       ["A1", "A2", "B1", "B2", "C1", "C2"].map(function (c) { return '<button data-c="' + c + '">' + c + "</button>"; }).join("") +
       "</div></div>" +
       '<button class="big" id="hkimpBuild">اعمل الدرس</button>' +
+      '<div id="hkimpMsg" style="display:none;margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,138,60,.12);border:1px solid rgba(255,138,60,.45);color:#FFC48A;font-size:13.5px;font-weight:700;line-height:1.6"></div>' +
       '<button class="ghost" id="hkimpCancel2">إلغاء</button>'
     );
     var ta = $("hkimpText");
@@ -308,7 +309,18 @@
     $("hkimpBuild").onclick = function () {
       S.text = ta.value;
       S.title = (nm.value || "قصة مرفوعة").trim().slice(0, 60);
-      if ((S.text.match(/[A-Za-z']+/g) || []).length < 40) { say("النص قصير جدًا — محتاج 40 كلمة على الأقل"); return; }
+      if ((S.text.match(/[A-Za-z']+/g) || []).length < 40) {
+        /* رسالة جوه الشيت نفسها — toast كان بيطلع ورا الشيت فالمستخدم شايف «مفيش حاجة بتحصل» */
+        var msgEl = document.getElementById("hkimpMsg");
+        if (msgEl) {
+          msgEl.textContent = "الملف مفيهوش نص إنجليزي كفاية — محتاج ٤٠ كلمة إنجليزي على الأقل عشان نبني درس. لو الكتاب عربي، ارفع نسخة إنجليزية.";
+          msgEl.style.display = "block";
+          try { msgEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+        }
+        say("النص قصير جدًا — محتاج 40 كلمة على الأقل");
+        return;
+      }
+      var m0 = document.getElementById("hkimpMsg"); if (m0) m0.style.display = "none";
       buildLesson();
     };
   }
