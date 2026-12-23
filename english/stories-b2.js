@@ -6731,6 +6731,463 @@ var STORIES_B2 = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 19
+},
+{
+ "id": "b2-inheritance",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Inheritance",
+ "titleAr": "الميراث",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الدكان",
+   "sentences": [
+    {
+     "en": "Their father had owned one shop, one storeroom, and a name that people in the market still respected.",
+     "ar": "كان لأبيهما دكان واحد ومخزن واحد واسم ما زال الناس في السوق يحترمونه."
+    },
+    {
+     "en": "When he died, the papers said the shop belonged to both sons equally, which was true and useless.",
+     "ar": "وحين توفي، قالت الأوراق إن الدكان ملك للابنَين بالتساوي، وهذا صحيح وغير مفيد."
+    },
+    {
+     "en": "Sami ran it, and had run it for eleven years, while his brother Adel worked in another city.",
+     "ar": "كان سامي يديره، وقد أداره أحد عشر عاماً، بينما عمل أخوه عادل في مدينة أخرى."
+    },
+    {
+     "en": "Adel came back in the spring and said, politely but firmly, that he wanted his half in cash.",
+     "ar": "عاد عادل في الربيع وقال، بأدب وحزم، إنه يريد نصفه نقداً."
+    },
+    {
+     "en": "Sami said he did not have that kind of money, and Adel said that was not his problem.",
+     "ar": "قال سامي إنه لا يملك هذا المال، فقال عادل إن هذه ليست مشكلته."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الأسبوع",
+   "sentences": [
+    {
+     "en": "For a week they spoke only through their uncle, who was tired of both of them.",
+     "ar": "لأسبوع لم يتكلما إلا عبر عمهما، الذي سئم منهما."
+    },
+    {
+     "en": "The shop was valued, and the number was larger than Sami had feared.",
+     "ar": "قُدّر ثمن الدكان، وكان الرقم أكبر مما خشيه سامي."
+    },
+    {
+     "en": "Selling it was beginning to look inevitable, and that frightened him more than the debt.",
+     "ar": "كان بيعه يبدو حتمياً على نحو متزايد، وأخافه ذلك أكثر من الدين."
+    },
+    {
+     "en": "Or he could refuse, and let a lawyer take a third of everything.",
+     "ar": "أو أن يرفض، ويترك محامياً يأخذ ثلث كل شيء."
+    },
+    {
+     "en": "On Thursday he found his brother standing outside the shop at closing time, looking at the sign.",
+     "ar": "يوم الخميس وجد أخاه واقفاً خارج الدكان عند الإغلاق ينظر إلى اللافتة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · اللافتة",
+   "sentences": [
+    {
+     "en": "\"He painted that sign himself,\" Adel said, without turning round.",
+     "ar": "قال عادل دون أن يستدير: «لقد رسم تلك اللافتة بيده»."
+    },
+    {
+     "en": "\"I know,\" Sami said. \"He made us hold the ladder.\"",
+     "ar": "قال سامي: «أعرف. جعلنا نمسك السلم»."
+    },
+    {
+     "en": "They stood there in silence for a while, and neither of them mentioned money.",
+     "ar": "وقفا هناك في صمت بعض الوقت، ولم يذكر أي منهما المال."
+    },
+    {
+     "en": "Then Adel said something that changed the shape of the argument.",
+     "ar": "ثم قال عادل شيئاً غيّر شكل الخلاف."
+    },
+    {
+     "en": "\"I don't need the shop. I need to know that I was not forgotten.\"",
+     "ar": "«أنا لا أحتاج الدكان. أحتاج أن أعرف أنني لم أُنسَ»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · القرار",
+   "sentences": [
+    {
+     "en": "Sami offered him a third of the profits, a key, and his name above the door.",
+     "ar": "عرض عليه سامي ثلث الأرباح، ومفتاحاً، واسمه فوق الباب."
+    },
+    {
+     "en": "Adel refused the money, somewhat grudgingly, and took the key.",
+     "ar": "رفض عادل المال على غير طيب خاطر، وأخذ المفتاح."
+    },
+    {
+     "en": "He came every summer after that, and worked two weeks behind the counter.",
+     "ar": "وظل يأتي كل صيف بعد ذلك، ويعمل أسبوعين خلف المنضدة."
+    },
+    {
+     "en": "The sign was repainted once, by a professional, and both brothers agreed it was worse.",
+     "ar": "أُعيد طلاء اللافتة مرة على يد محترف، واتفق الأخوان على أنها صارت أسوأ."
+    },
+    {
+     "en": "So they hung the old one inside, above the shelves, where the light catches it.",
+     "ar": "فعلّقا القديمة في الداخل، فوق الأرفف، حيث يلمعها الضوء."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "sami": "سامي (اسم)",
+  "adel": "عادل (اسم)",
+  "owned": "ملك",
+  "shop": "دكان",
+  "storeroom": "مخزن",
+  "respected": "يحترمونه",
+  "papers": "أوراق",
+  "equally": "بالتساوي",
+  "useless": "غير مفيد",
+  "firmly": "بحزم",
+  "cash": "نقداً",
+  "uncle": "عم",
+  "valued": "قُدّر ثمنه",
+  "inevitable": "حتمي",
+  "lawyer": "محامٍ",
+  "profits": "أرباح",
+  "ladder": "سلم",
+  "argument": "خلاف",
+  "forgotten": "مُنسى",
+  "grudgingly": "على غير طيب خاطر",
+  "repainted": "أُعيد طلاؤه",
+  "professional": "محترف",
+  "shelves": "أرفف",
+  "light": "ضوء",
+  "sign": "لافتة",
+  "third": "ثلث",
+  "spring": "الربيع"
+ },
+ "key": [
+  {
+   "w": "valued",
+   "ar": "قُدّر ثمنه"
+  },
+  {
+   "w": "inevitable",
+   "ar": "حتمي"
+  },
+  {
+   "w": "lawyer",
+   "ar": "محامٍ"
+  },
+  {
+   "w": "profits",
+   "ar": "أرباح"
+  },
+  {
+   "w": "grudgingly",
+   "ar": "على غير طيب خاطر"
+  },
+  {
+   "w": "respected",
+   "ar": "يحترمونه"
+  },
+  {
+   "w": "argument",
+   "ar": "خلاف"
+  },
+  {
+   "w": "repainted",
+   "ar": "أُعيد طلاؤه"
+  },
+  {
+   "w": "professional",
+   "ar": "محترف"
+  },
+  {
+   "w": "inheritance",
+   "ar": "ميراث"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "had owned / had run — الماضي التام",
+    "b": "Their father had owned one shop / Sami had run it for eleven years. الماضي التام يضع الحدث قبل لحظة الحكاية."
+   },
+   {
+    "t": "which was true and useless",
+    "b": "which تعود على الجملة السابقة كلها، ثم تأتي صفتان متعاطفتان تصفان الموقف بسخرية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The shop was valued and the number was larger than Sami had feared."
+   },
+   {
+    "type": "choice",
+    "q": "What did Adel really want?",
+    "options": [
+     "To know that he had not been forgotten",
+     "To sell the shop quickly",
+     "To become the manager"
+    ],
+    "answer": "To know that he had not been forgotten"
+   },
+   {
+    "type": "choice",
+    "q": "What did Adel take in the end?",
+    "options": [
+     "A key",
+     "A third of the profits in cash",
+     "The old sign"
+    ],
+    "answer": "A key"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the brothers keep the old sign?",
+    "answer": "Because their father had painted it himself, and it held the memory they were really arguing about."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 20
+},
+{
+ "id": "b2-the-coach",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Coach",
+ "titleAr": "المدرّب",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الفريق",
+   "sentences": [
+    {
+     "en": "Hassan had coached the same youth team for nine years, and he knew what every boy could and could not do.",
+     "ar": "درّب حسن الفريق نفسه للشباب تسع سنوات، وكان يعرف ما يستطيعه كل فتى وما لا يستطيعه."
+    },
+    {
+     "en": "The final was on Saturday, and the best player was Tamer, whose father had died in the winter.",
+     "ar": "وكانت المباراة النهائية يوم السبت، وأفضل لاعب هو تامر، الذي توفي والده في الشتاء."
+    },
+    {
+     "en": "Hassan had promised the boy, in the hospital corridor, that he would play in that match.",
+     "ar": "كان حسن قد وعد الفتى، في ممر المستشفى، بأنه سيلعب في تلك المباراة."
+    },
+    {
+     "en": "The problem was simple and ugly: Tamer had stopped training in March.",
+     "ar": "أما المشكلة فكانت بسيطة وقبيحة: تامر توقف عن التدريب في مارس."
+    },
+    {
+     "en": "He came to practice, sat on the bench, and watched the others run.",
+     "ar": "كان يحضر التدريب، ويجلس على المقعد، ويراقب الآخرين وهم يجرون."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الحقيقة",
+   "sentences": [
+    {
+     "en": "In the last practice he ran for ten minutes and then sat down on the grass.",
+     "ar": "في التدريب الأخير جرى عشر دقائق ثم جلس على العشب."
+    },
+    {
+     "en": "The assistant coach said, quietly, that the boy would cost them the match.",
+     "ar": "قال المدرب المساعد بهدوء إن الفتى سيكلفهم المباراة."
+    },
+    {
+     "en": "Hassan nodded, because it was true, and because being true did not make it easier.",
+     "ar": "أومأ حسن، لأن ذلك صحيح، ولأن كونه صحيحاً لا يجعله أسهل."
+    },
+    {
+     "en": "That night he telephoned Tamer's mother and asked whether the boy still wanted to play.",
+     "ar": "تلك الليلة اتصل بوالدة تامر وسألها إن كان الفتى ما زال يريد اللعب."
+    },
+    {
+     "en": "She hesitated, and then said the only honest thing she had: \"He is afraid of disappointing you.\"",
+     "ar": "تردّدت، ثم قالت الشيء الصادق الوحيد الذي لديها: «هو خائف أن يخيّب ظنك»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · القرار",
+   "sentences": [
+    {
+     "en": "On Saturday morning Hassan put Tamer on the bench, and told him the truth in one sentence.",
+     "ar": "صباح السبت وضع حسن تامر على مقاعد البدلاء، وقال له الحقيقة في جملة واحدة."
+    },
+    {
+     "en": "\"You will play the last twenty minutes, if we are still in the match.\"",
+     "ar": "«ستلعب آخر عشرين دقيقة، إن كنا ما زلنا في المباراة»."
+    },
+    {
+     "en": "The boy's face changed, and then he nodded awkwardly, and then he asked a question nobody expected.",
+     "ar": "تغيّر وجه الفتى، ثم أومأ بارتباك، ثم سأل سؤالاً لم يتوقعه أحد."
+    },
+    {
+     "en": "\"What if we are losing?\"",
+     "ar": "«وماذا لو كنا خاسرين؟»"
+    },
+    {
+     "en": "\"Then you play anyway,\" Hassan said. \"A promise is not a reward.\"",
+     "ar": "قال حسن: «إذن تلعب على أي حال. الوعد ليس مكافأة»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · العشرين دقيقة",
+   "sentences": [
+    {
+     "en": "They were losing by one goal when Tamer took off his jacket.",
+     "ar": "كانوا خاسرين بهدف واحد حين خلع تامر سترته."
+    },
+    {
+     "en": "He was slower than he had been, and he missed the first ball completely.",
+     "ar": "كان أبطأ مما كان، وأخطأ الكرة الأولى تماماً."
+    },
+    {
+     "en": "In the eighty-eighth minute he passed the ball that made the equaliser.",
+     "ar": "في الدقيقة الثامنة والثمانين مرّر الكرة التي صنعت هدف التعادل."
+    },
+    {
+     "en": "They lost in extra time, and the boys cried in the middle of the pitch.",
+     "ar": "خسروا في الوقت الإضافي، وبكى الفتيان في وسط الملعب."
+    },
+    {
+     "en": "Tamer came to Hassan, held out his hand, and said: \"Thank you for keeping your word.\"",
+     "ar": "جاء تامر إلى حسن، ومد يده، وقال: «شكراً لأنك حفظت وعدك»."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "hassan": "حسن (اسم)",
+  "tamer": "تامر (اسم)",
+  "coached": "درّب",
+  "youth team": "فريق شباب",
+  "final": "المباراة النهائية",
+  "corridor": "ممر",
+  "training": "تدريب",
+  "bench": "مقعد البدلاء",
+  "grass": "عشب",
+  "assistant coach": "مدرب مساعد",
+  "nodded": "أومأ",
+  "telephoned": "اتصل هاتفياً",
+  "hesitated": "تردّدت",
+  "disappointing": "تخيّب الظن",
+  "awkwardly": "بارتباك",
+  "goal": "هدف",
+  "slower": "أبطأ",
+  "missed": "أخطأ",
+  "equaliser": "هدف التعادل",
+  "extra time": "وقت إضافي",
+  "pitch": "ملعب",
+  "held out his hand": "مد يده",
+  "promise": "وعد",
+  "reward": "مكافأة",
+  "cried": "بكى",
+  "truth": "حقيقة"
+ },
+ "key": [
+  {
+   "w": "equaliser",
+   "ar": "هدف التعادل"
+  },
+  {
+   "w": "extra time",
+   "ar": "وقت إضافي"
+  },
+  {
+   "w": "assistant coach",
+   "ar": "مدرب مساعد"
+  },
+  {
+   "w": "awkwardly",
+   "ar": "بارتباك"
+  },
+  {
+   "w": "disappointing",
+   "ar": "تخيّب الظن"
+  },
+  {
+   "w": "corridor",
+   "ar": "ممر"
+  },
+  {
+   "w": "hesitated",
+   "ar": "تردّدت"
+  },
+  {
+   "w": "reward",
+   "ar": "مكافأة"
+  },
+  {
+   "w": "pitch",
+   "ar": "ملعب"
+  },
+  {
+   "w": "coached",
+   "ar": "درّب"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "what if — سؤال افتراضي",
+    "b": "What if we are losing? = وماذا لو كنا خاسرين؟ what if يفتح احتمالاً غير مرغوب، ويأتي بعده مضارع."
+   },
+   {
+    "t": "than he had been — مقارنة بالماضي",
+    "b": "He was slower than he had been = كان أبطأ مما كان. نستخدم had been للمقارنة بحالة أقدم."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Hassan had promised the boy that he would play in that match."
+   },
+   {
+    "type": "choice",
+    "q": "Why had Tamer stopped training?",
+    "options": [
+     "He was grieving and afraid of disappointing the coach",
+     "He had moved to another city",
+     "He was playing for another team"
+    ],
+    "answer": "He was grieving and afraid of disappointing the coach"
+   },
+   {
+    "type": "choice",
+    "q": "What did Hassan say a promise is not?",
+    "options": [
+     "A reward",
+     "A rule",
+     "A contract"
+    ],
+    "answer": "A reward"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Hassan keep his promise even though it risked the match?",
+    "answer": "Because he had given his word to a boy who had just lost his father, and keeping it mattered more than the result."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 21
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
