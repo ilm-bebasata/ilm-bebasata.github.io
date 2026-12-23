@@ -46,6 +46,11 @@
     Object.keys(CONTRACT).forEach(function (c) {
       push("A2", c, CONTRACT[c]);
     });
+    /* جمع شاذ + كلمات أساسية + اختصارات من غير فاصلة عليا (شكل الشات) */
+    var EXTRA = {"men": "رجالة (جمع man)", "women": "ستات (جمع woman)", "children": "أطفال (جمع child)", "feet": "أقدام (جمع foot)", "teeth": "سنان (جمع tooth)", "mice": "فيران (جمع mouse)", "geese": "إوز (جمع goose)", "people": "ناس", "am": "أكون (فعل be مع I)", "okay": "تمام / ماشي", "ok": "تمام / ماشي", "mom": "ماما", "mum": "ماما", "dad": "بابا", "yeah": "أيوة", "yep": "أيوة", "nope": "لأ", "oh": "آه / يا", "ah": "آه", "uh": "إمم", "um": "إمم", "huh": "ها؟", "dont": "ما...ش (do not)", "didnt": "ما...ش (did not)", "doesnt": "ما...ش (does not)", "isnt": "مش (is not)", "arent": "مش (are not)", "wasnt": "ماكانش (was not)", "werent": "ماكانوش (were not)", "wouldnt": "مش هـ (would not)", "couldnt": "ماقدرتش (could not)", "shouldnt": "ماينفعش (should not)", "havent": "معملتش (have not)", "hasnt": "معملش (has not)", "wont": "مش هـ (will not)", "cant": "مش قادر (cannot)", "aint": "مش (am not)", "im": "أنا (I am)", "ive": "عندي (I have)", "youre": "انت (you are)", "theyre": "هم (they are)", "thats": "ده (that is)", "whats": "إيه (what is)", "lets": "يلا (let us)", "dont know": "معرفش", "gonna": "هيعمل / رايح (going to)", "gotta": "لازم (got to)", "wanna": "عايز (want to)", "kinda": "نوعًا ما (kind of)"};
+    Object.keys(EXTRA).forEach(function (w) {
+      push(w.length > 6 ? "A2" : "A1", w, EXTRA[w]);
+    });
     try { window.__hkVocabForms = { added: added, version: 1 }; } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);

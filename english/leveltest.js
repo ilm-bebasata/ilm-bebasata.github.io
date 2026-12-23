@@ -10,7 +10,7 @@ if (window.HKLevelTest && window.HKLevelTest.__v >= 2) return;
 
 var VERSION = 2;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
-var TOTAL = 12;
+var TOTAL = 20; /* ٢٠ سؤال موزعين على الست مستويات */
 var START = 1; /* A2 */
 
 var K_TEST  = "hk_leveltest_v1";
@@ -302,7 +302,19 @@ var BANK = [
   {id:"C2-5", l:"C2", k:"v", q:"She ___ the criticism, dismissing it as irrelevant.", o:["rebuffed","rebuffing","rebuff","rebuffs"], a:0},
   {id:"C2-6", l:"C2", k:"v", q:"The essay is ___ with historical references.", o:["replete","repletion","repletely","repleteful"], a:0},
   {id:"C2-7", l:"C2", k:"g", q:"The committee's findings were ___ by later research, which exposed several methodological flaws.", o:["superseded","supersede","superseding","supersession"], a:0},
-  {id:"C2-8", l:"C2", k:"g", q:"___ had she spoken than the room fell silent.", o:["No sooner","Hardly","Scarcely","Barely"], a:0}
+  {id:"C2-8", l:"C2", k:"g", q:"___ had she spoken than the room fell silent.", o:["No sooner","Hardly","Scarcely","Barely"], a:0},
+  {id:"A1-9", l:"A1", k:"v", q:"My brother ___ a new bike.", o:["has","have","is","are"], a:0},
+  {id:"A1-10", l:"A1", k:"g", q:"We go to school ___ bus every morning.", o:["by","on","in","at"], a:0},
+  {id:"A2-9", l:"A2", k:"v", q:"I have lived here ___ three years.", o:["for","since","during","from"], a:0},
+  {id:"A2-10", l:"A2", k:"g", q:"If it ___ tomorrow, we will stay at home.", o:["rains","rain","will rain","rained"], a:0},
+  {id:"B1-9", l:"B1", k:"v", q:"She is looking forward ___ you again.", o:["to seeing","to see","seeing","see"], a:0},
+  {id:"B1-10", l:"B1", k:"g", q:"The report ___ by the manager yesterday.", o:["was written","wrote","is written","has written"], a:0},
+  {id:"B2-9", l:"B2", k:"v", q:"By the time we arrived, the committee ___ the proposal.", o:["had approved","has approve","approving","approve"], a:0},
+  {id:"B2-10", l:"B2", k:"g", q:"Not until the results were published ___ the scale of the problem.", o:["did we realise","we realised","we did realise","had we realise"], a:0},
+  {id:"C1-9", l:"C1", k:"v", q:"His argument was so ___ that few dared to challenge it.", o:["compelling","compelled","compel","compulsion"], a:0},
+  {id:"C1-10", l:"C1", k:"g", q:"___ the criticism, the policy remained unchanged.", o:["Despite","Although","However","Whereas"], a:0},
+  {id:"C2-9", l:"C2", k:"v", q:"The two theories are mutually ___ ; only one of them can be right.", o:["exclusive","exclusion","excluded","excluding"], a:0},
+  {id:"C2-10", l:"C2", k:"g", q:"Were it not ___ your help, we would have failed.", o:["for","of","to","with"], a:0},
 ];
 function byId(id){
   for (var i = 0; i < BANK.length; i++) if (BANK[i].id === id) return BANK[i];
@@ -349,7 +361,7 @@ function levelRec(p, code){
 
 /* ---------- المحرك التكيّفي ---------- */
 function newTest(){
-  return {v:1, startedAt:Date.now(), lvl:START, picks:[], answers:[], done:false, result:null, seed:(Date.now() % 991)};
+  return {v:1, startedAt:Date.now(), lvl:START, picks:[], answers:[], done:false, result:null, seed:(Math.floor(Math.random() * 90000) + (Date.now() % 997))};
 }
 function loadTest(){
   var st = rd(K_TEST);
