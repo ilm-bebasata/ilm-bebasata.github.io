@@ -196,7 +196,7 @@
     shelf.id = SHELF_ID;
     var head = document.createElement("div");
     head.className = "hkbs-head";
-    head.innerHTML = '<h3>' + L("كتب", "Books") + '</h3><span class="hkbs-pill">' +
+    head.innerHTML = '<h3>' + L("قراءة حرة", "Free reading") + '</h3><span class="hkbs-pill">' +
       L(bs.length + ' كتب', bs.length + (bs.length === 1 ? ' book' : ' books')) + '</span>';
     shelf.appendChild(head);
     for (i = 0; i < bs.length; i++) shelf.appendChild(bookCard(bs[i], code));
