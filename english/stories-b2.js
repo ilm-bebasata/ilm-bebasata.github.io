@@ -6255,6 +6255,474 @@ var STORIES_B2 = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 17
+},
+{
+ "id": "b2-quiet-student",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Quiet Student",
+ "titleAr": "الطالب الصامت",
+ "chapters": [
+  {
+   "t": "الفصل الأول · المقعد الأخير",
+   "sentences": [
+    {
+     "en": "Anwar taught English to forty students, and he knew all their names by the second week.",
+     "ar": "كان أنور يعلّم الإنجليزية لأربعين طالباً، وكان يعرف أسماءهم جميعاً بحلول الأسبوع الثاني."
+    },
+    {
+     "en": "All except one boy in the back row, who never spoke and never raised his hand.",
+     "ar": "إلا فتى واحداً في الصف الأخير، لم يتكلم قط ولم يرفع يده."
+    },
+    {
+     "en": "His homework was always complete, and always correct.",
+     "ar": "كان واجبه دائماً كاملاً، ودائماً صحيحاً."
+    },
+    {
+     "en": "But when Anwar asked him a question in class, he looked at the desk and said nothing.",
+     "ar": "لكن حين سأله أنور سؤالاً في الفصل، نظر إلى المقعد ولم يقل شيئاً."
+    },
+    {
+     "en": "The other students laughed, and Anwar changed the subject quickly.",
+     "ar": "ضحك الطلاب الآخرون، فغيّر أنور الموضوع بسرعة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الليل",
+   "sentences": [
+    {
+     "en": "One evening Anwar stopped at a small restaurant near the school to buy bread.",
+     "ar": "في مساء يوم توقف أنور عند مطعم صغير قرب المدرسة ليشتري خبزاً."
+    },
+    {
+     "en": "Behind the counter, washing dishes with his sleeves rolled up, was the quiet student.",
+     "ar": "خلف المنضدة، وكان يغسل الأطباق وأكمامه مرفوعة، كان الطالب الصامت."
+    },
+    {
+     "en": "It was ten o'clock, and the boy still had a pile of plates beside him.",
+     "ar": "كانت الساعة العاشرة، وكان بجانب الفتى كومة أطباق بعد."
+    },
+    {
+     "en": "Anwar said nothing, paid for the bread, and left.",
+     "ar": "لم يقل أنور شيئاً، ودفع ثمن الخبز، وخرج."
+    },
+    {
+     "en": "On the way home he understood something he had been wrong about for weeks.",
+     "ar": "وفي طريق العودة فهم شيئاً كان مخطئاً فيه أسابيع."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الاتفاق",
+   "sentences": [
+    {
+     "en": "The next day he asked the boy to stay for five minutes after class.",
+     "ar": "في اليوم التالي طلب من الفتى أن يبقى خمس دقائق بعد الحصة."
+    },
+    {
+     "en": "\"I am not angry,\" he said. \"I want to know when you sleep.\"",
+     "ar": "قال: «أنا لست غاضباً. أريد أن أعرف متى تنام»."
+    },
+    {
+     "en": "The boy said he worked from nine until two, and slept five hours.",
+     "ar": "قال الفتى إنه يعمل من التاسعة حتى الثانية، وينام خمس ساعات."
+    },
+    {
+     "en": "\"Then we will not ask you questions in class,\" Anwar said. \"You will write your answers instead.\"",
+     "ar": "قال أنور: «إذن لن نسألك في الفصل. ستكتب إجاباتك بدلاً من ذلك»."
+    },
+    {
+     "en": "The boy looked up for the first time.",
+     "ar": "رفع الفتى نظره لأول مرة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الاسم",
+   "sentences": [
+    {
+     "en": "In the exam at the end of the year, the quiet student came first in English.",
+     "ar": "في امتحان آخر السنة جاء الطالب الصامت الأول في الإنجليزية."
+    },
+    {
+     "en": "The headmaster read his name in the hall, and the boy walked to the front slowly.",
+     "ar": "قرأ المدير اسمه في القاعة، فمشى الفتى إلى الأمام ببطء."
+    },
+    {
+     "en": "He shook Anwar's hand and said one sentence, quietly: \"I did not forget.\"",
+     "ar": "صافح أنور وقال جملة واحدة بهدوء: «لم أنسَ»."
+    },
+    {
+     "en": "Anwar kept the exam paper in his drawer for years.",
+     "ar": "احتفظ أنور بورقة الامتحان في درجه سنوات."
+    },
+    {
+     "en": "On the top of it, in small careful letters, the boy had written: \"Thank you for not asking why.\"",
+     "ar": "وفي أعلاها، بخط صغير دقيق، كتب الفتى: «شكراً لأنك لم تسأل لماذا»."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "anwar": "أنور (اسم)",
+  "students": "طلاب",
+  "names": "أسماء",
+  "back row": "الصف الأخير",
+  "spoke": "تكلّم",
+  "raised his hand": "رفع يده",
+  "homework": "واجب",
+  "complete": "كامل",
+  "correct": "صحيح",
+  "desk": "مقعد",
+  "laughed": "ضحك",
+  "subject": "موضوع",
+  "restaurant": "مطعم",
+  "bread": "خبز",
+  "counter": "منضدة",
+  "dishes": "أطباق",
+  "sleeves": "أكمام",
+  "pile": "كومة",
+  "understood": "فهم",
+  "angry": "غاضب",
+  "sleep": "ينام",
+  "exam": "امتحان",
+  "came first": "جاء الأول",
+  "headmaster": "مدير",
+  "hall": "قاعة",
+  "slowly": "ببطء",
+  "shook hands": "صافح",
+  "forget": "ينسى",
+  "drawer": "درج",
+  "careful": "دقيق"
+ },
+ "key": [
+  {
+   "w": "back row",
+   "ar": "الصف الأخير"
+  },
+  {
+   "w": "homework",
+   "ar": "واجب"
+  },
+  {
+   "w": "counter",
+   "ar": "منضدة"
+  },
+  {
+   "w": "sleeves",
+   "ar": "أكمام"
+  },
+  {
+   "w": "pile",
+   "ar": "كومة"
+  },
+  {
+   "w": "exam",
+   "ar": "امتحان"
+  },
+  {
+   "w": "headmaster",
+   "ar": "مدير"
+  },
+  {
+   "w": "raised his hand",
+   "ar": "رفع يده"
+  },
+  {
+   "w": "understood",
+   "ar": "فهم"
+  },
+  {
+   "w": "drawer",
+   "ar": "درج"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "was washing / was working — الماضي المستمر",
+    "b": "Behind the counter, washing dishes... was the student. الماضي المستمر يصف مشهداً جارياً حين حدث شيء آخر."
+   },
+   {
+    "t": "\"Thank you for not asking\" — حرف جر + ing",
+    "b": "thank you for not asking = شكراً لأنك لم تسأل. بعد حرف الجر يأتي الفعل + ing، والنفي قبله not."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He knew all their names by the second week."
+   },
+   {
+    "type": "choice",
+    "q": "Where did Anwar see the student in the evening?",
+    "options": [
+     "Washing dishes in a restaurant",
+     "Studying in the library",
+     "Walking home from school"
+    ],
+    "answer": "Washing dishes in a restaurant"
+   },
+   {
+    "type": "choice",
+    "q": "What did Anwar change in class?",
+    "options": [
+     "He asked the boy to write answers instead of speaking",
+     "He moved the boy to the front row",
+     "He gave the class easier homework"
+    ],
+    "answer": "He asked the boy to write answers instead of speaking"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the boy write 'thank you for not asking why'?",
+    "answer": "Because Anwar helped him without making him explain his hard life in front of everyone."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 18
+},
+{
+ "id": "b2-old-radio",
+ "level": "B2",
+ "levelAr": "فوق المتوسط",
+ "minutes": 6,
+ "art": "window",
+ "title": "The Old Radio",
+ "titleAr": "الراديو القديم",
+ "chapters": [
+  {
+   "t": "الفصل الأول · العلبة",
+   "sentences": [
+    {
+     "en": "After his father died, Tarek cleared the flat slowly, one room each week.",
+     "ar": "بعد وفاة والده، أفرغ طارق الشقة ببطء، غرفة كل أسبوع."
+    },
+    {
+     "en": "In the last room he found an old radio in a cardboard box, wrapped in a grey cloth.",
+     "ar": "في الغرفة الأخيرة وجد راديو قديماً في صندوق من الكرتون، ملفوفاً بقماش رمادي."
+    },
+    {
+     "en": "He remembered it from his childhood: his father listened to the news on it every evening.",
+     "ar": "تذكّره من طفولته: كان والده يستمع إلى الأخبار عليه كل مساء."
+    },
+    {
+     "en": "He nearly threw it away, and then he put it in his car instead.",
+     "ar": "كاد يرميه، ثم وضعه في سيارته بدلاً من ذلك."
+    },
+    {
+     "en": "At home he put it on a shelf and did not touch it for a month.",
+     "ar": "في البيت وضعه على رف ولم يمسّه شهراً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الإصلاح",
+   "sentences": [
+    {
+     "en": "One Saturday he took it down and opened the back.",
+     "ar": "في سبت واحد أنزله وفتح ظهره."
+    },
+    {
+     "en": "Inside there was dust, one broken wire, and a small cassette still in the player.",
+     "ar": "في الداخل كان هناك غبار، وسلك مكسور، وشريط صغير ما زال في المشغّل."
+    },
+    {
+     "en": "He repaired the wire himself, badly at first, and then properly.",
+     "ar": "أصلح السلك بنفسه، بشكل سيئ في البداية، ثم بشكل صحيح."
+    },
+    {
+     "en": "When he pressed play, the wheels turned, and a voice filled the room.",
+     "ar": "حين ضغط زر التشغيل، دارت البكرات، وملأ صوت الغرفة."
+    },
+    {
+     "en": "It was his father, speaking quietly, as if to himself.",
+     "ar": "كان صوت والده، يتكلم بهدوء كأنه يحدّث نفسه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الصوت",
+   "sentences": [
+    {
+     "en": "\"I am recording this because I forget things now,\" the voice said.",
+     "ar": "قال الصوت: «أسجّل هذا لأنني أنسى الأشياء الآن»."
+    },
+    {
+     "en": "\"Tarek, if you hear this, the flat is yours, and the debts are paid.\"",
+     "ar": "«طارق، إن سمعت هذا، فالشقة لك، والديون سُدّدت»."
+    },
+    {
+     "en": "Tarek sat on the floor and listened to the whole tape twice.",
+     "ar": "جلس طارق على الأرض واستمع إلى الشريط كله مرتين."
+    },
+    {
+     "en": "His father talked about the shop, about his mother, and about a mistake he had never mentioned.",
+     "ar": "تحدّث والده عن الدكان، وعن أمه، وعن خطأ لم يذكره قط."
+    },
+    {
+     "en": "At the end there was a long silence, and then: \"Do not be like me. Say things early.\"",
+     "ar": "في النهاية كان هناك صمت طويل، ثم: «لا تكن مثلي. قل الأشياء مبكراً»."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · العادة",
+   "sentences": [
+    {
+     "en": "Tarek did not sell the flat. He painted it and let a young family live there.",
+     "ar": "لم يبع طارق الشقة. طلاها وترك أسرة شابة تسكن فيها."
+    },
+    {
+     "en": "He kept the radio on the shelf, and sometimes he turned it on for the news.",
+     "ar": "أبقى الراديو على الرف، وكان أحياناً يشغّله للأخبار."
+    },
+    {
+     "en": "The cassette he copied twice, in case it broke.",
+     "ar": "أما الشريط فقد نسخه مرتين، خوفاً من أن يتلف."
+    },
+    {
+     "en": "He began to telephone his uncle every week, which he had not done in years.",
+     "ar": "بدأ يتصل بعمه كل أسبوع، وهو ما لم يفعله سنوات."
+    },
+    {
+     "en": "And when he had something difficult to say, he said it the same day.",
+     "ar": "وحين كان لديه شيء صعب يقوله، كان يقوله في اليوم نفسه."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "tarek": "طارق (اسم)",
+  "died": "توفّي",
+  "cleared": "أفرغ",
+  "flat": "شقة",
+  "cardboard box": "صندوق كرتون",
+  "wrapped": "ملفوف",
+  "cloth": "قماش",
+  "childhood": "طفولة",
+  "news": "أخبار",
+  "threw away": "رمى",
+  "shelf": "رف",
+  "opened": "فتح",
+  "dust": "غبار",
+  "wire": "سلك",
+  "cassette": "شريط",
+  "player": "مشغّل",
+  "repaired": "أصلح",
+  "badly": "بشكل سيئ",
+  "properly": "بشكل صحيح",
+  "pressed": "ضغط",
+  "wheels": "بكرات",
+  "voice": "صوت",
+  "quietly": "بهدوء",
+  "forget": "أنسى",
+  "debts": "ديون",
+  "paid": "سُدّدت",
+  "floor": "أرضية",
+  "tape": "شريط",
+  "mistake": "خطأ",
+  "silence": "صمت",
+  "early": "مبكراً",
+  "painted": "طلاها",
+  "copied": "نسخ",
+  "uncle": "عم"
+ },
+ "key": [
+  {
+   "w": "cardboard box",
+   "ar": "صندوق كرتون"
+  },
+  {
+   "w": "wrapped",
+   "ar": "ملفوف"
+  },
+  {
+   "w": "wire",
+   "ar": "سلك"
+  },
+  {
+   "w": "cassette",
+   "ar": "شريط"
+  },
+  {
+   "w": "repaired",
+   "ar": "أصلح"
+  },
+  {
+   "w": "debts",
+   "ar": "ديون"
+  },
+  {
+   "w": "tape",
+   "ar": "شريط"
+  },
+  {
+   "w": "silence",
+   "ar": "صمت"
+  },
+  {
+   "w": "shelf",
+   "ar": "رف"
+  },
+  {
+   "w": "childhood",
+   "ar": "طفولة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "as if + ماضٍ",
+    "b": "speaking quietly, as if to himself = يتكلم كأنه يحدّث نفسه. بعد as if نستخدم صيغة الماضي للتخيّل."
+   },
+   {
+    "t": "in case + مضارع",
+    "b": "he copied it twice, in case it broke = نسخه مرتين تحوّطاً من أن يتلف. in case + جملة للمستقبل المحتمل."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He found an old radio in a cardboard box."
+   },
+   {
+    "type": "choice",
+    "q": "What was inside the radio?",
+    "options": [
+     "A small cassette",
+     "A letter",
+     "Some money"
+    ],
+    "answer": "A small cassette"
+   },
+   {
+    "type": "choice",
+    "q": "What did his father say at the end of the tape?",
+    "options": [
+     "Do not be like me, say things early",
+     "Sell the shop",
+     "Forgive your uncle"
+    ],
+    "answer": "Do not be like me, say things early"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did Tarek change after listening to the tape?",
+    "answer": "He started calling his uncle every week and saying difficult things the same day."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 19
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_B2);}
