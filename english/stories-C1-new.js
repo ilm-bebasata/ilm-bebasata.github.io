@@ -10573,6 +10573,507 @@ var STORIES_C1_NEW = [
    ]
   }
  }
-];
+,
+{
+ "id": "c1-clockmaker",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "window",
+ "title": "The Clockmaker",
+ "titleAr": "مصلّح الساعات",
+ "chapters": [
+  {
+   "t": "الفصل الأول · المحل",
+   "sentences": [
+    {
+     "en": "For thirty-one years, Younis had repaired the clocks of a town that had never learned to be on time.",
+     "ar": "إحدى وثلاثين سنة أصلح يونس ساعات بلدة لم تتعلم قط أن تكون في الموعد."
+    },
+    {
+     "en": "His shop stood at the corner of the market, four metres wide, and smelled of brass and oil.",
+     "ar": "وكان دكانه عند زاوية السوق، عرضه أربعة أمتار، وتفوح منه رائحة النحاس والزيت."
+    },
+    {
+     "en": "People brought him watches that had stopped, and he returned them working, and they were grateful for a week.",
+     "ar": "كان الناس يحضرون إليه ساعات توقفت، فيعيدها تعمل، فيشكرونه أسبوعاً."
+    },
+    {
+     "en": "The town clock, above the municipality building, had been wrong for eleven years.",
+     "ar": "أما ساعة البلدة، فوق مبنى البلدية، فكانت خاطئة منذ أحد عشر عاماً."
+    },
+    {
+     "en": "Nobody repaired it, and nobody complained about it either.",
+     "ar": "لم يصلحها أحد، ولم يشكُ منها أحد أيضاً."
+    },
+    {
+     "en": "Younis had been asked three times, and had found three different reasons to refuse.",
+     "ar": "وقد سُئل يونس ثلاث مرات، فوجد ثلاثة أسباب مختلفة للرفض."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · العرض",
+   "sentences": [
+    {
+     "en": "In the spring the mayor came to the shop himself, which he had never done before.",
+     "ar": "في الربيع جاء رئيس البلدية إلى الدكان بنفسه، وهو ما لم يفعله من قبل."
+    },
+    {
+     "en": "He offered Younis a fair price, a written contract, and the thanks of the town.",
+     "ar": "وعرض على يونس سعراً منصفاً، وعقداً مكتوباً، وشكر البلدة."
+    },
+    {
+     "en": "\"It is a small job for a man like you,\" the mayor said, looking at the wall of clocks.",
+     "ar": "قال الرئيس وهو ينظر إلى حائط الساعات: «إنها مهمة صغيرة لرجل مثلك»."
+    },
+    {
+     "en": "Younis said he would think about it, and he did think about it, for a week.",
+     "ar": "قال يونس إنه سيفكر، وفكّر فعلاً، أسبوعاً كاملاً."
+    },
+    {
+     "en": "What he did not say was that half his income came from watches that people forgot because the town clock was wrong.",
+     "ar": "أما ما لم يقله فهو أن نصف دخله كان من ساعات نسيها الناس لأن ساعة البلدة خاطئة."
+    },
+    {
+     "en": "He was not a dishonest man; he was a man with a shop.",
+     "ar": "لم يكن رجلاً غير شريف؛ كان رجلاً يملك دكاناً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · القرار",
+   "sentences": [
+    {
+     "en": "On the seventh day he took his tools and climbed the stairs of the municipality building.",
+     "ar": "في اليوم السابع حمل أدواته وصعد درج مبنى البلدية."
+    },
+    {
+     "en": "The mechanism was rusted, and it took him four hours to make the hands move again.",
+     "ar": "كانت الآلية مصدئة، واستغرق منه أربع ساعات أن يعيد العقارب إلى الحركة."
+    },
+    {
+     "en": "When he came down, a small crowd was standing in the square, looking up.",
+     "ar": "وحين نزل، كانت جماعة صغيرة تقف في الساحة وتنظر إلى أعلى."
+    },
+    {
+     "en": "An old woman said, loudly enough for everyone to hear, that now she would know when to take her medicine.",
+     "ar": "قالت امرأة عجوز، بصوت سمعه الجميع، إنها ستعرف الآن متى تأخذ دواءها."
+    },
+    {
+     "en": "Younis stood there with his bag in his hand and felt something he had not expected.",
+     "ar": "وقف يونس هناك وحقيبته في يده وشعر بشيء لم يكن يتوقعه."
+    },
+    {
+     "en": "It was not pride, and it was not shame, but it was close to both.",
+     "ar": "لم يكن كبرياءً ولا خجلاً، لكنه كان قريباً من الاثنين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الشتاء",
+   "sentences": [
+    {
+     "en": "That winter his income fell by a third, as he had known it would.",
+     "ar": "في ذلك الشتاء هبط دخله بالثلث، كما كان يعلم أنه سيحدث."
+    },
+    {
+     "en": "He sold two of his own clocks, and he stopped repairing the third, which had belonged to his father.",
+     "ar": "باع ساعتين من ساعاته، وتوقف عن إصلاح الثالثة التي كانت لأبيه."
+    },
+    {
+     "en": "In March the mayor came back, this time with a smaller envelope and a larger request: the school's clock.",
+     "ar": "في مارس عاد الرئيس، هذه المرة بمظروف أصغر وطلب أكبر: ساعة المدرسة."
+    },
+    {
+     "en": "Younis repaired it in one afternoon and refused payment.",
+     "ar": "أصلحها يونس في عصر واحد ورفض الأجر."
+    },
+    {
+     "en": "\"Why?\" the mayor asked, and Younis answered with the only sentence he had that was completely true.",
+     "ar": "سأله الرئيس: «لماذا؟» فأجاب يونس بالجملة الوحيدة التي كانت صحيحة تماماً."
+    },
+    {
+     "en": "\"Because children cannot wait eleven years to learn the time.\"",
+     "ar": "«لأن الأطفال لا يستطيعون انتظار أحد عشر عاماً ليعرفوا الوقت»."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "younis": "يونس (اسم)",
+  "repaired": "أصلح",
+  "clocks": "ساعات",
+  "on time": "في الموعد",
+  "shop": "دكان",
+  "market": "سوق",
+  "brass": "نحاس",
+  "oil": "زيت",
+  "watches": "ساعات يد",
+  "stopped": "توقفت",
+  "grateful": "شاكرين",
+  "town clock": "ساعة البلدة",
+  "municipality": "بلدية",
+  "wrong": "خاطئة",
+  "complained": "شكا",
+  "reasons": "أسباب",
+  "refuse": "يرفض",
+  "mayor": "رئيس البلدية",
+  "fair price": "سعر منصف",
+  "contract": "عقد",
+  "income": "دخل",
+  "dishonest": "غير شريف",
+  "tools": "أدوات",
+  "stairs": "درج",
+  "mechanism": "آلية",
+  "rusted": "مصدئة",
+  "hands": "عقارب",
+  "crowd": "جماعة",
+  "square": "ساحة",
+  "medicine": "دواء",
+  "pride": "كبرياء",
+  "shame": "خجل",
+  "sold": "باع",
+  "refused payment": "رفض الأجر",
+  "children": "أطفال"
+ },
+ "key": [
+  {
+   "w": "municipality",
+   "ar": "بلدية"
+  },
+  {
+   "w": "mechanism",
+   "ar": "آلية"
+  },
+  {
+   "w": "rusted",
+   "ar": "مصدئة"
+  },
+  {
+   "w": "contract",
+   "ar": "عقد"
+  },
+  {
+   "w": "income",
+   "ar": "دخل"
+  },
+  {
+   "w": "dishonest",
+   "ar": "غير شريف"
+  },
+  {
+   "w": "pride",
+   "ar": "كبرياء"
+  },
+  {
+   "w": "shame",
+   "ar": "خجل"
+  },
+  {
+   "w": "mayor",
+   "ar": "رئيس البلدية"
+  },
+  {
+   "w": "grateful",
+   "ar": "شاكرين"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "which — جملة واصلة غير محددة",
+    "b": "the mayor came to the shop himself, which he had never done before. which هنا تعود على الجملة كلها لا على اسم واحد."
+   },
+   {
+    "t": "الاسم المجرّد والفعل المساعد المحذوف",
+    "b": "He was not a dishonest man; he was a man with a shop. الفاصلة المنقوطة تقوم مقام and، وتمنح الجملتين إيقاعاً متوازناً."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The town clock had been wrong for eleven years."
+   },
+   {
+    "type": "choice",
+    "q": "Why had Younis refused to repair the town clock?",
+    "options": [
+     "Half his income depended on people losing track of time",
+     "He did not know how to repair it",
+     "The mayor had insulted him"
+    ],
+    "answer": "Half his income depended on people losing track of time"
+   },
+   {
+    "type": "choice",
+    "q": "What did the old woman say in the square?",
+    "options": [
+     "That she would now know when to take her medicine",
+     "That the clock was still wrong",
+     "That the mayor should pay him more"
+    ],
+    "answer": "That she would now know when to take her medicine"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Younis repair the school clock for free?",
+    "answer": "Because children should not lose years of learning because of a clock that does not work."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 16
+},
+{
+ "id": "c1-committee",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "window",
+ "title": "The Committee",
+ "titleAr": "اللجنة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الجلسة",
+   "sentences": [
+    {
+     "en": "The committee met on the first Tuesday of every month, in a room with no windows and too much light.",
+     "ar": "كانت اللجنة تجتمع في أول ثلاثاء من كل شهر، في غرفة بلا نوافذ وفيها ضوء أكثر من اللازم."
+    },
+    {
+     "en": "Samir had sat on it for two years, and in that time it had approved everything placed before it.",
+     "ar": "جلس سمير فيها سنتين، ولم ترفض خلالها شيئاً عُرض عليها."
+    },
+    {
+     "en": "That morning the file concerned a factory that wanted to build beside the canal.",
+     "ar": "في ذلك الصباح كان الملف عن مصنع يريد البناء بجانب الترعة."
+    },
+    {
+     "en": "The papers said the factory would employ four hundred men.",
+     "ar": "قالت الأوراق إن المصنع سيوظّف أربعمئة رجل."
+    },
+    {
+     "en": "The same papers, in an appendix nobody had printed, said it would also discharge into the canal.",
+     "ar": "والأوراق نفسها، في ملحق لم يطبعه أحد، قالت إنه سيصرف مياهه في الترعة أيضاً."
+    },
+    {
+     "en": "Samir read the appendix twice before the meeting began.",
+     "ar": "قرأ سمير الملحق مرتين قبل أن يبدأ الاجتماع."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · التصويت",
+   "sentences": [
+    {
+     "en": "The chairman spoke for eleven minutes about jobs, and for forty seconds about the canal.",
+     "ar": "تحدّث الرئيس إحدى عشرة دقيقة عن الوظائف، وأربعين ثانية عن الترعة."
+    },
+    {
+     "en": "\"The technical points have been settled,\" he said, which was not the same as saying they were safe.",
+     "ar": "قال: «النقاط الفنية حُسمت»، وهذا ليس مثل القول إنها آمنة."
+    },
+    {
+     "en": "When the vote came, seven hands went up, and Samir's did not.",
+     "ar": "وحين جاء التصويت، ارتفعت سبع أيدٍ، ولم ترتفع يد سمير."
+    },
+    {
+     "en": "It was the first time in two years that anyone had abstained.",
+     "ar": "كانت أول مرة في سنتين يمتنع فيها أحد."
+    },
+    {
+     "en": "The room went quiet in a way that made his ears hot.",
+     "ar": "وسكتت الغرفة سكوتاً جعل أذنيه تحترقان."
+    },
+    {
+     "en": "\"Is there a problem?\" the chairman asked, and Samir said that he would like the appendix discussed.",
+     "ar": "سأل الرئيس: «هل هناك مشكلة؟» فقال سمير إنه يريد مناقشة الملحق."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · بعد الجلسة",
+   "sentences": [
+    {
+     "en": "Afterwards, in the corridor, two members told him he had been brave, and neither of them said it warmly.",
+     "ar": "بعدها، في الممر، قال له عضوان إنه كان شجاعاً، ولم يقلها أي منهما بحرارة."
+    },
+    {
+     "en": "A third told him that the canal was already polluted, which was true and irrelevant.",
+     "ar": "وقال ثالث إن الترعة ملوّثة أصلاً، وهذا صحيح ولا علاقة له بالموضوع."
+    },
+    {
+     "en": "The file was approved, as everyone had known it would be.",
+     "ar": "وأُقرّ الملف، كما كان الجميع يعلم أنه سيُقرّ."
+    },
+    {
+     "en": "Samir went home and slept badly, and in the morning he wrote a page of notes to himself.",
+     "ar": "عاد سمير إلى البيت ونام نائماً سيئاً، وفي الصباح كتب صفحة من الملاحظات لنفسه."
+    },
+    {
+     "en": "He did not resign, and he did not become a hero.",
+     "ar": "لم يستقل، ولم يصبح بطلاً."
+    },
+    {
+     "en": "He simply began to print the appendices himself.",
+     "ar": "كل ما فعله أنه بدأ يطبع الملاحق بنفسه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · السنة التالية",
+   "sentences": [
+    {
+     "en": "In October the canal water was tested by an independent laboratory, and the results were published.",
+     "ar": "في أكتوبر اختبر ماء الترعة معمل مستقل، ونُشرت النتائج."
+    },
+    {
+     "en": "The factory was given six months to build a treatment unit.",
+     "ar": "وأُعطي المصنع ستة أشهر لبناء وحدة معالجة."
+    },
+    {
+     "en": "Nobody thanked Samir, and he did not expect them to.",
+     "ar": "ولم يشكر أحد سمير، ولم يكن يتوقع ذلك."
+    },
+    {
+     "en": "But at the next meeting the chairman asked, before the vote, whether there were any appendices.",
+     "ar": "لكن في الاجتماع التالي سأل الرئيس، قبل التصويت، إن كانت هناك ملاحق."
+    },
+    {
+     "en": "It was a small question, asked in a tired voice, and it changed the room.",
+     "ar": "كان سؤالاً صغيراً، قيل بصوت متعب، وغيّر الغرفة."
+    },
+    {
+     "en": "Samir went home that evening and slept well for the first time in months.",
+     "ar": "عاد سمير إلى البيت تلك الليلة ونام جيداً لأول مرة منذ شهور."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "samir": "سمير (اسم)",
+  "committee": "لجنة",
+  "approved": "أقرّت",
+  "file": "ملف",
+  "factory": "مصنع",
+  "canal": "ترعة",
+  "employ": "يوظّف",
+  "appendix": "ملحق",
+  "printed": "طبع",
+  "discharge": "يصرف",
+  "chairman": "رئيس الجلسة",
+  "technical": "فنية",
+  "settled": "حُسمت",
+  "vote": "تصويت",
+  "hands": "أيدٍ",
+  "abstained": "امتنع",
+  "quiet": "ساكتة",
+  "brave": "شجاع",
+  "corridor": "ممر",
+  "members": "أعضاء",
+  "polluted": "ملوّثة",
+  "irrelevant": "لا علاقة له",
+  "resign": "يستقيل",
+  "hero": "بطل",
+  "laboratory": "معمل",
+  "published": "نُشرت",
+  "treatment unit": "وحدة معالجة",
+  "expect": "يتوقع",
+  "tired voice": "صوت متعب",
+  "notes": "ملاحظات"
+ },
+ "key": [
+  {
+   "w": "appendix",
+   "ar": "ملحق"
+  },
+  {
+   "w": "abstained",
+   "ar": "امتنع"
+  },
+  {
+   "w": "irrelevant",
+   "ar": "لا علاقة له"
+  },
+  {
+   "w": "discharge",
+   "ar": "يصرف"
+  },
+  {
+   "w": "settled",
+   "ar": "حُسمت"
+  },
+  {
+   "w": "polluted",
+   "ar": "ملوّثة"
+  },
+  {
+   "w": "resign",
+   "ar": "يستقيل"
+  },
+  {
+   "w": "treatment unit",
+   "ar": "وحدة معالجة"
+  },
+  {
+   "w": "chairman",
+   "ar": "رئيس الجلسة"
+  },
+  {
+   "w": "committee",
+   "ar": "لجنة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "which تعود على الجملة",
+    "b": "he said the points had been settled, which was not the same as saying they were safe. which تشير إلى الكلام كله، وتفتح تعليقاً ساخراً."
+   },
+   {
+    "t": "المبني للمجهول في الرسمي",
+    "b": "the file was approved / the results were published / the factory was given six months. المبني للمجهول يخفي الفاعل، وهذا أسلوب التقارير الرسمية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Nobody had printed the appendix before the meeting."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Samir abstain?",
+    "options": [
+     "The appendix about the canal had not been discussed",
+     "He wanted the chairman's job",
+     "He was against building factories"
+    ],
+    "answer": "The appendix about the canal had not been discussed"
+   },
+   {
+    "type": "choice",
+    "q": "What did Samir do after the meeting?",
+    "options": [
+     "He began to print the appendices himself",
+     "He resigned from the committee",
+     "He wrote to the newspaper"
+    ],
+    "answer": "He began to print the appendices himself"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what changed at the next meeting?",
+    "answer": "The chairman asked about appendices before the vote, so the hidden information could no longer be ignored."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 17
+}];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_C1_NEW);}

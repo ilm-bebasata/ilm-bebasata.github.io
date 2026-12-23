@@ -1,8 +1,8 @@
 {
- "stories": 167,
+ "stories": 169,
  "books": 3,
  "dialogues": 26,
- "total": 196,
+ "total": 198,
  "levels": {
   "A1": {
    "stories": 40,
@@ -29,10 +29,10 @@
    "total": 23
   },
   "C1": {
-   "stories": 17,
+   "stories": 19,
    "books": 0,
    "dialogues": 2,
-   "total": 19
+   "total": 21
   },
   "C2": {
    "stories": 18,
