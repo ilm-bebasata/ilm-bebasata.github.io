@@ -358,29 +358,56 @@
     var freq = {};
     words.forEach(function (w) { var k = w.toLowerCase(); freq[k] = (freq[k] || 0) + 1; });
     var vocab = {};
-    Object.keys(freq).forEach(function (k) { if (freq[k] >= 2 && k.length >= 3) vocab[k] = freq[k]; });
-    try { var g = localGloss(); Object.keys(g).forEach(function (k) { if (k.length >= 3) vocab[k] = Math.max(vocab[k] || 0, 3); }); } catch (e) {}
+    Object.keys(freq).forEach(function (k) { if (freq[k] >= 2 && k.length >= 2) vocab[k] = freq[k]; });
+    try { var g = localGloss(); Object.keys(g).forEach(function (k) { if (k.length >= 2) vocab[k] = Math.max(vocab[k] || 0, 2); }); } catch (e) {}
     var vlist = Object.keys(vocab);
-    function dist1(a, b) {
-      if (Math.abs(a.length - b.length) > 1) return false;
+    function dist(a, b, maxd) {
+      if (Math.abs(a.length - b.length) > maxd) return maxd + 1;
       var i = 0, j = 0, diff = 0;
       while (i < a.length && j < b.length) {
         if (a[i] === b[j]) { i++; j++; continue; }
-        if (++diff > 1) return false;
+        if (++diff > maxd) return diff;
         if (a.length > b.length) i++;
         else if (a.length < b.length) j++;
         else { i++; j++; }
       }
       if (i < a.length || j < b.length) diff++;
-      return diff <= 1;
+      return diff;
     }
+    /* كلمات إنجليزي حقيقية مش بنلمسها أبدًا — التصحيح بيقتصر على الكلام
+       اللي شكله مكسور. «ate» اتصححت «at» في الاختبار، وده تحريف معنى. */
+    var KEEP = {};
+    (STOP.join(" ") + " " +
+      "ate eat eats ate ran run runs went go goes gone saw see sees seen made make makes said say says told tell tells " +
+      "took take takes taken gave give gives given came come comes get gets got put puts read reads wrote write writes " +
+      "sat sit sits stood stand stands found find finds thought think thinks knew know knows felt feel feels left leave " +
+      "kept keep keeps brought bring brings began begin begins held hold holds heard hear hears wrote spent spend spent " +
+      "big small long short high low old new good bad hot cold warm cool fast slow hard soft easy dark light bright " +
+      "one two three four five six seven eight nine ten first second third next last more most less least many much " +
+      "boy girl man men woman women child children mother father sister brother family home house room door window " +
+      "day night morning evening week month year today tomorrow yesterday always never often sometimes soon again " +
+      "water food bread milk tea cup plate table chair floor wall garden field tree flower bird fish dog cat horse " +
+      "school class teacher book page word story tale rabbit garden field forest river sea boat ship road street town " +
+      "city village king queen friend mother father sister brother uncle aunt baby hand head eye eyes face hair arm leg " +
+      "yes no not very too also just only even still yet ever once twice here there where when what which who how why " +
+      "his her its our their my your mine yours theirs ours hers him them us me you he she it we they this that these those").split(/\s+/).forEach(function (w) {
+      if (w) KEEP[w] = 1;
+    });
     var fixes = [], unsure = [];
     var map = {};
     Object.keys(freq).forEach(function (w) {
-      if (freq[w] > 1 || vocab[w] || w.length < 3) return;
-      var cands = vlist.filter(function (v) { return v !== w && vocab[v] >= 3 && dist1(w, v); });
-      if (cands.length === 1) { map[w] = cands[0]; fixes.push([w, cands[0]]); }
-      else if (cands.length > 1) unsure.push(w);
+      if (freq[w] > 1 || vocab[w] || KEEP[w] || w.length < 3) return;
+      /* مسافة ١ الأول. لو مفيش ولا مرشح وكلمة طويلة، جرّب مسافة ٢ —
+         (ic→is · worct→worst · citer→sister · Sehool→School).
+         بنصلح بس لو المرشح واحد؛ أكتر من واحد = بنعلّمها للمستخدم. */
+      var c1 = vlist.filter(function (v) { return v !== w && vocab[v] >= 2 && dist(w, v, 1) === 1; });
+      if (c1.length === 1) { map[w] = c1[0]; fixes.push([w, c1[0]]); return; }
+      if (c1.length > 1) { unsure.push(w); return; }
+      if (w.length >= 5) {
+        var c2 = vlist.filter(function (v) { return v !== w && vocab[v] >= 2 && dist(w, v, 2) === 2; });
+        if (c2.length === 1) { map[w] = c2[0]; fixes.push([w, c2[0]]); return; }
+        if (c2.length > 1) unsure.push(w);
+      }
     });
     var out = t.replace(/[A-Za-z][A-Za-z']*/g, function (w) {
       var k = w.toLowerCase();
