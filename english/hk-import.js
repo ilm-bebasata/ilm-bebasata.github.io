@@ -1276,13 +1276,13 @@
     var old = document.getElementById("hkimpMine");
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var mine = loadImported();
-    /* كتبك المرفوعة تظهر في مستوى الكتاب بس — مش في كل المستويات (وإلا بتتكرر وتتحسب غلط) */
-    var cur = "";
-    try { cur = String(window.libLevel || "A1"); } catch (e) {}
-    if (cur) mine = mine.filter(function (s) { return String(s.level || "A1") === cur; });
+    /* قسم مستقل في أعلى المكتبة — كل كتبك المرفوعة في مكان واحد واضح */
     if (!mine.length) return;
     var box = el("div", null, "hkimpMine");
-    box.innerHTML = '<h3 class="hkbs-h">قصصك المرفوعة <span class="stat">(' + mine.length + ")</span></h3>";
+    box.innerHTML = '<h3 class="hkbs-h" style="display:flex;align-items:center;gap:8px;margin:14px 0 4px">' +
+      '<span aria-hidden="true" style="font-size:20px">📚</span>' +
+      '<span>قصصك المرفوعة <span class="stat">(' + mine.length + ")</span></span></h3>" +
+      '<p class="stat" style="margin:0 0 10px">الكتب اللي رفعتها — دروس من عندك</p>';
     var grid = el("div", "hkimp-grid");
     mine.forEach(function (s) {
       var c = el("button", "card story hkimp-card");

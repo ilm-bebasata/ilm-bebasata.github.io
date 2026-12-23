@@ -39,6 +39,20 @@
     el.classList.add('hk-hc-hide');
   }
 
+  /* عدّاد العملات/XP في الهيدر — ملوش مصرف، بيتشال (قرار محمد) */
+  function killXp() {
+    var head = document.querySelector('#s-path .ptop') || document.querySelector('.ptop');
+    if (!head) { return; }
+    var kids = head.querySelectorAll('button,span,div');
+    for (var i = 0; i < kids.length; i++) {
+      var e = kids[i];
+      if (e.children.length > 1) { continue; }
+      var t = (e.textContent || '').replace(/[\s\u00a0]/g, '');
+      if (/^[0-9]{1,6}$/.test(t)) { hide(e); }
+      else if (/^[★☆✦✧⭐]+[0-9]{1,6}$/.test(t)) { hide(e); }
+    }
+  }
+
   /* «دليل» جوّه سطر الوحدة — يتشال من غير ما نلمس باقي السطر */
   function killGuide() {
     var b = document.querySelector('#s-path .unitbanner');
@@ -56,6 +70,7 @@
       for (var j = 0; j < els.length; j++) { hide(els[j]); }
     }
     killGuide();
+    killXp();
   }
 
   function boot() {
