@@ -93,36 +93,18 @@
         if (meta && meta.parentNode) meta.parentNode.insertBefore(line, meta.nextSibling);
         else card.appendChild(line);
       }
-      /* رقم القصص اللي فوق بيتحسب وقت الرسم وممكن يبقى قديم (الكارت بيترسم قبل ما كل
-         القصص توصل) — نطابقه مع القائمة الحقيقية، ولو مختلف نعيد الرسم مرة واحدة */
-      var p = card.querySelector("p");
-      if (p && p.textContent.indexOf(String(s.total)) < 0 && depth < 2) {
-        var now = new Date().getTime();
-        if (now - rerenderAt > 8000 && typeof window.renderLevels === "function") {
-          rerenderAt = now;
-          depth++;
-          try { window.renderLevels(); } catch (e) {}
-          decorate();
-          depth--;
-          return;
+      /* رقم القصص اللي فوق بيتحسب وقت الرسم، وأكتر من ريندرر بيكتبه (واحد منهم
+         بيكتبه نص من غير span). بنصلّحه في مكانه بالرقم الحقيقي: قصص المستوى + كتبه. */
+      var pEl = card.querySelector("p");
+      if (pEl) {
+        var want = s.total + " " + (s.total === 1 ? "قصة" : (s.total === 2 ? "قصتين" : "قصة"));
+        var mm = /(\d+)\s*(قصة|قصتين)/.exec(String(pEl.textContent || ""));
+        if (mm && Number(mm[1]) !== s.total) {
+          pEl.textContent = String(pEl.textContent).replace(/(\d+)(\s*)(قصة|قصتين)/, want.replace(/(\d+)(\s*)(قصة|قصتين)/, "$1$2$3"));
         }
       }
       var nEl = card.querySelector(".lvl-n");
-      if (nEl) nEl.textContent = "· " + s.total + " قصة";
-      else {
-        /* كارت اتبنى من ريندرر تاني (من غير span) — نصلّح رقمه من نفس المصدر */
-        var pEl = card.querySelector("p");
-        if (pEl) {
-          var parts = (pEl.textContent || "").split(" · ");
-          if (parts.length >= 2) {
-            var cnt = s.total + " " + (s.total === 1 ? "قصة" : (s.total === 2 ? "قصتين" : "قصة"));
-            if (parts[parts.length - 1].replace(/\s+/g, " ").trim() !== cnt) {
-              parts[parts.length - 1] = cnt;
-              pEl.textContent = parts.join(" · ");
-            }
-          }
-        }
-      }
+      if (nEl) { nEl.textContent = "· " + s.total + " قصة"; }
       line.textContent = "خلصت " + s.read + " من " + s.stories + " قصة · " + s.known + " من " + s.words + " كلمة";
       if (s.storyDone && s.wordDone && !card.querySelector(".hk-goal-done")) {
         var d = document.createElement("div");
