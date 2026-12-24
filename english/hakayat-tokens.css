@@ -640,7 +640,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .accents button{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm)!important;min-height:44px}
 #hkpSubTitle{font-size:var(--ds-fs-xs)!important;color:var(--ds-ink-2)!important}
 #gcFabLv{font-size:var(--ds-fs-xs)!important}
-#shWord{font-size:var(--ds-fs-2xl)!important}
+#shWord{font-size:clamp(16px,4.6vw,var(--ds-fs-2xl))!important;overflow-wrap:anywhere!important;word-break:break-word!important;hyphens:auto;max-width:100%;line-height:1.25}
 #shMean{font-size:var(--ds-fs-lg)!important}
 #shAdd{font-size:16px!important;min-height:44px;border-radius:var(--ds-r-sm)!important}
 #hkpX{font-size:var(--ds-fs-lg)!important;min-width:44px;min-height:44px;border-radius:var(--ds-r-sm)!important;background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important}
