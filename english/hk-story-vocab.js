@@ -229,6 +229,26 @@
      قصة B1 مبتقدرش تعرض كلمة ترتيبها 2500 (B1) لأن الأرضية 3000. القاعدة الحقيقية
      «ممنوع كلمة أسهل من مستوى القصة» محفوظة في impliedLevel، فالأرضية بتسقط لأشهر 2000 بس. */
   var FLOOR = { A1: 2000, A2: 2000, B1: 2000, B2: 2000, C1: 2000, C2: 2000 };
+  /* قرار محمد (24/12): القصص اللي مفرداتها أقل من 8 مسموح فيها بكلمة مستوى واحد
+     أقل من مستوى القصة، بشرط إنها مش من أشهر 2000 كلمة إنجليزي (يعني مش كلمة
+     بديهية زي go/make/good). باقي القصص زي ما هي: ممنوع أي كلمة أقل من مستواها. */
+  var ONE_STEP = {
+    "wallet": 1, "b2-silkstockings": 1, "b2-last-bus": 1, "b2-broken-window": 1,
+    "b2-returned-letter": 1, "b2-quiet-student": 1, "c1-clockmaker": 1, "c1-committee": 1,
+    "c1-translator": 1, "c1-the-salt": 1, "c1-the-night-ferry": 1, "c2-the-interpreter": 1,
+    "c2-the-surveyor": 1, "c2-the-second-language": 1, "c2-the-harbour-master": 1,
+    "voa-after-twenty-years": 1, "hk-hard-exam": 1, "hk-strange-gift": 1, "diary7": 1, "diary10": 1
+  };
+  function levelOk(w, stLv, st) {
+    var il = impliedLevel(w);
+    if (il >= stLv) return true;
+    if (!st || !ONE_STEP[st.id]) return false;
+    if (il !== stLv - 1) return false;
+    var r = rankOf(w);
+    if (r && r <= 2000) return false;      /* كلمة شائعة = لسه ممنوعة */
+    return true;
+  }
+
   function pick(st) {
     var text = textOf(st);
     if (!text) return null;
@@ -256,7 +276,7 @@
       if (!lowerSeen[w]) return;                 /* أسماء العلم */
       if (mine[w]) return;                       /* المستخدم عارفها */
       var stLv = LV[st.level] || LV[uLv];
-      if (impliedLevel(w) < stLv) return;        /* أسهل من مستوى القصة = تتشال */
+      if (!levelOk(w, stLv, st)) return;         /* أسهل من مستوى القصة = تتشال */
       var rank = rankOf(w);
       if (rank && rank <= floor) return;          /* فلتر مساعد: من أشهر كلمات الإنجليزي */
       if (lemmaBasic(w)) return;                   /* lemma في أهم ٢٠٠٠ = أساسية */
@@ -288,7 +308,7 @@
       if (rk0 && rk0 <= floor) return;
       var il = impliedLevel(w);
       if (il === (LV[st.level] || LV[uLv])) { midCands.push({ w: w, ar: ar2, s: 0 }); }
-      if (il < (LV[st.level] || LV[uLv])) return;             /* أسهل من مستوى القصة = ممنوع */
+      if (!levelOk(w, LV[st.level] || LV[uLv], st)) return;   /* أسهل من مستوى القصة = ممنوع */
       var rk = rankOf(w);
       rareCands.push({ w: w, ar: ar2, s: rk ? rk : 5000 });   /* برّه NGSL = أندر */
     });
@@ -306,7 +326,7 @@
     oldKeys.forEach(function (w) {
       if (mine[w]) return;                         /* عارفها = نشيلها */
       var stLv2 = LV[st.level] || LV[uLv];
-      if (impliedLevel(w) < stLv2) return;         /* أسهل من مستوى القصة = تتشال */
+      if (!levelOk(w, stLv2, st)) return;          /* أسهل من مستوى القصة = تتشال */
       var r = rankOf(w);
       if (r && r <= floor) return;                  /* التردد المساعد */
       if (lemmaBasic(w)) return;                    /* lemma في أهم ٢٠٠٠ = أساسية */
@@ -362,7 +382,7 @@
     try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 3, short: shortList.length, shortList: shortList.slice(0, 40), short8: short8.length, short8List: short8.slice(0, 60) }; } catch (e) {}
     if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
-  try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
+  try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; window.__hkRank = rankOf; window.__hkImplied = impliedLevel; } catch (e) {}
   /* أداة قياس: بتقول لكل قصة ليه عدد كلماتها قليل — الكلمات اللي بتعدّي فلتر
      المستوى والتردد بس ناقصها معنى عربي (دول اللي بنقدر نزوّدهم بمعنى مؤكد). */
   window.__hkDiag = function (id) {
