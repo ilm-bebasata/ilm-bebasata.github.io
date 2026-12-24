@@ -518,15 +518,16 @@
       if (el.scrollWidth <= el.clientWidth + 1) { return; }
     }
   }
-  function run() {
+  function run(root) {
     try {
-      var els = document.querySelectorAll("#introBody .vrow .en, #introBody .hkkl .en, #introBody .en");
+      var r = root || document;
+      var els = r.querySelectorAll(".vrow .en, .hkWords .en, .hkkl .en");
       for (var i = 0; i < els.length; i++) { fit(els[i]); }
     } catch (e) {}
   }
   var t = null;
   function soon() { clearTimeout(t); t = setTimeout(run, 90); }
-  window.hkFitWords = run;
+  window.hkFitWords = run;   /* يقبل عنصر جذر اختياري */
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", soon); } else { soon(); }
   document.addEventListener("DOMContentLoaded", function () {
     try {
