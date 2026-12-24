@@ -9925,6 +9925,473 @@ var STORIES_C2_NEW = [
   ]
  },
  "words": 30
+},
+{
+ "id": "c2-the-second-winter",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "garden",
+ "title": "The Second Winter",
+ "titleAr": "الشتا التاني",
+ "chapters": [
+  {
+   "t": "الفصل الأول · بستان في غير مكانه",
+   "sentences": [
+    {
+     "en": "The house had stood empty for two winters before Idris came back to it, and the orchard behind it had not stood empty at all.",
+     "ar": "البيت فضل فاضي شتوتين قبل ما إدريس يرجع له، والبستان اللي وراه ما فضلش فاضي خالص."
+    },
+    {
+     "en": "Sixty young trees had been planted in neat rows where his father's old figs had been, and each one was wrapped against the wind.",
+     "ar": "ستين شجرة صغيرة اتزرعت في صفوف مرتبة مكان تين أبوه القديم، وكل واحدة ملفوفة من الريح."
+    },
+    {
+     "en": "The neighbour who had done the planting greeted him at the gate with the ease of a man who expected to be thanked.",
+     "ar": "الجار اللي زرع استقبله عند البوابة براحة راجل مستني شكر."
+    },
+    {
+     "en": "Idris thanked him, and asked, in the same breath, on whose land the trees were standing.",
+     "ar": "إدريس شكره، وسأل في نفس النفس: الشجر واقف على أرض مين؟"
+    },
+    {
+     "en": "The answer took a moment longer than the question deserved, and in that moment Idris understood most of it.",
+     "ar": "الجواب خد لحظة أطول من اللي السؤال يستاهلها، وفي اللحظة دي إدريس فهم معظم الحكاية."
+    },
+    {
+     "en": "His father had sold the water rights in his last year, and land without water is a piece of paper.",
+     "ar": "أبوه كان باع حقوق المية في سنته الأخيرة، والأرض من غير مية ورقة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · صك في علبة صفيح",
+   "sentences": [
+    {
+     "en": "The deed was in the tin box in the upper room, folded into thirds, with the notary's seal still legible.",
+     "ar": "الصك كان في علبة الصفيح في الأوضة اللي فوق، مطوي على تلاتة، وختم الموثق لسه مقروء."
+    },
+    {
+     "en": "It granted the buyer the right to draw from the canal for twenty years, in exchange for a sum spent within a month.",
+     "ar": "كان بيمنح المشتري حق السحب من الترعة عشرين سنة، مقابل مبلغ اتصرف في شهر."
+    },
+    {
+     "en": "Spent on what, nobody in the family could say with confidence; his father had been ill and private.",
+     "ar": "اتصرف على إيه، محدش في العيلة يقدر يقول بثقة؛ أبوه كان مريض وبيخبي."
+    },
+    {
+     "en": "The buyer was the neighbour's brother, and the orchard had been planted with the water that the deed allowed.",
+     "ar": "المشتري كان أخو الجار، والبستان اتزرع بالمية اللي الصك سمح بيها."
+    },
+    {
+     "en": "Idris read the deed three times, and each reading left him with the same question: why plant trees on land you do not own?",
+     "ar": "إدريس قرا الصك تلات مرات، وكل قراية سيبتله نفس السؤال: ليه تزرع شجر في أرض مش بتاعتك؟"
+    },
+    {
+     "en": "He walked the boundary with a copy of the old survey in his hand and found that the rows stopped four metres short of it.",
+     "ar": "مشي على الحدود ومعاه نسخة من المسح القديم ولقى الصفوف بتوقف قبلها بأربع متر."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · شجر كضمانة",
+   "sentences": [
+    {
+     "en": "The trees were not an invasion; they were a hedge against the day the family would sell.",
+     "ar": "الشجر ما كانش تعدي؛ كان تأمين ضد اليوم اللي العيلة هتبيع فيه."
+    },
+    {
+     "en": "A planted orchard raises the value of the land beside it and lowers the will of the family that owns it.",
+     "ar": "البستان المزروع بيرفع سعر الأرض اللي جنبه وبيقلل عزيمة العيلة اللي بتملكها."
+    },
+    {
+     "en": "Idris wrote to his uncle, who had left for the city forty years before and had never come back.",
+     "ar": "إدريس كتب لعمه، اللي كان ساب للمدينة أربعين سنة قبل كده وما رجعش أبداً."
+    },
+    {
+     "en": "The reply arrived in four days and contained one sentence: sell now, before the trees bear fruit.",
+     "ar": "الرد وصل في أربع أيام وكان فيه جملة واحدة: بيع دلوقتي، قبل ما الشجر يثمر."
+    },
+    {
+     "en": "Idris did not sell. He took the deed to a lawyer in the market town, who read it twice and asked for the survey.",
+     "ar": "إدريس ما باعش. خد الصك لمحامي في المدينة، قراه مرتين وطلب المسح."
+    },
+    {
+     "en": "The lawyer found that the deed granted water for twenty years but said nothing about the trees, the fruit, or the ground they stood in.",
+     "ar": "المحامي لقى إن الصك بيمنح مية عشرين سنة بس ما قالش حاجة عن الشجر ولا الثمر ولا الأرض اللي واقفين عليها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · اتفاق هادي",
+   "sentences": [
+    {
+     "en": "The case took a year and was settled without a court, because the neighbour's brother preferred a quiet agreement.",
+     "ar": "القضية خدت سنة واتحلت من غير محكمة، لأن أخو الجار فضّل اتفاق هادي."
+    },
+    {
+     "en": "The trees stayed, on condition that a fifth of the fruit came to the house each season.",
+     "ar": "الشجر فضل، بشرط إن خُمس الثمر ييجي البيت كل موسم."
+    },
+    {
+     "en": "Idris learned to prune them himself, from a book and from the neighbour, who turned out to be better company than his brother.",
+     "ar": "إدريس اتعلم يقلمهم بنفسه، من كتاب ومن الجار، اللي طلع أنس من أخوه."
+    },
+    {
+     "en": "In the second winter he lit the stove in the upper room and slept in the house for the first time since the funeral.",
+     "ar": "في الشتا التاني ولّع الدفاية في الأوضة اللي فوق ونام في البيت لأول مرة من ساعة الجنازة."
+    },
+    {
+     "en": "The deed went back into the tin box, and the box went into the wall, where his father had kept it.",
+     "ar": "الصك رجع لعلبة الصفيح، والعلبة رجعت في الحيطة، مكان ما أبوه كان بيحفظها."
+    },
+    {
+     "en": "He has not decided what to do with the land, and he has stopped being in a hurry to decide.",
+     "ar": "لسه ما قررش يعمل إيه في الأرض، وبطّل يستعجل القرار."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "orchard": "بستان",
+  "deed": "صك ملكية",
+  "notary": "موثق",
+  "seal": "ختم",
+  "draw from the canal": "يسحب من الترعة",
+  "water rights": "حقوق المياه",
+  "survey": "مسح للأراضي",
+  "boundary": "حدود",
+  "hedge against": "تأمين ضد",
+  "will": "عزيمة/إرادة",
+  "bear fruit": "يثمر",
+  "prune": "يقلم",
+  "fifth": "الخُمس",
+  "funeral": "جنازة",
+  "tin box": "علبة صفيح",
+  "notary's seal": "ختم الموثق"
+ },
+ "key": [
+  {
+   "w": "orchard",
+   "ar": "بستان"
+  },
+  {
+   "w": "deed",
+   "ar": "صك ملكية"
+  },
+  {
+   "w": "notary",
+   "ar": "موثق"
+  },
+  {
+   "w": "water rights",
+   "ar": "حقوق المياه"
+  },
+  {
+   "w": "boundary",
+   "ar": "حدود"
+  },
+  {
+   "w": "prune",
+   "ar": "يقلم"
+  },
+  {
+   "w": "bear fruit",
+   "ar": "يثمر"
+  },
+  {
+   "w": "hedge against",
+   "ar": "تأمين ضد"
+  },
+  {
+   "w": "seal",
+   "ar": "ختم"
+  },
+  {
+   "w": "survey",
+   "ar": "مسح"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "الاسم المجرّد بدل الجملة",
+    "b": "A planted orchard raises the value ... and lowers the will ... الأسلوب الاسمي (nominalisation) بيدي كثافة في C2: فعل + مفعول مجرّد بدل جملة طويلة."
+   },
+   {
+    "t": "the ease of a man who expected to be thanked",
+    "b": "جملة وصفية بعد اسم مجرّد + مصدر مبني للمجهول (to be thanked) بترسم الشخصية في كلمتين."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The trees were a hedge against the day the family would sell."
+   },
+   {
+    "type": "choice",
+    "q": "Why had the neighbour planted the orchard?",
+    "options": [
+     "To raise the value of the land and weaken the family's will to keep it",
+     "To help Idris's father",
+     "To sell the fruit"
+    ],
+    "answer": "To raise the value of the land and weaken the family's will to keep it"
+   },
+   {
+    "type": "choice",
+    "q": "What did the deed actually grant?",
+    "options": [
+     "Water for twenty years, and nothing about the trees",
+     "The orchard itself",
+     "The right to sell the land"
+    ],
+    "answer": "Water for twenty years, and nothing about the trees"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Idris keep the trees in the end?",
+    "answer": "Because a quiet agreement that gave him a fifth of the fruit cost less than a court case, and the orchard was no longer a threat once it was shared."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 1
+},
+{
+ "id": "c2-the-interpreter",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "office",
+ "title": "The Interpreter",
+ "titleAr": "المترجم الفوري",
+ "chapters": [
+  {
+   "t": "الفصل الأول · جملة شرطية",
+   "sentences": [
+    {
+     "en": "Tarek had interpreted at conferences for eleven years, and he had learned to hear two things at once.",
+     "ar": "طارق اشتغل مترجم فوري في مؤتمرات حداشر سنة، واتعلم يسمع حاجتين في نفس الوقت."
+    },
+    {
+     "en": "The speaker's words arrived in one ear, and the version the audience would accept arrived in the other.",
+     "ar": "كلام المتكلم كان بيوصل في ودن، والنسخة اللي الجمهور هيتقبلها في الودن التانية."
+    },
+    {
+     "en": "In September he was hired for a three-day meeting between a ministry and a foreign lender.",
+     "ar": "في سبتمبر اتعزم لاجتماع تلات أيام بين وزارة وممول أجنبي."
+    },
+    {
+     "en": "The ministry's delegate spoke quickly and in general terms; the lender's delegate spoke slowly and wrote everything down.",
+     "ar": "مندوب الوزارة اتكلم بسرعة وبكلام عام؛ ومندوب الممول اتكلم ببطء وكتب كل حاجة."
+    },
+    {
+     "en": "On the second afternoon the delegate said that the subsidy would be reduced by a third, and then added a sentence that changed the meaning.",
+     "ar": "بعد الضهر بتاع اليوم التاني المندوب قال إن الدعم هيتخفض بالتلت، وبعدين زاد جملة غيّرت المعنى."
+    },
+    {
+     "en": "The sentence was conditional: the reduction would apply only if the audit were published first.",
+     "ar": "الجملة كانت شرطية: التخفيض هيتطبق بس لو المراجعة تتنشر الأول."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · النص الرسمي",
+   "sentences": [
+    {
+     "en": "The official text, prepared in advance, said the reduction would apply in January.",
+     "ar": "النص الرسمي، اللي اتجهز قبلها، قال إن التخفيض هيتطبق في يناير."
+    },
+    {
+     "en": "The head of the ministry's delegation looked at Tarek and waited, and the room waited with him.",
+     "ar": "رئيس وفد الوزارة بصّ لطارق واستنى، والأوضة استنت معاه."
+    },
+    {
+     "en": "Tarek translated the first sentence exactly, and then the condition, in the same tone and at the same speed.",
+     "ar": "طارق ترجم الجملة الأولى بالحرف، وبعدين الشرط، بنفس النبرة وبنفس السرعة."
+    },
+    {
+     "en": "The lender's delegate stopped writing, looked up, and asked for the condition to be repeated.",
+     "ar": "مندوب الممول بطّل يكتب، رفع راسه، وطلب إن الشرط يتكرر."
+    },
+    {
+     "en": "It was repeated, twice, and written into the minutes by the lender's own secretary.",
+     "ar": "اتكرر مرتين، واتكتب في المحضر بسكرتير الممول نفسه."
+    },
+    {
+     "en": "In the corridor afterwards, the head of delegation told Tarek that the official text had been the agreed version.",
+     "ar": "في الطرقة بعد كده، رئيس الوفد قال لطارق إن النص الرسمي كان هو النسخة المتفق عليها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تمن يومين",
+   "sentences": [
+    {
+     "en": "Tarek said that he had heard the condition and had translated what he heard.",
+     "ar": "طارق قال إنه سمع الشرط وترجم اللي سمعه."
+    },
+    {
+     "en": "The head of delegation said that interpreters are not paid to correct their clients, and Tarek said that he had not corrected anything.",
+     "ar": "رئيس الوفد قال إن المترجمين مش بيتدفع لهم يصححوا لزباينهم، وطارق قال إنه ما صححش أي حاجة."
+    },
+    {
+     "en": "That evening he was asked, politely, not to return for the third day.",
+     "ar": "بالليل اتطلب منه، بأدب، إنه ميجيش اليوم التالت."
+    },
+    {
+     "en": "He was paid for two days and not for the third, and he signed the receipt without argument.",
+     "ar": "اتدفعله يومين مش تلاتة، ووقّع الإيصال من غير جدال."
+    },
+    {
+     "en": "Three weeks later the lender's office wrote to him and asked for the name of the person who had spoken the condition.",
+     "ar": "بعد تلات أسابيع مكتب الممول كتبله وسأل عن اسم اللي قال الشرط."
+    },
+    {
+     "en": "He gave the name, and the date, and the hour, and nothing else.",
+     "ar": "ادّى الاسم والتاريخ والساعة، ومفيش أي حاجة تانية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · إحدى عشرة جملة",
+   "sentences": [
+    {
+     "en": "The audit was published in December, before any reduction, and the reduction was postponed to the following year.",
+     "ar": "المراجعة اتنشرت في ديسمبر، قبل أي تخفيض، والتخفيض اتأجل للسنة اللي بعدها."
+    },
+    {
+     "en": "The ministry denied that the change had anything to do with the condition, and the lender's minutes said otherwise.",
+     "ar": "الوزارة نفت إن التغيير له علاقة بالشرط، ومحضر الممول قال العكس."
+    },
+    {
+     "en": "Tarek was not invited back to that ministry, and he was invited to two others within six months.",
+     "ar": "طارق ما اتعزمش تاني للوزارة دي، واتعزم لاتنين تانيين في ست شهور."
+    },
+    {
+     "en": "A colleague asked him whether the two lost days had been worth it, and he said that they had not been lost.",
+     "ar": "زميل سأله إذا كان اليومين اللي ضاعوا يسووا، وقاله إنهم ما ضاعوش."
+    },
+    {
+     "en": "He keeps a notebook of the sentences that changed a meeting, and there are eleven of them now.",
+     "ar": "بيحتفظ بنوتة للجمل اللي غيّرت اجتماع، وفيها حداشر جملة دلوقتي."
+    },
+    {
+     "en": "The eleventh is the conditional sentence from September, written in his own hand, with the date beside it.",
+     "ar": "الحادية عشر هي الجملة الشرطية بتاعة سبتمبر، مكتوبة بخطه، والتاريخ جنبها."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "interpreted": "ترجم فورياً",
+  "lender": "جهة ممولة",
+  "delegate": "مندوب",
+  "subsidy": "دعم",
+  "conditional": "شرطي",
+  "audit": "مراجعة مالية",
+  "minutes": "محضر اجتماع",
+  "head of delegation": "رئيس الوفد",
+  "secretary": "سكرتير",
+  "receipt": "إيصال",
+  "denied": "نفى",
+  "postponed": "أُجّل",
+  "correct their clients": "يصححوا لزباينهم",
+  "in his own hand": "بخطه",
+  "changed a meeting": "غيّرت اجتماع"
+ },
+ "key": [
+  {
+   "w": "lender",
+   "ar": "جهة ممولة"
+  },
+  {
+   "w": "subsidy",
+   "ar": "دعم"
+  },
+  {
+   "w": "conditional",
+   "ar": "شرطي"
+  },
+  {
+   "w": "audit",
+   "ar": "مراجعة مالية"
+  },
+  {
+   "w": "minutes",
+   "ar": "محضر اجتماع"
+  },
+  {
+   "w": "delegate",
+   "ar": "مندوب"
+  },
+  {
+   "w": "head of delegation",
+   "ar": "رئيس الوفد"
+  },
+  {
+   "w": "postponed",
+   "ar": "أُجّل"
+  },
+  {
+   "w": "denied",
+   "ar": "نفى"
+  },
+  {
+   "w": "receipt",
+   "ar": "إيصال"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the reduction would apply only if the audit were published",
+    "b": "شرط من النوع التاني داخل كلام غير مباشر: would + were (subjunctive) للمستقبل غير المؤكد."
+   },
+   {
+    "t": "asked for the condition to be repeated",
+    "b": "ask for + مفعول + to be + التصريف التالت = طلب إن حاجة تتعمل، من غير ما تحدد مين يعملها."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The reduction would apply only if the audit were published first."
+   },
+   {
+    "type": "choice",
+    "q": "Why was Tarek not asked back for the third day?",
+    "options": [
+     "He translated the condition that was not in the official text",
+     "He arrived late",
+     "He refused to sign"
+    ],
+    "answer": "He translated the condition that was not in the official text"
+   },
+   {
+    "type": "choice",
+    "q": "What happened to the reduction?",
+    "options": [
+     "It was postponed after the audit was published",
+     "It was applied in January",
+     "It was cancelled by the lender"
+    ],
+    "answer": "It was postponed after the audit was published"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why does Tarek say the two days were not lost?",
+    "answer": "Because the condition reached the minutes and changed the decision, which was the whole point of translating it."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 2
 }
 ];
 
