@@ -561,7 +561,10 @@ var STORIES_B2 = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"open window": "الشباك المفتوح",
+  "front room": "غرفة الاستقبال",
+  "in the autumn": "في الخريف",
+  
    "framton": "فرامتون (اسم)",
    "nuttel": "نوتل (اسم)",
    "came": "جت",
@@ -746,6 +749,9 @@ var STORIES_B2 = [
    "while": "بينما"
   },
   "key": [
+  {"w": "open window", "ar": "الشباك المفتوح"},
+  {"w": "front room", "ar": "غرفة الاستقبال"},
+  {"w": "in the autumn", "ar": "في الخريف"},
    {
     "w": "nerves",
     "ar": "أعصاب"
@@ -2474,7 +2480,11 @@ var STORIES_B2 = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"inevitably": "حتماً",
+  "solitude": "عزلة",
+  "reluctantly": "على مضض",
+  "tirelessly": "بلا كلل",
+  
    "mamzelle": "مدموزيل",
    "aurelie": "أوريلي (اسم)",
    "was": "كان",
@@ -2676,6 +2686,10 @@ var STORIES_B2 = [
    "because": "عشان"
   },
   "key": [
+  {"w": "inevitably", "ar": "حتماً"},
+  {"w": "solitude", "ar": "عزلة"},
+  {"w": "reluctantly", "ar": "على مضض"},
+  {"w": "tirelessly", "ar": "بلا كلل"},
    {
     "w": "wagon",
     "ar": "عربية / كارو"
@@ -5430,7 +5444,9 @@ var STORIES_B2 = [
    ]
   }
  ],
- "gloss": {
+ "gloss": {"empty chair": "كرسي فاضي",
+  "the usual table": "الطربيزة المعتادة",
+  
   "fouad": "فؤاد (اسم)",
   "hesitated": "تردّد",
   "discreetly": "بتحفّظ",
@@ -5471,6 +5487,8 @@ var STORIES_B2 = [
   "sentence": "جملة"
  },
  "key": [
+  {"w": "empty chair", "ar": "كرسي فاضي"},
+  {"w": "the usual table", "ar": "الطربيزة المعتادة"},
   {
    "w": "untouched",
    "ar": "دون أن يمسّه"

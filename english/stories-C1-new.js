@@ -11444,7 +11444,10 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"shelves": "أرفف",
+  "administratively": "إدارياً",
+  "preferred": "فضّل",
+  
    "fathy": "فتحي (اسم)",
    "archive": "أرشيف",
    "basement": "قبو",
@@ -11479,6 +11482,9 @@ var STORIES_C1_NEW = [
    "introduction": "مقدمة"
   },
   "key": [
+  {"w": "shelves", "ar": "أرفف"},
+  {"w": "administratively", "ar": "إدارياً"},
+  {"w": "preferred", "ar": "فضّل"},
    {
     "w": "archive",
     "ar": "أرشيف"
@@ -12426,7 +12432,9 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"sandbank": "ضفة رملية",
+  "ferryman": "صاحب المعدية",
+  
    "rowed": "جدّف",
    "stretch": "جزء من النهر",
    "current": "تيار",
@@ -12450,6 +12458,8 @@ var STORIES_C1_NEW = [
    "pencil": "قلم رصاص"
   },
   "key": [
+  {"w": "sandbank", "ar": "ضفة رملية"},
+  {"w": "ferryman", "ar": "صاحب المعدية"},
    {
     "w": "ferry",
     "ar": "معدية"
@@ -12665,7 +12675,9 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"final year": "السنة الأخيرة",
+  "middle section": "الجزء الأوسط",
+  
    "secondary school": "مدرسة ثانوي",
    "open problem": "مسألة مفتوحة (من غير حل)",
    "definitions": "تعريفات",
@@ -12694,6 +12706,11 @@ var STORIES_C1_NEW = [
    "mention": "يذكر"
   },
   "key": [
+  {"w": "secondary school", "ar": "مدرسة ثانوية"},
+  {"w": "cover letter", "ar": "خطاب تعريفي"},
+  {"w": "in one sitting", "ar": "في جلسة واحدة"},
+  {"w": "final year", "ar": "السنة الأخيرة"},
+  {"w": "middle section", "ar": "الجزء الأوسط"},
    {
     "w": "proof",
     "ar": "برهان"
@@ -13847,7 +13864,8 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"the quay": "الرصيف",
+  
    "bridge": "كوبري",
    "railway": "سكة حديد",
    "barge": "صندل / مركب نقل",
@@ -13867,6 +13885,7 @@ var STORIES_C1_NEW = [
    "wagon": "عربة قطار"
   },
   "key": [
+  {"w": "the quay", "ar": "الرصيف"},
    {
     "w": "barge",
     "ar": "صندل"
@@ -14774,7 +14793,10 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"accusation": "اتهام",
+  "clerk": "موظف",
+  "hive": "خلية نحل",
+  
    "hives": "خلايا نحل",
    "bees": "نحل",
    "frames": "براويز الخلية",
@@ -14790,6 +14812,9 @@ var STORIES_C1_NEW = [
    "schedule": "جدول مواعيد"
   },
   "key": [
+  {"w": "accusation", "ar": "اتهام"},
+  {"w": "clerk", "ar": "موظف"},
+  {"w": "hive", "ar": "خلية نحل"},
    {
     "w": "hives",
     "ar": "خلايا نحل"

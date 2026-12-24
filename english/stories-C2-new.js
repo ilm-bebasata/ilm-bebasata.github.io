@@ -10760,7 +10760,12 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"no decision recorded": "مفيش قرار مسجل",
+  "eastern site": "الموقع الشرقي",
+  "no minute": "مفيش محضر",
+  "on what authority": "بأي سند",
+  "the committee agreed": "اللجنة وافقت",
+  
    "minutes": "محضر اجتماع",
    "chairman": "رئيس اللجنة",
    "in passing": "في الكلام",
@@ -10782,6 +10787,11 @@ var STORIES_C2_NEW = [
    "agreement": "اتفاق"
   },
   "key": [
+  {"w": "no decision recorded", "ar": "مفيش قرار مسجل"},
+  {"w": "eastern site", "ar": "الموقع الشرقي"},
+  {"w": "no minute", "ar": "مفيش محضر"},
+  {"w": "on what authority", "ar": "بأي سند"},
+  {"w": "the committee agreed", "ar": "اللجنة وافقت"},
    {
     "w": "minutes",
     "ar": "محضر اجتماع"
@@ -11228,7 +11238,10 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"eleventh": "الحادي عشر",
+  "robbed": "اتسرق منه",
+  "stopping": "توقف",
+  
    "custody": "حبس على ذمة التحقيق",
    "statement": "إفادة",
    "officers": "ضباط",
@@ -11242,6 +11255,9 @@ var STORIES_C2_NEW = [
    "custody hearing": "جلسة حبس"
   },
   "key": [
+  {"w": "eleventh", "ar": "الحادي عشر"},
+  {"w": "robbed", "ar": "اتسرق منه"},
+  {"w": "stopping", "ar": "توقف"},
    {
     "w": "custody",
     "ar": "حبس"
@@ -11689,7 +11705,11 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"arithmetic": "حساب",
+  "correspondence": "مراسلات",
+  "appendix": "ملحق",
+  "audited": "مُراجع",
+  
    "variation order": "أمر تعديل",
    "footprint": "مساحة البناء",
    "courtyard": "فناء",
@@ -11703,6 +11723,10 @@ var STORIES_C2_NEW = [
    "poured": "صبّ (خرسانة)"
   },
   "key": [
+  {"w": "arithmetic", "ar": "حساب"},
+  {"w": "correspondence", "ar": "مراسلات"},
+  {"w": "appendix", "ar": "ملحق"},
+  {"w": "audited", "ar": "مُراجع"},
    {
     "w": "variation order",
     "ar": "أمر تعديل"
@@ -12376,7 +12400,10 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"storeroom": "مخزن",
+  "auditor": "مراجع حسابات",
+  "audit": "مراجعة مالية",
+  
    "branch": "فرع بنك",
    "till": "درج النقدية",
    "float": "مبلغ مؤقت",
@@ -12390,6 +12417,9 @@ var STORIES_C2_NEW = [
    "interest": "فايدة"
   },
   "key": [
+  {"w": "storeroom", "ar": "مخزن"},
+  {"w": "auditor", "ar": "مراجع حسابات"},
+  {"w": "audit", "ar": "مراجعة مالية"},
    {
     "w": "branch",
     "ar": "فرع"
@@ -12605,7 +12635,10 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"court clerk": "كاتب المحكمة",
+  "witness box": "قفص الشهود",
+  "under oath": "تحت القسم",
+  
    "witness": "شاهد",
    "statement": "إفادة",
    "prosecution": "النيابة",
@@ -12618,6 +12651,9 @@ var STORIES_C2_NEW = [
    "trainees": "متدربين"
   },
   "key": [
+  {"w": "court clerk", "ar": "كاتب المحكمة"},
+  {"w": "witness box", "ar": "قفص الشهود"},
+  {"w": "under oath", "ar": "تحت القسم"},
    {
     "w": "witness",
     "ar": "شاهد"
@@ -13300,7 +13336,9 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"cancelled": "ألغي",
+  "rebinding": "إعادة ربط",
+  
    "notice": "إنذار",
    "settlement": "تسوية",
    "register": "سجل رسمي",
@@ -13315,6 +13353,8 @@ var STORIES_C2_NEW = [
    "clerk": "موظف"
   },
   "key": [
+  {"w": "cancelled", "ar": "ألغي"},
+  {"w": "rebinding", "ar": "إعادة ربط"},
    {
     "w": "notice",
     "ar": "إنذار"
@@ -13759,7 +13799,11 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"white mark": "علامة بيضاء",
+  "harbour authority": "سلطة الميناء",
+  "loss of life": "خسارة أرواح",
+  "empty page": "صفحة فارغة",
+  
    "headland": "راس/لسان أرضي داخل البحر",
    "tide": "المد والجزر",
    "channel": "ممر مائي",
@@ -13788,6 +13832,12 @@ var STORIES_C2_NEW = [
    "grounding": "جنوح المركب"
   },
   "key": [
+  {"w": "white mark", "ar": "علامة بيضاء"},
+  {"w": "harbour authority", "ar": "سلطة الميناء"},
+  {"w": "loss of life", "ar": "خسارة أرواح"},
+  {"w": "empty page", "ar": "صفحة فارغة"},
+  {"w": "grounding", "ar": "جنوح المركب"},
+  {"w": "refloated", "ar": "أُعيد تعويمها"},
    {
     "w": "headland",
     "ar": "راس داخل البحر"
@@ -14003,7 +14053,12 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"day of labour": "يوم عمل",
+  "agricultural credit": "ائتمان زراعي",
+  "city rate": "سعر المدينة",
+  "harvest labour": "عمالة الحصاد",
+  "in either direction": "في أي اتجاه",
+  
    "favour": "معروف/خدمة",
    "harvest": "حصاد",
    "sack": "شوال",
@@ -14029,6 +14084,12 @@ var STORIES_C2_NEW = [
    "arrears": "متأخرات"
   },
   "key": [
+  {"w": "in kind", "ar": "عيني"},
+  {"w": "day of labour", "ar": "يوم عمل"},
+  {"w": "agricultural credit", "ar": "ائتمان زراعي"},
+  {"w": "city rate", "ar": "سعر المدينة"},
+  {"w": "harvest labour", "ar": "عمالة الحصاد"},
+  {"w": "in either direction", "ar": "في أي اتجاه"},
    {
     "w": "favour",
     "ar": "معروف"
@@ -14244,7 +14305,9 @@ var STORIES_C2_NEW = [
     ]
    }
   ],
-  "gloss": {
+  "gloss": {"discharge": "خروج من المستشفى",
+  "duty doctor": "دكتور المناوبة",
+  
    "referral": "تحويل/إحالة",
    "fever": "حُمّى",
    "course of treatment": "برنامج علاج",
@@ -14259,6 +14322,8 @@ var STORIES_C2_NEW = [
    "sound": "سليم"
   },
   "key": [
+  {"w": "discharge", "ar": "خروج من المستشفى"},
+  {"w": "duty doctor", "ar": "دكتور المناوبة"},
    {
     "w": "referral",
     "ar": "تحويل"

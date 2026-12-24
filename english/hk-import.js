@@ -800,15 +800,28 @@
    "his her its our all any can did get got had has have how may new now one out see she too two who why yes yet " +
    "man men boy day way eye far few own put run say set sit six ten top try use").split(/\s+/).forEach(function (w) { if (w) { SHORT_WORD[w] = 1; } });
 
+  /* كلمة مقطوعة = آخر السطر حتة كلمة صغيرة (1-3 حروف) واللي بعده بيبدأ بحرف صغير،
+     وبشرط إن الجزئين مع بعض يكوّنوا كلمة حقيقية في القاموس. من غير الشرط الأخير
+     كان «sun» + «rose» بيتلزقوا «sunrose» و«full» + «again» يبقوا «fullagain». */
+  function isRealWord(w) {
+    w = String(w || "").toLowerCase();
+    if (!w) { return false; }
+    try { if (window.HK_MSA && HK_MSA[w]) { return true; } } catch (e) {}
+    try { if (window.VOCAB) { var m = knownWords(); return !!m[w]; } } catch (e) {}
+    return false;
+  }
   function cutMidWord(buf, next) {
-    /* كلمة مقطوعة = آخر السطر حتة كلمة صغيرة (حروف صغيرة، 1-3 حروف) واللي بعده بيبدأ بحرف صغير.
-       «The» + «light» مش كلمة مقطوعة، لكن «ke» + «pt» أه. */
     if (!/^[a-z]/.test(next)) { return false; }
     var m = String(buf || "").match(/([A-Za-z]{1,3})$/);
     if (!m) { return false; }
-    if (!/^[a-z]{1,3}$/.test(m[1])) { return false; }
-    if (SHORT_WORD[m[1]]) { return false; }       /* «in» و«at» كلمات كاملة، مش حتة كلمة */
-    return !/[.!?:;,'"]$/.test(buf);
+    var frag = m[1];
+    if (!/^[a-z]{1,3}$/.test(frag)) { return false; }
+    if (SHORT_WORD[frag]) { return false; }       /* «in» و«at» كلمات كاملة، مش حتة كلمة */
+    if (/[.!?:;,'"]$/.test(buf)) { return false; }
+    var nw = String(next).match(/^[A-Za-z]+/);
+    var joined = frag + (nw ? nw[0] : "");
+    if (isRealWord(joined)) { return true; }      /* ke + pt = kept */
+    return !isRealWord(frag) && frag.length <= 2;  /* مفيش قاموس: الحتة القصيرة بس */
   }
   function sentencesOf(t) {
     var raw = String(t || "").split(/\n/);
@@ -873,6 +886,33 @@
     } catch (e) {}
     KNOWN_WORDS = m;
     return m;
+  }
+  /* الدروس المستوردة القديمة (قبل إصلاح التقطيع) فيها كلمات ملزوقة زي «sunrose».
+     بنعلّمها كمكسورة عشان الكارت يقول للطالب «أعد الاستيراد» بدل ما يذاكر نص مقطوع. */
+  function repairOldImports() {
+    var list = (window.STORIES || []), n = 0;
+    list.forEach(function (st) {
+      try {
+        if (!st || !st.imported || st.needsReimport) { return; }
+        var bad = false;
+        (st.chapters || []).forEach(function (c) {
+          (c.sentences || []).forEach(function (sn) {
+            if (bad || !sn || !sn.en) { return; }
+            var toks = String(sn.en).match(/[A-Za-z]{6,}/g) || [];
+            for (var i = 0; i < toks.length && !bad; i++) {
+              var w = toks[i].toLowerCase();
+              if (isRealWord(w)) { continue; }
+              for (var k = 2; k < w.length - 1; k++) {
+                if (isRealWord(w.slice(0, k)) && isRealWord(w.slice(k))) { bad = true; break; }
+              }
+            }
+          });
+        });
+        if (bad) { st.needsReimport = true; n++; }
+      } catch (e) {}
+    });
+    try { window.__hkRepair = { flagged: n }; } catch (e) {}
+    if (n) { try { console.warn('HK_IMPORT: ' + n + ' imported lessons need re-import'); } catch (e) {} }
   }
   function guessHandwriting(text) {
     var toks = (String(text || "").match(/[A-Za-z']{2,}/g) || []).map(function (w) { return w.toLowerCase(); });
@@ -1592,6 +1632,8 @@
   }
   setInterval(function () { try { watchReader(); decorateReader(); refreshBanner(); } catch (e) {} }, 1500);
   window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
+
+  try { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ setTimeout(repairOldImports, 2200); }); } else { setTimeout(repairOldImports, 2200); } } catch (e) {}
 
   window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
 })();
