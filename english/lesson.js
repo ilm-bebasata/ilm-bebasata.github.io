@@ -277,7 +277,7 @@ function finishExercises(){
        عشان مايحصلش جمع مزدوج ولا أرقام مش مطابقة لعدد الأسئلة. */
     LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
     LES.all = LES.all || { correct:0, total:0, wrong:[] };
-    if (!LES.counted) { LES.all.total = (LES.all.total || 0) + (LES.phaseTotal || (LES.ex || []).length); LES.counted = true; }
+
     /* أخطاء التمارين لازم تتنقل قبل startQuiz — startExercises بتصفّر LES.wrong
        فكانت أخطاء التمارين بتضيع وقايمة الأخطاء تعرض أخطاء الكويز بس. */
     LES.all.wrong = (LES.all.wrong || []).concat(LES.wrong || []);
@@ -305,10 +305,11 @@ function finishExercises(){
   } catch (e) {}
   // النتيجة = مجموع التمارين + الكويز
   var _all = LES.all || { correct:0, total:0, wrong:[] };
-  /* مقام المرحلة الأخيرة من عدد أسئلتها، ومقام التمارين اتسجل عند بدايتها */
-  var total = (_all.total || 0);
+  /* المقام = عدد أسئلة التمارين المسجّل عند بدايتها + عدد أسئلة الكويز المعروضة.
+     حساب مباشر — مفيش تجميع، فمستحيل يتكرر. */
+  var total = (((LES.exRes && LES.exRes.total) || 0) + (LES.phaseTotal || LES.ex.length));
   var correctAll = (_all.correct || 0);
-  if (!LES.counted) { LES.all.total = (LES.all.total || 0) + (LES.phaseTotal || LES.ex.length); LES.counted = true; }
+
   var wrongAll = (LES.all.wrong || []).concat(LES.wrong || []);
   LES.correct = correctAll;
   LES.wrong = wrongAll;
