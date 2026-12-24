@@ -1700,7 +1700,7 @@ body.hk-en .aboutp{text-align:left}
 <script src="stories-voa-batch1-7224f484.js?v=3"></script>
 <script src="stories-original-batch1-f8861317.js?v=3"></script>
 <script src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script src="app.v5.js?v=127"></script>
+<script src="app.v5.js?v=128"></script>
 <script src="progress.js?v=13"></script>
 <script src="lesson.js?v=26"></script>
 <script src="hk-word-pos.js?v=1"></script>
@@ -2152,9 +2152,9 @@ body.hk-en .aboutp{text-align:left}
 <script src="hakayat-ds.js" defer></script>
 <script src="hk-declutter.js?v=5" defer></script>
 <script src="hk-reader-header.js?v=2" defer></script>
-<script src="hk-levels-lock.js?v=14"></script>
+<script src="hk-levels-lock.js?v=15"></script>
 <script src="hk-level-exam.js?v=9"></script>
-<script src="hk-copy-fix.js?v=13"></script>
+<script src="hk-copy-fix.js?v=14"></script>
 <script src="hk-plan.js?v=6"></script>
 <script src="hk-fun.js?v=5"></script>
 <script src="hk-order-fix.js?v=3"></script>
@@ -2267,7 +2267,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-quiz-fill.js?v=1"></script>
 <script src="hk-msa-gloss.js?v=3"></script>
 <script src="hk-story-vocab.js?v=10" defer></script>
-<script src="hk-level-goal.js?v=11" defer></script>
+<script src="hk-level-goal.js?v=12" defer></script>
 <script src="hk-home-clean.js?v=3" defer></script>
 <script src="hk-no-streak.js?v=1" defer></script>
 <script src="hk-tr-bg.js?v=1" defer></script>
@@ -2278,5 +2278,22 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-word-base-ar.js?v=2"></script>
 <script src="hk-word-ar-extra.js?v=1"></script>
 <script src="hk-app-feel.js?v=4"></script>
+<script>
+/* حارس التحميل الأول: لو السكربتات ما اشتغلتش (نشرة لسه بتنتشر على الحافة أو كاش قديم)،
+   إعادة تحميل واحدة بمعامل جديد أحسن من صفحة ميتة. */
+(function(){
+  function retry(){
+    try{
+      if (typeof window.go === 'function') { try{ sessionStorage.removeItem('hkBootRetry'); }catch(e){} return; }
+      if (sessionStorage.getItem('hkBootRetry')) return;
+      sessionStorage.setItem('hkBootRetry','1');
+      var u = location.href.replace(/([?&])cb=[^&]*/g,'$1').replace(/[?&]$/,'');
+      location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'cb=' + Date.now());
+    }catch(e){}
+  }
+  if (document.readyState === 'complete') { setTimeout(retry, 800); }
+  else { window.addEventListener('load', function(){ setTimeout(retry, 800); }); }
+})();
+</script>
 </body>
 </html>

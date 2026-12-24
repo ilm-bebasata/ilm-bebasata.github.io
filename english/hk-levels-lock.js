@@ -855,8 +855,10 @@
     (document.head || document.documentElement).appendChild(st);
   }
   function openExamNow() {
-    try { if (window.HKExam && typeof window.HKExam.open === 'function') { window.HKExam.open(); return true; } } catch (e) {}
-    try { if (window.HKLevelTest && typeof window.HKLevelTest.open === 'function') { window.HKLevelTest.open(); return true; } } catch (e2) {}
+    /* «اختبر مستواك» = اختبار تحديد المستوى (leveltest.js) اللي بيغيّر المستوى فعلاً.
+       HKExam هو اختبار نهاية المستوى وبيترفض لو المستوى مش مخلص — فمكانوش يشتغل هنا. */
+    try { if (window.HKLevelTest && typeof window.HKLevelTest.open === 'function') { window.HKLevelTest.open(); return true; } } catch (e) {}
+    try { if (window.HKExam && typeof window.HKExam.open === 'function') { window.HKExam.open(); return true; } } catch (e2) {}
     return false;
   }
   function closeLockNote() {
@@ -879,7 +881,7 @@
     /* t() بيستبدل {a} بنفسه — الاستبدال اليدوي كان بيلاقيها متشالة فيطلع الفراغ */
     var why = t('lockWhy', userLevel());
     var hasTest = false;
-    try { hasTest = !!((window.HKExam && typeof window.HKExam.open === 'function') || (window.HKLevelTest && typeof window.HKLevelTest.open === 'function')); } catch (e) {}
+    try { hasTest = !!(window.HKLevelTest && typeof window.HKLevelTest.open === 'function'); } catch (e) {}
     var html2 = '<div class="hklk-note-t">' + esc(t('lockTitle')) + ' · ' + esc(norm(code)) + '</div>' +
       '<div class="hklk-note-b">' + why + '</div>' +
       (hasTest ? '<button class="hklk-note-go" type="button" id="hklkNoteTest">' + esc(t('lockTest')) + '</button>' : '') +
@@ -898,6 +900,21 @@
   function onCaptureClick(e) {
     var tgt = e.target;
     if (!tgt || !tgt.closest) { return; }
+
+    /* لينك «صفحة المستوى · شرح ومفردات» لمستوى مقفول: بيمنع الطلوع من التطبيق
+       ويوري نفس الرسالة (اللينك ممكن يطلع بره كارت المستوى في الـDOM). */
+    var seo = tgt.closest('a.lvl-seo');
+    if (seo) {
+      var href = String(seo.getAttribute('href') || '');
+      var mS = /levels\/([a-c][12])/i.exec(href);
+      var lvS = mS ? norm(mS[1]) : '';
+      if (lvS && !levelOpen(lvS)) {
+        e.preventDefault();
+        if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
+        openLockNote(lvS);
+        return;
+      }
+    }
 
     var card = tgt.closest('#levelsList .card.lvl');
     if (card && chosenLevel()) {

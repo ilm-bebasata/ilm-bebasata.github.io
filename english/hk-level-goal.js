@@ -93,18 +93,19 @@
         if (meta && meta.parentNode) meta.parentNode.insertBefore(line, meta.nextSibling);
         else card.appendChild(line);
       }
-      /* رقم القصص اللي فوق بيتحسب وقت الرسم، وأكتر من ريندرر بيكتبه (واحد منهم
-         بيكتبه نص من غير span). بنصلّحه في مكانه بالرقم الحقيقي: قصص المستوى + كتبه. */
+      /* رقم الكارت = عدد قصص المستوى المرسومة في مكتبته (نفس رقم هيدر المكتبة)،
+         والكتب بتتكتب بالاسم جنبه عشان مجموع المحتوى يبان. */
+      var tail = s.stories + " " + (s.stories === 1 ? "قصة" : (s.stories === 2 ? "قصتين" : "قصة"));
+      if (s.books > 0) { tail += " · " + s.books + " " + (s.books === 1 ? "كتاب" : "كتب"); }
       var pEl = card.querySelector("p");
       if (pEl) {
-        var want = s.total + " " + (s.total === 1 ? "قصة" : (s.total === 2 ? "قصتين" : "قصة"));
-        var mm = /(\d+)\s*(قصة|قصتين)/.exec(String(pEl.textContent || ""));
-        if (mm && Number(mm[1]) !== s.total) {
-          pEl.textContent = String(pEl.textContent).replace(/(\d+)(\s*)(قصة|قصتين)/, want.replace(/(\d+)(\s*)(قصة|قصتين)/, "$1$2$3"));
+        var mm = /(\d+)\s*(?:قصة|قصتين)(?:\s*·\s*\d+\s*(?:كتاب|كتب))?/.exec(String(pEl.textContent || ""));
+        if (mm && mm[0].replace(/\s+/g, " ").trim() !== tail) {
+          pEl.textContent = String(pEl.textContent).replace(/(\d+)\s*(?:قصة|قصتين)(?:\s*·\s*\d+\s*(?:كتاب|كتب))?/, tail);
         }
       }
       var nEl = card.querySelector(".lvl-n");
-      if (nEl) { nEl.textContent = "· " + s.total + " قصة"; }
+      if (nEl) { nEl.textContent = "· " + tail; }
       line.textContent = "خلصت " + s.read + " من " + s.stories + " قصة · " + s.known + " من " + s.words + " كلمة";
       if (s.storyDone && s.wordDone && !card.querySelector(".hk-goal-done")) {
         var d = document.createElement("div");

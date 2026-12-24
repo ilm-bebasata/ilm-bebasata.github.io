@@ -303,7 +303,7 @@ function renderLevels(){
   if(!box) return;
   var html="";
   LEVELS.forEach(function(L){
-    var arr=STORIES.filter(function(s){return s.level===L.code && !s.imported && s.kind!=="dialogue";});  /* الكتب بتتحسب في رقم الكارت: محمد بيعدّ اللي شايفه */
+    var arr=STORIES.filter(function(s){return s.level===L.code && !s.imported && !s.isBook && !s.book;});
     var cov=levelCoverage(L.code);
     var pct=cov.total?Math.round(cov.learned/cov.total*100):0;
     html+='<div class="lvl-wrap"><button class="card lvl '+L.code.toLowerCase()+'" onclick="openLevel(\''+L.code+'\')">'+

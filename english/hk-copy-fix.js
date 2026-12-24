@@ -83,11 +83,11 @@
     var a = allStories(), n = 0, i;
     for (i = 0; i < a.length; i++) {
       if (!a[i] || a[i].level !== code) continue;
-      /* عدّ محتوى المستوى = قصص المستوى + كتبه المبنية (قرار محمد، جدول 23 ديسمبر)،
-         من غير المرفوع من جهاز المستخدم ومن غير الحوارات (ليها تاب «محادثات» لوحده).
-         الكتب كانت مستثناة هنا، فالكروت كانت 207 والداتا 210. */
+      /* عدّ محتوى المستوى = كل حاجة مش كتاب مرفوع من جهاز المستخدم.
+         الحوارات والكتب المبنية جزء من محتوى المستوى (قرار محمد، جدول 23 ديسمبر). */
       if (a[i].imported) continue;                        /* مرفوع — قسمه لوحده */
       if (a[i].kind === "dialogue") continue;             /* حوار — قسمه لوحده */
+      if (a[i].isBook || a[i].book) continue;             /* قراءة حرة — قسمها لوحدها */
       n++;
     }
     return n;
@@ -226,7 +226,13 @@
       if (!p) continue;
       var parts = p.textContent.split(" · ");
       if (parts.length < 2) continue;
-      parts[parts.length - 1] = levelLabel(code);
+      /* الرقم ممكن يبقى مش آخر جزء (بعده «N كتاب») — بنستبدل الجزء اللي شكله «N قصة» بس */
+      var idx = -1;
+      for (var k = parts.length - 1; k >= 0; k--) {
+        if (/^\s*\d+\s*(قصة|قصتين)\s*$/.test(parts[k])) { idx = k; break; }
+      }
+      if (idx < 0) continue;
+      parts[idx] = levelLabel(code);
       var want = parts.join(" · ");
       if (p.textContent !== want) p.textContent = want;
     }
