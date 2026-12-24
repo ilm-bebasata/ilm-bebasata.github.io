@@ -13,10 +13,12 @@
    "one two said says say went came come get got make made take took give gave know knew think thought").split(/\s+/)
     .forEach(function (w) { if (w) STOP[w] = 1; });
 
-  function complete(s) {
+  function complete(s, isDlg) {
     if (!s) return false;
-    if (!/[.!?]["'\u201d\u2019)\]]?$/.test(s)) return false;
-    if ((s.match(/[A-Za-z']+/g) || []).length < 5) return false;
+    /* سطور الحوار مش جمل مكتوبة: أغلبها من غير نقطة في الآخر، وكانت بتتشال كلها
+       فالحوارات تفضل من غير كويز. في الحوار بنقبل السطر لو ٤ كلمات أو أكتر. */
+    if (!isDlg && !/[.!?]["'\u201d\u2019)\]]?$/.test(s)) return false;
+    if ((s.match(/[A-Za-z']+/g) || []).length < (isDlg ? 4 : 5)) return false;
     if (s.indexOf("___") >= 0) return false;
     return true;
   }
@@ -32,9 +34,10 @@
   function build(st) {
     var les = st.lesson;
     if (!les) return null;
+    var isDlg = (st.kind === "dialogue");
     var all = sentencesOf(st);
-    var full = all.filter(complete);
-    if (full.length < 4) return null;
+    var full = all.filter(function (s) { return complete(s, isDlg); });
+    if (full.length < (isDlg ? 3 : 4)) return null;
     var gloss = st.gloss || {};
     var pool = Object.keys(gloss).filter(function (w) { return w && w.indexOf(" ") < 0 && w.length >= 4; });
     var keyW = (st.key || []).map(function (k) { return k && k.w; }).filter(Boolean);
