@@ -10853,6 +10853,698 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 4
+},
+{
+ "id": "c2-the-second-language",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "window",
+ "title": "The Second Language",
+ "titleAr": "اللغة التانية",
+ "chapters": [
+  {
+   "t": "الفصل الأول · كلمات قديمة",
+   "sentences": [
+    {
+     "en": "His father had spoken a dialect that the city had been quietly erasing for forty years.",
+     "ar": "أبوه كان بيتكلم لهجة المدينة كانت بتمحيها بهدوء أربعين سنة."
+    },
+    {
+     "en": "Adel had learned it as a child and lost it as a student, in the same way one loses a key: without noticing.",
+     "ar": "عادل اتعلمها وهو صغير وضيّعها وهو طالب، زي ما الواحد بيضيّع مفتاح: من غير ما ياخد باله."
+    },
+    {
+     "en": "At the funeral the relatives spoke it around him, and he answered in the flat language of the television.",
+     "ar": "في الجنازة الأقارب اتكلموها حواليه، وهو رد باللغة المسطحة بتاعة التليفزيون."
+    },
+    {
+     "en": "An aunt said, not unkindly, that his father's tongue had died a year before his father.",
+     "ar": "واحدة من العيلة قالت، من غير قسوة، إن لسان أبوه مات سنة قبل أبوه."
+    },
+    {
+     "en": "Adel went home with a recording on his phone: eleven minutes of his father reading a letter aloud.",
+     "ar": "عادل رجع بيته ومسجّل على موبايله: حداشر دقيقة لأبوه بيقرا جواب بصوت عالي."
+    },
+    {
+     "en": "He played it twice that night and understood perhaps a third of it.",
+     "ar": "شغّلها مرتين بالليل وفهم يمكن التلت."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · معلّم",
+   "sentences": [
+    {
+     "en": "The aunt agreed to meet him on Fridays, on condition that he bring no notebook for the first month.",
+     "ar": "العمة وافقت تقابله الجُمع، بشرط إنه ميجيبش نوتة الشهر الأول."
+    },
+    {
+     "en": "For four weeks they talked about bread, neighbours, and the price of copper, and she corrected nothing.",
+     "ar": "أربع أسابيع اتكلموا عن العيش والجيران وسعر النحاس، وهي ما صحّحتش حاجة."
+    },
+    {
+     "en": "In the fifth week she began to repeat his sentences back to him, in her own voice, slightly changed.",
+     "ar": "في الأسبوع الخامس بدأت تعيد جمله عليه، بصوتها، متغيرة شوية."
+    },
+    {
+     "en": "He noticed that she never taught him a word without a person attached to it.",
+     "ar": "لاحظ إنها ما علمتهوش كلمة من غير إنسان متعلق بيها."
+    },
+    {
+     "en": "A word, she said, is not a meaning; it is somebody you remember saying it.",
+     "ar": "قالت: الكلمة مش معنى؛ الكلمة حد انت فاكره وهو بيقولها."
+    },
+    {
+     "en": "By the summer he could follow the relatives' conversations, though he still answered slowly.",
+     "ar": "قبل الصيف بقى يقدر يتابع كلام الأقارب، مع إنه لسه بيرد ببطء."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · ورقة",
+   "sentences": [
+    {
+     "en": "The aunt then gave him a paper she had kept since 1979: a list of words in his father's hand.",
+     "ar": "بعدها العمة ادّته ورقة محتفظة بيها من 1979: قايمة كلمات بخط أبوه."
+    },
+    {
+     "en": "The list was not a dictionary; it was a record of what the family had needed to say that year.",
+     "ar": "القايمة ما كانتش قاموس؛ كانت سجل للحاجات اللي العيلة احتاجت تقولها السنة دي."
+    },
+    {
+     "en": "Words for drought, for a debt paid in wheat, for a brother who left and did not write.",
+     "ar": "كلمات للجفاف، ولسلف اتدفع قمح، ولأخ ساب ومكتبش."
+    },
+    {
+     "en": "Adel typed the list into his phone and found that he could hear each word in his father's voice.",
+     "ar": "عادل كتب القايمة على موبايله ولقى نفسه سامع كل كلمة بصوت أبوه."
+    },
+    {
+     "en": "He began recording the aunt's sentences, with her permission, and the recordings became a small archive.",
+     "ar": "بدأ يسجل جمل العمة، بإذنها، والتسجيلات بقت أرشيف صغير."
+    },
+    {
+     "en": "A university linguist heard about it and asked to visit, and Adel asked the aunt first.",
+     "ar": "عالم لسانيات في الجامعة سمع عنها وطلب يزور، وعادل سأل العمة الأول."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · حكي",
+   "sentences": [
+    {
+     "en": "The aunt refused the visit, and Adel accepted her refusal without arguing, which surprised her.",
+     "ar": "العمة رفضت الزيارة، وعادل قبل رفضها من غير جدال، وده فاجأها."
+    },
+    {
+     "en": "She said later that she had expected him to explain why the language mattered more than her quiet.",
+     "ar": "قالت بعدها إنها كانت متوقعة إنه يشرح ليه اللغة أهم من هدوءها."
+    },
+    {
+     "en": "He kept the recordings for the family and wrote nothing about them for two years.",
+     "ar": "احتفظ بالتسجيلات للعيلة وما كتبش عنها حاجة سنتين."
+    },
+    {
+     "en": "In 2024 a cousin's daughter asked him to teach her, and he began with the word for a shared meal.",
+     "ar": "في 2024 بنت واحد من العيلة طلبت منه يعلمها، وبدأ بكلمة الأكل المشترك."
+    },
+    {
+     "en": "He teaches the way the aunt taught: no notebook for the first month, and no word without a person.",
+     "ar": "بيعلّم زي ما العمة علّمته: مفيش نوتة الشهر الأول، ومفيش كلمة من غير إنسان."
+    },
+    {
+     "en": "The language is still dying, he says, but it will not die in his mouth first.",
+     "ar": "اللغة لسه بتموت، هو بيقول، بس مش هتموت في بقّه الأول."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "dialect": "لهجة",
+  "erasing": "بتمحي",
+  "funeral": "جنازة",
+  "relatives": "أقارب",
+  "recording": "تسجيل صوتي",
+  "linguist": "عالم لسانيات",
+  "archive": "أرشيف",
+  "refusal": "رفض",
+  "shared meal": "أكل مشترك",
+  "copper": "نحاس",
+  "drought": "جفاف",
+  "debt": "دَين",
+  "in his hand": "بخطه"
+ },
+ "key": [
+  {
+   "w": "dialect",
+   "ar": "لهجة"
+  },
+  {
+   "w": "linguist",
+   "ar": "عالم لسانيات"
+  },
+  {
+   "w": "archive",
+   "ar": "أرشيف"
+  },
+  {
+   "w": "drought",
+   "ar": "جفاف"
+  },
+  {
+   "w": "funeral",
+   "ar": "جنازة"
+  },
+  {
+   "w": "refusal",
+   "ar": "رفض"
+  },
+  {
+   "w": "relatives",
+   "ar": "أقارب"
+  },
+  {
+   "w": "erasing",
+   "ar": "بتمحي"
+  },
+  {
+   "w": "recording",
+   "ar": "تسجيل"
+  },
+  {
+   "w": "debt",
+   "ar": "دَين"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "in the same way one loses a key",
+    "b": "in the same way + جملة كاملة للمقارنة، بدون like."
+   },
+   {
+    "t": "not unkindly",
+    "b": "نفي الصفة (litotes) بيلطّف الحكم: مش بقسوة = بلطف ما."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A word is not a meaning; it is somebody you remember saying it."
+   },
+   {
+    "type": "choice",
+    "q": "What did the aunt refuse?",
+    "options": [
+     "The linguist's visit",
+     "To teach him",
+     "To give him the paper"
+    ],
+    "answer": "The linguist's visit"
+   },
+   {
+    "type": "choice",
+    "q": "What was the 1979 paper?",
+    "options": [
+     "A list of words the family needed that year",
+     "A dictionary",
+     "A letter from his father"
+    ],
+    "answer": "A list of words the family needed that year"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Adel accept the aunt's refusal?",
+    "answer": "Because he had learned the language from her on her terms, and turning her into a subject would have cost more than the archive was worth."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 5
+},
+{
+ "id": "c2-the-quiet-client",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "door",
+ "title": "The Quiet Client",
+ "titleAr": "الموكّل الساكت",
+ "chapters": [
+  {
+   "t": "الفصل الأول · لا شيء",
+   "sentences": [
+    {
+     "en": "The client had been in custody for eleven days and had said nothing to anyone, which is a right and a problem.",
+     "ar": "الموكّل قعد حداشر يوم محبوس وما قالش لحد حاجة، وده حق ومشكلة."
+    },
+    {
+     "en": "Salem had been assigned the case on a Tuesday and had forty minutes to read the file.",
+     "ar": "سالم اتكلف بالقضية يوم تلات وكان عنده أربعين دقيقة يقرا الملف."
+    },
+    {
+     "en": "The file contained a statement signed by two officers, a photograph of a doorway, and nothing from the client.",
+     "ar": "الملف كان فيه إفادة موقعة من ضابطين وصورة لباب، ومفيش حاجة من الموكّل."
+    },
+    {
+     "en": "In the meeting room the client looked at the table and answered every question with a movement of his hand.",
+     "ar": "في غرفة اللقاء الموكّل بصّ في الطربيزة ورد على كل سؤال بحركة إيد."
+    },
+    {
+     "en": "Salem asked whether he was refusing to speak or unable to, and the hand stopped moving.",
+     "ar": "سالم سأله إذا كان رافض يتكلم ولا مش قادر، والإيد وقفت."
+    },
+    {
+     "en": "That pause, Salem wrote later, was the first sentence of the case.",
+     "ar": "السكتة دي، سالم كتب بعدين، كانت أول جملة في القضية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · صورة",
+   "sentences": [
+    {
+     "en": "The photograph showed a doorway with a number painted above it, and the number was wrong.",
+     "ar": "الصورة كانت بتوري باب مرسوم فوقه رقم، والرقم غلط."
+    },
+    {
+     "en": "The street numbering had been changed in 2019, and the building in the photograph carried its old number.",
+     "ar": "ترقيم الشارع اتغير في 2019، والعمارة اللي في الصورة كانت شايلة رقمها القديم."
+    },
+    {
+     "en": "Salem walked the street with a copy of the photograph and found the doorway two buildings away.",
+     "ar": "سالم مشي الشارع ومعاه نسخة من الصورة ولقى الباب على بعد عمارتين."
+    },
+    {
+     "en": "The doorway he found had a camera above it, and the camera belonged to a shop that had been robbed in 2021.",
+     "ar": "الباب اللي لقاه كان فوقه كاميرا، والكاميرا بتاعة محل اتسرق في 2021."
+    },
+    {
+     "en": "The shop's owner still kept the recordings, because he had never trusted the police to come back.",
+     "ar": "صاحب المحل لسه محتفظ بالتسجيلات، لأنه ما وثقش أبداً إن الشرطة هترجع."
+    },
+    {
+     "en": "The recording for the eleventh of March had eleven minutes missing, and the missing minutes covered the arrest.",
+     "ar": "تسجيل حداشر مارس كان ناقص حداشر دقيقة، والدقايق الناقصة كانت مغطية القبض."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · صمت في القاعة",
+   "sentences": [
+    {
+     "en": "Salem asked the court to view the recording, and the prosecution said that the gap proved nothing.",
+     "ar": "سالم طلب من المحكمة تشوف التسجيل، والنيابة قالت إن الفراغ مش بيثبت حاجة."
+    },
+    {
+     "en": "Salem agreed, and said that the gap proved only one thing: that somebody had decided what not to keep.",
+     "ar": "سالم وافق، وقال إن الفراغ بيثبت حاجة واحدة: إن حد قرر إيه اللي مايتحفظش."
+    },
+    {
+     "en": "The client was brought in and asked, for the first time in front of a judge, whether he wished to speak.",
+     "ar": "الموكّل اتدخل واتسأل، لأول مرة قدام قاضي، إذا كان عايز يتكلم."
+    },
+    {
+     "en": "He stood up and said four words: I was not there.",
+     "ar": "وقف وقال أربع كلمات: أنا ما كنتش هناك."
+    },
+    {
+     "en": "The court asked why he had stayed silent for eleven days, and he said that nobody had asked him in a room without a file.",
+     "ar": "المحكمة سألته ليه سكت حداشر يوم، وقال إن محدش سأله في أوضة من غير ملف."
+    },
+    {
+     "en": "The judge looked at the file, then at the officers, and adjourned for two weeks.",
+     "ar": "القاضي بصّ في الملف، وبعدين بصّ للضباط، وأجّل أسبوعين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · بعد",
+   "sentences": [
+    {
+     "en": "The case was dropped in May, and no officer was charged, which Salem had expected.",
+     "ar": "القضية اتشطبت في مايو، ومفيش ضابط اتهم، وده سالم كان متوقعه."
+    },
+    {
+     "en": "The client came to the office to thank him and spoke for an hour without stopping.",
+     "ar": "الموكّل جه المكتب يشكره واتكلم ساعة من غير ما يقف."
+    },
+    {
+     "en": "Salem asked him why he had chosen silence in the first place, and the answer was practical.",
+     "ar": "سالم سأله ليه اختار السكوت من الأول، والجواب كان عملي."
+    },
+    {
+     "en": "In his town, he said, a man who talks in a room with two officers signs a paper with his mouth.",
+     "ar": "قال: في بلده، الراجل اللي بيتكلم في أوضة فيها ضابطين بيمضي ورقة ببقّه."
+    },
+    {
+     "en": "Salem wrote the sentence on the cover of the file before he closed it.",
+     "ar": "سالم كتب الجملة على غلاف الملف قبل ما يقفله."
+    },
+    {
+     "en": "He has kept the file, though the case is over, and he shows it to new lawyers on their first week.",
+     "ar": "احتفظ بالملف، مع إن القضية خلصت، وبيوريه للمحامين الجداد في أول أسبوع."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "custody": "حبس على ذمة التحقيق",
+  "statement": "إفادة",
+  "officers": "ضباط",
+  "prosecution": "النيابة",
+  "adjourned": "أجّل الجلسة",
+  "dropped": "شُطبت",
+  "charged": "اتُّهم",
+  "recording": "تسجيل",
+  "gap": "فراغ",
+  "doorway": "مدخل/باب",
+  "custody hearing": "جلسة حبس"
+ },
+ "key": [
+  {
+   "w": "custody",
+   "ar": "حبس"
+  },
+  {
+   "w": "statement",
+   "ar": "إفادة"
+  },
+  {
+   "w": "prosecution",
+   "ar": "النيابة"
+  },
+  {
+   "w": "adjourned",
+   "ar": "أجّل"
+  },
+  {
+   "w": "dropped",
+   "ar": "شُطبت"
+  },
+  {
+   "w": "charged",
+   "ar": "اتُّهم"
+  },
+  {
+   "w": "recording",
+   "ar": "تسجيل"
+  },
+  {
+   "w": "gap",
+   "ar": "فراغ"
+  },
+  {
+   "w": "doorway",
+   "ar": "مدخل"
+  },
+  {
+   "w": "officers",
+   "ar": "ضباط"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "which is a right and a problem",
+    "b": "which بترجع على الجملة كلها، والتناقض في وصف واحد أسلوب C2."
+   },
+   {
+    "t": "a man who talks ... signs a paper with his mouth",
+    "b": "استعارة وظيفية: الكلام = توقيع. جملة شرطية عامة بالمضارع."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The gap proved only that somebody had decided what not to keep."
+   },
+   {
+    "type": "choice",
+    "q": "Why was the photograph misleading?",
+    "options": [
+     "The street numbering had changed in 2019",
+     "It was taken at night",
+     "It showed the wrong city"
+    ],
+    "answer": "The street numbering had changed in 2019"
+   },
+   {
+    "type": "choice",
+    "q": "What did the client say in court?",
+    "options": [
+     "Four words: I was not there",
+     "He refused to speak again",
+     "He accused the officers by name"
+    ],
+    "answer": "Four words: I was not there"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the client stay silent for eleven days?",
+    "answer": "Because in his experience a man who speaks in a room with two officers signs a paper with his mouth."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 6
+},
+{
+ "id": "c2-the-cut-page",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "envelope",
+ "title": "The Cut Page",
+ "titleAr": "الصفحة المقطوعة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · سجل",
+   "sentences": [
+    {
+     "en": "The parish register had been bound in 1897, and the archivist had been repairing it for a month.",
+     "ar": "سجل الرعية اتربط في 1897، والأرشيفي كان بيصلّحه شهر."
+    },
+    {
+     "en": "Between the pages of 1911 and 1912 a razor had been used: a clean cut, close to the stitching.",
+     "ar": "بين صفحات 1911 و1912 اتستخدم موس: قطع نضيف، قريب من الخياطة."
+    },
+    {
+     "en": "The missing page would have held four entries, and the register's index listed five.",
+     "ar": "الصفحة الناقصة كانت هتشيل أربع قيود، وفهرس السجل كان فيه خمسة."
+    },
+    {
+     "en": "An index that lists five entries on a page that holds four is not an accident.",
+     "ar": "فهرس فيه خمسة قيود لصفحة بتشيل أربعة مش مصادفة."
+    },
+    {
+     "en": "Mariam wrote the discrepancy on a card and put it in the file, where it stayed for six years.",
+     "ar": "مريم كتبت التعارض على كارت وحطته في الملف، وفضل هناك ست سنين."
+    },
+    {
+     "en": "She had learned, in that time, that an archivist's job is not to explain but to keep the question open.",
+     "ar": "اتعلمت، في الوقت ده، إن شغل الأرشيفي مش إنه يفسّر، لكن إنه يسيب السؤال مفتوح."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · عائلة",
+   "sentences": [
+    {
+     "en": "In 2023 a man came to read the register and asked, without preamble, about the page.",
+     "ar": "في 2023 راجل جه يقرا السجل وسأل، من غير مقدمة، عن الصفحة."
+    },
+    {
+     "en": "He had a photograph of his grandfather with a date written on the back that the index also carried.",
+     "ar": "كان معاه صورة لجده ومكتوب على ضهرها تاريخ، والفهرس كان فيه نفس التاريخ."
+    },
+    {
+     "en": "The date fell between 1911 and 1912, and the entry it belonged to was the fifth.",
+     "ar": "التاريخ كان بين 1911 و1912، والقيد اللي بيخصه كان الخامس."
+    },
+    {
+     "en": "Mariam showed him the cut, and he showed her the photograph, and neither of them said the obvious thing.",
+     "ar": "مريم ورّته القطع، وهو ورّاها الصورة، ومحدش فيهم قال الحاجة الواضحة."
+    },
+    {
+     "en": "He asked whether the register could be restored, and she said that a cut page cannot be restored, only described.",
+     "ar": "سأل إذا كان السجل ممكن يترمم، وقالت إن الصفحة المقطوعة ما بتترممش، بتتوصف بس."
+    },
+    {
+     "en": "He asked her to describe it, and she wrote the first line of a report that would take her a year.",
+     "ar": "طلب منها توصفها، وكتبت أول سطر في تقرير هياخد منها سنة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الخمسة",
+   "sentences": [
+    {
+     "en": "The index had been copied in 1953, and the copyist had signed the last page with his initials.",
+     "ar": "الفهرس اتنسخ في 1953، والناسخ وقّع آخر صفحة بحروفه."
+    },
+    {
+     "en": "That copyist had also kept a private notebook, which his family donated to the archive in 1998.",
+     "ar": "الناسخ ده كان بيمسك نوتة خاصة، وعيلته اتهدتها للأرشيف في 1998."
+    },
+    {
+     "en": "In the notebook, against the same date, was a single line: the fifth entry was removed by the registrar.",
+     "ar": "في النوتة، جنب نفس التاريخ، كان فيه سطر واحد: القيد الخامس شاله كاتب السجلات."
+    },
+    {
+     "en": "No reason was given, and the notebook's margin held a second line, half-erased: the mother was not married.",
+     "ar": "ما كانش فيه سبب، وهامش النوتة كان فيه سطر تاني، نصه ممسوح: الأم ما كانتش متجوزة."
+    },
+    {
+     "en": "Mariam read the two lines and understood that the cut was not a theft of history but a protection of a person.",
+     "ar": "مريم قرت السطرين وفهمت إن القطع ما كانش سرقة تاريخ، لكن حماية لإنسان."
+    },
+    {
+     "en": "She wrote the finding in the report, and then wrote a second paragraph that she did not send.",
+     "ar": "كتبت النتيجة في التقرير، وبعدين كتبت فقرة تانية ما بعتتهاش."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · قرار",
+   "sentences": [
+    {
+     "en": "The report was published with the entry described and the name withheld.",
+     "ar": "التقرير اتنشر والقيد متوصّف والاسم متشال."
+    },
+    {
+     "en": "The man read it and asked her, on the telephone, whether the name could be released after his death.",
+     "ar": "الراجل قراه وسألها، في التليفون، إذا كان الاسم ممكن يتنشر بعد موته."
+    },
+    {
+     "en": "Mariam said that the archive could hold a sealed note with the name, to be opened in fifty years.",
+     "ar": "مريم قالت إن الأرشيف يقدر يحتفظ بمذكرة مقفولة فيها الاسم، تتفتح بعد خمسين سنة."
+    },
+    {
+     "en": "He agreed, and he wrote the note himself, in his own hand, and sealed it in front of her.",
+     "ar": "وافق، وكتب المذكرة بنفسه، بخطه، وقفلها قدامها."
+    },
+    {
+     "en": "The note is in the strongroom now, in a box with the register's repair file and a card with one line.",
+     "ar": "المذكرة دلوقتي في الخزانة، في علبة مع ملف ترميم السجل وكارت فيه سطر واحد."
+    },
+    {
+     "en": "The card says: a page was cut to protect someone; the question stays open, as questions should.",
+     "ar": "الكارت بيقول: صفحة اتقطعت لحماية حد؛ والسؤال فضل مفتوح، زي ما الأسئلة المفروض تفضل."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "parish register": "سجل الرعية",
+  "archivist": "أرشيفي",
+  "bound": "مربوط (كتاب)",
+  "razor": "موس",
+  "stitching": "خياطة الكتاب",
+  "entries": "قيود",
+  "index": "فهرس",
+  "discrepancy": "تعارض",
+  "copyist": "ناسخ",
+  "registrar": "كاتب السجلات",
+  "withheld": "محجوب",
+  "sealed": "مقفول بالشمع",
+  "strongroom": "خزانة الأرشيف",
+  "margin": "هامش"
+ },
+ "key": [
+  {
+   "w": "parish register",
+   "ar": "سجل الرعية"
+  },
+  {
+   "w": "archivist",
+   "ar": "أرشيفي"
+  },
+  {
+   "w": "entries",
+   "ar": "قيود"
+  },
+  {
+   "w": "index",
+   "ar": "فهرس"
+  },
+  {
+   "w": "discrepancy",
+   "ar": "تعارض"
+  },
+  {
+   "w": "copyist",
+   "ar": "ناسخ"
+  },
+  {
+   "w": "registrar",
+   "ar": "كاتب السجلات"
+  },
+  {
+   "w": "withheld",
+   "ar": "محجوب"
+  },
+  {
+   "w": "strongroom",
+   "ar": "خزانة الأرشيف"
+  },
+  {
+   "w": "margin",
+   "ar": "هامش"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "An index that lists five entries on a page that holds four",
+    "b": "جملتين وصفيتبن متداخلتين بلا which — أسلوب C2 في الكثافة."
+   },
+   {
+    "t": "to be opened in fifty years",
+    "b": "المبني للمجهول + to be: المذكرة هتتفتح، مش هنفتحها."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A cut page cannot be restored, only described."
+   },
+   {
+    "type": "choice",
+    "q": "Why had the page been cut?",
+    "options": [
+     "To protect a person, not to steal history",
+     "To sell the paper",
+     "It was damaged by water"
+    ],
+    "answer": "To protect a person, not to steal history"
+   },
+   {
+    "type": "choice",
+    "q": "What did Mariam arrange for the name?",
+    "options": [
+     "A sealed note to be opened in fifty years",
+     "Publication at once",
+     "Permanent concealment"
+    ],
+    "answer": "A sealed note to be opened in fifty years"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what does Mariam think an archivist should do with a question they cannot answer?",
+    "answer": "Keep it open and describe it honestly, because explaining too soon can bury the person the record was protecting."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 7
 }
 ];
 
