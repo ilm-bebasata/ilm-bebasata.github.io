@@ -765,12 +765,18 @@
     });
   }
   function confirmDelete() {
-    var t1 = T("حذف الحساب نهائي؟ ده بيمسح إيميلك ورسايلك في الغرف ومش بيرجع.", "Delete the account for good? Your email and room messages go too, and it cannot be undone.");
-    var t2 = T("متأكد؟ اضغط تاني للتأكيد النهائي.", "Are you sure? Press again to confirm.");
-    if (!window.__hkDel1) { window.__hkDel1 = 1; toast(t1); setTimeout(function () { window.__hkDel1 = 0; }, 8000); return; }
-    window.__hkDel1 = 0;
-    if (!window.__hkDel2) { window.__hkDel2 = 1; toast(t2); setTimeout(function () { window.__hkDel2 = 0; }, 8000); return; }
-    window.__hkDel2 = 0;
+    window.__hkDel = (window.__hkDel || 0) + 1;
+    clearTimeout(window.__hkDelT);
+    window.__hkDelT = setTimeout(function () { window.__hkDel = 0; }, 10000);
+    if (window.__hkDel === 1) {
+      toast(T("حذف الحساب نهائي؟ ده بيمسح إيميلك ورسايلك في الغرف ومش بيرجع.", "Delete the account for good? Your email and room messages go too, and it cannot be undone."));
+      return;
+    }
+    if (window.__hkDel === 2) {
+      toast(T("متأكد؟ اضغط تاني للتأكيد النهائي.", "Are you sure? Press once more to confirm."));
+      return;
+    }
+    window.__hkDel = 0;
     deleteMyAccount();
   }
 
