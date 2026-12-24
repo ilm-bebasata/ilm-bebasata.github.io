@@ -45,6 +45,13 @@ function posAr(word,key){
     if(!codes && /s$/.test(w2) && w2.length>3) codes=window.HK_POS[w2.slice(0,-1)];
     if(!codes && /(ed|ing)$/.test(w2) && w2.length>4) codes=window.HK_POS[w2.replace(/(ed|ing)$/,"")]||window.HK_POS[w2.replace(/(ed|ing)$/,"")+"e"];
     if(codes) p=String(posByContext(codes,word,SH.ctx)||"").toLowerCase();
+    /* فعل أمر في أول الجملة: «Look in your bag» — القايمة بتقول اسم، والسياق يقول فعل */
+    try{
+      if(codes&&codes.indexOf("v")>=0&&/^[A-Z]/.test(String(word||""))){
+        var ctxs=String(SH.ctx||"");
+        if(new RegExp("(^|[.!?]\\s+)"+String(word||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(ctxs)){ p="verb"; }
+      }
+    }catch(e){}
     /* اسم علم: مش في القايمة، وبيظهر بحرف كبير في وسط الجملة */
     if(!p && /^[A-Z]/.test(String(word||"").trim())){
       var ctx=String(SH.ctx||""), ww=String(word||"").trim();

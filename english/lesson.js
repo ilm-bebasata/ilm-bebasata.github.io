@@ -359,6 +359,9 @@ function startQuiz(){
   if(!les){ go("s-levels"); return; }
   LES.story=st;
   var q=(les.quiz&&les.quiz.length)?les.quiz.slice():[];
+  /* لو الدخول للكويز من غير ما التمارين تشتغل، LES.carry فاضية — بنحسبها من الدرس
+     عشان أسئلة «رتّب/املا» ماتضيعش من العد. */
+  if(!(LES.carry&&LES.carry.length)){ try{ LES.carry=hkSplitEx(les).carry; }catch(e){} }
   q=q.concat(LES.carry||[]);
   if(!q.length){ q=hkSplitEx(les).carry; }
   if(!q.length){ go("s-levels"); return; }

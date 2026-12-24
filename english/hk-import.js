@@ -346,6 +346,8 @@
   }
 
   function readPdf(data) {
+    /* النص الكامل من streams الملف — بيتحسب في الخلفية ويُستخدم لو pdf.js قص */
+    try { S.__rawJob = rawPdfText(data.slice(0)); S.__rawJob.then(function (t) { S.__rawFull = t || ""; }).catch(function () { S.__rawFull = ""; }); } catch (e) { S.__rawFull = ""; }
     loadPdfJs().then(function (pdfjsLib) {
       return pdfjsLib.getDocument({ data: data, isEvalSupported: false }).promise;
     }).then(function (pdf) {
@@ -375,9 +377,23 @@
         try { finishRead(); } catch (err) { fail("مشكلة في قراءة الصفحات", String(err && err.message || err).slice(0, 140)); }
       }
       function finishRead() {
+        /* نستنى استخراج النص الاحتياطي الأول (ممكن يكون أطول من نص pdf.js) */
+        if (S.__rawJob && typeof S.__rawJob.then === "function") {
+          S.__rawJob.then(function (t) { S.__rawFull = t || ""; }).catch(function () {}).then(function () { finishReadBody(); });
+          S.__rawJob = null;
+          return;
+        }
+        finishReadBody();
+      }
+      function finishReadBody() {
         /* joinPages بترجّع مصفوفة — .trim() عليها بيرمي TypeError كان بيسيب
            البانل واقف على «بنقرا صفحة X من Y» للأبد. */
         var all = joinPages(stripRunningHeads(pages)).join("\n\n").trim();
+        /* لو النص الكامل من streams الملف أطول، يبقى pdf.js قص حاجة → ناخد الأكمل */
+        try {
+          var raw = S.__rawFull || "";
+          if (raw && raw.length > all.length * 1.02) { all = raw; }
+        } catch (e) {}
         S.text = all;
         S.ocr = false;
         S.chars = all.length;
@@ -393,6 +409,57 @@
       var msg = String(e && e.message || e);
       if (/pdf\.js/.test(msg)) fail("مكتبة قراءة الـPDF ما اتحمّلتش من السيرفر — جرّب تاني بعد شوية", msg.slice(0, 120));
       else fail("الملف مش PDF مقروء أو فيه حماية", msg.slice(0, 120));
+    });
+  }
+
+  /* ---------------- استخراج احتياطي من محتوى الـPDF ----------------
+     pdf.js بيقص أي نص بيروح بعد حافة الصفحة (جربته على lantern2: بيرجع «his long»
+     بدل «his long journey home.»). هنا بنقرا streams الملف نفسه ونطلّع النص الكامل
+     من أوامر Tj/TJ، ونستخدمه لو طلع أطول من نص pdf.js. */
+  function latin1(u8) {
+    var out = "", i, n = u8.length, CH = 8192;
+    for (i = 0; i < n; i += CH) { out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(n, i + CH))); }
+    return out;
+  }
+  function pdfUnescape(t) {
+    return String(t).replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, function (m, g) {
+      if (/^[0-7]+$/.test(g)) { return String.fromCharCode(parseInt(g, 8)); }
+      return ({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" })[g] || g;
+    });
+  }
+  function textOpsOf(str) {
+    var out = [], re = /\((?:\\.|[^\\()])*\)\s*Tj|\[(?:[^\]]*)\]\s*TJ/g, m;
+    while ((m = re.exec(str))) {
+      var parts = m[0].match(/\((?:\\.|[^\\()])*\)/g) || [];
+      var line = parts.map(function (x) { return pdfUnescape(x.slice(1, -1)); }).join("");
+      if (line.trim()) { out.push(line); }
+    }
+    return out.join("\n");
+  }
+  function inflateBytes(u8) {
+    if (typeof DecompressionStream === "undefined") { return Promise.resolve(null); }
+    try {
+      var ds = new DecompressionStream("deflate");
+      var stream = new Blob([u8]).stream().pipeThrough(ds);
+      return new Response(stream).arrayBuffer().then(function (b) { return new Uint8Array(b); }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+  function rawPdfText(buf) {
+    var u8 = new Uint8Array(buf), s = latin1(u8), out = [], re = /stream\r?\n/g, m, jobs = [];
+    while ((m = re.exec(s))) {
+      var start = m.index + m[0].length, end = s.indexOf("endstream", start);
+      if (end < 0) { break; }
+      var chunk = u8.subarray(start, end);
+      if (!chunk.length) { continue; }
+      if (chunk[0] === 0x78) {                       /* FlateDecode */
+        jobs.push(inflateBytes(chunk).then(function (d) { return d ? latin1(d) : ""; }));
+      } else {
+        jobs.push(Promise.resolve(latin1(chunk)));
+      }
+    }
+    return Promise.all(jobs).then(function (all) {
+      all.forEach(function (txt) { if (/Tj|TJ/.test(txt)) { var t = textOpsOf(txt); if (t) { out.push(t); } } });
+      return out.join("\n\n");
     });
   }
 

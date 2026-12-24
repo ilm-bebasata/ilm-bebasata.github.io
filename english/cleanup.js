@@ -328,7 +328,7 @@
     '.hkWords.hkOpen>.vrow{display:flex!important}',
     /* كلمات طويلة كانت بتتقطع نصين في الكارت على 390px */
     '.hkWords>.vrow{min-width:0;overflow:hidden}',
-    '.hkWords .vrow .en{overflow-wrap:anywhere;word-break:break-word;hyphens:auto;max-width:100%;font-size:clamp(12px,3.2vw,15px);line-height:1.25}',
+    '.hkWords .vrow .en{overflow-wrap:anywhere!important;word-break:break-word!important;hyphens:auto;max-width:100%;font-size:clamp(11px,3vw,15px)!important;font-weight:600!important;line-height:1.25!important}',
     '.hkWords .vrow .ar{overflow-wrap:anywhere;max-width:100%}',
     '.hkMore{width:100%;min-height:44px;margin:10px 0;border-radius:14px;border:1px dashed rgba(255,255,255,.25);background:transparent;color:inherit;font:inherit;font-size:14px}',
     '#s-intro .chapnav{position:sticky;bottom:0;z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(to top,#0b1620 60%,rgba(11,22,32,.86))}',
