@@ -18,11 +18,13 @@ function posByContext(codes,word,ctx){
   var DET={a:1,an:1,the:1,my:1,your:1,his:1,her:1,its:1,our:1,their:1,this:1,that:1,these:1,those:1,some:1,any:1,every:1,each:1,no:1,another:1,much:1,many:1,few:1,little:1};
   var DEG={very:1,so:1,too:1,quite:1,really:1,more:1,most:1,less:1,extremely:1,pretty:1,almost:1,nearly:1};
   var SUBJ={he:1,she:1,it:1,they:1,i:1,we:1,you:1,who:1};
+  var AUX={is:1,am:1,are:1,was:1,were:1,be:1,been:1,being:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,shall:1,should:1,can:1,could:1,may:1,might:1,must:1,not:1,"n't":1,to:1,never:1,also:1,just:1};
   var has=function(x){return c.indexOf(x)>=0;};
   if(prev&&DET[prev]&&has("n")) return "noun";
   if(prev==="to"&&has("v")) return "verb";
   if(prev&&DEG[prev]&&has("a")) return "adjective";
   if(prev&&SUBJ[prev]&&has("v")) return "verb";
+  if(prev&&AUX[prev]&&has("v")) return "verb";
   if(next&&/^(of|in|on|at|for|with|from|by)$/.test(next)&&has("n")) return "noun";
   if(/ly$/.test(w)&&has("d")) return "adverb";
   return POSCODE[c[0]]||"";
