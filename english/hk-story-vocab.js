@@ -354,6 +354,23 @@
     addTier(midCands, 8);    /* (٢) على مستواه — لحد ٨ */
     addTier(rareCands, 8);   /* (٣) أندر كلمات النص (بعد استبعاد الأساسي) — لحد ٨ */
     addTier(rareOk, 8);      /* (٤) كمّل لحد ٨ بكلمات على مستوى القصة أو أصعب */
+    /* (٥) سلة الحد الأدنى: لو لسه أقل من ٥ كلمات (الحد اللي محمد حدده)، بنسمح
+       بكلمة على مستوى القصة حتى لو من الشائعة — قصة بكلمتين مكسورة، والحد الأدنى
+       أهم من نقاء القايمة. مش بنستخدمها غير لما ننزل تحت ٥. */
+    if (out.length < 5) {
+      var fb = [];
+      Object.keys(freq).forEach(function (w) {
+        if (!lowerSeen[w] || mine[w] || have[w]) return;
+        if (impliedLevel(w) < (LV[st.level] || LV[uLv])) return;
+        var ar3 = arabicOf(w, gloss);
+        if (ar3) fb.push({ w: w, ar: ar3, s: w.length });
+      });
+      fb.sort(function (a, b) { return b.s - a.s; });
+      for (var fi = 0; fi < fb.length && out.length < 5; fi++) {
+        if (have[fb[fi].w]) continue;
+        out.push({ w: fb[fi].w, ar: fb[fi].ar }); have[fb[fi].w] = 1;
+      }
+    }
     /* قرار محمد: ممنوع التكميل بكلمة أسهل من مستوى القصة.
        لو القصة مفيهاش غير ٣-٤ كلمات فوق الأرضية، نعرضهم — أربعة صعبة أنفع من عشرة نصهم سهل. */
     if (!out.length) return null;               /* نص مفيهوش ولا كلمة قابلة للعرض */
