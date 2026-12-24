@@ -321,6 +321,7 @@
          وإلا بتطلع كلمتين مقطوعتين في نص الجملة. */
       var pv = cur.length ? cur[cur.length - 1] : null;
       if (pv && /[A-Za-z]-$/.test(pv) && /^[a-z]/.test(l.txt)) cur[cur.length - 1] = pv.slice(0, -1) + l.txt;
+      else if (pv && cutMidWord(pv, l.txt)) cur[cur.length - 1] = pv + l.txt;   /* كلمة مقطوعة نصّين: ke + pt */
       else cur.push(l.txt);
       if (!next) { flush(); break; }
       var gap = l.y - next.y;
@@ -332,7 +333,11 @@
       /* نهاية فقرة لو: فراغ رأسي كبير، أو سطر قصير خلص بعلامة ترقيم،
          أو سطر ملوش علامة ترقيم واللي بعده بيبدأ بحرف كبير ومش ماكي العرض.
          سطر ملفوف عادي (بيكمّل نفس الجملة) اللي بعده بيبدأ بحرف صغير مبيتقفلش. */
-      var breakIt = bigGap || (term && shortLine) || (nextCaps && (shortLine || (!term && !fullMeasure)));
+      /* سطر بيقطع في نص الجملة (مفيش ترقيم) واللي بعده بيبدأ بحرف كبير = جملتين مش جملة،
+         حتى لو السطر ماكي العرض. من غير الشرط ده كانوا بيتلزقوا في جملة واحدة مقطوعة
+         وتدخل الكويز كده. */
+      var dangling = !term && !/[,;:\-–]$/.test(l.txt);
+      var breakIt = bigGap || (term && shortLine) || (nextCaps && (shortLine || dangling || (!term && !fullMeasure)));
       if (breakIt) flush();
     }
     return out.join("\n\n");
@@ -1257,7 +1262,14 @@
 
       /* كويز الفهم: جُمل من النص فيها فراغ */
       var quiz = [];
-      var laterSents = sents.slice(Math.floor(sents.length / 2));
+      /* حرس: الجملة الناقصة (مفيش علامة ترقيم في آخرها أو أقل من ٥ كلمات) متدخلش الكويز */
+      function completeSent(x) {
+        if (!x) return false;
+        if (!/[.!?]["'\u201d\u2019)\]]?$/.test(x)) return false;
+        if ((x.match(/[A-Za-z']+/g) || []).length < 5) return false;
+        return true;
+      }
+      var laterSents = sents.filter(completeSent).slice(Math.floor(sents.filter(completeSent).length / 2));
       laterSents.slice(0, 4).forEach(function (s) {
         var words = (s.match(/[A-Za-z']{4,}/g) || []).filter(function (w) { return STOP.indexOf(w.toLowerCase()) < 0; });
         if (!words.length) return;

@@ -4593,8 +4593,8 @@ var STORIES_B2 = [
      "ar": "وصل في الليلة الأولى بمعطف جديد ولا يعرف ماذا يفعل بيديه."
     },
     {
-     "en": "The supervisor, an old man called Hamza, gave him a broom and told him to start at the far end.",
-     "ar": "أعطاه المشرف، وهو رجل عجوز اسمه حمزة، مكنسة وقال له أن يبدأ من الطرف البعيد."
+     "en": "The supervisor, an old man called Hamza, gave him a broom, told him to start at the far end, and said that the work needed patience more than strength and kindness more than either.",
+     "ar": "أعطاه المشرف، وهو رجل عجوز اسمه حمزة، مكنسة، وقال له أن يبدأ من الطرف البعيد، وقال إن العمل يحتاج صبراً أكثر من القوة ولطفاً أكثر من الاثنين."
     },
     {
      "en": "By midnight the hall was full, and the noise of forty men settling down filled the room.",
@@ -5387,8 +5387,8 @@ var STORIES_B2 = [
      "ar": "نظر العجوز إلى الطبق طويلاً ثم بدأ يبكي دون صوت."
     },
     {
-     "en": "Fouad stood beside the table and did not move; he hesitated, because he did not know what to do.",
-     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك؛ تردّد، لأنه لم يعرف ماذا يفعل."
+     "en": "Fouad stood beside the table and did not move; he hesitated, because he did not know what to do, and because they had never shaken hands.",
+     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك؛ تردّد، لأنه لم يعرف ماذا يفعل، ولأنهما لم يتصافحا قط."
     },
     {
      "en": "Then the old man wiped his face and ate his half of the meal as usual.",
@@ -6749,8 +6749,8 @@ var STORIES_B2 = [
      "ar": "كان لأبيهما دكان واحد ومخزن واحد واسم ما زال الناس في السوق يحترمونه."
     },
     {
-     "en": "When he died, the papers said the shop belonged to both sons equally, which was true and useless.",
-     "ar": "وحين توفي، قالت الأوراق إن الدكان ملك للابنَين بالتساوي، وهذا صحيح وغير مفيد."
+     "en": "When he died, the inheritance papers said the shop belonged to both sons equally, which was true and useless.",
+     "ar": "وحين توفي، قالت أوراق الميراث إن الدكان ملك للابنَين بالتساوي، وهذا صحيح وغير مفيد."
     },
     {
      "en": "Sami ran it, and had run it for eleven years, while his brother Adel worked in another city.",

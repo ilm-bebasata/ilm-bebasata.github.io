@@ -3303,7 +3303,7 @@ var STORIES_C1_NEW = [
    "calm": "هادي",
    "well": "كويس / طيب",
    "fed": "طعّم",
-   "completely": "خالص",
+   "completely": "تماماً",
    "their": "بتاعهم",
    "families": "عيلة",
    "been": "كان (تصريف تالت)",
@@ -5604,7 +5604,7 @@ var STORIES_C1_NEW = [
    "regret": "يندم",
    "after": "بعد",
    "disappeared": "يختفي",
-   "completely": "خالص",
+   "completely": "تماماً",
    "died": "مات",
    "nobody": "محدش",
    "dead": "ميت",
@@ -8283,7 +8283,7 @@ var STORIES_C1_NEW = [
    "delicious": "لذيذ",
    "hard": "صعب / جامد",
    "sour": "حامض",
-   "completely": "خالص",
+   "completely": "تماماً",
    "unripe": "مش مستوي",
    "sudden": "مفاجئ",
    "insight": "نظرة ثاقبة",
@@ -8845,7 +8845,7 @@ var STORIES_C1_NEW = [
    "dominant": "مسيطر",
    "other": "تاني",
    "dogs": "كلب",
-   "completely": "خالص",
+   "completely": "تماماً",
    "detached": "منفصل / بارد",
    "from": "من",
    "visitors": "زائر",
@@ -13969,7 +13969,7 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · دفاتر المدرسة",
     "sentences": [
      {
-      "en": "The school kept two sets of books: one for the ministry and one for the truth.",
+      "en": "The school kept two ledgers: one for the ministry and one for the truth.",
       "ar": "المدرسة كانت بتمسك دفترين: واحد للوزارة وواحد للحقيقة."
      },
      {

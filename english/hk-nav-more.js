@@ -108,9 +108,11 @@
     }));
     grid.appendChild(item('📊', 'إحصائياتك', 'تقدمك وكلماتك', function () {
       closeSheet();                                   /* اقفل شيت المزيد الأول */
-      var m = document.getElementById('hkMore');
-      if (m) { m.click(); return; }
-      if (typeof window.go === 'function') { go('s-levels'); }
+      /* كان بيدوس على زرار «المزيد» نفسه، فالشيت يقفل ويفتح تاني ومفيش شاشة إحصائيات */
+      setTimeout(function () {
+        if (window.DASHBOARD && typeof DASHBOARD.open === 'function') { try { DASHBOARD.open(); return; } catch (e) {} }
+        if (typeof window.go === 'function') { go('s-mine'); }
+      }, 140);
     }));
     grid.appendChild(item('⚙️', 'الإعدادات', 'الصوت والتنبيهات', function () {
       if (window.HKFUN && HKFUN.settings) { HKFUN.settings(); }

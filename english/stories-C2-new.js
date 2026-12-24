@@ -10420,8 +10420,8 @@ var STORIES_C2_NEW = [
       "ar": "الحدود اترسمت في 1954، على ورق اصفرّ في درج ومحدش سأل عنه ولا مرة."
      },
      {
-      "en": "Hamza was hired to walk it, to measure it, and to say whether the paper still described the ground.",
-      "ar": "حمزة اتأجّر يمشي عليها ويقيسها ويقول إذا كان الورق لسه بيوصف الأرض."
+      "en": "Hamza, a surveyor, was hired to walk the boundary, to measure it, and to say whether the paper still described the ground.",
+      "ar": "حمزة، وهو مساح، اتأجّر يمشي الحدود ويقيسها ويقول إذا كانت الورقة لسه بتوصف الأرض."
      },
      {
       "en": "He began at the north corner, where a fig tree had been standing for longer than any record remembered.",
