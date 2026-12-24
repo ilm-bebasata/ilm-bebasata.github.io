@@ -851,6 +851,11 @@
     ].join('');
     (document.head || document.documentElement).appendChild(st);
   }
+  function openExamNow() {
+    try { if (window.HKExam && typeof window.HKExam.open === 'function') { window.HKExam.open(); return true; } } catch (e) {}
+    try { if (window.HKLevelTest && typeof window.HKLevelTest.open === 'function') { window.HKLevelTest.open(); return true; } } catch (e2) {}
+    return false;
+  }
   function closeLockNote() {
     var b = document.getElementById('hklkNoteBg'), n = document.getElementById('hklkNote');
     if (b && b.parentNode) { b.parentNode.removeChild(b); }
@@ -868,21 +873,22 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
-    var why = String(t('lockWhy')).replace('{a}', esc(userLevel())).replace('{b}', esc(norm(code)));
-    var html = '<div class="hklk-note-t">' + esc(t('lockTitle')) + ' · ' + esc(norm(code)) + '</div>' +
-      '<div class="hklk-note-b">' + why + '</div>';
+    /* t() بيستبدل {a} بنفسه — الاستبدال اليدوي كان بيلاقيها متشالة فيطلع الفراغ */
+    var why = t('lockWhy', userLevel());
     var hasTest = false;
-    try { hasTest = !!(window.HKLevelTest && typeof window.HKLevelTest.open === 'function'); } catch (e) {}
-    if (hasTest) { html += '<button class="hklk-note-go" type="button" id="hklkNoteTest">' + esc(t('lockTest')) + '</button>'; }
-    html += '<button class="hklk-note-x" type="button" id="hklkNoteOk">' + esc(t('lockOk')) + '</button>';
-    box.innerHTML = html;
+    try { hasTest = !!((window.HKExam && typeof window.HKExam.open === 'function') || (window.HKLevelTest && typeof window.HKLevelTest.open === 'function')); } catch (e) {}
+    var html2 = '<div class="hklk-note-t">' + esc(t('lockTitle')) + ' · ' + esc(norm(code)) + '</div>' +
+      '<div class="hklk-note-b">' + why + '</div>' +
+      (hasTest ? '<button class="hklk-note-go" type="button" id="hklkNoteTest">' + esc(t('lockTest')) + '</button>' : '') +
+      '<button class="hklk-note-x" type="button" id="hklkNoteOk">' + esc(t('lockOk')) + '</button>';
+    box.innerHTML = html2;
     document.body.appendChild(bg);
     document.body.appendChild(box);
     bg.onclick = closeLockNote;
     var ok = document.getElementById('hklkNoteOk');
     if (ok) { ok.onclick = closeLockNote; }
     var ts = document.getElementById('hklkNoteTest');
-    if (ts) { ts.onclick = function () { try { closeLockNote(); } catch (e) {} try { window.HKLevelTest.open(); } catch (e2) {} }; }
+    if (ts) { ts.onclick = function () { try { closeLockNote(); } catch (e) {} openExamNow(); }; }
   }
 
   /* ضغطة على كارت مقفول: بتتقفل قبل أي onclick أو أي listener تاني */
