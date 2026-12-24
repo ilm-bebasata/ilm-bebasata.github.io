@@ -1576,7 +1576,14 @@
         '<div style="flex:1;min-width:0"><div class="en">' + esc(s.title) + "</div>" +
         '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div>" +
         (s.needsReimport === true ? '<div class="ar" style="color:#ffb4a2">نص مكسور · ارفع الملف تاني</div>' : "") + "</div>";
-      c.onclick = function () { try { openStory(s.id); } catch (e) {} };
+      c.onclick = function () {
+        try { openStory(s.id); }
+        catch (e) {
+          /* لو المقدمة رمت استثناء، منسيبش الضغط من غير أثر: نفتح القارئ مباشرة */
+          try { if (typeof startStory === "function") { startStory(s.id); return; } } catch (e2) {}
+          try { if (typeof toast === "function") { toast("الدرس ده محتاج إعادة رفع الملف"); } } catch (e3) {}
+        }
+      };
       grid.appendChild(c);
     });
     box.appendChild(grid);

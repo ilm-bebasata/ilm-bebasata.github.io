@@ -36,6 +36,10 @@ function startStory(id){
 /* ---------- 1) مقدمة الدرس ---------- */
 function renderIntro(les){
   var st=LES.story;
+  /* دروس مستوردة قديمة ممكن يكون ناقصها gloss/key/grammar — من غير الحمايات دي
+     كانت بترمي استثناء، والكارت كان يسكت وميفتحش حاجة. */
+  if(st){ st.gloss=st.gloss||{}; st.key=st.key||[]; }
+  les=les||{}; les.grammar=les.grammar||[]; les.ex=les.ex||[];
   var words=Object.keys(st.gloss).filter(function(w){
     return st.key.some(function(k){return k.w===w;});
   });
