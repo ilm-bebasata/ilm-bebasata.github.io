@@ -224,7 +224,11 @@
     return 0;
   }
   /* حد التردد متدرّج مع مستوى المستخدم (قرار محمد ٢٣/١٢) */
-  var FLOOR = { A1: 2000, A2: 2000, B1: 3000, B2: 3000, C1: 4000, C2: 4000 };
+  /* الأرضية = حد الكلمات الشائعة اللي مش بنعرضها (مش قاعدة مستوى).
+     كانت 3000/B1 و4000/C1-C2، وده كان بيمنع كلمات على مستوى القصة نفسه:
+     قصة B1 مبتقدرش تعرض كلمة ترتيبها 2500 (B1) لأن الأرضية 3000. القاعدة الحقيقية
+     «ممنوع كلمة أسهل من مستوى القصة» محفوظة في impliedLevel، فالأرضية بتسقط لأشهر 2000 بس. */
+  var FLOOR = { A1: 2000, A2: 2000, B1: 2000, B2: 2000, C1: 2000, C2: 2000 };
   function pick(st) {
     var text = textOf(st);
     if (!text) return null;
@@ -348,13 +352,14 @@
       changed++;
     });
     /* حارس البناء: أي قصة أقل من ٥ كلمات بتتسجل — مفيش قصة فاضية */
-    var shortList = [];
+    var shortList = [], short8 = [];
     list.forEach(function (st) {
       if (!st || st.imported) return;
       var n = (st.key || []).filter(function (k) { return k && k.w; }).length;
       if (n < 5) shortList.push(st.id + ' (' + n + ')');
+      if (n < 8 && !st.isBook && !st.book && st.kind !== "dialogue") short8.push(st.id + ' (' + n + ')');
     });
-    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 2, short: shortList.length, shortList: shortList.slice(0, 40) }; } catch (e) {}
+    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 3, short: shortList.length, shortList: shortList.slice(0, 40), short8: short8.length, short8List: short8.slice(0, 60) }; } catch (e) {}
     if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
