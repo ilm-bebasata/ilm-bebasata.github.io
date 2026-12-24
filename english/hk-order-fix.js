@@ -186,11 +186,22 @@
 
     try {
       var LES = window.LES;
-      if (ok) { if (LES) LES.correct++; }
-      else { if (LES && LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة", ex: it }); }
+      if (LES) {
+        /* العدّاد الكلي: lesson.js بيعده جوه مسار الترتيب بتاعه، وهنا إحنا واخدين مكانه
+           (اعترضنا onclick الزرار) — من غير السطرين دول سؤال الترتيب بيختفي
+           من «X من Y» في النتيجة (3+5=8 وكانت بتطلع 7). */
+        LES.all = LES.all || { correct: 0, total: 0, wrong: [] };
+        LES.all.total++;
+        if (ok) { LES.correct++; LES.all.correct++; }
+        else { if (LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة", ex: it }); }
+      }
     } catch (e) {}
 
     st.picked = [];
+    /* زي باقي الأسئلة: «تحقق» بيتحول «كمّل» — مفيش تقدّم أوتوماتيك */
+    try {
+      if (typeof window.continueBtn === "function") { window.continueBtn(st.box); return; }
+    } catch (e) {}
     try { if (typeof window.nextExercise === "function") setTimeout(window.nextExercise, ok ? 800 : 1600); } catch (e) {}
   }
 

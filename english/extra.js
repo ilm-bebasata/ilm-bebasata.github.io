@@ -25,7 +25,10 @@ function posByContext(codes,word,ctx){
   if(prev&&DEG[prev]&&has("a")) return "adjective";
   if(prev&&SUBJ[prev]&&has("v")) return "verb";
   if(prev&&AUX[prev]&&has("v")) return "verb";
-  if(next&&/^(of|in|on|at|for|with|from|by)$/.test(next)&&has("n")) return "noun";
+  if(next&&/^(of|in|on|at|for|with|from|by)$/.test(next)&&has("n")&&!has("v")) return "noun";
+  /* بعد حرف جر: لو الكلمة ينفع تكون فعل، الفعل أولى — «look in your bag» فعل،
+     والاسم بيتعرف من الأداة اللي قبله (فوق) زي «a look of surprise». */
+  if(next&&/^(of|in|on|at|for|with|from|by|into|about|under|over|behind)$/.test(next)&&has("v")) return "verb";
   if(/ly$/.test(w)&&has("d")) return "adverb";
   return POSCODE[c[0]]||"";
 }
@@ -37,9 +40,9 @@ function posAr(word,key){
     var wc=String(word||"").toLowerCase().replace(/[^a-z']/g,"");
     if(window.HK_POS_CLOSED && HK_POS_CLOSED[wc]){ return HK_POS_CLOSED[wc]; }
   }catch(e){}
-  try{ if(window.LES&&LES.pos&&LES.pos[key]) p=String(LES.pos[key]).toLowerCase(); }catch(e){}
-  /* القايمة المعجمية أولاً — قبل أي استنتاج من اللاحقة */
-  if(!p && window.HK_POS){
+  /* القايمة المعجمية + السياق أولاً — قبل أي نوع ثابت في بيانات الدرس،
+     لأن النوع الثابت مش عارف استخدام الكلمة في الجملة دي. */
+  if(window.HK_POS){
     var w2=String(word||"").toLowerCase().replace(/[^a-z']/g,"");
     var codes=window.HK_POS[w2];
     if(!codes && /s$/.test(w2) && w2.length>3) codes=window.HK_POS[w2.slice(0,-1)];
@@ -48,12 +51,14 @@ function posAr(word,key){
     /* فعل أمر في أول الجملة: «Look in your bag» — القايمة بتقول اسم، والسياق يقول فعل */
     try{
       var shown=String((window.SH&&SH.word)||word||"");
-      if(codes&&codes.indexOf("v")>=0&&/^[A-Z]/.test(shown)){
+      if(codes&&codes.indexOf("v")>=0){
         var ctxs=String((window.SH&&SH.ctx)||"");
         var wEsc=shown.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-        /* كلمة في أول الجملة وبعدها حرف جر = فعل أمر: «Look in your bag» */
-        if(new RegExp("(^|[.!?]\\s+)"+wEsc+"\\b\\s+(in|on|at|to|into|behind|under|over|for|with|down|up|out|around|through)\\b").test(ctxs)){ p="verb"; }
-        else if(new RegExp("(^|[.!?]\\s+)"+wEsc+"\\b").test(ctxs)){ p="verb"; }
+        /* الكلمة في أول جملة (أو بعد نقطة/نقطتين/علامة تنصيص) وبعدها حرف جر = فعل أمر */
+        var atStart=new RegExp("(^|[.!?\u2026:\"'\u2018\u2019\u201c\u201d\u2014-]\\s*)"+wEsc+"\\b","i").test(ctxs);
+        var thenPrep=new RegExp(wEsc+"\\b\\s+(in|on|at|to|into|behind|under|over|for|with|down|up|out|around|through)\\b","i").test(ctxs);
+        if(atStart&&thenPrep){ p="verb"; }
+        else if(atStart&&/^[A-Z]/.test(shown)){ p="verb"; }
       }
     }catch(e){}
     /* اسم علم: مش في القايمة، وبيظهر بحرف كبير في وسط الجملة */
@@ -63,6 +68,8 @@ function posAr(word,key){
       if(mid) p="propernoun";
     }
   }
+  /* نوع ثابت من بيانات الدرس آخر حل — بعد القاموس والسياق */
+  if(!p){ try{ if(window.LES&&LES.pos&&LES.pos[key]) p=String(LES.pos[key]).toLowerCase(); }catch(e){} }
   /* الاستنتاج من اللاحقة آخر حل بس — ولو القايمة المعجمية محمّلة، منستخدمهوش
      (نوع غلط أسوأ من مفيش نوع). */
   if(!p && !window.HK_POS){
