@@ -9936,7 +9936,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الشتا التاني",
  "chapters": [
   {
-   "t": "الفصل الأول · بستان في غير مكانه",
+   "title": "الفصل الأول · بستان في غير مكانه",
    "sentences": [
     {
      "en": "The house had stood empty for two winters before Idris came back to it, and the orchard behind it had not stood empty at all.",
@@ -9965,7 +9965,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · صك في علبة صفيح",
+   "title": "الفصل الثاني · صك في علبة صفيح",
    "sentences": [
     {
      "en": "The deed was in the tin box in the upper room, folded into thirds, with the notary's seal still legible.",
@@ -9994,7 +9994,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · شجر كضمانة",
+   "title": "الفصل الثالث · شجر كضمانة",
    "sentences": [
     {
      "en": "The trees were not an invasion; they were a hedge against the day the family would sell.",
@@ -10023,7 +10023,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · اتفاق هادي",
+   "title": "الفصل الرابع · اتفاق هادي",
    "sentences": [
     {
      "en": "The case took a year and was settled without a court, because the neighbour's brother preferred a quiet agreement.",
@@ -10170,7 +10170,7 @@ var STORIES_C2_NEW = [
  "titleAr": "المترجم الفوري",
  "chapters": [
   {
-   "t": "الفصل الأول · جملة شرطية",
+   "title": "الفصل الأول · جملة شرطية",
    "sentences": [
     {
      "en": "Tarek had interpreted at conferences for eleven years, and he had learned to hear two things at once.",
@@ -10199,7 +10199,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · النص الرسمي",
+   "title": "الفصل الثاني · النص الرسمي",
    "sentences": [
     {
      "en": "The official text, prepared in advance, said the reduction would apply in January.",
@@ -10228,7 +10228,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · تمن يومين",
+   "title": "الفصل الثالث · تمن يومين",
    "sentences": [
     {
      "en": "Tarek said that he had heard the condition and had translated what he heard.",
@@ -10257,7 +10257,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · إحدى عشرة جملة",
+   "title": "الفصل الرابع · إحدى عشرة جملة",
    "sentences": [
     {
      "en": "The audit was published in December, before any reduction, and the reduction was postponed to the following year.",
@@ -10403,7 +10403,7 @@ var STORIES_C2_NEW = [
  "titleAr": "المساح",
  "chapters": [
   {
-   "t": "الفصل الأول · خط في الأرض",
+   "title": "الفصل الأول · خط في الأرض",
    "sentences": [
     {
      "en": "The boundary had been drawn in 1954, on paper that had yellowed in a drawer and never once been questioned.",
@@ -10432,7 +10432,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · أسماء على الورق",
+   "title": "الفصل الثاني · أسماء على الورق",
    "sentences": [
     {
      "en": "The paper named two owners, and both had been dead for thirty years.",
@@ -10461,7 +10461,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · الحساب",
+   "title": "الفصل الثالث · الحساب",
    "sentences": [
     {
      "en": "He spent a week measuring the strips, and the total came to four hectares more than the document allowed.",
@@ -10490,7 +10490,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · تسوية",
+   "title": "الفصل الرابع · تسوية",
    "sentences": [
     {
      "en": "The office rejected the report and asked for a survey that matched the document.",
@@ -10634,7 +10634,7 @@ var STORIES_C2_NEW = [
  "titleAr": "السكوت",
  "chapters": [
   {
-   "t": "الفصل الأول · محضر",
+   "title": "الفصل الأول · محضر",
    "sentences": [
     {
      "en": "The committee met on Tuesdays, and its minutes were written by the youngest person in the room.",
@@ -10663,7 +10663,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · جملة واحدة",
+   "title": "الفصل الثاني · جملة واحدة",
    "sentences": [
     {
      "en": "Nabil asked whether the clearing had been decided, and the chairman said that it had been understood.",
@@ -10692,7 +10692,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · السؤال",
+   "title": "الفصل الثالث · السؤال",
    "sentences": [
     {
      "en": "An auditor asked, in August, on what authority the site had been sold.",
@@ -10721,7 +10721,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · قاعدة",
+   "title": "الفصل الرابع · قاعدة",
    "sentences": [
     {
      "en": "The sale was annulled, and the site was offered again with a decision attached to it.",
@@ -10864,7 +10864,7 @@ var STORIES_C2_NEW = [
  "titleAr": "اللغة التانية",
  "chapters": [
   {
-   "t": "الفصل الأول · كلمات قديمة",
+   "title": "الفصل الأول · كلمات قديمة",
    "sentences": [
     {
      "en": "His father had spoken a dialect that the city had been quietly erasing for forty years.",
@@ -10893,7 +10893,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · معلّم",
+   "title": "الفصل الثاني · معلّم",
    "sentences": [
     {
      "en": "The aunt agreed to meet him on Fridays, on condition that he bring no notebook for the first month.",
@@ -10922,7 +10922,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · ورقة",
+   "title": "الفصل الثالث · ورقة",
    "sentences": [
     {
      "en": "The aunt then gave him a paper she had kept since 1979: a list of words in his father's hand.",
@@ -10951,7 +10951,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · حكي",
+   "title": "الفصل الرابع · حكي",
    "sentences": [
     {
      "en": "The aunt refused the visit, and Adel accepted her refusal without arguing, which surprised her.",
@@ -11095,7 +11095,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الموكّل الساكت",
  "chapters": [
   {
-   "t": "الفصل الأول · لا شيء",
+   "title": "الفصل الأول · لا شيء",
    "sentences": [
     {
      "en": "The client had been in custody for eleven days and had said nothing to anyone, which is a right and a problem.",
@@ -11124,7 +11124,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · صورة",
+   "title": "الفصل الثاني · صورة",
    "sentences": [
     {
      "en": "The photograph showed a doorway with a number painted above it, and the number was wrong.",
@@ -11153,7 +11153,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · صمت في القاعة",
+   "title": "الفصل الثالث · صمت في القاعة",
    "sentences": [
     {
      "en": "Salem asked the court to view the recording, and the prosecution said that the gap proved nothing.",
@@ -11182,7 +11182,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · بعد",
+   "title": "الفصل الرابع · بعد",
    "sentences": [
     {
      "en": "The case was dropped in May, and no officer was charged, which Salem had expected.",
@@ -11324,7 +11324,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الصفحة المقطوعة",
  "chapters": [
   {
-   "t": "الفصل الأول · سجل",
+   "title": "الفصل الأول · سجل",
    "sentences": [
     {
      "en": "The parish register had been bound in 1897, and the archivist had been repairing it for a month.",
@@ -11353,7 +11353,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · عائلة",
+   "title": "الفصل الثاني · عائلة",
    "sentences": [
     {
      "en": "In 2023 a man came to read the register and asked, without preamble, about the page.",
@@ -11382,7 +11382,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · الخمسة",
+   "title": "الفصل الثالث · الخمسة",
    "sentences": [
     {
      "en": "The index had been copied in 1953, and the copyist had signed the last page with his initials.",
@@ -11411,7 +11411,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · قرار",
+   "title": "الفصل الرابع · قرار",
    "sentences": [
     {
      "en": "The report was published with the entry described and the name withheld.",
@@ -11556,7 +11556,7 @@ var STORIES_C2_NEW = [
  "titleAr": "التعديل",
  "chapters": [
   {
-   "t": "الفصل الأول · توقيع",
+   "title": "الفصل الأول · توقيع",
    "sentences": [
     {
      "en": "The contract was for a school of eight classrooms, and the drawings were attached to it as an appendix.",
@@ -11585,7 +11585,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · ضغط",
+   "title": "الفصل الثاني · ضغط",
    "sentences": [
     {
      "en": "The engineer said the order was signed and the money was allocated, and that signatures settle arguments.",
@@ -11614,7 +11614,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · معيار",
+   "title": "الفصل الثالث · معيار",
    "sentences": [
     {
      "en": "In August the ministry wrote a standard for crowded schools, which allowed a ninth classroom in exchange for a roof terrace.",
@@ -11643,7 +11643,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · حساب",
+   "title": "الفصل الرابع · حساب",
    "sentences": [
     {
      "en": "The final account was audited in the spring, and the auditor asked why the site had lost three weeks in July.",
@@ -11785,7 +11785,7 @@ var STORIES_C2_NEW = [
  "titleAr": "معجم الأماكن",
  "chapters": [
   {
-   "t": "الفصل الأول · خريطة",
+   "title": "الفصل الأول · خريطة",
    "sentences": [
     {
      "en": "The survey department published a map every five years, and a gazetteer that listed every place on it.",
@@ -11814,7 +11814,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · رفض",
+   "title": "الفصل الثاني · رفض",
    "sentences": [
     {
      "en": "The entry was removed by the editor, who explained that a gazetteer describes administration, not affection.",
@@ -11843,7 +11843,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · 340",
+   "title": "الفصل الثالث · 340",
    "sentences": [
     {
      "en": "The population figure had come from the health centre's vaccination register, which is not a census but is honest.",
@@ -11872,7 +11872,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · موجودة",
+   "title": "الفصل الرابع · موجودة",
    "sentences": [
     {
      "en": "The department replied with the printed map, the gazetteer entry, and the decree's second clause.",
@@ -12014,7 +12014,7 @@ var STORIES_C2_NEW = [
  "titleAr": "العينة",
  "chapters": [
   {
-   "t": "الفصل الأول · سلسلة",
+   "title": "الفصل الأول · سلسلة",
    "sentences": [
     {
      "en": "A water sample is worth nothing without its chain of custody, which is a piece of paper with times and signatures on it.",
@@ -12043,7 +12043,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · ضغط",
+   "title": "الفصل الثاني · ضغط",
    "sentences": [
     {
      "en": "The client's office telephoned twice: the factory needed the result to reopen a line.",
@@ -12072,7 +12072,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · عينة تانية",
+   "title": "الفصل الثالث · عينة تانية",
    "sentences": [
     {
      "en": "The second sample came on Saturday, with every box filled and every signature legible.",
@@ -12101,7 +12101,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · توقيع",
+   "title": "الفصل الرابع · توقيع",
    "sentences": [
     {
      "en": "Hazem trains new technicians on one rule: you sign the times you saw, not the times you were told.",
@@ -12243,7 +12243,7 @@ var STORIES_C2_NEW = [
  "titleAr": "جرد الليل",
  "chapters": [
   {
-   "t": "الفصل الأول · فرق",
+   "title": "الفصل الأول · فرق",
    "sentences": [
     {
      "en": "The branch's cash was counted twice a day, and the two counts had disagreed for nine days in a row.",
@@ -12272,7 +12272,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · ورقة",
+   "title": "الفصل الثاني · ورقة",
    "sentences": [
     {
      "en": "The sheets arrived after three weeks, and they had been retyped.",
@@ -12301,7 +12301,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · سؤال",
+   "title": "الفصل الثالث · سؤال",
    "sentences": [
     {
      "en": "The internal auditor asked him what he thought was happening, and Rami refused to guess.",
@@ -12330,7 +12330,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · إجراء",
+   "title": "الفصل الرابع · إجراء",
    "sentences": [
     {
      "en": "The bank changed the rule in March: two people count on Fridays, and both sign.",
@@ -12472,7 +12472,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الشاهد التاني",
  "chapters": [
   {
-   "t": "الفصل الأول · شهادة",
+   "title": "الفصل الأول · شهادة",
    "sentences": [
     {
      "en": "The first witness had seen a man run from the shop at 9:20, and he had said so three times.",
@@ -12501,7 +12501,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · سطرين",
+   "title": "الفصل الثاني · سطرين",
    "sentences": [
     {
      "en": "The second witness stood in the box and repeated his two lines, and then the lawyer asked him a third question.",
@@ -12530,7 +12530,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · عمارة",
+   "title": "الفصل الثالث · عمارة",
    "sentences": [
     {
      "en": "The car in his account was found in the building's garage, and it belonged to the first witness's brother.",
@@ -12559,7 +12559,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · بعد",
+   "title": "الفصل الرابع · بعد",
    "sentences": [
     {
      "en": "The charge was withdrawn in June, and the first witness was charged with wasting police time.",
@@ -12700,7 +12700,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الماكينة القديمة",
  "chapters": [
   {
-   "t": "الفصل الأول · مخرطة",
+   "title": "الفصل الأول · مخرطة",
    "sentences": [
     {
      "en": "The lathe in the workshop had been built in 1963 and had never been replaced, only repaired.",
@@ -12729,7 +12729,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · قياس",
+   "title": "الفصل الثاني · قياس",
    "sentences": [
     {
      "en": "Zaki took the bearing apart on the bench and measured it eleven times.",
@@ -12758,7 +12758,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · تصنيع",
+   "title": "الفصل الثالث · تصنيع",
    "sentences": [
     {
      "en": "A machinist two streets away agreed to cut the part from a block of bronze, if Zaki supplied the drawing and the tolerance.",
@@ -12787,7 +12787,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · نسخة",
+   "title": "الفصل الرابع · نسخة",
    "sentences": [
     {
      "en": "Zaki filed the drawing in a plastic sleeve and wrote the dimensions on the back, in pencil.",
@@ -12930,7 +12930,7 @@ var STORIES_C2_NEW = [
  "titleAr": "رئيس الميناء",
  "chapters": [
   {
-   "t": "الفصل الأول · إغلاق",
+   "title": "الفصل الأول · إغلاق",
    "sentences": [
     {
      "en": "The harbour closed for four hours whenever the swell passed two metres, and the rule had been written after a sinking.",
@@ -12959,7 +12959,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · ضغط",
+   "title": "الفصل الثاني · ضغط",
    "sentences": [
     {
      "en": "The ministry asked whether the rule could be applied with discretion, and Anwar asked who would sign the discretion.",
@@ -12988,7 +12988,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · جلسة",
+   "title": "الفصل الثالث · جلسة",
    "sentences": [
     {
      "en": "In January a committee met to review the harbour rules, and Anwar was invited as a witness.",
@@ -13017,7 +13017,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · سجل",
+   "title": "الفصل الرابع · سجل",
    "sentences": [
     {
      "en": "The ferry company bought a larger boat in the spring, and the larger boat could sail in a two-metre swell.",
@@ -13158,7 +13158,7 @@ var STORIES_C2_NEW = [
  "titleAr": "إنذار الضريبة",
  "chapters": [
   {
-   "t": "الفصل الأول · ورقة",
+   "title": "الفصل الأول · ورقة",
    "sentences": [
     {
      "en": "The notice arrived in March and demanded four years of tax on a shop that had closed in 2019.",
@@ -13187,7 +13187,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · سجل",
+   "title": "الفصل الثاني · سجل",
    "sentences": [
     {
      "en": "He asked to see the register for 2019, and the request took three visits and one written application.",
@@ -13216,7 +13216,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · تفتيش",
+   "title": "الفصل الثالث · تفتيش",
    "sentences": [
     {
      "en": "An inspector came in June and opened the volume on a table in front of Kamel.",
@@ -13245,7 +13245,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · تسوية",
+   "title": "الفصل الرابع · تسوية",
    "sentences": [
     {
      "en": "The demand was cancelled in August, and the office was asked to enter the 2019 settlement in the register.",
@@ -13388,7 +13388,7 @@ var STORIES_C2_NEW = [
  "titleAr": "مية الليل",
  "chapters": [
   {
-   "t": "الفصل الأول · دور",
+   "title": "الفصل الأول · دور",
    "sentences": [
     {
      "en": "The canal ran for eleven hours a day in summer, and every farm took its turn by a schedule agreed in 1994.",
@@ -13417,7 +13417,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · اجتماع",
+   "title": "الفصل الثاني · اجتماع",
    "sentences": [
     {
      "en": "The water users' association met on Fridays, and the upper farms had four votes to the lower farms' three.",
@@ -13446,7 +13446,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · ليلة",
+   "title": "الفصل الثالث · ليلة",
    "sentences": [
     {
      "en": "At two in the morning the canal carried four hundred litres a second at the top and ninety at the bottom.",
@@ -13475,7 +13475,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · جدول جديد",
+   "title": "الفصل الرابع · جدول جديد",
    "sentences": [
     {
      "en": "The schedule was rewritten in September: the night water belongs to the lower farms, and the hoses are counted.",
@@ -13617,7 +13617,7 @@ var STORIES_C2_NEW = [
  "titleAr": "الجرس اللي ما اتضربش",
  "chapters": [
   {
-   "t": "الفصل الأول · الدور",
+   "title": "الفصل الأول · الدور",
    "sentences": [
     {
      "en": "The bell on the headland had been rung at the same hour for ninety years, and no keeper had ever been thanked for ringing it.",
@@ -13646,7 +13646,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · الفجر",
+   "title": "الفصل الثاني · الفجر",
    "sentences": [
     {
      "en": "At half past four the eastern channel closed on a fishing boat that had been making for it since midnight.",
@@ -13675,7 +13675,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · التحقيق",
+   "title": "الفصل الثالث · التحقيق",
    "sentences": [
     {
      "en": "The harbour authority held an inquiry in April, and the question was not whether the boat had struck, but why the bell had not been rung.",
@@ -13704,7 +13704,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · العلامة",
+   "title": "الفصل الرابع · العلامة",
    "sentences": [
     {
      "en": "The authority changed the rule in June: the bell is rung when the mark is covered, whatever the hour and whatever the sky.",
@@ -13848,7 +13848,7 @@ var STORIES_C2_NEW = [
  "titleAr": "دين بالمثل",
  "chapters": [
   {
-   "t": "الفصل الأول · الدفتر",
+   "title": "الفصل الأول · الدفتر",
    "sentences": [
     {
      "en": "In the village a favour was recorded in a small notebook kept by the shopkeeper, and the notebook was the only bank anybody trusted.",
@@ -13877,7 +13877,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · السؤال",
+   "title": "الفصل الثاني · السؤال",
    "sentences": [
     {
      "en": "The question was put to the men after Friday prayer, and it divided them.",
@@ -13906,7 +13906,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · العرض",
+   "title": "الفصل الثالث · العرض",
    "sentences": [
     {
      "en": "Yousef offered to pay the widow for the six days at the city rate, and she refused the money and asked for two days of his own labour instead.",
@@ -13935,7 +13935,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · الرصيد",
+   "title": "الفصل الرابع · الرصيد",
    "sentences": [
     {
      "en": "By the autumn Yousef had cleared the six days, and the notebook showed nothing owed in either direction.",
@@ -14078,7 +14078,7 @@ var STORIES_C2_NEW = [
  "titleAr": "رأي تاني",
  "chapters": [
   {
-   "t": "الفصل الأول · الحالة",
+   "title": "الفصل الأول · الحالة",
    "sentences": [
     {
      "en": "The district clinic had one doctor, four nurses, and a rule that any fever lasting five days was to be sent to the hospital in the capital.",
@@ -14107,7 +14107,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثاني · رأي تاني",
+   "title": "الفصل الثاني · رأي تاني",
    "sentences": [
     {
      "en": "The hospital doctor looked at the referral, at the boy, and at the blood result from the clinic, and asked who had ordered the test.",
@@ -14136,7 +14136,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الثالث · القاعدة",
+   "title": "الفصل الثالث · القاعدة",
    "sentences": [
     {
      "en": "The five-day rule had been written when the clinic had no blood analyser and no telephone line that worked in the rain.",
@@ -14165,7 +14165,7 @@ var STORIES_C2_NEW = [
    ]
   },
   {
-   "t": "الفصل الرابع · المراجعة",
+   "title": "الفصل الرابع · المراجعة",
    "sentences": [
     {
      "en": "The review took fourteen months, which Fathi said was longer than the rule had been useful.",
