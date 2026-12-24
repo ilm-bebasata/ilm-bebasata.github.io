@@ -111,6 +111,23 @@ function paintPos(word,key){
 function openSheet(word,si,sentence){
   SH.word=word; SH.key=norm(word);
   SH.ar=R.story?(R.story.gloss[SH.key]||""):"";
+  /* مفيش معنى للكلمة المصرّفة؟ نجرّب جذرها (supplied → supply) وبعدين القاموس العام. */
+  if(!SH.ar){
+    var bases=[];
+    if(/ies$/.test(SH.key)) bases.push(SH.key.replace(/ies$/,"y"));
+    if(/ied$/.test(SH.key)) bases.push(SH.key.replace(/ied$/,"y"));
+    if(/ing$/.test(SH.key)) bases.push(SH.key.replace(/ing$/,""), SH.key.replace(/ing$/,"e"));
+    if(/ed$/.test(SH.key)) bases.push(SH.key.replace(/ed$/,""), SH.key.replace(/ed$/,"e"));
+    if(/es$/.test(SH.key)) bases.push(SH.key.replace(/es$/,""));
+    if(/s$/.test(SH.key)) bases.push(SH.key.replace(/s$/,""));
+    if(/ly$/.test(SH.key)) bases.push(SH.key.replace(/ly$/,""));
+    for(var bi=0;bi<bases.length;bi++){
+      var b2=bases[bi];
+      if(b2&&R.story&&R.story.gloss&&R.story.gloss[b2]){SH.ar=R.story.gloss[b2];break;}
+      if(b2&&window.HK_MSA&&window.HK_MSA[b2]){SH.ar=window.HK_MSA[b2];break;}
+    }
+  }
+  if(!SH.ar&&window.HK_MSA) SH.ar=window.HK_MSA[SH.key]||"";
   if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
   SH.ctx=sentence||"";
   document.getElementById("shWord").textContent=word;
