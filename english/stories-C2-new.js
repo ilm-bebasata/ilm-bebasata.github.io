@@ -10392,6 +10392,467 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 2
+},
+{
+ "id": "c2-the-surveyor",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "market",
+ "title": "The Surveyor",
+ "titleAr": "المساح",
+ "chapters": [
+  {
+   "t": "الفصل الأول · خط في الأرض",
+   "sentences": [
+    {
+     "en": "The boundary had been drawn in 1954, on paper that had yellowed in a drawer and never once been questioned.",
+     "ar": "الحدود اترسمت في 1954، على ورق اصفرّ في درج ومحدش سأل عنه ولا مرة."
+    },
+    {
+     "en": "Hamza was hired to walk it, to measure it, and to say whether the paper still described the ground.",
+     "ar": "حمزة اتأجّر يمشي عليها ويقيسها ويقول إذا كان الورق لسه بيوصف الأرض."
+    },
+    {
+     "en": "He began at the north corner, where a fig tree had been standing for longer than any record remembered.",
+     "ar": "بدأ من الركن الشمالي، حيث شجرة تين واقفة أطول من أي سجل يفتكرها."
+    },
+    {
+     "en": "The tree was not on the paper, and the paper's corner was eleven metres from where the tree stood.",
+     "ar": "الشجرة مش على الورق، وركن الورق على بعد حداشر متر من مكان الشجرة."
+    },
+    {
+     "en": "He measured the difference twice, then sat down in the shade and looked at the fields without writing.",
+     "ar": "قاس الفرق مرتين، وبعدين قعد في الضل وشاف الأراضي من غير ما يكتب."
+    },
+    {
+     "en": "Eleven metres of good soil is not an error; it is a decision that somebody made and nobody recorded.",
+     "ar": "حداشر متر من أرض كويسة مش غلطة؛ ده قرار حد اخده ومحدش سجّله."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · أسماء على الورق",
+   "sentences": [
+    {
+     "en": "The paper named two owners, and both had been dead for thirty years.",
+     "ar": "الورق كان بيسمّي مالكين، والاتنين ميتين من تلاتين سنة."
+    },
+    {
+     "en": "Their heirs farmed the land in strips that followed the old irrigation channels, not the paper's straight lines.",
+     "ar": "ورثتهم بيزرعوا الأرض شرايط على المجاري القديمة، مش على خطوط الورق المستقيمة."
+    },
+    {
+     "en": "Hamza drew the strips as he found them, and the drawing looked nothing like the document.",
+     "ar": "حمزة رسم الشرايط زي ما لقاها، والرسم ما شبهش الوثيقة خالص."
+    },
+    {
+     "en": "A lawyer told him that the document was the law and the drawing was an opinion.",
+     "ar": "محامي قاله إن الوثيقة هي القانون والرسم مجرد رأي."
+    },
+    {
+     "en": "He asked what happened when the law and the ground disagreed, and the lawyer said that the ground usually lost.",
+     "ar": "سأل بيحصل إيه لما القانون والأرض يختلفوا، والمحامي قال إن الأرض عادةً بتخسر."
+    },
+    {
+     "en": "Hamza wrote that sentence in his notebook and underlined it twice.",
+     "ar": "حمزة كتب الجملة دي في نوتته وخطّ تحتها مرتين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الحساب",
+   "sentences": [
+    {
+     "en": "He spent a week measuring the strips, and the total came to four hectares more than the document allowed.",
+     "ar": "قضى أسبوع بيقيس الشرايط، والمجموع طلع أربع هكتارات أكتر من اللي الوثيقة بتسمح بيه."
+    },
+    {
+     "en": "Four hectares is not a rounding mistake; it is a field, a family, and a season of work.",
+     "ar": "أربع هكتارات مش غلطة تقريب؛ دي أرض وعيلة وموسم شغل."
+    },
+    {
+     "en": "The heirs had paid tax on the extra land for twenty years, and the receipts were in a tin box.",
+     "ar": "الورثة دفعوا ضريبة على الأرض الزيادة عشرين سنة، والإيصالات في علبة صفيح."
+    },
+    {
+     "en": "The receipts had been issued by the same office that now held the 1954 document.",
+     "ar": "الإيصالات كانت صادرة من نفس المكتب اللي دلوقتي شايل وثيقة 1954."
+    },
+    {
+     "en": "Hamza photographed the receipts, the strips, and the fig tree, and put them in one folder.",
+     "ar": "حمزة صوّر الإيصالات والشرايط وشجرة التين، وحطهم في ملف واحد."
+    },
+    {
+     "en": "Then he wrote a report whose first sentence was: the document is older than the facts it describes.",
+     "ar": "وبعدين كتب تقرير أول جملة فيه: الوثيقة أقدم من الحقائق اللي بتوصفها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · تسوية",
+   "sentences": [
+    {
+     "en": "The office rejected the report and asked for a survey that matched the document.",
+     "ar": "المكتب رفض التقرير وطلب مسح يطابق الوثيقة."
+    },
+    {
+     "en": "Hamza refused, in writing, in four lines, and attached the folder.",
+     "ar": "حمزة رفض، كتابةً، في أربع سطور، وأرفق الملف."
+    },
+    {
+     "en": "The case went to a committee that met twice a year, and it waited eighteen months for a hearing.",
+     "ar": "القضية راحت لجنة بتجتمع مرتين في السنة، واستنت تمنتاشر شهر لحد الجلسة."
+    },
+    {
+     "en": "At the hearing the office produced the 1954 paper, and Hamza produced the tax receipts.",
+     "ar": "في الجلسة المكتب طلّع ورق 1954، وحمزة طلّع إيصالات الضريبة."
+    },
+    {
+     "en": "The committee ruled that a document loses its authority when the same authority has been collecting tax against it.",
+     "ar": "اللجنة حكمت إن الوثيقة بتفقد سلطتها لما نفس الجهة تكون بتجبّي ضريبة ضدها."
+    },
+    {
+     "en": "The boundary was redrawn along the channels in 2020, and the fig tree stayed where it had always been.",
+     "ar": "الحدود اترسمت تاني على المجاري في 2020، وشجرة التين فضلت مكانها زي ما كانت دايماً."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "boundary": "حدود",
+  "surveyor": "مساح",
+  "hectares": "هكتار",
+  "heirs": "ورثة",
+  "strips": "شرايط أرض",
+  "irrigation channels": "مجاري الري",
+  "document": "وثيقة",
+  "receipts": "إيصالات",
+  "tin box": "علبة صفيح",
+  "hearing": "جلسة",
+  "ruled": "حكمت",
+  "redrawn": "أُعيد رسمها",
+  "authority": "سلطة"
+ },
+ "key": [
+  {
+   "w": "boundary",
+   "ar": "حدود"
+  },
+  {
+   "w": "surveyor",
+   "ar": "مساح"
+  },
+  {
+   "w": "heirs",
+   "ar": "ورثة"
+  },
+  {
+   "w": "irrigation channels",
+   "ar": "مجاري الري"
+  },
+  {
+   "w": "receipts",
+   "ar": "إيصالات"
+  },
+  {
+   "w": "hearing",
+   "ar": "جلسة"
+  },
+  {
+   "w": "ruled",
+   "ar": "حكمت"
+  },
+  {
+   "w": "redrawn",
+   "ar": "أُعيد رسمها"
+  },
+  {
+   "w": "hectares",
+   "ar": "هكتارات"
+  },
+  {
+   "w": "document",
+   "ar": "وثيقة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "Eleven metres of good soil is not an error",
+    "b": "فاعل جمعي بمعنى كتلة واحدة بياخد فعل مفرد (is)، وده أسلوب تأكيد."
+   },
+   {
+    "t": "a document loses its authority when the same authority has been collecting tax",
+    "b": "when + المضارع التام المستمر: السبب مستمر لسنين قبل الحكم."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The document is older than the facts it describes."
+   },
+   {
+    "type": "choice",
+    "q": "What did the four hectares represent?",
+    "options": [
+     "A field, a family, and a season of work",
+     "A rounding mistake",
+     "A new purchase"
+    ],
+    "answer": "A field, a family, and a season of work"
+   },
+   {
+    "type": "choice",
+    "q": "Why did the committee rule for the heirs?",
+    "options": [
+     "The same office had collected tax against its own document",
+     "The document was lost",
+     "The surveyor was a relative"
+    ],
+    "answer": "The same office had collected tax against its own document"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what made the difference in the case?",
+    "answer": "Not the surveyor's opinion, but the tax receipts: the office itself had been treating the extra land as real for twenty years."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 3
+},
+{
+ "id": "c2-the-silence",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 9,
+ "art": "office",
+ "title": "The Silence",
+ "titleAr": "السكوت",
+ "chapters": [
+  {
+   "t": "الفصل الأول · محضر",
+   "sentences": [
+    {
+     "en": "The committee met on Tuesdays, and its minutes were written by the youngest person in the room.",
+     "ar": "اللجنة كانت بتجتمع الثلاثاي، ومحضرها بيكتبه أصغر واحد في الأوضة."
+    },
+    {
+     "en": "Nabil had held that pen for two years, and he had learned that what is not written did not happen.",
+     "ar": "نبيل مسك القلم ده سنتين، واتعلم إن اللي ما اتكتبش ما حصلش."
+    },
+    {
+     "en": "In March the chairman said, in passing, that the eastern site had been cleared.",
+     "ar": "في مارس الرئيس قال، في الكلام، إن الموقع الشرقي اتفضّى."
+    },
+    {
+     "en": "Two members looked at the table, and one asked a question about the budget instead.",
+     "ar": "عضوين بصّوا في الطربيزة، وواحد سأل سؤال عن الميزانية بدالها."
+    },
+    {
+     "en": "Nabil wrote: the eastern site was reported cleared; no decision recorded.",
+     "ar": "نبيل كتب: اتقال إن الموقع الشرقي اتفضّى؛ مفيش قرار مسجل."
+    },
+    {
+     "en": "The chairman read the minutes the next morning and asked him to remove the second clause.",
+     "ar": "الرئيس قرا المحضر الصبح وطلب منه يشيل الجزء التاني."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · جملة واحدة",
+   "sentences": [
+    {
+     "en": "Nabil asked whether the clearing had been decided, and the chairman said that it had been understood.",
+     "ar": "نبيل سأل إذا كان الإخلاء اتقرر، والرئيس قال إنه كان مفهوم."
+    },
+    {
+     "en": "Understood by whom, Nabil asked, and the chairman said that this was not the place for a seminar.",
+     "ar": "فهمه مين، سأل نبيل، والرئيس قال إن ده مش مكان سيمنار."
+    },
+    {
+     "en": "Nabil removed the clause, and wrote instead: the eastern site was discussed.",
+     "ar": "نبيل شال الجزء، وكتب بداله: الموقع الشرقي اتكلموا فيه."
+    },
+    {
+     "en": "He kept his own copy of the original page, in a folder that nobody else had seen.",
+     "ar": "احتفظ بنسخة من الصفحة الأصلية، في ملف محدش شافه."
+    },
+    {
+     "en": "In June the eastern site was sold, and the file contained no decision to sell it.",
+     "ar": "في يونيو الموقع الشرقي اتباع، والملف ما كانش فيه قرار بالبيع."
+    },
+    {
+     "en": "The buyer had paid a price that a decision would have raised.",
+     "ar": "المشتري دفع سعر كان القرار هيرفعه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · السؤال",
+   "sentences": [
+    {
+     "en": "An auditor asked, in August, on what authority the site had been sold.",
+     "ar": "مراجع سأل، في أغسطس، بأي سلطة الموقع اتباع."
+    },
+    {
+     "en": "The file produced four pages of correspondence and not one line of decision.",
+     "ar": "الملف طلّع أربع صفحات مراسلات ولا سطر قرار واحد."
+    },
+    {
+     "en": "The chairman said that the committee had agreed, and the auditor asked for the minute of the agreement.",
+     "ar": "الرئيس قال إن اللجنة وافقت، والمراجع طلب محضر الموافقة."
+    },
+    {
+     "en": "There was no minute, and the chairman looked at Nabil, who was holding the pen.",
+     "ar": "ما كانش فيه محضر، والرئيس بصّ لنبيل، اللي كان ماسك القلم."
+    },
+    {
+     "en": "Nabil said that he had written what he had been asked to write, and that he had kept the page he had been asked to change.",
+     "ar": "نبيل قال إنه كتب اللي اتطلب منه يكتبه، وإنه احتفظ بالصفحة اللي اتطلب منه يغيرها."
+    },
+    {
+     "en": "He put the folder on the table, and the room was quiet for a length of time nobody measured.",
+     "ar": "حط الملف على الطربيزة، والأوضة سكتت مدة محدش قاسها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · قاعدة",
+   "sentences": [
+    {
+     "en": "The sale was annulled, and the site was offered again with a decision attached to it.",
+     "ar": "البيع اتلغى، والموقع اتعرض تاني ومعاه قرار."
+    },
+    {
+     "en": "The committee adopted a rule that same month: no decision, no minute, no action.",
+     "ar": "اللجنة تبنت قاعدة نفس الشهر: مفيش قرار، مفيش محضر، مفيش تنفيذ."
+    },
+    {
+     "en": "Nabil kept the pen, and he began reading the minutes aloud before they were signed.",
+     "ar": "نبيل فضل ماسك القلم، وبدأ يقرا المحضر بصوت عالي قبل ما يتوقّع."
+    },
+    {
+     "en": "The chairman retired the following year and wrote him a letter that said one thing: you were right.",
+     "ar": "الرئيس اتقاعد السنة اللي بعدها وكتبله جواب بيقول حاجة واحدة: كنت صح."
+    },
+    {
+     "en": "Nabil filed the letter with the page he had been asked to change, and he shows neither to anyone.",
+     "ar": "نبيل حط الجواب مع الصفحة اللي اتطلب منه يغيرها، ومش بيوري الاتنين لحد."
+    },
+    {
+     "en": "He says the minutes are not a record of what happened; they are a record of what was agreed to be said.",
+     "ar": "بيقول إن المحضر مش سجل للي حصل؛ المحضر سجل للي اتوافق على قوله."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "minutes": "محضر اجتماع",
+  "chairman": "رئيس اللجنة",
+  "in passing": "في الكلام",
+  "clause": "بند",
+  "cleared": "أُفرغ/فُضّي",
+  "auditor": "مراجع",
+  "correspondence": "مراسلات",
+  "annulled": "أُلغي",
+  "adopted": "تبنّى",
+  "seminar": "حلقة نقاش",
+  "authority": "سلطة",
+  "file": "ملف"
+ },
+ "key": [
+  {
+   "w": "minutes",
+   "ar": "محضر اجتماع"
+  },
+  {
+   "w": "chairman",
+   "ar": "رئيس اللجنة"
+  },
+  {
+   "w": "clause",
+   "ar": "بند"
+  },
+  {
+   "w": "auditor",
+   "ar": "مراجع"
+  },
+  {
+   "w": "annulled",
+   "ar": "أُلغي"
+  },
+  {
+   "w": "adopted",
+   "ar": "تبنّى"
+  },
+  {
+   "w": "correspondence",
+   "ar": "مراسلات"
+  },
+  {
+   "w": "cleared",
+   "ar": "أُفرغ"
+  },
+  {
+   "w": "in passing",
+   "ar": "في الكلام"
+  },
+  {
+   "w": "authority",
+   "ar": "سلطة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "what is not written did not happen",
+    "b": "تركيب اسمي بفعلين في الماضي/المضارع: القاعدة بصيغة حكمة."
+   },
+   {
+    "t": "Understood by whom",
+    "b": "سؤال مختصر بمبني للمجهول بدون فعل مساعد — أسلوب اعتراض راقي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "No decision, no minute, no action."
+   },
+   {
+    "type": "choice",
+    "q": "What did Nabil write instead of the removed clause?",
+    "options": [
+     "The eastern site was discussed",
+     "The eastern site was cleared",
+     "Nothing at all"
+    ],
+    "answer": "The eastern site was discussed"
+   },
+   {
+    "type": "choice",
+    "q": "Why was the sale annulled?",
+    "options": [
+     "The file had no decision, only correspondence",
+     "The price was too low",
+     "The buyer withdrew"
+    ],
+    "answer": "The file had no decision, only correspondence"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what does Nabil believe minutes are for?",
+    "answer": "Not to describe events, but to record what the committee agreed to be said, which is what makes a decision real."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 4
 }
 ];
 
