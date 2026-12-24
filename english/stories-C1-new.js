@@ -14411,6 +14411,695 @@ var STORIES_C1_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 31
+},
+{
+ "id": "c1-the-quiet-room",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "door",
+ "title": "The Quiet Room",
+ "titleAr": "الأوضة الهادية",
+ "chapters": [
+  {
+   "t": "الفصل الأول · تسع أسرّة",
+   "sentences": [
+    {
+     "en": "Adel worked the night desk at the hospital, and part of the job was writing the bed count at midnight.",
+     "ar": "عادل كان بيشتغل مكتب الليل في المستشفى، وجزء من الشغل إنه يكتب عدد الأسرّة نص الليل."
+    },
+    {
+     "en": "The paper said nine beds in the quiet room, and the quiet room had had nine beds since 1998.",
+     "ar": "الورق كان بيقول تسع أسرّة في الأوضة الهادية، والأوضة الهادية فيها تسع أسرّة من 1998."
+    },
+    {
+     "en": "One night he walked the corridor to check the oxygen cylinders and counted eight.",
+     "ar": "ليلة عدّى في الطرقة يتأكد من أسطوانات الأكسجين وعدّ تمانية."
+    },
+    {
+     "en": "He counted again, and the ninth bed was not missing; the space where it had stood was tiled over.",
+     "ar": "عدّ تاني، والتسعيبة مش ناقصة؛ المكان اللي كانت واقفة فيه كان مبلّط."
+    },
+    {
+     "en": "He asked the day supervisor, who said that the bed had been removed in the summer for repairs.",
+     "ar": "سأل مشرف النهار، اللي قال إن السرير اتشال في الصيف للتصليح."
+    },
+    {
+     "en": "The paper had not been changed, and the paper was what the ministry paid for.",
+     "ar": "الورق ما اتغيرش، والورق هو اللي الوزارة بتدفع عليه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · السجل",
+   "sentences": [
+    {
+     "en": "Adel opened the admissions book and read the entries for July.",
+     "ar": "عادل فتح دفتر الدخول وقرا قيود يوليو."
+    },
+    {
+     "en": "On the night the bed was removed, three patients had been admitted to the quiet room.",
+     "ar": "في الليلة اللي اتشال فيها السرير، تلات مرضى اتدخلوا الأوضة الهادية."
+    },
+    {
+     "en": "One of them had been moved to another ward at two in the morning, and the reason written was crowding.",
+     "ar": "واحد منهم اتنقل عنبر تاني الساعة اتنين بالليل، والسبب المكتوب كان الزحمة."
+    },
+    {
+     "en": "The ward was not crowded; the ward had a bed that no longer existed.",
+     "ar": "العنبر ما كانش زحم؛ العنبر كان فيه سرير مش موجود."
+    },
+    {
+     "en": "The patient's family had been told that the hospital was full, and they had accepted it.",
+     "ar": "أهل المريض اتقالهم إن المستشفى مليان، وقبلوا."
+    },
+    {
+     "en": "Adel wrote the number nine on the midnight sheet, as he had done for eleven years, and then he crossed it out.",
+     "ar": "عادل كتب رقم تسعة في ورقة نص الليل، زي ما عمل حداشر سنة، وبعدين شخطه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تصحيح",
+   "sentences": [
+    {
+     "en": "He wrote eight, and beside it: bed removed in July, records not updated.",
+     "ar": "كتب تمانية، وجنبها: السرير اتشال في يوليو، السجلات ما اتحدّثتش."
+    },
+    {
+     "en": "The morning supervisor told him that a correction of that kind needed a form and two signatures.",
+     "ar": "مشرف الصبح قاله إن تصحيح من النوع ده محتاج استمارة وتوقيعين."
+    },
+    {
+     "en": "Adel filled the form, and the second signature was refused for three weeks.",
+     "ar": "عادل ملا الاستمارة، والتوقيع التاني اترفض تلات أسابيع."
+    },
+    {
+     "en": "Meanwhile the sheet said nine every night, and every night he wrote eight and attached a note.",
+     "ar": "في الوقت ده الورقة كانت بتقول تسعة كل ليلة، وكل ليلة هو بيكتب تمانية ويحط ملاحظة."
+    },
+    {
+     "en": "In October a ministry audit compared the sheets with the admissions book, and the two did not match.",
+     "ar": "في أكتوبر مراجعة الوزارة قارنت الورق بدفتر الدخول، والاتنين ما طابقوش."
+    },
+    {
+     "en": "The audit asked why one clerk had written eight while the hospital had claimed nine.",
+     "ar": "المراجعة سألت ليه موظف واحد كتب تمانية والمستشفى بتطالب بتسعة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · سرير رجع",
+   "sentences": [
+    {
+     "en": "The bed was returned in November, repaired, and bolted to the floor in the same tiled square.",
+     "ar": "السرير رجع في نوفمبر، مصلّح، ومربوط في الأرض في نفس المربع المبلّط."
+    },
+    {
+     "en": "Adel wrote nine again, and this time the number was true.",
+     "ar": "عادل كتب تسعة تاني، والمرة دي الرقم كان صح."
+    },
+    {
+     "en": "The patient who had been moved at two in the morning came back to the quiet room in December for a check-up.",
+     "ar": "المريض اللي اتنقل الساعة اتنين بالليل رجع الأوضة الهادية في ديسمبر للفحص."
+    },
+    {
+     "en": "He did not remember Adel, and Adel did not tell him anything.",
+     "ar": "ما افتكرش عادل، وعادل ما قالهوش أي حاجة."
+    },
+    {
+     "en": "The audit's report used one sentence about the clerk, and it was not a complaint.",
+     "ar": "تقرير المراجعة استخدم جملة واحدة عن الموظف، وما كانتش شكوى."
+    },
+    {
+     "en": "Adel still counts the beds at midnight, and he still writes what he counts.",
+     "ar": "عادل لسه بيعدّ الأسرّة نص الليل، ولسه بيكتب اللي عدّه."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "ward": "عنبر في مستشفى",
+  "bed count": "عدد الأسرّة",
+  "oxygen cylinders": "أسطوانات أكسجين",
+  "tiled over": "مبلّط",
+  "supervisor": "مشرف",
+  "admissions book": "دفتر الدخول",
+  "crowding": "زحمة",
+  "audit": "مراجعة",
+  "clerk": "موظف",
+  "check-up": "فحص",
+  "bolted": "مربوط بمسامير",
+  "records": "سجلات"
+ },
+ "key": [
+  {
+   "w": "ward",
+   "ar": "عنبر"
+  },
+  {
+   "w": "audit",
+   "ar": "مراجعة"
+  },
+  {
+   "w": "admissions book",
+   "ar": "دفتر الدخول"
+  },
+  {
+   "w": "supervisor",
+   "ar": "مشرف"
+  },
+  {
+   "w": "oxygen cylinders",
+   "ar": "أسطوانات أكسجين"
+  },
+  {
+   "w": "crowding",
+   "ar": "زحمة"
+  },
+  {
+   "w": "clerk",
+   "ar": "موظف"
+  },
+  {
+   "w": "check-up",
+   "ar": "فحص"
+  },
+  {
+   "w": "tiled over",
+   "ar": "مبلّط"
+  },
+  {
+   "w": "records",
+   "ar": "سجلات"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the space where it had stood",
+    "b": "where + الماضي التام: المكان اللي كان واقف فيه قبل كده."
+   },
+   {
+    "t": "a correction of that kind needed a form",
+    "b": "of that kind بدل صفة: تصحيح من النوع ده — أسلوب اسمي مختصر."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The paper said nine beds, and the quiet room had eight."
+   },
+   {
+    "type": "choice",
+    "q": "Why was the ninth bed missing?",
+    "options": [
+     "It had been removed for repairs and the records were not updated",
+     "A patient took it",
+     "It was moved to another hospital"
+    ],
+    "answer": "It had been removed for repairs and the records were not updated"
+   },
+   {
+    "type": "choice",
+    "q": "What did Adel write on the midnight sheet?",
+    "options": [
+     "Eight, with a note explaining why",
+     "Nine, as always",
+     "Nothing at all"
+    ],
+    "answer": "Eight, with a note explaining why"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the audit treat Adel's number kindly?",
+    "answer": "Because he had written the truth every night and attached the reason, so the wrong number belonged to the records and not to him."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 32
+},
+{
+ "id": "c1-the-second-harvest",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "garden",
+ "title": "The Second Harvest",
+ "titleAr": "الحصاد التاني",
+ "chapters": [
+  {
+   "t": "الفصل الأول · خلايا ميتة",
+   "sentences": [
+    {
+     "en": "Fathy kept forty hives at the edge of the fields, and the bees had been with his family for three generations.",
+     "ar": "فتحي كان عنده أربعين خلية على حدود الأراضي، والنحل كان مع عيلته تلات أجيال."
+    },
+    {
+     "en": "In April he found the first hive silent, and by the end of the week he had lost nineteen.",
+     "ar": "في أبريل لقى أول خلية ساكتة، وقبل آخر الأسبوع خسر تسعتاشر."
+    },
+    {
+     "en": "The bees were on the ground, and the frames were clean, which is worse than finding them robbed.",
+     "ar": "النحل كان على الأرض، والبراويز نضيفة، وده أسوأ من إنه يلاقيهم مسروقين."
+    },
+    {
+     "en": "He took three dead bees to the agricultural office and asked for a test.",
+     "ar": "خد تلات نحلات ميتين لمكتب الزراعة وطلب تحليل."
+    },
+    {
+     "en": "The clerk said the test would take a month and cost more than the hive.",
+     "ar": "الموظف قال إن التحليل هياخد شهر وهيكلف أكتر من الخلية."
+    },
+    {
+     "en": "Fathy went home and wrote down everything he knew: the dates, the weather, the hour of each death.",
+     "ar": "فتحي رجع بيته وكتب كل حاجة يعرفها: التواريخ والجو وساعة كل موت."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الجيران",
+   "sentences": [
+    {
+     "en": "The fields around the hives belonged to four families, and three of them grew clover.",
+     "ar": "الأراضي اللي حوالين الخلايا كانت لأربع عيلات، وتلاتة منهم بيزرعوا برسيم."
+    },
+    {
+     "en": "The fourth had planted cotton and had sprayed it twice in April.",
+     "ar": "الرابعة كانت زارعة قطن ورشّته مرتين في أبريل."
+    },
+    {
+     "en": "Spraying cotton in the morning kills bees that are working; spraying at night, when they are inside, does not.",
+     "ar": "رش القطن الصبح بيقتل النحل اللي بيشتغل؛ والرش بالليل، وهو جوّه، ما بيقتلوش."
+    },
+    {
+     "en": "Fathy did not accuse anyone, because an accusation without a paper is a quarrel.",
+     "ar": "فتحي ما اتهمش حد، لأن اتهام من غير ورقة خناقة."
+    },
+    {
+     "en": "He asked the agricultural office for the spraying schedule, and the schedule was a public record.",
+     "ar": "طلب من مكتب الزراعة جدول الرش، والجدول سجل عام."
+    },
+    {
+     "en": "The record showed two morning sprays on the cotton field, on the sixth and the ninth of April.",
+     "ar": "السجل كان فيه رشتين صباحيتين على أرض القطن، يوم ستة وتسعة أبريل."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · ورقة",
+   "sentences": [
+    {
+     "en": "He wrote to the cooperative that sold the pesticide and asked for the label's instructions.",
+     "ar": "كتب للجمعية اللي بتبيع المبيد وطلب تعليمات العلبة."
+    },
+    {
+     "en": "The label said that the product was harmful to bees and must be applied in the evening.",
+     "ar": "العلبة كانت بتقول إن المنتج ضار بالنحل ولازم يترش في المساء."
+    },
+    {
+     "en": "He put the label, the spraying record, and his own dates on one sheet of paper.",
+     "ar": "حط العلبة وسجل الرش وتواريخه هو في ورقة واحدة."
+    },
+    {
+     "en": "He took the sheet to the neighbour's house and asked him to read it before they spoke.",
+     "ar": "خد الورقة لبيت الجار وطلب منه يقراها قبل ما يتكلموا."
+    },
+    {
+     "en": "The neighbour read it twice, and then he asked what Fathy wanted.",
+     "ar": "الجار قراها مرتين، وبعدين سأل فتحي عايز إيه."
+    },
+    {
+     "en": "Fathy said he wanted the next spray at night, and nothing else.",
+     "ar": "فتحي قال إنه عايز الرشة الجاية بالليل، ومفيش حاجة تانية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · حصاد تاني",
+   "sentences": [
+    {
+     "en": "The neighbour sprayed at night in May, and Fathy's remaining hives came through the season.",
+     "ar": "الجار رش بالليل في مايو، والخلايا الباقية عند فتحي عدّت الموسم."
+    },
+    {
+     "en": "In July the two men bought a shared sprayer with a timer, so the hour would not depend on memory.",
+     "ar": "في يوليو الراجلين اشتروا رشاشة مشتركة بمؤقت، عشان الساعة ما تعتمدش على الذاكرة."
+    },
+    {
+     "en": "The cooperative printed the label's warning in Arabic on a card and gave one to every buyer.",
+     "ar": "الجمعية طبعت تحذير العلبة بالعربي على كارت وادّت واحد لكل مشتري."
+    },
+    {
+     "en": "Fathy rebuilt the nineteen hives over two years, and he counts them twice a season.",
+     "ar": "فتحي بنى التسعتاشر خلية تاني في سنتين، وبيعدّهم مرتين في الموسم."
+    },
+    {
+     "en": "The bees do not know about the record or the timer, and they came back anyway.",
+     "ar": "النحل ما يعرفش عن السجل ولا المؤقت، ورجعوا برضه."
+    },
+    {
+     "en": "He still writes the hour of every death in the same notebook, and now the page is mostly empty.",
+     "ar": "لسه بيكتب ساعة كل موت في نفس النوتة، والصفحة دلوقتي أغلبيتها فاضية."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "hives": "خلايا نحل",
+  "bees": "نحل",
+  "frames": "براويز الخلية",
+  "robbed": "مسروق (من نحل تاني)",
+  "clover": "برسيم",
+  "sprayed": "رشّ",
+  "pesticide": "مبيد",
+  "label": "علبة/ملصق",
+  "applied": "يُستخدم",
+  "cooperative": "جمعية تعاونية",
+  "sprayer": "رشاشة",
+  "quarrel": "خناقة",
+  "schedule": "جدول مواعيد"
+ },
+ "key": [
+  {
+   "w": "hives",
+   "ar": "خلايا نحل"
+  },
+  {
+   "w": "pesticide",
+   "ar": "مبيد"
+  },
+  {
+   "w": "clover",
+   "ar": "برسيم"
+  },
+  {
+   "w": "sprayed",
+   "ar": "رشّ"
+  },
+  {
+   "w": "cooperative",
+   "ar": "جمعية تعاونية"
+  },
+  {
+   "w": "label",
+   "ar": "ملصق"
+  },
+  {
+   "w": "sprayer",
+   "ar": "رشاشة"
+  },
+  {
+   "w": "quarrel",
+   "ar": "خناقة"
+  },
+  {
+   "w": "frames",
+   "ar": "براويز"
+  },
+  {
+   "w": "schedule",
+   "ar": "جدول مواعيد"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "an accusation without a paper is a quarrel",
+    "b": "الاسم المجرّد + تعريف بسيط: أسلوب حكمة، بلا فعل مساعد."
+   },
+   {
+    "t": "must be applied in the evening",
+    "b": "must + المبني للمجهول: لازم يُستخدم — تعليمات رسمية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The label said the product was harmful to bees."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the bees die?",
+    "options": [
+     "The cotton was sprayed in the morning",
+     "The hives were robbed",
+     "The weather was too cold"
+    ],
+    "answer": "The cotton was sprayed in the morning"
+   },
+   {
+    "type": "choice",
+    "q": "What did Fathy want from his neighbour?",
+    "options": [
+     "The next spray at night",
+     "Money for the lost hives",
+     "An apology"
+    ],
+    "answer": "The next spray at night"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Fathy bring papers instead of accusing anyone?",
+    "answer": "Because an accusation without a paper is a quarrel, and a paper turns a quarrel into a change."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 33
+},
+{
+ "id": "c1-the-lost-minute",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "window",
+ "title": "The Lost Minute",
+ "titleAr": "الدقيقة الضايعة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الوقت في الإذاعة",
+   "sentences": [
+    {
+     "en": "The town's time came from a small radio station on the roof of the post office.",
+     "ar": "وقت البلد كان جاي من محطة راديو صغيرة على سطح مكتب البريد."
+    },
+    {
+     "en": "Yehia read the news at seven and again at nine, and between them he read the time every quarter of an hour.",
+     "ar": "يحيى كان بيقرا الأخبار الساعة سبعة وتاني تسعة، وبينهم بيقرا الوقت كل ربع ساعة."
+    },
+    {
+     "en": "The station's clock was checked against the national signal every morning, and the difference was written in a book.",
+     "ar": "ساعة المحطة كانت بتتقارن بالإشارة القومية كل صبح، والفرق بيتكتب في دفتر."
+    },
+    {
+     "en": "In February the power failed for four hours, and the clock stopped at twenty minutes past two.",
+     "ar": "في فبراير الكهربا قطعت أربع ساعات، والساعة وقفت الساعة اتنين وتلت."
+    },
+    {
+     "en": "The generator was old, and it started at the fourth attempt.",
+     "ar": "المولد كان قديم، ودار في المحاولة الرابعة."
+    },
+    {
+     "en": "When the power came back, the clock began to run again from the wrong minute.",
+     "ar": "لما الكهربا رجعت، الساعة بدأت تمشي تاني من الدقيقة الغلط."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · عشر دقايق",
+   "sentences": [
+    {
+     "en": "Yehia had no way to know the true time until the national signal came at six the next morning.",
+     "ar": "يحيى ما كانش عنده طريقة يعرف الوقت الصح غير لما الإشارة القومية تيجي الساعة ستة الصبح."
+    },
+    {
+     "en": "Between the failure and the signal there were sixteen hours of broadcasts, and every one of them carried the time.",
+     "ar": "بين العطل والإشارة كان فيه ستاشر ساعة بث، وكل واحدة فيهم بتنقل الوقت."
+    },
+    {
+     "en": "He called the telephone exchange, which kept a clock, and the exchange said its clock was ten minutes fast.",
+     "ar": "اتصل بسنترال التليفون، اللي عنده ساعة، والسنترال قال إن ساعته مقدّمة عشر دقايق."
+    },
+    {
+     "en": "He called the railway station, and the station said its clock was set by the trains.",
+     "ar": "اتصل بمحطة القطر، والمحطة قالت إن ساعتها بتتظبط بالقطر."
+    },
+    {
+     "en": "At six the signal arrived, and the station's clock was eleven minutes and forty seconds behind.",
+     "ar": "الساعة ستة الإشارة وصلت، وساعة المحطة كانت متأخرة حداشر دقيقة وأربعين ثانية."
+    },
+    {
+     "en": "For sixteen hours the town had been living eleven minutes in the past.",
+     "ar": "ستاشر ساعة البلد كانت عايشة حداشر دقيقة في الماضي."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تصحيح على الهوا",
+   "sentences": [
+    {
+     "en": "Yehia wrote the correction into the seven o'clock bulletin, in one sentence, without explaining why.",
+     "ar": "يحيى كتب التصحيح في نشرة السبعة، في جملة واحدة، من غير ما يشرح ليه."
+    },
+    {
+     "en": "He said: the time is now twenty past seven, and the station apologises for the difference.",
+     "ar": "قال: الوقت دلوقتي سبعة وتلت، والمحطة بتعتذر عن الفرق."
+    },
+    {
+     "en": "The post office received nine calls that morning, and eight of them were about the apology.",
+     "ar": "مكتب البريد استقبل تسع مكالمات الصبح، وتمانية منهم عن الاعتذار."
+    },
+    {
+     "en": "One caller said that he had missed a train because of the eleven minutes, and asked for a paper.",
+     "ar": "واحد من المتصلين قال إنه فاته قطر بسبب الحداشر دقيقة، وطلب ورقة."
+    },
+    {
+     "en": "Yehia wrote him the paper himself, with the times of the failure and the signal, and signed it.",
+     "ar": "يحيى كتبله الورقة بنفسه، بمواعيد العطل والإشارة، ووقّعها."
+    },
+    {
+     "en": "The man took it to the station, and the station accepted it without argument.",
+     "ar": "الراجل خدها المحطة، والمحطة قبلتها من غير جدال."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · ساعة تانية",
+   "sentences": [
+    {
+     "en": "In March the station bought a second clock, battery-powered, and set it beside the first.",
+     "ar": "في مارس المحطة اشترت ساعة تانية بتشتغل ببطارية وحطتها جنب الأولى."
+    },
+    {
+     "en": "The rule became: if the two clocks disagree, read neither, and say so.",
+     "ar": "القاعدة بقت: لو الساعتين اختلفوا، متقراش ولا واحدة، وقول كده."
+    },
+    {
+     "en": "Yehia read the news for another nine years, and he never read a time he could not check.",
+     "ar": "يحيى قرا الأخبار تسع سنين كمان، وما قراش وقت ما يقدرش يتأكد منه."
+    },
+    {
+     "en": "The book of differences is still in the post office, and it is the only record of that February.",
+     "ar": "دفتر الفروق لسه في مكتب البريد، وهو السجل الوحيد لشهر فبراير ده."
+    },
+    {
+     "en": "Children in the town still say that the radio man once gave them eleven minutes back.",
+     "ar": "ولاد البلد لسه بيقولوا إن راجل الراديو رجّعلهم حداشر دقيقة مرة."
+    },
+    {
+     "en": "He says he only wrote down what the signal said, and that the rest was arithmetic.",
+     "ar": "هو بيقول إنه كتب بس اللي الإشارة قالته، والباقي كان حساب."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "broadcasts": "بث إذاعي",
+  "national signal": "الإشارة القومية للوقت",
+  "generator": "مولد كهرباء",
+  "telephone exchange": "سنترال تليفون",
+  "bulletin": "نشرة أخبار",
+  "apologises": "يعتذر",
+  "arithmetic": "حساب",
+  "battery-powered": "بيشتغل ببطارية",
+  "disagree": "يختلفوا",
+  "set by": "بيتظبط بـ"
+ },
+ "key": [
+  {
+   "w": "broadcasts",
+   "ar": "بث إذاعي"
+  },
+  {
+   "w": "generator",
+   "ar": "مولد كهرباء"
+  },
+  {
+   "w": "bulletin",
+   "ar": "نشرة أخبار"
+  },
+  {
+   "w": "telephone exchange",
+   "ar": "سنترال"
+  },
+  {
+   "w": "apologises",
+   "ar": "يعتذر"
+  },
+  {
+   "w": "arithmetic",
+   "ar": "حساب"
+  },
+  {
+   "w": "disagree",
+   "ar": "يختلفوا"
+  },
+  {
+   "w": "national signal",
+   "ar": "الإشارة القومية"
+  },
+  {
+   "w": "set by",
+   "ar": "بيتظبط بـ"
+  },
+  {
+   "w": "battery-powered",
+   "ar": "بيشتغل ببطارية"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "a time he could not check",
+    "b": "جملة وصفية مختصرة بعد اسم نكرة، والماضي الناقص could للقدرة في الماضي."
+   },
+   {
+    "t": "he never read a time",
+    "b": "never + الماضي البسيط لنفي العادة كلها، مش حدث واحد."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "For sixteen hours the town had been living eleven minutes in the past."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the station's clock go wrong?",
+    "options": [
+     "The power failed and it restarted from the wrong minute",
+     "Someone changed it by hand",
+     "It was new"
+    ],
+    "answer": "The power failed and it restarted from the wrong minute"
+   },
+   {
+    "type": "choice",
+    "q": "What did Yehia do at seven o'clock?",
+    "options": [
+     "He read a correction and apologised",
+     "He said nothing about it",
+     "He blamed the post office"
+    ],
+    "answer": "He read a correction and apologised"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the station buy a second clock?",
+    "answer": "Because one clock can fail silently, but two clocks that disagree tell the announcer to stop and say so."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 34
 }
 ];
 
