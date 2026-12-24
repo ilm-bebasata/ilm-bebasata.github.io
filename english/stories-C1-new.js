@@ -11074,6 +11074,500 @@ var STORIES_C1_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 17
+},
+{
+ "id": "c1-translator",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "window",
+ "title": "The Translator",
+ "titleAr": "المترجم",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الغرفة",
+   "sentences": [
+    {
+     "en": "Youssef had translated for the hospital for six years, and he had learned to translate silence as well as words.",
+     "ar": "ترجم يوسف للمستشفى ست سنوات، وتعلّم أن يترجم الصمت كما يترجم الكلمات."
+    },
+    {
+     "en": "He was called at eleven at night for a family that had arrived that morning from a city nobody in the building could place on a map.",
+     "ar": "استُدعي في الحادية عشرة ليلاً من أجل أسرة وصلت ذلك الصباح من مدينة لم يستطع أحد في المبنى تحديد موقعها على خريطة."
+    },
+    {
+     "en": "The father spoke quickly and without stopping, as if the words themselves were keeping him upright.",
+     "ar": "تحدّث الأب بسرعة ودون توقف، كأن الكلمات نفسها هي التي تُبقيه واقفاً."
+    },
+    {
+     "en": "The doctor asked three questions, and Youssef turned them into six, because a direct question sounded like an accusation.",
+     "ar": "سأل الطبيب ثلاثة أسئلة، فحوّلها يوسف إلى ستة، لأن السؤال المباشر يبدو كاتهاماً."
+    },
+    {
+     "en": "In the corridor the mother asked him a question he had no answer for: would her son walk again?",
+     "ar": "وفي الممر سألته الأم سؤالاً لا جواب له: هل سيمشي ابنها مرة أخرى؟"
+    },
+    {
+     "en": "He said what the doctor had said, word for word, and he watched her face close like a door.",
+     "ar": "قال ما قاله الطبيب، كلمة بكلمة، ورأى وجهها ينغلق كباب."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الصمت",
+   "sentences": [
+    {
+     "en": "For the next three days he came before his shift and sat with the boy, who was fourteen and had stopped speaking in any language.",
+     "ar": "في الأيام الثلاثة التالية كان يأتي قبل نوبته ويجلس مع الفتى، الذي كان في الرابعة عشرة وقد توقف عن الكلام بأي لغة."
+    },
+    {
+     "en": "He did not try to make him talk; he described the hospital instead, the machines, the nurses, the food.",
+     "ar": "لم يحاول أن يجعله يتكلم؛ بل كان يصف له المستشفى: الأجهزة والممرضات والطعام."
+    },
+    {
+     "en": "On the fourth day the boy said one word in his own language, and Youssef did not translate it for anyone.",
+     "ar": "في اليوم الرابع قال الفتى كلمة واحدة بلغته، ولم يترجمها يوسف لأحد."
+    },
+    {
+     "en": "He told the doctor only that the boy had spoken, and the doctor wrote it down as a good sign.",
+     "ar": "أخبر الطبيب فقط أن الفتى تكلم، فكتب الطبيب ذلك كعلامة جيدة."
+    },
+    {
+     "en": "The word had been \"home\", and Youssef was not sure the boy meant the place he had come from.",
+     "ar": "كانت الكلمة «بيت»، ولم يكن يوسف متأكداً أن الفتى يعني المكان الذي جاء منه."
+    },
+    {
+     "en": "He began to wonder whether a translator was allowed to have an opinion.",
+     "ar": "بدأ يتساءل إن كان للمترجم أن يكون له رأي."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · القرار",
+   "sentences": [
+    {
+     "en": "On the sixth day the hospital asked the family to sign a form they could not read.",
+     "ar": "في اليوم السادس طلب المستشفى من الأسرة التوقيع على نموذج لا يستطيعون قراءته."
+    },
+    {
+     "en": "It gave permission for a treatment that was cheap, quick, and unlikely to help.",
+     "ar": "كان يمنح الإذن بعلاج رخيص وسريع وغير مُرجَّح أن ينفع."
+    },
+    {
+     "en": "Youssef read it twice, and then he did something he had never done in six years.",
+     "ar": "قرأه يوسف مرتين، ثم فعل شيئاً لم يفعله في ست سنوات."
+    },
+    {
+     "en": "He told them, in their own language, that the form was a choice and not an order.",
+     "ar": "أخبرهم، بلغتهم، أن النموذج خيار لا أمر."
+    },
+    {
+     "en": "The father put down the pen, and the room became very quiet.",
+     "ar": "وضع الأب القلم، وصارت الغرفة هادئة جداً."
+    },
+    {
+     "en": "The doctor asked what he had said, and Youssef answered honestly, and waited to be dismissed.",
+     "ar": "سأل الطبيب عمّا قاله، فأجاب يوسف بصدق، وانتظر أن يُقال له انصرف."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الرأي",
+   "sentences": [
+    {
+     "en": "He was not dismissed. The treatment was explained again, properly, with a second opinion.",
+     "ar": "لم يُقال له انصرف. بل شُرح العلاج مرة أخرى كما ينبغي، مع رأي طبيب ثانٍ."
+    },
+    {
+     "en": "The boy was operated on in the morning, and the surgeon said the delay had not cost him anything.",
+     "ar": "أُجريت للفتى عملية في الصباح، وقال الجراح إن التأخير لم يكلّفه شيئاً."
+    },
+    {
+     "en": "A month later the father came to the office with a bag of bread and a question.",
+     "ar": "بعد شهر جاء الأب إلى المكتب بكيس خبز وسؤال."
+    },
+    {
+     "en": "\"Why did you do that for us?\"",
+     "ar": "«لماذا فعلت ذلك من أجلنا؟»"
+    },
+    {
+     "en": "Youssef thought about the honest answer, which was that he had been ashamed of his own silence for years.",
+     "ar": "فكّر يوسف في الجواب الصادق، وهو أنه كان يخجل من صمته هو سنوات."
+    },
+    {
+     "en": "What he said was shorter: \"Because you could not read the form, and I could.\"",
+     "ar": "أما ما قاله فكان أقصر: «لأنكم لا تستطيعون قراءة النموذج، وأنا أستطيع»."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "youssef": "يوسف (اسم)",
+  "translated": "ترجم",
+  "silence": "صمت",
+  "shift": "نوبة",
+  "corridor": "ممر",
+  "accusation": "اتهام",
+  "word for word": "كلمة بكلمة",
+  "machines": "أجهزة",
+  "nurses": "ممرضات",
+  "sign": "يوقّع",
+  "form": "نموذج",
+  "permission": "إذن",
+  "treatment": "علاج",
+  "unlikely": "غير مُرجَّح",
+  "choice": "خيار",
+  "order": "أمر",
+  "dismissed": "يُقال له انصرف",
+  "properly": "كما ينبغي",
+  "second opinion": "رأي طبيب ثانٍ",
+  "surgeon": "جراح",
+  "delay": "تأخير",
+  "ashamed": "يخجل",
+  "opinion": "رأي",
+  "honestly": "بصدق",
+  "quiet": "هادئة",
+  "pen": "قلم"
+ },
+ "key": [
+  {
+   "w": "accusation",
+   "ar": "اتهام"
+  },
+  {
+   "w": "surgeon",
+   "ar": "جراح"
+  },
+  {
+   "w": "dismissed",
+   "ar": "يُقال له انصرف"
+  },
+  {
+   "w": "unlikely",
+   "ar": "غير مُرجَّح"
+  },
+  {
+   "w": "ashamed",
+   "ar": "يخجل"
+  },
+  {
+   "w": "permission",
+   "ar": "إذن"
+  },
+  {
+   "w": "second opinion",
+   "ar": "رأي طبيب ثانٍ"
+  },
+  {
+   "w": "shift",
+   "ar": "نوبة"
+  },
+  {
+   "w": "properly",
+   "ar": "كما ينبغي"
+  },
+  {
+   "w": "translator",
+   "ar": "مترجم"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "as if + ماضٍ",
+    "b": "as if the words were keeping him upright = كأن الكلمات تُبقيه واقفاً. بعد as if نستخدم صيغة الماضي للتخيّل."
+   },
+   {
+    "t": "whether",
+    "b": "He began to wonder whether a translator was allowed to have an opinion. whether تفتح سؤالاً غير مباشر، وتأتي بعد wonder / ask / know."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He had learned to translate silence as well as words."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Youssef turn three questions into six?",
+    "options": [
+     "Because a direct question sounded like an accusation",
+     "Because the family spoke slowly",
+     "Because the doctor asked him to"
+    ],
+    "answer": "Because a direct question sounded like an accusation"
+   },
+   {
+    "type": "choice",
+    "q": "What did Youssef tell the family about the form?",
+    "options": [
+     "That it was a choice, not an order",
+     "That they had to sign it today",
+     "That it was too expensive"
+    ],
+    "answer": "That it was a choice, not an order"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Youssef finally speak his own mind?",
+    "answer": "Because the family could not read the form and he could, so staying silent would have made him part of the deception."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 18
+},
+{
+ "id": "c1-archive",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "window",
+ "title": "The Archive",
+ "titleAr": "الأرشيف",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الفراغ",
+   "sentences": [
+    {
+     "en": "The municipal archive occupied the basement of a building that had once been a school, and it smelled of paper and slow water.",
+     "ar": "كان الأرشيف البلدي يشغل قبو مبنى كان مدرسة في يوم من الأيام، وتفوح منه رائحة الورق والماء الراكد."
+    },
+    {
+     "en": "Fathy had worked there for twenty-two years, and he could find any document within four minutes.",
+     "ar": "عمل فتحي هناك اثنتين وعشرين سنة، وكان يستطيع أن يجد أي وثيقة في أربع دقائق."
+    },
+    {
+     "en": "In March a researcher asked for the land records of a street that no longer existed.",
+     "ar": "في مارس طلب باحث سجلات الأراضي لشارع لم يعد موجوداً."
+    },
+    {
+     "en": "Fathy looked in the usual place and found a gap: eleven folders had been removed, and no note said where.",
+     "ar": "بحث فتحي في المكان المعتاد فوجد فراغاً: أحد عشر ملفاً أُزيلت، ولا ملاحظة تقول إلى أين."
+    },
+    {
+     "en": "The register showed that they had been borrowed in 1998 and never returned.",
+     "ar": "وأظهر السجل أنها استُعيرت عام ١٩٩٨ ولم تُرَد قط."
+    },
+    {
+     "en": "The name in the register belonged to a man who had been the mayor for one year.",
+     "ar": "والاسم في السجل كان لرجل كان رئيساً للبلدية سنة واحدة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الجواب",
+   "sentences": [
+    {
+     "en": "Fathy reported the gap in writing, as the rules required, and the answer came back in four days.",
+     "ar": "أبلغ فتحي عن الفراغ كتابةً، كما تقتضي القواعد، فجاء الجواب بعد أربعة أيام."
+    },
+    {
+     "en": "It said that the files were \"administratively closed\" and that no further action was needed.",
+     "ar": "قال إن الملفات «مغلقة إدارياً» وإنه لا حاجة لأي إجراء آخر."
+    },
+    {
+     "en": "He asked a second time, and this time he was invited to a meeting with a director he had never met.",
+     "ar": "سأل مرة ثانية، وهذه المرة دُعي إلى اجتماع مع مدير لم يقابله قط."
+    },
+    {
+     "en": "The director was polite, offered him tea, and explained that some documents belonged to a period the city preferred to describe differently.",
+     "ar": "كان المدير مؤدباً، وقدّم له الشاي، وشرح أن بعض الوثائق تنتمي إلى فترة تفضّل المدينة وصفها بشكل آخر."
+    },
+    {
+     "en": "\"You have done your duty,\" he said. \"Now let it rest.\"",
+     "ar": "قال: «لقد أديت واجبك. والآن اترك الأمر»."
+    },
+    {
+     "en": "Fathy went back to the basement and sat among the shelves for a long time.",
+     "ar": "عاد فتحي إلى القبو وجلس بين الأرفف وقتاً طويلاً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الصفحة",
+   "sentences": [
+    {
+     "en": "He could not restore the files, and he could not pretend he had not noticed.",
+     "ar": "لم يكن يستطيع إعادة الملفات، ولم يكن يستطيع أن يتظاهر بأنه لم يلاحظ."
+    },
+    {
+     "en": "What he could do was write down what he knew, on one page, with dates and folder numbers.",
+     "ar": "ما كان يستطيعه هو أن يكتب ما يعرفه في صفحة واحدة، بالتواريخ وأرقام الملفات."
+    },
+    {
+     "en": "He put the page in an envelope addressed to the city's historical society and posted it on his way home.",
+     "ar": "وضع الصفحة في مظروف موجّه إلى جمعية المدينة التاريخية وأرسله في طريقه إلى البيت."
+    },
+    {
+     "en": "He told nobody at work, and for two weeks nothing happened.",
+     "ar": "ولم يخبر أحداً في العمل، ولم يحدث شيء لأسبوعين."
+    },
+    {
+     "en": "Then a local newspaper published a short piece about the missing land records.",
+     "ar": "ثم نشرت صحيفة محلية مقالاً قصيراً عن سجلات الأراضي المفقودة."
+    },
+    {
+     "en": "The director called him in again, and this time he did not offer tea.",
+     "ar": "استدعاه المدير مرة أخرى، وهذه المرة لم يقدّم له الشاي."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · قاعة القراءة",
+   "sentences": [
+    {
+     "en": "Fathy was moved to the reading room, where the work was slower and the pay was the same.",
+     "ar": "نُقل فتحي إلى قاعة القراءة، حيث العمل أبطأ والراتب نفسه."
+    },
+    {
+     "en": "He understood the message, and he also understood that he had not been accused of anything.",
+     "ar": "فهم الرسالة، وفهم أيضاً أنه لم يُتهم بشيء."
+    },
+    {
+     "en": "A year later a committee was formed to review the missing period, and the eleven folders were \"found\" in a storage room.",
+     "ar": "بعد سنة شُكّلت لجنة لمراجعة الفترة المفقودة، و«عُثر» على الملفات الأحد عشر في غرفة تخزين."
+    },
+    {
+     "en": "The researcher who had asked the first question wrote a book, and he thanked Fathy in the introduction.",
+     "ar": "والباحث الذي سأل السؤال الأول كتب كتاباً، وشكر فتحي في المقدمة."
+    },
+    {
+     "en": "Fathy read the page twice and put the book on the shelf beside his desk.",
+     "ar": "قرأ فتحي الصفحة مرتين ووضع الكتاب على الرف بجانب مكتبه."
+    },
+    {
+     "en": "He still works in the reading room, and he still finds any document within four minutes.",
+     "ar": "ما زال يعمل في قاعة القراءة، وما زال يجد أي وثيقة في أربع دقائق."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "fathy": "فتحي (اسم)",
+  "archive": "أرشيف",
+  "basement": "قبو",
+  "municipal": "بلدي",
+  "document": "وثيقة",
+  "researcher": "باحث",
+  "land records": "سجلات أراضٍ",
+  "folders": "ملفات",
+  "removed": "أُزيلت",
+  "register": "سجل",
+  "borrowed": "استُعيرت",
+  "returned": "تُرَد",
+  "mayor": "رئيس البلدية",
+  "reported": "أبلغ",
+  "administratively closed": "مغلقة إدارياً",
+  "further action": "إجراء آخر",
+  "invited": "دُعي",
+  "director": "مدير",
+  "polite": "مؤدب",
+  "period": "فترة",
+  "duty": "واجب",
+  "restore": "يعيد",
+  "pretend": "يتظاهر",
+  "envelope": "مظروف",
+  "addressed": "موجّه",
+  "historical society": "جمعية تاريخية",
+  "posted": "أرسل",
+  "published": "نشرت",
+  "accused": "مُتهم",
+  "committee": "لجنة",
+  "storage room": "غرفة تخزين",
+  "introduction": "مقدمة"
+ },
+ "key": [
+  {
+   "w": "archive",
+   "ar": "أرشيف"
+  },
+  {
+   "w": "administratively closed",
+   "ar": "مغلقة إدارياً"
+  },
+  {
+   "w": "register",
+   "ar": "سجل"
+  },
+  {
+   "w": "researcher",
+   "ar": "باحث"
+  },
+  {
+   "w": "restore",
+   "ar": "يعيد"
+  },
+  {
+   "w": "accused",
+   "ar": "مُتهم"
+  },
+  {
+   "w": "committee",
+   "ar": "لجنة"
+  },
+  {
+   "w": "municipal",
+   "ar": "بلدي"
+  },
+  {
+   "w": "historical society",
+   "ar": "جمعية تاريخية"
+  },
+  {
+   "w": "envelope",
+   "ar": "مظروف"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "had been borrowed / had been removed — المبني للمجهول التام",
+    "b": "they had been borrowed in 1998 / eleven folders had been removed. الفاعل مجهول عن قصد، وهذا مناسب لحكاية عن وثائق اختفت."
+   },
+   {
+    "t": "what he could do was ...",
+    "b": "What he could do was write down what he knew. التركيب يبرز الفعل الممكن وسط العجز: was + مصدر."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Eleven folders had been removed and no note said where."
+   },
+   {
+    "type": "choice",
+    "q": "What did the director mean by 'let it rest'?",
+    "options": [
+     "Stop asking about the missing files",
+     "Take a holiday",
+     "File a new request"
+    ],
+    "answer": "Stop asking about the missing files"
+   },
+   {
+    "type": "choice",
+    "q": "What was Fathy's punishment?",
+    "options": [
+     "He was moved to the reading room",
+     "He was dismissed",
+     "His pay was cut"
+    ],
+    "answer": "He was moved to the reading room"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Fathy send the page to the historical society?",
+    "answer": "Because he could not restore the files himself, but he could make sure the truth was written down somewhere."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 19
 }];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_C1_NEW);}
