@@ -615,6 +615,12 @@
   }
   function finish() {
     if (qs('.hkf-ov')) { return null; }
+    /* مودال «خلصت الفصل» ممنوع يطلع وفيه تمرين/كويز مفتوح قدام الطالب */
+    try {
+      var scr = (document.querySelector('.screen.on') || {}).id || '';
+      if (scr === 's-ex' || scr === 's-quiz' || scr === 's-intro' || scr === 's-result') { return null; }
+      if (window.LES && (LES.phase === 'ex' || LES.phase === 'quiz') && LES.qi < (LES.ex || []).length) { return null; }
+    } catch (e) {}
     var R = window.R || {}, story = R.story;
     if (!story) { return null; }
     var ch = typeof R.ch === 'number' ? R.ch : 0;

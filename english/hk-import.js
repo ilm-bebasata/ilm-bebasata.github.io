@@ -1369,7 +1369,8 @@
         chapters: chapters,
         lesson: lesson,
         key: key.map(function (k) { return { w: k.w, ar: k.ar }; }),
-        src: { file: (S.file && S.file.name) || "", pages: S.pages, ocr: S.ocr, conf: S.conf, at: Date.now() }
+        src: { file: (S.file && S.file.name) || "", pages: S.pages, ocr: S.ocr, conf: S.conf, at: Date.now() },
+        needsReimport: false
       };
 
       /* أي جزء فاضي من الترجمة = الدرس ناقص، وبنكمّله في الخلفية بعد الفتح */
@@ -1503,6 +1504,16 @@
   }
 
   function boot() {
+    /* ترقية لمرة واحدة: الفلاج اللي اتكتب بالكشف القديم (اللي كان بيعلّم أي قصة
+       فيها علم) بيتشال. من هنا ورايح الفلاج بيتكتب وقت الاستيراد بس ومحدش بيلمسه. */
+    try {
+      if (!ls('hkimp_flag_v2', false)) {
+        var arr0 = loadImported();
+        arr0.forEach(function (x) { try { delete x.needsReimport; } catch (e) {} });
+        saveImported(arr0);
+        ls('hkimp_flag_v2', true);
+      }
+    } catch (e) {}
     injectStories();
     addLibraryButton();
     renderMine();
@@ -1668,7 +1679,6 @@
   setInterval(function () { try { watchReader(); decorateReader(); refreshBanner(); } catch (e) {} }, 1500);
   window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
 
-  try { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ setTimeout(repairOldImports, 2200); }); } else { setTimeout(repairOldImports, 2200); } } catch (e) {}
 
   try { window.__HKPARSE = { paragraphsOf: paragraphsOf, sentencesOf: sentencesOf, cleanText: cleanText, looksBroken: looksBroken, cutMidWord: cutMidWord }; } catch (e) {}
 

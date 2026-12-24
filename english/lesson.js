@@ -139,24 +139,38 @@ function renderExercise(){
     var cb0=box.querySelector("#checkMcq");
     if(cb0){ cb0.onclick=function(){ if(picked===null) return; answerMcq(it, picked, box); }; }
   } else if(it.type==="open"){
+    /* سؤال مفتوح: إجابة الطالب بتتحفظ، وبتتقارن بالنموذجية بكلمات المحتوى،
+       وبياخد تقييم (صح / قريب / راجع) ويدخل في العد. */
+    var saved=(it.userText||"");
     box.innerHTML=head+'<div class="qtext">'+(it.q||"")+'</div>'+
-      '<textarea id="openIn" rows="2" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit"></textarea>'+
+      '<textarea id="openIn" rows="3" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit">'+saved.replace(/</g,'&lt;')+'</textarea>'+
       '<div class="fb" id="fb"></div>'+
-      '<button class="checkbtn" id="openReveal">شوف الإجابة النموذجية</button>';
-    var rb=box.querySelector('#openReveal');
-    rb.onclick=function(){
+      '<button class="checkbtn" id="openCheck">تحقق</button>';
+    var ta=box.querySelector('#openIn');
+    if(ta){ ta.addEventListener('input',function(){ it.userText=ta.value; }); }
+    var ob=box.querySelector('#openCheck');
+    ob.onclick=function(){
+      var txt=(ta&&ta.value)||"";
+      it.userText=txt;
+      function words(x){
+        var stop={the:1,a:1,an:1,and:1,or:1,but:1,to:1,of:1,in:1,on:1,at:1,by:1,for:1,with:1,from:1,as:1,is:1,are:1,was:1,were:1,be:1,been:1,it:1,its:1,this:1,that:1,he:1,she:1,they:1,we:1,you:1,i:1,his:1,her:1,their:1,our:1,my:1,not:1,no:1,so:1,if:1,when:1,what:1,which:1,who:1,how:1,why:1,because:1,had:1,has:1,have:1,did:1,do:1,does:1,would:1,could:1,should:1,will:1,can:1,may:1,might:1,there:1,then:1,than:1,them:1,him:1,us:1,me:1,about:1,into:1,out:1,up:1,down:1,over:1,after:1,before:1,more:1,most:1,one:1,two:1};
+        return String(x||"").toLowerCase().replace(/[^a-z\s']/g," ").split(/\s+/).filter(function(w){ return w && w.length>2 && !stop[w]; });
+      }
+      var mine=words(txt), model=words(it.answer||"");
+      var hit=0;
+      mine.forEach(function(w){ if(model.indexOf(w)>=0) hit++; });
+      var ratio=model.length? (hit/model.length) : 0;
+      var verdict = !mine.length ? "راجع" : (ratio>=0.6 ? "صح" : (ratio>=0.3 ? "قريب" : "راجع"));
       var fb=box.querySelector('#fb');
-      fb.className='fb on good'; fb.style.padding='12px 14px'; fb.style.borderRadius='14px';
-      fb.textContent='الإجابة النموذجية: '+(it.answer||'');
-      rb.textContent='كمّل ›';
-      rb.onclick=function(){
-        var txt=(box.querySelector('#openIn')||{}).value||'';
-        var ok2=(txt.trim().split(/\s+/).filter(Boolean).length>=2);
-        try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
-        if(ok2){ LES.correct++; try{ LES.all.correct++; }catch(e){} }
-        else { LES.wrong.push({word:(it.answer||'').slice(0,60), why:'إجابة مفتوحة', ex:it}); }
-        nextExercise();
-      };
+      fb.className='fb on '+(verdict==="راجع"?"bad":"good");
+      fb.style.padding='12px 14px'; fb.style.borderRadius='14px';
+      fb.textContent=verdict+" · الإجابة النموذجية: "+(it.answer||"")+" (تشابه "+Math.round(ratio*100)+"%)";
+      try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
+      if(verdict!=="راجع"){ LES.correct++; try{ LES.all.correct++; }catch(e){} }
+      else { LES.wrong.push({word:(it.answer||'').slice(0,60), why:'إجابة مفتوحة · تشابه '+Math.round(ratio*100)+'%', ex:it}); }
+      ob.textContent='كمّل ›';
+      ob.onclick=nextExercise;
+      if(ta) ta.disabled=false;
     };
   } else if(it.type==="match"){
     var left=it.pairs.map(function(p,i){return '<button class="mleft" data-i="'+i+'">'+p[0]+'</button>';}).join('');
