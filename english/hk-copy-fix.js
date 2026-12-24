@@ -249,7 +249,20 @@
     var nm = en() ? (EN_NAME[code] || LV.name) : LV.name;
     /* الرقم من الكروت اللي على الشاشة نفسها، مش من حساب */
     var drawn = drawnCount();
-    txt(sub, code + " · " + nm + " · " + num(drawn || dataCount(code), "story"));
+    /* نفس صيغة كارت المستوى: «40 قصة · 1 كتاب» — الرقمين لازم يتكلموا بنفس اللغة */
+    var booksN = 0;
+    try {
+      var allB = allStories();
+      for (var bi2 = 0; bi2 < allB.length; bi2++) {
+        var sb = allB[bi2];
+        if (sb && sb.level === code && !sb.imported && (sb.isBook || sb.book)) { booksN++; }
+      }
+    } catch (e2) {}
+    var lineSub = code + " · " + nm + " · " + num(drawn || dataCount(code), "story");
+    if (booksN > 0) {
+      lineSub += " · " + (en() ? (booksN + (booksN === 1 ? " book" : " books")) : (booksN + " " + (booksN === 1 ? "كتاب" : "كتب")));
+    }
+    txt(sub, lineSub);
     /* عنوان شاشة المكتبة: «مكتبة متوسط» / «Intermediate library» */
     var ttl = document.getElementById("libTitle");
     if (ttl) txt(ttl, en() ? ((EN_NAME[code] || LV.name) + " library") : ("مكتبة " + LV.name));

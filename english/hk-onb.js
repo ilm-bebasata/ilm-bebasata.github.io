@@ -22,7 +22,17 @@
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function done() {
-    try { var o = JSON.parse(ls(K_ONB) || 'null'); return !!(o && o.done); } catch (e) { return false; }
+    try { var o = JSON.parse(ls(K_ONB) || 'null'); if (o && o.done) { return true; } } catch (e) {}
+    /* مستخدم عنده مستوى محفوظ أصلاً (قبل ما الأونبوردنغ يتسجّل، أو مسح بياناته جزئيًا):
+       مش منطقي نعيدله شاشة «مستواك إيه؟» كل مرة — بنسجّل الأونبوردنغ على مستواه ونكمل. */
+    try {
+      if (!ls(K_ONB) && ls(K_LEVEL)) {
+        ST.level = String(ls(K_LEVEL) || 'A1').toUpperCase();
+        saveDone(false, false);
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
   function onbData() { try { return JSON.parse(ls(K_ONB) || 'null'); } catch (e) { return null; } }
   /* تسجيل اللي المستخدم اختاره، من غير ما نجبره يكمّل القصة */
@@ -170,9 +180,14 @@
       '<h1>' + T('تعلّم إنجليزي بالقراءة.', 'Learn English by reading.') + '<br>' + T('مجانًا للأبد.', 'Free forever.') + '</h1>' +
       '<p class="sub">' + T('قصص على مستواك، صوت بيمشي مع الكلمة، واضغط أي كلمة تعرف معناها.', 'Stories at your level, audio that follows the words, and tap any word to see what it means.') + '</p>' +
       '<button class="obbtn" id="obGo">' + T('ابدأ', 'Start') + '</button>' +
-      '<button class="obbtn ghost" id="obHave">' + T('عندي حساب', 'I have an account') + '</button>',
+      '<button class="obbtn ghost" id="obHave">' + T('عندي حساب', 'I have an account') + '</button>' +
+      '<button class="obskip" id="obSkip" style="margin-top:6px;background:transparent;border:0;color:#8FA3AD;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:10px">' + T('تخطّي دلوقتي', 'Skip for now') + '</button>',
       3, 0);
     document.getElementById('obGo').onclick = step4b;
+    document.getElementById('obSkip').onclick = function () {
+      try { ST.level = String(ls(K_LEVEL) || 'A1').toUpperCase(); } catch (e) {}
+      finish(false);
+    };
     document.getElementById('obHave').onclick = function () {
       try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
     };
