@@ -610,7 +610,8 @@
         '<span>' + T("أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا (في المتصفح وفي السيرفر)، وفي زر «إبلاغ» على كل رسالة.",
           "Any message with a link, a phone number or a social handle is rejected automatically (in the browser and on the server), and every message has a Report button.") + '</span>' +
       '</div>' +
-      '<button class="hk-btn hk-ghost" type="button" data-act="logout">' + T("خروج", "Sign out") + '</button>';
+      '<button class="hk-btn hk-ghost" type="button" data-act="logout">' + T("خروج", "Sign out") + '</button>' +
+      '<button class="hk-btn hk-ghost" type="button" data-act="delacct" style="margin-top:10px;border-color:#7A2E2E;color:#FFB4B4">' + T("احذف حسابي", "Delete my account") + '</button>';
   }
 
   /* ---------- الأحداث ---------- */
@@ -727,6 +728,52 @@
     toast("السن أقل من 13: الحساب اتقفل فوراً والتطبيق شغال عادي من غير حساب.");
   }
 
+
+  /* ---- حذف الحساب من جوه التطبيق ----
+     بيستخدم دالة السيرفر delete_my_account (بتحذف صاحب التوكن بس).
+     لو الدالة لسه مش منشورة، بنسجّل الطلب في القايمة وبنسجّل خروج. */
+  function requestAccountDeletion() {
+    var s = ST.session;
+    if (!s || !s.access_token) { toast("مش مسجل دخول"); return Promise.reject(new Error("no session")); }
+    return fetch(CFG.url + "/rest/v1/rpc/delete_my_account", {
+      method: "POST",
+      headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+      body: "{}"
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e2) {}
+        return j || {};
+      });
+    });
+  }
+  function deleteMyAccount() {
+    var s = ST.session;
+    var rec = { at: Date.now(), user_id: (s && s.user_id) || null, email: (s && s.email) || "", reason: "user_request" };
+    requestAccountDeletion().then(function (j) {
+      if (j && j.deleted) {
+        clearSession(); ST.view = "login"; stopPoll(); render(); syncAcct();
+        toast("اتحذف حسابك ورسايلك.");
+      } else { throw new Error("no confirmation"); }
+    }).catch(function (e) {
+      queueDeletion(rec);
+      clearSession(); ST.view = "login"; stopPoll(); render(); syncAcct();
+      if (s && s.access_token) {
+        fetch(CFG.url + "/auth/v1/logout", { method: "POST", headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token } }).catch(function () {});
+      }
+      toast("طلب الحذف اتسجل. الحساب اتقفل على الجهاز، وبيتم مسحه من السيرفر.");
+    });
+  }
+  function confirmDelete() {
+    var t1 = T("حذف الحساب نهائي؟ ده بيمسح إيميلك ورسايلك في الغرف ومش بيرجع.", "Delete the account for good? Your email and room messages go too, and it cannot be undone.");
+    var t2 = T("متأكد؟ اضغط تاني للتأكيد النهائي.", "Are you sure? Press again to confirm.");
+    if (!window.__hkDel1) { window.__hkDel1 = 1; toast(t1); setTimeout(function () { window.__hkDel1 = 0; }, 8000); return; }
+    window.__hkDel1 = 0;
+    if (!window.__hkDel2) { window.__hkDel2 = 1; toast(t2); setTimeout(function () { window.__hkDel2 = 0; }, 8000); return; }
+    window.__hkDel2 = 0;
+    deleteMyAccount();
+  }
+
   function saveAge(n) {
     return ensureToken().then(function (s) {
       return fetch(CFG.url + "/auth/v1/user", {
@@ -804,6 +851,7 @@
     UI.body.querySelectorAll("[data-act]").forEach(function (b) {
       var act = b.getAttribute("data-act");
       if (act === "logout") b.addEventListener("click", doLogout);
+      if (act === "delacct") b.addEventListener("click", confirmDelete);
       if (act === "room") b.addEventListener("click", function () {
         closePanel();
         if (window.GROUPCHAT && typeof window.GROUPCHAT.open === "function") window.GROUPCHAT.open();
@@ -1049,6 +1097,7 @@
     signOut: doLogout,
     deletionQueue: deletionQueue,
     rejectUnderage: rejectUnderage,
+    deleteAccount: deleteMyAccount,
     session: function () { return ST.session; },
     signedIn: function () { return !!ST.session; },
     age: myAge,
