@@ -302,8 +302,14 @@
       if (!ar2) return;
       var rk0 = rankOf(w);
       var il0 = impliedLevel(w);
-      rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
-      if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+      /* قرار محمد (24/12): ممنوع أي كلمة من أعلى 2000 شائع تكون كلمة درس.
+         «سلة الأمان» كانت بتتخطى الحارس، فكانت بتدخّل found/felt/became/told
+         ككلمات درس في قصص B1/C1. */
+      var common0 = !!(BASIC[w] || lemmaBasic(w) || (rk0 && rk0 <= floor));
+      if (!common0) {
+        rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+        if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+      }
       if (lemmaBasic(w)) return;                  /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
       if (rk0 && rk0 <= floor) return;
       var il = impliedLevel(w);
@@ -356,6 +362,9 @@
       Object.keys(freq).forEach(function (w) {
         if (!lowerSeen[w] || mine[w] || have[w]) return;
         if (impliedLevel(w) < (LV[st.level] || LV[uLv])) return;
+        if (BASIC[w] || lemmaBasic(w)) return;              /* ممنوع الشائع */
+        var rk3 = rankOf(w);
+        if (rk3 && rk3 <= 2000) return;                      /* ممنوع أعلى 2000 */
         var ar3 = arabicOf(w, gloss);
         if (ar3) fb.push({ w: w, ar: ar3, s: w.length });
       });
@@ -389,14 +398,16 @@
       changed++;
     });
     /* حارس البناء: أي قصة أقل من ٥ كلمات بتتسجل — مفيش قصة فاضية */
-    var shortList = [], short8 = [];
+    var shortList = [], short8 = [], thin5 = [];
     list.forEach(function (st) {
       if (!st || st.imported) return;
       var n = (st.key || []).filter(function (k) { return k && k.w; }).length;
-      if (n < 5) shortList.push(st.id + ' (' + n + ')');
+      st.vocabCount = n;
+      st.vocabThin = (n < 5);
+      if (n < 5) { shortList.push(st.id + ' (' + n + ')'); thin5.push(st.id + ' (' + st.level + ' · ' + n + ')'); }
       if (n < 8 && !st.isBook && !st.book && st.kind !== "dialogue") short8.push(st.id + ' (' + n + ')');
     });
-    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 3, short: shortList.length, shortList: shortList.slice(0, 40), short8: short8.length, short8List: short8.slice(0, 60) }; } catch (e) {}
+    try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 3, short: shortList.length, shortList: shortList.slice(0, 40), short8: short8.length, short8List: short8.slice(0, 60), thin5: thin5.length, thin5List: thin5 }; } catch (e) {}
     if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; window.__hkRank = rankOf; window.__hkImplied = impliedLevel; } catch (e) {}

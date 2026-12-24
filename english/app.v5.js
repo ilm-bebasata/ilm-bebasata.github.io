@@ -336,6 +336,7 @@ function renderLib(){
         '<div class="chip">'+s.level+'</div>'+
         (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+((s.source.name||'VOA')+' · ملك عام')+'</div>':'')+
         (s.needsReimport?'<div class="srcchip" style="color:#ffb4a2">نص مكسور · أعد الاستيراد</div>':'')+
+        (s.vocabThin?'<div class="srcchip" style="color:#ffb4a2">مفردات ناقصة</div>':'')+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
