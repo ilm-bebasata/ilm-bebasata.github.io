@@ -336,13 +336,14 @@ function renderLib(){
         '<div class="chip">'+s.level+'</div>'+
         (s.source?'<div class="srcchip">'+(s.source.audio?'<i class=ic-spk></i> ':'')+((s.source.name||'VOA')+' · ملك عام')+'</div>':'')+
         (s.needsReimport?'<div class="srcchip" style="color:#ffb4a2">نص مكسور · أعد الاستيراد</div>':'')+
-        (s.vocabThin?'<div class="srcchip" style="color:#ffb4a2">مفردات ناقصة</div>':'')+
+
         (S.read[s.id]?'<div class="done">✓ تمت</div>':'')+
       '</div>'+
       '<div class="body">'+
         '<h3>'+s.title+'</h3>'+
         '<div class="sub">'+s.titleAr+'</div>'+
         '<div class="meta"><span>⏱ '+s.minutes+' دقيقة</span><span><i class=ic-book></i> '+tot+' فصول</span><span><i class=ic-chat></i> '+words+' جملة</span></div>'+
+        (s.vocabThin?'<div style="margin-top:6px;font-size:11px;font-weight:800;color:#ffb4a2">⚠ مفردات ناقصة — هتتكتب تاني</div>':'')+
         '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
       '</div></button>';
   });
