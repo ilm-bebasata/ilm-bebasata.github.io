@@ -818,10 +818,13 @@
     if (!/^[a-z]{1,3}$/.test(frag)) { return false; }
     if (SHORT_WORD[frag]) { return false; }       /* «in» و«at» كلمات كاملة، مش حتة كلمة */
     if (/[.!?:;,'"]$/.test(buf)) { return false; }
+    /* الحتة نفسها لازم تكون مش كلمة: «sun» كلمة → سيب مسافة (مش sunday)،
+       «ke» مش كلمة → الزق (kept). */
+    if (isRealWord(frag)) { return false; }
     var nw = String(next).match(/^[A-Za-z]+/);
     var joined = frag + (nw ? nw[0] : "");
-    if (isRealWord(joined)) { return true; }      /* ke + pt = kept */
-    return !isRealWord(frag) && frag.length <= 2;  /* مفيش قاموس: الحتة القصيرة بس */
+    if (isRealWord(joined)) { return true; }      /* ke + pt = kept · th + e = the */
+    return frag.length <= 2;                       /* مفيش قاموس: الحتة القصيرة بس */
   }
   function sentencesOf(t) {
     var raw = String(t || "").split(/\n/);
@@ -859,7 +862,12 @@
         if (w < 3) { return; }
         /* (٣) ارفض أي جملة مش مكتملة: تبدأ بحرف كبير وتنتهي بعلامة ترقيم */
         if (!/^["\u201c'(]?[A-Z]/.test(p)) { return; }
-        if (!/[.!?"'\u201d\u2019)]$/.test(p)) { return; }
+        var last = (p === parts[parts.length - 1]);
+        if (!/[.!?"'\u201d\u2019)]$/.test(p)) {
+          /* آخر جملة في النص من غير نقطة: منسيبها ماتضيعش — بنكمّلها بنقطة */
+          if (last && w >= 4) { p = p + "."; }
+          else { return; }
+        }
         if (/[A-Za-z]$/.test(p) && !/[.!?]/.test(p.slice(-1))) { return; }
         out.push(p.length > 320 ? p.slice(0, 320) : p);
       });
@@ -889,28 +897,46 @@
   }
   /* الدروس المستوردة القديمة (قبل إصلاح التقطيع) فيها كلمات ملزوقة زي «sunrose».
      بنعلّمها كمكسورة عشان الكارت يقول للطالب «أعد الاستيراد» بدل ما يذاكر نص مقطوع. */
+  function looksBroken(st) {
+    try {
+      var bad = false;
+      (st.chapters || []).forEach(function (c) {
+        (c.sentences || []).forEach(function (sn) {
+          if (bad || !sn || !sn.en) { return; }
+          var txt = String(sn.en);
+          var toks = txt.match(/[A-Za-z]{6,}/g) || [];
+          for (var i = 0; i < toks.length && !bad; i++) {
+            var w = toks[i].toLowerCase();
+            if (isRealWord(w)) { continue; }
+            for (var k = 2; k < w.length - 1; k++) {
+              if (isRealWord(w.slice(0, k)) && isRealWord(w.slice(k))) { bad = true; break; }
+            }
+          }
+          if (!bad && /[a-z,;]\s+["'(]?[A-Z][a-z]/.test(txt)) { bad = true; }
+          if (!bad && !/[.!?"'\u201d\u2019)\]]$/.test(txt.trim())) { bad = true; }
+        });
+      });
+      return bad;
+    } catch (e) { return false; }
+  }
   function repairOldImports() {
     var list = (window.STORIES || []), n = 0;
     list.forEach(function (st) {
       try {
         if (!st || !st.imported || st.needsReimport) { return; }
-        var bad = false;
-        (st.chapters || []).forEach(function (c) {
-          (c.sentences || []).forEach(function (sn) {
-            if (bad || !sn || !sn.en) { return; }
-            var toks = String(sn.en).match(/[A-Za-z]{6,}/g) || [];
-            for (var i = 0; i < toks.length && !bad; i++) {
-              var w = toks[i].toLowerCase();
-              if (isRealWord(w)) { continue; }
-              for (var k = 2; k < w.length - 1; k++) {
-                if (isRealWord(w.slice(0, k)) && isRealWord(w.slice(k))) { bad = true; break; }
-              }
-            }
-          });
-        });
-        if (bad) { st.needsReimport = true; n++; }
+        if (looksBroken(st)) { st.needsReimport = true; n++; }
       } catch (e) {}
     });
+    if (n) {
+      try {
+        var arr = loadImported();
+        arr.forEach(function (x) {
+          var st = (window.STORIES || []).filter(function (y) { return y.id === x.id; })[0];
+          if (st && st.needsReimport) { x.needsReimport = true; }
+        });
+        saveImported(arr);
+      } catch (e) {}
+    }
     try { window.__hkRepair = { flagged: n }; } catch (e) {}
     if (n) { try { console.warn('HK_IMPORT: ' + n + ' imported lessons need re-import'); } catch (e) {} }
   }
@@ -1459,7 +1485,8 @@
       var c = el("button", "card story hkimp-card");
       c.innerHTML = '<div class="cover" style="background:#12202e;display:flex;align-items:center;justify-content:center;font-size:26px">📄</div>' +
         '<div style="flex:1;min-width:0"><div class="en">' + esc(s.title) + "</div>" +
-        '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div></div>";
+        '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div>" +
+        ((s.needsReimport || looksBroken(s)) ? '<div class="ar" style="color:#ffb4a2">نص مكسور · ارفع الملف تاني</div>' : "") + "</div>";
       c.onclick = function () { try { openStory(s.id); } catch (e) {} };
       grid.appendChild(c);
     });
@@ -1634,6 +1661,8 @@
   window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
 
   try { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function(){ setTimeout(repairOldImports, 2200); }); } else { setTimeout(repairOldImports, 2200); } } catch (e) {}
+
+  try { window.__HKPARSE = { paragraphsOf: paragraphsOf, sentencesOf: sentencesOf, cleanText: cleanText, looksBroken: looksBroken, cutMidWord: cutMidWord }; } catch (e) {}
 
   window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
 })();

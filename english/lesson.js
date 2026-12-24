@@ -52,6 +52,17 @@ function renderIntro(les){
     gHtml+='<div class="card gram"><div class="gt">'+g.t+'</div><div class="gb">'+g.b+'</div></div>';
   });
   document.getElementById("introTitle").textContent=st.titleAr;
+  /* درس مستورد بنص مكسور: نقولها للطالب قبل ما يذاكر */
+  try{
+    var oldW=document.getElementById("hkImpWarn"); if(oldW) oldW.parentNode.removeChild(oldW);
+    if(st.needsReimport){
+      var wd=document.createElement("div");
+      wd.id="hkImpWarn"; wd.className="card";
+      wd.style.cssText="border-color:#ffb4a2;color:#ffb4a2;margin:0 0 10px";
+      wd.textContent="النص المستورد من الملف ده فيه جُمل مقطوعة — ارفع الملف تاني من «ارفع كتاب» عشان الدرس يتصلح.";
+      var ib=document.getElementById("introBody"); if(ib&&ib.parentNode) ib.parentNode.insertBefore(wd, ib);
+    }
+  }catch(e){}
   var hasEx = !!(les.ex && les.ex.length);
   /* زر واحد دايماً: بعد المفردات والقواعد ندخل القصة (الاختبار بقى بعد القصة) */
   document.getElementById("introBody").innerHTML=
