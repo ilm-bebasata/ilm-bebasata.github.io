@@ -458,7 +458,16 @@
       }
     }
     return Promise.all(jobs).then(function (all) {
-      all.forEach(function (txt) { if (/Tj|TJ/.test(txt)) { var t = textOpsOf(txt); if (t) { out.push(t); } } });
+      var seen = {};
+      all.forEach(function (txt) {
+        if (!/Tj|TJ/.test(txt)) { return; }
+        var t = textOpsOf(txt);
+        if (!t) { return; }
+        var k = t.replace(/\s+/g, " ").trim();     /* streams مكررة في بعض الملفات */
+        if (seen[k]) { return; }
+        seen[k] = 1;
+        out.push(t);
+      });
       return out.join("\n\n");
     });
   }
