@@ -13606,6 +13606,697 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 16
+},
+{
+ "id": "c2-the-bell-that-was-not-rung",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "sea",
+ "title": "The Bell That Was Not Rung",
+ "titleAr": "الجرس اللي ما اتضربش",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الدور",
+   "sentences": [
+    {
+     "en": "The bell on the headland had been rung at the same hour for ninety years, and no keeper had ever been thanked for ringing it.",
+     "ar": "الجرس اللي على الراس اتدق على نفس الساعة تسعين سنة، ومحدش شكر خفير على دقه."
+    },
+    {
+     "en": "It was rung when the tide crossed a white mark painted on the rock, which meant that the eastern channel was closing.",
+     "ar": "كان بيتدق لما المد يعدي علامة بيضا مرسومة على الصخر، ومعناها إن الممر الشرقي بيقفل."
+    },
+    {
+     "en": "In March the keeper, Hilal, fell ill, and his nephew, Rabie, took the duty for a fortnight.",
+     "ar": "في مارس الخفير، هلال، مرض، وابن أخته، ربيع، مسك المناوبة خمستاشر يوم."
+    },
+    {
+     "en": "Rabie was shown the mark, the rope, and the ledger in which each ringing was entered with its hour.",
+     "ar": "ربيع اتفرج على العلامة والحبل والدفتر اللي كل دقة بتتسجل فيه بساعتها."
+    },
+    {
+     "en": "On his fourth night the sky was clear, the sea was flat, and the mark went under water earlier than the ledger predicted.",
+     "ar": "في ليلته الرابعة السما كانت صافية والبحر هادي، والعلامة غطاها المية قبل الدفتر ما كان متوقع."
+    },
+    {
+     "en": "He decided that the tide was early and the bell was not needed, and he wrote nothing in the ledger.",
+     "ar": "قرر إن المد بدري والجرس مش محتاج، وما كتبش حاجة في الدفتر."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الفجر",
+   "sentences": [
+    {
+     "en": "At half past four the eastern channel closed on a fishing boat that had been making for it since midnight.",
+     "ar": "الساعة أربعة ونص الصبح الممر الشرقي قفل على مركب صيد كان قاصدها من نص الليل."
+    },
+    {
+     "en": "The boat struck the shelf, listed hard, and was pulled off at daylight by two other boats without loss of life.",
+     "ar": "المركب خبطت في الرف الصخري ومالت جامد، وسحبتها مركبتين تانيين مع النور من غير خسارة أرواح."
+    },
+    {
+     "en": "The owner came up the headland at seven in the morning and asked whether the bell had been rung.",
+     "ar": "صاحب المركب طلع الراس الساعة سبعة الصبح وسأل إذا كان الجرس اتدق."
+    },
+    {
+     "en": "Rabie said that the tide had been early, and the owner asked whether the bell is rung by the tide or by the clock.",
+     "ar": "ربيع قال إن المد كان بدري، وصاحب المركب سأله الجرس بيتدق بالمد ولا بالساعة."
+    },
+    {
+     "en": "Hilal, who had heard the boats from his bed, asked to see the ledger, and the page for the fourth night was empty.",
+     "ar": "هلال، اللي سمع المراكب من سريره، طلب يشوف الدفتر، وصفحة الليلة الرابعة كانت فاضية."
+    },
+    {
+     "en": "He said only that an empty page is also a record, and asked his nephew to write down what had not been done.",
+     "ar": "قال بس إن الصفحة الفاضية برضه سجل، وطلب من ابن أخته يكتب اللي ما اتعملش."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · التحقيق",
+   "sentences": [
+    {
+     "en": "The harbour authority held an inquiry in April, and the question was not whether the boat had struck, but why the bell had not been rung.",
+     "ar": "سلطة الميناء عملت تحقيق في أبريل، والسؤال ما كانش إذا كانت المركب خبطت، لكن ليه الجرس ما اتدقش."
+    },
+    {
+     "en": "Rabie said that he had judged the tide to be early and the risk to be small, and that the mark had been under water by six minutes.",
+     "ar": "ربيع قال إنه حكم إن المد بدري والخطر صغير، وإن العلامة كانت تحت المية بست دقايق."
+    },
+    {
+     "en": "The inspector asked him how many minutes of water a boat needed to enter the eastern channel.",
+     "ar": "المفتش سأله المركب محتاجة كام دقيقة مية عشان تدخل الممر الشرقي."
+    },
+    {
+     "en": "Rabie did not know, and the inspector said that this was the whole of the matter.",
+     "ar": "ربيع ما كانش عارف، والمفتش قال إن دي كل الحكاية."
+    },
+    {
+     "en": "The keeper of the next headland was called and said that the bell is rung at the mark, not at the clock, and that this is why the mark is painted on rock and not on paper.",
+     "ar": "خفير الراس اللي جنبهم اتنادى وقال إن الجرس بيتدق عند العلامة، مش عند الساعة، وعشان كده العلامة مرسومة على الصخر مش على ورق."
+    },
+    {
+     "en": "The inquiry found that the bell had not been rung, that no rule had been broken in words, and that the duty had been broken anyway.",
+     "ar": "التحقيق لقى إن الجرس ما اتدقش، وإن مفيش قاعدة اتكسرت بالكلام، وإن المناوبة اتكسرت برضه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · العلامة",
+   "sentences": [
+    {
+     "en": "The authority changed the rule in June: the bell is rung when the mark is covered, whatever the hour and whatever the sky.",
+     "ar": "السلطة غيّرت القاعدة في يونيو: الجرس بيتدق لما العلامة تتغطى، أياً كانت الساعة وأياً كانت السما."
+    },
+    {
+     "en": "A second mark was painted four minutes higher, to be rung as a warning before the first.",
+     "ar": "علامة تانية اترسمت أعلى بأربع دقايق، تتدق كإنذار قبل الأولى."
+    },
+    {
+     "en": "Rabie kept the duty for a year, rang the bell one hundred and ninety times, and was not thanked for any of them.",
+     "ar": "ربيع مسك المناوبة سنة، ودق الجرس مية وتسعين مرة، وما اتشكرش على ولا واحدة."
+    },
+    {
+     "en": "At the end of the year he asked Hilal how a man knows that a bell rung for nothing was not a mistake.",
+     "ar": "في آخر السنة سأل هلال الراجل بيعرف إزاي إن جرس اتدق على الفاضي ما كانش غلطة."
+    },
+    {
+     "en": "Hilal said that the bell is not rung in order to be right; it is rung so that nobody has to decide at four in the morning.",
+     "ar": "هلال قال إن الجرس ما بيتدقش عشان يبقى صح؛ بيتدق عشان محدش يبقى مضطر يقرر الساعة أربعة الصبح."
+    },
+    {
+     "en": "The ledger is still kept by hand, and the fourth night of March is still the empty page near the front.",
+     "ar": "الدفتر لسه بيتكتب بالإيد، وليلة مارس الرابعة لسه الصفحة الفاضية اللي قدام."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "headland": "راس/لسان أرضي داخل البحر",
+  "tide": "المد والجزر",
+  "channel": "ممر مائي",
+  "keeper": "خفير/حارس",
+  "ledger": "دفتر سجل",
+  "inquiry": "تحقيق",
+  "inspector": "مفتش",
+  "shelf": "رف صخري تحت المية",
+  "list": "يميل (المركب)",
+  "duty": "مناوبة/واجب",
+  "strike": "يرتطم",
+  "fortnight": "خمسطاشر يوم",
+  "warning": "إنذار"
+ },
+ "key": [
+  {
+   "w": "headland",
+   "ar": "راس داخل البحر"
+  },
+  {
+   "w": "tide",
+   "ar": "المد والجزر"
+  },
+  {
+   "w": "channel",
+   "ar": "ممر مائي"
+  },
+  {
+   "w": "keeper",
+   "ar": "خفير"
+  },
+  {
+   "w": "ledger",
+   "ar": "دفتر سجل"
+  },
+  {
+   "w": "inquiry",
+   "ar": "تحقيق"
+  },
+  {
+   "w": "inspector",
+   "ar": "مفتش"
+  },
+  {
+   "w": "shelf",
+   "ar": "رف صخري"
+  },
+  {
+   "w": "duty",
+   "ar": "مناوبة"
+  },
+  {
+   "w": "strike",
+   "ar": "يرتطم"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the ledger in which each ringing was entered with its hour",
+    "b": "in which وصفية + المبني للمجهول was entered."
+   },
+   {
+    "t": "whatever the hour and whatever the sky",
+    "b": "whatever للتنازل: بمعنى «أياً كان»، وبعدها اسم بلا فعل."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The bell is rung when the mark is covered, whatever the hour."
+   },
+   {
+    "type": "choice",
+    "q": "Why was the bell not rung on the fourth night?",
+    "options": [
+     "Rabie judged the tide early and the risk small",
+     "The bell was broken",
+     "The owner told him not to ring it"
+    ],
+    "answer": "Rabie judged the tide early and the risk small"
+   },
+   {
+    "type": "choice",
+    "q": "What did the inquiry find?",
+    "options": [
+     "No rule had been broken in words, but the duty had been broken",
+     "Rabie had broken a written rule",
+     "The boat had ignored a warning"
+    ],
+    "answer": "No rule had been broken in words, but the duty had been broken"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why does Hilal say the bell is rung?",
+    "answer": "So that nobody has to decide at four in the morning whether a boat is safe."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 17
+},
+{
+ "id": "c2-a-debt-in-kind",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "market",
+ "title": "A Debt in Kind",
+ "titleAr": "دين بالمثل",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الدفتر",
+   "sentences": [
+    {
+     "en": "In the village a favour was recorded in a small notebook kept by the shopkeeper, and the notebook was the only bank anybody trusted.",
+     "ar": "في القرية المعروف كان بيتسجل في نوتة صغيرة عند البياع، والنوتة دي كانت البنك الوحيد اللي حد يثق فيه."
+    },
+    {
+     "en": "A day of harvest labour was entered as a day, a sack of flour as a sack, and no money was written in it at all.",
+     "ar": "يوم شغل في الحصاد كان بيتسجل يوم، وشوال الدقيق شوال، ومفيش فلوس كانت بتتكتب فيه خالص."
+    },
+    {
+     "en": "When Yousef's father died, the notebook showed eleven days owed to the family and six owed by it.",
+     "ar": "لما أبو يوسف مات، النوتة كانت بتقول حداشر يوم ليهم وستة عليهم."
+    },
+    {
+     "en": "Yousef, who had come back from the city with a salary and a calculator, offered to settle the six in cash.",
+     "ar": "يوسف، اللي رجع من المدينة بمرتب وآلة حاسبة، عرض يسدد الستة كاش."
+    },
+    {
+     "en": "The shopkeeper said that the six were not his to sell, and that the men who were owed the days would decide.",
+     "ar": "البياع قال إن الستة مش بتاعته عشان يبيعهم، وإن الرجالة اللي ليهم الأيام هما اللي هيقرروا."
+    },
+    {
+     "en": "Yousef asked what a day of labour was worth in money, and the shopkeeper said that this was the first question that had ever broken the notebook.",
+     "ar": "يوسف سأل يوم الشغل بيسوى كام بالفلوس، والبياع قال إن ده أول سؤال كسر النوتة في يوم من الأيام."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · السؤال",
+   "sentences": [
+    {
+     "en": "The question was put to the men after Friday prayer, and it divided them.",
+     "ar": "السؤال اتحط على الرجالة بعد صلاة الجمعة، وقسّمهم."
+    },
+    {
+     "en": "The younger men, who worked in the city and came home at weekends, said that a day should be paid at the city rate.",
+     "ar": "الشباب، اللي بيشتغلوا في المدينة ويرجعوا آخر الأسبوع، قالوا إن اليوم لازم يتدفع بسعر المدينة."
+    },
+    {
+     "en": "The older men said that a day given in harvest is not the same as a day given in winter, and that the notebook had always known this.",
+     "ar": "الكبار قالوا إن اليوم اللي بيتدي في الحصاد مش زي اليوم اللي بيتدي في الشتا، وإن النوتة كانت دايماً عارفة كده."
+    },
+    {
+     "en": "Yousef offered the city rate for the six days and was told, politely, that he was paying the wrong men.",
+     "ar": "يوسف عرض سعر المدينة عن الست أيام، واتقاله بأدب إنه بيدفع لناس غلط."
+    },
+    {
+     "en": "He discovered that three of the six days were owed to a widow whose only labour was a son of fourteen.",
+     "ar": "اكتشف إن تلاتة من الستة ليهم لأرملة شغلها الوحيد كان ابن عندها عنده أربعتاشر سنة."
+    },
+    {
+     "en": "He asked the shopkeeper to explain the entry, and the shopkeeper said that the entry was the son's, and the days were his mother's.",
+     "ar": "طلب من البياع يفسّر القيد، والبياع قال إن القيد لابنها، والأيام لأمه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · العرض",
+   "sentences": [
+    {
+     "en": "Yousef offered to pay the widow for the six days at the city rate, and she refused the money and asked for two days of his own labour instead.",
+     "ar": "يوسف عرض يدفع للأرملة عن الست أيام بسعر المدينة، فرفضت الفلوس وطلبت يومين من شغله هو بدلها."
+    },
+    {
+     "en": "He said that he had no labour to give, and she said that this was exactly what the notebook had been afraid of.",
+     "ar": "قال إنه معندوش شغل يقدمه، فقالت إن ده بالظبط اللي النوتة كانت خايفة منه."
+    },
+    {
+     "en": "He came on the following Saturday and worked a day in her field, badly, and was entered in the notebook as one day.",
+     "ar": "جه السبت اللي بعده واشتغل يوم في أرضها، وحش، واتسجل في النوتة يوم واحد."
+    },
+    {
+     "en": "The shopkeeper wrote it in the same hand as the others, and Yousef noticed that no column had been added for money.",
+     "ar": "البياع كتبه بنفس الخط بتاع الباقي، ويوسف لاحظ إن مفيش عمود اتزاد للفلوس."
+    },
+    {
+     "en": "On the second Saturday he worked better, and on the third the widow said the day was worth a day and a half.",
+     "ar": "في السبت التاني اشتغل أحسن، وفي التالت الأرملة قالت إن اليوم بقى يسوى يوم ونص."
+    },
+    {
+     "en": "The shopkeeper refused to enter a day and a half, and the three of them argued about it for an hour and then entered two days.",
+     "ar": "البياع رفض يسجل يوم ونص، والتلاتة اتخانقوا عليها ساعة وبعدين سجلوا يومين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الرصيد",
+   "sentences": [
+    {
+     "en": "By the autumn Yousef had cleared the six days, and the notebook showed nothing owed in either direction.",
+     "ar": "مع الخريف يوسف خلّص الست أيام، والنوتة ما بقى فيها حاجة على حد في أي ناحية."
+    },
+    {
+     "en": "He asked the shopkeeper to keep the page, and the shopkeeper said that the page is kept whether anybody asks or not.",
+     "ar": "طلب من البياع يحتفظ بالصفحة، والبياع قال إن الصفحة بتتحفظ سواء حد طلب أو ما طلبش."
+    },
+    {
+     "en": "The calculator was never used, and it was not thrown away either.",
+     "ar": "الآلة الحاسبة ما استخدمتش ولا مرة، وما اترمتش برضه."
+    },
+    {
+     "en": "A man from the ministry came to explain a scheme for agricultural credit, and the men listened politely.",
+     "ar": "راجل من الوزارة جه يشرح برنامج ائتمان زراعي، والرجالة سمعوا بأدب."
+    },
+    {
+     "en": "One of them asked whether the scheme had a column for a day given in harvest, and the man from the ministry said it had a column for money.",
+     "ar": "واحد منهم سأل إذا كان البرنامج فيه عمود لليوم اللي بيتدي في الحصاد، وراجل الوزارة قال فيه عمود للفلوس."
+    },
+    {
+     "en": "The notebook is still the only bank in the village, and the shopkeeper's son is learning the hand.",
+     "ar": "النوتة لسه البنك الوحيد في القرية، وابن البياع بيتعلم الخط."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "favour": "معروف/خدمة",
+  "harvest": "حصاد",
+  "sack": "شوال",
+  "settle": "يسدد",
+  "salary": "مرتب",
+  "widow": "أرملة",
+  "column": "عمود (في حساب)",
+  "credit": "ائتمان",
+  "owe": "يكون مدين لـ",
+  "entry": "قيد/سطر مسجل",
+  "in kind": "عيني (مش فلوس)",
+  "rate": "سعر/فئة"
+ },
+ "key": [
+  {
+   "w": "favour",
+   "ar": "معروف"
+  },
+  {
+   "w": "harvest",
+   "ar": "حصاد"
+  },
+  {
+   "w": "sack",
+   "ar": "شوال"
+  },
+  {
+   "w": "settle",
+   "ar": "يسدد"
+  },
+  {
+   "w": "salary",
+   "ar": "مرتب"
+  },
+  {
+   "w": "widow",
+   "ar": "أرملة"
+  },
+  {
+   "w": "column",
+   "ar": "عمود"
+  },
+  {
+   "w": "credit",
+   "ar": "ائتمان"
+  },
+  {
+   "w": "owe",
+   "ar": "يكون مدين"
+  },
+  {
+   "w": "entry",
+   "ar": "قيد"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "a day given in harvest is not the same as a day given in winter",
+    "b": "اسم مفعول مختصر (given) بيوصف الاسم بدل جملة وصفية كاملة."
+   },
+   {
+    "t": "whether anybody asks or not",
+    "b": "whether ... or not في جملة ثانوية بمعنى «سواء ... أو لا»."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A day given in harvest is not the same as a day given in winter."
+   },
+   {
+    "type": "choice",
+    "q": "What did the notebook record?",
+    "options": [
+     "Days of labour and sacks of flour, but no money",
+     "Money lent at interest",
+     "Only the shopkeeper's own debts"
+    ],
+    "answer": "Days of labour and sacks of flour, but no money"
+   },
+   {
+    "type": "choice",
+    "q": "What did the widow ask for instead of money?",
+    "options": [
+     "Two days of Yousef's own labour",
+     "A sack of flour",
+     "The city rate in cash"
+    ],
+    "answer": "Two days of Yousef's own labour"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Yousef work in the field instead of paying?",
+    "answer": "Because the debt was owed in days of labour, and money was not the thing that had been lent."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 18
+},
+{
+ "id": "c2-the-second-opinion",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "office",
+ "title": "The Second Opinion",
+ "titleAr": "رأي تاني",
+ "chapters": [
+  {
+   "t": "الفصل الأول · الحالة",
+   "sentences": [
+    {
+     "en": "The district clinic had one doctor, four nurses, and a rule that any fever lasting five days was to be sent to the hospital in the capital.",
+     "ar": "عيادة المركز كان فيها دكتور واحد وأربع ممرضين وقاعدة إن أي حُمّى تفضل خمس أيام تتبعت للمستشفى في العاصمة."
+    },
+    {
+     "en": "On the fifth day of August a boy of nine was brought in with a fever that had not answered two courses of treatment.",
+     "ar": "في خامس أغسطس جه ولد عنده تسع سنين بحُمّى ما استجابتش لبرنامجين علاج."
+    },
+    {
+     "en": "The doctor, Fathi, wrote the referral, and the boy's father asked whether the hospital would see him that night.",
+     "ar": "الدكتور، فتحي، كتب التحويل، وأبو الولد سأل إذا كان المستشفى هيشوفه نفس الليلة."
+    },
+    {
+     "en": "Fathi said that the hospital would see him in the morning, and that the boy would travel on the night bus with a nurse.",
+     "ar": "فتحي قال إن المستشفى هيشوفه الصبح، وإن الولد هيسافر بأتوبيس الليل مع ممرض."
+    },
+    {
+     "en": "The father asked what would happen if the boy was worse by morning, and Fathi said that the bus left at ten.",
+     "ar": "الأب سأل هيحصل إيه لو الولد بقى أسوأ مع الصبح، وفتحي قال إن الأتوبيس بيقوم الساعة عشرة."
+    },
+    {
+     "en": "The bus left at ten, the boy reached the hospital at four, and he was seen at eleven.",
+     "ar": "الأتوبيس قام الساعة عشرة، والولد وصل المستشفى الساعة أربعة، وشافه الدكتور الساعة حداشر."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · رأي تاني",
+   "sentences": [
+    {
+     "en": "The hospital doctor looked at the referral, at the boy, and at the blood result from the clinic, and asked who had ordered the test.",
+     "ar": "دكتور المستشفى بص في التحويل والولد ونتيجة تحليل الدم بتاع العيادة، وسأل مين اللي طلب التحليل."
+    },
+    {
+     "en": "Fathi had ordered it, correctly, and the result was the reason the referral had been written at all.",
+     "ar": "فتحي هو اللي طلبه، وكان صح، والنتيجة دي كانت سبب إن التحويل اتكتب أصلاً."
+    },
+    {
+     "en": "The hospital doctor said that the boy had something the clinic could not treat, and that the five-day rule had delayed him by a day.",
+     "ar": "دكتور المستشفى قال إن الولد عنده حاجة العيادة ما تقدرش تعالجها، وإن قاعدة الخمس أيام أخّرته يوم."
+    },
+    {
+     "en": "The boy was treated and recovered, and the father came back to the village with a discharge paper and a question.",
+     "ar": "الولد اتعالج وخِف، والأب رجع القرية بورقة خروج وسؤال."
+    },
+    {
+     "en": "The question was why a rule sent a boy on a night bus when the clinic had a telephone.",
+     "ar": "السؤال كان ليه قاعدة تبعت ولد بأتوبيس ليل والعيادة فيها تليفون."
+    },
+    {
+     "en": "Fathi had no answer that satisfied him, and he wrote the question on the back of the discharge paper.",
+     "ar": "فتحي ما كانش عنده رد يرضيه، فكتب السؤال على ضهر ورقة الخروج."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · القاعدة",
+   "sentences": [
+    {
+     "en": "The five-day rule had been written when the clinic had no blood analyser and no telephone line that worked in the rain.",
+     "ar": "قاعدة الخمس أيام اتكتبت وقت ما العيادة ما كانش فيها محلل دم ولا خط تليفون بيشتغل في المطر."
+    },
+    {
+     "en": "Both had arrived in 2019, and the rule had not been looked at since.",
+     "ar": "الاتنين وصلوا سنة 2019، والقاعدة محدش بصّ فيها من ساعتها."
+    },
+    {
+     "en": "Fathi wrote to the district with the discharge paper, the dates and the hours, and asked for the rule to be reviewed.",
+     "ar": "فتحي كتب للمركز بورقة الخروج والتواريخ والساعات، وطلب مراجعة القاعدة."
+    },
+    {
+     "en": "The district replied that the rule had been reviewed and found to be sound.",
+     "ar": "المركز رد إن القاعدة اتراجعت ولقوا إنها سليمة."
+    },
+    {
+     "en": "Fathi asked to see the review, and the district sent him a page with no dates and no numbers on it.",
+     "ar": "فتحي طلب يشوف المراجعة، فالمركز بعتوله صفحة مفيهاش لا تواريخ ولا أرقام."
+    },
+    {
+     "en": "He wrote again, this time with one question only: what does the five-day rule protect, and from what?",
+     "ar": "كتب تاني، المرة دي بسؤال واحد بس: قاعدة الخمس أيام بتحمي إيه، ومن إيه؟"
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · المراجعة",
+   "sentences": [
+    {
+     "en": "The review took fourteen months, which Fathi said was longer than the rule had been useful.",
+     "ar": "المراجعة خدت أربعتاشر شهر، وفتحي قال إن دي مدة أطول من المدة اللي القاعدة كانت فيها مفيدة."
+    },
+    {
+     "en": "The new rule sent a case on the third day if the fever had not answered one course of treatment, and it kept a number for the hospital's duty doctor.",
+     "ar": "القاعدة الجديدة بتبعت الحالة في اليوم التالت لو الحُمّى ما استجابتش لبرنامج علاج واحد، وخلاّت رقم لدكتور المناوبة في المستشفى."
+    },
+    {
+     "en": "It also said, in one line, that the rule may be set aside by the doctor in charge, and that the reason must be written.",
+     "ar": "وفيها سطر واحد بيقول إن القاعدة ممكن الدكتور المسؤول يستبعدها، وإن السبب لازم يتكتب."
+    },
+    {
+     "en": "Fathi set it aside four times in the first year, and wrote a reason each time.",
+     "ar": "فتحي استبعدها أربع مرات في أول سنة، وكتب سبب كل مرة."
+    },
+    {
+     "en": "The boy's father asked him, at the market, whether the rule had changed because of his son.",
+     "ar": "أبو الولد سأله في السوق إذا كانت القاعدة اتغيرت بسبب ابنه."
+    },
+    {
+     "en": "Fathi said that it had changed because of a page with no dates, and that his son had been the reason somebody finally read the page.",
+     "ar": "فتحي قال إنها اتغيرت بسبب صفحة مفيهاش تواريخ، وإن ابنه كان السبب إن حد أخيراً قرا الصفحة."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "referral": "تحويل/إحالة",
+  "fever": "حُمّى",
+  "course of treatment": "برنامج علاج",
+  "analyser": "محلل (جهاز تحليل)",
+  "discharge paper": "ورقة خروج",
+  "review": "مراجعة",
+  "set aside": "يستبعد/يوقف العمل بـ",
+  "district": "المركز (إداري)",
+  "delay": "يأخر",
+  "in charge": "المسؤول",
+  "answer (a treatment)": "يستجيب للعلاج",
+  "sound": "سليم"
+ },
+ "key": [
+  {
+   "w": "referral",
+   "ar": "تحويل"
+  },
+  {
+   "w": "fever",
+   "ar": "حُمّى"
+  },
+  {
+   "w": "course of treatment",
+   "ar": "برنامج علاج"
+  },
+  {
+   "w": "analyser",
+   "ar": "محلل"
+  },
+  {
+   "w": "discharge paper",
+   "ar": "ورقة خروج"
+  },
+  {
+   "w": "review",
+   "ar": "مراجعة"
+  },
+  {
+   "w": "set aside",
+   "ar": "يستبعد"
+  },
+  {
+   "w": "district",
+   "ar": "المركز"
+  },
+  {
+   "w": "delay",
+   "ar": "يأخر"
+  },
+  {
+   "w": "in charge",
+   "ar": "المسؤول"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "any fever lasting five days",
+    "b": "اسم فاعل مختصر (lasting) بيوصف الاسم بدل جملة وصفية كاملة."
+   },
+   {
+    "t": "the rule may be set aside by the doctor in charge",
+    "b": "may be + المبني للمجهول للسماح، و in charge وصفية مختصرة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The rule may be set aside by the doctor in charge."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the boy travel at night?",
+    "options": [
+     "The five-day rule required a referral, and the hospital would only see him in the morning",
+     "The hospital had no beds at night",
+     "His father refused to wait"
+    ],
+    "answer": "The five-day rule required a referral, and the hospital would only see him in the morning"
+   },
+   {
+    "type": "choice",
+    "q": "What was wrong with the five-day rule?",
+    "options": [
+     "It had been written before the clinic had an analyser and a working telephone",
+     "It was written by the hospital",
+     "It had never been approved"
+    ],
+    "answer": "It had been written before the clinic had an analyser and a working telephone"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Fathi say the rule changed because of a page?",
+    "answer": "Because the district's review was a page with no dates or numbers, and the case gave someone a reason to read it."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 19
 }
 ];
 
