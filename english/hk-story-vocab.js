@@ -302,14 +302,8 @@
       if (!ar2) return;
       var rk0 = rankOf(w);
       var il0 = impliedLevel(w);
-      /* «سلة الأمان» (rareOk) كانت بتاخد أي كلمة على مستوى القصة حتى لو من أشهر
-         100 كلمة (found · told · heard · became) — فكانت بتظهر كلمات بديهية في
-         قصص C1/B1. نفس حارس التردد بيتطبق عليها دلوقتي. */
-      var common0 = !!(BASIC[w] || lemmaBasic(w) || (rk0 && rk0 <= floor));
-      if (!common0) {
-        rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
-        if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
-      }
+      rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
+      if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
       if (lemmaBasic(w)) return;                  /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
       if (rk0 && rk0 <= floor) return;
       var il = impliedLevel(w);
