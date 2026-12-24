@@ -538,7 +538,7 @@
         '<input id="hkAgeOnly" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' +
         '<button class="hk-btn" type="submit" id="hkAgeGo">' + T("كمّل", "Continue") + '</button>' +
       '</form>' +
-      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">' + T("كمّل من غير غرف", "Continue without rooms") + '</button>' +
+      '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">' + T("كمّل من غير غرف (الغرف هتفضل مقفولة)", "Continue without rooms (rooms stay locked)") + '</button>' +
       '<p class="hk-note">' + T("القصص والكروت والقواميس مش محتاجة سن ولا حساب — بتفتح عادي.",
         "Stories, cards and the word lists need no age and no account - they open as usual.") + '</p>';
   }
@@ -669,9 +669,9 @@
       if (!n || n < 1 || n > 99) { toast("اكتب سنك"); return; }
       var b = $("#hkAgeGo");
       if (b) { b.disabled = true; b.textContent = "بنحفظ…"; }
+      if (n < 13) { rejectUnderage(); return; }
       saveAge(n).then(function () {
         ST.view = "account";
-        if (n < 13) toast("التعلم شغال عادي — الغرف من 13 سنة.");
         render();
       }).catch(function (err) {
         if (b) { b.disabled = false; b.textContent = "كمّل"; }
@@ -681,6 +681,50 @@
     UI.body.querySelectorAll("[data-act]").forEach(function (btn) {
       if (btn.getAttribute("data-act") === "skip") btn.addEventListener("click", closePanel);
     });
+  }
+
+
+  /* ---- أقل من 13 في مسار جوجل: نقفل الحساب فوراً ومش بنحفظ أي حاجة ----
+     Supabase مش بيسمح للمستخدم يحذف حسابه بنفسه (محتاج دالة سيرفر بمفتاح خدمة).
+     فبنحاول نداء الدالة لو موجودة، ولو مش موجودة بنسجّل الطلب في قايمة حذف
+     على الجهاز، وبنسجّل خروج فوري عشان مفيش حساب طفل يفضل مفتوح. */
+  var LS_DEL = "hk_del_queue_v1";
+  function queueDeletion(rec) {
+    try {
+      var q = JSON.parse(localStorage.getItem(LS_DEL) || "[]");
+      if (!Array.isArray(q)) q = [];
+      q.push(rec);
+      localStorage.setItem(LS_DEL, JSON.stringify(q));
+    } catch (e) {}
+    try { console.warn("HK_DELETE_QUEUE", rec); } catch (e) {}
+  }
+  function deletionQueue() {
+    try { return JSON.parse(localStorage.getItem(LS_DEL) || "[]"); } catch (e) { return []; }
+  }
+  function rejectUnderage() {
+    var s = ST.session;
+    var rec = { at: Date.now(), user_id: (s && s.user_id) || null, email: (s && s.email) || "", reason: "under13" };
+    queueDeletion(rec);
+    /* محاولة حذف فورية لو فيه دالة سيرفر (بترجع 404 لو لسه مش موجودة) */
+    if (s && s.access_token) {
+      fetch(CFG.url + "/rest/v1/rpc/delete_my_account", {
+        method: "POST",
+        headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+        body: "{}"
+      }).catch(function () {});
+    }
+    clearSession();
+    ST.view = "login";
+    stopPoll();
+    render();
+    syncAcct();
+    if (s && s.access_token) {
+      fetch(CFG.url + "/auth/v1/logout", {
+        method: "POST",
+        headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token }
+      }).catch(function () {});
+    }
+    toast("السن أقل من 13: الحساب اتقفل فوراً والتطبيق شغال عادي من غير حساب.");
   }
 
   function saveAge(n) {
@@ -1003,6 +1047,8 @@
     account: openAccount,
     close: closePanel,
     signOut: doLogout,
+    deletionQueue: deletionQueue,
+    rejectUnderage: rejectUnderage,
     session: function () { return ST.session; },
     signedIn: function () { return !!ST.session; },
     age: myAge,
