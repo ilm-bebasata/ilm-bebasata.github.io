@@ -509,13 +509,21 @@
    هنا بنقيس الفعلي وننزّل الخط لحد ما الكلمة تدخل في سطر واحد. */
 (function () {
   var SIZES = [21, 19, 17, 15, 13, 12, 11, 10];
+  function oneLine(el) {
+    /* الكلمة في سطر واحد؟ بنقيس الارتفاع مش العرض — لأن كسر الكلمة بيلفّها
+       فالـscrollWidth بيساوي clientWidth ويفوّت القياس. */
+    var cs = getComputedStyle(el);
+    var lh = parseFloat(cs.lineHeight);
+    if (!lh || isNaN(lh)) { lh = parseFloat(cs.fontSize) * 1.3; }
+    var h = el.getBoundingClientRect().height;
+    return h <= lh * 1.45;
+  }
   function fit(el) {
-    if (!el || !el.style) { return; }
-    el.style.fontSize = "";
+    if (!el || !el.style || !el.getBoundingClientRect().width) { return; }
     el.style.whiteSpace = "nowrap";
     for (var i = 0; i < SIZES.length; i++) {
       el.style.fontSize = SIZES[i] + "px";
-      if (el.scrollWidth <= el.clientWidth + 1) { return; }
+      if (oneLine(el)) { return; }
     }
   }
   function run(root) {
