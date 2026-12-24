@@ -261,6 +261,9 @@ function finishExercises(){
        عشان مايحصلش جمع مزدوج ولا أرقام مش مطابقة لعدد الأسئلة. */
     LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
     LES.all = LES.all || { correct:0, total:0, wrong:[] };
+    /* أخطاء التمارين لازم تتنقل قبل startQuiz — startExercises بتصفّر LES.wrong
+       فكانت أخطاء التمارين بتضيع وقايمة الأخطاء تعرض أخطاء الكويز بس. */
+    LES.all.wrong = (LES.all.wrong || []).concat(LES.wrong || []);
     hkStepMark(LES.story && LES.story.id,3);
     startQuiz(); return;
   }
@@ -287,7 +290,7 @@ function finishExercises(){
   var _all = LES.all || { correct:0, total:0, wrong:[] };
   var total = (_all.total || 0) || LES.ex.length;
   var correctAll = (_all.correct || 0);
-  var wrongAll = (LES.wrong || []).slice();
+  var wrongAll = (LES.all.wrong || []).concat(LES.wrong || []);
   LES.correct = correctAll;
   LES.wrong = wrongAll;
   var pct=total?Math.round(correctAll/total*100):0;
