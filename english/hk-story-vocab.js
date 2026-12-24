@@ -141,6 +141,7 @@
 
   function arabicOf(w, gloss) {
     var bank = (window.HK_MSA || {});
+    try { if (!bank[w] && window.HK_AR_BASE && HK_AR_BASE[w]) { return HK_AR_BASE[w]; } } catch (e) {}
     if (bank[w]) return bank[w];                     /* قاموس الفصحى أولاً */
     var base = [w];
     if (/ies$/.test(w)) base.push(w.slice(0, -3) + "y");

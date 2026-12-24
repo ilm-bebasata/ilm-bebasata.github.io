@@ -32,6 +32,11 @@ function posByContext(codes,word,ctx){
 function posAr(word,key){
   var map={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"حال",pronoun:"ضمير",preposition:"حرف جر",conjunction:"حرف عطف",determiner:"أداة",interjection:"تعجب",numeral:"عدد",propernoun:"اسم علم"};
   var p="";
+  /* الأصناف المغلقة أولاً من جدول ثابت: «in» حرف جر، «her» ضمير — مش صفة */
+  try{
+    var wc=String(word||"").toLowerCase().replace(/[^a-z']/g,"");
+    if(window.HK_POS_CLOSED && HK_POS_CLOSED[wc]){ return HK_POS_CLOSED[wc]; }
+  }catch(e){}
   try{ if(window.LES&&LES.pos&&LES.pos[key]) p=String(LES.pos[key]).toLowerCase(); }catch(e){}
   /* القايمة المعجمية أولاً — قبل أي استنتاج من اللاحقة */
   if(!p && window.HK_POS){
@@ -129,10 +134,13 @@ function openSheet(word,si,sentence){
       if(b2&&window.HK_MSA&&window.HK_MSA[b2]){SH.ar=window.HK_MSA[b2];break;}
     }
   }
+  if(!SH.ar&&window.HK_AR_BASE) SH.ar=window.HK_AR_BASE[SH.key]||"";
   if(!SH.ar&&window.HK_AR_EXTRA) SH.ar=window.HK_AR_EXTRA[SH.key]||"";
   if(!SH.ar&&window.HK_MSA) SH.ar=window.HK_MSA[SH.key]||"";
   if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
   SH.ctx=sentence||"";
+  /* قاعدة محمد: كلمة مالهاش معنى مؤكد متفتحش ليها شيت خالص */
+  if(!SH.ar){ return; }
   document.getElementById("shWord").textContent=word;
   try{ paintPos(word, SH.key); }catch(e){}
   document.getElementById("shMean").textContent=SH.ar||"المعنى مش متسجل — أضفها لمكتبتك";
