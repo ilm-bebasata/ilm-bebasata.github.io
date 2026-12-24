@@ -2,11 +2,52 @@
 var SH={word:"",ar:"",ctx:"",key:""};
 function norm(w){return w.replace(/[\u2019]/g,"'").toLowerCase();}
 /* نوع الكلمة: من بيانات الدرس، وإلا استنتاج من اللاحقة، وإلا نخفي السطر */
+/* النوع من القايمة المعجمية الثابتة (hk-word-pos.js) + السياق للكلمات متعددة الأنواع.
+   المصدر: wordset-dictionary (Wiktionary) + الأصناف المغلقة. مفيش تخمين من اللاحقة هنا. */
+var POSCODE={n:"noun",v:"verb",a:"adjective",d:"adverb",p:"preposition",c:"conjunction",r:"pronoun",t:"determiner",i:"interjection",m:"numeral"};
+function posByContext(codes,word,ctx){
+  var c=String(codes||"").split("");
+  if(!c.length) return "";
+  if(c.length===1) return POSCODE[c[0]]||"";
+  var w=String(word||"").toLowerCase().replace(/[^a-z']/g,"");
+  if(!w) return POSCODE[c[0]]||"";
+  var s=String(ctx||"").toLowerCase().replace(/\s+/g," ");
+  var esc=w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  var m=s.match(new RegExp("([a-z']*)\\s*\\b"+esc+"\\b\\s*([a-z']*)","i"))||[];
+  var prev=String(m[1]||"").trim(), next=String(m[2]||"").trim();
+  var DET={a:1,an:1,the:1,my:1,your:1,his:1,her:1,its:1,our:1,their:1,this:1,that:1,these:1,those:1,some:1,any:1,every:1,each:1,no:1,another:1,much:1,many:1,few:1,little:1};
+  var DEG={very:1,so:1,too:1,quite:1,really:1,more:1,most:1,less:1,extremely:1,pretty:1,almost:1,nearly:1};
+  var SUBJ={he:1,she:1,it:1,they:1,i:1,we:1,you:1,who:1};
+  var has=function(x){return c.indexOf(x)>=0;};
+  if(prev&&DET[prev]&&has("n")) return "noun";
+  if(prev==="to"&&has("v")) return "verb";
+  if(prev&&DEG[prev]&&has("a")) return "adjective";
+  if(prev&&SUBJ[prev]&&has("v")) return "verb";
+  if(next&&/^(of|in|on|at|for|with|from|by)$/.test(next)&&has("n")) return "noun";
+  if(/ly$/.test(w)&&has("d")) return "adverb";
+  return POSCODE[c[0]]||"";
+}
 function posAr(word,key){
-  var map={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"حال",pronoun:"ضمير",preposition:"حرف جر",conjunction:"حرف عطف",determiner:"أداة",interjection:"تعجب"};
+  var map={noun:"اسم",verb:"فعل",adjective:"صفة",adverb:"حال",pronoun:"ضمير",preposition:"حرف جر",conjunction:"حرف عطف",determiner:"أداة",interjection:"تعجب",numeral:"عدد",propernoun:"اسم علم"};
   var p="";
   try{ if(window.LES&&LES.pos&&LES.pos[key]) p=String(LES.pos[key]).toLowerCase(); }catch(e){}
-  if(!p){
+  /* القايمة المعجمية أولاً — قبل أي استنتاج من اللاحقة */
+  if(!p && window.HK_POS){
+    var w2=String(word||"").toLowerCase().replace(/[^a-z']/g,"");
+    var codes=window.HK_POS[w2];
+    if(!codes && /s$/.test(w2) && w2.length>3) codes=window.HK_POS[w2.slice(0,-1)];
+    if(!codes && /(ed|ing)$/.test(w2) && w2.length>4) codes=window.HK_POS[w2.replace(/(ed|ing)$/,"")]||window.HK_POS[w2.replace(/(ed|ing)$/,"")+"e"];
+    if(codes) p=String(posByContext(codes,word,SH.ctx)||"").toLowerCase();
+    /* اسم علم: مش في القايمة، وبيظهر بحرف كبير في وسط الجملة */
+    if(!p && /^[A-Z]/.test(String(word||"").trim())){
+      var ctx=String(SH.ctx||""), ww=String(word||"").trim();
+      var mid=new RegExp("\\S\\s+"+ww.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(ctx);
+      if(mid) p="propernoun";
+    }
+  }
+  /* الاستنتاج من اللاحقة آخر حل بس — ولو القايمة المعجمية محمّلة، منستخدمهوش
+     (نوع غلط أسوأ من مفيش نوع). */
+  if(!p && !window.HK_POS){
     var w=String(word||"").toLowerCase();
     if(/(ing|ed)$/.test(w)&&w.length>4) p="verb";
     else if(/ly$/.test(w)&&w.length>4) p="adverb";
