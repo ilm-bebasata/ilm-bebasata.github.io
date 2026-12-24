@@ -11,7 +11,8 @@
       try{ el.click(); }catch(err){}
     }, {passive:true});
     el.addEventListener('click', function(e){
-      if(el.__hkSkip){ el.__hkSkip=0; e.preventDefault(); e.stopPropagation(); }
+      /* نمنع الـclick الحقيقي اللي بييجي بعد اللمسة (isTrusted)، مش الـclick اللي إحنا شغّلناه */
+      if(el.__hkSkip && e.isTrusted){ el.__hkSkip=0; e.preventDefault(); e.stopPropagation(); }
     }, true);
   }
   function scan(){
