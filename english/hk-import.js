@@ -1511,7 +1511,7 @@
         var arr0 = loadImported();
         arr0.forEach(function (x) { try { delete x.needsReimport; } catch (e) {} });
         saveImported(arr0);
-        ls('hkimp_flag_v2', true);
+        lsSet('hkimp_flag_v2', true);   /* لازم كتابة — ls() بتقرا بس، وكانت بتخلي الترقية تشتغل كل تحميل */
       }
     } catch (e) {}
     injectStories();
