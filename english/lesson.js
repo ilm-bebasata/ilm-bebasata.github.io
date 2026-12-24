@@ -78,6 +78,8 @@ function renderIntro(les){
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function startExercises(items,phase){
   LES.ex=items.slice(); LES.qi=0; LES.correct=0; LES.wrong=[]; LES.phase=phase;
+  /* المقام = عدد الأسئلة اللي اتعرضت فعلاً، مش عدد الضغطات */
+  LES.phaseTotal=LES.ex.length;
   /* مجموع الدرس كله (تمارين + كويز): الأخطاء والدقة بتتحسب على الاتنين،
      مش على الكويز بس — قبل كده 2 غلط في التمارين كانوا بيختفوا. */
   if(phase==="ex" && !(typeof HKREV!=="undefined" && HKREV && HKREV.on)) LES.all={correct:0,total:0,wrong:[]};
@@ -275,6 +277,7 @@ function finishExercises(){
        عشان مايحصلش جمع مزدوج ولا أرقام مش مطابقة لعدد الأسئلة. */
     LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
     LES.all = LES.all || { correct:0, total:0, wrong:[] };
+    LES.all.total = (LES.all.total || 0) + (LES.phaseTotal || (LES.ex || []).length);
     /* أخطاء التمارين لازم تتنقل قبل startQuiz — startExercises بتصفّر LES.wrong
        فكانت أخطاء التمارين بتضيع وقايمة الأخطاء تعرض أخطاء الكويز بس. */
     LES.all.wrong = (LES.all.wrong || []).concat(LES.wrong || []);
@@ -302,8 +305,10 @@ function finishExercises(){
   } catch (e) {}
   // النتيجة = مجموع التمارين + الكويز
   var _all = LES.all || { correct:0, total:0, wrong:[] };
-  var total = (_all.total || 0) || LES.ex.length;
+  /* مقام المرحلة الأخيرة من عدد أسئلتها، ومقام التمارين اتسجل عند بدايتها */
+  var total = (_all.total || 0);
   var correctAll = (_all.correct || 0);
+  LES.all.total = (LES.all.total || 0) + (LES.phaseTotal || LES.ex.length);
   var wrongAll = (LES.all.wrong || []).concat(LES.wrong || []);
   LES.correct = correctAll;
   LES.wrong = wrongAll;

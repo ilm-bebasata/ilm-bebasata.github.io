@@ -256,7 +256,9 @@
       if (out.length) {
         var prev = out[out.length - 1];
         if (!/[.!?:;…"'”’)\]]$/.test(prev) && /^["“'(\[]?[a-z]/.test(p)) {
-          out[out.length - 1] = prev.replace(/\s+$/, "") + " " + p;
+          /* نهاية صفحة = نفس حكم نهاية سطر: كلمة مقطوعة تتلزق من غير مسافة */
+          var glue = cutMidWord(prev.replace(/\s+$/, ""), p);
+          out[out.length - 1] = prev.replace(/\s+$/, "") + (glue ? "" : " ") + p;
           continue;
         }
       }
@@ -921,6 +923,8 @@
              القاعدة القديمة كانت أي حرف كبير في النص — فكانت بتعلّم كل قصة فيها علم
              («Ministry of Health») كنص مكسور. */
           if (!bad && /[a-z,;]\s+(Every|The|She|He|It|They|We|There|This|That|Nobody|Someone|People|Tomorrow|After|Before|When|Then|My|His|Her|Their|Our|Your)\b/.test(txt)) { bad = true; }
+          /* جملة أقل من ٥ كلمات = مقطوعة */
+          if (!bad && (txt.match(/[A-Za-z']+/g) || []).length < 5) { bad = true; }
           if (!bad && !/[.!?"'\u201d\u2019)\]]$/.test(txt.trim())) { bad = true; }
         });
       });
