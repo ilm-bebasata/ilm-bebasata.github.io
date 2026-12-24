@@ -23,3 +23,38 @@
   else scan();
   try{ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); }catch(e){}
 })();
+
+/* ---------- قاعدة المحتوى: أي كلمة في «كلمات الدرس» لازم ليها معنى عربي ----------
+   الكلمة اللي معناها مش متسجل (أو اسم علم مش كلمة تتعلم) بتتشال من القايمة،
+   ومبتفتحش ليها شيت فاضي. */
+(function(){
+  function arOf(row){
+    var ar=row.querySelector('.ar');
+    return ar?String(ar.textContent||'').trim():"";
+  }
+  function wordOf(row){
+    var en=row.querySelector('.en');
+    return en?String(en.textContent||'').trim():"";
+  }
+  function tidy(){
+    var body=document.getElementById('introBody');
+    if(!body) return 0;
+    var rows=[].slice.call(body.children).filter(function(r){return r.querySelector && r.querySelector('.en');});
+    var hidden=0;
+    rows.forEach(function(row){
+      var w=wordOf(row), ar=arOf(row);
+      var isName=/^[A-Z]/.test(w) && !(window.HK_MSA&&window.HK_MSA[w.toLowerCase()]);
+      if(!ar || isName){ if(row.style.display!=='none'){ row.style.display='none'; hidden++; } }
+    });
+    return hidden;
+  }
+  var obs=null;
+  function start(){
+    var body=document.getElementById('introBody');
+    if(!body||obs) return;
+    tidy();
+    try{ obs=new MutationObserver(function(){ tidy(); }); obs.observe(body,{childList:true,subtree:true}); }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+  try{ new MutationObserver(function(){ if(!obs) start(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
