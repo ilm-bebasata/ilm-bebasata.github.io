@@ -12300,6 +12300,720 @@ var STORIES_C1_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 22
+},
+{
+ "id": "c1-the-ferry",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "sea",
+ "title": "The Ferry",
+ "titleAr": "المعدية",
+ "chapters": [
+  {
+   "t": "الفصل الأول · أربعين سنة تجديف",
+   "sentences": [
+    {
+     "en": "Abbas had rowed the same stretch of the river for forty years, and he knew every current by the sound it made.",
+     "ar": "عباس جدّف في نفس الجزء من النهر أربعين سنة، وكان يعرف كل تيار من صوته."
+    },
+    {
+     "en": "In winter the water rose and carried branches; in summer it fell and left sandbanks where no sandbank had been.",
+     "ar": "في الشتا المية بتعلى وتشيل فروع شجر؛ وفي الصيف بتقل وتسيب حصى في أماكن ما كانش فيها حصى."
+    },
+    {
+     "en": "He charged the passengers whatever they offered, and kept a small notebook of who had paid and who had not.",
+     "ar": "كان بياخد من الركاب اللي هما عايزين يدوه، وبيكتب في نوتة صغيرة مين دفع ومين لسه."
+    },
+    {
+     "en": "In April the surveyors arrived with red flags and marked a line across the river where the bridge would stand.",
+     "ar": "في أبريل وصل المساحين بأعلام حمر وحددوا خط عبر النهر حيث هيتقيم الكوبري."
+    },
+    {
+     "en": "The village celebrated that night; Abbas sat on the bank and watched the flags moving in the wind.",
+     "ar": "القرية عملت حفلة بالليل؛ عباس قعد على البر وشاف الأعلام بتتحرك مع الريح."
+    },
+    {
+     "en": "A bridge means the end of a ferry, and he was old enough to know that without being told.",
+     "ar": "الكوبري معناه نهاية المعدية، وكان كبير كفاية إنه يعرف ده من غير ما حد يقوله."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الماء الهادي",
+   "sentences": [
+    {
+     "en": "The young engineer came down to the water in July and asked whether he could cross with the ferry.",
+     "ar": "المهندس الشاب نزل على المية في يوليو وسأل إذا كان يقدر يعدّي بالمعدية."
+    },
+    {
+     "en": "He sat in the boat with a folder of drawings and asked Abbas where the river was deepest in flood.",
+     "ar": "قعد في المركب ومعه ملف رسومات وسأل عباس فين النهر أعمق وقت الفيضان."
+    },
+    {
+     "en": "Abbas pointed to a place where the surface was smooth, and told him that the smooth water was the dangerous one.",
+     "ar": "عباس ورّاه على مكان سطح المية فيه ناعم، وقاله إن المية الناعمة هي الخطرة."
+    },
+    {
+     "en": "The engineer wrote it down politely and said that the maps put the deepest channel two hundred metres north.",
+     "ar": "المهندس كتبها بأدب وقال إن الخرايط بتحط أعمق مجرى على بعد ميتين متر شمال."
+    },
+    {
+     "en": "Abbas said the maps had been drawn in a dry year, and that the river had moved since.",
+     "ar": "عباس قال إن الخرايط اترسمت في سنة جفاف، وإن النهر اتحرك من ساعتها."
+    },
+    {
+     "en": "The engineer thanked him, and Abbas could see that the thanks were a way of ending the conversation.",
+     "ar": "المهندس شكره، وعباس شاف إن الشكر ده طريقة لإنهاء الكلام."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · العمود",
+   "sentences": [
+    {
+     "en": "In October the first pier went down where the maps said, and by December the current had cut a hole under it.",
+     "ar": "في أكتوبر أول عمود نزل مكان ما الخرايط قالت، وقبل ديسمبر التيار حفر حفرة تحته."
+    },
+    {
+     "en": "The work stopped, the engineers argued, and the folder with the drawings came back to the village.",
+     "ar": "الشغل وقف، والمهندسين اختلفوا، والملف بالرسومات رجع القرية تاني."
+    },
+    {
+     "en": "The young man returned in January, this time without the folder, and asked Abbas to show him the smooth water.",
+     "ar": "الشاب رجع في يناير، المرة دي من غير الملف، وطلب من عباس يوريه المية الناعمة."
+    },
+    {
+     "en": "They crossed at dawn, and Abbas took him along the line of the old channel, naming each sandbank as they passed.",
+     "ar": "عدّوا وقت الفجر، وعباس خده على خط المجرى القديم، وسمّى كل حصوة وهما عدّيين."
+    },
+    {
+     "en": "The engineer measured for three days, and the new drawings moved the pier a hundred and eighty metres south.",
+     "ar": "المهندس قاس تلات أيام، والرسومات الجديدة نقلت العمود مية وتمانين متر جنوب."
+    },
+    {
+     "en": "He told Abbas that the report would say the position came from a local informant, and Abbas said that was fine.",
+     "ar": "قاله إن التقرير هيكتب إن المكان جه من مصدر محلي، وعباس قال تمام."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · افتتاح",
+   "sentences": [
+    {
+     "en": "The bridge opened in the spring, and the village band played badly in front of the governor.",
+     "ar": "الكوبري اتفتح في الربيع، وفرقة القرية عزفت وحش قدام المحافظ."
+    },
+    {
+     "en": "Abbas was invited to the opening, and he stood at the back with the notebook in his pocket.",
+     "ar": "عباس اتعزم على الافتتاح، ووقف في الآخر والنوتة في جيبه."
+    },
+    {
+     "en": "The ferry stayed in the water for a year, carrying the people who preferred it, and then it was sold.",
+     "ar": "المعدية فضلت في المية سنة، بتنقل الناس اللي بيفضلوها، وبعدين اتباعت."
+    },
+    {
+     "en": "The young engineer came once more, to say that the pier had held through the flood.",
+     "ar": "المهندس الشاب جه مرة كمان، يقول إن العمود صمد في الفيضان."
+    },
+    {
+     "en": "He asked Abbas whether he had ever wanted to be an engineer, and Abbas said that he had wanted to be a ferryman.",
+     "ar": "سأله إذا كان نفسه يبقى مهندس في يوم، وعباس قال إنه كان نفسه يبقى معدّي."
+    },
+    {
+     "en": "The notebook went to the engineer as a gift, and it is still in his desk, with the sandbanks written in pencil.",
+     "ar": "النوتة اتهدت للمهندس، ولسه في مكتبه، والحصى مكتوب فيها بالقلم الرصاص."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "rowed": "جدّف",
+  "stretch": "جزء من النهر",
+  "current": "تيار",
+  "sandbanks": "حصى/رمال في النهر",
+  "surveyors": "مساحين",
+  "flags": "أعلام",
+  "pier": "عمود الكوبري",
+  "flood": "فيضان",
+  "channel": "مجرى",
+  "informant": "مصدر معلومات",
+  "governor": "المحافظ",
+  "band": "فرقة موسيقية",
+  "held": "صمد",
+  "preferred": "فضّلوا",
+  "engineer": "مهندس",
+  "folder": "ملف",
+  "drawings": "رسومات",
+  "bank": "بر النهر",
+  "ferry": "معدية",
+  "crossed": "عدّى",
+  "pencil": "قلم رصاص"
+ },
+ "key": [
+  {
+   "w": "ferry",
+   "ar": "معدية"
+  },
+  {
+   "w": "current",
+   "ar": "تيار"
+  },
+  {
+   "w": "sandbanks",
+   "ar": "حصى النهر"
+  },
+  {
+   "w": "surveyors",
+   "ar": "مساحين"
+  },
+  {
+   "w": "pier",
+   "ar": "عمود الكوبري"
+  },
+  {
+   "w": "channel",
+   "ar": "مجرى"
+  },
+  {
+   "w": "informant",
+   "ar": "مصدر معلومات"
+  },
+  {
+   "w": "flood",
+   "ar": "فيضان"
+  },
+  {
+   "w": "rowed",
+   "ar": "جدّف"
+  },
+  {
+   "w": "governor",
+   "ar": "المحافظ"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "enough to + مصدر مبني للمجهول",
+    "b": "He was old enough to know that without being told. being + التصريف التالت بعد حرف جر = مبني للمجهول."
+   },
+   {
+    "t": "الماضي التام المستمر في السبب",
+    "b": "The current had cut a hole under it. had + التصريف التالت لما حاجة حصلت قبل نتيجة ظهرت بعدها."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The smooth water was the dangerous one, and the maps were wrong."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the first pier fail?",
+    "options": [
+     "The river had moved since the maps were drawn",
+     "The concrete was weak",
+     "The workers were slow"
+    ],
+    "answer": "The river had moved since the maps were drawn"
+   },
+   {
+    "type": "choice",
+    "q": "What did Abbas want in the end?",
+    "options": [
+     "To stay a ferryman",
+     "To become an engineer",
+     "To work on the bridge"
+    ],
+    "answer": "To stay a ferryman"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the engineer come back without the folder?",
+    "answer": "Because the drawings had already failed once, and he needed the river's own knowledge rather than the paper."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 23
+},
+{
+ "id": "c1-the-proof",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "exampaper",
+ "title": "The Proof",
+ "titleAr": "البرهان",
+ "chapters": [
+  {
+   "t": "الفصل الأول · إحدى عشرة سطر",
+   "sentences": [
+    {
+     "en": "Fathi taught mathematics in a secondary school and spent his evenings on a problem that had been open for sixty years.",
+     "ar": "فتحي كان بيدرّس رياضة في مدرسة ثانوي، وبيصرف ليله على مسألة مفتوحة من ستين سنة."
+    },
+    {
+     "en": "He had filled four notebooks with attempts, and each notebook began with the same page of definitions.",
+     "ar": "كان ملا أربع كشاكيل بمحاولات، وكل كشكول بيبدأ بنفس صفحة التعريفات."
+    },
+    {
+     "en": "In the fifth year he found the step he had been missing, and the proof closed in eleven lines.",
+     "ar": "في السنة الخامسة لقى الخطوة اللي كانت ناقصة، والبرهان قفل في حداشر سطر."
+    },
+    {
+     "en": "He typed it on the school's machine, using two fingers, and posted it to a journal in Europe.",
+     "ar": "كتبه على ماكينة المدرسة، بإصبعين، وبعته لمجلة في أوروبا."
+    },
+    {
+     "en": "The answer came after nine months: the paper was returned, with a note saying that it was not suitable.",
+     "ar": "الرد وصل بعد تسع شهور: الورقة رجعت، ومعاها ملاحظة بتقول إنها مش مناسبة."
+    },
+    {
+     "en": "There was no referee's report, no reason, and no address to write back to.",
+     "ar": "ما كانش فيه تقرير محكّم، ولا سبب، ولا عنوان ترد عليه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الظرف في الدرج",
+   "sentences": [
+    {
+     "en": "He put the envelope in a drawer and taught for another twelve years without mentioning it.",
+     "ar": "حط الظرف في درج ودرّس اتناشر سنة كمان من غير ما يذكره."
+    },
+    {
+     "en": "His students remembered him as strict about definitions and generous with chalk.",
+     "ar": "طلابه افتكروه دقيق في التعريفات وكريم في الطباشير."
+    },
+    {
+     "en": "One of them, a boy who could not afford university, came back to the school at night to read in the library.",
+     "ar": "واحد منهم، ولد ما كانش قادر يدفع مصاريف الجامعة، رجع المدرسة بالليل يقرا في المكتبة."
+    },
+    {
+     "en": "In the drawer he found the envelope, and he asked Fathi whether he could copy the proof for himself.",
+     "ar": "في الدرج لقى الظرف، وسأل فتحي إذا كان يقدر ينقل البرهان لنفسه."
+    },
+    {
+     "en": "Fathi told him to take the envelope, and to send it somewhere that answered letters.",
+     "ar": "فتحي قاله خد الظرف، وابعته لمكان بيرد على الرسايل."
+    },
+    {
+     "en": "The boy sent it to a university in Cairo, with a cover letter of four lines.",
+     "ar": "الولد بعته لجامعة في القاهرة، ومعاه خطاب أربع سطور."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · حداشر سطر على السبورة",
+   "sentences": [
+    {
+     "en": "A professor read it in one sitting and asked two colleagues to check the middle section.",
+     "ar": "أستاذ قراه في قعدة واحدة وطلب من زميلين يراجعوا الجزء اللي في النص."
+    },
+    {
+     "en": "The proof was correct, and the method was one that nobody in the department had seen before.",
+     "ar": "البرهان كان صح، والطريقة ما كانش حد في القسم شافها قبل كده."
+    },
+    {
+     "en": "The professor wrote to the school, and the letter arrived on a morning when Fathi was teaching the third form.",
+     "ar": "الأستاذ كتب للمدرسة، والجواب وصل في صباح فتحي فيه بيدرّس الصف التالت."
+    },
+    {
+     "en": "He read it in the corridor, folded it, and went back in to finish the lesson on triangles.",
+     "ar": "قراه في الطرقة، وطواه، ورجع يكمّل درس المثلثات."
+    },
+    {
+     "en": "When the inspector came to ask about the paper, Fathi said that it had been written in the evenings.",
+     "ar": "لما المفتش جه يسأل عن الورقة، فتحي قال إنها اتكتبت في الليل."
+    },
+    {
+     "en": "He was offered a place at the university, at fifty-eight, and he asked whether he could keep teaching in the mornings.",
+     "ar": "اتعرض عليه مكان في الجامعة، وهو عنده تمانية وخمسين، وسأل إذا كان يقدر يفضل يدرّس الصبح."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · هامش",
+   "sentences": [
+    {
+     "en": "For three years he taught in the morning and attended seminars in the afternoon, and he was never once late.",
+     "ar": "تلات سنين درّس الصبح وحضر سيمنارات بعد الضهر، وما اتأخرش ولا مرة."
+    },
+    {
+     "en": "His students at the school learned the proof in the last month of the final year, as a reward.",
+     "ar": "طلابه في المدرسة اتعلموا البرهان في آخر شهر من السنة الأخيرة، كمكافأة."
+    },
+    {
+     "en": "The boy who had found the envelope studied with him and finished his degree in four years.",
+     "ar": "الولد اللي لقى الظرف درس معاه وخلّص شهادته في أربع سنين."
+    },
+    {
+     "en": "The journal that had returned the paper printed a correction in 2019, with Fathi's name in a footnote.",
+     "ar": "المجلة اللي رجّعت الورقة نشرت تصحيح في 2019، واسم فتحي في هامش."
+    },
+    {
+     "en": "He read the footnote once and did not keep the page.",
+     "ar": "قرا الهامش مرة واحدة وما احتفظش بالصفحة."
+    },
+    {
+     "en": "In his last lecture he wrote the eleven lines on the board and said that the answer had waited for him, not the other way round.",
+     "ar": "في آخر محاضرة كتب الحداشر سطر على السبورة وقال إن الإجابة هي اللي استنته، مش هو اللي استناها."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "secondary school": "مدرسة ثانوي",
+  "open problem": "مسألة مفتوحة (من غير حل)",
+  "definitions": "تعريفات",
+  "proof": "برهان",
+  "journal": "مجلة علمية",
+  "referee": "محكّم",
+  "drawer": "درج",
+  "chalk": "طباشير",
+  "afford": "يقدر يدفع",
+  "cover letter": "خطاب تعريفي",
+  "in one sitting": "في قعدة واحدة",
+  "department": "قسم علمي",
+  "third form": "الصف التالت",
+  "inspector": "مفتش",
+  "seminar": "سيمنار / حلقة بحث",
+  "degree": "شهادة جامعية",
+  "footnote": "هامش أسفل الصفحة",
+  "correction": "تصحيح",
+  "lecture": "محاضرة"
+ },
+ "key": [
+  {
+   "w": "proof",
+   "ar": "برهان"
+  },
+  {
+   "w": "referee",
+   "ar": "محكّم"
+  },
+  {
+   "w": "journal",
+   "ar": "مجلة علمية"
+  },
+  {
+   "w": "definitions",
+   "ar": "تعريفات"
+  },
+  {
+   "w": "footnote",
+   "ar": "هامش"
+  },
+  {
+   "w": "seminar",
+   "ar": "حلقة بحث"
+  },
+  {
+   "w": "correction",
+   "ar": "تصحيح"
+  },
+  {
+   "w": "degree",
+   "ar": "شهادة جامعية"
+  },
+  {
+   "w": "inspector",
+   "ar": "مفتش"
+  },
+  {
+   "w": "lecture",
+   "ar": "محاضرة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the step he had been missing",
+    "b": "الجملة الوصفية المختصرة: بعد الاسم بنحط جملة كاملة من غير which/who، والماضي التام المستمر بيوضح إن النقص كان مستمر قبل اللحظة."
+   },
+   {
+    "t": "whether he could ...",
+    "b": "He asked whether he could keep teaching. في الكلام غير المباشر بنستخدم whether/if، والفعل بيرجع خطوة للماضي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The paper was returned after nine months with no reason given."
+   },
+   {
+    "type": "choice",
+    "q": "What happened to the paper the first time?",
+    "options": [
+     "It was returned with a short note and no report",
+     "It was lost in the post",
+     "It was published at once"
+    ],
+    "answer": "It was returned with a short note and no report"
+   },
+   {
+    "type": "choice",
+    "q": "How did the proof reach Cairo?",
+    "options": [
+     "A former student sent it",
+     "Fathi posted it himself",
+     "The school sent it"
+    ],
+    "answer": "A former student sent it"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did Fathi mean by 'the answer waited for him'?",
+    "answer": "That he had been working towards the proof for years without knowing it would arrive, and it came when he was ready."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 24
+},
+{
+ "id": "c1-the-night-class",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "candle",
+ "title": "The Night Class",
+ "titleAr": "درس الليل",
+ "chapters": [
+  {
+   "t": "الفصل الأول · ساحة الجامع",
+   "sentences": [
+    {
+     "en": "Ragab had spent thirty-one years as a clerk on the railway, and when he retired he opened a night class in the yard of the mosque.",
+     "ar": "رجب قضى واحد وتلاتين سنة موظف في السكة الحديد، ولما اتقاعد فتح درس ليلي في ساحة الجامع."
+    },
+    {
+     "en": "He taught reading and writing to men who worked in the day: porters, guards, two mechanics, a baker.",
+     "ar": "كان بيدرّس قراءة وكتابة لرجالة بيشتغلوا بالنهار: عتالية، وحراس، وميكانيكيين اتنين، وخباز."
+    },
+    {
+     "en": "The class met four evenings a week, under one bulb, on benches borrowed from the café next door.",
+     "ar": "الدرس كان بيلتقي أربع ليالي في الأسبوع، تحت لمبة واحدة، على دكك مستعارة من القهوة اللي جنبهم."
+    },
+    {
+     "en": "He kept a register, because he had kept registers his whole working life, and because numbers were the only argument he trusted.",
+     "ar": "كان بيمسك دفتر حضور، لأنه مسك دفاتر طول عمره في الشغل، ولأن الأرقام هي الحجة الوحيدة اللي كان واثق فيها."
+    },
+    {
+     "en": "In the second year the owner of the workshop behind the mosque asked for the yard.",
+     "ar": "في السنة التانية صاحب الورشة اللي ورا الجامع طلب الساحة."
+    },
+    {
+     "en": "He wanted it for storage, and he had a paper that said the yard belonged to the endowment.",
+     "ar": "كان عايزها مخزن، ومعه ورقة بتقول إن الساحة ملك الأوقاف."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ورقة وملف",
+   "sentences": [
+    {
+     "en": "The paper was real, but the yard had been used for teaching for two years, and the class had a register.",
+     "ar": "الورقة كانت حقيقية، لكن الساحة اتستخدمت للتدريس سنتين، والدرس عنده دفتر حضور."
+    },
+    {
+     "en": "Ragab took the register to the endowment office and asked to see the file on the yard.",
+     "ar": "رجب خد الدفتر لمكتب الأوقاف وطلب يشوف ملف الساحة."
+    },
+    {
+     "en": "The file said the yard was to be used for the benefit of the people of the street, in whatever way the trustee decided.",
+     "ar": "الملف قال إن الساحة تتستخدم لمصلحة أهل الشارع، بالطريقة اللي الناظر يقررها."
+    },
+    {
+     "en": "The trustee had decided in favour of the workshop owner, in a letter of two lines.",
+     "ar": "الناظر قرر لصالح صاحب الورشة، في جواب من سطرين."
+    },
+    {
+     "en": "Ragab asked what the class cost the endowment, and the answer was nothing.",
+     "ar": "رجب سأل الدرس بيكلّف الأوقاف كام، والجواب كان ولا حاجة."
+    },
+    {
+     "en": "He asked what the storage would pay, and the answer was a monthly sum that nobody had written down.",
+     "ar": "سأل المخزن هيدفع كام، والجواب كان مبلغ شهري محدش كتبه في أي ورقة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · أربع صفحات",
+   "sentences": [
+    {
+     "en": "He wrote a letter of his own, four pages, with the attendance figures for two years attached.",
+     "ar": "كتب جواب من عنده، أربع صفحات، ومعاه أرقام الحضور لسنتين."
+    },
+    {
+     "en": "Forty-one men had learned to write their names in that yard; nineteen had passed a government test.",
+     "ar": "واحد وأربعين راجل اتعلموا يكتبوا اسمهم في الساحة دي؛ وتسعتاشر نجحوا في امتحان حكومي."
+    },
+    {
+     "en": "He sent the letter to the ministry and a copy to the newspaper that printed the Friday page.",
+     "ar": "بعت الجواب للوزارة ونسخة للجورنال اللي بينشر صفحة الجمعة."
+    },
+    {
+     "en": "The newspaper sent a reporter, who counted the benches and photographed the register.",
+     "ar": "الجورنال بعت مراسل، عدّ الدكك وصوّر الدفتر."
+    },
+    {
+     "en": "The workshop owner offered to pay for a room in the school instead, and Ragab asked to see the room.",
+     "ar": "صاحب الورشة عرض يدفع لإيجار قاعة في المدرسة بدالها، ورجب طلب يشوف القاعة."
+    },
+    {
+     "en": "The room had no window and a ceiling that leaked, and he said so in one sentence to the reporter.",
+     "ar": "القاعة ما كانش فيها شباك وسقفها بينقط، وقال كده في جملة واحدة للمراسل."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · نفس الدفتر",
+   "sentences": [
+    {
+     "en": "The endowment wrote again, this time in four lines, and the yard stayed with the class.",
+     "ar": "الأوقاف كتبت تاني، المرة دي أربع سطور، والساحة فضلت مع الدرس."
+    },
+    {
+     "en": "The workshop owner moved his storage to a lot behind his own building, which he had been renting out.",
+     "ar": "صاحب الورشة نقل مخزنه لأرض ورا عمارته، كان هو نفسه بيأجّرها."
+    },
+    {
+     "en": "Ragab taught for six more years and never missed an evening, even when his knee made the stairs difficult.",
+     "ar": "رجب درّس ست سنين كمان وما غابش ليلة، حتى لما ركبته بقت تصعّب عليه السلم."
+    },
+    {
+     "en": "The register went to the school when he stopped, and the new teacher kept it the same way.",
+     "ar": "الدفتر راح المدرسة لما وقف، والمدرس الجديد مسكه بنفس الطريقة."
+    },
+    {
+     "en": "The bulb was replaced by two, and the benches by chairs that a family donated.",
+     "ar": "اللمبة بقت اتنين، والدكك بقت كراسي تبرعت بيهم عيلة."
+    },
+    {
+     "en": "Nobody wrote a plaque, and Ragab would have refused one, because he had only done the arithmetic.",
+     "ar": "محدش كتب لوحة، ورجب كان هيرفضها، لأنه عمل الحساب بس."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "clerk": "موظف",
+  "railway": "سكة الحديد",
+  "yard": "ساحة",
+  "mosque": "جامع",
+  "porters": "عتالية",
+  "mechanics": "ميكانيكية",
+  "benches": "دكك",
+  "bulb": "لمبة",
+  "register": "دفتر حضور",
+  "workshop": "ورشة",
+  "endowment": "أوقاف",
+  "trustee": "ناظر الوقف",
+  "in favour of": "لصالح",
+  "attendance": "حضور",
+  "ministry": "الوزارة",
+  "reporter": "مراسل",
+  "leaked": "بينقط",
+  "donated": "تبرع",
+  "plaque": "لوحة تذكارية",
+  "arithmetic": "حساب"
+ },
+ "key": [
+  {
+   "w": "endowment",
+   "ar": "أوقاف"
+  },
+  {
+   "w": "trustee",
+   "ar": "ناظر الوقف"
+  },
+  {
+   "w": "register",
+   "ar": "دفتر حضور"
+  },
+  {
+   "w": "attendance",
+   "ar": "حضور"
+  },
+  {
+   "w": "workshop",
+   "ar": "ورشة"
+  },
+  {
+   "w": "porter",
+   "ar": "عتال"
+  },
+  {
+   "w": "plaque",
+   "ar": "لوحة تذكارية"
+  },
+  {
+   "w": "arithmetic",
+   "ar": "حساب"
+  },
+  {
+   "w": "reporter",
+   "ar": "مراسل"
+  },
+  {
+   "w": "in favour of",
+   "ar": "لصالح"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "in whatever way ...",
+    "b": "in whatever way the trustee decided = بأي طريقة يقررها الناظر. whatever + جملة = معنى شامل."
+   },
+   {
+    "t": "would have refused",
+    "b": "Ragab would have refused one = كان هيرفضها. would have + التصريف التالت لفرض في الماضي ما حصلش."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Forty-one men had learned to write their names in that yard."
+   },
+   {
+    "type": "choice",
+    "q": "What did the endowment file say about the yard?",
+    "options": [
+     "It was for the people of the street as the trustee decided",
+     "It belonged to the workshop",
+     "It was to be sold"
+    ],
+    "answer": "It was for the people of the street as the trustee decided"
+   },
+   {
+    "type": "choice",
+    "q": "How did Ragab keep the yard?",
+    "options": [
+     "With attendance numbers and a letter",
+     "By paying rent",
+     "By moving the class"
+    ],
+    "answer": "With attendance numbers and a letter"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Ragab keep a register?",
+    "answer": "Because after thirty-one years as a clerk he trusted numbers more than promises, and the numbers were what saved the class."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 25
 }
 ];
 
