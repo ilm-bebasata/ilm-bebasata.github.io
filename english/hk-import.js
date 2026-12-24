@@ -748,7 +748,7 @@
   function cleanLines(t) {
     var raw = String(t || "");
     var lines = raw.replace(/\r/g, "\n").split("\n");
-    var drop = /^(copyright|©|all rights reserved|all rights|by\s+[A-Z]|published|printed|isbn|this (book|ebook|work) is)/i;
+    var drop = /^(copyright|©|all rights reserved|all rights|by\s+[A-Z][a-z]+\s+[A-Z][a-z]+|published|printed|isbn|this (book|ebook|work) is)/i;
     lines = lines.filter(function (l, idx) {
       var x = l.replace(/\s+/g, " ").trim();
       if (!x) return true;
