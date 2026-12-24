@@ -748,13 +748,16 @@
   function cleanLines(t) {
     var raw = String(t || "");
     var lines = raw.replace(/\r/g, "\n").split("\n");
-    var drop = /^(copyright|©|all rights reserved|all rights|by\s+[A-Z][a-z]+\s+[A-Z][a-z]+|published|printed|isbn|this (book|ebook|work) is)/i;
+    /* قاعدة «by + اسم مؤلف» لازم تكون حساسة للحالة: مع /i كان [A-Z] بيطابق أي حرف،
+       فـ «By noon the oven…» كانت بتتشال كأنها سطر مؤلف. */
+    var drop = /^(copyright|©|all rights reserved|all rights|published|printed|isbn|this (book|ebook|work) is)/i;
+    var dropBy = /^[Bb]y\s+[A-Z][a-z]+\s+[A-Z][a-z]+/;
     lines = lines.filter(function (l, idx) {
       var x = l.replace(/\s+/g, " ").trim();
       if (!x) return true;
       /* سطور الحقوق/المؤلف بتتشال من أول الملف بس — «by noon the oven…» جملة قصة،
          مش اسم مؤلف، وكانت بتضيع بسبب قاعدة «by + حرف كبير». */
-      if (idx < 3 && drop.test(x)) return false;
+      if (idx < 3 && (drop.test(x) || dropBy.test(x))) return false;
       if (/^(gutenberg|project gutenberg|produced by|transcriber|release date)/i.test(x)) return false;
       return true;
     });
