@@ -1751,7 +1751,7 @@
   window.HKImportTranslate = { one: translateOne, all: translateAllMissing, decorate: decorateReader };
 
 
-  try { window.__HKPARSE = { paragraphsOf: paragraphsOf, sentencesOf: sentencesOf, cleanText: cleanText, looksBroken: looksBroken, cutMidWord: cutMidWord }; } catch (e) {}
+  try { window.__HKPARSE = { paragraphsOf: paragraphsOf, sentencesOf: sentencesOf, cleanText: cleanText, looksBroken: looksBroken, cutMidWord: cutMidWord, rawPdfText: rawPdfText }; } catch (e) {}
 
   window.HKImport = { open: open, load: loadImported, save: saveImported, _state: S };
 })();
