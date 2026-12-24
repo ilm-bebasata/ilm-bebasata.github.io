@@ -386,7 +386,14 @@
     list.forEach(function (st) {
       if (!st || st.imported) return;      /* المستورد بيتحسب وقت البناء */
       var picked = pick(st);
-      if (!picked || !picked.length) return;
+      if (!picked || !picked.length) {
+        /* مفيش كلمة عدّت القواعد (مفيش كلمة فوق مستوى القصة ومش من الشائع) —
+           القايمة القديمة كانت بتفضل فيها كلمات زي man/good/day. بنفضّيها
+           والقصة بتاخد شارة «مفردات ناقصة» وتدخل قايمة إعادة الكتابة. */
+        st.key = [];
+        if (st.lesson && st.lesson.key) st.lesson.key = [];
+        return;
+      }
       var old = (st.key || []).map(function (k) { return k && k.w; }).join("|");
       var neu = picked.map(function (p) { return p.w; }).join("|");
       if (old === neu) return;
