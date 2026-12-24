@@ -224,8 +224,9 @@ function renderExercise(){
          الطالب اللي رتّب الجملة صح مش المفروض يتغلّط بسبب فاصلة أو نقطة. */
       function normOrd(x){return String(x||"").toLowerCase().replace(/[.,!?;:"'\u2019\u2018\u201c\u201d()\[\]]/g," ").replace(/\s+/g," ").trim();}
       var ans=normOrd(picked.join(" "));
-      var ok=(ans===normOrd(it.answer));
-      feedback(ok, it.why||"", box);
+      var ok;
+      try{ ok=(ans===normOrd(it.answer)); }catch(e){ ok=false; }
+      try{ feedback(ok, it.why||"", box); }catch(e){}
       try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
       if(ok){LES.correct++; try{ LES.all.correct++; }catch(e){}} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it});}
       continueBtn(box);

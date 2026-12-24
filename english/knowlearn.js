@@ -503,3 +503,37 @@
     decorate: decorate
   };
 })();
+
+/* ===== ملاءمة الكلمات الطويلة في كروت مفردات الدرس =====
+   الكارت عرضه ثابت (~100px) والكلمة بخط 21px، فـ«somewhere» كانت بتتقطع «somewh/ere».
+   هنا بنقيس الفعلي وننزّل الخط لحد ما الكلمة تدخل في سطر واحد. */
+(function () {
+  var SIZES = [21, 19, 17, 15, 13, 12, 11, 10];
+  function fit(el) {
+    if (!el || !el.style) { return; }
+    el.style.fontSize = "";
+    el.style.whiteSpace = "nowrap";
+    for (var i = 0; i < SIZES.length; i++) {
+      el.style.fontSize = SIZES[i] + "px";
+      if (el.scrollWidth <= el.clientWidth + 1) { return; }
+    }
+  }
+  function run() {
+    try {
+      var els = document.querySelectorAll("#introBody .vrow .en, #introBody .hkkl .en, #introBody .en");
+      for (var i = 0; i < els.length; i++) { fit(els[i]); }
+    } catch (e) {}
+  }
+  var t = null;
+  function soon() { clearTimeout(t); t = setTimeout(run, 90); }
+  window.hkFitWords = run;
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", soon); } else { soon(); }
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      var b = document.getElementById("introBody");
+      if (b && window.MutationObserver) { new MutationObserver(soon).observe(b, { childList: true, subtree: true }); }
+    } catch (e) {}
+  });
+  window.addEventListener("resize", soon);
+  setInterval(soon, 1500);
+})();

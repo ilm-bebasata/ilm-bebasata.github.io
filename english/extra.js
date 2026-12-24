@@ -47,9 +47,13 @@ function posAr(word,key){
     if(codes) p=String(posByContext(codes,word,SH.ctx)||"").toLowerCase();
     /* فعل أمر في أول الجملة: «Look in your bag» — القايمة بتقول اسم، والسياق يقول فعل */
     try{
-      if(codes&&codes.indexOf("v")>=0&&/^[A-Z]/.test(String(word||""))){
-        var ctxs=String(SH.ctx||"");
-        if(new RegExp("(^|[.!?]\\s+)"+String(word||"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b").test(ctxs)){ p="verb"; }
+      var shown=String((window.SH&&SH.word)||word||"");
+      if(codes&&codes.indexOf("v")>=0&&/^[A-Z]/.test(shown)){
+        var ctxs=String((window.SH&&SH.ctx)||"");
+        var wEsc=shown.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+        /* كلمة في أول الجملة وبعدها حرف جر = فعل أمر: «Look in your bag» */
+        if(new RegExp("(^|[.!?]\\s+)"+wEsc+"\\b\\s+(in|on|at|to|into|behind|under|over|for|with|down|up|out|around|through)\\b").test(ctxs)){ p="verb"; }
+        else if(new RegExp("(^|[.!?]\\s+)"+wEsc+"\\b").test(ctxs)){ p="verb"; }
       }
     }catch(e){}
     /* اسم علم: مش في القايمة، وبيظهر بحرف كبير في وسط الجملة */
