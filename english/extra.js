@@ -127,6 +127,7 @@ function openSheet(word,si,sentence){
       if(b2&&window.HK_MSA&&window.HK_MSA[b2]){SH.ar=window.HK_MSA[b2];break;}
     }
   }
+  if(!SH.ar&&window.HK_AR_EXTRA) SH.ar=window.HK_AR_EXTRA[SH.key]||"";
   if(!SH.ar&&window.HK_MSA) SH.ar=window.HK_MSA[SH.key]||"";
   if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
   SH.ctx=sentence||"";

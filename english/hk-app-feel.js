@@ -43,7 +43,10 @@
     var hidden=0;
     rows.forEach(function(row){
       var w=wordOf(row), ar=arOf(row);
-      var isName=/^[A-Z]/.test(w) && !(window.HK_MSA&&window.HK_MSA[w.toLowerCase()]);
+      var dict=(window.HK_AR_EXTRA&&(window.HK_AR_EXTRA[w.toLowerCase()]||window.HK_AR_EXTRA[w]))||(window.HK_MSA&&(window.HK_MSA[w.toLowerCase()]||window.HK_MSA[w]))||"";
+      /* لو القاموس عنده معنى، نعرضه بدل ما نخفي الكلمة */
+      if(!ar && dict){ var el=row.querySelector('.ar'); if(el){ el.textContent=dict; ar=dict; } }
+      var isName=/^[A-Z]/.test(w) && !dict;
       if(!ar || isName){ if(row.style.display!=='none'){ row.style.display='none'; hidden++; } }
     });
     return hidden;
