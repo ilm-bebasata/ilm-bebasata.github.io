@@ -11545,6 +11545,693 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 7
+},
+{
+ "id": "c2-the-variation",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "office",
+ "title": "The Variation",
+ "titleAr": "التعديل",
+ "chapters": [
+  {
+   "t": "الفصل الأول · توقيع",
+   "sentences": [
+    {
+     "en": "The contract was for a school of eight classrooms, and the drawings were attached to it as an appendix.",
+     "ar": "العقد كان لمدرسة تمن فصول، والرسومات كانت مرفقة كملحق."
+    },
+    {
+     "en": "In July the engineer asked for a variation order: a ninth classroom, in the same footprint.",
+     "ar": "في يوليو المهندس طلب أمر تعديل: فصل تاسع، في نفس المساحة."
+    },
+    {
+     "en": "Fouad read the order twice and asked the one question that mattered: which wall moves?",
+     "ar": "فؤاد قرا الأمر مرتين وسأل السؤال الوحيد المهم: أنهي حيطة هتتحرك؟"
+    },
+    {
+     "en": "The answer was that no wall moves; the ninth classroom would be taken from the courtyard.",
+     "ar": "الجواب كان إن مفيش حيطة هتتحرك؛ الفصل التاسع هياخد من الفناء."
+    },
+    {
+     "en": "The courtyard was in the drawings because the ministry's own standard required it.",
+     "ar": "الفناء كان في الرسومات لأن معيار الوزارة نفسها بيطلبه."
+    },
+    {
+     "en": "Fouad said that he would build the classroom the day the ministry wrote a new standard.",
+     "ar": "فؤاد قال إنه هيبني الفصل يوم ما الوزارة تكتب معيار جديد."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ضغط",
+   "sentences": [
+    {
+     "en": "The engineer said the order was signed and the money was allocated, and that signatures settle arguments.",
+     "ar": "المهندس قال إن الأمر متوقّع والفلوس مرصودة، وإن التوقيعات بتحسم الجدل."
+    },
+    {
+     "en": "Fouad said that a signature settles a payment, not a standard, and asked for the standard in writing.",
+     "ar": "فؤاد قال إن التوقيع بيحسم دفعة، مش معيار، وطلب المعيار كتابةً."
+    },
+    {
+     "en": "For three weeks the site stood still, and the workers were paid to sweep a yard they had already swept.",
+     "ar": "تلات أسابيع الموقع وقف، والعمال كانوا بياخدوا فلوس عشان يكنسوا ساحة كنيسوها خلاص."
+    },
+    {
+     "en": "The delay cost him more than the classroom would have earned him, and he knew the arithmetic by heart.",
+     "ar": "التأخير كلفه أكتر من اللي الفصل كان هيكسبه، وكان عارف الحساب بالقلب."
+    },
+    {
+     "en": "His foreman asked him why he was standing on a courtyard in a country that needed classrooms.",
+     "ar": "المعلم بتاعه سأله ليه واقف على فناء في بلد محتاجة فصول."
+    },
+    {
+     "en": "Fouad said that a courtyard is where the children who are not in the eight classrooms stand.",
+     "ar": "فؤاد قال إن الفناء هو المكان اللي بيقف فيه الولاد اللي مش في التمن فصول."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · معيار",
+   "sentences": [
+    {
+     "en": "In August the ministry wrote a standard for crowded schools, which allowed a ninth classroom in exchange for a roof terrace.",
+     "ar": "في أغسطس الوزارة كتبت معيار للمدارس المزدحمة، بيسمح بفصل تاسع مقابل سطح."
+    },
+    {
+     "en": "The engineer brought the paper himself, and Fouad read it standing in the sun.",
+     "ar": "المهندس جاب الورق بنفسه، وفؤاد قراه واقف في الشمس."
+    },
+    {
+     "en": "The terrace required a load calculation that had not been done, and Fouad asked for it before he poured anything.",
+     "ar": "السطح كان محتاج حساب أحمال ما اتعملش، وفؤاد طلبه قبل ما يصب أي حاجة."
+    },
+    {
+     "en": "The calculation took ten days, and it came back with a column that was not in the drawings.",
+     "ar": "الحساب خد عشرة أيام، ورجع بعمود مش في الرسومات."
+    },
+    {
+     "en": "The column was built, the classroom was built, and the courtyard stayed where the children needed it.",
+     "ar": "العمود اتبني، والفصل اتبني، والفناء فضل مكان ما الولاد محتاجينه."
+    },
+    {
+     "en": "The school opened in October with nine classrooms, eight of them exactly as drawn.",
+     "ar": "المدرسة اتفتحت في أكتوبر بتسع فصول، تمانية منهم زي الرسومات بالظبط."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · حساب",
+   "sentences": [
+    {
+     "en": "The final account was audited in the spring, and the auditor asked why the site had lost three weeks in July.",
+     "ar": "الحساب الختامي اتراجع في الربيع، والمراجع سأل ليه الموقع خسر تلات أسابيع في يوليو."
+    },
+    {
+     "en": "Fouad produced the correspondence, the standard, and the load calculation in one folder.",
+     "ar": "فؤاد طلّع المراسلات والمعيار وحساب الأحمال في ملف واحد."
+    },
+    {
+     "en": "The auditor said that the delay was justified and that no penalty would be applied.",
+     "ar": "المراجع قال إن التأخير مبرر ومفيش غرامة هتتطبق."
+    },
+    {
+     "en": "Fouad's foreman asked him, at the opening, whether the three weeks had been worth a courtyard.",
+     "ar": "معلمه سأله، في الافتتاح، إذا كانت التلات أسابيع تسوى فناء."
+    },
+    {
+     "en": "Fouad pointed at the children standing in it, in the shade of the new column, and said nothing.",
+     "ar": "فؤاد ورّاه على الولاد الواقفين فيه، في ضل العمود الجديد، وما قالش حاجة."
+    },
+    {
+     "en": "He keeps a copy of the standard in his office, and he reads it to new engineers on their first day.",
+     "ar": "بيحتفظ بنسخة من المعيار في مكتبه، وبيقراها للمهندسين الجداد أول يوم."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "variation order": "أمر تعديل",
+  "footprint": "مساحة البناء",
+  "courtyard": "فناء",
+  "standard": "معيار",
+  "allocated": "مرصود",
+  "foreman": "معلم/مشرف عمال",
+  "load calculation": "حساب أحمال",
+  "terrace": "سطح",
+  "final account": "الحساب الختامي",
+  "penalty": "غرامة",
+  "poured": "صبّ (خرسانة)"
+ },
+ "key": [
+  {
+   "w": "variation order",
+   "ar": "أمر تعديل"
+  },
+  {
+   "w": "courtyard",
+   "ar": "فناء"
+  },
+  {
+   "w": "standard",
+   "ar": "معيار"
+  },
+  {
+   "w": "foreman",
+   "ar": "معلم عمال"
+  },
+  {
+   "w": "load calculation",
+   "ar": "حساب أحمال"
+  },
+  {
+   "w": "penalty",
+   "ar": "غرامة"
+  },
+  {
+   "w": "final account",
+   "ar": "الحساب الختامي"
+  },
+  {
+   "w": "allocated",
+   "ar": "مرصود"
+  },
+  {
+   "w": "terrace",
+   "ar": "سطح"
+  },
+  {
+   "w": "footprint",
+   "ar": "مساحة البناء"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "a signature settles a payment, not a standard",
+    "b": "توازي مختصر (not X) بعد مفعول: أسلوب حسم بلا تكرار الفعل."
+   },
+   {
+    "t": "which allowed a ninth classroom in exchange for a roof terrace",
+    "b": "which وصفية غير محددة + in exchange for: شرط مقابل."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A signature settles a payment, not a standard."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Fouad refuse the first variation order?",
+    "options": [
+     "It would take space from the courtyard the standard required",
+     "The price was too low",
+     "He had no workers"
+    ],
+    "answer": "It would take space from the courtyard the standard required"
+   },
+   {
+    "type": "choice",
+    "q": "What did the ministry's new standard allow?",
+    "options": [
+     "A ninth classroom in exchange for a roof terrace",
+     "A ninth classroom without any change",
+     "Closing the school"
+    ],
+    "answer": "A ninth classroom in exchange for a roof terrace"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Fouad lose three weeks on purpose?",
+    "answer": "Because building the classroom outside the standard would have taken the courtyard from the children it was built for."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 8
+},
+{
+ "id": "c2-the-gazetteer",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "market",
+ "title": "The Gazetteer",
+ "titleAr": "معجم الأماكن",
+ "chapters": [
+  {
+   "t": "الفصل الأول · خريطة",
+   "sentences": [
+    {
+     "en": "The survey department published a map every five years, and a gazetteer that listed every place on it.",
+     "ar": "إدارة المساحة كانت بتنشر خريطة كل خمس سنين، ومعجم بيعدّ كل مكان عليها."
+    },
+    {
+     "en": "Kamal had compiled the gazetteer for eleven years, and his entries were short by rule: name, type, population, note.",
+     "ar": "كمال جمع المعجم حداشر سنة، ومدخلاته كانت قصيرة بالقاعدة: الاسم والنوع وعدد السكان وملاحظة."
+    },
+    {
+     "en": "In the new draft the village of Abu Shusha had no entry, although the map still showed its mosque.",
+     "ar": "في المسودة الجديدة قرية أبو شوشة ماكانش لها مدخل، مع إن الخريطة لسه بتوري جامعها."
+    },
+    {
+     "en": "He asked the department, and the answer was a single line: the village is administratively dissolved.",
+     "ar": "سأل الإدارة، والجواب كان سطر واحد: القرية محلولة إدارياً."
+    },
+    {
+     "en": "A village that is dissolved has no council and no budget, and it may still have people.",
+     "ar": "القرية اللي بتتحل مالهاش مجلس ولا ميزانية، وممكن يكون فيها ناس لسه."
+    },
+    {
+     "en": "Kamal wrote the entry anyway, and marked it: dissolved 2019; population 340; mosque in use.",
+     "ar": "كمال كتب المدخل برضه، وعلّم عليه: محلولة 2019؛ السكان 340؛ الجامع شغال."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · رفض",
+   "sentences": [
+    {
+     "en": "The entry was removed by the editor, who explained that a gazetteer describes administration, not affection.",
+     "ar": "المدخل اتشال من المحرر، اللي فسّر إن المعجم بيوصف الإدارة مش المودة."
+    },
+    {
+     "en": "Kamal asked whether a map that showed the mosque and not the village was describing anything at all.",
+     "ar": "كمال سأل إذا كانت خريطة بتوري الجامع ومش بتوري القرية بتوصف أي حاجة أصلاً."
+    },
+    {
+     "en": "The editor said that the department had decided, and that a compiler's job was to compile.",
+     "ar": "المحرر قال إن الإدارة قررت، وإن شغل المجمّع إنه يجمّع."
+    },
+    {
+     "en": "Kamal sent a note to the department asking for the dissolution decree, and the decree arrived in nine days.",
+     "ar": "كمال بعت مذكرة للإدارة يطلب قرار الحل، والقرار وصل في تسع أيام."
+    },
+    {
+     "en": "The decree dissolved the council, not the village, and it said so in its second clause.",
+     "ar": "القرار حلّ المجلس، مش القرية، وقال كده في البند التاني."
+    },
+    {
+     "en": "He copied the clause and put it at the top of the entry, where the editor could not miss it.",
+     "ar": "نسخ البند وحطه في أول المدخل، مكان ما المحرر ما يقدرش يفوته."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · 340",
+   "sentences": [
+    {
+     "en": "The population figure had come from the health centre's vaccination register, which is not a census but is honest.",
+     "ar": "رقم السكان كان جاي من سجل التطعيمات في الوحدة الصحية، وده مش تعداد لكنه أمين."
+    },
+    {
+     "en": "The editor asked whether he had counted the people or the children, and Kamal admitted that he had counted the children.",
+     "ar": "المحرر سأله إذا كان عدّ الناس ولا الولاد، وكمال اعترف إنه عدّ الولاد."
+    },
+    {
+     "en": "They agreed on a note: 340 residents, estimated from the vaccination register of children under five.",
+     "ar": "اتفقوا على ملاحظة: 340 ساكناً، تقدير من سجل تطعيمات الأطفال تحت خمس سنين."
+    },
+    {
+     "en": "The map went to print in November with the village on it and the note under it.",
+     "ar": "الخريطة راحت للطبع في نوفمبر والقرية عليها والملاحظة تحتها."
+    },
+    {
+     "en": "In February a family from Abu Shusha wrote to the department to ask for a copy of the map.",
+     "ar": "في فبراير عيلة من أبو شوشة كتبت للإدارة تطلب نسخة من الخريطة."
+    },
+    {
+     "en": "They wanted it because their son's birth certificate had been refused at another office: the village did not exist.",
+     "ar": "كانوا عايزينها لأن شهادة ميلاد ابنهم اترفضت في مكتب تاني: القرية مش موجودة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · موجودة",
+   "sentences": [
+    {
+     "en": "The department replied with the printed map, the gazetteer entry, and the decree's second clause.",
+     "ar": "الإدارة ردت بالخريطة المطبوعة ومدخل المعجم والبند التاني من القرار."
+    },
+    {
+     "en": "The certificate was issued in March, and the note about the vaccination register appeared in a footnote.",
+     "ar": "الشهادة اتصدرت في مارس، والملاحظة عن سجل التطعيمات ظهرت في هامش."
+    },
+    {
+     "en": "Kamal added a new field to the gazetteer's template: source, with the date of the source.",
+     "ar": "كمال زاد حقل جديد في قالب المعجم: المصدر، وتاريخ المصدر."
+    },
+    {
+     "en": "It cost the department four pages a year, and it made every entry arguable in the right way.",
+     "ar": "كلف الإدارة أربع صفحات في السنة، وخلّى كل مدخل قابل للجدال بالطريقة الصح."
+    },
+    {
+     "en": "He retired in 2023, and the field is still there, and the village still has 340 residents, more or less.",
+     "ar": "اتقاعد في 2023، والحقل لسه موجود، والقرية لسه فيها 340 ساكناً، أكتر أو أقل."
+    },
+    {
+     "en": "He says a gazetteer is not a list of places; it is a list of decisions about places.",
+     "ar": "بيقول إن المعجم مش قايمة أماكن؛ المعجم قايمة قرارات عن أماكن."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "gazetteer": "معجم أماكن",
+  "survey department": "إدارة المساحة",
+  "dissolved": "محلولة",
+  "decree": "قرار رسمي",
+  "clause": "بند",
+  "census": "تعداد",
+  "vaccination register": "سجل تطعيمات",
+  "compiler": "مُجمِّع",
+  "birth certificate": "شهادة ميلاد",
+  "footnote": "هامش",
+  "template": "قالب"
+ },
+ "key": [
+  {
+   "w": "gazetteer",
+   "ar": "معجم أماكن"
+  },
+  {
+   "w": "dissolved",
+   "ar": "محلولة"
+  },
+  {
+   "w": "decree",
+   "ar": "قرار رسمي"
+  },
+  {
+   "w": "clause",
+   "ar": "بند"
+  },
+  {
+   "w": "census",
+   "ar": "تعداد"
+  },
+  {
+   "w": "compiler",
+   "ar": "مُجمِّع"
+  },
+  {
+   "w": "birth certificate",
+   "ar": "شهادة ميلاد"
+  },
+  {
+   "w": "footnote",
+   "ar": "هامش"
+  },
+  {
+   "w": "vaccination register",
+   "ar": "سجل تطعيمات"
+  },
+  {
+   "w": "template",
+   "ar": "قالب"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "not a census but is honest",
+    "b": "not X but Y بلا تكرار الاسم: أسلوب موازنة مختصر."
+   },
+   {
+    "t": "it is a list of decisions about places",
+    "b": "الاسم المجرّد + about: إعادة تعريف المفهوم في جملة واحدة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The decree dissolved the council, not the village."
+   },
+   {
+    "type": "choice",
+    "q": "What did the dissolution decree actually dissolve?",
+    "options": [
+     "The council, not the village",
+     "The whole village",
+     "The mosque"
+    ],
+    "answer": "The council, not the village"
+   },
+   {
+    "type": "choice",
+    "q": "Why did a family ask for a copy of the map?",
+    "options": [
+     "A birth certificate had been refused because the village did not exist",
+     "To sell land",
+     "To build a house"
+    ],
+    "answer": "A birth certificate had been refused because the village did not exist"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did Kamal add to the gazetteer and why?",
+    "answer": "A source field with its date, so that every entry could be checked instead of trusted."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 9
+},
+{
+ "id": "c2-the-sample",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "exampaper",
+ "title": "The Sample",
+ "titleAr": "العينة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · سلسلة",
+   "sentences": [
+    {
+     "en": "A water sample is worth nothing without its chain of custody, which is a piece of paper with times and signatures on it.",
+     "ar": "عينة مية ما تسواش حاجة من غير سلسلة حفظها، وهي ورقة فيها مواعيد وتوقيعات."
+    },
+    {
+     "en": "Hazem had signed eleven thousand of them in fourteen years, and he could tell a broken chain from the handwriting.",
+     "ar": "حازم وقّع حداشر ألف ورقة في أربعتاشر سنة، وكان يعرف السلسلة المكسورة من الخط نفسه."
+    },
+    {
+     "en": "The sample arrived on a Thursday in a cool box that had been opened twice, according to the seal.",
+     "ar": "العينة وصلت يوم خميس في صندوق مبرد اتفتح مرتين، على حسب الشمع."
+    },
+    {
+     "en": "The first opening was logged at 6:40 by the driver; the second at 7:15 had no name beside it.",
+     "ar": "الفتحة الأولى متسجلة 6:40 بالسواق؛ والتانية 7:15 مفيش اسم جنبها."
+    },
+    {
+     "en": "The sample itself was clear, and its temperature was four degrees, which is correct.",
+     "ar": "العينة نفسها كانت صافية، وحرارتها أربع درجات، وده صح."
+    },
+    {
+     "en": "Hazem put the form aside and did not run the test, because a test with a broken chain is a number without a story.",
+     "ar": "حازم حط الاستمارة على جنب وما عملش التحليل، لأن تحليل بسلسلة مكسورة رقم من غير حكاية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ضغط",
+   "sentences": [
+    {
+     "en": "The client's office telephoned twice: the factory needed the result to reopen a line.",
+     "ar": "مكتب العميل اتصل مرتين: المصنع محتاج النتيجة عشان يفتح خط إنتاج."
+    },
+    {
+     "en": "The supervisor said that a broken seal is a formality and that the water is clearly fine.",
+     "ar": "المشرف قال إن الشمع المكسور إجراء شكلي وإن المية واضح إنها سليمة."
+    },
+    {
+     "en": "Hazem asked him to put that in writing, and the supervisor said that there was no need for paper between colleagues.",
+     "ar": "حازم طلب منه يكتب ده، والمشرف قال إن مفيش داعي لورق بين زمايل."
+    },
+    {
+     "en": "The factory's manager came in person and offered to sign a statement accepting the risk.",
+     "ar": "مدير المصنع جه بنفسه وعرض يوقّع إفادة يقبل فيها المخاطرة."
+    },
+    {
+     "en": "Hazem said that the risk was not the manager's to accept, because the water went to a public network.",
+     "ar": "حازم قال إن المخاطرة مش من حق المدير يقبلها، لأن المية رايحة لشبكة عامة."
+    },
+    {
+     "en": "He wrote on the form: rejected, chain broken at 7:15, new sample required.",
+     "ar": "كتب على الاستمارة: مرفوضة، السلسلة مكسورة 7:15، عينة جديدة مطلوبة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · عينة تانية",
+   "sentences": [
+    {
+     "en": "The second sample came on Saturday, with every box filled and every signature legible.",
+     "ar": "العينة التانية وصلت السبت، وكل خانة متملية وكل توقيع مقروء."
+    },
+    {
+     "en": "The result was not what the factory wanted: two parameters above the limit, one of them by a tenth.",
+     "ar": "النتيجة ما كانتش اللي المصنع عايزه: بارامترين فوق الحد، وواحد منهم بالعُشر."
+    },
+    {
+     "en": "The factory closed the line for six days and found a valve that had been leaking since March.",
+     "ar": "المصنع قفل الخط ست أيام ولقى صمام بينقط من مارس."
+    },
+    {
+     "en": "The manager came back in July, not to argue but to ask how the chain worked.",
+     "ar": "المدير رجع في يوليو، مش ليتجادل لكن يسأل السلسلة بتشتغل إزاي."
+    },
+    {
+     "en": "Hazem showed him the form, the times, and the seal, and the manager asked for the same procedure inside his own factory.",
+     "ar": "حازم ورّاه الاستمارة والمواعيد والشمع، والمدير طلب نفس الإجراء جوّه مصنعه."
+    },
+    {
+     "en": "The leaking valve had cost six days; the chain had cost him two.",
+     "ar": "الصمام اللي كان بينقط كلفه ست أيام؛ والسلسلة كلفته يومين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · توقيع",
+   "sentences": [
+    {
+     "en": "Hazem trains new technicians on one rule: you sign the times you saw, not the times you were told.",
+     "ar": "حازم بيدرّب الفنيين الجداد على قاعدة واحدة: توقّع المواعيد اللي شفتها، مش اللي اتقالتلك."
+    },
+    {
+     "en": "He keeps the rejected form of that Thursday in a drawer, with the broken seal beside it.",
+     "ar": "بيحتفظ باستمارة الخميس المرفوضة في درج، والشمع المكسور جنبها."
+    },
+    {
+     "en": "Twice a year he takes it out at a training session and lets the trainees find the missing name.",
+     "ar": "مرتين في السنة بيطلّعها في تدريب ويسيب المتدربين يلاقوا الاسم الناقص."
+    },
+    {
+     "en": "They always find it in the same place, and they always ask the same question: what happened to the person who opened the box?",
+     "ar": "دايماً بيلاقوه في نفس المكان، ودايماً بيسألوا نفس السؤال: حصل إيه للشخص اللي فتح الصندوق؟"
+    },
+    {
+     "en": "Hazem says he never asked, because the form was not built to punish anybody; it was built to be believed.",
+     "ar": "حازم بيقول إنه ما سألش أبداً، لأن الاستمارة ما اتبنتش تعاقب حد؛ اتبنت عشان تتّصدّق."
+    },
+    {
+     "en": "The drawer is still unlocked, and the form is still there, and every number he issues still has a story behind it.",
+     "ar": "الدرج لسه مفتوح، والاستمارة لسه موجودة، وكل رقم بيطلعه لسه وراه حكاية."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "chain of custody": "سلسلة حفظ العينة",
+  "seal": "شمع/ختم",
+  "cool box": "صندوق مبرد",
+  "legible": "مقروء",
+  "parameter": "بارامتر/مقياس",
+  "valve": "صمام",
+  "leaking": "بينقط",
+  "technician": "فني",
+  "rejected": "مرفوض",
+  "supervisor": "مشرف",
+  "statement": "إفادة"
+ },
+ "key": [
+  {
+   "w": "chain of custody",
+   "ar": "سلسلة حفظ العينة"
+  },
+  {
+   "w": "seal",
+   "ar": "شمع/ختم"
+  },
+  {
+   "w": "legible",
+   "ar": "مقروء"
+  },
+  {
+   "w": "parameter",
+   "ar": "مقياس"
+  },
+  {
+   "w": "valve",
+   "ar": "صمام"
+  },
+  {
+   "w": "leaking",
+   "ar": "بينقط"
+  },
+  {
+   "w": "rejected",
+   "ar": "مرفوض"
+  },
+  {
+   "w": "technician",
+   "ar": "فني"
+  },
+  {
+   "w": "supervisor",
+   "ar": "مشرف"
+  },
+  {
+   "w": "cool box",
+   "ar": "صندوق مبرد"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "you sign the times you saw, not the times you were told",
+    "b": "توازي بجملتين وصفيتبن مختصرتين بعد الاسم — أسلوب قاعدة إجرائية."
+   },
+   {
+    "t": "it was built to be believed",
+    "b": "المبني للمجهول + to be: اتبنى عشان يتّصدّق (غرض)."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A test with a broken chain is a number without a story."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Hazem reject the first sample?",
+    "options": [
+     "The seal showed a second opening with no name",
+     "The water was warm",
+     "The box was late"
+    ],
+    "answer": "The seal showed a second opening with no name"
+   },
+   {
+    "type": "choice",
+    "q": "What did the second sample reveal?",
+    "options": [
+     "A valve that had been leaking since March",
+     "Nothing at all",
+     "A problem in the lab"
+    ],
+    "answer": "A valve that had been leaking since March"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why does Hazem keep the rejected form?",
+    "answer": "Because it teaches the rule better than any lecture: the form exists to be believed, not to punish."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 10
 }
 ];
 
