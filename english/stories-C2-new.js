@@ -12919,6 +12919,693 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 13
+},
+{
+ "id": "c2-the-harbour-master",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "sea",
+ "title": "The Harbour Master",
+ "titleAr": "رئيس الميناء",
+ "chapters": [
+  {
+   "t": "الفصل الأول · إغلاق",
+   "sentences": [
+    {
+     "en": "The harbour closed for four hours whenever the swell passed two metres, and the rule had been written after a sinking.",
+     "ar": "الميناء كان بيقفل أربع ساعات كل ما الموج يعدي مترين، والقاعدة اتكتبت بعد غرق."
+    },
+    {
+     "en": "In November the swell sat at one metre eighty for eleven days, and the ferry company asked for the limit to be read generously.",
+     "ar": "في نوفمبر الموج قعد على متر وتمانين حداشر يوم، وشركة المعدية طلبت يتقري الحد بتسامح."
+    },
+    {
+     "en": "Two metres eighty is not a suggestion; it is the height at which the harbour wall stops protecting the small boats.",
+     "ar": "المترين والتمانين مش اقتراح؛ ده الارتفاع اللي الحيطة عنده بتبطل تحمي المراكب الصغيرة."
+    },
+    {
+     "en": "The harbour master, Anwar, said no in one sentence and wrote the sentence in the log.",
+     "ar": "رئيس الميناء، أنور، قال لأ في جملة واحدة وكتب الجملة في السجل."
+    },
+    {
+     "en": "The company telephoned the ministry, and the ministry telephoned Anwar.",
+     "ar": "الشركة اتصلت بالوزارة، والوزارة اتصلت بأنور."
+    },
+    {
+     "en": "He read the ministry's question aloud to the harbour staff so that everybody would know what had been asked.",
+     "ar": "قرا سؤال الوزارة بصوت عالي على عمال الميناء عشان الكل يعرف اتسأل إيه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ضغط",
+   "sentences": [
+    {
+     "en": "The ministry asked whether the rule could be applied with discretion, and Anwar asked who would sign the discretion.",
+     "ar": "الوزارة سألت إذا كان ممكن تطبيق القاعدة بمرونة، وأنور سأل مين هيمضي المرونة."
+    },
+    {
+     "en": "Nobody answered, and the ministry's letter was filed without a reply.",
+     "ar": "محدش رد، وجواب الوزارة اتحفظ من غير رد."
+    },
+    {
+     "en": "On the twelfth day the swell dropped to one metre sixty, and the ferry sailed with a full load.",
+     "ar": "في اليوم الاتناشر الموج نزل لمتر وستين، والمعدية سافرت بحمولة كاملة."
+    },
+    {
+     "en": "Three hours out, the wind turned, and the ferry came back with a broken window and eleven frightened passengers.",
+     "ar": "بعد تلات ساعات الريح لفت، والمعدية رجعت بشباك مكسور وحداشر راكب مرعوب."
+    },
+    {
+     "en": "Anwar wrote the return in the log with the hour, the wind, and the number of passengers.",
+     "ar": "أنور كتب الرجوع في السجل بالساعة والريح وعدد الركاب."
+    },
+    {
+     "en": "He sent a copy to the ministry the same night, without comment.",
+     "ar": "بعت نسخة للوزارة نفس الليلة، من غير تعليق."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · جلسة",
+   "sentences": [
+    {
+     "en": "In January a committee met to review the harbour rules, and Anwar was invited as a witness.",
+     "ar": "في يناير لجنة اجتمعت لمراجعة قواعد الميناء، وأنور اتعزم كشاهد."
+    },
+    {
+     "en": "The company's representative said that the rules cost the island eleven days of trade a year.",
+     "ar": "ممثل الشركة قال إن القواعد بتكلف الجزيرة حداشر يوم تجارة في السنة."
+    },
+    {
+     "en": "Anwar asked what the eleven days were worth against one sinking, and the representative said that this was emotional.",
+     "ar": "أنور سأل الحداشر يوم بيسووا إيه قدام غرق واحد، والممثل قال إن ده كلام عاطفي."
+    },
+    {
+     "en": "Anwar opened the log and read the return of the twelfth day, hour by hour.",
+     "ar": "أنور فتح السجل وقرا رجوع اليوم الاتناشر، ساعة بساعة."
+    },
+    {
+     "en": "He then read the file of the sinking that had produced the rule: nine dead, and a wall that had not been high enough.",
+     "ar": "بعدها قرا ملف الغرق اللي طلّع القاعدة: تسعة موتى، وحيطة ما كانتش عالية كفاية."
+    },
+    {
+     "en": "The committee kept the rule and added a second: the swell is measured at the wall, not at the office.",
+     "ar": "اللجنة حافظت على القاعدة وزادت تانية: الموج بيتقاس عند الحيطة، مش في المكتب."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · سجل",
+   "sentences": [
+    {
+     "en": "The ferry company bought a larger boat in the spring, and the larger boat could sail in a two-metre swell.",
+     "ar": "شركة المعدية اشترت مركب أكبر في الربيع، والمركب الأكبر كان يقدر يسافر في موج مترين."
+    },
+    {
+     "en": "The eleven lost days were recovered in the first month of the new boat's service.",
+     "ar": "الحداشر يوم الضايعين اتعوّضوا في أول شهر خدمة المركب الجديد."
+    },
+    {
+     "en": "Anwar was not thanked, and he did not expect to be.",
+     "ar": "أنور ما اتشكرش، وما كانش مستني."
+    },
+    {
+     "en": "A young officer asked him why he had read the ministry's question aloud to the staff.",
+     "ar": "ضابط شاب سأله ليه قرا سؤال الوزارة بصوت عالي على العمال."
+    },
+    {
+     "en": "He said that a decision taken in an office is a private decision, and a decision taken aloud belongs to the port.",
+     "ar": "قال إن القرار اللي بيتاخد في مكتب قرار خاص، والقرار اللي بيتاخد بصوت عالي بيبقى للميناء."
+    },
+    {
+     "en": "The log is still kept by hand, and the height is still measured at the wall.",
+     "ar": "السجل لسه بيتكتب بالإيد، والارتفاع لسه بيتقاس عند الحيطة."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "harbour": "ميناء",
+  "swell": "موج عالي",
+  "ferry": "معدية",
+  "log": "سجل",
+  "discretion": "تقدير شخصي",
+  "ministry": "الوزارة",
+  "sinking": "غرق",
+  "harbour wall": "حيطة الميناء",
+  "load": "حمولة",
+  "trade": "تجارة"
+ },
+ "key": [
+  {
+   "w": "harbour",
+   "ar": "ميناء"
+  },
+  {
+   "w": "swell",
+   "ar": "موج عالي"
+  },
+  {
+   "w": "discretion",
+   "ar": "تقدير شخصي"
+  },
+  {
+   "w": "log",
+   "ar": "سجل"
+  },
+  {
+   "w": "sinking",
+   "ar": "غرق"
+  },
+  {
+   "w": "harbour wall",
+   "ar": "حيطة الميناء"
+  },
+  {
+   "w": "load",
+   "ar": "حمولة"
+  },
+  {
+   "w": "ministry",
+   "ar": "الوزارة"
+  },
+  {
+   "w": "trade",
+   "ar": "تجارة"
+  },
+  {
+   "w": "ferry",
+   "ar": "معدية"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "whenever the swell passed two metres",
+    "b": "whenever + الماضي البسيط لعادة متكررة في الماضي."
+   },
+   {
+    "t": "a decision taken in an office is a private decision",
+    "b": "اسم + التصريف التالت (participle) بدل جملة وصفية كاملة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The swell is measured at the wall, not at the office."
+   },
+   {
+    "type": "choice",
+    "q": "What did the ferry company ask for?",
+    "options": [
+     "The limit to be read generously",
+     "A new harbour wall",
+     "More passengers"
+    ],
+    "answer": "The limit to be read generously"
+   },
+   {
+    "type": "choice",
+    "q": "Why did Anwar read the ministry's question aloud?",
+    "options": [
+     "So the staff would know what had been asked",
+     "He could not read quietly",
+     "To embarrass the ministry"
+    ],
+    "answer": "So the staff would know what had been asked"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the company's problem disappear?",
+    "answer": "Because a larger boat could sail in the same swell, so the rule no longer cost them the days."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 14
+},
+{
+ "id": "c2-the-tax-notice",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "envelope",
+ "title": "The Tax Notice",
+ "titleAr": "إنذار الضريبة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · ورقة",
+   "sentences": [
+    {
+     "en": "The notice arrived in March and demanded four years of tax on a shop that had closed in 2019.",
+     "ar": "الإنذار وصل في مارس وطالب بضريبة أربع سنين على محل اتقفل في 2019."
+    },
+    {
+     "en": "The shop had been registered in the name of Kamel's father, who had died in 2020.",
+     "ar": "المحل كان مسجل باسم والد كامل، اللي اتوفى في 2020."
+    },
+    {
+     "en": "Kamel had paid the final settlement in 2019, and the receipt was in a file he had kept for exactly this reason.",
+     "ar": "كامل دفع التسوية النهائية في 2019، والإيصال في ملف حافظ عليه بالظبط للسبب ده."
+    },
+    {
+     "en": "The office said that the settlement had not been entered in the register.",
+     "ar": "المكتب قال إن التسوية ما اتسجلتش في السجل."
+    },
+    {
+     "en": "The receipt was not a copy; it was the original, with a stamp and a number.",
+     "ar": "الإيصال ما كانش نسخة؛ كان الأصل، بختم ورقم."
+    },
+    {
+     "en": "Kamel asked whether the office had lost a page, and the clerk said that pages do not get lost.",
+     "ar": "كامل سأل إذا كان المكتب ضيّع صفحة، والموظف قال إن الصفحات ما بتضيعش."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · سجل",
+   "sentences": [
+    {
+     "en": "He asked to see the register for 2019, and the request took three visits and one written application.",
+     "ar": "طلب يشوف سجل 2019، والطلب خد تلات زيارات وطلب مكتوب."
+    },
+    {
+     "en": "The register was in a bound volume, and the volume had a gap between two entries in September.",
+     "ar": "السجل كان في مجلد مربوط، والمجلد كان فيه فراغ بين قيدين في سبتمبر."
+    },
+    {
+     "en": "The gap was exactly one page wide, and the stitching showed where a page had been cut out.",
+     "ar": "الفراغ كان بعرض صفحة بالظبط، والخياطة كانت بتوري إن صفحة اتقطعت."
+    },
+    {
+     "en": "Kamel photographed the stitching, the gap, and the receipt's number, in one frame.",
+     "ar": "كامل صوّر الخياطة والفراغ ورقم الإيصال، في كادر واحد."
+    },
+    {
+     "en": "He wrote to the office asking for the page, and the office replied that the register was complete.",
+     "ar": "كتب للمكتب يطلب الصفحة، والمكتب رد إن السجل كامل."
+    },
+    {
+     "en": "He then wrote to the tax authority's complaints office, and attached one photograph and one sentence.",
+     "ar": "بعدها كتب لمكتب الشكاوى في مصلحة الضرايب، وأرفق صورة واحدة وجملة واحدة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تفتيش",
+   "sentences": [
+    {
+     "en": "An inspector came in June and opened the volume on a table in front of Kamel.",
+     "ar": "مفتش جه في يونيو وفتح المجلد على طربيزة قدام كامل."
+    },
+    {
+     "en": "The gap was there, and the inspector said that the volume had been rebound in 2021.",
+     "ar": "الفراغ كان موجود، والمفتش قال إن المجلد اتربط تاني في 2021."
+    },
+    {
+     "en": "The rebinding order had been signed by the same clerk who had told Kamel that pages do not get lost.",
+     "ar": "أمر إعادة الربط كان ممضي من نفس الموظف اللي قال لكامل إن الصفحات ما بتضيعش."
+    },
+    {
+     "en": "The inspector asked the clerk to explain, and the clerk said that the page had been sent for microfilm.",
+     "ar": "المفتش طلب من الموظف يفسّر، والموظف قال إن الصفحة اتبعتت للتصوير الميكروفيلم."
+    },
+    {
+     "en": "The microfilm archive had no record of receiving it, and the sending log had no entry for it.",
+     "ar": "أرشيف الميكروفيلم ما كانش عنده سجل باستلامها، وسجل الإرسال ما كانش فيه قيد بيها."
+    },
+    {
+     "en": "The inspector wrote four lines and asked for the receipt, and Kamel gave him the original.",
+     "ar": "المفتش كتب أربع سطور وطلب الإيصال، وكامل ادّاه الأصل."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · تسوية",
+   "sentences": [
+    {
+     "en": "The demand was cancelled in August, and the office was asked to enter the 2019 settlement in the register.",
+     "ar": "المطالبة اتلغت في أغسطس، والمكتب اتطلب منه يسجل تسوية 2019 في السجل."
+    },
+    {
+     "en": "The entry was made with a note: recorded late, receipt produced by the taxpayer.",
+     "ar": "القيد اتعمل بملاحظة: سُجل متأخراً، الإيصال قدمه الممول."
+    },
+    {
+     "en": "Kamel asked for a copy of the note, and the office gave him one, reluctantly.",
+     "ar": "كامل طلب نسخة من الملاحظة، والمكتب ادّاه، على مضض."
+    },
+    {
+     "en": "He put it in the same file as the receipt, which now had two papers instead of one.",
+     "ar": "حطها في نفس ملف الإيصال، اللي بقى فيه ورقتين بدل واحدة."
+    },
+    {
+     "en": "A neighbour asked him how much the case had cost him in time, and he said eleven visits.",
+     "ar": "جار سأله القضية كلفته قد إيه في الوقت، وقال حداشر زيارة."
+    },
+    {
+     "en": "He said the receipt was worth the eleven visits, and that the next person will need fewer.",
+     "ar": "قال إن الإيصال كان يستاهل الحداشر زيارة، وإن اللي بعده هينقص له زيارات."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "notice": "إنذار",
+  "settlement": "تسوية",
+  "register": "سجل رسمي",
+  "receipt": "إيصال",
+  "bound volume": "مجلد مربوط",
+  "stitching": "خياطة",
+  "rebound": "أُعيد ربطه",
+  "microfilm": "ميكروفيلم",
+  "taxpayer": "ممول",
+  "demand": "مطالبة",
+  "complaints office": "مكتب شكاوى",
+  "clerk": "موظف"
+ },
+ "key": [
+  {
+   "w": "notice",
+   "ar": "إنذار"
+  },
+  {
+   "w": "settlement",
+   "ar": "تسوية"
+  },
+  {
+   "w": "register",
+   "ar": "سجل"
+  },
+  {
+   "w": "receipt",
+   "ar": "إيصال"
+  },
+  {
+   "w": "stitching",
+   "ar": "خياطة"
+  },
+  {
+   "w": "rebound",
+   "ar": "أُعيد ربطه"
+  },
+  {
+   "w": "microfilm",
+   "ar": "ميكروفيلم"
+  },
+  {
+   "w": "taxpayer",
+   "ar": "ممول"
+  },
+  {
+   "w": "demand",
+   "ar": "مطالبة"
+  },
+  {
+   "w": "bound volume",
+   "ar": "مجلد مربوط"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the same clerk who had told Kamel",
+    "b": "who وصفية + الماضي التام: الحدث قبل لحظة التفتيش."
+   },
+   {
+    "t": "which now had two papers instead of one",
+    "b": "which وصفية غير محددة + instead of للمقارنة العددية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The gap was exactly one page wide, and the stitching showed it."
+   },
+   {
+    "type": "choice",
+    "q": "What did the stitching show?",
+    "options": [
+     "A page had been cut out",
+     "The book was new",
+     "The pages were wet"
+    ],
+    "answer": "A page had been cut out"
+   },
+   {
+    "type": "choice",
+    "q": "What happened to the missing page?",
+    "options": [
+     "The clerk said it was sent for microfilm, but no record existed",
+     "It was found later in the office",
+     "It was given to Kamel"
+    ],
+    "answer": "The clerk said it was sent for microfilm, but no record existed"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Kamel keep the receipt?",
+    "answer": "Because he had learned that a paper is the only thing that survives when a register loses a page."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 15
+},
+{
+ "id": "c2-the-night-water",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "garden",
+ "title": "The Night Water",
+ "titleAr": "مية الليل",
+ "chapters": [
+  {
+   "t": "الفصل الأول · دور",
+   "sentences": [
+    {
+     "en": "The canal ran for eleven hours a day in summer, and every farm took its turn by a schedule agreed in 1994.",
+     "ar": "الترعة كانت بتمشي حداشر ساعة في اليوم في الصيف، وكل أرض بتاخد دورها بجدول متفق عليه سنة 1994."
+    },
+    {
+     "en": "The schedule gave the upper farms the daylight and the lower farms the night, and the lower farms had accepted it for thirty years.",
+     "ar": "الجدول كان بيدي الأراضي اللي فوق النهار واللي تحت الليل، وأراضي تحت قبلوا ده تلاتين سنة."
+    },
+    {
+     "en": "In July the upper farms began to take water after dark as well, quietly, with a hose and a small pump.",
+     "ar": "في يوليو الأراضي اللي فوق بدأت تاخد مية بعد المغرب كمان، بهدوء، بخرطوم وطلمبة صغيرة."
+    },
+    {
+     "en": "By the time the night water reached the lower farms it was a trickle, and the rice began to yellow.",
+     "ar": "لما مية الليل توصل للأراضي اللي تحت كانت بتبقى رشحة، والرز بدأ يصفرّ."
+    },
+    {
+     "en": "Saber, who farmed four feddans at the end of the canal, measured the flow every night with a bucket and a watch.",
+     "ar": "صابر، اللي بيزرع أربع فدادين في آخر الترعة، كان بيقيس التصريف كل ليلة بسطل وساعة."
+    },
+    {
+     "en": "His notebook held sixty nights of numbers before he said a word to anybody.",
+     "ar": "نوتته كان فيها ستين ليلة أرقام قبل ما يقول كلمة لحد."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · اجتماع",
+   "sentences": [
+    {
+     "en": "The water users' association met on Fridays, and the upper farms had four votes to the lower farms' three.",
+     "ar": "جمعية مستخدمي المية كانت بتجتمع الجُمع، والأراضي اللي فوق عندها أربع أصوات مقابل تلاتة للي تحت."
+    },
+    {
+     "en": "Saber put the notebook on the table and read the nightly figures without commentary.",
+     "ar": "صابر حط النوتة على الطربيزة وقرا أرقام الليالي من غير تعليق."
+    },
+    {
+     "en": "The head of the association said that the canal loses water in summer anyway, and that the numbers proved nothing.",
+     "ar": "رئيس الجمعية قال إن الترعة بتخسر مية في الصيف أصلاً، وإن الأرقام مش بتثبت حاجة."
+    },
+    {
+     "en": "Saber agreed, and asked whether the association could measure the canal at both ends on the same night.",
+     "ar": "صابر وافق، وسأل إذا كانت الجمعية تقدر تقيس الترعة في الطرفين نفس الليلة."
+    },
+    {
+     "en": "The association agreed to a joint measurement, on condition that it was done by two people, one from each side.",
+     "ar": "الجمعية وافقت على قياس مشترك، بشرط يتعمله اتنين، واحد من كل ناحية."
+    },
+    {
+     "en": "The measurement was set for the following Thursday, at two in the morning.",
+     "ar": "القياس اتحدد الخميس اللي بعده، الساعة اتنين بالليل."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · ليلة",
+   "sentences": [
+    {
+     "en": "At two in the morning the canal carried four hundred litres a second at the top and ninety at the bottom.",
+     "ar": "الساعة اتنين بالليل الترعة كانت شايلة أربعميت لتر في الثانية فوق وتسعين تحت."
+    },
+    {
+     "en": "The difference was not evaporation, and it was not seepage, because the canal was lined with concrete in 2016.",
+     "ar": "الفرق ما كانش تبخير، وما كانش تسريب، لأن الترعة اتبطنت بالخرسانة في 2016."
+    },
+    {
+     "en": "The two men walked the bank with a torch and found four hoses crossing it in the dark.",
+     "ar": "الراجلين مشوا على البر بلمبة ولقوا أربع خراطيم بتعدي عليه في الضلمة."
+    },
+    {
+     "en": "One of the hoses belonged to the association's own head, who had voted against the measurement.",
+     "ar": "خرطوم منهم كان بتاع رئيس الجمعية نفسه، اللي صوّت ضد القياس."
+    },
+    {
+     "en": "Nobody spoke on the bank, and the numbers were written down by both men and signed by both.",
+     "ar": "محدش اتكلم على البر، والأرقام كتبها الراجلين الاتنين ومضاها الاتنين."
+    },
+    {
+     "en": "The report was read at the next meeting, and the head of the association resigned before the vote.",
+     "ar": "التقرير اتقري في الاجتماع اللي بعده، ورئيس الجمعية استقال قبل التصويت."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · جدول جديد",
+   "sentences": [
+    {
+     "en": "The schedule was rewritten in September: the night water belongs to the lower farms, and the hoses are counted.",
+     "ar": "الجدول اتعاد كتابته في سبتمبر: مية الليل للأراضي اللي تحت، والخراطيم بتتعد."
+    },
+    {
+     "en": "The upper farms were given two extra daylight hours in exchange for the night they had taken.",
+     "ar": "الأراضي اللي فوق اداها ساعتين نهار زيادة مقابل الليل اللي خدوه."
+    },
+    {
+     "en": "The rice recovered, and Saber's four feddans produced more than they had in five years.",
+     "ar": "الرز رجع، وأربع فدادين صابر طلّعت أكتر من خمس سنين."
+    },
+    {
+     "en": "He kept measuring for one more season and then stopped, because the notebook had done its work.",
+     "ar": "فضل يقيس موسم كمان وبعدين وقف، لأن النوتة عملت شغلها."
+    },
+    {
+     "en": "The association now measures the canal twice a season, at both ends, at night.",
+     "ar": "الجمعية دلوقتي بتقيس الترعة مرتين في الموسم، في الطرفين، بالليل."
+    },
+    {
+     "en": "Saber says water is the only thing in the village that cannot be argued with, so it must be counted.",
+     "ar": "صابر بيقول إن المية هي الحاجة الوحيدة في القرية اللي ما ينفعش تتجادل، فلازم تتعد."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "canal": "ترعة",
+  "feddan": "فدان",
+  "trickle": "رشحة/سيل ضعيف",
+  "hose": "خرطوم",
+  "seepage": "تسريب",
+  "evaporation": "تبخير",
+  "lined with concrete": "مبطنة بالخرسانة",
+  "torch": "لمبة/كشاف",
+  "users' association": "جمعية المستخدمين",
+  "litres": "لترات",
+  "flow": "تصريف"
+ },
+ "key": [
+  {
+   "w": "canal",
+   "ar": "ترعة"
+  },
+  {
+   "w": "feddan",
+   "ar": "فدان"
+  },
+  {
+   "w": "seepage",
+   "ar": "تسريب"
+  },
+  {
+   "w": "evaporation",
+   "ar": "تبخير"
+  },
+  {
+   "w": "lined with concrete",
+   "ar": "مبطنة بالخرسانة"
+  },
+  {
+   "w": "hose",
+   "ar": "خرطوم"
+  },
+  {
+   "w": "flow",
+   "ar": "تصريف"
+  },
+  {
+   "w": "torch",
+   "ar": "كشاف"
+  },
+  {
+   "w": "trickle",
+   "ar": "رشحة"
+  },
+  {
+   "w": "users' association",
+   "ar": "جمعية المستخدمين"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the only thing in the village that cannot be argued with",
+    "b": "that وصفية + cannot be argued with (فعل مركب بحرف جر)."
+   },
+   {
+    "t": "in exchange for the night they had taken",
+    "b": "in exchange for + اسم + جملة وصفية مختصرة بلا which."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Water is the only thing that cannot be argued with, so it must be counted."
+   },
+   {
+    "type": "choice",
+    "q": "How much water was lost between the two ends?",
+    "options": [
+     "From four hundred litres a second to ninety",
+     "From ninety to four hundred",
+     "None at all"
+    ],
+    "answer": "From four hundred litres a second to ninety"
+   },
+   {
+    "type": "choice",
+    "q": "What did the joint measurement require?",
+    "options": [
+     "Two people, one from each side",
+     "A single inspector",
+     "A court order"
+    ],
+    "answer": "Two people, one from each side"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Saber keep measuring after the new schedule?",
+    "answer": "Because a rule is only as good as the counting behind it, and one more season proved the counting held."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 16
 }
 ];
 
