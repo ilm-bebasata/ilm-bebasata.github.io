@@ -79,9 +79,11 @@ section.screen.on{
   --ds-ar:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
   --ds-lat:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
 }
-body{font-family:var(--ds-ar)}
-.text,.story h3,.wod .en,.wod .ex,.en,.qtext{
-  font-family:var(--ds-lat)!important;
+body,.app,button,input,textarea,select,.top,.card,.tab,.btn{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,system-ui,sans-serif!important;
+}
+.text,.story h3,.wod .en,.wod .ex,.en,.qtext,.word,.en .w{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif!important;
 }
 
 /* 8) مناطق الأمان */
