@@ -13014,6 +13014,706 @@ var STORIES_C1_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 25
+},
+{
+ "id": "c1-the-keymaker",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "door",
+ "title": "The Keymaker",
+ "titleAr": "صانع المفاتيح",
+ "chapters": [
+  {
+   "t": "الفصل الأول · ورقة قبل المفتاح",
+   "sentences": [
+    {
+     "en": "Youssef had cut keys in the same shop for twenty-six years, and he had one rule that he never bent.",
+     "ar": "يوسف قطع مفاتيح في نفس الدكان ستة وعشرين سنة، وكان عنده قاعدة واحدة ما لواهاش أبداً."
+    },
+    {
+     "en": "He would not cut a key for a flat unless the customer brought a paper with the address and a name on it.",
+     "ar": "ما كانش بيقطع مفتاح لشقة إلا لو الزبون جاب ورقة مكتوب فيها العنوان واسم."
+    },
+    {
+     "en": "The rule cost him customers every month, and it had once cost him a window.",
+     "ar": "القاعدة كانت بتضيّع عليه زباين كل شهر، ومرة ضيّعتله شباك الدكان كمان."
+    },
+    {
+     "en": "His son told him that the rule belonged to another century, and Youssef said that locks do not change.",
+     "ar": "ابنه قاله إن القاعدة بتاعة قرن تاني، ويوسف قال إن الأقفال ما بتتغيرش."
+    },
+    {
+     "en": "The shop stood at the corner of a street where the buildings were old and the tenants were poor.",
+     "ar": "الدكان كان على ناصية شارع عماراته قديمة وسكانه غلابة."
+    },
+    {
+     "en": "Most of his work was small: a spare key, a lock that had jammed, a hinge that needed a screw.",
+     "ar": "معظم شغله كان صغير: مفتاح احتياطي، أو قفل اتزنق، أو مفصلة محتاجة مسمار."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الرجل اللي عايز مفتاح",
+   "sentences": [
+    {
+     "en": "In September a man came in with a key in his hand and asked for three copies of it, quickly.",
+     "ar": "في سبتمبر دخل راجل ومعه مفتاح في إيده وطلب منه تلات نسخ منه، بسرعة."
+    },
+    {
+     "en": "Youssef asked for the paper, and the man said that he owned the building and did not need a paper for his own flats.",
+     "ar": "يوسف طلب الورقة، والراجل قال إنه صاحب العمارة ومش محتاج ورقة لشققته."
+    },
+    {
+     "en": "The key was new, and its cuts were still bright, and Youssef noticed that it had been made somewhere else.",
+     "ar": "المفتاح كان جديد، وحتته المقطوعة لسه لامعة، ويوسف لاحظ إنه اتعمل في مكان تاني."
+    },
+    {
+     "en": "He said he would cut the copies when the paper arrived, and the man left without saying anything.",
+     "ar": "قال إنه هيقطع النسخ لما الورقة تيجي، والراجل مشي من غير ما يقول حاجة."
+    },
+    {
+     "en": "Two days later the same man came back with a paper, and the paper had the address and a name on it.",
+     "ar": "بعد يومين نفس الراجل رجع بورقة، والورقة فيها العنوان واسم."
+    },
+    {
+     "en": "The name was not the man's, and Youssef read it twice before he put the key in the machine.",
+     "ar": "الاسم ما كانش اسم الراجل، ويوسف قراه مرتين قبل ما يحط المفتاح في الماكينة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · اسم تاني",
+   "sentences": [
+    {
+     "en": "He cut the three copies and wrote the address in his book, as he wrote every address he worked on.",
+     "ar": "قطع التلات نسخ وكتب العنوان في دفتره، زي ما بيكتب كل عنوان بيشتغل عليه."
+    },
+    {
+     "en": "That evening he walked past the building, and the flat on the second floor had a broken door and no furniture.",
+     "ar": "بالليل عدّى على العمارة، والشقة اللي في الدور التاني بابها مكسور ومفيش فيها عفش."
+    },
+    {
+     "en": "A neighbour told him that the tenant had been away for a month and that the landlord had changed the lock.",
+     "ar": "جار قاله إن الساكن كان مسافر شهر وإن صاحب العمارة غيّر القفل."
+    },
+    {
+     "en": "The tenant came back on a Thursday, and the key he had left with his brother did not open his own door.",
+     "ar": "الساكن رجع يوم الخميس، والمفتاح اللي سابه مع أخوه ما فتحش بابه."
+    },
+    {
+     "en": "He came to the shop with a photograph of his rent receipts and asked whether anyone had cut a key for that address.",
+     "ar": "جه الدكان ومعاه صورة من إيصالات الإيجار وسأل إذا كان حد قطع مفتاح للعنوان ده."
+    },
+    {
+     "en": "Youssef opened the book, and the page with the address was three days old.",
+     "ar": "يوسف فتح الدفتر، والصفحة اللي فيها العنوان كان عمرها تلات أيام."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · القاعدة بترجع",
+   "sentences": [
+    {
+     "en": "He wrote a statement, signed it, and went with the tenant to the police station on his own time.",
+     "ar": "كتب إفادة، ووقّعها، وراح مع الساكن لقسم الشرطة في وقته هو."
+    },
+    {
+     "en": "The landlord was asked to explain the paper with someone else's name, and he could not.",
+     "ar": "صاحب العمارة اتطلب منه يفسّر الورقة اللي فيها اسم حد تاني، وما قدرش."
+    },
+    {
+     "en": "The tenant got his flat back, and the lock was changed again, this time by a key that Youssef kept himself.",
+     "ar": "الساكن رجع شقته، والقفل اتغير تاني، المرة دي بمفتاح يوسف احتفظ بيه هو."
+    },
+    {
+     "en": "The story reached the local paper, and for a month the shop had more customers than it had ever had.",
+     "ar": "الحكاية وصلت الجورنال المحلي، وشهر كامل الدكان بقى فيه زباين أكتر من أي وقت."
+    },
+    {
+     "en": "His son asked whether he would now cut keys without a paper, and Youssef said that the rule was the reason they came.",
+     "ar": "ابنه سأله إذا كان هيقطع مفاتيح من غير ورقة بقى، ويوسف قال إن القاعدة هي السبب في إنهم جم."
+    },
+    {
+     "en": "He is still there at eight every morning, with the book open, asking for a paper before he touches the machine.",
+     "ar": "لسه هناك كل يوم الساعة تمانية، والدفتر مفتوح، وبيطلب ورقة قبل ما يلمس الماكينة."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "cut a key": "يقطع مفتاح",
+  "bent": "لوى (قاعدة)",
+  "flat": "شقة",
+  "tenant": "ساكن",
+  "landlord": "صاحب العمارة",
+  "jammed": "اتزنق",
+  "hinge": "مفصلة",
+  "screw": "مسمار",
+  "copies": "نسخ",
+  "cuts": "الحتة المقطوعة في المفتاح",
+  "statement": "إفادة",
+  "rent receipts": "إيصالات إيجار",
+  "police station": "قسم الشرطة",
+  "on his own time": "في وقته الشخصي",
+  "local paper": "جورنال محلي"
+ },
+ "key": [
+  {
+   "w": "tenant",
+   "ar": "ساكن"
+  },
+  {
+   "w": "landlord",
+   "ar": "صاحب العمارة"
+  },
+  {
+   "w": "hinge",
+   "ar": "مفصلة"
+  },
+  {
+   "w": "statement",
+   "ar": "إفادة"
+  },
+  {
+   "w": "rent receipts",
+   "ar": "إيصالات إيجار"
+  },
+  {
+   "w": "jammed",
+   "ar": "اتزنق"
+  },
+  {
+   "w": "flat",
+   "ar": "شقة"
+  },
+  {
+   "w": "screw",
+   "ar": "مسمار"
+  },
+  {
+   "w": "police station",
+   "ar": "قسم الشرطة"
+  },
+  {
+   "w": "local paper",
+   "ar": "جورنال محلي"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "would not + مصدر",
+    "b": "He would not cut a key = كان رافض يقطع مفتاح. would not هنا للرفض المتكرر في الماضي، مش للمستقبل."
+   },
+   {
+    "t": "on his own time",
+    "b": "on his own time = في وقته الشخصي، مش وقت الشغل. تعبير ثابت بحرف on."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "He would not cut a key without a paper with the address on it."
+   },
+   {
+    "type": "choice",
+    "q": "Why did Youssef read the name twice?",
+    "options": [
+     "The name was not the customer's",
+     "He could not read",
+     "The paper was old"
+    ],
+    "answer": "The name was not the customer's"
+   },
+   {
+    "type": "choice",
+    "q": "What happened to the shop after the story?",
+    "options": [
+     "It had more customers than before",
+     "It was closed",
+     "It moved"
+    ],
+    "answer": "It had more customers than before"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the rule bring customers instead of losing them?",
+    "answer": "Because people understood that a man who asks for a paper will not help someone take their home."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 26
+},
+{
+ "id": "c1-the-timetable",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "station",
+ "title": "The Timetable",
+ "titleAr": "الجدول",
+ "chapters": [
+  {
+   "t": "الفصل الأول · تعديل في الجدول",
+   "sentences": [
+    {
+     "en": "Kamal had been station master at the small halt for nineteen years, and he knew the timetable better than the book did.",
+     "ar": "كمال كان رئيس محطة في الوقفة الصغيرة تسعتاشر سنة، وكان يعرف الجدول أكتر من الكتاب نفسه."
+    },
+    {
+     "en": "The halt served four villages, and the morning train stopped there for two minutes at six forty.",
+     "ar": "الوقفة كانت بتخدم أربع قرى، وقطر الصبح كان بيقف فيها دقيقتين الساعة ستة وأربعين."
+    },
+    {
+     "en": "In October a printed notice arrived: from the first of November the morning train would not stop at the halt.",
+     "ar": "في أكتوبر وصل إشعار مطبوع: من أول نوفمبر قطر الصبح مش هيقف في الوقفة."
+    },
+    {
+     "en": "The reason given was a saving of four minutes on the line, and the notice was one page long.",
+     "ar": "السبب المكتوب كان توفير أربع دقايق على الخط، والإشعار كان صفحة واحدة."
+    },
+    {
+     "en": "Kamal read it in the office, then walked to the four villages and read it to whoever was awake.",
+     "ar": "كمال قراه في المكتب، وبعدين مشي على القرى الأربعة وقواه على اللي كان صاحي."
+    },
+    {
+     "en": "The farmers who sold milk in the market town used that train, and they had no other way to arrive before seven.",
+     "ar": "الفلاحين اللي بيبيعوا لبن في المدينة كانوا بيستخدموا القطر ده، وما كانش عندهم طريقة تانية يوصلوا قبل سبعة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · أربع دقايق",
+   "sentences": [
+    {
+     "en": "He wrote to the district office and asked whether the halt could keep one stop a week.",
+     "ar": "كتب لمكتب المنطقة وسأل إذا كانت الوقفة تقدر تحتفظ بمحطة واحدة في الأسبوع."
+    },
+    {
+     "en": "The answer said that the decision had been taken on the basis of passenger counts.",
+     "ar": "الجواب قال إن القرار اتاخد على أساس عدد الركاب."
+    },
+    {
+     "en": "Kamal asked to see the counts, and the counts for his halt were four years old.",
+     "ar": "كمال طلب يشوف الأعداد، والأعداد بتاعة وقفته كان عمرها أربع سنين."
+    },
+    {
+     "en": "In those four years the villages had grown, and a new road had made the halt easier to reach.",
+     "ar": "في الأربع سنين دول القرى كبرت، وطريق جديد خلّى الوصول للوقفة أسهل."
+    },
+    {
+     "en": "He stood at the halt for eleven mornings with a counter in his hand and counted every passenger himself.",
+     "ar": "وقف في الوقفة حداشر صباح بعدّاد في إيده وعدّ كل راكب بنفسه."
+    },
+    {
+     "en": "The average was thirty-one passengers a day, and the office had a figure of nine.",
+     "ar": "المتوسط كان واحد وتلاتين راكب في اليوم، والمكتب عنده رقم تسعة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الرقم الصح",
+   "sentences": [
+    {
+     "en": "He sent the count with the dates, the weather, and the number of passengers who bought a ticket at the halt.",
+     "ar": "بعت العدّ مع التواريخ والجو وعدد الركاب اللي اشتروا تذكرة في الوقفة."
+    },
+    {
+     "en": "The reply came in December and said that the decision would be reviewed in the spring.",
+     "ar": "الرد وصل في ديسمبر وقال إن القرار هيتشاف تاني في الربيع."
+    },
+    {
+     "en": "Meanwhile the notice took effect, and on the first of November the six forty went past without stopping.",
+     "ar": "في الوقت ده الإشعار سري، وأول نوفمبر قطر الستة وأربعين عدّى من غير ما يقف."
+    },
+    {
+     "en": "Kamal stood on the platform and watched it pass, and then he wrote down the number of people standing beside him.",
+     "ar": "كمال وقف على الرصيف وشافه بيعدّي، وبعدين كتب عدد الناس اللي كانوا واقفين جنبه."
+    },
+    {
+     "en": "For three months he counted the people who came to the halt and found that the train had gone.",
+     "ar": "تلات شهور عدّ الناس اللي كانوا بيجوا الوقفة ويلاقوا القطر مشي."
+    },
+    {
+     "en": "The total was two thousand and forty-one, and he sent it as one line in a letter of two lines.",
+     "ar": "المجموع كان ألفين وواحد وأربعين، وبعته في سطر واحد جوه جواب من سطرين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · القطر بيقف تاني",
+   "sentences": [
+    {
+     "en": "In March a new timetable was printed, and the six forty had a stop of one minute at the halt.",
+     "ar": "في مارس طبع جدول جديد، وقطر الستة وأربعين بقى له وقفة دقيقة في الوقفة."
+    },
+    {
+     "en": "One minute instead of two, which meant that the milk went into the guard's van quickly and the old men walked faster.",
+     "ar": "دقيقة بدل دقيقتين، يعني اللبن كان بيتشال لعربية المراقب بسرعة والعواجيز كانوا بيمشوا أسرع."
+    },
+    {
+     "en": "Kamal wrote to the district office to thank them, and he added a sentence about the counter.",
+     "ar": "كمال كتب لمكتب المنطقة يشكرهم، وزاد جملة عن العدّاد."
+    },
+    {
+     "en": "The counter was put in a drawer, and he brought it out once a year, in October, for no reason he could name.",
+     "ar": "العدّاد اتحط في درج، وكان بيطلعه مرة في السنة، في أكتوبر، من غير سبب يقدر يسميه."
+    },
+    {
+     "en": "He retired in 2021, and the halt still has the one minute, which is now printed in every timetable.",
+     "ar": "اتقاعد في 2021، والوقفة لسه فيها الدقيقة الواحدة، اللي بقت مطبوعة في كل جدول."
+    },
+    {
+     "en": "The station clock was repaired with money the villages collected, and his name is on the small plate under it.",
+     "ar": "ساعة المحطة اتصلحت بفلوس جمعتها القرى، واسمه على اللوحة الصغيرة اللي تحتها."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "station master": "رئيس محطة",
+  "halt": "وقفة قطار صغيرة",
+  "timetable": "جدول القطر",
+  "notice": "إشعار",
+  "line": "خط السكة",
+  "district office": "مكتب المنطقة",
+  "passenger counts": "أعداد الركاب",
+  "counter": "عدّاد",
+  "average": "متوسط",
+  "ticket": "تذكرة",
+  "took effect": "سرَى",
+  "platform": "رصيف المحطة",
+  "guard's van": "عربية المراقب",
+  "retired": "اتقاعد",
+  "plate": "لوحة"
+ },
+ "key": [
+  {
+   "w": "halt",
+   "ar": "وقفة قطار"
+  },
+  {
+   "w": "timetable",
+   "ar": "جدول القطر"
+  },
+  {
+   "w": "station master",
+   "ar": "رئيس محطة"
+  },
+  {
+   "w": "passenger counts",
+   "ar": "أعداد الركاب"
+  },
+  {
+   "w": "took effect",
+   "ar": "سرَى"
+  },
+  {
+   "w": "platform",
+   "ar": "رصيف"
+  },
+  {
+   "w": "counter",
+   "ar": "عدّاد"
+  },
+  {
+   "w": "average",
+   "ar": "متوسط"
+  },
+  {
+   "w": "guard's van",
+   "ar": "عربية المراقب"
+  },
+  {
+   "w": "district office",
+   "ar": "مكتب المنطقة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "would not stop — المستقبل في الماضي",
+    "b": "the morning train would not stop = مش هيقف (من وجهة نظر لحظة الإشعار). would هنا مستقبل في الماضي، وليس رفضاً."
+   },
+   {
+    "t": "which meant that ...",
+    "b": "One minute instead of two, which meant that ... which بترجع على الجملة السابقة كلها وتوضح نتيجتها."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The counts for his halt were four years old."
+   },
+   {
+    "type": "choice",
+    "q": "Why was the halt's stop cancelled?",
+    "options": [
+     "To save four minutes, based on old passenger counts",
+     "The train was too full",
+     "The villages asked for it"
+    ],
+    "answer": "To save four minutes, based on old passenger counts"
+   },
+   {
+    "type": "choice",
+    "q": "What did Kamal count for three months?",
+    "options": [
+     "People who came and found the train gone",
+     "Tickets sold in the market",
+     "Trains passing the halt"
+    ],
+    "answer": "People who came and found the train gone"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did one minute matter more than the four minutes saved?",
+    "answer": "Because the four minutes served the timetable, while the one minute served four villages that had no other way to reach the market."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 27
+},
+{
+ "id": "c1-the-salt",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 7,
+ "art": "market",
+ "title": "The Salt",
+ "titleAr": "الملح",
+ "chapters": [
+  {
+   "t": "الفصل الأول · بركة الملح",
+   "sentences": [
+    {
+     "en": "The cooperative had fourteen members, one pump, and a shallow lagoon that the sea filled twice a year.",
+     "ar": "الجمعية كان فيها أربعتاشر عضو، وطلمبة واحدة، وبركة ضحلة البحر بيملاها مرتين في السنة."
+    },
+    {
+     "en": "The salt was harvested in September, when the water had gone and the crust could be broken with a spade.",
+     "ar": "الملح كان بيتحصد في سبتمبر، لما المية تنشف والقشرة تتكسر بالمر."
+    },
+    {
+     "en": "A buyer came from the city every year, weighed the crop, and named a price that the members accepted without argument.",
+     "ar": "تاجر كان بييجي من المدينة كل سنة، يوزن المحصول، ويحدد سعر الأعضاء يقبلوه من غير جدال."
+    },
+    {
+     "en": "Saber, the youngest member, had finished school and asked the buyer how the price was worked out.",
+     "ar": "صابر، أصغر عضو، كان خلّص مدرسة وسأل التاجر السعر بيتحسب إزاي."
+    },
+    {
+     "en": "The buyer said it was worked out on weight and quality, and that quality was judged by eye.",
+     "ar": "التاجر قال إنه بيتحسب على الوزن والجودة، والجودة بتتحكم بالعين."
+    },
+    {
+     "en": "Saber asked which eye, and the buyer laughed, and the other members looked at the ground.",
+     "ar": "صابر سأل أي عين، والتاجر ضحك، وباقي الأعضاء بصّوا في الأرض."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الميزان",
+   "sentences": [
+    {
+     "en": "That winter Saber borrowed a book on salt and read the part about moisture and grading twice.",
+     "ar": "الشتا دي صابر استلف كتاب عن الملح وقرا الجزء بتاع الرطوبة والتدريج مرتين."
+    },
+    {
+     "en": "He learned that salt is graded by the percentage of water in it, and that the test takes ten minutes.",
+     "ar": "عرف إن الملح بيتدرج بنسبة المية اللي فيه، وإن الاختبار بياخد عشر دقايق."
+    },
+    {
+     "en": "In August he bought a small scale and a drying tray with money he had saved for a bicycle.",
+     "ar": "في أغسطس اشترى ميزان صغير وصينية تجفيف بفلوس كان جامعها لعجلة."
+    },
+    {
+     "en": "The buyer arrived in September with his own scale, and Saber asked whether they could weigh together.",
+     "ar": "التاجر وصل في سبتمبر بميزانه، وصابر سأله إذا كانوا يقدروا يوزنوا مع بعض."
+    },
+    {
+     "en": "The buyer's scale showed four hundred kilos more than the cooperative's own record of the crop.",
+     "ar": "ميزان التاجر طلّع أربعميت كيلو أكتر من سجل الجمعية للمحصول."
+    },
+    {
+     "en": "Nobody had weighed the crop before, and nobody had written the number down, so there was nothing to compare.",
+     "ar": "محدش كان وزن المحصول قبل كده، ومحدش كتب الرقم، فما كانش فيه حاجة يتقارن بيها."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · عشرة في المية",
+   "sentences": [
+    {
+     "en": "Saber took a sample from three corners of the pile, dried it in the tray, and weighed it again.",
+     "ar": "صابر خد عينة من تلات أركان الكوم، جففها في الصينية، ووزنها تاني."
+    },
+    {
+     "en": "The salt held eleven per cent water, which the buyer had graded as second quality for six years.",
+     "ar": "الملح كان فيه حداشر في المية مية، والتاجر كان بيدرجه درجة تانية ست سنين."
+    },
+    {
+     "en": "Dried properly, the same salt graded first quality, and first quality was worth a third more.",
+     "ar": "لما يتجفف صح، نفس الملح بيتدرج درجة أولى، والدرجة الأولى بتسوى التلت الزيادة."
+    },
+    {
+     "en": "He showed the tray to the members in the yard, and one of them asked what would happen if the buyer refused.",
+     "ar": "ورّى الصينية للأعضاء في الساحة، وواحد منهم سأل هيحصل إيه لو التاجر رفض."
+    },
+    {
+     "en": "Saber said they would dry the crop before weighing it, and that the buyer could grade it however he liked.",
+     "ar": "صابر قال إنهم هيجففوا المحصول قبل الوزن، والتاجر يدرجه زي ما يعجبه."
+    },
+    {
+     "en": "The buyer came back the following week and found the pile covered with tarpaulin and a scale beside it.",
+     "ar": "التاجر رجع الأسبوع اللي بعده ولقى الكوم مغطى بمشمع وميزان جنبه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · سعر جديد",
+   "sentences": [
+    {
+     "en": "He argued for an hour, then weighed the dried salt, and the weight had fallen by a fifth.",
+     "ar": "جادل ساعة، وبعدين وزن الملح الجاف، والوزن قلّ الخُمس."
+    },
+    {
+     "en": "But the grade had risen, and the price he finally paid was a third higher than the year before.",
+     "ar": "بس الدرجة عليت، والسعر اللي دفعه في الآخر كان التلت أعلى من السنة اللي فاتت."
+    },
+    {
+     "en": "The cooperative bought a drying floor with the difference, and the next year they dried the whole crop.",
+     "ar": "الجمعية اشترت أرضية تجفيف بالفرق، والسنة اللي بعدها جففوا المحصول كله."
+    },
+    {
+     "en": "The buyer kept coming, because a graded crop is easier to sell than a pile of wet salt.",
+     "ar": "التاجر فضل بييجي، لأن محصول مدرج أسهل في البيع من كوم ملح مبلول."
+    },
+    {
+     "en": "Saber kept the book, and the scale, and the habit of writing the number down before anybody speaks.",
+     "ar": "صابر احتفظ بالكتاب والميزان، وبعاده إنه يكتب الرقم قبل ما حد يتكلم."
+    },
+    {
+     "en": "The bicycle was never bought, and he says the scale was the better machine.",
+     "ar": "العجلة ما اشتريتش أبداً، وهو بيقول إن الميزان كان الآلة الأحسن."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "cooperative": "جمعية تعاونية",
+  "lagoon": "بركة مالحة",
+  "harvested": "بيتحصد",
+  "crust": "قشرة",
+  "spade": "مر (مجرفة)",
+  "weighed": "وزن",
+  "crop": "محصول",
+  "graded": "بيتدرج",
+  "moisture": "رطوبة",
+  "scale": "ميزان",
+  "drying tray": "صينية تجفيف",
+  "sample": "عينة",
+  "second quality": "درجة تانية",
+  "tarpaulin": "مشمع",
+  "pile": "كوم",
+  "a fifth": "الخُمس"
+ },
+ "key": [
+  {
+   "w": "cooperative",
+   "ar": "جمعية تعاونية"
+  },
+  {
+   "w": "lagoon",
+   "ar": "بركة مالحة"
+  },
+  {
+   "w": "harvested",
+   "ar": "بيتحصد"
+  },
+  {
+   "w": "moisture",
+   "ar": "رطوبة"
+  },
+  {
+   "w": "graded",
+   "ar": "بيتدرج"
+  },
+  {
+   "w": "scale",
+   "ar": "ميزان"
+  },
+  {
+   "w": "sample",
+   "ar": "عينة"
+  },
+  {
+   "w": "tarpaulin",
+   "ar": "مشمع"
+  },
+  {
+   "w": "crop",
+   "ar": "محصول"
+  },
+  {
+   "w": "spade",
+   "ar": "مر"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "which the buyer had graded",
+    "b": "جملة وصفية غير محددة بين فاصلتين، had graded بيوضح إن التقدير كان بيحصل قبل كده لسنين."
+   },
+   {
+    "t": "the year before / a third higher",
+    "b": "المقارنة بالكسور: a third higher = أعلى بالتلت، و a fifth = الخُمس. الكسر بييجي قبل higher/lower."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The salt held eleven per cent water and was graded second quality."
+   },
+   {
+    "type": "choice",
+    "q": "What did Saber's test show?",
+    "options": [
+     "The salt held eleven per cent water",
+     "The scale was broken",
+     "The crop was too small"
+    ],
+    "answer": "The salt held eleven per cent water"
+   },
+   {
+    "type": "choice",
+    "q": "Why did the buyer keep coming?",
+    "options": [
+     "A graded crop is easier to sell",
+     "He was forced to",
+     "The price was lower"
+    ],
+    "answer": "A graded crop is easier to sell"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what changed for the cooperative after the scale?",
+    "answer": "They stopped accepting a price they could not check, and the same salt earned a third more."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 28
 }
 ];
 
