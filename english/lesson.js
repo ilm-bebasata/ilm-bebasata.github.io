@@ -119,8 +119,11 @@ function renderExercise(){
   if(LES.qi>=LES.ex.length){ finishExercises(); return; }
   var it=LES.ex[LES.qi], box=document.getElementById(LES.phase==="ex"?"exArea":"quizArea");
   var head=exBar();
-  if(it.type==="mcq"||it.type==="fill"){
+  if(it.type==="mcq"||it.type==="fill"||it.type==="choice"){
     var q=it.q||"";
+    /* تمارين القصص بتستخدم type:"choice" والإجابة فيها نص الخيار مش رقمه —
+       قبل كده النوع ده مكانش بيتعرض خالص (شاشة فاضية ونتيجة غلط). */
+    if(typeof it.answer!=="number" && it.options){ it.answer=it.options.indexOf(it.answer); }
     var opts=it.options.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('');
     box.innerHTML=head+'<div class="qtext">'+q+'</div><div class="opts">'+opts+'</div><div class="fb" id="fb"></div>'+
       '<button class="checkbtn" id="checkMcq" disabled>تحقق</button>';
@@ -135,6 +138,26 @@ function renderExercise(){
     });
     var cb0=box.querySelector("#checkMcq");
     if(cb0){ cb0.onclick=function(){ if(picked===null) return; answerMcq(it, picked, box); }; }
+  } else if(it.type==="open"){
+    box.innerHTML=head+'<div class="qtext">'+(it.q||"")+'</div>'+
+      '<textarea id="openIn" rows="2" style="width:100%;margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit"></textarea>'+
+      '<div class="fb" id="fb"></div>'+
+      '<button class="checkbtn" id="openReveal">شوف الإجابة النموذجية</button>';
+    var rb=box.querySelector('#openReveal');
+    rb.onclick=function(){
+      var fb=box.querySelector('#fb');
+      fb.className='fb on good'; fb.style.padding='12px 14px'; fb.style.borderRadius='14px';
+      fb.textContent='الإجابة النموذجية: '+(it.answer||'');
+      rb.textContent='كمّل ›';
+      rb.onclick=function(){
+        var txt=(box.querySelector('#openIn')||{}).value||'';
+        var ok2=(txt.trim().split(/\s+/).filter(Boolean).length>=2);
+        try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
+        if(ok2){ LES.correct++; try{ LES.all.correct++; }catch(e){} }
+        else { LES.wrong.push({word:(it.answer||'').slice(0,60), why:'إجابة مفتوحة', ex:it}); }
+        nextExercise();
+      };
+    };
   } else if(it.type==="match"){
     var left=it.pairs.map(function(p,i){return '<button class="mleft" data-i="'+i+'">'+p[0]+'</button>';}).join('');
     var rights=shuffle(it.pairs.map(function(p,i){return {t:p[1],i:i};}));
