@@ -49,6 +49,10 @@
       nextFoot: 'الباقي ({a}) بيفتح لما تخلص {b}',
       seeLib: 'شوف مكتبة {a}',
       lockToast: 'المستوى ده لسه مقفول — كمّل {a} الأول',
+      lockTitle: 'المستوى ده لسه مقفول',
+      lockWhy: 'بيفتح لما تخلص {a}. أو اعمل اختبار تحديد المستوى ويثبت مستواك ويفتح على طول.',
+      lockTest: 'اختبر مستواك ›',
+      lockOk: 'تمام، هرجع له',
       storyLockToast: 'القصة دي في مستوى لسه مقفول — كمّل {a} الأول',
       chipOwn: 'مستواك',
       chipLock: 'مقفول',
@@ -72,6 +76,10 @@
       nextFoot: 'The rest ({a}) open when you finish {b}',
       seeLib: 'See the {a} library',
       lockToast: 'This level is still locked — finish {a} first',
+      lockTitle: 'This level is still locked',
+      lockWhy: 'It opens when you finish {a}. Or take the placement test to prove your level and it opens right away.',
+      lockTest: 'Take the placement test ›',
+      lockOk: 'OK, later',
       storyLockToast: 'This story is in a locked level — finish {a} first',
       chipOwn: 'Your level',
       chipLock: 'Locked',
@@ -825,6 +833,58 @@
     window.renderLib = w;
   }
 
+  /* ---------------- رسالة «المستوى مقفول» ---------------- */
+  function lockNoteCSS() {
+    if (document.getElementById('hklkNoteCSS')) { return; }
+    var st = document.createElement('style');
+    st.id = 'hklkNoteCSS';
+    st.textContent = [
+      '#hklkNoteBg{position:fixed;inset:0;background:rgba(4,12,16,.72);z-index:9998}',
+      '#hklkNote{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;',
+      'width:min(92vw,380px);background:#13232B;border:1px solid #274049;border-radius:18px;',
+      'padding:18px 18px 14px;color:#EAF2F5;box-shadow:0 18px 44px rgba(0,0,0,.45)}',
+      '#hklkNote .hklk-note-t{font-size:17px;font-weight:900;margin-bottom:8px}',
+      '#hklkNote .hklk-note-b{font-size:14px;line-height:1.6;color:#B9CCD3;margin-bottom:14px}',
+      '#hklkNote button{display:block;width:100%;min-height:48px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}',
+      '#hklkNote .hklk-note-go{border:0;background:#3FD4C0;color:#07201D;margin-bottom:8px}',
+      '#hklkNote .hklk-note-x{border:1px solid #274049;background:transparent;color:#B9CCD3}'
+    ].join('');
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function closeLockNote() {
+    var b = document.getElementById('hklkNoteBg'), n = document.getElementById('hklkNote');
+    if (b && b.parentNode) { b.parentNode.removeChild(b); }
+    if (n && n.parentNode) { n.parentNode.removeChild(n); }
+  }
+  /* الضغط على مستوى مقفول بيفتح رسالة فيها الشرط وزرار للاختبار —
+     قبل كده كان توست بيختفي في ثانيتين ومفيش أي طريقة يعرف منها إيه المطلوب. */
+  function openLockNote(code) {
+    try { closeLockNote(); } catch (e) {}
+    lockNoteCSS();
+    var bg = document.createElement('div');
+    bg.id = 'hklkNoteBg';
+    var box = document.createElement('div');
+    box.id = 'hklkNote';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
+    var why = String(t('lockWhy')).replace('{a}', esc(userLevel())).replace('{b}', esc(norm(code)));
+    var html = '<div class="hklk-note-t">' + esc(t('lockTitle')) + ' · ' + esc(norm(code)) + '</div>' +
+      '<div class="hklk-note-b">' + why + '</div>';
+    var hasTest = false;
+    try { hasTest = !!(window.HKLevelTest && typeof window.HKLevelTest.open === 'function'); } catch (e) {}
+    if (hasTest) { html += '<button class="hklk-note-go" type="button" id="hklkNoteTest">' + esc(t('lockTest')) + '</button>'; }
+    html += '<button class="hklk-note-x" type="button" id="hklkNoteOk">' + esc(t('lockOk')) + '</button>';
+    box.innerHTML = html;
+    document.body.appendChild(bg);
+    document.body.appendChild(box);
+    bg.onclick = closeLockNote;
+    var ok = document.getElementById('hklkNoteOk');
+    if (ok) { ok.onclick = closeLockNote; }
+    var ts = document.getElementById('hklkNoteTest');
+    if (ts) { ts.onclick = function () { try { closeLockNote(); } catch (e) {} try { window.HKLevelTest.open(); } catch (e2) {} }; }
+  }
+
   /* ضغطة على كارت مقفول: بتتقفل قبل أي onclick أو أي listener تاني */
   function onCaptureClick(e) {
     var tgt = e.target;
@@ -838,7 +898,7 @@
            مستوى المستخدم - المستوى بيطلع باختبار المستوى بس. */
         e.preventDefault();
         if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
-        if (!levelOpen(code)) { say(t('lockToast', userLevel())); return; }
+        if (!levelOpen(code)) { openLockNote(code); return; }
         previewLevel(code);
         return;
       }

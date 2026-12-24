@@ -22,6 +22,9 @@
   function stat(code) {
     var S = readSet();
     var stories = (window.STORIES || []).filter(function (s) { return s.level === code && !s.imported && s.kind !== "dialogue" && !s.isBook && !s.book; });
+    /* الكتب اللي في المستوى بتتحسب في رقم الكارت (المستخدم بيعدّ اللي شايفه في المكتبة)،
+       بس مش في التقدّم — التقدّم على القصص بس. */
+    var books = (window.STORIES || []).filter(function (s) { return s.level === code && !s.imported && (s.isBook || s.book); }).length;
     var read = stories.filter(function (s) { return S.read[s.id] || (S.pos[s.id] || 0) > 0; }).length;
     var words = wordsOfLevel(code);
     var known = 0;
@@ -29,6 +32,8 @@
     return {
       code: code,
       stories: stories.length,
+      books: books,
+      total: stories.length + books,
       read: read,
       words: words.length,
       known: known,
@@ -91,7 +96,7 @@
       /* رقم القصص اللي فوق بيتحسب وقت الرسم وممكن يبقى قديم (الكارت بيترسم قبل ما كل
          القصص توصل) — نطابقه مع القائمة الحقيقية، ولو مختلف نعيد الرسم مرة واحدة */
       var p = card.querySelector("p");
-      if (p && p.textContent.indexOf(String(s.stories)) < 0 && depth < 2) {
+      if (p && p.textContent.indexOf(String(s.total)) < 0 && depth < 2) {
         var now = new Date().getTime();
         if (now - rerenderAt > 8000 && typeof window.renderLevels === "function") {
           rerenderAt = now;
@@ -103,14 +108,14 @@
         }
       }
       var nEl = card.querySelector(".lvl-n");
-      if (nEl) nEl.textContent = "· " + s.stories + " قصة";
+      if (nEl) nEl.textContent = "· " + s.total + " قصة";
       else {
         /* كارت اتبنى من ريندرر تاني (من غير span) — نصلّح رقمه من نفس المصدر */
         var pEl = card.querySelector("p");
         if (pEl) {
           var parts = (pEl.textContent || "").split(" · ");
           if (parts.length >= 2) {
-            var cnt = s.stories + " " + (s.stories === 1 ? "قصة" : (s.stories === 2 ? "قصتين" : "قصة"));
+            var cnt = s.total + " " + (s.total === 1 ? "قصة" : (s.total === 2 ? "قصتين" : "قصة"));
             if (parts[parts.length - 1].replace(/\s+/g, " ").trim() !== cnt) {
               parts[parts.length - 1] = cnt;
               pEl.textContent = parts.join(" · ");
