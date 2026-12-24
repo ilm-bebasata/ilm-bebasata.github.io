@@ -11568,6 +11568,739 @@ var STORIES_C1_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 19
-}];
+},
+{
+ "id": "c1-the-well",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "window",
+ "title": "The Well",
+ "titleAr": "البئر",
+ "chapters": [
+  {
+   "t": "الفصل الأول · بئر جاف",
+   "sentences": [
+    {
+     "en": "When Nabil stepped off the bus, the first thing he noticed was the silence of the pump house.",
+     "ar": "لما نزل نبيل من الأتوبيس، أول حاجة لاحظها كانت سكون بيت المضخة."
+    },
+    {
+     "en": "The well that had watered three hundred feddans for forty years had stopped producing water in June.",
+     "ar": "البئر اللي كان بيروي تلاتمية فدان لأربعين سنة وقف يطلّع ميه في يونيو."
+    },
+    {
+     "en": "His uncle met him at the gate with a face that had aged since the last photograph.",
+     "ar": "عمه استقبله عند البوابة بوش كبر من آخر صورة."
+    },
+    {
+     "en": "They walked through fields that had turned the colour of straw, and nobody spoke until they reached the shaft.",
+     "ar": "مشوا في أراضي بقى لونها زي القش، ومحدش اتكلم لحد ما وصلوا لفتحة البئر."
+    },
+    {
+     "en": "An engineer from the governorate had already inspected it and declared the aquifer exhausted.",
+     "ar": "مهندس من المحافظة كان فحصه قبل كده وأعلن إن الخزان الجوفي نضب."
+    },
+    {
+     "en": "The conclusion was written on one page, signed, stamped, and impossible to argue with in a village meeting.",
+     "ar": "النتيجة كانت مكتوبة في صفحة واحدة، وممضاة، ومختومة، ومستحيل تجادل فيها في مجلس القرية."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · الخريطة القديمة",
+   "sentences": [
+    {
+     "en": "Nabil had spent eleven years designing irrigation systems, and the report troubled him more than the drought did.",
+     "ar": "نبيل قضى حداشر سنة في تصميم شبكات الري، والتقرير قلقه أكتر من الجفاف نفسه."
+    },
+    {
+     "en": "An aquifer does not empty in one season unless something upstream has been drawing from it for years.",
+     "ar": "الخزان الجوفي مش بيفضى في موسم واحد إلا لو حاجة فوق بتسحب منه لسنين."
+    },
+    {
+     "en": "In the district office he asked for the original survey, the one drawn before the land was offered for sale.",
+     "ar": "في مكتب المركز طلب المسح الأصلي، اللي اترسم قبل ما الأرض تتعرض للبيع."
+    },
+    {
+     "en": "The clerk brought a folder whose corners had softened with handling, and Nabil spread the map on the counter.",
+     "ar": "الموظف جاب ملف أطرافه طريت من كتر الاستعمال، ونبيل فرد الخريطة على الكاونتر."
+    },
+    {
+     "en": "The boundary of the plot had been moved two hundred metres west, and the well now stood outside the land the buyer wanted.",
+     "ar": "حدود القطعة كانت اتحركت ميتين متر غرب، والبئر بقى واقف بره الأرض اللي المشتري عايزها."
+    },
+    {
+     "en": "He copied the coordinates into his notebook, then sat in the corridor for a long time without moving.",
+     "ar": "نقل الإحداثيات في نوتته، وبعدين قعد في الطرقة وقت طويل من غير ما يتحرك."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تقرير مرفوض",
+   "sentences": [
+    {
+     "en": "The buyer was a company registered in the capital, and its offer reached the governorate the same week the first report was signed.",
+     "ar": "المشتري كان شركة مسجلة في العاصمة، وعرضها وصل المحافظة نفس الأسبوع اللي اتوقع فيه التقرير الأول."
+    },
+    {
+     "en": "Nabil wrote a second report, fourteen pages long, with the coordinates attached to every claim he made.",
+     "ar": "نبيل كتب تقرير تاني، أربعتاشر صفحة، والإحداثيات مرفقة مع كل ادعاء فيه."
+    },
+    {
+     "en": "It came back within a week, marked incomplete, with a note requesting a fresh survey at his own expense.",
+     "ar": "رجع في أسبوع، متحدد إنه ناقص، ومعاه ملاحظة بتطلب مسح جديد على نفقته."
+    },
+    {
+     "en": "He had expected resistance; what he had not expected was how politely it would be delivered.",
+     "ar": "كان متوقع مقاومة؛ اللي ما كانش متوقعه هو قد إيه هتيجي بأدب."
+    },
+    {
+     "en": "That night he sent a copy to the ministry and another to a hydrologist he had studied with in Cairo.",
+     "ar": "بالليل بعت نسخة للوزارة ونسخة تانية لعالم مياه كان زميله في القاهرة."
+    },
+    {
+     "en": "His uncle asked whether he understood what he was starting, and Nabil said that he understood exactly.",
+     "ar": "عمه سأله إذا كان فاهم هو بيبدأ إيه، ونبيل قال إنه فاهم بالظبط."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · المية بترجع",
+   "sentences": [
+    {
+     "en": "Six weeks later a team arrived with a drilling rig and instruments that nobody in the village had seen before.",
+     "ar": "بعد ست أسابيع وصل فريق بجهاز حفر وأجهزة محدش في القرية شافها قبل كده."
+    },
+    {
+     "en": "They measured the water table for three days and found it falling by four centimetres a month, not empty.",
+     "ar": "قاسوا منسوب المياه الجوفية تلات أيام ولقوه بينزل أربع سنتيمترات في الشهر، مش فاضي."
+    },
+    {
+     "en": "The pumps upstream were licensed for half the volume they had actually been drawing for years.",
+     "ar": "المضخات اللي فوق مرخصة بنص الكمية اللي كانت بتسحبها فعلاً لسنين."
+    },
+    {
+     "en": "The sale was suspended, the licence was cut, and by the end of October water came up the pipe again.",
+     "ar": "البيع اتوقف، والترخيص اتخفض، وقبل آخر أكتوبر المية طلعت من المواسير تاني."
+    },
+    {
+     "en": "Nobody held a celebration, and Nabil was not invited to speak at the meeting where the news was read out.",
+     "ar": "محدش عمل حفلة، ونبيل ما اتعزمش يتكلم في المجلس اللي اتقري فيه الخبر."
+    },
+    {
+     "en": "He left on the same bus he had arrived on, with the coordinates still written in his notebook.",
+     "ar": "مشي على نفس الأتوبيس اللي وصل بيه، والإحداثيات لسه مكتوبة في نوتته."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "feddan": "فدان (وحدة أرض مصرية)",
+  "pump house": "بيت المضخة",
+  "shaft": "فتحة البئر",
+  "governorate": "المحافظة",
+  "aquifer": "الخزان الجوفي",
+  "exhausted": "ناضب / منهك",
+  "stamped": "مختوم",
+  "irrigation": "الري",
+  "upstream": "أعلى المجرى",
+  "district office": "مكتب المركز",
+  "survey": "مسح (رسم حدود وأرقام)",
+  "clerk": "موظف إداري",
+  "boundary": "حدود",
+  "plot": "قطعة أرض",
+  "coordinates": "إحداثيات",
+  "registered": "مسجل",
+  "incomplete": "ناقص",
+  "at his own expense": "على نفقته",
+  "resistance": "مقاومة",
+  "ministry": "الوزارة",
+  "hydrologist": "عالم مياه جوفية",
+  "drilling rig": "جهاز حفر",
+  "water table": "منسوب المياه الجوفية",
+  "centimetre": "سنتيمتر",
+  "licensed": "مرخّص",
+  "volume": "كمية / حجم",
+  "suspended": "أُوقف مؤقتاً",
+  "licence": "ترخيص"
+ },
+ "key": [
+  {
+   "w": "aquifer",
+   "ar": "الخزان الجوفي"
+  },
+  {
+   "w": "survey",
+   "ar": "مسح"
+  },
+  {
+   "w": "boundary",
+   "ar": "حدود"
+  },
+  {
+   "w": "coordinates",
+   "ar": "إحداثيات"
+  },
+  {
+   "w": "upstream",
+   "ar": "أعلى المجرى"
+  },
+  {
+   "w": "water table",
+   "ar": "منسوب المياه الجوفية"
+  },
+  {
+   "w": "drilling rig",
+   "ar": "جهاز حفر"
+  },
+  {
+   "w": "hydrologist",
+   "ar": "عالم مياه جوفية"
+  },
+  {
+   "w": "suspended",
+   "ar": "أُوقف مؤقتاً"
+  },
+  {
+   "w": "exhausted",
+   "ar": "ناضب"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "unless + المضارع التام",
+    "b": "An aquifer does not empty unless something upstream has been drawing from it. بعد unless بنستخدم المضارع التام لما السبب بدأ في الماضي ولسه مستمر."
+   },
+   {
+    "t": "what he had not expected was ...",
+    "b": "What he had not expected was how politely it would be delivered. التركيب بيركز على المفاجأة، وwould هنا مستقبل في الماضي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The boundary of the plot had been moved two hundred metres west."
+   },
+   {
+    "type": "choice",
+    "q": "Why was the well report wrong?",
+    "options": [
+     "The boundary on the map had been moved",
+     "The well was too old",
+     "The village used too much water"
+    ],
+    "answer": "The boundary on the map had been moved"
+   },
+   {
+    "type": "choice",
+    "q": "What did Nabil do when his report came back?",
+    "options": [
+     "He sent copies to the ministry and a hydrologist",
+     "He sold his land",
+     "He stopped working"
+    ],
+    "answer": "He sent copies to the ministry and a hydrologist"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did nobody thank Nabil at the village meeting?",
+    "answer": "Because the decision came from outside the village, and admitting he was right meant admitting the earlier report was false."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 20
+},
+{
+ "id": "c1-the-second-copy",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "shopfront",
+ "title": "The Second Copy",
+ "titleAr": "النسخة الثانية",
+ "chapters": [
+  {
+   "t": "الفصل الأول · صندوق كتب",
+   "sentences": [
+    {
+     "en": "Salim bought the box of books for the price of the cardboard, and the seller helped him carry it into the shop.",
+     "ar": "سليم اشترى صندوق الكتب بتمن الكرتونة، والبياع ساعده يشيله للدكان."
+    },
+    {
+     "en": "Most of it was worthless: old directories, a broken atlas, three copies of a novel nobody read any more.",
+     "ar": "معظمه ما كانش يسوى: دلايل قديمة، وأطلس مقطوع، وتلات نسخ من رواية محدش بيقراها بقى."
+    },
+    {
+     "en": "At the bottom, wrapped in newspaper from 1974, lay two copies of the same book.",
+     "ar": "في القاع، ملفوفين في جورنال من 1974، كان فيه نسختين من نفس الكتاب."
+    },
+    {
+     "en": "The first was clean and unmarked; the second had been read so often that the spine had given way.",
+     "ar": "الأولى كانت نضيفة ومن غير علامات؛ والتانية اتقرت كتير لدرجة إن الكعب اتكسر."
+    },
+    {
+     "en": "Its margins carried notes in a small, disciplined hand, and every note was signed with two letters: A.K.",
+     "ar": "هوامشها كان فيها ملاحظات بخط صغير منظم، وكل ملاحظة ممضاة بحرفين: A.K."
+    },
+    {
+     "en": "Between the last pages, pressed flat, was a photograph of three men standing in front of a printing press.",
+     "ar": "بين آخر الصفحات، مضغوطة، كانت فيه صورة لتلات رجالة واقفين قدام مطبعة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · وجه ممسوح",
+   "sentences": [
+    {
+     "en": "Two of the men were smiling at the camera; the third had been scratched out with something sharp.",
+     "ar": "اتنين من الرجالة كانوا بيبتسموا للكاميرا؛ والتالت كان محكوك بحاجة سنّها حاد."
+    },
+    {
+     "en": "Salim held the photograph to the window and could just make out a collar, a shoulder, half an ear.",
+     "ar": "سليم رفع الصورة للشباك وكان بالعافية يميّز ياقة وكتف ونص ودن."
+    },
+    {
+     "en": "The notes in the margin were not comments on the text; they were corrections, page after page.",
+     "ar": "الملاحظات في الهامش ما كانتش تعليقات على النص؛ كانت تصحيحات، صفحة ورا صفحة."
+    },
+    {
+     "en": "A word changed, a sentence shortened, a whole paragraph moved to the previous chapter.",
+     "ar": "كلمة بتتغير، وجملة بتتقصر، وفقرة كاملة بتتنقل للفصل اللي قبله."
+    },
+    {
+     "en": "Whoever wrote them had known the book better than the man whose name was printed on the cover.",
+     "ar": "اللي كتبهم كان عارف الكتاب أكتر من الراجل اللي اسمه مطبوع على الغلاف."
+    },
+    {
+     "en": "The book had been published in 1961, and the publisher's office had closed in 1988.",
+     "ar": "الكتاب اتنشر في 1961، ومكتب الناشر اتقفل في 1988."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · الرجل اللي فضل",
+   "sentences": [
+    {
+     "en": "It took Salim four months to find a name that matched the initials, and the name led him to a flat above a bakery.",
+     "ar": "سليم خد أربع شهور لحد ما لقى اسم يطابق الحرفين، والاسم ودّاه لشقة فوق فرن."
+    },
+    {
+     "en": "The old typesetter was eighty-three, and he recognised the handwriting before Salim had finished his sentence.",
+     "ar": "المُنضِّد العجوز كان عنده تلاتة وتمانين سنة، وعرف الخط قبل ما سليم يكمّل جملته."
+    },
+    {
+     "en": "The book had been written by a schoolteacher, he said, and the publisher had put his own name on the cover.",
+     "ar": "قال إن الكتاب كان مكتوب لمدرس، والناشر حط اسمه هو على الغلاف."
+    },
+    {
+     "en": "The teacher had asked for his name back, in letters, twice, and had been refused twice.",
+     "ar": "المدرس طلب اسمه يرجع، برسايل، مرتين، واترفض مرتين."
+    },
+    {
+     "en": "The typesetter had kept this copy and corrected every page the publisher had altered without permission.",
+     "ar": "المنضّد احتفظ بالنسخة دي وصحّح كل صفحة الناشر غيّرها من غير إذن."
+    },
+    {
+     "en": "He had also kept the photograph, and he had been the one who scratched out the publisher's face.",
+     "ar": "وكمان احتفظ بالصورة، وكان هو اللي حكّ وش الناشر."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · اسم على الغلاف",
+   "sentences": [
+    {
+     "en": "Salim printed a small note for the shop window: a book by the teacher, with the corrections included.",
+     "ar": "سليم طبع ورقة صغيرة لشباك الدكان: كتاب للمدرس، والتصحيحات جوّاه."
+    },
+    {
+     "en": "He sold eleven copies in a month, which for a book from 1961 in a coastal town is a great deal.",
+     "ar": "باع حداشر نسخة في شهر، وده لكتاب من 1961 في بلدة ساحلية رقم كبير."
+    },
+    {
+     "en": "A letter arrived at the shop asking whether the author had left any other papers.",
+     "ar": "وصل جواب للدكان بيسأل إذا كان المؤلف سايب ورق تاني."
+    },
+    {
+     "en": "The writer was his daughter, and she had grown up believing that her father had never finished anything.",
+     "ar": "اللي كتب كان بنته، وكبرت وهي فاكرة إن أبوها ما كمّلش أي حاجة."
+    },
+    {
+     "en": "Salim sent her the second copy and the photograph, and kept only a photocopy for the shop's file.",
+     "ar": "سليم بعتلها النسخة التانية والصورة، واحتفظ هو بصورة ضوئية بس في ملف الدكان."
+    },
+    {
+     "en": "The catalogue still lists the book under the publisher's name, with one line beneath it in small print.",
+     "ar": "الكاتالوج لسه بيسجل الكتاب باسم الناشر، وتحته سطر واحد بخط صغير."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "cardboard": "كرتون",
+  "directories": "دلايل (كتب عناوين)",
+  "atlas": "أطلس خرائط",
+  "wrapped": "ملفوف",
+  "spine": "كعب الكتاب",
+  "given way": "انهار / اتكسر",
+  "margins": "هوامش",
+  "disciplined": "منظّم",
+  "hand": "خط اليد",
+  "initials": "الحروف الأولى من الاسم",
+  "printing press": "مطبعة",
+  "scratched out": "محكوك",
+  "collar": "ياقة",
+  "make out": "يميّز بالعافية",
+  "corrections": "تصحيحات",
+  "paragraph": "فقرة",
+  "publisher": "الناشر",
+  "typesetter": "مُنضِّد الحروف",
+  "handwriting": "الخط",
+  "refused": "رُفض",
+  "altered": "غيّر",
+  "without permission": "من غير إذن",
+  "coastal": "ساحلي",
+  "photocopy": "صورة ضوئية",
+  "catalogue": "كاتالوج",
+  "small print": "خط صغير"
+ },
+ "key": [
+  {
+   "w": "typesetter",
+   "ar": "مُنضِّد الحروف"
+  },
+  {
+   "w": "initials",
+   "ar": "الحروف الأولى"
+  },
+  {
+   "w": "margins",
+   "ar": "هوامش"
+  },
+  {
+   "w": "spine",
+   "ar": "كعب الكتاب"
+  },
+  {
+   "w": "printing press",
+   "ar": "مطبعة"
+  },
+  {
+   "w": "publisher",
+   "ar": "الناشر"
+  },
+  {
+   "w": "altered",
+   "ar": "غيّر"
+  },
+  {
+   "w": "corrections",
+   "ar": "تصحيحات"
+  },
+  {
+   "w": "photocopy",
+   "ar": "صورة ضوئية"
+  },
+  {
+   "w": "catalogue",
+   "ar": "كاتالوج"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "whoever / whatever",
+    "b": "Whoever wrote them had known the book better. whoever = أي شخص، وبتبدأ جملة اسمية كاملة."
+   },
+   {
+    "t": "المبني للمجهول التام",
+    "b": "The book had been published in 1961. had been + التصريف التالت لما الحاجة اتعملت قبل حدث تاني في الماضي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The second copy had been read so often that the spine had given way."
+   },
+   {
+    "type": "choice",
+    "q": "What was written in the margins?",
+    "options": [
+     "Corrections to the text",
+     "The owner's address",
+     "A shopping list"
+    ],
+    "answer": "Corrections to the text"
+   },
+   {
+    "type": "choice",
+    "q": "Who had scratched the publisher's face out of the photograph?",
+    "options": [
+     "The typesetter",
+     "The teacher",
+     "Salim"
+    ],
+    "answer": "The typesetter"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the typesetter keep the second copy?",
+    "answer": "Because he had watched the publisher take the teacher's name, and the corrected copy was the only proof left."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 21
+},
+{
+ "id": "c1-the-late-shift",
+ "level": "C1",
+ "levelAr": "متقدم",
+ "minutes": 8,
+ "art": "office",
+ "title": "The Late Shift",
+ "titleAr": "الوردية الأخيرة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · دفتر الورديات",
+   "sentences": [
+    {
+     "en": "Hamdi had been a night watchman at the weaving factory for nine years, and he wrote everything down.",
+     "ar": "حمدي كان حارس ليلي في مصنع النسيج لتسع سنين، وكان بيكتب كل حاجة."
+    },
+    {
+     "en": "Every shift he recorded the hour he arrived, the hour he left, and the meter reading of each loom.",
+     "ar": "كل وردية كان بيسجل الساعة اللي وصل فيها، والساعة اللي مشي فيها، وقراءة عداد كل نول."
+    },
+    {
+     "en": "The habit had begun as a defence against a manager who blamed the guards for every fault.",
+     "ar": "العادة بدأت كدفاع ضد مدير كان بيرمي على الحراس أي غلط."
+    },
+    {
+     "en": "In March he noticed that on three nights a week the meters moved after the workers had gone home.",
+     "ar": "في مارس لاحظ إن تلات ليالي في الأسبوع العدادات بتتحرك بعد ما العمال يروحوا."
+    },
+    {
+     "en": "The looms were running for one extra hour, in the dark, with the doors locked from the inside.",
+     "ar": "الأنوال كانت بتشتغل ساعة زيادة، في الضلمة، والأبواب مقفولة من جوه."
+    },
+    {
+     "en": "He wrote it down the way he wrote everything else, in pencil, and told nobody for two weeks.",
+     "ar": "كتبها زي ما بيكتب أي حاجة، بالقلم الرصاص، وما قالش لحد أسبوعين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ساعة زيادة",
+   "sentences": [
+    {
+     "en": "The extra hour produced cloth that appeared in no invoice and left the factory in an unmarked van.",
+     "ar": "الساعة الزيادة كانت بتطلع قماش مش موجود في أي فاتورة وبيخرج من المصنع في عربية من غير علامة."
+    },
+    {
+     "en": "Hamdi counted the van's visits for a month and compared them with the delivery register at the gate.",
+     "ar": "حمدي عدّ زيارات العربية شهر وقارنهم بسجل التسليم على البوابة."
+    },
+    {
+     "en": "The register showed eleven deliveries; his notebook showed twenty-six.",
+     "ar": "السجل كان فيه حداشر تسليمة؛ نوتته كان فيها ستة وعشرين."
+    },
+    {
+     "en": "He photographed the meter on his phone, at two in the morning, with the looms turning behind him.",
+     "ar": "صوّر العداد بموبايله، الساعة اتنين بالليل، والأنوال بتلف وراه."
+    },
+    {
+     "en": "The photograph was blurred, and the number was legible only because he had written it beside the frame.",
+     "ar": "الصورة كانت مهزوزة، والرقم ما اتقريش غير لأنه كتبه جنب الكادر."
+    },
+    {
+     "en": "He put the notebook in a plastic bag and hid it inside the water tank on the roof.",
+     "ar": "حط النوتة في كيس بلاستيك وخبّاها جوه خزان المية على السطح."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · اتهام",
+   "sentences": [
+    {
+     "en": "On the first of May the manager called him in and told him that the meter had been tampered with.",
+     "ar": "أول مايو المدير ناداه وقاله إن العداد اتلاعب فيه."
+    },
+    {
+     "en": "The accusation was simple: the guard on the night shift was the only person with a key.",
+     "ar": "الاتهام كان بسيط: الحارس في الوردية الليلية هو الوحيد اللي معاه مفتاح."
+    },
+    {
+     "en": "Hamdi produced the notebook, and the manager looked at it for less than a minute.",
+     "ar": "حمدي طلّع النوتة، والمدير بصّ فيها أقل من دقيقة."
+    },
+    {
+     "en": "He was transferred to the day gate the following week, at the same pay, with nothing written in his file.",
+     "ar": "اتنقل لبوابة النهار الأسبوع اللي بعده، بنفس المرتب، ومن غير أي حاجة تتكتب في ملفه."
+    },
+    {
+     "en": "The other guards stopped sitting with him, not because they believed the accusation, but because they were afraid.",
+     "ar": "باقي الحراس بطّلوا يقعدوا معاه، مش لأنهم صدّقوا الاتهام، لكن لأنهم خافوا."
+    },
+    {
+     "en": "He kept writing down what he saw, on the day gate too, and the bag in the tank stayed where it was.",
+     "ar": "فضل يكتب اللي بيشوفه، على بوابة النهار كمان، والكيس اللي في الخزان فضل مكانه."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · الجرد",
+   "sentences": [
+    {
+     "en": "In November an inspection arrived without warning, and the inspectors asked for the gate register first.",
+     "ar": "في نوفمبر وصل تفتيش من غير إنذار، والمفتشين طلبوا سجل البوابة الأول."
+    },
+    {
+     "en": "Hamdi gave them his notebook as well, and told them where the cloth had been going for eight months.",
+     "ar": "حمدي ادّاهم نوتته كمان، وقالهم القماش كان رايح فين لتماية شهر."
+    },
+    {
+     "en": "The numbers in his notebook matched the meter readings to the hour, and the invoices matched nothing at all.",
+     "ar": "الأرقام اللي في نوتته طابقت قراءات العدادات بالساعة، والفواتير ما طابقتش أي حاجة خالص."
+    },
+    {
+     "en": "The manager resigned before the report was finished, and the van was traced to a workshop two streets away.",
+     "ar": "المدير استقال قبل ما التقرير يخلص، والعربية اتتبعت لحد ورشة على بعد شارعين."
+    },
+    {
+     "en": "Hamdi was offered the post of storekeeper, which he accepted, and he asked to keep the night shift's notebook.",
+     "ar": "اتعرض على حمدي وظيفة أمين مخزن، وقبلها، وطلب يحتفظ بنوتة الوردية الليلية."
+    },
+    {
+     "en": "He still writes the meter readings every morning, in pencil, in a new notebook, because habits of that kind do not retire.",
+     "ar": "لسه بيكتب قراءات العدادات كل صباح، بالقلم الرصاص، في نوتة جديدة، لأن العادات من النوع ده مش بتتقاعد."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "watchman": "حارس",
+  "weaving factory": "مصنع نسيج",
+  "shift": "وردية",
+  "meter": "عداد",
+  "reading": "قراءة",
+  "loom": "نول (ماكينة نسيج)",
+  "defence": "دفاع",
+  "blamed": "ألقى اللوم",
+  "fault": "عيب / غلط",
+  "pencil": "قلم رصاص",
+  "invoice": "فاتورة",
+  "unmarked van": "عربية من غير علامة",
+  "delivery register": "سجل التسليم",
+  "blurred": "مهزوز",
+  "legible": "مقروء",
+  "tampered with": "اتلاعب فيه",
+  "accusation": "اتهام",
+  "transferred": "اتنقل",
+  "resigned": "استقال",
+  "traced": "اتتبع",
+  "storekeeper": "أمين مخزن",
+  "inspection": "تفتيش",
+  "without warning": "من غير إنذار",
+  "retire": "يتقاعد"
+ },
+ "key": [
+  {
+   "w": "watchman",
+   "ar": "حارس"
+  },
+  {
+   "w": "loom",
+   "ar": "نول"
+  },
+  {
+   "w": "invoice",
+   "ar": "فاتورة"
+  },
+  {
+   "w": "tampered with",
+   "ar": "اتلاعب فيه"
+  },
+  {
+   "w": "accusation",
+   "ar": "اتهام"
+  },
+  {
+   "w": "legible",
+   "ar": "مقروء"
+  },
+  {
+   "w": "delivery register",
+   "ar": "سجل التسليم"
+  },
+  {
+   "w": "storekeeper",
+   "ar": "أمين مخزن"
+  },
+  {
+   "w": "resigned",
+   "ar": "استقال"
+  },
+  {
+   "w": "inspection",
+   "ar": "تفتيش"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "not because ... but because ...",
+    "b": "not because they believed the accusation, but because they were afraid. التركيب بيوضح السبب الحقيقي وسط سبب مزيف."
+   },
+   {
+    "t": "which he accepted — جملة وصفية غير محددة",
+    "b": "He was offered the post of storekeeper, which he accepted. which بترجع على الجملة اللي قبلها كلها، والفاصلة أساسية."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The register showed eleven deliveries, but his notebook showed twenty-six."
+   },
+   {
+    "type": "choice",
+    "q": "What did the meters show?",
+    "options": [
+     "The looms ran an extra hour on three nights a week",
+     "The workers came early",
+     "The factory was closed"
+    ],
+    "answer": "The looms ran an extra hour on three nights a week"
+   },
+   {
+    "type": "choice",
+    "q": "What happened to Hamdi after he showed the notebook?",
+    "options": [
+     "He was moved to the day gate",
+     "He was dismissed",
+     "He was promoted at once"
+    ],
+    "answer": "He was moved to the day gate"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did the manager move Hamdi instead of answering him?",
+    "answer": "Because answering the notebook meant admitting the extra production, so he moved the man who could prove it."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 22
+}
+];
 
 if(typeof STORIES!=='undefined'){STORIES.push.apply(STORIES,STORIES_C1_NEW);}
