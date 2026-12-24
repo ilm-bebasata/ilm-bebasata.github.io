@@ -175,7 +175,8 @@ function hkVocabEntry(){
 }
 function hkShowCelebrate(){
   try{
-    var t=window.LES&&LES.ex?LES.ex.length:0, k=window.LES?LES.correct:0;
+    var _a=(window.LES&&LES.all)||{correct:0,total:0};
+    var t=_a.total||(window.LES&&LES.ex?LES.ex.length:0), k=_a.correct||0;
     var msg=document.getElementById('celMsg');
     if(msg) msg.textContent = t? (k===t?'كل الإجابات صح — جامد!':'خلصت الدرس — '+k+' من '+t+' صح') : 'خلصت الدرس — جاي أحسن';
     go('s-celebrate');
@@ -192,7 +193,8 @@ function hkDecorate(id){
     if(xp && !c.querySelector('.celacc')){
       var acc=document.createElement('p');
       acc.className='celacc';
-      var t=window.LES&&LES.ex?LES.ex.length:0, k=window.LES?LES.correct:0;
+      var _a2=(window.LES&&LES.all)||{correct:0,total:0};
+      var t=_a2.total||(window.LES&&LES.ex?LES.ex.length:0), k=_a2.correct||0;
       acc.textContent=t?('دقة '+Math.round(k/t*100)+'% · '+k+' من '+t+' صح'):'';
       if(xp.parentNode) xp.parentNode.insertBefore(acc, xp.nextSibling);
     }

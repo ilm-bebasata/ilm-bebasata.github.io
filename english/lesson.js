@@ -153,7 +153,7 @@ function renderExercise(){
           /* كان بيعرض «2 من 4» جنب عدّاد الأسئلة «3 / 4» — رقمين مختلفين جنب بعض.
              عدّاد الأسئلة في الشريط فوق كفاية. */
           feedback(true, pr[0]+" = "+pr[1], box);
-          if(done>=it.pairs.length){ LES.correct++; setTimeout(nextExercise,600); }
+          if(done>=it.pairs.length){ LES.correct++; try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; LES.all.correct++; }catch(e){} setTimeout(nextExercise,600); }
         } else {
           var pr2=it.pairs[+sel.dataset.i];
           b.classList.add("bad"); setTimeout(function(){b.classList.remove("bad");},600);
@@ -183,7 +183,8 @@ function renderExercise(){
       var ans=normOrd(picked.join(" "));
       var ok=(ans===normOrd(it.answer));
       feedback(ok, it.why||"", box);
-      if(ok){LES.correct++;} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it});}
+      try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
+      if(ok){LES.correct++; try{ LES.all.correct++; }catch(e){}} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it});}
       continueBtn(box);
     };
   }
@@ -194,7 +195,8 @@ function answerMcq(it, i, box){
   box.querySelectorAll(".opt")[i].classList.add(ok?"ok":"bad");
   if(!ok) box.querySelectorAll(".opt")[it.answer].classList.add("ok");
   if(it.say) speak(it.say,"en-US",0.85);
-  if(ok){ LES.correct++; } else { LES.wrong.push({word:it.word||it.q, why:it.why||"", ex:it}); if(it.word)srsMark(it.word); }
+  try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
+  if(ok){ LES.correct++; try{ LES.all.correct++; }catch(e){} } else { LES.wrong.push({word:it.word||it.q, why:it.why||"", ex:it}); if(it.word)srsMark(it.word); }
   feedback(ok, it.why||"", box);
   continueBtn(box);
 }
@@ -232,11 +234,10 @@ function finishExercises(){
   try { onbOn = !!(window.HKONB && HKONB.active && HKONB.active()); } catch (e) {}
   if(LES.phase==="ex"){
     /* اختبار الكلمات خلص → كويز الفهم آخر القصة */
+    /* الأرقام بتتجمع لحظة الإجابة في answerMcq/order/match — مش هنا،
+       عشان مايحصلش جمع مزدوج ولا أرقام مش مطابقة لعدد الأسئلة. */
     LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
     LES.all = LES.all || { correct:0, total:0, wrong:[] };
-    LES.all.correct += LES.correct;
-    LES.all.total += (LES.ex || []).length;
-    LES.all.wrong = (LES.all.wrong || []).concat(LES.wrong || []);
     hkStepMark(LES.story && LES.story.id,3);
     startQuiz(); return;
   }
@@ -261,9 +262,9 @@ function finishExercises(){
   } catch (e) {}
   // النتيجة = مجموع التمارين + الكويز
   var _all = LES.all || { correct:0, total:0, wrong:[] };
-  var total = (_all.total || 0) + LES.ex.length;
-  var correctAll = (_all.correct || 0) + LES.correct;
-  var wrongAll = (_all.wrong || []).concat(LES.wrong || []);
+  var total = (_all.total || 0) || LES.ex.length;
+  var correctAll = (_all.correct || 0);
+  var wrongAll = (LES.wrong || []).slice();
   LES.correct = correctAll;
   LES.wrong = wrongAll;
   var pct=total?Math.round(correctAll/total*100):0;
@@ -294,6 +295,8 @@ function hkSplitEx(les){
   return {first:first, carry:carry};
 }
 function startWordTest(){
+  /* عدّاد واحد للدرس كله (تمارين + كويز) بيتصفّر هنا بالظبط */
+  LES.all={correct:0,total:0,wrong:[]};
   var st=LES.story||R.story;
   var les=st?lessonOf(st.id):null;
   if(!les) return false;

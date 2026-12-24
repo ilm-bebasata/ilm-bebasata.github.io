@@ -917,7 +917,10 @@
               if (isRealWord(w.slice(0, k)) && isRealWord(w.slice(k))) { bad = true; break; }
             }
           }
-          if (!bad && /[a-z,;]\s+["'(]?[A-Z][a-z]/.test(txt)) { bad = true; }
+          /* (ب) جملتين مدموجتين: كلمة تبدأ جملة (بحرف كبير) جوه الجملة بعد كلمة صغيرة.
+             القاعدة القديمة كانت أي حرف كبير في النص — فكانت بتعلّم كل قصة فيها علم
+             («Ministry of Health») كنص مكسور. */
+          if (!bad && /[a-z,;]\s+(Every|The|She|He|It|They|We|There|This|That|Nobody|Someone|People|Tomorrow|After|Before|When|Then|My|His|Her|Their|Our|Your)\b/.test(txt)) { bad = true; }
           if (!bad && !/[.!?"'\u201d\u2019)\]]$/.test(txt.trim())) { bad = true; }
         });
       });
@@ -1491,7 +1494,7 @@
       c.innerHTML = '<div class="cover" style="background:#12202e;display:flex;align-items:center;justify-content:center;font-size:26px">📄</div>' +
         '<div style="flex:1;min-width:0"><div class="en">' + esc(s.title) + "</div>" +
         '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div>" +
-        ((s.needsReimport || looksBroken(s)) ? '<div class="ar" style="color:#ffb4a2">نص مكسور · ارفع الملف تاني</div>' : "") + "</div>";
+        (s.needsReimport === true ? '<div class="ar" style="color:#ffb4a2">نص مكسور · ارفع الملف تاني</div>' : "") + "</div>";
       c.onclick = function () { try { openStory(s.id); } catch (e) {} };
       grid.appendChild(c);
     });
