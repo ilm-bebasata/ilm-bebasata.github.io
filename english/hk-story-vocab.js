@@ -357,6 +357,31 @@
     if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; } catch (e) {}
+  /* أداة قياس: بتقول لكل قصة ليه عدد كلماتها قليل — الكلمات اللي بتعدّي فلتر
+     المستوى والتردد بس ناقصها معنى عربي (دول اللي بنقدر نزوّدهم بمعنى مؤكد). */
+  window.__hkDiag = function (id) {
+    var st = (window.STORIES || []).filter(function (s) { return s.id === id; })[0];
+    if (!st) return null;
+    var text = textOf(st), freq = {}, lowerSeen = {};
+    (text.match(/[A-Za-z']{3,}/g) || []).forEach(function (w) {
+      var k = w.toLowerCase().replace(/'s$/, "");
+      if (STOP[k]) return;
+      freq[k] = (freq[k] || 0) + 1;
+      if (/^[a-z]/.test(w)) lowerSeen[k] = 1;
+    });
+    var lv = LV[st.level] || 6, floor = FLOOR[st.level] || 1500;
+    var needAr = [], blocked = [], seen = {};
+    Object.keys(freq).forEach(function (w) {
+      if (!lowerSeen[w] || seen[w]) return;
+      seen[w] = 1;
+      if (impliedLevel(w) < lv) { blocked.push(w); return; }
+      var r = rankOf(w);
+      if ((r && r <= floor) || lemmaBasic(w) || BASIC[w]) { blocked.push(w); return; }
+      if (!arabicOf(w, st.gloss || {})) needAr.push(w);
+    });
+    needAr.sort(function (a, b) { return b.length - a.length; });
+    return { id: id, level: st.level, keyNow: (st.key || []).length, needAr: needAr, blockedN: blocked.length };
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();
