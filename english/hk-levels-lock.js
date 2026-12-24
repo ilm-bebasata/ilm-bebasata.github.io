@@ -716,8 +716,11 @@
       if (note.parentNode !== list) { list.insertBefore(note, list.firstChild); }
       note.innerHTML = '<b>' + LOCK_SVG + esc(t('noteTitle')) + '</b>' +
         '<span>' + esc(t('noteBody', code, userLevel())) + '</span>' +
+        '<button class="hkl-note-btn" type="button" id="hklNoteTest">' + esc(t('lockTest')) + '</button>' +
         '<button class="hkl-note-btn" type="button" id="hklNoteBack">' + esc(t('backOwn')) + '</button>';
       note.setAttribute('data-hkl-sig', sig);
+      var testBtn = document.getElementById('hklNoteTest');
+      if (testBtn) { testBtn.onclick = function (e) { if (e) { e.stopPropagation(); } openExamNow(); }; }
       var back = document.getElementById('hklNoteBack');
       if (back) { back.onclick = function (e) { if (e) { e.stopPropagation(); } previewLevel(userLevel()); }; }
     } else {
@@ -916,7 +919,10 @@
       if (sid && !storyAllowed(sid)) {
         e.preventDefault();
         if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
-        say(t('storyLockToast', userLevel()));
+        /* نفس رسالة المستوى المقفول: الشرط + زرار الاختبار — مش توست بيختفي */
+        var stLevel = '';
+        try { var stObj = storyById(sid); stLevel = stObj ? norm(stObj.level) : ''; } catch (e3) {}
+        openLockNote(stLevel || userLevel());
         return;
       }
     }
