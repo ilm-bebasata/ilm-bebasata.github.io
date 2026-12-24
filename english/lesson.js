@@ -67,6 +67,9 @@ function renderIntro(les){
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function startExercises(items,phase){
   LES.ex=items.slice(); LES.qi=0; LES.correct=0; LES.wrong=[]; LES.phase=phase;
+  /* مجموع الدرس كله (تمارين + كويز): الأخطاء والدقة بتتحسب على الاتنين،
+     مش على الكويز بس — قبل كده 2 غلط في التمارين كانوا بيختفوا. */
+  if(phase==="ex" && !(typeof HKREV!=="undefined" && HKREV && HKREV.on)) LES.all={correct:0,total:0,wrong:[]};
   go(phase==="ex"?"s-ex":"s-quiz");
   renderExercise();
 }
@@ -219,6 +222,10 @@ function finishExercises(){
   if(LES.phase==="ex"){
     /* اختبار الكلمات خلص → كويز الفهم آخر القصة */
     LES.exRes = { correct: LES.correct, total: (LES.ex || []).length };
+    LES.all = LES.all || { correct:0, total:0, wrong:[] };
+    LES.all.correct += LES.correct;
+    LES.all.total += (LES.ex || []).length;
+    LES.all.wrong = (LES.all.wrong || []).concat(LES.wrong || []);
     hkStepMark(LES.story && LES.story.id,3);
     startQuiz(); return;
   }
@@ -241,9 +248,14 @@ function finishExercises(){
       if (typeof renderHome === "function") { renderHome(); }
     }
   } catch (e) {}
-  // نتيجة الكويز
-  var total=LES.ex.length;
-  var pct=total?Math.round(LES.correct/total*100):0;
+  // النتيجة = مجموع التمارين + الكويز
+  var _all = LES.all || { correct:0, total:0, wrong:[] };
+  var total = (_all.total || 0) + LES.ex.length;
+  var correctAll = (_all.correct || 0) + LES.correct;
+  var wrongAll = (_all.wrong || []).concat(LES.wrong || []);
+  LES.correct = correctAll;
+  LES.wrong = wrongAll;
+  var pct=total?Math.round(correctAll/total*100):0;
   LES.acc=pct;
   document.getElementById("resultArea").innerHTML=
     '<div class="lessonstep">الخطوة 3 من 3 · نتيجة الدرس</div>'+
