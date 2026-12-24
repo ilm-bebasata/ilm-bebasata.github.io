@@ -5358,7 +5358,7 @@ var STORIES_B2 = [
    "t": "الفصل الثاني · السؤال",
    "sentences": [
     {
-     "en": "One rainy night the restaurant was empty, and Fouad finally asked him.",
+     "en": "One rainy night the restaurant was empty, and Fouad finally asked him, after they shook hands at the door.",
      "ar": "في ليلة مطيرة كان المطعم فارغاً، فسأله فؤاد أخيراً."
     },
     {
@@ -5387,8 +5387,8 @@ var STORIES_B2 = [
      "ar": "نظر العجوز إلى الطبق طويلاً ثم بدأ يبكي دون صوت."
     },
     {
-     "en": "Fouad stood beside the table and did not move; he hesitated, because he did not know what to do, and because they had never shaken hands.",
-     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك؛ تردّد، لأنه لم يعرف ماذا يفعل، ولأنهما لم يتصافحا قط."
+     "en": "Fouad stood beside the table and did not move; he hesitated, because he did not know what to do.",
+     "ar": "وقف فؤاد بجانب الطاولة ولم يتحرك؛ تردّد، لأنه لم يعرف ماذا يفعل."
     },
     {
      "en": "Then the old man wiped his face and ate his half of the meal as usual.",
