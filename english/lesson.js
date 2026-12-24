@@ -150,7 +150,10 @@ function renderExercise(){
       };
     });
   } else if(it.type==="order"){
-    var words=shuffle(it.words.slice());
+    /* الكلمات بتتاخد من الإجابة نفسها: أي نقص/زيادة في it.words بيخلّي السؤال
+       مستحيل يتحل (كان «on» ناقصة في قصة cat). الإجابة هي المصدر الوحيد. */
+    var src=(typeof it.answer==="string"&&it.answer.trim())?it.answer.trim().split(/\s+/):(it.words||[]).slice();
+    var words=shuffle(src.slice());
     var chips=words.map(function(w,i){return '<button class="chip2" data-w="'+w+'">'+w+'</button>';}).join('');
     box.innerHTML=head+'<div class="qtext">رتّب الكلمات جملة صحيحة</div><div class="line" id="line"></div><div class="chips">'+chips+'</div><div class="fb" id="fb"></div>'+
       '<button class="checkbtn" id="checkOrder">تحقق</button>';
@@ -160,8 +163,11 @@ function renderExercise(){
         box.querySelector("#line").textContent=picked.join(" "); };
     });
     box.querySelector("#checkOrder").onclick=function(){
-      var ans=picked.join(" ").replace(/\s+/g," ").trim();
-      var ok=(ans.toLowerCase()===it.answer.toLowerCase().replace(/\s+/g," ").trim());
+      /* مقارنة متسامحة: مسافات زيادة، حروف كبيرة/صغيرة، وعلامات ترقيم —
+         الطالب اللي رتّب الجملة صح مش المفروض يتغلّط بسبب فاصلة أو نقطة. */
+      function normOrd(x){return String(x||"").toLowerCase().replace(/[.,!?;:"'\u2019\u2018\u201c\u201d()\[\]]/g," ").replace(/\s+/g," ").trim();}
+      var ans=normOrd(picked.join(" "));
+      var ok=(ans===normOrd(it.answer));
       feedback(ok, it.why||"", box);
       if(ok){LES.correct++;} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it});}
       continueBtn(box);
