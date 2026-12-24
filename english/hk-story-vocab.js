@@ -266,7 +266,11 @@
     if (!FLOOR[uLv]) uLv = st.level;
     /* أرضية صلبة: أي كلمة من أهم 1000 كلمة إنجليزي تتشال مهما كان مصدرها
        (حتى لو كانت من كلمات الكاتب القديمة) — قرار محمد. */
-    var floor = FLOOR[uLv] || 1500;
+    /* قرار محمد (24/12): المنع حسب مستوى القصة مش على كل القصص.
+       A1/A2: أي كلمة مستواها >= مستوى القصة مسموحة (found/felt كلمات درس عادية).
+       B1 وطالع: ممنوع أي كلمة من أعلى 2000 شائع. */
+    var strictFreq = (LV[st.level] || LV[uLv] || 3) >= 3;
+    var floor = strictFreq ? (FLOOR[uLv] || 2000) : 0;
     /* كلمات المستخدم المحفوظة = عارفها، مبتظهرش */
     var mine = {};
     try { Object.keys((window.S && S.words) || {}).forEach(function (k) { mine[k] = 1; }); } catch (e) {}
@@ -278,8 +282,8 @@
       var stLv = LV[st.level] || LV[uLv];
       if (!levelOk(w, stLv, st)) return;         /* أسهل من مستوى القصة = تتشال */
       var rank = rankOf(w);
-      if (rank && rank <= floor) return;          /* فلتر مساعد: من أشهر كلمات الإنجليزي */
-      if (lemmaBasic(w)) return;                   /* lemma في أهم ٢٠٠٠ = أساسية */
+      if (strictFreq && rank && rank <= floor) return;   /* فلتر مساعد: من أشهر كلمات الإنجليزي */
+      if (strictFreq && lemmaBasic(w)) return;           /* lemma في أهم ٢٠٠٠ = أساسية */
       var ar = arabicOf(w, gloss);
       if (!ar) return;                           /* مفيش معنى متأكد = مانعرضهاش */
       var bl3lvl = levelOf(w);
@@ -297,7 +301,7 @@
     Object.keys(freq).forEach(function (w) {
       if (!lowerSeen[w]) return;
       if (mine[w]) return;
-      if (STOP[w] || BASIC[w]) return;
+      if (STOP[w] || (strictFreq && BASIC[w])) return;
       var ar2 = arabicOf(w, gloss);
       if (!ar2) return;
       var rk0 = rankOf(w);
@@ -305,13 +309,13 @@
       /* قرار محمد (24/12): ممنوع أي كلمة من أعلى 2000 شائع تكون كلمة درس.
          «سلة الأمان» كانت بتتخطى الحارس، فكانت بتدخّل found/felt/became/told
          ككلمات درس في قصص B1/C1. */
-      var common0 = !!(BASIC[w] || lemmaBasic(w) || (rk0 && rk0 <= floor));
+      var common0 = strictFreq && !!(BASIC[w] || lemmaBasic(w) || (rk0 && rk0 <= floor));
       if (!common0) {
         rareAll.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
         if (il0 >= (LV[st.level] || LV[uLv])) rareOk.push({ w: w, ar: ar2, s: rk0 ? rk0 : 5000 });
       }
-      if (lemmaBasic(w)) return;                  /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
-      if (rk0 && rk0 <= floor) return;
+      if (strictFreq && lemmaBasic(w)) return;     /* أهم ٢٠٠٠ كلمة إنجليزي = أساسية، متعرضش */
+      if (strictFreq && rk0 && rk0 <= floor) return;
       var il = impliedLevel(w);
       if (il === (LV[st.level] || LV[uLv])) { midCands.push({ w: w, ar: ar2, s: 0 }); }
       if (!levelOk(w, LV[st.level] || LV[uLv], st)) return;   /* أسهل من مستوى القصة = ممنوع */
@@ -334,9 +338,9 @@
       var stLv2 = LV[st.level] || LV[uLv];
       if (!levelOk(w, stLv2, st)) return;          /* أسهل من مستوى القصة = تتشال */
       var r = rankOf(w);
-      if (r && r <= floor) return;                  /* التردد المساعد */
-      if (lemmaBasic(w)) return;                    /* lemma في أهم ٢٠٠٠ = أساسية */
-      if (BASIC[w]) return;
+      if (strictFreq && r && r <= floor) return;     /* التردد المساعد */
+      if (strictFreq && lemmaBasic(w)) return;       /* lemma في أهم ٢٠٠٠ = أساسية */
+      if (strictFreq && BASIC[w]) return;
       kept.push({ w: w, ar: arabicOf(w, gloss) || "" });
     });
     kept = kept.filter(function (k) { return k.ar; });
@@ -362,9 +366,9 @@
       Object.keys(freq).forEach(function (w) {
         if (!lowerSeen[w] || mine[w] || have[w]) return;
         if (impliedLevel(w) < (LV[st.level] || LV[uLv])) return;
-        if (BASIC[w] || lemmaBasic(w)) return;              /* ممنوع الشائع */
+        if (strictFreq && (BASIC[w] || lemmaBasic(w))) return;   /* ممنوع الشائع */
         var rk3 = rankOf(w);
-        if (rk3 && rk3 <= 2000) return;                      /* ممنوع أعلى 2000 */
+        if (strictFreq && rk3 && rk3 <= 2000) return;             /* ممنوع أعلى 2000 */
         var ar3 = arabicOf(w, gloss);
         if (ar3) fb.push({ w: w, ar: ar3, s: w.length });
       });
@@ -437,7 +441,8 @@
       seen[w] = 1;
       if (impliedLevel(w) < lv) { blocked.push(w); return; }
       var r = rankOf(w);
-      if ((r && r <= floor) || lemmaBasic(w) || BASIC[w]) { blocked.push(w); return; }
+      var strictD = (LV[st.level] || 3) >= 3;
+      if (strictD && ((r && r <= 2000) || lemmaBasic(w) || BASIC[w])) { blocked.push(w); return; }
       if (!arabicOf(w, st.gloss || {})) needAr.push(w);
     });
     needAr.sort(function (a, b) { return b.length - a.length; });
