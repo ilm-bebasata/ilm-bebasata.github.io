@@ -13,12 +13,14 @@
    "one two said says say went came come get got make made take took give gave know knew think thought").split(/\s+/)
     .forEach(function (w) { if (w) STOP[w] = 1; });
 
-  function complete(s, isDlg) {
+  function complete(s, isDlg, minW) {
     if (!s) return false;
     /* سطور الحوار مش جمل مكتوبة: أغلبها من غير نقطة في الآخر، وكانت بتتشال كلها
-       فالحوارات تفضل من غير كويز. في الحوار بنقبل السطر لو ٤ كلمات أو أكتر. */
+       فالحوارات تفضل من غير كويز. في الحوار بنقبل السطر لو ٤ كلمات أو أكتر،
+       ولو الحوار كله سطوره قصيرة بننزل لـ٣ كلمات بدل ما يفضل من غير كويز. */
+    var need = minW || (isDlg ? 4 : 5);
     if (!isDlg && !/[.!?]["'\u201d\u2019)\]]?$/.test(s)) return false;
-    if ((s.match(/[A-Za-z']+/g) || []).length < (isDlg ? 4 : 5)) return false;
+    if ((s.match(/[A-Za-z']+/g) || []).length < need) return false;
     if (s.indexOf("___") >= 0) return false;
     return true;
   }
@@ -37,6 +39,7 @@
     var isDlg = (st.kind === "dialogue");
     var all = sentencesOf(st);
     var full = all.filter(function (s) { return complete(s, isDlg); });
+    if (isDlg && full.length < 3) { full = all.filter(function (s) { return complete(s, true, 3); }); }
     if (full.length < (isDlg ? 3 : 4)) return null;
     var gloss = st.gloss || {};
     var pool = Object.keys(gloss).filter(function (w) { return w && w.indexOf(" ") < 0 && w.length >= 4; });
