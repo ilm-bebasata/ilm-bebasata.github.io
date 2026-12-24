@@ -588,6 +588,13 @@
     function submit() {
       var n = parseInt(trim(inp && inp.value), 10);
       if (!n || n < 1 || n > 99) { toast("\u0627\u0643\u062a\u0628 \u0633\u0646\u0643"); return; }
+      if (n < 13) {
+        /* أقل من 13: مفيش حفظ للسن، ومفيش حساب يفضل مفتوح */
+        if (window.HKAuth && typeof window.HKAuth.rejectUnderage === "function") window.HKAuth.rejectUnderage();
+        else { try { window.HKAuth.signOut(); } catch (e) {} }
+        close();
+        return;
+      }
       if (!window.HKAuth || typeof window.HKAuth.setAge !== "function") { toast("\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062d\u0641\u0638 \u0627\u0644\u0633\u0646 \u062f\u0644\u0648\u0642\u062a\u064a"); return; }
       go.disabled = true; go.textContent = "\u0628\u0646\u062d\u0641\u0638\u2026";
       window.HKAuth.setAge(n).then(function () {
