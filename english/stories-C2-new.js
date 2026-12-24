@@ -12232,6 +12232,693 @@ var STORIES_C2_NEW = [
  "section": "series",
  "sectionAr": "قصص أصلية",
  "order": 10
+},
+{
+ "id": "c2-the-night-audit",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "office",
+ "title": "The Night Audit",
+ "titleAr": "جرد الليل",
+ "chapters": [
+  {
+   "t": "الفصل الأول · فرق",
+   "sentences": [
+    {
+     "en": "The branch's cash was counted twice a day, and the two counts had disagreed for nine days in a row.",
+     "ar": "كاش الفرع كان بيتعد مرتين في اليوم، والعدّتين اختلفوا تسع أيام ورا بعض."
+    },
+    {
+     "en": "The difference was small: forty pounds, sometimes fifty, always in the same direction.",
+     "ar": "الفرق كان صغير: أربعين جنيه، ساعات خمسين، ودايماً في نفس الاتجاه."
+    },
+    {
+     "en": "A small difference that repeats is not an error; it is a method.",
+     "ar": "فرق صغير بيتكرر مش غلطة؛ ده طريقة."
+    },
+    {
+     "en": "Rami had been at the branch for two years, and he was the one who counted the evening till.",
+     "ar": "رامي كان في الفرع سنتين، وهو اللي بيعد درج المساء."
+    },
+    {
+     "en": "He wrote the figures in the book, signed, and asked the manager for the morning sheets.",
+     "ar": "كتب الأرقام في الدفتر، وقّع، وطلب من المدير أوراق الصبح."
+    },
+    {
+     "en": "The manager said the sheets were kept at head office, and Rami asked for them in writing.",
+     "ar": "المدير قال إن الأوراق محفوظة في الإدارة، ورامي طلبها كتابةً."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · ورقة",
+   "sentences": [
+    {
+     "en": "The sheets arrived after three weeks, and they had been retyped.",
+     "ar": "الأوراق وصلت بعد تلات أسابيع، وكانت مكتوبة تاني على الكمبيوتر."
+    },
+    {
+     "en": "A retyped sheet is not evidence; it is a copy of somebody's memory of evidence.",
+     "ar": "ورقة مكتوبة تاني مش دليل؛ دي نسخة من ذاكرة حد عن دليل."
+    },
+    {
+     "en": "Rami asked for the original carbon copies, which the branch was required to keep for five years.",
+     "ar": "رامي طلب أصل الكربون، اللي الفرع ملزم يحتفظ بيه خمس سنين."
+    },
+    {
+     "en": "The originals were in a box in the storeroom, and the box had been opened with a knife.",
+     "ar": "الأصول كانت في علبة في المخزن، والعلبة اتفتحت بسكينة."
+    },
+    {
+     "en": "Three sheets were missing, and they were the sheets for the last week of each month.",
+     "ar": "تلات ورقات كانت ناقصة، وكانت ورقات آخر أسبوع من كل شهر."
+    },
+    {
+     "en": "Rami photographed the box, the missing sheets' stubs, and the knife marks.",
+     "ar": "رامي صوّر العلبة وأذيال الورقات الناقصة وآثار السكينة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · سؤال",
+   "sentences": [
+    {
+     "en": "The internal auditor asked him what he thought was happening, and Rami refused to guess.",
+     "ar": "المراجع الداخلي سأله بيفتكر بيحصل إيه، ورامي رفض يخمّن."
+    },
+    {
+     "en": "He said instead: give me the deposit slips for those weeks and I will tell you what happened.",
+     "ar": "قال بدالها: ادّيني إيصالات الإيداع للأسابيع دي وأنا أقولك حصل إيه."
+    },
+    {
+     "en": "The slips showed deposits that were one day late every month, and the late day was always a Friday.",
+     "ar": "الإيصالات وّرت إيداعات متأخرة يوم كل شهر، واليوم المتأخر دايماً جمعة."
+    },
+    {
+     "en": "On Fridays the branch closed at noon, and the evening count was done by one person.",
+     "ar": "يوم الجمعة الفرع بيقفل الضهر، وعدّ المساء بيعمله شخص واحد."
+    },
+    {
+     "en": "The forty pounds was the interest on a float that existed for one night a month.",
+     "ar": "الأربعين جنيه كانت فايدة على مبلغ اتسحب ليلة واحدة في الشهر."
+    },
+    {
+     "en": "Rami wrote it in one paragraph, without naming anybody, and attached the photographs.",
+     "ar": "رامي كتبها في فقرة واحدة، من غير ما يسمّي حد، وأرفق الصور."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · إجراء",
+   "sentences": [
+    {
+     "en": "The bank changed the rule in March: two people count on Fridays, and both sign.",
+     "ar": "البنك غيّر القاعدة في مارس: اتنين يعدّوا يوم الجمعة، والاتنين يوقّعوا."
+    },
+    {
+     "en": "The difference disappeared in the first week and never came back.",
+     "ar": "الفرق اختفى في الأسبوع الأول وما رجعش أبداً."
+    },
+    {
+     "en": "Nobody was dismissed, and Rami was moved to the audit department in the summer.",
+     "ar": "محدش اتطرد، ورامي اتنقل لإدارة المراجعة في الصيف."
+    },
+    {
+     "en": "A colleague asked him whether he had been afraid, and he said that he had been, for two years.",
+     "ar": "زميل سأله إذا كان خاف، وقال إنه خاف، سنتين."
+    },
+    {
+     "en": "He keeps the stub of one missing sheet in his wallet, folded twice.",
+     "ar": "بيحتفظ بذيل ورقة ناقصة واحدة في محفظته، مطوي مرتين."
+    },
+    {
+     "en": "He says the number was never the problem; the problem was that one person counted in the dark.",
+     "ar": "بيقول إن الرقم ما كانش المشكلة أبداً؛ المشكلة إن شخص واحد كان بيعد في الضلمة."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "branch": "فرع بنك",
+  "till": "درج النقدية",
+  "float": "مبلغ مؤقت",
+  "deposit slips": "إيصالات إيداع",
+  "carbon copies": "نسخ كربون",
+  "stubs": "أذيال الورق",
+  "internal auditor": "مراجع داخلي",
+  "head office": "الإدارة العامة",
+  "dismissed": "مفصول",
+  "retyped": "مكتوبة تاني",
+  "interest": "فايدة"
+ },
+ "key": [
+  {
+   "w": "branch",
+   "ar": "فرع"
+  },
+  {
+   "w": "till",
+   "ar": "درج النقدية"
+  },
+  {
+   "w": "deposit slips",
+   "ar": "إيصالات إيداع"
+  },
+  {
+   "w": "carbon copies",
+   "ar": "نسخ كربون"
+  },
+  {
+   "w": "stubs",
+   "ar": "أذيال الورق"
+  },
+  {
+   "w": "internal auditor",
+   "ar": "مراجع داخلي"
+  },
+  {
+   "w": "float",
+   "ar": "مبلغ مؤقت"
+  },
+  {
+   "w": "head office",
+   "ar": "الإدارة العامة"
+  },
+  {
+   "w": "dismissed",
+   "ar": "مفصول"
+  },
+  {
+   "w": "retyped",
+   "ar": "مكتوب تاني"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "A small difference that repeats is not an error",
+    "b": "جملة وصفية بفعل مضارع بسيط بعد اسم مفرد — تعريف الظاهرة."
+   },
+   {
+    "t": "he said that he had been, for two years",
+    "b": "اختصار الفعل المساعد (been) بعد that، والماضي التام بيوضح المدة السابقة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "A small difference that repeats is not an error."
+   },
+   {
+    "type": "choice",
+    "q": "What was the forty pounds?",
+    "options": [
+     "Interest on a float that existed for one night a month",
+     "A counting mistake",
+     "A bank fee"
+    ],
+    "answer": "Interest on a float that existed for one night a month"
+   },
+   {
+    "type": "choice",
+    "q": "Which sheets were missing?",
+    "options": [
+     "The last week of each month",
+     "The first day of the year",
+     "Random pages"
+    ],
+    "answer": "The last week of each month"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what did the bank change?",
+    "answer": "It required two people to count on Fridays and both to sign, which removed the single person in the dark."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 11
+},
+{
+ "id": "c2-the-second-witness",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "station",
+ "title": "The Second Witness",
+ "titleAr": "الشاهد التاني",
+ "chapters": [
+  {
+   "t": "الفصل الأول · شهادة",
+   "sentences": [
+    {
+     "en": "The first witness had seen a man run from the shop at 9:20, and he had said so three times.",
+     "ar": "الشاهد الأول شاف راجل بيجري من المحل 9:20، وقال كده تلات مرات."
+    },
+    {
+     "en": "The second witness had seen nothing, and had said so once, in a statement of two lines.",
+     "ar": "الشاهد التاني ما شافش حاجة، وقال كده مرة، في إفادة من سطرين."
+    },
+    {
+     "en": "The police file contained the first statement and a note that the second witness was unreliable.",
+     "ar": "ملف الشرطة كان فيه الإفادة الأولى وملاحظة إن الشاهد التاني مش موثوق."
+    },
+    {
+     "en": "The note gave no reason, and the second witness had never been asked a follow-up question.",
+     "ar": "الملاحظة ما كانش فيها سبب، والشاهد التاني ما اتسألش ولا سؤال تاني."
+    },
+    {
+     "en": "Samir, the defence lawyer, read the file twice before he noticed that the two witnesses lived in the same building.",
+     "ar": "سمير، محامي الدفاع، قرا الملف مرتين قبل ما يلاحظ إن الشاهدين ساكنين في نفس العمارة."
+    },
+    {
+     "en": "He asked the court for permission to call the second witness, and the request was granted in ten days.",
+     "ar": "طلب من المحكمة إذن يستدعي الشاهد التاني، والطلب اتوافق عليه في عشرة أيام."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · سطرين",
+   "sentences": [
+    {
+     "en": "The second witness stood in the box and repeated his two lines, and then the lawyer asked him a third question.",
+     "ar": "الشاهد التاني وقف في القفص وكرر سطريه، وبعدين المحامي سأله سؤال تالت."
+    },
+    {
+     "en": "At 9:20, the witness said, he had been on the stairs, and the stairs faced the shop.",
+     "ar": "الساعة 9:20، الشاهد قال، كان على السلم، والسلم بيواجه المحل."
+    },
+    {
+     "en": "He had seen a man walk out, put a bag in a car, and drive away without hurrying.",
+     "ar": "شاف راجل خرج، حط شنطة في عربية، ومشي من غير استعجال."
+    },
+    {
+     "en": "He had not said this before because nobody had asked, and because he had assumed the first witness was right.",
+     "ar": "ما قالش ده قبل كده لأن محدش سأله، ولأنه افترض إن الشاهد الأول صح."
+    },
+    {
+     "en": "The prosecution asked why a man who saw nothing had given a statement at all.",
+     "ar": "النيابة سألت ليه راجل ما شافش حاجة عمل إفادة أصلاً."
+    },
+    {
+     "en": "He said that he had been asked to sign a paper, and that he had signed what the paper said.",
+     "ar": "قال إنه اتطلب منه يوقّع ورقة، وإنه وقّع اللي الورقة قالته."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · عمارة",
+   "sentences": [
+    {
+     "en": "The car in his account was found in the building's garage, and it belonged to the first witness's brother.",
+     "ar": "العربية اللي في كلامه اتلقت في جراج العمارة، وكانت لأخو الشاهد الأول."
+    },
+    {
+     "en": "The first witness was recalled and asked whether he knew the car, and he said that he did not.",
+     "ar": "الشاهد الأول اتعاد استدعاؤه واتسأل إذا كان يعرف العربية، وقال إنه ما يعرفهاش."
+    },
+    {
+     "en": "The registration document was produced, and it carried the witness's own address.",
+     "ar": "رخصة العربية اتقدمت، وكان فيها عنوان الشاهد نفسه."
+    },
+    {
+     "en": "The judge asked for the file's note about the second witness to be read aloud.",
+     "ar": "القاضي طلب إن ملاحظة الملف عن الشاهد التاني تتقرا بصوت عالي."
+    },
+    {
+     "en": "The note said unreliable, and the officer who wrote it could not remember why.",
+     "ar": "الملاحظة قالت مش موثوق، والضابط اللي كتبها ما افتكرش ليه."
+    },
+    {
+     "en": "The case was adjourned, and the file went to the prosecution's review office.",
+     "ar": "القضية اتأجلت، والملف راح مكتب المراجعة في النيابة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · بعد",
+   "sentences": [
+    {
+     "en": "The charge was withdrawn in June, and the first witness was charged with wasting police time.",
+     "ar": "التهمة اتسحبت في يونيو، والشاهد الأول اتهم بإهدار وقت الشرطة."
+    },
+    {
+     "en": "The second witness asked Samir whether he had done the right thing, and Samir said that he had done the only thing.",
+     "ar": "الشاهد التاني سأل سمير إذا كان عمل الصح، وسمير قال إنه عمل الحاجة الوحيدة."
+    },
+    {
+     "en": "The form the witness had signed was changed the following year: a witness now writes his own statement.",
+     "ar": "الورقة اللي الشاهد وقّعها اتغيرت السنة اللي بعدها: الشاهد بقى يكتب إفادته بنفسه."
+    },
+    {
+     "en": "Samir keeps a copy of the two-line statement in his desk, beside the note that called it unreliable.",
+     "ar": "سمير بيحتفظ بنسخة من الإفادة ذات السطرين في مكتبه، جنب الملاحظة اللي قالت إنها مش موثوقة."
+    },
+    {
+     "en": "He shows both to trainees and asks them what a file looks like when nobody asks the second question.",
+     "ar": "بيوريهم الاتنين للمتدربين ويسألهم الملف بيبقى شكله إيه لما محدش يسأل السؤال التاني."
+    },
+    {
+     "en": "The answer is always the same, and it is never comfortable.",
+     "ar": "الجواب دايماً واحد، وما بيكونش مريح أبداً."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "witness": "شاهد",
+  "statement": "إفادة",
+  "prosecution": "النيابة",
+  "defence": "الدفاع",
+  "adjourned": "أُجّلت",
+  "withdrawn": "سُحبت",
+  "registration document": "رخصة/وثيقة تسجيل",
+  "unreliable": "غير موثوق",
+  "follow-up question": "سؤال متابعة",
+  "trainees": "متدربين"
+ },
+ "key": [
+  {
+   "w": "witness",
+   "ar": "شاهد"
+  },
+  {
+   "w": "statement",
+   "ar": "إفادة"
+  },
+  {
+   "w": "prosecution",
+   "ar": "النيابة"
+  },
+  {
+   "w": "adjourned",
+   "ar": "أُجّلت"
+  },
+  {
+   "w": "withdrawn",
+   "ar": "سُحبت"
+  },
+  {
+   "w": "unreliable",
+   "ar": "غير موثوق"
+  },
+  {
+   "w": "defence",
+   "ar": "الدفاع"
+  },
+  {
+   "w": "trainees",
+   "ar": "متدربين"
+  },
+  {
+   "w": "registration document",
+   "ar": "رخصة"
+  },
+  {
+   "w": "follow-up question",
+   "ar": "سؤال متابعة"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "why a man who saw nothing had given a statement at all",
+    "b": "سؤال غير مباشر + جملة وصفية + at all للتأكيد."
+   },
+   {
+    "t": "he had assumed the first witness was right",
+    "b": "الماضي التام + جملة مفعول بدون that: افتراض سابق للحظة الشهادة."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "Nobody had asked the second question, and nobody had asked the second witness."
+   },
+   {
+    "type": "choice",
+    "q": "Why had the second witness said nothing before?",
+    "options": [
+     "Nobody had asked him, and he assumed the first witness was right",
+     "He was afraid",
+     "He was not in the building"
+    ],
+    "answer": "Nobody had asked him, and he assumed the first witness was right"
+   },
+   {
+    "type": "choice",
+    "q": "What did the second witness actually see?",
+    "options": [
+     "A man walking out and driving away without hurrying",
+     "A man running",
+     "Nothing at all"
+    ],
+    "answer": "A man walking out and driving away without hurrying"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, what changed after the case?",
+    "answer": "Witnesses now write their own statements, so a statement can no longer be two lines written for them."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 12
+},
+{
+ "id": "c2-the-old-machine",
+ "level": "C2",
+ "levelAr": "إتقان",
+ "minutes": 8,
+ "art": "shopfront",
+ "title": "The Old Machine",
+ "titleAr": "الماكينة القديمة",
+ "chapters": [
+  {
+   "t": "الفصل الأول · مخرطة",
+   "sentences": [
+    {
+     "en": "The lathe in the workshop had been built in 1963 and had never been replaced, only repaired.",
+     "ar": "المخرطة في الورشة اتبنت في 1963 وما اتبدلتش أبداً، بس اتصلحت."
+    },
+    {
+     "en": "Its maker had closed in 1989, and the drawings had gone with the maker.",
+     "ar": "مصنعها اتقفل في 1989، والرسومات راحت مع المصنع."
+    },
+    {
+     "en": "Zaki had learned the machine from his father, who had learned it from the man who installed it.",
+     "ar": "زكي اتعلم الماكينة من أبوه، اللي اتعلمها من الراجل اللي ركّبها."
+    },
+    {
+     "en": "In April a bearing failed, and the bearing was not a standard size.",
+     "ar": "في أبريل بلية باظت، والبلية مش مقاس قياسي."
+    },
+    {
+     "en": "Three suppliers said the same thing in three different ways: make a new one, or buy a new machine.",
+     "ar": "تلات موردين قالوا نفس الحاجة بتلات طرق: اعمل واحدة جديدة، أو اشتري ماكينة جديدة."
+    },
+    {
+     "en": "A new machine cost more than the workshop earned in two years.",
+     "ar": "الماكينة الجديدة كانت بتكلف أكتر من اللي الورشة بتكسبه في سنتين."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثاني · قياس",
+   "sentences": [
+    {
+     "en": "Zaki took the bearing apart on the bench and measured it eleven times.",
+     "ar": "زكي فك البلية على الطربيزة وقاسها حداشر مرة."
+    },
+    {
+     "en": "The measurements did not match any catalogue, and they did not match each other on the first day.",
+     "ar": "القياسات ما طابقتش أي كتالوج، وما طابقتش بعضها في اليوم الأول."
+    },
+    {
+     "en": "The bearing had worn unevenly, so the worn surface was not the surface it had been made to.",
+     "ar": "البلية كانت متآكلة بشكل غير منتظم، فالسطح المتآكل مش السطح اللي اتعملت عليه."
+    },
+    {
+     "en": "He found the original dimension by measuring the unworn shoulder and the shaft's play together.",
+     "ar": "لقى المقاس الأصلي بقياس الكتف اللي ما اتآكلش مع خلوص العمود مع بعض."
+    },
+    {
+     "en": "Then he drew the part by hand, on paper, at four times its size.",
+     "ar": "بعدها رسم القطعة بإيده، على ورق، بأربع أضعاف حجمها."
+    },
+    {
+     "en": "The drawing took three evenings, and the workshop's apprentice copied it into a notebook.",
+     "ar": "الرسم خد تلات ليالي، والصبي بتاع الورشة نقله في نوتة."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الثالث · تصنيع",
+   "sentences": [
+    {
+     "en": "A machinist two streets away agreed to cut the part from a block of bronze, if Zaki supplied the drawing and the tolerance.",
+     "ar": "خرّاط على بعد شارعين وافق يقطع القطعة من بلوك برونز، بشرط زكي يجيب الرسم والسماحية."
+    },
+    {
+     "en": "The tolerance was the hard part: four hundredths of a millimetre, on a machine that was sixty years old.",
+     "ar": "السماحية كانت الجزء الصعب: أربع مية جزء من المليمتر، على ماكينة عندها ستين سنة."
+    },
+    {
+     "en": "They cut it three times, and the first two were scrap.",
+     "ar": "قطعوها تلات مرات، والاتنين الأولانيين خردة."
+    },
+    {
+     "en": "The third fitted, and Zaki turned the shaft by hand for ten minutes to hear whether it complained.",
+     "ar": "التالتة ظبطت، وزكي لف العمود بإيده عشر دقايق يسمع إذا كان بيشتكي."
+    },
+    {
+     "en": "It did not complain, and the lathe ran again on the following Monday.",
+     "ar": "ما اشتكاش، والمخرطة دارت تاني الاثنين اللي بعده."
+    },
+    {
+     "en": "The whole repair cost a fifth of a new machine, and it took five weeks.",
+     "ar": "التصليح كله كلف خُمس ماكينة جديدة، وخد خمس أسابيع."
+    }
+   ]
+  },
+  {
+   "t": "الفصل الرابع · نسخة",
+   "sentences": [
+    {
+     "en": "Zaki filed the drawing in a plastic sleeve and wrote the dimensions on the back, in pencil.",
+     "ar": "زكي حط الرسم في جراب بلاستيك وكتب المقاسات على ضهره، بالقلم الرصاص."
+    },
+    {
+     "en": "He made two copies: one for the workshop and one for the machinist, who had never kept a drawing before.",
+     "ar": "عمل نسختين: واحدة للورشة وواحدة للخرّاط، اللي ما كانش بيحتفظ برسومات قبل كده."
+    },
+    {
+     "en": "In 2024 a young engineer visited and asked whether the machine could be replaced with something faster.",
+     "ar": "في 2024 مهندس شاب زار وسأل إذا كانت الماكينة ممكن تتبدل بحاجة أسرع."
+    },
+    {
+     "en": "Zaki said that it could, and asked him who would repair the faster one in thirty years.",
+     "ar": "زكي قال إن ممكن، وسأله مين هيصلّح الأسرع بعد تلاتين سنة."
+    },
+    {
+     "en": "The engineer photographed the drawing and the worn bearing, and wrote a report about spare parts.",
+     "ar": "المهندس صوّر الرسم والبلية المتآكلة، وكتب تقرير عن قطع الغيار."
+    },
+    {
+     "en": "The drawing is still in the sleeve, and the machine still runs, and both are older than everyone who uses them.",
+     "ar": "الرسم لسه في الجراب، والماكينة لسه بتشتغل، والاتنين أقدم من كل اللي بيستخدموهم."
+    }
+   ]
+  }
+ ],
+ "gloss": {
+  "lathe": "مخرطة",
+  "bearing": "بلية",
+  "shaft": "عمود دوران",
+  "bronze": "برونز",
+  "tolerance": "سماحية",
+  "millimetre": "مليمتر",
+  "scrap": "خردة",
+  "apprentice": "صبي/متدرب",
+  "machinist": "خرّاط",
+  "spare parts": "قطع غيار",
+  "dimension": "مقاس",
+  "unworn": "غير متآكل"
+ },
+ "key": [
+  {
+   "w": "lathe",
+   "ar": "مخرطة"
+  },
+  {
+   "w": "bearing",
+   "ar": "بلية"
+  },
+  {
+   "w": "shaft",
+   "ar": "عمود دوران"
+  },
+  {
+   "w": "tolerance",
+   "ar": "سماحية"
+  },
+  {
+   "w": "machinist",
+   "ar": "خرّاط"
+  },
+  {
+   "w": "spare parts",
+   "ar": "قطع غيار"
+  },
+  {
+   "w": "scrap",
+   "ar": "خردة"
+  },
+  {
+   "w": "apprentice",
+   "ar": "متدرب"
+  },
+  {
+   "w": "dimension",
+   "ar": "مقاس"
+  },
+  {
+   "w": "bronze",
+   "ar": "برونز"
+  }
+ ],
+ "lesson": {
+  "grammar": [
+   {
+    "t": "the surface it had been made to",
+    "b": "حذف حرف الجر في آخر الجملة الوصفية (the surface to which it had been made)."
+   },
+   {
+    "t": "who would repair the faster one in thirty years",
+    "b": "سؤال غير مباشر بـwould للمستقبل في الماضي."
+   }
+  ],
+  "ex": [
+   {
+    "type": "order",
+    "q": "Put the words in order to make a sentence.",
+    "answer": "The whole repair cost a fifth of a new machine."
+   },
+   {
+    "type": "choice",
+    "q": "Why did the measurements not match at first?",
+    "options": [
+     "The bearing had worn unevenly",
+     "The catalogue was wrong",
+     "The ruler was broken"
+    ],
+    "answer": "The bearing had worn unevenly"
+   },
+   {
+    "type": "choice",
+    "q": "How many attempts did the machinist need?",
+    "options": [
+     "Three, and the first two were scrap",
+     "One",
+     "Five"
+    ],
+    "answer": "Three, and the first two were scrap"
+   },
+   {
+    "type": "open",
+    "q": "In one sentence, why did Zaki ask who would repair a faster machine?",
+    "answer": "Because speed is bought today and repair is what decides whether the workshop still exists in thirty years."
+   }
+  ]
+ },
+ "section": "series",
+ "sectionAr": "قصص أصلية",
+ "order": 13
 }
 ];
 
