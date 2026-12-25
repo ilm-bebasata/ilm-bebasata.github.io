@@ -32,7 +32,7 @@
          "She had passed with a high mark, and the certificate came a month later.",
          "كانت قد نجحت بدرجة عالية، ووصلت الشهادة بعد شهر."]
       ],
-      g: { "memorised": "حفظ" }
+      g: { "memorised": "حفظ", "disappointment": "خيبة أمل", "revision": "مراجعة", "candidates": "متقدمون", "certificate": "شهادة" }
     },
 
     /* ---------- The Night Shift (B1) ---------- */
@@ -54,7 +54,7 @@
          "The manager gave him a new job, teaching the other workers how to check the machines, and paid him for two hours of overtime every week.",
          "أعطاه المدير عملاً جديداً: أن يعلّم العمال الآخرين كيف يفحصون الآلات، ودفع له أجر ساعتين إضافيتين كل أسبوع."]
       ],
-      g: {}
+      g: { "machinery": "آلات", "breakdown": "عطل", "inspection": "فحص", "maintenance": "صيانة", "overtime": "عمل إضافي" }
     },
 
     /* ---------- The First Year (B1) ---------- */
@@ -76,7 +76,7 @@
          "He still does not earn a lot of money, but he keeps the overheads low, pays his own rent and saves something every month.",
          "ما زال لا يكسب كثيراً، لكنه يُبقي المصاريف الثابتة منخفضة، ويدفع إيجاره، ويوفّر شيئاً كل شهر."]
       ],
-      g: {}
+      g: { "ledger": "دفتر حسابات", "overheads": "مصاريف ثابتة", "supplier": "مورّد", "partnership": "شراكة", "invoice": "فاتورة" }
     },
 
     /* ---------- A Difficult Decision (B1) ---------- */
@@ -98,7 +98,7 @@
          "\"I want the money,\" he says. \"But I do not want to lose the stability of this street.\"",
          "«أريد المال»، يقول. «لكني لا أريد أن أفقد استقرار هذا الشارع.»"]
       ],
-      g: {}
+      g: { "relocate": "ينتقل", "neighbourhood": "حي", "promotion": "ترقية", "loyalty": "وفاء", "stability": "استقرار" }
     },
 
     /* ---------- The Ransom of Red Chief (B1) ---------- */
@@ -120,7 +120,7 @@
          "We needed the money for a land deal in Illinois, and we had only six hundred, so we were ready to make a bargain with anyone.",
          "كنا نحتاج المال لصفقة أرض في إلينوي، ولم يكن معنا إلا ستمئة، فكنا مستعدين لعقد صفقة مع أي أحد."]
       ],
-      g: {}
+      g: { "ransom": "فدية", "kidnap": "يختطف", "mischief": "شغب", "stubborn": "عنيد", "bargain": "صفقة" }
     },
 
     /* ---------- A Bag of Clothes (B1) ---------- */
@@ -142,7 +142,7 @@
          "Karim says I look like a bag of clothes again, and this time I do not insult him back.",
          "يقول كريم إنني أشبه كيس ملابس مرة أخرى، وهذه المرة لا أرد عليه بالإهانة."]
       ],
-      g: {}
+      g: { "rummage": "يقلّب", "identical": "مطابق", "suspicious": "مريب", "corridor": "ممر", "insult": "يُهين" }
     }
   };
 
