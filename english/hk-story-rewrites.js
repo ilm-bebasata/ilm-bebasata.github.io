@@ -249,7 +249,7 @@
          "He says now that the race was about the muscles he built, not the medal, which he keeps in a drawer.",
          "يقول الآن إن السباق كان عن العضلات التي بناها، لا عن الميدالية التي يحفظها في درج."],
       ],
-      g: { "muscles": "عضلات", "hydration": "شرب الماء الكافي", "pace": "إيقاع" }
+      g: { "muscles": "عضلات", "hydration": "شرب الماء الكافي", "pace": "إيقاع", "rubbed": "حكّ/فرك" }
     },
 
     /* ---------- The Reserve List (B1) ---------- */
