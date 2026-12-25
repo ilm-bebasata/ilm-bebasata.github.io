@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-ui-fixes.js · v1
+   حكايات · hk-ui-fixes.js · v2
    إصلاحات واجهة (25/12):
 
    1) نجوم شاشة «خلصت الدرس» (s-celebrate): كانت بتفضل رمادي لأن
@@ -15,7 +15,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKUIFixes && window.HKUIFixes.v >= 1) { return; }
+  if (window.HKUIFixes && window.HKUIFixes.v >= 2) { return; }
 
   /* الشاشات اللي فيها نص قصة أو سؤال — الأوفرلاي ممنوع يظهر فوقها */
   var CONTENT = { "s-read": 1, "s-quiz": 1, "s-ex": 1, "s-cards": 1, "s-result": 1, "s-celebrate": 1 };
@@ -115,6 +115,46 @@
   } catch (e) {}
   setInterval(dropChapterModal, 400);
 
+  /* ---------------- 3) عدّاد الدرس = عدد الأسئلة المعروضة فعلاً ----------------
+     كان hkSplitEx بينقل أسئلة «رتّب/املا» من التمارين على الكويز، فالكويز
+     يعرض 7 والعدّاد يقول 7 والمستخدم فاكر إن أسئلة القصة 5. دلوقتي:
+       · مرحلة التمارين = كل أسئلة ex
+       · مرحلة الكويز  = أسئلة القصة بس (les.quiz)
+       · كل سؤال بيتعرض مرة واحدة، ومقام النتيجة = مجموع المرحلتين
+     بنعمل ده بس لو القصة عندها أسئلة كويز فعلاً، وإلا نسيب السلوك الأصلي. */
+  function withSplit(fake, fn, self, args) {
+    var keep = window.hkSplitEx;
+    window.hkSplitEx = fake;
+    try { return fn.apply(self, args); } finally { window.hkSplitEx = keep; }
+  }
+  function storyOf(id) {
+    var S = window.STORIES || [];
+    for (var i = 0; i < S.length; i++) { if (S[i] && S[i].id === id) { return S[i]; } }
+    return null;
+  }
+  function lessonsOf(st) { return (st && st.lesson) ? st.lesson : null; }
+
+  var origWT = window.startWordTest;
+  if (typeof origWT === "function") {
+    window.startWordTest = function () {
+      var st = (window.LES && window.LES.story) || (window.R && window.R.story) || null;
+      var les = lessonsOf(st);
+      if (!les || !les.ex || !les.ex.length) { return origWT.apply(this, arguments); }
+      var all = les.ex.slice();
+      return withSplit(function () { return { first: all.slice(), carry: [] }; }, origWT, this, arguments);
+    };
+  }
+
+  var origSQ = window.startQuiz;
+  if (typeof origSQ === "function") {
+    window.startQuiz = function () {
+      var st = (window.LES && window.LES.story) || (window.R && window.R.story) || null;
+      var les = lessonsOf(st);
+      if (!les || !les.quiz || !les.quiz.length) { return origSQ.apply(this, arguments); }
+      return withSplit(function () { return { first: [], carry: [] }; }, origSQ, this, arguments);
+    };
+  }
+
   wrapCelebrate();
   setTimeout(wrapCelebrate, 300);
   setTimeout(wrapCelebrate, 1500);
@@ -127,5 +167,5 @@
     if (sc && sc.classList.contains("on")) { paintStars(); }
   }, 1200);
 
-  window.HKUIFixes = { v: 1, paintStars: paintStars, pending: function () { return pending; } };
+  window.HKUIFixes = { v: 2, paintStars: paintStars, pending: function () { return pending; } };
 })();
