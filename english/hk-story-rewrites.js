@@ -149,14 +149,14 @@
     "interview": {
       s: [
         ["Dina has an interview at nine o'clock for a job she really wants.",
-         "Dina has an interview at nine o'clock for a vacancy she really wants.",
-         "لدى دينا مقابلة في التاسعة على وظيفة شاغرة تريدها فعلاً."],
+         "Dina has an interview at nine o'clock, and if she passes it she will be on probation for three months.",
+         "لدى دينا مقابلة في التاسعة، وإذا نجحت فيها ستكون تحت فترة اختبار ثلاثة أشهر."],
         ["She stands in the lift with eleven other people, holding her papers too tightly.",
-         "She stands in the lift with eleven other candidates, holding her resume too tightly.",
-         "تقف في المصعد مع أحد عشر متقدماً آخر، وتضغط على سيرتها الذاتية بقوة."],
+         "She stands in the lift with eleven other candidates, holding her credentials too tightly.",
+         "تقف في المصعد مع أحد عشر متقدماً آخر، وتضغط على شهاداتها بقوة."],
         ["Her hands are cold, and she has said her answer to the first question twenty times.",
-         "Her hands are cold from nervousness, and she has said her answer to the first question twenty times.",
-         "يداها باردتان من التوتر، وقد قالت إجابتها على السؤال الأول عشرين مرة."],
+         "Her hands are cold, she has lost her composure, and she has said her answer to the first question twenty times.",
+         "يداها باردتان، وفقدت رباطة جأشها، وقد قالت إجابتها على السؤال الأول عشرين مرة."],
         ["The office is small and bright, and three people sit behind a long table.",
          "The office is small and bright, and three people sit behind a long table to ask about her qualifications.",
          "المكتب صغير ومضيء، وثلاثة أشخاص يجلسون خلف طاولة طويلة ليسألوا عن مؤهلاتها."],
@@ -164,7 +164,7 @@
          "On Sunday, Dina is punctual and arrives twenty minutes early.",
          "يوم الأحد تصل دينا في الموعد تماماً، قبل عشرين دقيقة."]
       ],
-      g: { "vacancy": "وظيفة شاغرة", "candidates": "متقدمون", "resume": "سيرة ذاتية", "nervousness": "توتر", "qualifications": "مؤهلات", "punctual": "دقيق في الموعد" }
+      g: { "probation": "فترة اختبار", "candidates": "متقدمون", "credentials": "شهادات ومستندات", "composure": "رباطة جأش", "qualifications": "مؤهلات", "punctual": "دقيق في الموعد" }
     },
 
     /* ---------- The Lost Wallet (B1) ---------- */
@@ -234,22 +234,22 @@
     "marathon": {
       s: [
         ["He began with short runs in the morning, and on the first day he stopped after eight minutes.",
-         "He began with short runs in the morning, and on the first day he stopped after eight minutes, with no stamina at all.",
-         "بدأ بجريات قصيرة في الصباح، وفي اليوم الأول توقف بعد ثماني دقائق، بلا أي قدرة على التحمل."],
+         "He began with short runs in the morning, and on the first day he stopped after eight minutes with aching muscles.",
+         "بدأ بجريات قصيرة في الصباح، وفي اليوم الأول توقف بعد ثماني دقائق بعضلات تؤلمه."],
         ["He learned to drink water, to sleep early, and to eat rice and chicken instead of bread and oil.",
          "He learned about hydration, about sleep, and about food: rice and chicken instead of bread and oil.",
          "تعلّم عن شرب الماء الكافي، وعن النوم، وعن الطعام: أرز ودجاج بدل الخبز والزيت."],
         ["At thirty kilometres, his legs felt heavy, and he wanted to stop and sit on the ground.",
-         "At thirty kilometres, his legs felt heavy, and a blister on his heel made every step hurt.",
-         "عند الثلاثين كيلومتراً صارت ساقاه ثقيلتين، وكانت فقاعة على كعبه تجعل كل خطوة مؤلمة."],
+         "At thirty kilometres, his legs felt heavy, and his shoes had rubbed his heels until every step hurt.",
+         "عند الثلاثين كيلومتراً صارت ساقاه ثقيلتين، وحكّ حذاؤه كعبيه حتى صار كل خطوة مؤلمة."],
         ["Kamal kept running, slowly, one street after another, without looking at the people.",
          "Kamal kept his slow pace, one street after another, without looking at the people.",
          "واصل كمال إيقاعه البطيء، شارعاً بعد شارع، دون أن ينظر إلى الناس."],
         ["He says now that the race was not about the medal, which he keeps in a drawer.",
-         "He says now that the race was about endurance, not the medal, which he keeps in a drawer.",
-         "يقول الآن إن السباق كان عن الجَلَد لا عن الميدالية، التي يحفظها في درج."]
+         "He says now that the race was about the muscles he built, not the medal, which he keeps in a drawer.",
+         "يقول الآن إن السباق كان عن العضلات التي بناها، لا عن الميدالية التي يحفظها في درج."],
       ],
-      g: { "stamina": "قدرة على التحمل", "hydration": "شرب الماء الكافي", "blister": "فقاعة", "pace": "إيقاع", "endurance": "جَلَد" }
+      g: { "muscles": "عضلات", "hydration": "شرب الماء الكافي", "pace": "إيقاع" }
     },
 
     /* ---------- The Reserve List (B1) ---------- */
@@ -283,9 +283,6 @@
         ["He walked to a shop with a bright window and broke the glass with a stone.",
          "He walked to a shop with a bright window and broke the glass with a stone, in open defiance.",
          "مشى إلى متجر بنافذة مضيئة وكسر الزجاج بحجر، في تحدٍّ صريح."],
-        ["The cop looked at the broken window and then looked at Soapy.",
-         "The cop looked at the broken window, then at Soapy, and showed unusual restraint.",
-         "نظر الشرطي إلى الزجاج المكسور، ثم إلى سوبي، وأظهر ضبطاً للنفس غير معتاد."],
         ["Two men threw him out of the door and back into the cold street.",
          "Two men threw him out of the door and back into the cold street, where he stood shivering.",
          "ألقى به رجلان من الباب إلى الشارع البارد، فوقف يرتجف."],
@@ -293,7 +290,7 @@
          "The anthem was beautiful, and it made him remember his young life.",
          "كان النشيد جميلاً، وجعله يتذكر شبابه."]
       ],
-      g: { "patrol": "دورية", "defiance": "تحدٍّ", "restraint": "ضبط للنفس", "shivering": "يرتجف", "anthem": "نشيد" }
+      g: { "patrol": "دورية", "defiance": "تحدٍّ", "shivering": "يرتجف", "anthem": "نشيد" }
     },
 
     /* ---------- After Twenty Years (B1) ---------- */
@@ -305,17 +302,14 @@
         ["Then he saw a man standing near the door of a dark shop.",
          "Then he saw a man standing near the door of a vacant shop.",
          "ثم رأى رجلاً واقفاً قرب باب متجر خالٍ."],
-        ["We agreed to meet here again at the same time after twenty years.",
-         "We agreed on a reunion here at the same time after twenty years.",
-         "اتفقنا على لقاء هنا في نفس الوقت بعد عشرين سنة."],
         ["They walked together, and the tall man said he had changed a lot.",
          "They walked together, and the tall man clasped his hand and said he had changed a lot.",
          "سارا معاً، وصافحه الرجل الطويل بيده وقال إنه تغيّر كثيراً."],
         ["When I lit my match, I saw the face of a man wanted in Chicago.",
-         "When I lit my match in the dim light, I saw the face of a man wanted in Chicago.",
-         "حين أشعلت عود الثقاب في الضوء الخافت، رأيت وجه رجل مطلوب في شيكاغو."]
+         "When I lit my match, I saw the face of a man wanted in Chicago in the light of one match.",
+         "حين أشعلت عود الثقاب، رأيت وجه رجل مطلوب في شيكاغو في ضوء عود ثقاب واحد."]
       ],
-      g: { "twilight": "غسق", "vacant": "خالٍ", "reunion": "لقاء", "clasp": "يصافح", "dim": "خافت" }
+      g: { "twilight": "غسق", "vacant": "خالٍ", "clasp": "يصافح" }
     },
 
     /* ---------- The Night Ferry (C1) ---------- */
