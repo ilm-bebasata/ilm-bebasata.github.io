@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v4
+   حكايات · hk-dialogue-fill.js · v5
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 4) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 5) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -64,19 +64,23 @@
   /* أسئلة الجولة من الحوار الحالي: سطر + اللي قبله */
   function buildItems(st) {
     var items = [];
+    var last = null;                       /* السطر اللي قبله — بيمتد بين الفصول */
     (st.chapters || []).forEach(function (c) {
       var ss = c.sentences || [];
       for (var i = 0; i < ss.length; i++) {
         var x = ss[i];
         var en = String(x.en || "").trim();
-        if (!en || words(en) < 4) { continue; }
-        var prev = i > 0 ? ss[i - 1] : null;
-        items.push({
-          en: en, ar: x.ar || "", sp: x.sp || "",
-          prevEn: prev ? String(prev.en || "").trim() : "",
-          prevAr: prev ? (prev.ar || "") : "",
-          prevSp: prev ? (prev.sp || "") : ""
-        });
+        if (!en) { continue; }
+        /* سؤال من غير سطر سياق = سؤال مش له معنى — مش بنسأله */
+        if (last && words(en) >= 4) {
+          items.push({
+            en: en, ar: x.ar || "", sp: x.sp || "",
+            prevEn: String(last.en || "").trim(),
+            prevAr: last.ar || "",
+            prevSp: last.sp || ""
+          });
+        }
+        last = x;
       }
     });
     return items;
@@ -278,5 +282,5 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 4, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 5, open: open, close: close, items: buildItems };
 })();
