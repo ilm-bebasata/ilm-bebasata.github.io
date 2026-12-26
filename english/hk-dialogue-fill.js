@@ -114,6 +114,8 @@
       + "#" + OV_ID + " .hkd-big{font-size:34px;font-weight:800;direction:ltr}"
       + "#" + OV_ID + " .hkd-sub{color:#9FB4BE;font-size:13px;margin-top:4px}"
       + ".hkd-open{display:block;width:100%;margin:10px 0 0;height:44px;border-radius:12px;border:1px dashed #7CB8FF;background:transparent;color:#7CB8FF;font-size:14px;font-weight:800;cursor:pointer}";
+        c.textContent += "#hkDlgOv .hkd-card,#hkDlgOv .hkd-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
+    c.textContent += "#hkDlgOv .hkd-card{overflow:hidden}";
     document.head.appendChild(c);
   }
 
