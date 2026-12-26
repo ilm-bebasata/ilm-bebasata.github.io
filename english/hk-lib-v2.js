@@ -59,9 +59,17 @@
     return m[s.id] || s.level;
   }
   function storiesOf(code) {
-    return (window.STORIES || []).filter(function (s) {
-      return s && levelOf(s) === code && !s.imported && !s.isBook && !s.book;
-    });
+    /* نفس تعريف tools/story-stats.mjs: القصة المكرّرة بنفس الـid بتتحسب مرة واحدة
+       (آخر نسخة)، وإلا العدد في المكتبة يطلع أكبر من stats.json. */
+    var all = window.STORIES || [], last = {}, i, out = [];
+    for (i = 0; i < all.length; i++) { if (all[i] && all[i].id) { last[all[i].id] = i; } }
+    for (i = 0; i < all.length; i++) {
+      var s = all[i];
+      if (!s) { continue; }
+      if (s.id && last[s.id] !== i) { continue; }
+      if (levelOf(s) === code && !s.imported && !s.isBook && !s.book) { out.push(s); }
+    }
+    return out;
   }
 
   function continueTarget(list) {
