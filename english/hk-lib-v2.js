@@ -166,8 +166,39 @@
     collapse: function () { expanded = false; render(); }
   };
 
+  /* البار السفلي: 5 عناصر على 390 — سطر واحد وخط أصغر. بنحطها inline
+     عشان قواعد التطبيق بتتضاف بعد ملف الـCSS بتاعنا. */
+  function fixNav() {
+    var nav = document.querySelector(".nav");
+    if (!nav) { return; }
+    var btns = nav.querySelectorAll("button"), i, b;
+    for (i = 0; i < btns.length; i++) {
+      b = btns[i];
+      try {
+        b.style.setProperty("font-size", "9.5px", "important");
+        b.style.setProperty("line-height", "1.15", "important");
+        b.style.setProperty("white-space", "nowrap", "important");
+        b.style.setProperty("min-width", "0", "important");
+        b.style.setProperty("padding", "4px 1px", "important");
+        b.style.setProperty("flex", "1 1 0", "important");
+        b.style.setProperty("letter-spacing", "-.1px", "important");
+      } catch (e) {}
+      var ic = b.querySelector("i, svg");
+      if (ic) {
+        try {
+          ic.style.setProperty("font-size", "18px", "important");
+          ic.style.setProperty("width", "18px", "important");
+          ic.style.setProperty("height", "18px", "important");
+        } catch (e) {}
+      }
+    }
+  }
+
   function boot() {
     hookRender();
+    try { fixNav(); } catch (e) {}
+    setTimeout(function () { try { fixNav(); } catch (e) {} }, 1200);
+    setTimeout(function () { try { fixNav(); } catch (e) {} }, 3000);
     try { render(); } catch (e) {}
   }
   if (document.readyState === "complete") { setTimeout(boot, 40); }
