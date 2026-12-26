@@ -1,18 +1,18 @@
 /* ============================================================
-   حكايات · hk-read-aloud.js · v2
-   فرق 3 مع دولينجو: «القراءة بصوت عالي».
-   بيطلع جملة من القصة، بينطقها، والطالب يقراها في المايك —
-   والمتصفح يرجع النص المسموع، وبنقارنه بكلمات الجملة (نسبة التطابق).
+   حكايات · hk-read-aloud.js · v3
+   «القراءة بصوت عالي» — تمرين قراءة، مش تقييم نطق.
+   بيطلع جملة من القصة، بينطقها بصوت التطبيق، والطالب يقراها بصوت عالي،
+   وبعدين يعلّم إنه قراها. مفيش مايك، مفيش تسجيل، مفيش نسبة تطابق —
+   الصوت مبيخرجش من الجهاز ومفيش أي خدمة خارجية.
 
-   لو المتصفح مش بيدعم التعرّف على الكلام (Safari/iOS أو مفيش صلاحية
-   مايك): بنقولها بصراحة ونحوّل المسار لـ«اسمع واقرا، وبعدين علّم إنك
-   قريتها» — من غير أي ادّعاء إن فيه تقييم صوتي.
+   قرار 26/12: مسار المايك اتشال بالكامل (كان بيستخدم SpeechRecognition
+   في كروم، اللي بيبعت الصوت لخدمة جوجل). التمرين بقى: اسمع → اقرا → علّم.
 
    مستقل: أوفرلاي بتاعه. بيحط زرار في مقدمة أي قصة.
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKRead && window.HKRead.v >= 2) { return; }
+  if (window.HKRead && window.HKRead.v >= 3) { return; }
 
   var ROUND = 3;
   var CSS_ID = "hkReadCSS";
@@ -45,11 +45,8 @@
     } catch (e) {}
     return null;
   }
-  function SR() {
-    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
-  }
 
-  /* جمل قصيرة نسبياً: أسهل في القراءة وأدق في التقييم */
+  /* جمل قصيرة نسبياً: أسهل في القراءة */
   function sentencesOf(st) {
     var out = [];
     (st.chapters || []).forEach(function (c) {
@@ -84,23 +81,20 @@
       + "#" + OV_ID + " .hkr-mic[disabled]{opacity:.5}"
       + "#" + OV_ID + " .hkr-fb{margin-top:12px;font-size:12.5px;line-height:1.65;min-height:20px;padding-inline:14px;text-wrap:balance}"
       + "#" + OV_ID + " .hkr-ok{color:#2FD3B0;font-weight:800}"
-      + "#" + OV_ID + " .hkr-mid{color:#FFC36B;font-weight:800}"
-      + "#" + OV_ID + " .hkr-no{color:#FF8A7A;font-weight:800}"
-      + "#" + OV_ID + " .hkr-miss{color:#9FB4BE;font-size:12px;direction:ltr;text-align:left;margin-top:4px}"
+      + "#" + OV_ID + " .hkr-miss{color:#9FB4BE;font-size:12px;direction:rtl;text-align:right;margin-top:4px}"
       + "#" + OV_ID + " .hkr-btn{display:block;width:100%;margin-top:10px;height:46px;border:0;border-radius:12px;background:#2FD3B0;color:#06231D;font-size:15px;font-weight:800;cursor:pointer}"
       + "#" + OV_ID + " .hkr-score{text-align:center;padding:6px 0 2px}"
       + "#" + OV_ID + " .hkr-big{font-size:34px;font-weight:800;direction:ltr}"
       + "#" + OV_ID + " .hkr-sub{color:#9FB4BE;font-size:13px;margin-top:4px}"
       + ".hkr-open{display:block;width:100%;margin:10px 0 0;height:44px;border-radius:12px;border:1px dashed #FFC36B;background:transparent;color:#FFC36B;font-size:14px;font-weight:800;cursor:pointer}";
-        c.textContent += "#hkReadOv .hkr-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
+    c.textContent += "#hkReadOv .hkr-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
     c.textContent += "#hkReadOv .hkr-card{overflow:visible;padding-bottom:20px}";
     document.head.appendChild(c);
   }
 
-  var S = { st: null, list: [], i: 0, ok: 0, done: false, rec: null, supported: true };
+  var S = { st: null, list: [], i: 0, ok: 0, done: false };
 
   function close() {
-    try { if (S.rec) { S.rec.abort(); } } catch (e) {}
     var ov = document.getElementById(OV_ID);
     if (ov && ov.parentNode) { ov.parentNode.removeChild(ov); }
   }
@@ -133,114 +127,42 @@
       + '<div class="hkr-bar"><i style="width:' + Math.round((S.i / S.list.length) * 100) + '%"></i></div>'
       + '<div class="hkr-sent">' + esc(it.en) + (it.ar ? '<div class="hkr-ar">' + esc(it.ar) + "</div>" : "") + "</div>"
       + '<div class="hkr-row"><button class="hkr-spk" type="button" aria-label="اسمع">🔊</button>'
-      + '<button class="hkr-mic" type="button">🎤 اقراها في المايك</button></div>'
-      + '<div class="hkr-fb"></div>'
+      + '<button class="hkr-mic" type="button">✅ قريتها بصوت عالي</button></div>'
+      + '<div class="hkr-fb"><span class="hkr-miss">اسمع الجملة، اقراها بصوت عالي، وبعدين علّم إنك قريتها. مفيش تسجيل ومفيش تقييم صوتي.</span></div>'
       + '<button class="hkr-btn" type="button" style="display:none">اللي بعده ›</button>';
 
     var fb = card.querySelector(".hkr-fb");
-    var mic = card.querySelector(".hkr-mic");
+    var mark = card.querySelector(".hkr-mic");
     var next = card.querySelector(".hkr-btn");
     card.querySelector(".hkr-spk").onclick = function () { say(it.en); };
     card.querySelector(".hkr-x").onclick = close;
 
-    if (!S.supported) {
-      mic.textContent = "✅ قريتها بصوت عالي";
-      fb.innerHTML = '<span class="hkr-miss">المتصفح ده مش بيدعم التعرّف على الكلام — اسمع الجملة، اقراها بصوت عالي، وبعدين علّم إنك قريتها.</span>';
-      mic.onclick = function () {
-        if (S.done) { return; }
-        S.done = true; S.ok++;
-        fb.innerHTML = '<span class="hkr-ok">تمام 👍</span>';
-        next.style.display = "block";
-        next.textContent = S.i + 1 >= S.list.length ? "شوف النتيجة ›" : "اللي بعده ›";
-        track("read_self_marked");
-      };
-      next.onclick = function () { S.i++; render(); };
-      setTimeout(function () { say(it.en); }, 260);
-      return;
-    }
-
-    mic.onclick = function () {
+    mark.onclick = function () {
       if (S.done) { return; }
-      var Rec = SR();
-      if (!Rec) { return; }
-      mic.disabled = true;
-      mic.textContent = "🎙️ بسمعك…";
-      fb.innerHTML = "";
-      var rec;
-      try {
-        rec = new Rec();
-      } catch (e) {
-        mic.disabled = false; mic.textContent = "🎤 اقراها في المايك";
-        fb.innerHTML = '<span class="hkr-miss">مش قادر أفتح المايك — اتأكد من صلاحية المايك في المتصفح.</span>';
-        return;
-      }
-      S.rec = rec;
-      rec.lang = "en-US";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      var finished = false;
-      var guard = null;
-      function finish(txt, err) {
-        if (finished) { return; }
-        finished = true;
-        if (guard) { clearTimeout(guard); guard = null; }
-        mic.disabled = false;
-        mic.textContent = "🎤 جرّب تاني";
-        if (err || !txt) {
-          var why = err === "timeout" ? "المايك ماردّش." : err === "not-allowed" ? "المايك مش مسموح." : "مسمعتش حاجة.";
-          fb.innerHTML = '<span class="hkr-no">' + why + '</span> <span class="hkr-miss">اتأكد إنه شغال ومسموح، وجرب تاني.</span>';
-          track("read_error", { err: String(err || "no-speech") });
-          return;
-        }
-        var target = normWords(it.en), got = normWords(txt), hit = 0, missed = [];
-        target.forEach(function (w) {
-          if (got.indexOf(w) >= 0) { hit++; } else { missed.push(w); }
-        });
-        var pct = Math.round((hit / target.length) * 100);
-        S.done = true;
-        var cls = pct >= 80 ? "hkr-ok" : pct >= 50 ? "hkr-mid" : "hkr-no";
-        var label = pct >= 80 ? "واضح 👏" : pct >= 50 ? "قريب — جرّب تاني" : "مش واضح";
-        if (pct >= 80) { S.ok++; }
-        fb.innerHTML = '<span class="' + cls + '">' + label + " · " + pct + "%</span>"
-          + (missed.length ? '<div class="hkr-miss">كلمات مسمعتهاش: ' + esc(missed.join(" · ")) + "</div>" : "")
-          + '<div class="hkr-miss">سمعت: ' + esc(txt) + "</div>";
-        next.style.display = "block";
-        next.textContent = S.i + 1 >= S.list.length ? "شوف النتيجة ›" : "اللي بعده ›";
-        track("read_try", { pct: pct });
-      }
-      rec.onresult = function (e) {
-        var txt = "";
-        try { txt = e.results[0][0].transcript || ""; } catch (x) {}
-        finish(txt, null);
-      };
-      rec.onerror = function (e) { finish(null, (e && e.error) || "error"); };
-      rec.onend = function () { if (!finished) { finish(null, "no-speech"); } };
-      try { rec.start(); } catch (e) { finish(null, "start-failed"); }
-      /* شبكة أمان: لو المتصفح سكت (مفيش مايك/صلاحية معلّقة) الزرار ميفضلش
-         عالق على «بسمعك…» للأبد — بنقفل المحاولة ونقول السبب. */
-      guard = setTimeout(function () {
-        try { if (rec) { rec.stop(); } } catch (e) {}
-        finish(null, "timeout");
-      }, 8000);
+      S.done = true; S.ok++;
+      mark.disabled = true;
+      fb.innerHTML = '<span class="hkr-ok">تمام 👍</span>';
+      next.style.display = "block";
+      next.textContent = S.i + 1 >= S.list.length ? "شوف النتيجة ›" : "اللي بعده ›";
+      track("read_self_marked");
     };
     next.onclick = function () { S.i++; render(); };
     setTimeout(function () { say(it.en); }, 260);
   }
 
   function renderEnd(card) {
-    var pct = Math.round((S.ok / S.list.length) * 100);
     card.innerHTML = ""
       + '<div class="hkr-top"><div class="hkr-ttl">🗣️ اقرأ بصوت عالي</div>'
       + '<button class="hkr-x" type="button" aria-label="قفل">✕</button></div>'
       + '<div class="hkr-score"><div class="hkr-big">' + S.ok + " / " + S.list.length + "</div>"
-      + '<div class="hkr-sub">' + (S.supported ? pct + "% جمل واضحة" : "جمل اتدربت عليها") + "</div></div>"
+      + '<div class="hkr-sub">جمل اتدربت عليها</div></div>'
       + '<button class="hkr-btn" type="button">جولة تانية</button>'
       + '<button class="hkr-x" type="button" style="width:100%;margin-top:10px;font-size:13px;color:#9FB4BE">اقفل</button>';
     var btns = card.querySelectorAll("button");
     btns[0].onclick = close;
     btns[1].onclick = function () { open(S.st && S.st.id); };
     btns[2].onclick = close;
-    track("read_done", { ok: S.ok, total: S.list.length, supported: S.supported });
+    track("read_done", { ok: S.ok, total: S.list.length });
   }
 
   function open(storyId) {
@@ -250,7 +172,7 @@
     var all = sentencesOf(st);
     if (!all.length) { return false; }
     var picked = shuffle(all.slice()).slice(0, Math.min(ROUND, all.length));
-    S = { st: st, list: picked, i: 0, ok: 0, done: false, rec: null, supported: !!SR() };
+    S = { st: st, list: picked, i: 0, ok: 0, done: false };
 
     close();
     var ov = document.createElement("div");
@@ -259,7 +181,7 @@
     document.body.appendChild(ov);
     ov.addEventListener("click", function (e) { if (e.target === ov) { close(); } });
     render();
-    track("read_start", { story: st.id, items: S.list.length, supported: S.supported });
+    track("read_start", { story: st.id, items: S.list.length });
     return true;
   }
 
@@ -279,7 +201,7 @@
     var b = document.createElement("button");
     b.type = "button";
     b.className = "hkr-open";
-    b.textContent = "🗣️ اقرأ بصوت عالي — 3 جمل";
+    b.textContent = "🗣️ اقرا بصوت عالي — 3 جمل";
     b.onclick = function () { open(st.id); };
     host.appendChild(b);
   }
@@ -289,5 +211,6 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
-  window.HKRead = { v: 2, open: open, close: close, supported: function () { return !!SR(); } };
+  /* supported() بترجع false دايماً: مفيش تعرّف على الكلام في التطبيق خلاص */
+  window.HKRead = { v: 3, open: open, close: close, supported: function () { return false; } };
 })();

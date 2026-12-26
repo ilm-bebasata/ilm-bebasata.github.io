@@ -6,7 +6,7 @@
         «كمّل الجملة» من جمل الفصل نفسه).
      2) مفردات: 4 كلمات أساسية من القصة — عربي لحد B1، وتعريف إنجليزي
         من B2 وطالع. الكلمة الصح بتتحفظ في مكتبة المستخدم.
-     3) نطق: اسمع الجملة → قولها → تقييم بالميكروفون (SpeechRecognition)
+     3) قراءة بصوت عالي: اسمع الجملة → اقراها → علّم إنك قريتها (مفيش مايك)
         أو تأكيد شخصي لو المتصفح مش بيدعم.
    ================================================================ */
 (function () {
@@ -310,18 +310,16 @@
 
   function renderPron(box) {
     var pct = (ST.score / Math.max(1, ST.total)) * 100;
-    head('3 · نطق', '', pct).forEach(function (e) { box.appendChild(e); });
-    box.appendChild(el('div', 'hks-q', 'اسمع الجملة، وبعدين قولها بصوتك'));
+    head('3 · قراءة بصوت عالي', '', pct).forEach(function (e) { box.appendChild(e); });
+    box.appendChild(el('div', 'hks-q', 'اسمع الجملة، اقراها بصوت عالي، وبعدين علّم إنك قريتها'));
     box.appendChild(el('div', 'hks-sen', ST.pron));
-    var mic = el('div', 'hks-mic');
+    var row = el('div', 'hks-mic');
     var play = el('button', '', '\u25B6 اسمع');
     play.onclick = function () { speak(ST.pron, 0.85); };
-    var rec = el('button', '', '\u25CF سجّل صوتك');
-    rec.onclick = function () { listen(rec, box); };
-    mic.appendChild(play); mic.appendChild(rec);
-    box.appendChild(mic);
-    box.appendChild(el('div', 'hks-fb', 'لو الميكروفون مش شغال، اسمع الجملة وقولها 3 مرات وبعدها اضغط «قلتها صح».'));
-    var self = el('button', 'hks-next', 'قلتها صح ✓');
+    row.appendChild(play);
+    box.appendChild(row);
+    box.appendChild(el('div', 'hks-fb', 'مفيش تسجيل ومفيش تقييم صوتي — التطبيق مش بيستخدم المايك خالص.'));
+    var self = el('button', 'hks-next', 'قريتها بصوت عالي ✓');
     self.onclick = function () {
       ST.total++; ST.score++;
       finish();
@@ -342,50 +340,6 @@
       u.lang = 'en-US'; u.rate = rate || 0.9;
       speechSynthesis.speak(u);
     } catch (e) {}
-  }
-
-  function listen(btn, box) {
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { speak(ST.pron, 0.85); return; }
-    var r = new SR();
-    r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 1;
-    btn.className = 'rec'; btn.textContent = '● بيتسجل…';
-    r.onresult = function (ev) {
-      var said = ev.results[0][0].transcript || '';
-      scorePron(box, said);
-    };
-    r.onerror = function () {
-      btn.className = ''; btn.textContent = '\u25CF سجّل صوتك';
-    };
-    r.onend = function () {
-      btn.className = ''; btn.textContent = '\u25CF سجّل تاني';
-    };
-    try { r.start(); } catch (e) { btn.className = ''; btn.textContent = '\u25CF سجّل صوتك'; }
-  }
-
-  function scorePron(box, said) {
-    var want = norm(ST.pron).split(' ');
-    var got = norm(said).split(' ');
-    var hit = 0, marks = [];
-    for (var i = 0; i < want.length; i++) {
-      var ok = got.indexOf(want[i]) > -1;
-      if (ok) hit++;
-      marks.push({ w: want[i], ok: ok });
-    }
-    var pct = want.length ? Math.round((hit / want.length) * 100) : 0;
-    var fb = el('div', 'hks-fb');
-    fb.innerHTML = '<b>سمعت:</b> ' + (said || '—') + '<br><b>دقة النطق:</b> ' + pct + '%';
-    box.appendChild(fb);
-    var wrap = el('div', 'hks-words');
-    marks.forEach(function (m) {
-      var s = el('span', 'hks-w' + (m.ok ? '' : ' miss'), m.w);
-      wrap.appendChild(s);
-    });
-    box.appendChild(wrap);
-    ST.total++; if (pct >= 60) ST.score++;
-    var nx = el('button', 'hks-next', 'خلص الجلسة ›');
-    nx.onclick = finish;
-    box.appendChild(nx);
   }
 
   function finish() {
