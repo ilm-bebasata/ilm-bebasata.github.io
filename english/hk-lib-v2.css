@@ -75,3 +75,8 @@ body.hl2-on #s-lib #libTitle, body.hl2-on #s-lib #libSub { display: none !import
   overflow: visible !important; letter-spacing: -.1px;
 }
 .nav button i, .nav button svg { font-size: 18px !important; width: 18px !important; height: 18px !important; }
+
+/* هيكل فاضي قبل ما القصص تخلص تحميل */
+.hl2-skel{height:74px;border-radius:14px;margin:10px 0;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:hl2sk 1.2s linear infinite}
+@keyframes hl2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.hl2-skel{animation:none}}

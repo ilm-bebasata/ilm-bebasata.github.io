@@ -20,6 +20,7 @@
 
   var expanded = false;
   var started = false;
+  var ready = false;   /* مفيش رسم قبل ما مستويات القصص تخلص */
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -49,9 +50,21 @@
   function levelInfo(code) {
     return { code: code, name: EN[code] || code };
   }
+  /* مستوى القصة من الميتاداتا الكاملة (HK_STORY_META) — مصدر واحد ثابت.
+     الاعتماد على s.level كان بيخلّي العدد يتغيّر لما نص مستوى ينزل. */
+  var META_LV = null;
+  function levelOf(s) {
+    if (!META_LV) {
+      var m = window.HK_STORY_META || [], i, map = {};
+      for (i = 0; i < m.length; i++) { if (m[i] && m[i].id) { map[m[i].id] = m[i].level; } }
+      if (m.length) { META_LV = map; }   /* بنكاش بس لما تكون موجودة فعلاً */
+      else { return s.level; }
+    }
+    return META_LV[s.id] || s.level;
+  }
   function storiesOf(code) {
     return (window.STORIES || []).filter(function (s) {
-      return s && s.level === code && !s.imported && !s.isBook && !s.book;
+      return s && levelOf(s) === code && !s.imported && !s.isBook && !s.book;
     });
   }
 
@@ -92,9 +105,19 @@
     return r;
   }
 
+  /* قبل ما القصص تخلص تحميل: هيكل فاضي — من غير أرقام ومن غير كروت */
+  function paintSkeleton(box) {
+    document.body.classList.add("hl2-on");
+    var sk = "", i;
+    for (i = 0; i < 4; i++) { sk += '<div class="hl2-skel"></div>'; }
+    box.innerHTML = '<div class="hl2">' +
+      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Loading…</div></div>' + sk + '</div>';
+  }
+
   function render() {
     var box = root();
     if (!box) { return; }
+    if (!ready) { paintSkeleton(box); return; }
     var lib = document.getElementById("libList");
     var code = window.libLevel || "A1";
     var all = storiesOf(code);
@@ -200,8 +223,15 @@
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 1200);
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 3000);
     try { render(); } catch (e) {}
+    /* شبكة أمان: لو اللودر مش موجود، المكتبة متفضلش فاضية */
+    setTimeout(function () { if (!ready) { wake(); } }, 4000);
   }
   if (document.readyState === "complete") { setTimeout(boot, 40); }
   else { window.addEventListener("load", function () { setTimeout(boot, 60); }); }
-  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(function () { try { render(); } catch (e) {} }, 40); }); } catch (e) {}
+  function wake() {
+    if (!ready) { ready = true; }
+    try { render(); } catch (e) {}
+  }
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(wake, 40); }); } catch (e) {}
+
 })();
