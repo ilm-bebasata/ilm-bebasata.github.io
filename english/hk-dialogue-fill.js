@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v5
+   حكايات · hk-dialogue-fill.js · v6
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 5) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 6) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -43,6 +43,7 @@
   }
   function isDialogue(st) { return !!(st && st.kind === "dialogue"); }
   function words(s) { return (String(s || "").match(/[A-Za-z']+/g) || []).length; }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim(); }
 
   /* كل سطور الحوارات — للسياق وللاختيارات الغلط */
   function linePool(level) {
@@ -53,7 +54,7 @@
       (st.chapters || []).forEach(function (c) {
         (c.sentences || []).forEach(function (x) {
           var en = String(x.en || "").trim();
-          if (en && words(en) >= 4) { to.push({ en: en, ar: x.ar || "", sp: x.sp || "" }); }
+          if (en && words(en) >= 4) { to.push({ en: en, ar: x.ar || "", sp: x.sp || "", story: st.id }); }
         });
       });
     });
@@ -73,8 +74,9 @@
         if (!en) { continue; }
         /* سؤال من غير سطر سياق = سؤال مش له معنى — مش بنسأله */
         if (last && words(en) >= 4) {
+          if (/\bmilk\b/i.test(en) && /\bsugar\b/i.test(en)) { last = x; continue; }   /* الدور المقلوب (لبن/سكر) مستبعد */
           items.push({
-            en: en, ar: x.ar || "", sp: x.sp || "",
+            en: en, ar: x.ar || "", sp: x.sp || "", story: st.id,
             prevEn: String(last.en || "").trim(),
             prevAr: last.ar || "",
             prevSp: last.sp || ""
@@ -126,6 +128,7 @@
   var S = { st: null, items: [], i: 0, ok: 0, answered: false, pool: [] };
 
   function close() {
+    S = { st: null, items: [], i: 0, ok: 0, answered: false, pool: [] };
     var ov = document.getElementById(OV_ID);
     if (ov && ov.parentNode) { ov.parentNode.removeChild(ov); }
   }
@@ -138,16 +141,34 @@
     var it = S.items[S.i];
     S.answered = false;
 
-    /* 3 اختيارات: الصح + 2 من حوارات تانية (مش نفس السطر) */
+    /* 3 اختيارات: الصح + 2 من حوارات تانية.
+       شروط الخيار الغلط: مش من نفس الحوار (سطر تاني من نفس الحوار ممكن يكون
+       إجابة صح كمان)، ومش قريب من الإجابة في الكلمات (عشان الاختيار يبان غلط
+       بجد)، ومش مكرر. */
     var opts = [it.en];
+    var seen = {};
+    seen[norm(it.en)] = 1;
+    var ansWords = norm(it.en).split(" ").filter(function (w) { return w.length > 2; });
+    var ctxWords = norm(it.prevEn || "").split(" ").filter(function (w) { return w.length > 2; });
+    function closeEnough(a, b) {
+      var hit = 0;
+      a.forEach(function (w) { if (b.indexOf(w) >= 0) { hit++; } });
+      return hit >= 2;                     /* كلمتين مشتركتين = خيار مضلّل */
+    }
     var guard = 0;
-    while (opts.length < 3 && guard++ < 200) {
+    while (opts.length < 3 && guard++ < 400) {
       var cand = S.pool[Math.floor(Math.random() * S.pool.length)];
-      if (!cand) { break; }
-      if (cand.en === it.en || opts.indexOf(cand.en) >= 0) { continue; }
+      if (!cand || !cand.en) { continue; }
+      if (cand.story === it.story) { continue; }          /* نفس الحوار */
+      var k = norm(cand.en);
+      if (seen[k]) { continue; }
       if (words(cand.en) > words(it.en) + 6) { continue; }
+      var cw = k.split(" ").filter(function (w) { return w.length > 2; });
+      if (closeEnough(cw, ansWords) || closeEnough(cw, ctxWords)) { continue; }
+      seen[k] = 1;
       opts.push(cand.en);
     }
+    if (opts.length < 3) { S.i++; return render(); }        /* مفيش خيارات نضيفة: نعدّي السؤال */
     opts = shuffle(opts.slice());
 
     var html = ""
@@ -160,7 +181,7 @@
         + '<div class="hkd-en">' + esc(it.prevEn) + "</div>"
         + (it.prevAr ? '<div class="hkd-ar">' + esc(it.prevAr) + "</div>" : "") + "</div>";
     }
-    html += '<div class="hkd-q">' + (it.sp ? "الرد بتاع " + esc(it.sp) + " إيه؟" : "كمّل الحوار:") + "</div>";
+    html += '<div class="hkd-q">' + (it.sp ? "إيه السطر اللي بعده من " + esc(it.sp) + " في الحوار ده؟" : "إيه السطر اللي بعده في الحوار ده؟") + "</div>";
     opts.forEach(function (o, k) {
       html += '<button class="hkd-opt" type="button" data-o="' + k + '">' + esc(o) + "</button>";
     });
@@ -268,13 +289,27 @@
     b.className = "ctl hkd-rd";
     b.textContent = "💬 أكمل الحوار";
     b.setAttribute("aria-label", "أكمل الحوار");
-    b.onclick = function () { open(st.id); };
+    /* بنقرا القصة وقت الضغط — مش وقت تركيب الزرار. الزرار بيفضل في الشريط
+       لما المستخدم يغيّر القصة، ولو قفلنا على القصة القديمة بيطلع حوار غلط. */
+    b.onclick = function () {
+      var now = readerStory();
+      if (!isDialogue(now)) { return; }
+      open(now.id);
+    };
     row.insertBefore(b, row.firstChild);
   }
 
+  /* لو المستخدم غيّر القصة والتمرين لسه مفتوح: نقفله. مفيش تمرين لحوار مش مفتوح. */
+  function isolate() {
+    var ov = document.getElementById(OV_ID);
+    if (!ov) { return; }
+    var now = readerStory();
+    if (!now || !S.st || now.id !== S.st.id) { close(); }
+  }
   function tick() {
     try { addIntroButton(); } catch (e) {}
     try { addReaderButton(); } catch (e) {}
+    try { isolate(); } catch (e) {}
   }
   try {
     var mo = new MutationObserver(function () { tick(); });
@@ -282,5 +317,5 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 5, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 6, open: open, close: close, items: buildItems };
 })();
