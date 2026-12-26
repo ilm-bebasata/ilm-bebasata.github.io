@@ -45,10 +45,9 @@
       return Math.max(0, Math.min(100, Math.round(pos / tot * 100)));
     } catch (e) { return 0; }
   }
+  var EN = { A1: "Beginner", A2: "Pre-Intermediate", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced", C2: "Mastery" };
   function levelInfo(code) {
-    var L = window.LEVELS || [], i;
-    for (i = 0; i < L.length; i++) { if (L[i].code === code) { return L[i]; } }
-    return { code: code, name: code };
+    return { code: code, name: EN[code] || code };
   }
   function storiesOf(code) {
     return (window.STORIES || []).filter(function (s) {
