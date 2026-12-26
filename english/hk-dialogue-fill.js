@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v1
+   حكايات · hk-dialogue-fill.js · v2
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 1) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 2) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -45,18 +45,20 @@
   function words(s) { return (String(s || "").match(/[A-Za-z']+/g) || []).length; }
 
   /* كل سطور الحوارات — للسياق وللاختيارات الغلط */
-  function linePool() {
-    var pool = [];
+  function linePool(level) {
+    var pool = [], sameLevel = [];
     allStories().forEach(function (st) {
       if (!isDialogue(st)) { return; }
+      var to = (st.level === level) ? sameLevel : pool;
       (st.chapters || []).forEach(function (c) {
         (c.sentences || []).forEach(function (x) {
           var en = String(x.en || "").trim();
-          if (en && words(en) >= 4) { pool.push({ en: en, ar: x.ar || "", sp: x.sp || "" }); }
+          if (en && words(en) >= 4) { to.push({ en: en, ar: x.ar || "", sp: x.sp || "" }); }
         });
       });
     });
-    return pool;
+    /* الاختيارات الغلط من نفس المستوى الأول (نفس الأسلوب) — وإلا من كل الحوارات */
+    return sameLevel.length >= 8 ? sameLevel : pool.concat(sameLevel);
   }
 
   /* أسئلة الجولة من الحوار الحالي: سطر + اللي قبله */
@@ -207,7 +209,7 @@
     var all = buildItems(st);
     if (all.length < 3) { return false; }
     var picked = shuffle(all.slice()).slice(0, Math.min(ROUND, all.length));
-    S = { st: st, items: picked, i: 0, ok: 0, answered: false, pool: linePool() };
+    S = { st: st, items: picked, i: 0, ok: 0, answered: false, pool: linePool(st.level) };
 
     close();
     var ov = document.createElement("div");
@@ -239,5 +241,5 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
-  window.HKDlgFill = { v: 1, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 2, open: open, close: close, items: buildItems };
 })();
