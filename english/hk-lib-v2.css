@@ -1,10 +1,12 @@
 /* حكايات · hk-lib-v2.css · v1 — رف كروت المكتبة */
 #s-lib #hkpLibBtn, #s-lib #hkimpBtn { display: none !important; }
 
-#s-lib .hl2 { direction: ltr; padding: 2px 0 8px; }
-#s-lib .hl2-chips { display: flex; gap: 6px; margin: 0 0 14px; }
+#s-lib .hl2 { direction: ltr; padding: 2px 14px 10px; box-sizing: border-box; max-width: 100%; }
+#s-lib .hl2, #s-lib .hl2 * { box-sizing: border-box; }
+#s-lib .hl2-chips { display: flex; gap: 6px; margin: 0 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; }
+#s-lib .hl2-chips::-webkit-scrollbar { display: none; }
 #s-lib .hl2-chip {
-  flex: 1; text-align: center; font: 900 13px/1 inherit; padding: 9px 0;
+  flex: 0 0 auto; min-width: 52px; text-align: center; font: 900 13px/1 inherit; padding: 9px 12px; scroll-snap-align: center;
   border-radius: 11px; background: #132229; color: #7f97a1; border: 1px solid #1d333c; cursor: pointer;
 }
 #s-lib .hl2-chip.on { background: #2ec4b6; color: #06232a; border-color: #2ec4b6; }
@@ -34,7 +36,7 @@
 #s-lib .hl2-prac { background: none; border: 0; color: #7f97a1; font: 800 12px/1 inherit; cursor: pointer; padding: 4px; }
 
 #s-lib .hl2-row {
-  display: flex; gap: 11px; align-items: center; width: 100%; text-align: left;
+  display: flex; gap: 11px; align-items: center; width: 100%; max-width: 100%; text-align: left;
   background: #101e24; border: 1px solid #1b3138; border-radius: 16px; padding: 9px;
   margin-bottom: 9px; cursor: pointer;
 }
@@ -60,6 +62,6 @@
 body.hl2-on #s-lib #libList .card.story { display: none !important; }
 body.hl2-on #s-lib #libList > .story { display: none !important; }
 body.hl2-on #s-lib #libTitle, body.hl2-on #s-lib #libSub { display: none !important; }
-#s-lib .hl2-head { margin: 0 2px 12px; }
+#s-lib .hl2-head { margin: 0 0 12px; }
 #s-lib .hl2-head h1 { font-size: 26px; font-weight: 900; color: #eef4f7; margin: 0 0 3px; letter-spacing: -.4px; }
 #s-lib .hl2-sub { font-size: 12.5px; color: #7f97a1; font-weight: 800; }
