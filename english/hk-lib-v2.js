@@ -236,10 +236,16 @@
     } catch (e) { return false; }
   }
   function wake(force) {
-    if (!painted && !force && !levelsDone()) { return; }   /* لسه فيه مستوى بينزل */
+    var done = levelsDone();
+    if (!done && !force) { return; }        /* لسه فيه مستوى بينزل */
     if (!ready) { ready = true; }
-    if (painted) { return; }                               /* رسمة واحدة: مفيش أرقام بتتنطط */
-    try { render(); painted = true; } catch (e) {}
+    if (painted) { return; }                /* خلصنا: مفيش رسم تلقائي تاني */
+    try {
+      render();
+      /* القفل بيتقفل بس لما كل المستويات تكون خلصت. لو رسمناه تحت ضغط الوقت
+         (شبكة بطيئة) وبعدين المستويات خلصت، بنصحّح الرسمة مرة واحدة. */
+      if (done) { painted = true; }
+    } catch (e) {}
   }
   try { document.addEventListener("hk-stories-loaded", function () { setTimeout(function () { wake(false); }, 40); }); } catch (e) {}
 
