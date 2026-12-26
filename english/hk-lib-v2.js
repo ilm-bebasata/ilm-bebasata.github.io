@@ -21,7 +21,7 @@
   var expanded = false;
   var started = false;
   var ready = false;   /* مفيش رسم قبل ما مستويات القصص تخلص */
-  var painted = false; /* أول رسم حقيقي — بعده مفيش رسم تلقائي */
+  var shown = "";      /* skel | lib | rec — اللي على الشاشة دلوقتي */
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -107,7 +107,17 @@
     var sk = "", i;
     for (i = 0; i < 4; i++) { sk += '<div class="hl2-skel"></div>'; }
     box.innerHTML = '<div class="hl2">' +
-      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Loading…</div></div>' + sk + '</div>';
+      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Loading\u2026</div></div>' + sk + '</div>';
+  }
+
+  /* لو القصص ما نزلتش: حالة واضحة + زرار محاولة تانية — مش أرقام مؤقتة */
+  function paintRecovery(box) {
+    document.body.classList.add("hl2-on");
+    box.innerHTML = '<div class="hl2">' +
+      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Not loaded</div></div>' +
+      '<div class="hl2-rec"><div class="hl2-rect">We couldn\u2019t load the stories.</div>' +
+      '<div class="hl2-recs">Check your connection and try again.</div>' +
+      '<button class="hl2-retry" onclick="HKLIB2.retry()">Try again</button></div></div>';
   }
 
   function render() {
@@ -181,6 +191,9 @@
     v: 1,
     hooks: HOOKS,
     render: render,
+    retry: function () { try { location.reload(); } catch (e) {} },
+    _state: function (which) { show(which || "skel"); },
+    _wake: function () { wake(); },
     expand: function () { expanded = true; render(); },
     collapse: function () { expanded = false; render(); }
   };
@@ -219,34 +232,51 @@
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 1200);
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 3000);
     try { render(); } catch (e) {}
-    /* شبكة أمان: المكتبة متفضلش فاضية لو اللودر اتأخر أو مش موجود */
-    setTimeout(function () { if (!painted) { wake(true); } }, 6000);
+    /* شبكة بطيئة: مفيش أرقام مؤقتة — بعد 12 ثانية من غير داتا كاملة بنوضّح ونقول حاول تاني */
+    setTimeout(function () { if (shown !== "lib") { wake(); if (shown !== "lib") { show("rec"); } } }, 12000);
   }
   /* الهيكل الفاضي من أول لحظة: القايمة القديمة تتخبى فوراً، مفيش أرقام قبل الداتا */
-  try { var b0 = root(); if (b0) { paintSkeleton(b0); } } catch (e) {}
+  try { var b0 = root(); if (b0) { paintSkeleton(b0); shown = "skel"; } } catch (e) {}
   if (document.readyState === "complete") { setTimeout(boot, 40); }
   else { window.addEventListener("load", function () { setTimeout(boot, 60); }); }
+  var LEVELS_ALL = ["A1", "A2", "B1", "B2", "C1", "C2"];
   function levelsDone() {
     try {
       var st = window.HKStoryLoader && HKStoryLoader.state();
       if (!st || !st.state) { return false; }
-      var L = ["A1", "A2", "B1", "B2", "C1", "C2"], i;
-      for (i = 0; i < L.length; i++) { if (st.state[L[i]] !== "done") { return false; } }
+      for (var i = 0; i < LEVELS_ALL.length; i++) { if (st.state[LEVELS_ALL[i]] !== "done") { return false; } }
       return true;
     } catch (e) { return false; }
   }
-  function wake(force) {
-    var done = levelsDone();
-    if (!done && !force) { return; }        /* لسه فيه مستوى بينزل */
-    if (!ready) { ready = true; }
-    if (painted) { return; }                /* خلصنا: مفيش رسم تلقائي تاني */
+  /* مستوى قال «خلص» ونصه مش موجود = فشل تحميل */
+  function levelsFailed() {
     try {
-      render();
-      /* القفل بيتقفل بس لما كل المستويات تكون خلصت. لو رسمناه تحت ضغط الوقت
-         (شبكة بطيئة) وبعدين المستويات خلصت، بنصحّح الرسمة مرة واحدة. */
-      if (done) { painted = true; }
-    } catch (e) {}
+      var st = window.HKStoryLoader && HKStoryLoader.state();
+      if (!st || !st.state) { return false; }
+      var T = window.HK_STORY_TEXT || {};
+      for (var i = 0; i < LEVELS_ALL.length; i++) {
+        var L = LEVELS_ALL[i];
+        if (st.state[L] === "done" && !(T[L] && T[L].length)) { return true; }
+      }
+      return false;
+    } catch (e) { return false; }
   }
-  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(function () { wake(false); }, 40); }); } catch (e) {}
+
+  function wake() {
+    if (shown === "lib") { return; }              /* خلص: مفيش رسم تلقائي تاني */
+    if (levelsFailed()) { show("rec"); return; }  /* فشل مستوى: حالة استرجاع */
+    if (levelsDone()) { show("lib"); return; }    /* كل حاجة تمام: ارسم */
+  }
+  function show(which) {
+    var box = root(); if (!box) { return; }
+    if (which === "rec") { paintRecovery(box); shown = "rec"; return; }
+    if (which === "lib") {
+      if (!ready) { ready = true; }
+      try { render(); shown = "lib"; } catch (e) {}
+      return;
+    }
+    paintSkeleton(box); shown = "skel";
+  }
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(wake, 40); }); } catch (e) {}
 
 })();

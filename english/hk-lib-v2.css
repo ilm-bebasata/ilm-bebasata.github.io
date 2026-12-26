@@ -80,3 +80,10 @@ body.hl2-on #s-lib #libTitle, body.hl2-on #s-lib #libSub { display: none !import
 .hl2-skel{height:74px;border-radius:14px;margin:10px 0;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:hl2sk 1.2s linear infinite}
 @keyframes hl2sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media (prefers-reduced-motion: reduce){.hl2-skel{animation:none}}
+
+/* حالة الاسترجاع: القصص ما نزلتش */
+.hl2-rec{margin:18px 0;padding:18px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);text-align:center}
+.hl2-rect{font-size:15px;font-weight:800;color:#fff;margin-bottom:6px}
+.hl2-recs{font-size:12.5px;color:#9aa3b2;line-height:1.5;margin-bottom:14px}
+.hl2-retry{appearance:none;border:0;border-radius:12px;padding:11px 20px;font-size:13.5px;font-weight:800;background:#3d7bff;color:#fff;cursor:pointer}
+.hl2-retry:active{transform:scale(.98)}
