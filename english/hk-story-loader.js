@@ -1,75 +1,79 @@
 /* ============================================================
-   حكايات · hk-story-loader.js · v1
-   السرعة: ميتاداتا القصص بس في أول تحميل (٤٣ كيلو)، ونص القصص
-   بيتحمّل مستوى مستوى لما يحتاجه المستخدم.
-
-   قبل كده: ١٧ ملف قصص = ٢.٤ ميجا خام (٦١٦ كيلو مضغوط) بتتحمّل كلها
-   قبل ما حد يفتح قصة واحدة.
-
-   الطريقة:
-   - index.html بيحمّل stories-meta.js (id/level/title/art/minutes) بس.
-   - المستوى اللي المستخدم واقف عليه بيتحمّل فوراً، والباقي في الخلفية
-     بالترتيب (أول ما المتصفح يفضى).
-   - openStory(id) بيتأكد إن مستوى القصة اتحمّل قبل ما يفتحها.
+   حكايات · hk-story-loader.js · v2
+   ميتاداتا القصص بس في أول تحميل، والنص بينزل مستوى مستوى.
+   آمن: مفيش قصة تختفي — الميتاداتا تتدفع في STORIES، والنص
+   بيستبدل في نفس الفهرس لما ينزل. وopenStory بتستنى النص لو لسه.
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKStoryLoader && window.HKStoryLoader.v >= 1) { return; }
-
+  if (window.HKStoryLoader && window.HKStoryLoader.v >= 2) { return; }
   var LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-  var state = {};          /* level -> "loading" | "done" */
-  var waiting = {};        /* level -> [callbacks] */
-  var PREFIX = "stories-text-";
-  var VER = "?v=1";
-
-  function metaList() { return window.HK_STORY_META || []; }
+  var state = {}, waiting = {}, VER = "?v=1", started = false;
+  function meta() { return window.HK_STORY_META || []; }
   function texts() { return window.HK_STORY_TEXT || (window.HK_STORY_TEXT = {}); }
+  function S() { return (typeof STORIES !== "undefined" && STORIES) ? STORIES : null; }
 
-  /* القصص = ميتاداتا + (نص لما يتحمّل) */
-  function rebuild() {
-    var tx = texts(), out = [];
-    metaList().forEach(function (m) {
-      var full = null;
-      var arr = tx[m.level] || [];
-      for (var i = 0; i < arr.length; i++) { if (arr[i] && arr[i].id === m.id) { full = arr[i]; break; } }
-      out.push(full || m);
-    });
-    window.STORIES = out;
-    return out;
+  function pushMeta() {
+    var arr = S(); if (!arr) { return false; }
+    var have = {}, i, m = meta();
+    for (i = 0; i < arr.length; i++) { if (arr[i] && arr[i].id) { have[arr[i].id] = 1; } }
+    for (i = 0; i < m.length; i++) {
+      var e = m[i];
+      if (!e || !e.id || have[e.id]) { continue; }
+      e.hasText = 0;
+      arr.push(e); have[e.id] = 1;
+    }
+    return true;
   }
 
-  function refreshUI() {
+  function applyLevels(list) {
+    var map = window.hkStoryLevels;
+    if (!map || !list) { return; }
+    for (var i = 0; i < list.length; i++) {
+      var lv = list[i] && map[list[i].id];
+      if (lv) { list[i].level = lv; }
+    }
+  }
+
+  function mergeLevel(L) {
+    var arr = S(); if (!arr) { return; }
+    var list = texts()[L] || [], idx = {}, k;
+    applyLevels(list);
+    for (k = 0; k < arr.length; k++) { if (arr[k] && arr[k].id) { idx[arr[k].id] = k; } }
+    for (k = 0; k < list.length; k++) {
+      var full = list[k]; if (!full || !full.id) { continue; }
+      full.hasText = 1;
+      if (idx[full.id] !== undefined) { arr[idx[full.id]] = full; }
+      else { arr.push(full); idx[full.id] = arr.length - 1; }
+    }
+  }
+
+  function refresh() {
     try { if (typeof window.renderPath === "function") { window.renderPath(); } } catch (e) {}
     try { if (typeof window.renderHome === "function") { window.renderHome(); } } catch (e) {}
     try { if (typeof window.renderLevels === "function") { window.renderLevels(); } } catch (e) {}
-    try { if (window.HK && typeof window.HK.refresh === "function") { window.HK.refresh(); } } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("hk-stories-loaded")); } catch (e) {}
   }
 
   function levelDone(L) {
-    state[L] = "done";
-    rebuild();
-    refreshUI();
-    var q = waiting[L] || [];
-    waiting[L] = [];
-    q.forEach(function (cb) { try { cb(); } catch (e) {} });
+    state[L] = "done"; mergeLevel(L); refresh();
+    var q = waiting[L] || []; waiting[L] = [];
+    for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
   }
 
   function loadLevel(L, cb) {
-    if (!L) { if (cb) { cb(); } return; }
+    if (!L || LEVELS.indexOf(L) < 0) { if (cb) { cb(); } return; }
     if (state[L] === "done") { if (cb) { cb(); } return; }
     if (cb) { (waiting[L] = waiting[L] || []).push(cb); }
     if (state[L] === "loading") { return; }
     state[L] = "loading";
     var s = document.createElement("script");
-    s.src = PREFIX + L + ".js" + VER;
+    s.src = "stories-text-" + L + ".js" + VER;
     s.async = true;
-    s.onload = function () { levelDone(L); };
-    s.onerror = function () { state[L] = "err"; levelDone(L); };
+    s.onload = s.onerror = function () { levelDone(L); };
     document.head.appendChild(s);
   }
 
-  /* المستوى الحالي */
   function currentLevel() {
     var L = "";
     try { L = (typeof window.currentLevel === "function") ? window.currentLevel() : ""; } catch (e) {}
@@ -78,47 +82,51 @@
     return LEVELS.indexOf(L) >= 0 ? L : "A1";
   }
 
-  function idle(fn) {
-    if (window.requestIdleCallback) { window.requestIdleCallback(fn, { timeout: 2500 }); }
-    else { setTimeout(fn, 1200); }
-  }
-
-  function boot() {
-    rebuild();
-    var cur = currentLevel();
-    loadLevel(cur);
-    /* الباقي في الخلفية — بالترتيب، واحد ورا التاني */
-    var rest = LEVELS.filter(function (L) { return L !== cur; });
-    var i = 0;
-    (function next() {
-      if (i >= rest.length) { return; }
-      idle(function () { loadLevel(rest[i++], function () { setTimeout(next, 400); }); });
-    })();
-  }
-
-  /* openStory لازم يتأكد إن نص القصة اتحمّل */
-  var origOpen = window.openStory;
-  if (typeof origOpen === "function") {
+  /* القصة اللي نصها لسه ما نزلش: نستنى المستوى قبل ما نفتح */
+  function hookOpen() {
+    if (window.__hkOpenHooked) { return; }
+    var orig = window.openStory;
+    if (typeof orig !== "function") { return; }
+    window.__hkOpenHooked = 1;
     window.openStory = function (id) {
-      var sid = (id && typeof id === "object") ? id.id : id;
-      var meta = null;
-      metaList().forEach(function (m) { if (m.id === sid) { meta = m; } });
-      if (meta && state[meta.level] !== "done") {
-        var self = this, args = arguments;
-        loadLevel(meta.level, function () {
-          try { origOpen.apply(self, args); } catch (e) {}
-        });
-        return null;
+      var arr = S(), st = null, i;
+      if (arr) { for (i = 0; i < arr.length; i++) { if (arr[i] && arr[i].id === id) { st = arr[i]; break; } } }
+      if (st && st.hasText === 0 && LEVELS.indexOf(st.level) >= 0) {
+        loadLevel(st.level, function () { orig(id); });
+        return;
       }
-      return origOpen.apply(this, arguments);
+      return orig(id);
     };
   }
 
+  function background() {
+    var cur = currentLevel();
+    loadLevel(cur, function () {
+      var rest = LEVELS.filter(function (x) { return x !== cur; });
+      var i = 0;
+      (function next() {
+        if (i >= rest.length) { return; }
+        var L = rest[i++];
+        loadLevel(L, function () { setTimeout(next, 60); });
+      })();
+    });
+  }
+
+  function start() { if (started) { return; } started = true; background(); }
+
+  function boot() {
+    pushMeta();
+    applyLevels(S());
+    hookOpen();
+    refresh();
+    loadLevel(currentLevel(), start);
+  }
+
   window.HKStoryLoader = {
-    v: 1, boot: boot, loadLevel: loadLevel, state: function () { return state; },
-    loaded: function (L) { return state[L] === "done"; }
+    v: 2, list: LEVELS, start: start, load: loadLevel, merge: mergeLevel, pushMeta: pushMeta,
+    state: function () { return { state: state, started: started }; }
   };
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 0); });
-  } else { setTimeout(boot, 0); }
+
+  if (document.readyState === "complete") { setTimeout(boot, 0); }
+  else { window.addEventListener("load", function () { setTimeout(boot, 150); }); }
 })();
