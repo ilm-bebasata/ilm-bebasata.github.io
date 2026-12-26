@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v7
+   حكايات · hk-dialogue-fill.js · v8
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 7) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 8) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -323,7 +323,6 @@
   function tick() {
     try { addIntroButton(); } catch (e) {}
     try { addReaderButton(); } catch (e) {}
-    try { isolate(); } catch (e) {}
   }
   try {
     var mo = new MutationObserver(function () { tick(); });
@@ -331,5 +330,5 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 7, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 8, open: open, close: close, items: buildItems };
 })();
