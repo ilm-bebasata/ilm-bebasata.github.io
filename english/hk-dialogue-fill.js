@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v12
+   حكايات · hk-dialogue-fill.js · v13
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 12) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 13) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -147,13 +147,18 @@
      لو ما لقيناش 2 كويسين: السؤال بيتشال، مش بنخفّف. */
   var USED = {};   /* level -> { line: dialogueId } — نفس الحوار يقدر يعيد، حوار تاني لأ */
 
-  function pickOptions(it, pool, used, owner) {
+  /* كلمات مربوطة بمكان/موقف معيّن: ممنوع تظهر في خيار غلط إلا لو موجودة في القصة نفسها */
+  var SETTING = ["stops", "ticket", "coffee", "seat", "price", "metro", "menu", "receipt", "taxi", "bus", "table"];
+
+  function pickOptions(it, pool, used, owner, level, storyWords) {
     var ansW = contentWords(it.en);
     var ansLen = words(it.en);
     var seen = {}, out = [it.en];
     seen[norm(it.en)] = 1;
     var others = (pool || []).filter(function (c) {
-      return c && c.en && c.story !== it.story;
+      if (!c || !c.en || c.story === it.story) { return false; }
+      if (level && c.lvl === level) { return false; }          /* ممنوع سطر من حوار تاني بنفس المستوى */
+      return true;
     });
     for (var i = 0; i < others.length && out.length < 3; i++) {
       var c = others[i];
@@ -165,6 +170,11 @@
       if (len === ansLen) { continue; }                 /* نفس الطول = نفس الإيقاع */
       if (len > ansLen + 6) { continue; }
       var cw = contentWords(c.en);
+      var bad = false;
+      SETTING.forEach(function (w) {
+        if (!bad && cw.indexOf(w) >= 0 && !(storyWords && storyWords[w])) { bad = true; }
+      });
+      if (bad) { continue; }
       if (shareWords(cw, ansW) > 1) { continue; }        /* ذيل مشترك */
       var clash = false;
       for (var j = 1; j < out.length; j++) {
@@ -188,7 +198,7 @@
       (st.chapters || []).forEach(function (c) {
         (c.sentences || []).forEach(function (x) {
           var en = String(x.en || "").trim();
-          if (en && words(en) >= 4) { out.push({ en: en, ar: x.ar || "", sp: x.sp || "", story: st.id }); }
+          if (en && words(en) >= 4) { out.push({ en: en, ar: x.ar || "", sp: x.sp || "", story: st.id, lvl: st.level }); }
         });
       });
     });
@@ -207,10 +217,16 @@
 
   function planRound(items, pool, level, st, allowReuse) {
     var used = allowReuse ? null : (USED[level] || (USED[level] = {}));
+    var storyWords = {};
+    (st && st.chapters ? st.chapters : []).forEach(function (c) {
+      (c.sentences || []).forEach(function (x) {
+        (String(x.en || "").toLowerCase().match(/[a-z']+/g) || []).forEach(function (w) { storyWords[w] = 1; });
+      });
+    });
     var owner = st ? st.id : "?";
     var plan = [];
     items.forEach(function (it) {
-      var o = pickOptions(it, pool, used, owner);
+      var o = pickOptions(it, pool, used, owner, level, storyWords);
       if (o) { plan.push({ it: it, opts: o }); }
     });
     return plan;
@@ -372,6 +388,6 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 12, open: open, close: close, items: buildItems, pool: linePool,
+  window.HKDlgFill = { v: 13, open: open, close: close, items: buildItems, pool: linePool,
     optionsFor: pickOptions, plan: planRound, resetUsed: function () { USED = {}; } };
 })();
