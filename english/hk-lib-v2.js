@@ -112,7 +112,8 @@
       return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + '" onclick="openLevel(\'' + L.code + '\')">' + L.code + '</button>';
     }).join("");
 
-    var html = '<div class="hl2">';
+    var html = '<div class="hl2">' +
+      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
 
     if (ct) {
       var s = ct.story, p = pctOf(s), hk = hookOf(s);
@@ -141,16 +142,8 @@
 
     box.innerHTML = html;
 
-    /* العنوان: إنجليزي، والرقم = عدد القصص اللي الرف بيعرضها فعلاً */
-    var head = code + " · " + (info.name || "") + " · " + all.length + " stories";
-    function setHead() {
-      var t = document.getElementById("libTitle"), sub = document.getElementById("libSub");
-      if (t) { t.textContent = "Library"; }
-      if (sub) { sub.textContent = head; }
-    }
-    setHead();
-    setTimeout(setHead, 500);
-    setTimeout(setHead, 1600);
+    /* عنوان الرف جوه الكونتينر بتاعنا — مش بنصارع على عنوان التطبيق */
+    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + all.length + " stories";
   }
 
   function hookRender() {
