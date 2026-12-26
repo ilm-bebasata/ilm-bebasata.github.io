@@ -1,0 +1,61 @@
+/* حكايات · hk-lib-v2.css · v1 — رف كروت المكتبة */
+#s-lib #hkpLibBtn, #s-lib #hkimpBtn { display: none !important; }
+
+#s-lib .hl2 { direction: ltr; padding: 2px 0 8px; }
+#s-lib .hl2-chips { display: flex; gap: 6px; margin: 0 0 14px; }
+#s-lib .hl2-chip {
+  flex: 1; text-align: center; font: 900 13px/1 inherit; padding: 9px 0;
+  border-radius: 11px; background: #132229; color: #7f97a1; border: 1px solid #1d333c; cursor: pointer;
+}
+#s-lib .hl2-chip.on { background: #2ec4b6; color: #06232a; border-color: #2ec4b6; }
+
+#s-lib .hl2-cont {
+  border-radius: 20px; overflow: hidden; margin-bottom: 16px;
+  background: linear-gradient(135deg, #14323c, #0f2027); border: 1px solid #20424d;
+}
+#s-lib .hl2-contcv { position: relative; height: 104px; overflow: hidden; }
+#s-lib .hl2-contcv svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+#s-lib .hl2-tag {
+  position: absolute; top: 10px; left: 10px; background: #2ec4b6; color: #06232a;
+  font: 900 11px/1 inherit; padding: 5px 10px; border-radius: 99px; letter-spacing: .3px;
+}
+#s-lib .hl2-contbd { padding: 11px 13px 13px; }
+#s-lib .hl2-contn { font-size: 18px; font-weight: 900; color: #eef4f7; margin-bottom: 3px; }
+#s-lib .hl2-conth { font-size: 12.5px; color: #a6bcc6; line-height: 1.45; margin-bottom: 10px; }
+#s-lib .hl2-pr { height: 6px; background: #16303a; border-radius: 99px; overflow: hidden; margin-bottom: 11px; }
+#s-lib .hl2-pr i { display: block; height: 100%; background: #2ec4b6; border-radius: 99px; }
+#s-lib .hl2-go {
+  display: block; width: 100%; text-align: center; background: #2ec4b6; color: #06232a;
+  font: 900 14.5px/1 inherit; border: 0; border-radius: 13px; padding: 13px 0; cursor: pointer;
+}
+
+#s-lib .hl2-sh { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 9px; }
+#s-lib .hl2-sh b { font-size: 15px; font-weight: 900; color: #eef4f7; }
+#s-lib .hl2-prac { background: none; border: 0; color: #7f97a1; font: 800 12px/1 inherit; cursor: pointer; padding: 4px; }
+
+#s-lib .hl2-row {
+  display: flex; gap: 11px; align-items: center; width: 100%; text-align: left;
+  background: #101e24; border: 1px solid #1b3138; border-radius: 16px; padding: 9px;
+  margin-bottom: 9px; cursor: pointer;
+}
+#s-lib .hl2-cv { flex: 0 0 66px; height: 66px; border-radius: 12px; overflow: hidden; background: #1d3a44; }
+#s-lib .hl2-cv svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+#s-lib .hl2-m { flex: 1; min-width: 0; }
+#s-lib .hl2-n { font-size: 15.5px; font-weight: 900; color: #eef4f7; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#s-lib .hl2-h { font-size: 12px; color: #a6bcc6; line-height: 1.4; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#s-lib .hl2-meta { font-size: 11px; color: #7f97a1; font-weight: 800; }
+#s-lib .hl2-meta em { color: #2ec4b6; font-style: normal; }
+#s-lib .hl2-pct { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #2ec4b6; }
+#s-lib .hl2-pct.hl2-zero { color: #33474f; }
+
+#s-lib .hl2-all {
+  display: block; width: 100%; text-align: center; font: 900 13.5px/1 inherit;
+  color: #2ec4b6; background: none; border: 1px solid #1f4a56; border-radius: 14px;
+  padding: 13px 0; margin-top: 2px; cursor: pointer;
+}
+#s-lib .hkx-bar { margin-top: 14px; }
+
+/* القايمة القديمة: كروت القصص بس هي اللي بتتشال — بلوكات المنصة (تحميل المستوى،
+   كلمات ناقصة، قراءة حرة) بتفضل ظاهرة تحت الرف الجديد. */
+body.hl2-on #s-lib #libList .card.story { display: none !important; }
+body.hl2-on #s-lib #libList > .story { display: none !important; }

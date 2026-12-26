@@ -1,0 +1,178 @@
+/* ============================================================
+   حكايات · hk-lib-v2.js · v1
+   شكل مكتبة القصص: رف كروت مألوف — كارت «كمّل من حيث وقفت» فوق،
+   مسار مستويات، وكارت لكل قصة (غلاف + اسم + سطر تشويق + عدد كلمات).
+   بيشتغل فوق renderLib القديمة: بيناديها الأول وبعدين يرسم فوقها.
+   منطق القصص والتقدم ما اتلمسش.
+   ============================================================ */
+(function () {
+  "use strict";
+  if (window.HKLIB2 && window.HKLIB2.v >= 1) { return; }
+
+  /* سطور التشويق — بتتضاف قصة قصة. اللي مش موجود فيها بيظهر من غير سطر. */
+  var HOOKS = {
+    interview: "Nine o'clock. One job. One question she didn't prepare for.",
+    wallet: "He found a wallet with 400 pounds inside. Nobody was watching.",
+    exam: "The results went online at midnight. She had failed.",
+    shopkeeper: "He promised to keep the book until Friday. Then someone else wanted it.",
+    offer: "A letter from Dubai. One signature changes everything."
+  };
+
+  var expanded = false;
+  var started = false;
+
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function hookOf(s) { return HOOKS[s.id] || ""; }
+  function wordsOf(s) {
+    var n = 0, ch = s.chapters || [], i, j, m;
+    for (i = 0; i < ch.length; i++) {
+      var sn = ch[i].sentences || [];
+      for (j = 0; j < sn.length; j++) {
+        m = (sn[j].en || "").match(/[A-Za-z']+/g);
+        if (m) { n += m.length; }
+      }
+    }
+    return n;
+  }
+  function pctOf(s) {
+    var S = window.S || {};
+    try {
+      if (S.read && S.read[s.id]) { return 100; }
+      var tot = (s.chapters || []).length || 1;
+      var pos = (S.pos && S.pos[s.id]) || 0;
+      return Math.max(0, Math.min(100, Math.round(pos / tot * 100)));
+    } catch (e) { return 0; }
+  }
+  function levelInfo(code) {
+    var L = window.LEVELS || [], i;
+    for (i = 0; i < L.length; i++) { if (L[i].code === code) { return L[i]; } }
+    return { code: code, name: code };
+  }
+  function storiesOf(code) {
+    return (window.STORIES || []).filter(function (s) {
+      return s && s.level === code && !s.imported && !s.isBook && !s.book;
+    });
+  }
+
+  function continueTarget(list) {
+    var i, s, p, best = null, bestP = -1;
+    for (i = 0; i < list.length; i++) {
+      s = list[i]; p = pctOf(s);
+      if (p > 0 && p < 100 && p > bestP) { bestP = p; best = s; }
+    }
+    if (best) { return { story: best, fresh: false }; }
+    for (i = 0; i < list.length; i++) {
+      if (pctOf(list[i]) < 100) { return { story: list[i], fresh: true }; }
+    }
+    return null;
+  }
+
+  function cardRow(s) {
+    var hook = hookOf(s), w = wordsOf(s), p = pctOf(s);
+    return '<button class="hl2-row" onclick="openStory(\'' + esc(s.id) + '\')">' +
+      '<div class="hl2-cv">' + (window.ART && ART[s.art] ? ART[s.art] : '') + '</div>' +
+      '<div class="hl2-m">' +
+        '<div class="hl2-n">' + esc(s.title) + '</div>' +
+        (hook ? '<div class="hl2-h">' + esc(hook) + '</div>' : '') +
+        '<div class="hl2-meta"><em>' + w + ' words</em> · ' + (s.minutes || 0) + ' min · ' + esc(s.level) + '</div>' +
+      '</div>' +
+      (p > 0 ? '<div class="hl2-pct">' + p + '%</div>' : '<div class="hl2-pct hl2-zero">0%</div>') +
+      '</button>';
+  }
+
+  function root() {
+    var r = document.getElementById("hl2Root");
+    if (r) { return r; }
+    var lib = document.getElementById("libList");
+    if (!lib || !lib.parentNode) { return null; }
+    r = document.createElement("div");
+    r.id = "hl2Root";
+    lib.parentNode.insertBefore(r, lib);
+    return r;
+  }
+
+  function render() {
+    var box = root();
+    if (!box) { return; }
+    var lib = document.getElementById("libList");
+    var code = window.libLevel || "A1";
+    var all = storiesOf(code);
+    if (!all.length) { return; }              /* مفيش داتا: نسيب الرسم القديم */
+    document.body.classList.add("hl2-on");
+    var info = levelInfo(code);
+
+
+    var ct = continueTarget(all);
+    var rows = expanded ? all : all.slice(0, 4);
+    var shown = rows.map(cardRow).join("");
+
+    var chips = (window.LEVELS || []).map(function (L) {
+      return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + '" onclick="openLevel(\'' + L.code + '\')">' + L.code + '</button>';
+    }).join("");
+
+    var html = '<div class="hl2">';
+
+    if (ct) {
+      var s = ct.story, p = pctOf(s), hk = hookOf(s);
+      html += '<div class="hl2-cont">' +
+        '<div class="hl2-contcv">' + (window.ART && ART[s.art] ? ART[s.art] : '') +
+          '<span class="hl2-tag">' + (ct.fresh ? 'START HERE' : 'CONTINUE') + '</span></div>' +
+        '<div class="hl2-contbd">' +
+          '<div class="hl2-contn">' + esc(s.title) + '</div>' +
+          (hk ? '<div class="hl2-conth">' + esc(hk) + '</div>' : '') +
+          '<div class="hl2-pr"><i style="width:' + (p || 3) + '%"></i></div>' +
+          '<button class="hl2-go" onclick="openStory(\'' + esc(s.id) + '\')">▶ ' +
+            (ct.fresh ? 'Start · ' : 'Continue · ') + (s.minutes || 0) + ' min</button>' +
+        '</div></div>';
+    }
+
+    html += '<div class="hl2-chips">' + chips + '</div>';
+    html += '<div class="hl2-sh"><b>Stories · ' + esc(code) + '</b>' +
+      '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ Practice</button></div>';
+    html += shown;
+    if (!expanded && all.length > rows.length) {
+      html += '<button class="hl2-all" onclick="HKLIB2.expand()">See all ' + all.length + ' stories →</button>';
+    } else if (expanded && all.length > 4) {
+      html += '<button class="hl2-all" onclick="HKLIB2.collapse()">Show less</button>';
+    }
+    html += '</div>';
+
+    box.innerHTML = html;
+
+    /* العنوان: إنجليزي، ومن غير رقم فوق قايمة مش كاملة */
+    var t = document.getElementById("libTitle"), sub = document.getElementById("libSub");
+    if (t) { t.textContent = "Library"; }
+    if (sub) { sub.textContent = code + " · " + (info.name || ""); }
+  }
+
+  function hookRender() {
+    if (started) { return; }
+    started = true;
+    var orig = window.renderLib;
+    if (typeof orig === "function") {
+      window.renderLib = function () {
+        var r = orig.apply(this, arguments);
+        try { render(); } catch (e) {}
+        return r;
+      };
+    }
+  }
+
+  window.HKLIB2 = {
+    v: 1,
+    hooks: HOOKS,
+    render: render,
+    expand: function () { expanded = true; render(); },
+    collapse: function () { expanded = false; render(); }
+  };
+
+  function boot() {
+    hookRender();
+    try { render(); } catch (e) {}
+  }
+  if (document.readyState === "complete") { setTimeout(boot, 40); }
+  else { window.addEventListener("load", function () { setTimeout(boot, 60); }); }
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(function () { try { render(); } catch (e) {} }, 40); }); } catch (e) {}
+})();
