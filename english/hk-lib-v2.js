@@ -112,6 +112,7 @@
       return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + '" onclick="openLevel(\'' + L.code + '\')">' + L.code + '</button>';
     }).join("");
 
+    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + all.length + " stories";
     var html = '<div class="hl2">' +
       '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
 
@@ -143,7 +144,6 @@
     box.innerHTML = html;
 
     /* عنوان الرف جوه الكونتينر بتاعنا — مش بنصارع على عنوان التطبيق */
-    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + all.length + " stories";
   }
 
   function hookRender() {
