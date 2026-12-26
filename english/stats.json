@@ -1,6 +1,6 @@
 {
- "stories": 207,
- "books": 3,
+ "stories": 209,
+ "books": 1,
  "dialogues": 26,
  "total": 236,
  "levels": {
@@ -11,16 +11,16 @@
    "total": 45
   },
   "A2": {
-   "stories": 51,
-   "books": 2,
+   "stories": 53,
+   "books": 0,
    "dialogues": 4,
    "total": 57
   },
   "B1": {
    "stories": 23,
    "books": 0,
-   "dialogues": 10,
-   "total": 33
+   "dialogues": 7,
+   "total": 30
   },
   "B2": {
    "stories": 20,
@@ -31,14 +31,14 @@
   "C1": {
    "stories": 36,
    "books": 0,
-   "dialogues": 2,
-   "total": 38
+   "dialogues": 3,
+   "total": 39
   },
   "C2": {
    "stories": 37,
    "books": 0,
-   "dialogues": 1,
-   "total": 38
+   "dialogues": 3,
+   "total": 40
   }
  }
 }

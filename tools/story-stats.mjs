@@ -17,7 +17,15 @@ const dom = await JSDOM.fromFile(path.join(root, 'english', 'index.html'), {
   virtualConsole: vc
 });
 
-await new Promise(r => setTimeout(r, 5000));
+// استنى لحد ما القصص تبطّل تزيد (الملفات بتتحمّل بالتدريج، والانتظار الثابت
+// كان بيسيب قصص/حوارات بره العدّ فيطلع الرقم مختلف عن اللي الطالب بيشوفه).
+let prev = -1, stable = 0;
+for (let i = 0; i < 60 && stable < 4; i++) {
+  await new Promise(r => setTimeout(r, 1000));
+  const n = (dom.window.STORIES || []).length;
+  if (n === prev && n > 0) { stable++; } else { stable = 0; }
+  prev = n;
+}
 
 const list = dom.window.STORIES || [];
 const last = {};
