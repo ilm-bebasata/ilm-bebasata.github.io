@@ -1,5 +1,5 @@
 /* ================================================================
-   حكايات · جلسة بعد الفصل — فهم + مفردات + نطق
+   حكايات · جلسة بعد الفصل — فهم + مفردات + قراءة بصوت عالي
    hk-chapter-session.js · ES5 · بدون مكتبات · بدون شبكة
    بعد آخر سطر في أي فصل بيظهر كارت «جلسة الفصل». الجلسة 3 مراحل:
      1) فهم: أسئلة على الفصل (من بنك reading.js لو موجود، وإلا أسئلة
@@ -155,7 +155,7 @@
     return out;
   }
 
-  /* ---------------- النطق ---------------- */
+  /* ---------------- قراءة بصوت عالي ---------------- */
   function pronSentence(st, ci) {
     var sents = (st.chapters[ci].sentences || []).filter(function (s) {
       var n = (s.en || '').split(/\s+/).length;
@@ -288,7 +288,7 @@
     var fb = el('div', 'hks-fb');
     fb.innerHTML = ok ? '<b>صح ✓</b> اتحفظت في كلماتك' : '<b>الصح:</b> ' + q.right + (q.ar ? ' — ' + q.ar : '');
     box.appendChild(fb);
-    var nx = el('button', 'hks-next', ST.i + 1 < ST.voc.length ? 'الكلمة اللي بعدها ›' : 'النطق ›');
+    var nx = el('button', 'hks-next', ST.i + 1 < ST.voc.length ? 'الكلمة اللي بعدها ›' : 'اقرا الجملة ›');
     nx.onclick = function () {
       ST.i++;
       if (ST.i >= ST.voc.length) { ST.stage = 3; }
@@ -391,7 +391,7 @@
     card.id = 'hksCard';
     card.setAttribute('data-sig', sig);
     card.appendChild(el('div', 'hks-t', 'جلسة الفصل'));
-    card.appendChild(el('div', 'hks-s', '3 خطوات: فهم الفصل · مفردات · نطق — دقيقتين بس'));
+    card.appendChild(el('div', 'hks-s', '3 خطوات: فهم الفصل · مفردات · اقرا الجملة مع المثال بصوتك — دقيقتين بس'));
     var row = el('div', 'hks-row');
     var go = el('button', '', 'ابدأ الجلسة ›');
     go.onclick = function (e) { if (e && e.preventDefault) e.preventDefault(); start(st.id, ci); };
