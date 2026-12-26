@@ -213,11 +213,19 @@
   }
 
   /* زرار الدخول في مقدمة الدرس */
+  /* التمرين مش بيظهر غير بعد ما القصة تتقرا — قرار 26/12:
+     مينفعش نسأل الطالب عن كلمات لسه ما شافهاش. */
+  function storyRead(st) {
+    try { if (window.S && S.read && st && S.read[st.id]) { return true; } } catch (e) {}
+    try { if (window.LES && LES.step && st && LES.step[st.id] >= 3) { return true; } } catch (e) {}
+    return false;
+  }
+
   function addIntroButton() {
     var host = document.getElementById("introBody");
     if (!host || host.querySelector(".hkl-open")) { return; }
     var st = currentStory();
-    if (!st) { return; }
+    if (!st || !storyRead(st)) { return; }
     var b = document.createElement("button");
     b.type = "button";
     b.className = "hkl-open";
