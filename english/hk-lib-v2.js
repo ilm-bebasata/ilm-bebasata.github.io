@@ -143,7 +143,10 @@
       return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + '" onclick="openLevel(\'' + L.code + '\')">' + L.code + '</button>';
     }).join("");
 
-    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + all.length + " stories";
+    /* العدد من نفس تعريف stats.json: الحوارات مش قصص — بنعدّها لوحدها */
+    var nStories = 0, nDial = 0, qi;
+    for (qi = 0; qi < all.length; qi++) { if (all[qi] && all[qi].kind === "dialogue") { nDial++; } else { nStories++; } }
+    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + nStories + " stories" + (nDial ? (" \u00b7 " + nDial + " dialogues") : "");
     var html = '<div class="hl2">' +
       '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
 
