@@ -50,17 +50,12 @@
   function levelInfo(code) {
     return { code: code, name: EN[code] || code };
   }
-  /* مستوى القصة من الميتاداتا الكاملة (HK_STORY_META) — مصدر واحد ثابت.
-     الاعتماد على s.level كان بيخلّي العدد يتغيّر لما نص مستوى ينزل. */
-  var META_LV = null;
+  /* مستوى القصة من خريطة المستويات (hkStoryLevels) — هي المصدر اللي التطبيق
+     نفسه بيطبّقه على القصص. الاعتماد على s.level لوحده كان بيخلّي العدد
+     يتغيّر لحظة ما نص مستوى ينزل، وHK_STORY_META فيها مستويات قديمة. */
   function levelOf(s) {
-    if (!META_LV) {
-      var m = window.HK_STORY_META || [], i, map = {};
-      for (i = 0; i < m.length; i++) { if (m[i] && m[i].id) { map[m[i].id] = m[i].level; } }
-      if (m.length) { META_LV = map; }   /* بنكاش بس لما تكون موجودة فعلاً */
-      else { return s.level; }
-    }
-    return META_LV[s.id] || s.level;
+    var m = window.hkStoryLevels || {};
+    return m[s.id] || s.level;
   }
   function storiesOf(code) {
     return (window.STORIES || []).filter(function (s) {
