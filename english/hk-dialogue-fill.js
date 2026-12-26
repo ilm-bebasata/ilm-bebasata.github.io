@@ -226,8 +226,8 @@
   /* التمرين مش بيظهر غير بعد ما القصة تتقرا — قرار 26/12:
      مينفعش نسأل الطالب عن كلمات لسه ما شافهاش. */
   function storyRead(st) {
-    try { if (window.S && S.read && st && S.read[st.id]) { return true; } } catch (e) {}
-    try { if (window.LES && LES.step && st && LES.step[st.id] >= 3) { return true; } } catch (e) {}
+    try { var ap = window.S; if (ap && ap.read && st && ap.read[st.id]) { return true; } } catch (e) {}
+    try { if (window.LES && window.LES.step && st && window.LES.step[st.id] >= 3) { return true; } } catch (e) {}
     return false;
   }
 
