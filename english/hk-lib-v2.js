@@ -141,10 +141,16 @@
 
     box.innerHTML = html;
 
-    /* العنوان: إنجليزي، ومن غير رقم فوق قايمة مش كاملة */
-    var t = document.getElementById("libTitle"), sub = document.getElementById("libSub");
-    if (t) { t.textContent = "Library"; }
-    if (sub) { sub.textContent = code + " · " + (info.name || ""); }
+    /* العنوان: إنجليزي، والرقم = عدد القصص اللي الرف بيعرضها فعلاً */
+    var head = code + " · " + (info.name || "") + " · " + all.length + " stories";
+    function setHead() {
+      var t = document.getElementById("libTitle"), sub = document.getElementById("libSub");
+      if (t) { t.textContent = "Library"; }
+      if (sub) { sub.textContent = head; }
+    }
+    setHead();
+    setTimeout(setHead, 500);
+    setTimeout(setHead, 1600);
   }
 
   function hookRender() {
