@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v6
+   حكايات · hk-dialogue-fill.js · v7
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 6) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 7) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -168,7 +168,20 @@
       seen[k] = 1;
       opts.push(cand.en);
     }
-    if (opts.length < 3) { S.i++; return render(); }        /* مفيش خيارات نضيفة: نعدّي السؤال */
+    if (opts.length < 3) {                                   /* وسّع الشرط بدل ما نعدّي السؤال */
+      guard = 0;
+      while (opts.length < 3 && guard++ < 400) {
+        var c2 = S.pool[Math.floor(Math.random() * S.pool.length)];
+        if (!c2 || !c2.en) { continue; }
+        if (c2.story === it.story) { continue; }
+        var k2 = norm(c2.en);
+        if (seen[k2]) { continue; }
+        if (words(c2.en) > words(it.en) + 6) { continue; }
+        seen[k2] = 1;
+        opts.push(c2.en);
+      }
+    }
+    if (opts.length < 3) { S.i++; return render(); }
     opts = shuffle(opts.slice());
 
     var html = ""
@@ -304,7 +317,8 @@
     var ov = document.getElementById(OV_ID);
     if (!ov) { return; }
     var now = readerStory();
-    if (!now || !S.st || now.id !== S.st.id) { close(); }
+    if (!now) { return; }                    /* القارئ مش مفتوح: مش بنقفل */
+    if (!S.st || now.id !== S.st.id) { close(); }
   }
   function tick() {
     try { addIntroButton(); } catch (e) {}
@@ -317,5 +331,5 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 6, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 7, open: open, close: close, items: buildItems };
 })();
