@@ -388,7 +388,7 @@
     var list = window.STORIES || [];
     var changed = 0;
     list.forEach(function (st) {
-      if (!st || st.imported) return;      /* المستورد بيتحسب وقت البناء */
+      if (!st || st.imported || st.hasText === 0) return;      /* نص لسه ما نزلش: ما نلمسوش */
       var picked = pick(st);
       if (!picked || !picked.length) {
         /* مفيش كلمة عدّت القواعد (مفيش كلمة فوق مستوى القصة ومش من الشائع) —
@@ -411,7 +411,7 @@
     /* حارس البناء: أي قصة أقل من ٥ كلمات بتتسجل — مفيش قصة فاضية */
     var shortList = [], short8 = [], thin5 = [];
     list.forEach(function (st) {
-      if (!st || st.imported) return;
+      if (!st || st.imported || st.hasText === 0) return;
       var n = (st.key || []).filter(function (k) { return k && k.w; }).length;
       st.vocabCount = n;
       st.vocabThin = (n < 5);
@@ -421,6 +421,16 @@
     try { window.__hkStoryVocab = { changed: changed, total: list.length, version: 3, short: shortList.length, shortList: shortList.slice(0, 40), short8: short8.length, short8List: short8.slice(0, 60), thin5: thin5.length, thin5List: thin5 }; } catch (e) {}
     if (shortList.length) { try { console.warn('HK_VOCAB_GUARD (للمتابعة، مش رفض): ' + shortList.length + ' stories with <5 words', shortList); } catch (e) {} }
   }
+  /* النص بينزل بعد الرسم: نعيد الحساب ونعيد الرسم عشان الشارة متطلعش غلط */
+  function rerun() {
+    try { run(); } catch (e) {}
+    try { if (typeof window.renderPath === "function") { window.renderPath(); } } catch (e) {}
+    try { if (typeof window.renderHome === "function") { window.renderHome(); } } catch (e) {}
+    try { if (typeof window.renderLevels === "function") { window.renderLevels(); } } catch (e) {}
+  }
+  try { window.HKVocabRun = run; } catch (e) {}
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(rerun, 30); }); } catch (e) {}
+
   try { window.__hkPick = pick; window.__hkLevelOf = levelOf; window.__hkLV = LV; window.__hkRank = rankOf; window.__hkImplied = impliedLevel; } catch (e) {}
   /* أداة قياس: بتقول لكل قصة ليه عدد كلماتها قليل — الكلمات اللي بتعدّي فلتر
      المستوى والتردد بس ناقصها معنى عربي (دول اللي بنقدر نزوّدهم بمعنى مؤكد). */
