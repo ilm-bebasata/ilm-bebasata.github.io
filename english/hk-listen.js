@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-listen.js · v1
+   حكايات · hk-listen.js · v2
    فرق 1 مع دولينجو: «الاستماع والتهجئة».
    التطبيق بينطق الكلمة (نفس محرّك الصوت في التطبيق) والطالب بيكتبها،
    وبيتصحح على التهجئة بس — الكابيتال والمسافات وعلامات الترقيم مش بتغلّط.
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKListen && window.HKListen.v >= 1) { return; }
+  if (window.HKListen && window.HKListen.v >= 2) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkListenCSS";
@@ -40,6 +40,14 @@
     return null;
   }
 
+  /* كلمات مش بتتكتب كإملاء: أدوات وحروف جر وضمائر — الطفل بيعرفها مش بيتعلمها */
+  var SKIP = {};
+  ("a an the and or but if so to of in on at by for with from as is are was were be been being am do does did " +
+   "have has had i you he she it we they me him her us them my your his its our their this that these those " +
+   "there here not no yes very just then than when what which who how why where all any some more most other " +
+   "into over under about after before again also because while would could should can will shall may might must " +
+   "one two three said says say").split(/\s+/).forEach(function (w) { if (w) { SKIP[w] = 1; } });
+
   /* كلمات الجولة: من كلمات الدرس (نفس اللي الطالب شافها)، وإلا من gloss القصة */
   function wordsOf(st) {
     var out = [], seen = {};
@@ -47,6 +55,8 @@
       w = String(w || "").trim();
       if (!w || seen[w.toLowerCase()]) { return; }
       if (!/^[A-Za-z][A-Za-z' -]*$/.test(w)) { return; }
+      if (w.replace(/[^A-Za-z]/g, "").length < 3) { return; }   /* a · an · to مش إملاء */
+      if (SKIP[w.toLowerCase()]) { return; }
       seen[w.toLowerCase()] = 1;
       out.push({ w: w, ar: ar || "" });
     }
@@ -221,5 +231,5 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
-  window.HKListen = { v: 1, open: open, close: close, words: wordsOf };
+  window.HKListen = { v: 2, open: open, close: close, words: wordsOf };
 })();
