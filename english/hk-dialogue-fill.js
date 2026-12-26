@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v2
+   حكايات · hk-dialogue-fill.js · v3
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 2) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 3) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -88,7 +88,8 @@
     c.id = CSS_ID;
     c.textContent = ""
       + "#" + OV_ID + "{position:fixed;inset:0;z-index:9998;background:rgba(8,12,16,.86);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}"
-      + "#" + OV_ID + " .hkd-card{width:100%;max-width:390px;background:#121A20;border:1px solid #22303A;border-radius:18px;padding:18px 16px 16px;color:#EAF2F5;box-shadow:0 18px 50px rgba(0,0,0,.5)}"
+      + "#" + OV_ID + " .hkd-card{display:block!important;flex-direction:column;width:100%;max-width:390px;background:#121A20;border:1px solid #22303A;border-radius:18px;padding:18px 16px 16px;color:#EAF2F5;box-shadow:0 18px 50px rgba(0,0,0,.5)}"
+      + "#" + OV_ID + " .hkd-card>*{display:block;width:auto}"
       + "#" + OV_ID + " .hkd-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}"
       + "#" + OV_ID + " .hkd-ttl{font-size:15px;font-weight:800}"
       + "#" + OV_ID + " .hkd-cnt{font-size:12px;font-weight:800;color:#9FB4BE;direction:ltr}"
@@ -241,5 +242,5 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
-  window.HKDlgFill = { v: 2, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 3, open: open, close: close, items: buildItems };
 })();
