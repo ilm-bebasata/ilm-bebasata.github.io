@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v10
+   حكايات · hk-dialogue-fill.js · v12
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 10) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 12) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -81,7 +81,7 @@
         /* سؤال من غير سطر سياق = سؤال مش له معنى — مش بنسأله */
         if (last && words(en) >= 4 && !(/\bmilk\b/i.test(en) && /\bsugar\b/i.test(en))) {
           items.push({
-            en: en, ar: x.ar || "", sp: x.sp || "", story: st.id,
+            en: en, ar: x.ar || "", sp: x.sp || "", story: st.id, idx: items.length,
             prevEn: String(last.en || "").trim(),
             prevAr: last.ar || "",
             prevSp: last.sp || ""
@@ -130,7 +130,7 @@
     document.head.appendChild(c);
   }
 
-  var S = { st: null, items: [], i: 0, ok: 0, answered: false, pool: [] };
+  var S = { st: null, items: [], plan: [], i: 0, ok: 0, answered: false, pool: [] };
 
   function close() {
     var ov = document.getElementById(OV_ID);
@@ -138,33 +138,82 @@
   }
 
   /* اختيارات السؤال: الصح + 2 من حوارات تانية.
-     ممنوع: سطر من نفس الحوار، مكرر، أو قريب من الصح/السياق في الكلمات.
-     لو الشرط الصارم ما جابش 2، بنخفّف القرب بس — وممنوع نرجّع أقل من 3. */
-  function pickOptions(it, pool) {
-    var ansW = contentWords(it.en), ctxW = contentWords(it.prevEn || "");
+     قواعد صارمة، ومفيش تخفيف:
+       - ممنوع أي خيار من نفس الحوار
+       - ممنوع أي خيار بيشارك الصح في أكتر من كلمة واحدة (ذيل مشترك = استبعاد بالشكل)
+       - ممنوع خيارين يشتركوا في أكتر من كلمة واحدة
+       - ممنوع نفس سطر الحشو يتكرر في مستوى واحد أكتر من مرة
+       - طول الخيار لازم يختلف عن طول الصح (إيقاع مختلف)
+     لو ما لقيناش 2 كويسين: السؤال بيتشال، مش بنخفّف. */
+  var USED = {};   /* level -> { line: dialogueId } — نفس الحوار يقدر يعيد، حوار تاني لأ */
+
+  function pickOptions(it, pool, used, owner) {
+    var ansW = contentWords(it.en);
+    var ansLen = words(it.en);
     var seen = {}, out = [it.en];
     seen[norm(it.en)] = 1;
     var others = (pool || []).filter(function (c) {
       return c && c.en && c.story !== it.story;
     });
-    function take(strict) {
-      var i, c, k, cw;
-      for (i = 0; i < others.length && out.length < 3; i++) {
-        c = others[i];
-        k = norm(c.en);
-        if (seen[k]) { continue; }
-        if (words(c.en) > words(it.en) + 6) { continue; }
-        if (strict) {
-          cw = contentWords(c.en);
-          if (shareWords(cw, ansW) >= 2 || shareWords(cw, ctxW) >= 2) { continue; }
-        }
-        seen[k] = 1;
-        out.push(c.en);
+    for (var i = 0; i < others.length && out.length < 3; i++) {
+      var c = others[i];
+      var k = norm(c.en);
+      if (seen[k]) { continue; }
+      if (it.prevEn && k === norm(it.prevEn)) { continue; }   /* مش بنعرض سطر السياق كخيار */
+      if (used && used[k]) { continue; }   /* مستخدم قبل كده في نفس المستوى */
+      var len = words(c.en);
+      if (len === ansLen) { continue; }                 /* نفس الطول = نفس الإيقاع */
+      if (len > ansLen + 6) { continue; }
+      var cw = contentWords(c.en);
+      if (shareWords(cw, ansW) > 1) { continue; }        /* ذيل مشترك */
+      var clash = false;
+      for (var j = 1; j < out.length; j++) {
+        if (shareWords(cw, contentWords(out[j])) > 1) { clash = true; break; }
       }
+      if (clash) { continue; }
+      seen[k] = 1;
+      out.push(c.en);
     }
-    take(true);
-    if (out.length < 3) { take(false); }
-    return out.length === 3 ? out : null;
+    if (out.length !== 3) { return null; }
+    if (used) { out.slice(1).forEach(function (o) { used[norm(o)] = owner; }); }
+    return out;
+  }
+
+  /* كل سطور الحوارات في كل المستويات — الخيار الغلط مش لازم يكون من نفس المستوى،
+     بس لازم ما يتكررش في نفس المستوى. */
+  function allLines() {
+    var out = [];
+    allStories().forEach(function (st) {
+      if (!isDialogue(st)) { return; }
+      (st.chapters || []).forEach(function (c) {
+        (c.sentences || []).forEach(function (x) {
+          var en = String(x.en || "").trim();
+          if (en && words(en) >= 4) { out.push({ en: en, ar: x.ar || "", sp: x.sp || "", story: st.id }); }
+        });
+      });
+    });
+    return out;
+  }
+
+  /* بنخطّط الجولة كلها مرة واحدة قبل الرسم — عشان الحشو ما يتكررش */
+  /* كل حوار بياخد شريحة مختلفة من سطور المستوى — فالخيار الغلط ما يتكررش
+     بين حوارين في نفس المستوى، من غير ما نستنزف المخزون. */
+  function sliceOf(st) {
+    var same = allStories().filter(function (x) { return isDialogue(x) && x.level === st.level; })
+      .map(function (x) { return x.id; }).sort();
+    var idx = same.indexOf(st.id);
+    return { mod: Math.max(1, same.length), idx: idx < 0 ? 0 : idx };
+  }
+
+  function planRound(items, pool, level, st, allowReuse) {
+    var used = allowReuse ? null : (USED[level] || (USED[level] = {}));
+    var owner = st ? st.id : "?";
+    var plan = [];
+    items.forEach(function (it) {
+      var o = pickOptions(it, pool, used, owner);
+      if (o) { plan.push({ it: it, opts: o }); }
+    });
+    return plan;
   }
 
   function render() {
@@ -175,12 +224,12 @@
     var it = S.items[S.i];
     S.answered = false;
 
-    var picked = pickOptions(it, S.pool);
-    if (!picked) {                       /* مش بنسيب التمرين يقع على شاشة النهاية */
-      S.items.splice(S.i, 1);
+    var opts = (S.plan && S.plan[S.i] && S.plan[S.i].opts) ? S.plan[S.i].opts.slice() : null;
+    if (!opts) {                          /* مش بنسيب التمرين يقع على شاشة النهاية */
+      S.plan.splice(S.i, 1); S.items.splice(S.i, 1);
       return render();
     }
-    var opts = shuffle(picked.slice());
+    opts = shuffle(opts);
 
     var html = ""
       + '<div class="hkd-top"><div class="hkd-ttl">💬 أكمل الحوار</div>'
@@ -192,7 +241,7 @@
         + '<div class="hkd-en">' + esc(it.prevEn) + "</div>"
         + (it.prevAr ? '<div class="hkd-ar">' + esc(it.prevAr) + "</div>" : "") + "</div>";
     }
-    html += '<div class="hkd-q">' + (it.sp ? "الرد بتاع " + esc(it.sp) + " إيه؟" : "كمّل الحوار:") + "</div>";
+    html += '<div class="hkd-q">' + (it.sp ? "إيه السطر اللي بعده من " + esc(it.sp) + " في الحوار ده؟" : "إيه السطر اللي بعده في الحوار ده؟") + "</div>";
     opts.forEach(function (o, k) {
       html += '<button class="hkd-opt" type="button" data-o="' + k + '">' + esc(o) + "</button>";
     });
@@ -247,8 +296,12 @@
     if (!isDialogue(st)) { return false; }
     var all = buildItems(st);
     if (!all.length) { return false; }   /* حتى لو سؤال واحد: التمرين يفتح */
-    var picked = shuffle(all.slice()).slice(0, Math.min(ROUND, all.length));
-    S = { st: st, items: picked, i: 0, ok: 0, answered: false, pool: linePool(st.level) };
+    var pool = allLines();
+    var picked = all.slice(0, Math.min(ROUND * 3, all.length));   /* بالترتيب: الجولة بتمشي مع القصة */
+    var plan = planRound(picked, pool, st.level, st, false).slice(0, ROUND);
+    if (!plan.length) { plan = planRound(picked, pool, st.level, st, true).slice(0, ROUND); }
+    if (!plan.length) { return false; }
+    S = { st: st, items: plan.map(function (p) { return p.it; }), plan: plan, i: 0, ok: 0, answered: false, pool: pool };
 
     close();
     var ov = document.createElement("div");
@@ -319,5 +372,6 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 10, open: open, close: close, items: buildItems, pool: linePool, optionsFor: pickOptions };
+  window.HKDlgFill = { v: 12, open: open, close: close, items: buildItems, pool: linePool,
+    optionsFor: pickOptions, plan: planRound, resetUsed: function () { USED = {}; } };
 })();
