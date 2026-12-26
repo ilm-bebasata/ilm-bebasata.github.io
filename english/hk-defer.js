@@ -20,7 +20,7 @@
     ["leveltest.js", 5],
     ["streakfreeze.js", 3],
     ["dashboard.js", 9],
-    ["talker.js", 4],
+    ["talker.js", 5],
     ["azkar.js", 1],
     ["listenbook.js", 4],
     ["srs.js", 1],
