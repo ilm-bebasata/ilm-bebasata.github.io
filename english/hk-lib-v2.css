@@ -62,6 +62,10 @@
 body.hl2-on #s-lib #libList .card.story { display: none !important; }
 body.hl2-on #s-lib #libList > .story { display: none !important; }
 body.hl2-on #s-lib #libTitle, body.hl2-on #s-lib #libSub { display: none !important; }
+/* عدّادات القايمة القديمة بقت مكرّرة (رفّنا بيعرض العدد الصح) — والرقم اللي فيها قديم */
+body.hl2-on #s-lib #hkbsSec, body.hl2-on #s-lib #hkLibMore { display: none !important; }
+/* وقت التحميل (أو الفشل): مفيش أي محتوى قديم بأرقامه ظاهر — الرف بس */
+body.hl2-wait #s-lib #libList { display: none !important; }
 #s-lib .hl2-head { margin: 0 0 12px; }
 #s-lib .hl2-head h1 { font-size: 26px; font-weight: 900; color: #eef4f7; margin: 0 0 3px; letter-spacing: -.4px; }
 #s-lib .hl2-sub { font-size: 12.5px; color: #7f97a1; font-weight: 800; }

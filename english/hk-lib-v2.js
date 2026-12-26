@@ -104,6 +104,7 @@
   /* قبل ما القصص تخلص تحميل: هيكل فاضي — من غير أرقام ومن غير كروت */
   function paintSkeleton(box) {
     document.body.classList.add("hl2-on");
+    document.body.classList.add("hl2-wait");
     var sk = "", i;
     for (i = 0; i < 4; i++) { sk += '<div class="hl2-skel"></div>'; }
     box.innerHTML = '<div class="hl2">' +
@@ -113,6 +114,7 @@
   /* لو القصص ما نزلتش: حالة واضحة + زرار محاولة تانية — مش أرقام مؤقتة */
   function paintRecovery(box) {
     document.body.classList.add("hl2-on");
+    document.body.classList.add("hl2-wait");
     box.innerHTML = '<div class="hl2">' +
       '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Not loaded</div></div>' +
       '<div class="hl2-rec"><div class="hl2-rect">We couldn\u2019t load the stories.</div>' +
@@ -129,6 +131,7 @@
     var all = storiesOf(code);
     if (!all.length) { return; }              /* مفيش داتا: نسيب الرسم القديم */
     document.body.classList.add("hl2-on");
+    document.body.classList.remove("hl2-wait");   /* الداتا كاملة: القايمة القديمة ترجع زي ما كانت */
     var info = levelInfo(code);
 
 
