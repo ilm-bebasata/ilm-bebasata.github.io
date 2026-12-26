@@ -21,6 +21,7 @@
   var expanded = false;
   var started = false;
   var ready = false;   /* مفيش رسم قبل ما مستويات القصص تخلص */
+  var painted = false; /* أول رسم حقيقي — بعده مفيش رسم تلقائي */
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -218,17 +219,28 @@
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 1200);
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 3000);
     try { render(); } catch (e) {}
-    /* شبكة أمان: لو اللودر مش موجود، المكتبة متفضلش فاضية */
-    setTimeout(function () { if (!ready) { wake(); } }, 4000);
+    /* شبكة أمان: المكتبة متفضلش فاضية لو اللودر اتأخر أو مش موجود */
+    setTimeout(function () { if (!painted) { wake(true); } }, 6000);
   }
   /* الهيكل الفاضي من أول لحظة: القايمة القديمة تتخبى فوراً، مفيش أرقام قبل الداتا */
   try { var b0 = root(); if (b0) { paintSkeleton(b0); } } catch (e) {}
   if (document.readyState === "complete") { setTimeout(boot, 40); }
   else { window.addEventListener("load", function () { setTimeout(boot, 60); }); }
-  function wake() {
-    if (!ready) { ready = true; }
-    try { render(); } catch (e) {}
+  function levelsDone() {
+    try {
+      var st = window.HKStoryLoader && HKStoryLoader.state();
+      if (!st || !st.state) { return false; }
+      var L = ["A1", "A2", "B1", "B2", "C1", "C2"], i;
+      for (i = 0; i < L.length; i++) { if (st.state[L[i]] !== "done") { return false; } }
+      return true;
+    } catch (e) { return false; }
   }
-  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(wake, 40); }); } catch (e) {}
+  function wake(force) {
+    if (!painted && !force && !levelsDone()) { return; }   /* لسه فيه مستوى بينزل */
+    if (!ready) { ready = true; }
+    if (painted) { return; }                               /* رسمة واحدة: مفيش أرقام بتتنطط */
+    try { render(); painted = true; } catch (e) {}
+  }
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(function () { wake(false); }, 40); }); } catch (e) {}
 
 })();
