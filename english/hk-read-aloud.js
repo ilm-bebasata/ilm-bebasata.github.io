@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-read-aloud.js · v1
+   حكايات · hk-read-aloud.js · v2
    فرق 3 مع دولينجو: «القراءة بصوت عالي».
    بيطلع جملة من القصة، بينطقها، والطالب يقراها في المايك —
    والمتصفح يرجع النص المسموع، وبنقارنه بكلمات الجملة (نسبة التطابق).
@@ -12,7 +12,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKRead && window.HKRead.v >= 1) { return; }
+  if (window.HKRead && window.HKRead.v >= 2) { return; }
 
   var ROUND = 3;
   var CSS_ID = "hkReadCSS";
@@ -177,13 +177,16 @@
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       var finished = false;
+      var guard = null;
       function finish(txt, err) {
         if (finished) { return; }
         finished = true;
+        if (guard) { clearTimeout(guard); guard = null; }
         mic.disabled = false;
         mic.textContent = "🎤 جرّب تاني";
         if (err || !txt) {
-          fb.innerHTML = '<span class="hkr-no">مسمعتش حاجة.</span> <span class="hkr-miss">اتأكد إن المايك شغال ومسموح للموقع، وبعدين جرّب تاني.</span>';
+          var why = err === "timeout" ? "المايك ماردّش خالص." : err === "not-allowed" ? "المايك مش مسموح للموقع." : "مسمعتش حاجة.";
+          fb.innerHTML = '<span class="hkr-no">' + why + '</span> <span class="hkr-miss">اتأكد إن المايك شغال ومسموح للموقع، وبعدين جرّب تاني.</span>';
           track("read_error", { err: String(err || "no-speech") });
           return;
         }
@@ -211,6 +214,12 @@
       rec.onerror = function (e) { finish(null, (e && e.error) || "error"); };
       rec.onend = function () { if (!finished) { finish(null, "no-speech"); } };
       try { rec.start(); } catch (e) { finish(null, "start-failed"); }
+      /* شبكة أمان: لو المتصفح سكت (مفيش مايك/صلاحية معلّقة) الزرار ميفضلش
+         عالق على «بسمعك…» للأبد — بنقفل المحاولة ونقول السبب. */
+      guard = setTimeout(function () {
+        try { if (rec) { rec.stop(); } } catch (e) {}
+        finish(null, "timeout");
+      }, 8000);
     };
     next.onclick = function () { S.i++; render(); };
     setTimeout(function () { say(it.en); }, 260);
@@ -278,5 +287,5 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
-  window.HKRead = { v: 1, open: open, close: close, supported: function () { return !!SR(); } };
+  window.HKRead = { v: 2, open: open, close: close, supported: function () { return !!SR(); } };
 })();
