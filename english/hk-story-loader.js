@@ -8,7 +8,7 @@
   "use strict";
   if (window.HKStoryLoader && window.HKStoryLoader.v >= 2) { return; }
   var LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
-  var state = {}, waiting = {}, VER = "?v=1", started = false;
+  var state = {}, waiting = {}, VER = "?v=2", started = false;
   function meta() { return window.HK_STORY_META || []; }
   function texts() { return window.HK_STORY_TEXT || (window.HK_STORY_TEXT = {}); }
   function S() { return (typeof STORIES !== "undefined" && STORIES) ? STORIES : null; }
