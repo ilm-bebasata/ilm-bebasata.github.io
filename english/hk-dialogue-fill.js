@@ -106,7 +106,7 @@
       + "#" + OV_ID + " .hkd-opt.ok{border-color:#2FD3B0;background:#0E2A25}"
       + "#" + OV_ID + " .hkd-opt.bad{border-color:#FF8A7A;background:#2A1512}"
       + "#" + OV_ID + " .hkd-opt[disabled]{cursor:default;opacity:.9}"
-      + "#" + OV_ID + " .hkd-fb{margin-top:8px;font-size:12.5px;line-height:1.65;min-height:20px}"
+      + "#" + OV_ID + " .hkd-fb{margin-top:8px;font-size:12.5px;line-height:1.65;min-height:20px;padding-inline:14px;text-wrap:balance}"
       + "#" + OV_ID + " .hkd-ok{color:#2FD3B0;font-weight:800}"
       + "#" + OV_ID + " .hkd-no{color:#FF8A7A;font-weight:800}"
       + "#" + OV_ID + " .hkd-btn{display:block;width:100%;margin-top:10px;height:46px;border:0;border-radius:12px;background:#7CB8FF;color:#07131F;font-size:15px;font-weight:800;cursor:pointer}"

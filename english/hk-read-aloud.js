@@ -82,7 +82,7 @@
       + "#" + OV_ID + " .hkr-spk{flex:0 0 56px;height:56px;border-radius:50%;border:0;background:#22303A;color:#EAF2F5;font-size:22px;cursor:pointer}"
       + "#" + OV_ID + " .hkr-mic{flex:1;height:56px;border-radius:14px;border:0;background:#FFC36B;color:#241703;font-size:15px;font-weight:800;cursor:pointer}"
       + "#" + OV_ID + " .hkr-mic[disabled]{opacity:.5}"
-      + "#" + OV_ID + " .hkr-fb{margin-top:12px;font-size:12.5px;line-height:1.65;min-height:20px}"
+      + "#" + OV_ID + " .hkr-fb{margin-top:12px;font-size:12.5px;line-height:1.65;min-height:20px;padding-inline:14px;text-wrap:balance}"
       + "#" + OV_ID + " .hkr-ok{color:#2FD3B0;font-weight:800}"
       + "#" + OV_ID + " .hkr-mid{color:#FFC36B;font-weight:800}"
       + "#" + OV_ID + " .hkr-no{color:#FF8A7A;font-weight:800}"
@@ -187,8 +187,8 @@
         mic.disabled = false;
         mic.textContent = "🎤 جرّب تاني";
         if (err || !txt) {
-          var why = err === "timeout" ? "المايك ماردّش خالص." : err === "not-allowed" ? "المايك مش مسموح للموقع." : "مسمعتش حاجة.";
-          fb.innerHTML = '<span class="hkr-no">' + why + '</span> <span class="hkr-miss">اتأكد إن المايك شغال ومسموح للموقع، وبعدين جرّب تاني.</span>';
+          var why = err === "timeout" ? "المايك ماردّش." : err === "not-allowed" ? "المايك مش مسموح." : "مسمعتش حاجة.";
+          fb.innerHTML = '<span class="hkr-no">' + why + '</span> <span class="hkr-miss">اتأكد إنه شغال ومسموح، وجرب تاني.</span>';
           track("read_error", { err: String(err || "no-speech") });
           return;
         }

@@ -94,7 +94,7 @@
       + "#" + OV_ID + " .hkl-in:focus{border-color:#2FD3B0}"
       + "#" + OV_ID + " .hkl-btn{display:block;width:100%;margin-top:12px;height:46px;border:0;border-radius:12px;background:#2FD3B0;color:#06231D;font-size:15px;font-weight:800;cursor:pointer}"
       + "#" + OV_ID + " .hkl-btn[disabled]{opacity:.45;cursor:default}"
-      + "#" + OV_ID + " .hkl-fb{margin-top:12px;font-size:14px;line-height:1.7;min-height:22px}"
+      + "#" + OV_ID + " .hkl-fb{margin-top:12px;font-size:14px;line-height:1.7;min-height:22px;padding-inline:14px;text-wrap:balance}"
       + "#" + OV_ID + " .hkl-ok{color:#2FD3B0;font-weight:800}"
       + "#" + OV_ID + " .hkl-no{color:#FF8A7A;font-weight:800}"
       + "#" + OV_ID + " .hkl-word{direction:ltr;font-weight:800}"
