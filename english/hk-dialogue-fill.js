@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v3
+   حكايات · hk-dialogue-fill.js · v4
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 3) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 4) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -246,11 +246,37 @@
     b.onclick = function () { open(st.id); };
     host.appendChild(b);
   }
+
+  /* مدخل تاني: جوه القارئ نفسه. المستخدم اللي بيفتح الحوار من المكتبة/المحادثات
+     بيروح على القارئ على طول ومش بيشوف مقدمة الدرس — فالزرار لازم يكون هنا كمان. */
+  function readerStory() {
+    try { if (window.R && R.story) { return R.story; } } catch (e) {}
+    try { if (window.LES && LES.story) { return LES.story; } } catch (e) {}
+    return null;
+  }
+  function addReaderButton() {
+    var row = document.querySelector("#s-read .controls");
+    if (!row || row.querySelector(".hkd-rd")) { return; }
+    var st = readerStory();
+    if (!isDialogue(st) || !buildItems(st).length) { return; }
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ctl hkd-rd";
+    b.textContent = "💬 أكمل الحوار";
+    b.setAttribute("aria-label", "أكمل الحوار");
+    b.onclick = function () { open(st.id); };
+    row.insertBefore(b, row.firstChild);
+  }
+
+  function tick() {
+    try { addIntroButton(); } catch (e) {}
+    try { addReaderButton(); } catch (e) {}
+  }
   try {
-    var mo = new MutationObserver(function () { addIntroButton(); });
+    var mo = new MutationObserver(function () { tick(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
-  setInterval(addIntroButton, 1200);
+  setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 3, open: open, close: close, items: buildItems };
+  window.HKDlgFill = { v: 4, open: open, close: close, items: buildItems };
 })();
