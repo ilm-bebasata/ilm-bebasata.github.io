@@ -92,7 +92,7 @@
       + "#" + OV_ID + " .hkr-big{font-size:34px;font-weight:800;direction:ltr}"
       + "#" + OV_ID + " .hkr-sub{color:#9FB4BE;font-size:13px;margin-top:4px}"
       + ".hkr-open{display:block;width:100%;margin:10px 0 0;height:44px;border-radius:12px;border:1px dashed #FFC36B;background:transparent;color:#FFC36B;font-size:14px;font-weight:800;cursor:pointer}";
-        c.textContent += "#hkReadOv .hkr-card,#hkReadOv .hkr-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
+        c.textContent += "#hkReadOv .hkr-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
     c.textContent += "#hkReadOv .hkr-card{overflow:hidden}";
     document.head.appendChild(c);
   }
