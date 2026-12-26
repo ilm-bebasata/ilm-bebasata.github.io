@@ -226,6 +226,8 @@
     /* شبكة أمان: لو اللودر مش موجود، المكتبة متفضلش فاضية */
     setTimeout(function () { if (!ready) { wake(); } }, 4000);
   }
+  /* الهيكل الفاضي من أول لحظة: القايمة القديمة تتخبى فوراً، مفيش أرقام قبل الداتا */
+  try { var b0 = root(); if (b0) { paintSkeleton(b0); } } catch (e) {}
   if (document.readyState === "complete") { setTimeout(boot, 40); }
   else { window.addEventListener("load", function () { setTimeout(boot, 60); }); }
   function wake() {
