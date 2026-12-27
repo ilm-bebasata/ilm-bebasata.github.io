@@ -237,6 +237,9 @@
     /* فوق الطية: فوق محتوى المقدمة، مش آخر حاجة بعد سكرول */
     host.insertBefore(b, host.firstChild);
   }
+  /* ستايل زرار المقدمة لازم يكون موجود من أول ما الصفحة تفتح — كان بيتحقن
+     جوه open() بس، فزرار «استماع وتهجئة» كان بيظهر من غير خلفية ولا حدود */
+  try { styles(); } catch (e) {}
   try {
     var mo = new MutationObserver(function () { addIntroButton(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });

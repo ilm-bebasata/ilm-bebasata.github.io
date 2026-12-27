@@ -496,7 +496,9 @@ function hkUnitWords(st){
   try{
     var o=JSON.parse(localStorage.getItem(K)||'{}')||{};
     var prev=Number(o[st.id])||0;
-    var n=Math.max(raw,prev);
+    /* أول رقم نشوفه هو الأساس، ولو وحدات الترجمة زوّدت مفاتيح في gloss وقت
+       القراية الرقم ينزل مرة لقيمته الحقيقية ويثبت — مش يترقص 84 ↔ 78 */
+    var n=prev?Math.min(raw,prev):raw;
     if(n!==prev){ o[st.id]=n; localStorage.setItem(K,JSON.stringify(o)); }
     return n;
   }catch(e){ return raw; }

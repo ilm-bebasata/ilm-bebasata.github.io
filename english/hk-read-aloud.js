@@ -207,6 +207,8 @@
     /* فوق الطية: فوق محتوى المقدمة */
     host.insertBefore(b, host.firstChild);
   }
+  /* ستايل زرار المقدمة من أول التحميل — كان بيتحقن جوه open() بس */
+  try { styles(); } catch (e) {}
   try {
     var mo = new MutationObserver(function () { addIntroButton(); });
     mo.observe(document.documentElement, { childList: true, subtree: true });
