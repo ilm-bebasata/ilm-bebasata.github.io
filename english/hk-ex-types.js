@@ -64,7 +64,8 @@
       var it = items[i];
       if (it.type === 'meaning') { it.answer = it.options.indexOf(it.ar); }
       if (it.type === 'listen') { it.answer = it.options.indexOf(it.w); }
-      if (it.answer == null || it.answer < 0) { items.splice(i, 1); i--; }
+      /* spelling مالوش اختيارات — مايتشالش مع اللي إجابته مش لاقية مكانها */
+      if (it.type !== 'spell' && (it.answer == null || it.answer < 0)) { items.splice(i, 1); i--; }
     }
     return items;
   }
