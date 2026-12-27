@@ -196,7 +196,15 @@
 
   function addIntroButton() {
     var host = document.getElementById("introBody");
-    if (!host || host.querySelector(".hkr-open")) { return; }
+    if (!host) { return; }
+    var have = host.querySelector(".hkr-open");
+    if (have) {
+      /* يفضل بعد زرار الاستماع مباشرة، وفوق الطية */
+      var l0 = host.querySelector(".hkl-open");
+      var want = l0 ? l0.nextElementSibling : host.firstElementChild;
+      if (want !== have) { host.insertBefore(have, l0 ? l0.nextSibling : host.firstElementChild); }
+      return;
+    }
     var st = currentStory();
     if (!st || !storyRead(st) || !sentencesOf(st).length) { return; }
     var b = document.createElement("button");

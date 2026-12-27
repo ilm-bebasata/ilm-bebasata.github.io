@@ -226,7 +226,14 @@
 
   function addIntroButton() {
     var host = document.getElementById("introBody");
-    if (!host || host.querySelector(".hkl-open")) { return; }
+    if (!host) { return; }
+    /* الزرار لازم يفضل أول حاجة فوق الطية — أي إعادة رسم بتزقّه لتحت،
+       فبنعيد تثبيته في مكانه مع كل نبضة (رخيصة وآمنة) */
+    var existing = host.querySelector(".hkl-open");
+    if (existing) {
+      if (host.firstElementChild !== existing) { host.insertBefore(existing, host.firstElementChild); }
+      return;
+    }
     var st = currentStory();
     if (!st || !storyRead(st)) { return; }
     var b = document.createElement("button");
