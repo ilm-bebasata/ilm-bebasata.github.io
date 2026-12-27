@@ -62,7 +62,14 @@
     if (talk) { talk.style.display = 'none'; }
 
     var nav = document.querySelector('.nav');
-    if (nav && !document.getElementById('hkNavMore')) {
+    /* الزرار بقى ثابت في HTML (التاب الرابع) — هنا بنضمن إن معالجه مربوط
+       ومفيش نسخة تانية بتتضاف. قبل كده كان بيتضاف بعد التحميل، فكان المستخدم
+       بيلاقي «مراجعة» في نفس المكان ويضغط عليها بالغلط */
+    var have = document.getElementById('hkNavMore');
+    if (have) {
+      if (have.onclick !== openSheet) { have.onclick = openSheet; }
+      if (have.parentNode !== nav && nav) { nav.appendChild(have); }
+    } else if (nav) {
       var b = document.createElement('button');
       b.id = 'hkNavMore';
       b.className = 'hk-nav-more';

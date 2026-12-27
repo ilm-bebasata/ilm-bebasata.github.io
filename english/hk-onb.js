@@ -248,13 +248,57 @@
         step4b, 3);
   }
 
+  /* أول سؤال بقى: «تعمل اختبار تحديد المستوى؟» — الاختبار هو الخيار البارز،
+     واختيار المستوى بنفسه خيار تاني تحت. قبل كده كان بيسأل «مستواك إيه؟»
+     ويخلي المستخدم يخمّن، والاختبار مكانه مدفون. */
   function step4b() {
-    ask(T('مستواك إيه؟', "What's your level?"),
-        T('سؤال 1 من 2 — مش امتحان، تقدر تغيّره بعدين.', 'Question 1 of 2 - not a test, you can change it later.'),
+    ST.step = 4;
+    show(
+      '<h1>' + T('تعمل اختبار تحديد المستوى؟', 'Take the placement test?') + '</h1>' +
+      '<p class="sub">' + T('20 سؤال في حدود 5 دقايق، والأسئلة بتتغير كل مرة. النتيجة تحدد مستواك وتفتحه على طول — وتقدر تغيّره بعدين في أي وقت.',
+                            '20 questions, about 5 minutes, different every time. The result sets and unlocks your level - you can change it later.') + '</p>' +
+      '<button class="obbtn" id="obTest">' + T('🧪 ابدأ اختبار تحديد المستوى', '🧪 Start the placement test') + '</button>' +
+      '<button class="obbtn ghost" id="obKnow">' + T('أنا عارف مستواي — اختار من القائمة', 'I know my level - pick it') + '</button>' +
+      '<div class="obopt" id="obLv" style="display:none">' +
         LEVELS.map(function (l) { return '<button data-lv="' + l[0] + '"><b>' + l[0] + '</b> <small>' + T(l[1], l[2]) + '</small></button>'; }).join('') +
-        '<button data-lv="A1" data-unsure="1"><b>؟</b> <small>' + T('مش عارف — ابدأ من الأول', "Not sure - start from the beginning") + '</small></button>',
-        function (b) { ST.level = b.getAttribute('data-lv'); ST.unsure = b.getAttribute('data-unsure') === '1'; },
-        step4c, 1);
+      '</div>' +
+      '<button class="obbtn" id="obQNext" style="display:none" disabled>' + T('التالي', 'Continue') + '</button>',
+      3, 0);
+
+    var lvBox = document.getElementById('obLv');
+    var next = document.getElementById('obQNext');
+    var bs = [].slice.call(lvBox.querySelectorAll('button'));
+    bs.forEach(function (b) {
+      b.onclick = function () {
+        bs.forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        ST.level = b.getAttribute('data-lv');
+        next.disabled = false;
+      };
+    });
+    next.onclick = function () { if (!next.disabled) { step4c(); } };
+    document.getElementById('obKnow').onclick = function () {
+      lvBox.style.display = '';
+      next.style.display = '';
+    };
+    document.getElementById('obTest').onclick = function () {
+      var T0 = window.HKLevelTest;
+      if (!T0 || typeof T0.open !== 'function') { lvBox.style.display = ''; next.style.display = ''; return; }
+      try { T0.open('test'); } catch (e) { try { T0.open(); } catch (e2) { return; } }
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        var root = document.querySelector('.hkl-wrap') ? document.querySelector('.hkl-wrap').parentNode : null;
+        var visible = root && getComputedStyle(root).display !== 'none';
+        var got = null;
+        try { got = ls(K_LEVEL); } catch (e) {}
+        if ((!visible && tries > 4) || tries > 900) {
+          clearInterval(iv);
+          if (got) { ST.level = String(got).toUpperCase(); }
+          if (ST.level) { step4c(); } else { lvBox.style.display = ''; next.style.display = ''; }
+        }
+      }, 500);
+    };
   }
 
   function step4c() {

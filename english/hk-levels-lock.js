@@ -226,6 +226,9 @@
   function storyAllowed(id) {
     var s = storyById(id);
     if (!s) { return true; }                     /* قصة مش معروفة: التطبيق بيتصرف */
+    /* محتوى المستخدم نفسه (PDF/كتاب رفعه): مش جزء من تدرّج المكتبة،
+       فقفل المستويات ما يمنعوش أبدًا */
+    if (s.imported || s.userMade || s.fromUser || s.isUser) { return true; }
     var code = norm(s.level);
     if (!code) { return true; }
     var allow = allowedIds(code);
@@ -752,6 +755,38 @@
     return true;
   }
 
+  /* محتوى المستخدم فوق مستواه: تنبيه لطيف بزر «افتحه برضه» — مش منع */
+  var IMPORT_OK = {};
+  function rank(code) { var i = ORDER.indexOf(norm(code)); return i < 0 ? 0 : i; }
+  function maybeWarnImported(id, go) {
+    var s = storyById(id);
+    if (!s) { return go(); }
+    var imported = !!(s.imported || s.userMade || s.fromUser || s.isUser);
+    if (!imported || IMPORT_OK[id]) { return go(); }
+    var a = rank(s.level), b = rank(userLevel());
+    if (a <= b) { return go(); }
+    try { closeLockNote(); } catch (e) {}
+    lockNoteCSS();
+    var bg = document.createElement('div'); bg.id = 'hklkNoteBg';
+    var box = document.createElement('div'); box.id = 'hklkNote';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    box.setAttribute('dir', 'rtl');
+    box.innerHTML = '<div class="hklk-note-t">ده أعلى من مستواك</div>' +
+      '<div class="hklk-note-b">المحتوى ده في مستوى ' + s.level + ' وإنت في ' + userLevel() +
+      '. تقدر تفتحه عادي — بس ممكن يبقى صعب شوية.</div>' +
+      '<button class="hklk-note-go" type="button">افتحه برضه</button>' +
+      '<button class="hklk-note-x" type="button">رجوع</button>';
+    bg.appendChild(box); document.body.appendChild(bg);
+    bg.addEventListener('click', function (e) { if (e.target === bg) { closeLockNote(); } });
+    box.querySelector('.hklk-note-x').onclick = function () { closeLockNote(); };
+    box.querySelector('.hklk-note-go').onclick = function () {
+      IMPORT_OK[id] = 1;
+      closeLockNote();
+      go();
+    };
+    return false;
+  }
+
   function wrapOpenStory() {
     if (typeof window.openStory !== 'function' || window.openStory.__hklk) { return; }
     var orig = window.openStory;
@@ -760,7 +795,9 @@
         say(t('storyLockToast', userLevel()));
         return;
       }
-      return orig.apply(this, arguments);
+      var self = this, args = arguments;
+      var open = function () { return orig.apply(self, args); };
+      return maybeWarnImported(id, open);
     };
     w.__hklk = 1;
     window.openStory = w;
