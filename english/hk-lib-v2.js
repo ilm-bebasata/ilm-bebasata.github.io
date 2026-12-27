@@ -268,9 +268,18 @@
     try { fixNav(); } catch (e) {}
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 1200);
     setTimeout(function () { try { fixNav(); } catch (e) {} }, 3000);
+    try { wake(); } catch (e) {}
     try { render(); } catch (e) {}
-    /* شبكة بطيئة: مفيش أرقام مؤقتة — بعد 12 ثانية من غير داتا كاملة بنوضّح ونقول حاول تاني */
-    setTimeout(function () { if (shown !== "lib") { wake(); if (shown !== "lib") { show("rec"); } } }, 12000);
+    /* بنبص على الداتا نفسها كل نص ثانية بدل ما نستنى إشارة — الكاش الدافي
+       كان بيخلّي الإشارة تسبق المستمع والشاشة تفضل هيكل فاضي للأبد. */
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries++;
+      if (shown === "lib") { clearInterval(poll); return; }
+      try { wake(); } catch (e) {}
+      if (shown === "lib") { clearInterval(poll); return; }
+      if (tries >= 13) { clearInterval(poll); if (shown !== "lib") { show("rec"); } }
+    }, 400);
   }
   /* الهيكل الفاضي من أول لحظة: القايمة القديمة تتخبى فوراً، مفيش أرقام قبل الداتا */
   try { var b0 = root(); if (b0) { paintSkeleton(b0); shown = "skel"; } } catch (e) {}
@@ -280,8 +289,14 @@
   function levelsDone() {
     try {
       var st = window.HKStoryLoader && HKStoryLoader.state();
+      var T = window.HK_STORY_TEXT || {};
       if (!st || !st.state) { return false; }
-      for (var i = 0; i < LEVELS_ALL.length; i++) { if (st.state[LEVELS_ALL[i]] !== "done") { return false; } }
+      for (var i = 0; i < LEVELS_ALL.length; i++) {
+        var L = LEVELS_ALL[i];
+        if (st.state[L] === "done") { continue; }
+        if (T[L] && T[L].length) { continue; }    /* النص موجود: المستوى جاهز فعلاً */
+        return false;
+      }
       return true;
     } catch (e) { return false; }
   }
@@ -299,8 +314,21 @@
     } catch (e) { return false; }
   }
 
+  /* الداتا نفسها هي الإشارة: لو STORIES أو نص أي مستوى موجود، يبقى جاهز —
+     مش بنستنى إشارة ممكن تكون طلقت قبل ما الموديول يسمعها (كاش دافي). */
+  function dataReady() {
+    try {
+      if (window.STORIES && window.STORIES.length) { return true; }
+      var T = window.HK_STORY_TEXT || {};
+      for (var i = 0; i < LEVELS_ALL.length; i++) {
+        if (T[LEVELS_ALL[i]] && T[LEVELS_ALL[i]].length) { return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
   function wake() {
     if (shown === "lib") { return; }              /* خلص: مفيش رسم تلقائي تاني */
+    if (dataReady()) { show("lib"); return; }     /* الداتا موجودة: ارسم على طول */
     if (levelsFailed()) { show("rec"); return; }  /* فشل مستوى: حالة استرجاع */
     if (levelsDone()) { show("lib"); return; }    /* كل حاجة تمام: ارسم */
   }
