@@ -330,12 +330,15 @@ function dCount(code){try{
 }catch(e){return '';}}
 function openLevel(code){libLevel=code;renderLib();go("s-lib");}
 function renderLib(){
-  var arr=STORIES.filter(function(s){return s.level===libLevel && !s.imported && !s.isBook && !s.book;});
+  var arr=(STORIES||[]).filter(function(s){return s && s.level===libLevel && !s.imported && !s.isBook && !s.book && s.chapters && s.chapters.length;});
   var LV=LEVELS.filter(function(x){return x.code===libLevel;})[0]||{name:"",desc:""};
   document.getElementById("libTitle").textContent="قصص "+LV.name;
   document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+sCount(libLevel,arr.length)+" قصة"+dCount(libLevel);
   var html="";
   arr.forEach(function(s){
+    /* قصة لسه ما اتحمّلش فصولها (تبديل مستوى بسرعة) كانت بتوقع TypeError
+       وتسييب شاشة فاضية — بنتخطاها بدل ما نقع */
+    if(!s || !s.chapters || !s.chapters.length) return;
     var pos=S.pos[s.id]||0, tot=s.chapters.length;
     var pct=S.read[s.id]?100:Math.round(pos/tot*100);
     var words=s.chapters.reduce(function(a,c){return a+c.sentences.length;},0);
