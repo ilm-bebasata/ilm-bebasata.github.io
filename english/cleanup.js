@@ -574,6 +574,8 @@
     ar=ar.replace(/\u0000\s*/g,'').replace(/\s{2,}/g,' ').replace(/\s+([\u060c.:\u061b])/g,'$1').trim();
     ar=ar.replace(/[\s\u060c,]*\u0648\s*$/,'').replace(/\s{2,}/g,' ').trim();
     ar=ar.replace(/[:\uff1a]\s*$/,'.').replace(/[\u060c,]\s*$/,'.');
+    /* بعد ما المقتبس الإنجليزي بيتشال، بيفضل «:.» أو «: .» في آخر الجزء العربي */
+    ar=ar.replace(/\s*[:\uff1a]\s*\./g,'.').replace(/\s+([.,!?])/g,'$1').replace(/\s{2,}/g,' ').trim();
     var out='';
     if(ar){
       var parts=ar.split(/([\(\[]?[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()\[\]]*)/),i,p;
