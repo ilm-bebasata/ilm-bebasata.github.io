@@ -26,7 +26,8 @@
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function hookOf(s) { return HOOKS[s.id] || ""; }
+  /* سطر الشد بييجي من teaser القصة في الداتا (ومكانش بيتعرض خالص قبل كده) */
+  function hookOf(s) { return (s && s.teaser) || HOOKS[s.id] || ""; }
   function wordsOf(s) {
     var n = 0, ch = s.chapters || [], i, j, m;
     for (i = 0; i < ch.length; i++) {
