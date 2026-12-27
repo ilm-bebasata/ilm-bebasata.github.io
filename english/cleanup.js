@@ -554,7 +554,7 @@
   var css=document.createElement('style');
   css.textContent=[
     '.gb bdi,.gt bdi{unicode-bidi:isolate}',
-    '.gb bdi.hk-nw,.gt bdi.hk-nw{white-space:nowrap}',
+    '.gb bdi.hk-nw{white-space:nowrap}',
     '.gram .gb,.gram .gt{font-size:15px!important;line-height:1.65!important}',
     '.hkg-en{margin-top:9px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:3px solid #3dd6c4;border-radius:9px;direction:ltr;text-align:left}',
     '.hkg-en .hkg-line{font-size:15px;line-height:1.5;color:#e9f2f5}',
