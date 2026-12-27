@@ -137,6 +137,7 @@
       "padding:10px 14px;margin:2px 0 12px;font-size:13px;font-weight:800;line-height:1.6}" +
     "#introBody .hkkl-bar b{color:#58CC02;font-size:16px;font-weight:900;margin:0 4px}" +
     "#introBody .hkkl-bar .hkkl-sep{color:#41555F;margin:0 2px}" +
+    "#introBody .hkkl-bar .hkkl-line{flex:1 1 100%;display:block;text-align:right;unicode-bidi:isolate}" +
     "#introBody .hkkl-btns{direction:rtl;display:flex;align-items:center;flex-wrap:wrap;gap:8px;" +
       "width:100%;margin-top:9px}" +
     "#introBody .hkkl-btn{font-family:inherit!important;font-size:12.5px!important;font-weight:800!important;" +
@@ -167,7 +168,9 @@
       var bar = document.getElementById("hkklBar");
       if (!bar) return;
       var c = counts();
-      var html = "بتعلم <b>" + c.learn + "</b> <span class=\"hkkl-sep\">·</span> عرفت <b>" + c.know + "</b>";
+      /* سطر واحد اتجاهه rtl — قبل كده كان فلكس وكل جزء بيبقى عنصر لوحده،
+         فترتيب «بتعلم 0 · عرفت 0» كان بيطلع مقلوب على الشاشة */
+      var html = '<span class="hkkl-line" dir="rtl">بتعلم <b>' + c.learn + '</b> <span class="hkkl-sep">·</span> عرفت <b>' + c.know + '</b></span>';
       if (bar.__hkklHtml !== html) { bar.innerHTML = html; bar.__hkklHtml = html; }
     } catch (e) {}
   }

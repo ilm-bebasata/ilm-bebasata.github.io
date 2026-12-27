@@ -204,8 +204,11 @@
     b.className = "hkr-open";
     b.textContent = "🗣️ اقرا بصوت عالي — 3 جمل";
     b.onclick = function () { open(st.id); };
-    /* فوق الطية: فوق محتوى المقدمة */
-    host.insertBefore(b, host.firstChild);
+    /* فوق الطية، وبعد «استماع وتهجئة» مباشرة: الكلمات الأول وبعدها القراية */
+    var listen = host.querySelector(".hkl-open");
+    if (listen && listen.nextSibling) { host.insertBefore(b, listen.nextSibling); }
+    else if (listen) { host.appendChild(b); }
+    else { host.insertBefore(b, host.firstChild); }
   }
   /* ستايل زرار المقدمة من أول التحميل — كان بيتحقن جوه open() بس */
   try { styles(); } catch (e) {}
