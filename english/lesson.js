@@ -211,7 +211,14 @@ function renderExercise(){
        مستحيل يتحل (كان «on» ناقصة في قصة cat). الإجابة هي المصدر الوحيد. */
     var src=(typeof it.answer==="string"&&it.answer.trim())?it.answer.trim().split(/\s+/):(it.words||[]).slice();
     var words=shuffle(src.slice());
-    var chips=words.map(function(w,i){return '<button class="chip2" data-w="'+w+'">'+w+'</button>';}).join('');
+    /* الشيب بيوري كلمة نضيفة من غير علامات ترقيم أو علامات تنصيص، والقيمة
+       اللي بتتحسب (data-w) هي الكلمة الأصلية زي ما هي — الجملة نفسها ما بتتلمسش. */
+    function chipAttr(x){return String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+    function chipLabel(x){
+      var t=String(x).replace(/^[\s"'\u2018\u2019\u201c\u201d.,!?;:()\[\]\u2026-]+/,'').replace(/[\s"'\u2018\u2019\u201c\u201d.,!?;:()\[\]\u2026-]+$/,'');
+      return t||String(x);
+    }
+    var chips=words.map(function(w){return '<button class="chip2" data-w="'+chipAttr(w)+'">'+chipAttr(chipLabel(w))+'</button>';}).join('');
     box.innerHTML=head+'<div class="qtext">رتّب الكلمات جملة صحيحة</div><div class="line" id="line"></div><div class="chips">'+chips+'</div><div class="fb" id="fb"></div>'+
       '<button class="checkbtn" id="checkOrder">تحقق</button>';
     var picked=[];
@@ -324,8 +331,9 @@ function finishExercises(){
     '<div class="lessonstep">الخطوة 3 من 3 · نتيجة الدرس</div>'+
     '<div class="card result"><div class="rnum">'+pct+'%</div>'+
     '<div class="rsub">'+LES.correct+' من '+total+' صح · دقة '+pct+'%</div>'+
-    '<p class="dhikrline">'+hkDhikr()+'</p>'+
     '<div class="rtxt">'+(LES.correct===total?"ممتاز! كل الإجابات صح.":(LES.correct>=total*0.7?"كويس جدًا، شوية مراجعة وتوصل.":"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك."))+'</div></div>'+
+    /* سطر الذكر بره كارت النتيجة — تحت الكارت، مش جواه */
+    '<p class="dhikrline">'+hkDhikr()+'</p>'+
     (LES.wrong.length?'<div class="sec-title">الأخطاء</div>'+LES.wrong.map(function(w){return '<div class="card rowcard"><div style="flex:1"><div class="en">'+w.word+'</div><div class="ar">'+(w.why||"")+'</div></div></div>';}).join(""):"")+
     '<div class="chapnav" style="padding:16px 0">'+
       (LES.wrong.length?'<button class="primary" onclick="hkReviewWrong()">راجع اللي غلطت فيه ›</button>':'')+

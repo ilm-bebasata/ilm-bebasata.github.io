@@ -203,7 +203,8 @@ function hkDecorate(id){
       var d=document.createElement('p');
       d.className='dhikrline';
       d.textContent=hkDhikr();
-      if(btn.parentNode) btn.parentNode.insertBefore(d, btn);
+      /* تحت الزرار، مش بين النتيجة والزرار */
+      if(btn.parentNode) btn.parentNode.insertBefore(d, btn.nextSibling);
     }
   }
 }
