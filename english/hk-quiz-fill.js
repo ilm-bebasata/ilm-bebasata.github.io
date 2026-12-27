@@ -106,6 +106,17 @@
     var st = (typeof STORIES !== "undefined") ? STORIES.filter(function (x) { return x.id === id; })[0] : null;
     return st && st.lesson && st.lesson.quiz && st.lesson.quiz.length ? st.lesson.quiz : null;
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(run, 60); });
-  else setTimeout(run, 60);
+  /* القصص بتتحمّل على دفعات (hk-story-loader) — أول تشغيل بيحصل قبل ما الدفعات
+     توصل، فقصص كتير كانت بتفضل من غير كويز. بنعيد التشغيل لما الدفعات تخلص
+     ولما القصص تزيد، وrun نفسها بتتخطى أي قصة عندها كويز بالفعل. */
+  var lastCount = -1, tries = 0;
+  function runWhenReady() {
+    run();
+    var n = (typeof STORIES !== "undefined") ? STORIES.length : 0;
+    tries++;
+    if (n !== lastCount && tries < 40) { lastCount = n; setTimeout(runWhenReady, 900); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(runWhenReady, 60); });
+  else setTimeout(runWhenReady, 60);
+  try { document.addEventListener("hk-stories-loaded", function () { setTimeout(run, 80); }); } catch (e) {}
 })();
