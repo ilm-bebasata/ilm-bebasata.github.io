@@ -73,6 +73,11 @@
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
       var oc = row.getAttribute('onclick') || '';
+      /* كارت «كمّل من حيث وقفت»: الـonclick على الزرار جواه مش على الكارت */
+      if (oc.indexOf('openStory') < 0) {
+        var btn = row.querySelector('[onclick*=openStory]');
+        if (btn) { oc = btn.getAttribute('onclick') || ''; }
+      }
       var m = /openStory\(\'([^\']+)\'\)/.exec(oc);
       var id = m ? m[1] : '';
       var st = id ? storyOf(id) : null;
