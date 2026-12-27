@@ -671,7 +671,12 @@
       '<textarea id="hkimpText"></textarea></div>' +
       '<div class="card"><h3>بيانات الدرس</h3>' +
       '<p>عنوان القصة</p><input id="hkimpName" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #24344a;background:#0b131b;color:#e8eef5;font-size:15px">' +
-      '<p style="margin-top:10px">المستوى</p><div class="lvl" id="hkimpLvl">' +
+      '<p style="margin-top:10px">المستوى (بيتحدد أوتوماتيك)</p>' +
+      '<div id="hkimpLvAuto" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<span id="hkimpLvLine" style="font-size:13.5px;font-weight:800;color:#3FD4C0">…</span>' +
+        '<button type="button" id="hkimpLvChange" style="background:transparent;border:1px solid #24344a;color:#9FB4BE;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer">غيّر</button>' +
+      '</div>' +
+      '<div class="lvl" id="hkimpLvl" style="display:none">' +
       ["A1", "A2", "B1", "B2", "C1", "C2"].map(function (c) { return '<button data-c="' + c + '">' + c + "</button>"; }).join("") +
       "</div></div>" +
       '<button class="big" id="hkimpBuild">اعمل الدرس</button>' +
@@ -685,6 +690,27 @@
     var lv = $("hkimpLvl");
     function paint() { [].forEach.call(lv.querySelectorAll("button"), function (b) { b.classList.toggle("on", b.dataset.c === S.level); }); }
     paint();
+    /* المستوى بيتحدد من نص الكتاب نفسه (Cambridge Vocabulary Profile + طول الجملة).
+       المستخدم ما بيتسألش — بيسيب سطر واحد يقوله النتيجة، وزرار «غيّر» لو حب. */
+    function autoLine() {
+      var line = document.getElementById("hkimpLvLine");
+      if (!line) { return; }
+      var r = autoLevel(S.text || "");
+      if (!r || !r.level) {
+        S.level = S.level || "A1";
+        line.textContent = (r && r.reason === "short") ? "النص قصير — محتاج 40 كلمة على الأقل" : "مش قادر أحدد المستوى من النص ده";
+        line.style.color = "#FFC48A";
+        return;
+      }
+      S.level = r.level;
+      line.style.color = "#3FD4C0";
+      line.textContent = r.level + " — " + r.pct + "% من الكلمات تحت " + r.level + " · متوسط الجملة " + r.avg + " كلمة";
+      paint();
+    }
+    autoLine();
+    ta.addEventListener("input", autoLine);
+    var chg = document.getElementById("hkimpLvChange");
+    if (chg) { chg.onclick = function () { lv.style.display = (lv.style.display === "none") ? "flex" : "none"; }; }
     lv.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; S.level = b.dataset.c; paint(); };
     $("hkimpCancel2").onclick = close;
     $("hkimpBuild").onclick = function () {
@@ -1188,7 +1214,45 @@
     return cands.slice(0, n).map(function (c) { return c.w; });
   }
 
-  function buildLesson() {
+  /* مستوى النص أوتوماتيك: نسبة الكلمات المعروفة على كل مستوى CEFR (من VOCAB)
+   + متوسط طول الجملة كإشارة تانية. بيرجع {level, pct, avg, known, total} أو null. */
+function autoLevel(text) {
+  var ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  var V = window.VOCAB || {}, idx = {}, i, j;
+  for (i = 0; i < ORDER.length; i++) {
+    var list = V[ORDER[i]] || [];
+    for (j = 0; j < list.length; j++) {
+      var w = String((list[j] && list[j][0]) || "").toLowerCase();
+      if (w && idx[w] == null) { idx[w] = i; }
+    }
+  }
+  var toks = String(text || "").toLowerCase().match(/[a-z']+/g) || [];
+  if (toks.length < 40) { return { reason: "short" }; }
+  var counts = [0, 0, 0, 0, 0, 0], known = 0;
+  for (i = 0; i < toks.length; i++) {
+    var k = idx[toks[i]];
+    if (k != null) { counts[k]++; known++; }
+  }
+  if (known / toks.length < 0.35) { return { reason: "notenglish" }; }
+  var pick = "C2", cum = 0, pct = 0;
+  for (i = 0; i < ORDER.length; i++) {
+    cum += counts[i];
+    /* النسبة من كل كلمات النص — «قد إيه من الكتاب ده تحت المستوى ده» */
+    if (cum / known >= 0.92) { pick = ORDER[i]; pct = Math.round(cum / toks.length * 100); break; }
+    pct = Math.round(cum / toks.length * 100);
+  }
+  var sents = String(text || "").split(/[.!?]+/).filter(function (x) { return x.trim().length > 20; });
+  var avg = 0;
+  if (sents.length) {
+    var words = 0;
+    for (i = 0; i < sents.length; i++) { words += (sents[i].match(/[A-Za-z']+/g) || []).length; }
+    avg = Math.round(words / sents.length);
+  }
+  /* جمل طويلة = مستوى أعلى شوية، بس خطوة واحدة بالكتير */
+  if (avg > 18 && pick !== "C2") { pick = ORDER[Math.min(5, ORDER.indexOf(pick) + 1)]; }
+  return { level: pick, pct: pct, avg: avg, known: known, total: toks.length };
+}
+function buildLesson() {
     if (!extraGloss && !S.glossTried) {
       S.glossTried = true;
       title("بنجهز القاموس…");
