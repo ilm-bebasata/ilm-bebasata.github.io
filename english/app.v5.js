@@ -311,7 +311,7 @@ function renderLevels(){
       '<div class="badge">'+L.code+'</div>'+
       '<div style="flex:1;min-width:0">'+
         '<h3>'+L.name+'</h3>'+
-        '<p>'+L.desc+' <span class="lvl-n" dir="rtl">· '+arr.length+' قصة'+dCount(L.code)+'</span></p>'+
+        '<p>'+L.desc+' <span class="lvl-n" dir="rtl">· '+sCount(L.code,arr.length)+' قصة'+dCount(L.code)+'</span></p>'+
         '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="lvlmeta">'+cov.learned+' من '+cov.total+' كلمة · '+pct+'%</div>'+
       '</div>'+
@@ -322,13 +322,18 @@ function renderLevels(){
   hydrateIcons(box);
 }
 /* الحوارات مش قصص — بنعدّها لوحدها عشان رقم الكارت يطابق هيدر المكتبة */
-function dCount(code){try{var d=STORIES.filter(function(s){return s.level===code && s.kind==='dialogue';}).length;return d?(' · '+d+' حوارات'):'';}catch(e){return '';}}
+function sCount(code,fallback){try{var c=(window.HKLIB2&&window.HKLIB2.countsFor)?window.HKLIB2.countsFor(code):null;return c?c.stories:fallback;}catch(e){return fallback;}}
+function dCount(code){try{
+  var c=(window.HKLIB2&&window.HKLIB2.countsFor)?window.HKLIB2.countsFor(code):null;
+  if(!c) return '';
+  return (c.dialogues?(' · '+c.dialogues+' حوارات'):'')+(c.books?(' · '+c.books+(c.books===1?' كتاب':' كتب')):'');
+}catch(e){return '';}}
 function openLevel(code){libLevel=code;renderLib();go("s-lib");}
 function renderLib(){
   var arr=STORIES.filter(function(s){return s.level===libLevel && !s.imported && !s.isBook && !s.book;});
   var LV=LEVELS.filter(function(x){return x.code===libLevel;})[0]||{name:"",desc:""};
   document.getElementById("libTitle").textContent="قصص "+LV.name;
-  document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+arr.length+" قصة";
+  document.getElementById("libSub").textContent=libLevel+" · "+LV.name+" · "+sCount(libLevel,arr.length)+" قصة"+dCount(libLevel);
   var html="";
   arr.forEach(function(s){
     var pos=S.pos[s.id]||0, tot=s.chapters.length;

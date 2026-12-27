@@ -16,7 +16,8 @@ var STORIES_VOA = [
    "credit": "Text and audio: VOA Learning English (voanews.com). Adapted for VOA by Karen Leggett.",
    "audio": "https://voa-audio.voanews.eu/vle/2014/12/22/59cea7ee-599f-40d7-851e-6084533ab6b8.mp3"
   },
-  "chapters": [
+  "teaser": "A young wife sells the one thing she loves to buy her husband a gift, and he has already sold his to buy hers.",
+   "chapters": [
    {
     "title": "الفصل الأول · الدولار والتمانين سنت",
     "sentences": [

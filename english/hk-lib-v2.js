@@ -73,6 +73,23 @@
     return out;
   }
 
+  /* مصدر واحد للأرقام: المكتبة (الهيدر + الزر) ومسار المستويات بياخدوا
+     نفس العد من هنا بدل ما كل واحد يعدّ لوحده. */
+  function countsFor(code) {
+    var all = window.STORIES || [], last = {}, i, c = { stories: 0, dialogues: 0, books: 0, total: 0 };
+    for (i = 0; i < all.length; i++) { if (all[i] && all[i].id) { last[all[i].id] = i; } }
+    for (i = 0; i < all.length; i++) {
+      var s = all[i];
+      if (!s || !s.id || last[s.id] !== i || s.imported) { continue; }
+      if (levelOf(s) !== code) { continue; }
+      if (s.isBook || s.book) { c.books++; continue; }
+      if (s.kind === 'dialogue') { c.dialogues++; } else { c.stories++; }
+    }
+    c.total = c.stories + c.dialogues;
+    return c;
+  }
+  try { window.HKLIB2 = window.HKLIB2 || {}; window.HKLIB2.countsFor = countsFor; } catch (e) {}
+
   function continueTarget(list) {
     var i, s, p, best = null, bestP = -1;
     for (i = 0; i < list.length; i++) {
@@ -153,9 +170,11 @@
     }).join("");
 
     /* العدد من نفس تعريف stats.json: الحوارات مش قصص — بنعدّها لوحدها */
-    var nStories = 0, nDial = 0, qi;
-    for (qi = 0; qi < all.length; qi++) { if (all[qi] && all[qi].kind === "dialogue") { nDial++; } else { nStories++; } }
-    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + nStories + " stories" + (nDial ? (" \u00b7 " + nDial + " dialogues") : "");
+    var CNT = countsFor(code);
+    var nStories = CNT.stories, nDial = CNT.dialogues;
+    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + nStories + " stories" +
+      (nDial ? (" \u00b7 " + nDial + " dialogues") : "") +
+      (CNT.books ? (" \u00b7 " + CNT.books + (CNT.books === 1 ? " book" : " books")) : "");
     var html = '<div class="hl2">' +
       '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
 
@@ -180,7 +199,7 @@
     if (!expanded && all.length > rows.length) {
       /* الزر كان بيقول «stories» وبيعدّ الحوارات كمان (44 بدل 40) —
          والكارت في المسار بيقول 40 قصة. الاتنين بقوا نفس التفصيل. */
-      var lbl = nDial ? (all.length + ' stories and dialogues') : (all.length + ' stories');
+      var lbl = CNT.total + (nDial ? ' stories and dialogues' : ' stories');
       html += '<button class="hl2-all" onclick="HKLIB2.expand()">See all ' + lbl + ' →</button>';
     } else if (expanded && all.length > 4) {
       html += '<button class="hl2-all" onclick="HKLIB2.collapse()">Show less</button>';
