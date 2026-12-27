@@ -34,6 +34,13 @@ function startStory(id){
 }
 
 /* ---------- 1) مقدمة الدرس ---------- */
+/* عزل الاتجاه: أي مقطع لاتيني جوّه سطر عربي بيتلف حواليه ويقلب الأقواس
+   والترتيب. بنلفّه في <bdi dir="ltr"> عشان يفضل مكانه زي ما هو مكتوب. */
+function hkIsoLatin(str){
+  var t=String(str==null?"":str);
+  return t.replace(/[\x21-\x7E][\x20-\x7E]*/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>';});
+}
+
 function renderIntro(les){
   var st=LES.story;
   /* دروس مستوردة قديمة ممكن يكون ناقصها gloss/key/grammar — من غير الحمايات دي
@@ -53,7 +60,7 @@ function renderIntro(les){
   });
   var gHtml="";
   (les.grammar||[]).forEach(function(g){
-    gHtml+='<div class="card gram"><div class="gt">'+g.t+'</div><div class="gb">'+g.b+'</div></div>';
+    gHtml+='<div class="card gram"><div class="gt">'+hkIsoLatin(g.t)+'</div><div class="gb">'+hkIsoLatin(g.b)+'</div></div>';
   });
   document.getElementById("introTitle").textContent=st.titleAr;
   /* درس مستورد بنص مكسور: نقولها للطالب قبل ما يذاكر */
