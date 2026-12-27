@@ -576,11 +576,11 @@
     ar=ar.replace(/[:\uff1a]\s*$/,'.').replace(/[\u060c,]\s*$/,'.');
     var out='';
     if(ar){
-      var parts=ar.split(/([A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()]*)/),i,p;
+      var parts=ar.split(/([\(\[]?[A-Za-z][A-Za-z0-9 ,.'\u2019\-!?;:\/()\[\]]*)/),i,p;
       for(i=0;i<parts.length;i++){
         p=parts[i];
         if(!p) continue;
-        if(/^[A-Za-z]/.test(p)) out+='<bdi dir="ltr">'+esc(p)+'</bdi>';
+        if(/^[\(\[]?[A-Za-z]/.test(p)) out+='<bdi dir="ltr">'+esc(p)+'</bdi>';
         else out+=esc(p);
       }
     }
