@@ -199,11 +199,11 @@ function hkDecorate(id){
       if(xp.parentNode) xp.parentNode.insertBefore(acc, xp.nextSibling);
     }
     var btn=c.querySelector('.celbtn');
-    if(btn && !c.querySelector('.dhikrline')){
-      var d=document.createElement('p');
-      d.className='dhikrline';
-      d.textContent=hkDhikr();
-      /* تحت الزرار، مش بين النتيجة والزرار */
+    if(btn && !c.querySelector('.dhikrbox')){
+      /* بلوك بعنوان «ذكر» تحت الزرار — مكان معلن بدل سطر سايب */
+      var d=document.createElement('div');
+      d.className='dhikrbox';
+      d.innerHTML='<div class="dhikr-ttl">ذكر</div><div class="dhikr-txt">'+hkDhikr()+'</div>';
       if(btn.parentNode) btn.parentNode.insertBefore(d, btn.nextSibling);
     }
   }
@@ -486,6 +486,21 @@ function drawPathLink(box){
   w.__hkpath=1;
   window.go=w;
 })();
+/* عدد كلمات الوحدة: مصدر واحد ثابت لكل قصة.
+   gloss بيتغيّر وقت التشغيل (وحدات الترجمة بتضيف/بتدمج مفاتيح)، فالرقم كان
+   بيتنقّل 84 ↔ 78 في نفس الدقيقة. بنقفل الرقم أول مرة ونخلّيه ما ينقصش. */
+function hkUnitWords(st){
+  var K='hk_unitwords_v1';
+  var raw=Object.keys((st&&st.gloss)||{}).length;
+  if(!st||!st.id) return raw;
+  try{
+    var o=JSON.parse(localStorage.getItem(K)||'{}')||{};
+    var prev=Number(o[st.id])||0;
+    var n=Math.max(raw,prev);
+    if(n!==prev){ o[st.id]=n; localStorage.setItem(K,JSON.stringify(o)); }
+    return n;
+  }catch(e){ return raw; }
+}
 function renderPath(){
   var box=document.getElementById("pathList"); if(!box) return;
   if(typeof STORIES==="undefined"||!STORIES.length){setTimeout(renderPath,150);return;}
@@ -496,7 +511,7 @@ function renderPath(){
   if(el) el.textContent=hkT("الوحدة 1 · "+(st.titleAr||st.title), "Unit 1 · "+(st.title||st.titleAr));
   var mt=document.getElementById("pMeta");
   if(mt){
-    var lsn=st.chapters.length+3, wds=Object.keys(st.gloss||{}).length;
+    var lsn=st.chapters.length+3, wds=hkUnitWords(st);
     mt.textContent=hkEnUI()
       ? ((st.level||"A1")+" · "+lsn+(lsn===1?" lesson":" lessons")+" · "+wds+(wds===1?" word":" words"))
       : ((st.level||"A1")+" · "+lsn+" "+((lsn>=3&&lsn<=10)?"دروس":"درس")+" · "+wds+" "+((wds>=3&&wds<=10)?"كلمات":"كلمة"));
@@ -525,7 +540,7 @@ function renderPath(){
   setTimeout(function(){ drawPathLink(box); },350);
   var fm=document.getElementById("foxMsg");
   if(fm){
-    var nw=Object.keys(st.gloss||{}).length, nm=Number(st.minutes)||5;
+    var nw=hkUnitWords(st), nm=Number(st.minutes)||5;
     fm.textContent=hkEnUI()
       ? ((doneSteps?"Keep going! ":"Let's start! ")+enWords(nw)+" in "+enMins(nm))
       : ((doneSteps?"كمّل! ":"يلا نبدأ! ")+arWords(nw)+" في "+arMins(nm));

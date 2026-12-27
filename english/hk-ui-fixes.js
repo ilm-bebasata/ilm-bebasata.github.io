@@ -34,7 +34,8 @@
     var k = a.correct || 0;
     return t ? (k / t) : 1;
   }
-  function starsFor(r) { return r >= 0.999 ? 3 : r >= 0.7 ? 2 : r >= 0.5 ? 1 : 0; }
+  /* العتبات: نجمة على الأقل لمجرد إنه خلّص · 60% نجمتين · 85% تلاتة */
+  function starsFor(r) { return r >= 0.85 ? 3 : r >= 0.6 ? 2 : 1; }
   function paintStars(force) {
     var st = document.getElementById("celStars");
     if (!st) { return; }

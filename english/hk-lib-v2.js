@@ -26,6 +26,34 @@
   function esc(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+
+  /* ---------------- لغة الشاشة ----------------
+     التطبيق عربي افتراضيًا، والشاشة دي كانت كلها إنجليزي وسط تطبيق عربي.
+     T(عربي, إنجليزي) بترجّع حسب لغة الواجهة (hk_lang_v1) — اختيار المستخدم
+     في «عن التطبيق» بيتحترم، والافتراضي عربي. */
+  function ENUI() {
+    try { if (document.body && document.body.classList.contains("hk-en")) { return true; } } catch (e) {}
+    try { return String(localStorage.getItem("hk_lang_v1") || "").toLowerCase() === "en"; } catch (e) {}
+    return false;
+  }
+  function T(ar, en) { return ENUI() ? en : ar; }
+  /* عدّ عربي مصري: 1 مفرد · 2 مثنى · 3–10 جمع · 11+ مفرد */
+  function arN(n, one, two, few, many) {
+    n = Math.round(Number(n) || 0);
+    if (n === 1) { return one; }
+    if (n === 2) { return two; }
+    return n + " " + (n >= 3 && n <= 10 ? few : many);
+  }
+  function storiesN(n) { return T(arN(n, "قصة واحدة", "قصتين", "قصص", "قصة"), n + (n === 1 ? " story" : " stories")); }
+  function dialN(n) { return T(arN(n, "حوار واحد", "حوارين", "حوارات", "حوار"), n + (n === 1 ? " dialogue" : " dialogues")); }
+  function booksN(n) { return T(arN(n, "كتاب واحد", "كتابين", "كتب", "كتاب"), n + (n === 1 ? " book" : " books")); }
+  function wordsN(n) { return T(arN(n, "كلمة واحدة", "كلمتين", "كلمات", "كلمة"), n + (n === 1 ? " word" : " words")); }
+  function minsN(n) {
+    n = Math.round(Number(n) || 0);
+    return T(n === 1 ? "دقيقة" : (n === 2 ? "دقيقتين" : (n >= 3 && n <= 10 ? n + " دقايق" : n + " دقيقة")),
+             n + " min");
+  }
+  var LV_AR = { A1: "مبتدئ", A2: "ما قبل المتوسط", B1: "متوسط", B2: "فوق المتوسط", C1: "متقدم", C2: "إتقان" };
   /* سطر الشد بييجي من teaser القصة في الداتا (ومكانش بيتعرض خالص قبل كده) */
   function hookOf(s) { return (s && s.teaser) || HOOKS[s.id] || ""; }
   function wordsOf(s) {
@@ -50,7 +78,7 @@
   }
   var EN = { A1: "Beginner", A2: "Pre-Intermediate", B1: "Intermediate", B2: "Upper-Intermediate", C1: "Advanced", C2: "Mastery" };
   function levelInfo(code) {
-    return { code: code, name: EN[code] || code };
+    return { code: code, name: T(LV_AR[code] || code, EN[code] || code) };
   }
   /* مستوى القصة من خريطة المستويات (hkStoryLevels) — هي المصدر اللي التطبيق
      نفسه بيطبّقه على القصص. الاعتماد على s.level لوحده كان بيخلّي العدد
@@ -110,7 +138,7 @@
       '<div class="hl2-m">' +
         '<div class="hl2-n">' + esc(s.title) + '</div>' +
         (hook ? '<div class="hl2-h">' + esc(hook) + '</div>' : '') +
-        '<div class="hl2-meta"><em>' + w + ' words</em> · ' + (s.minutes || 0) + ' min · ' + esc(s.level) + '</div>' +
+        '<div class="hl2-meta"><em>' + wordsN(w) + '</em> · ' + minsN(s.minutes || 0) + ' · ' + esc(s.level) + '</div>' +
       '</div>' +
       (p > 0 ? '<div class="hl2-pct">' + p + '%</div>' : '<div class="hl2-pct hl2-zero">0%</div>') +
       '</button>';
@@ -134,7 +162,7 @@
     var sk = "", i;
     for (i = 0; i < 4; i++) { sk += '<div class="hl2-skel"></div>'; }
     box.innerHTML = '<div class="hl2">' +
-      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Loading\u2026</div></div>' + sk + '</div>';
+      '<div class="hl2-head"><h1>' + T("المكتبة", "Library") + '</h1><div class="hl2-sub">' + T("بتحمّل\u2026", "Loading\u2026") + '</div></div>' + sk + '</div>';
   }
 
   /* لو القصص ما نزلتش: حالة واضحة + زرار محاولة تانية — مش أرقام مؤقتة */
@@ -142,10 +170,10 @@
     document.body.classList.add("hl2-on");
     document.body.classList.add("hl2-wait");
     box.innerHTML = '<div class="hl2">' +
-      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">Not loaded</div></div>' +
-      '<div class="hl2-rec"><div class="hl2-rect">We couldn\u2019t load the stories.</div>' +
-      '<div class="hl2-recs">Check your connection and try again.</div>' +
-      '<button class="hl2-retry" onclick="HKLIB2.retry()">Try again</button></div></div>';
+      '<div class="hl2-head"><h1>' + T("المكتبة", "Library") + '</h1><div class="hl2-sub">' + T("مش محمّلة", "Not loaded") + '</div></div>' +
+      '<div class="hl2-rec"><div class="hl2-rect">' + T("القصص ما نزلتش.", "We couldn\u2019t load the stories.") + '</div>' +
+      '<div class="hl2-recs">' + T("اتأكد من النت وجرّب تاني.", "Check your connection and try again.") + '</div>' +
+      '<button class="hl2-retry" onclick="HKLIB2.retry()">' + T("حاول تاني", "Try again") + '</button></div></div>';
   }
 
   function render() {
@@ -172,37 +200,38 @@
     /* العدد من نفس تعريف stats.json: الحوارات مش قصص — بنعدّها لوحدها */
     var CNT = countsFor(code);
     var nStories = CNT.stories, nDial = CNT.dialogues;
-    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + nStories + " stories" +
-      (nDial ? (" \u00b7 " + nDial + " dialogues") : "") +
-      (CNT.books ? (" \u00b7 " + CNT.books + (CNT.books === 1 ? " book" : " books")) : "");
+    var head = code + " \u00b7 " + (info.name || "") + " \u00b7 " + storiesN(nStories) +
+      (nDial ? (" \u00b7 " + dialN(nDial)) : "") +
+      (CNT.books ? (" \u00b7 " + booksN(CNT.books)) : "");
     var html = '<div class="hl2">' +
-      '<div class="hl2-head"><h1>Library</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
+      '<div class="hl2-head"><h1>' + T("المكتبة", "Library") + '</h1><div class="hl2-sub">' + esc(head) + '</div></div>';
 
     if (ct) {
       var s = ct.story, p = pctOf(s), hk = hookOf(s);
       html += '<div class="hl2-cont">' +
         '<div class="hl2-contcv">' + (window.ART && ART[s.art] ? ART[s.art] : '') +
-          '<span class="hl2-tag">' + (ct.fresh ? 'START HERE' : 'CONTINUE') + '</span></div>' +
+          '<span class="hl2-tag">' + (ct.fresh ? T('ابدأ من هنا', 'START HERE') : T('كمّل', 'CONTINUE')) + '</span></div>' +
         '<div class="hl2-contbd">' +
           '<div class="hl2-contn">' + esc(s.title) + '</div>' +
           (hk ? '<div class="hl2-conth">' + esc(hk) + '</div>' : '') +
           '<div class="hl2-pr"><i style="width:' + (p || 3) + '%"></i></div>' +
           '<button class="hl2-go" onclick="openStory(\'' + esc(s.id) + '\')">▶ ' +
-            (ct.fresh ? 'Start · ' : 'Continue · ') + (s.minutes || 0) + ' min</button>' +
+            (ct.fresh ? T('ابدأ', 'Start') : T('كمّل', 'Continue')) + ' · ' + minsN(s.minutes || 0) + '</button>' +
         '</div></div>';
     }
 
     html += '<div class="hl2-chips">' + chips + '</div>';
-    html += '<div class="hl2-sh"><b>Stories · ' + esc(code) + '</b>' +
-      '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ Practice</button></div>';
+    html += '<div class="hl2-sh"><b>' + T('قصص', 'Stories') + ' · ' + esc(code) + '</b>' +
+      '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ ' + T('تمرين', 'Practice') + '</button></div>';
     html += shown;
     if (!expanded && all.length > rows.length) {
       /* الزر كان بيقول «stories» وبيعدّ الحوارات كمان (44 بدل 40) —
          والكارت في المسار بيقول 40 قصة. الاتنين بقوا نفس التفصيل. */
-      var lbl = CNT.total + (nDial ? ' stories and dialogues' : ' stories');
-      html += '<button class="hl2-all" onclick="HKLIB2.expand()">See all ' + lbl + ' →</button>';
+      var lbl = T(arN(CNT.total, 'قصة واحدة', 'قصتين', 'قصص', 'قصة') + (nDial ? ' وحوار' : ''),
+                  CNT.total + (nDial ? ' stories and dialogues' : ' stories'));
+      html += '<button class="hl2-all" onclick="HKLIB2.expand()">' + T('شوف كل ' + lbl + ' ←', 'See all ' + lbl + ' →') + '</button>';
     } else if (expanded && all.length > 4) {
-      html += '<button class="hl2-all" onclick="HKLIB2.collapse()">Show less</button>';
+      html += '<button class="hl2-all" onclick="HKLIB2.collapse()">' + T('أقل', 'Show less') + '</button>';
     }
     html += '</div>';
 

@@ -28,7 +28,8 @@
   function enMode() {
     var l = level();
     if (!isPlus(l)) return false;
-    if (lsGet(K_MODE, 'en') === 'ar') return false;
+    /* الافتراضي عربي: سطور الترجمة ظاهرة. الوضع الإنجليزي بس لو المستخدم اختاره بنفسه. */
+    if (lsGet(K_MODE, 'ar') !== 'en') return false;
     return true;
   }
 

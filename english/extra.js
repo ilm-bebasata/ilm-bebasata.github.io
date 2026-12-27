@@ -285,7 +285,10 @@ function cardAgain(){var k=FC.deck.splice(FC.i,1)[0];FC.deck.push(k);FC.flip=fal
 
 /* ============ تشغيل ============ */
 var _go=go;
-go=function(id){_go(id);if(id==="s-vocab")renderVocab();if(id==="s-mine")renderMine();if(id==="s-cards"){if(!FC.deck.length){startCards();}else{renderCards();}}if(id==="s-levels")renderHome();if(id==="s-lib")renderLib();};
+go=function(id){
+  /* شيت الكلمة كان بيفضل مفتوح فوق الشاشة الجديدة بعد التنقل — بيتقفل مع أي انتقال */
+  try{closeSheet();}catch(e){}
+  _go(id);if(id==="s-vocab")renderVocab();if(id==="s-mine")renderMine();if(id==="s-cards"){if(!FC.deck.length){startCards();}else{renderCards();}}if(id==="s-levels")renderHome();if(id==="s-lib")renderLib();};
 touchStreak();
 renderHome();renderLib();renderMine();renderVocab();
 document.getElementById("sheetBg").addEventListener("click",closeSheet);

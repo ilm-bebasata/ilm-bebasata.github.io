@@ -102,7 +102,8 @@
       + "#" + OV_ID + " .hkl-score{text-align:center;padding:6px 0 2px}"
       + "#" + OV_ID + " .hkl-big{font-size:34px;font-weight:800;direction:ltr}"
       + "#" + OV_ID + " .hkl-sub{color:#9FB4BE;font-size:13px;margin-top:4px}"
-      + ".hkl-open{display:block;width:100%;margin:10px 0 0;height:44px;border-radius:12px;border:1px dashed #2FD3B0;background:transparent;color:#2FD3B0;font-size:14px;font-weight:800;cursor:pointer}";
+      + ".hkl-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 10px;padding:0 16px;border-radius:14px;border:0;background:#1FBFA0;color:#06251F;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(31,191,160,.28)}"
+      + ".hkl-open:active{transform:scale(.99)}";
         c.textContent += "#hkListenOv .hkl-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
     c.textContent += "#hkListenOv .hkl-card{overflow:visible;padding-bottom:20px}";
     document.head.appendChild(c);
@@ -233,7 +234,8 @@
     b.className = "hkl-open";
     b.textContent = "🎧 استماع وتهجئة — 5 كلمات من الدرس";
     b.onclick = function () { open(st.id); };
-    host.appendChild(b);
+    /* فوق الطية: فوق محتوى المقدمة، مش آخر حاجة بعد سكرول */
+    host.insertBefore(b, host.firstChild);
   }
   try {
     var mo = new MutationObserver(function () { addIntroButton(); });

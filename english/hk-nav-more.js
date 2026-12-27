@@ -123,6 +123,14 @@
     grid.appendChild(item('🎚️', 'المستويات', 'A1 → C2 · اختار مستواك', function () {
       if (typeof window.go === 'function') { go('s-levels'); }
     }));
+    /* «غيّر مستواي»: اختبار المستوى كان مدفون — مكانه الطبيعي هنا وفي «التقدم» */
+    grid.appendChild(item('🎯', 'غيّر مستواي', 'اختبار 20 سؤال يحدد مستواك', function () {
+      closeSheet();
+      setTimeout(function () {
+        if (window.HKLevelTest && typeof HKLevelTest.open === 'function') { try { HKLevelTest.open(); return; } catch (e) {} }
+        if (typeof window.go === 'function') { go('s-levels'); }
+      }, 140);
+    }));
     grid.appendChild(item('✎', 'تدريب', 'اختبار كلمات ومراجعة', function () {
       var b = document.getElementById('hkpPathBtn');
       if (b) { b.click(); return; }

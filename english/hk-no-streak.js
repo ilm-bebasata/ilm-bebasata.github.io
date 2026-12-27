@@ -70,8 +70,21 @@
     } catch (e) {}
   }
 
+  /* شيب الستريك جوه كارت «التقدم» كان بيفلت من hideNodes لأنه جزء من كارت أكبر:
+     «ستريك · 11 يوم» + سطر استرجاع الستريك. بيتشال هو بس، والكارت يفضل شغال. */
+  function hideChip() {
+    var els = document.querySelectorAll('.hksf-top, .hksf-num, .hksf-unit, .hksf-restore, .hksf-line, [class*="hksf-streak"]');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (!e || e.classList.contains('hk-ns-hide')) { continue; }
+      var t = (e.textContent || '');
+      if (t.indexOf('ستريك') < 0 && t.indexOf('Streak') < 0) { continue; }
+      e.classList.add('hk-ns-hide');
+    }
+  }
   function run() {
     try { hideNodes(); } catch (e) {}
+    try { hideChip(); } catch (e) {}
     try { killLogic(); } catch (e) {}
   }
 

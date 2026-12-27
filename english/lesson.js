@@ -339,12 +339,12 @@ function finishExercises(){
     '<div class="card result"><div class="rnum">'+pct+'%</div>'+
     '<div class="rsub">'+LES.correct+' من '+total+' صح · دقة '+pct+'%</div>'+
     '<div class="rtxt">'+(LES.correct===total?"ممتاز! كل الإجابات صح.":(LES.correct>=total*0.7?"كويس جدًا، شوية مراجعة وتوصل.":"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك."))+'</div></div>'+
-    /* سطر الذكر بره كارت النتيجة — تحت الكارت، مش جواه */
-    '<p class="dhikrline">'+hkDhikr()+'</p>'+
     (LES.wrong.length?'<div class="sec-title">الأخطاء</div>'+LES.wrong.map(function(w){return '<div class="card rowcard"><div style="flex:1"><div class="en">'+w.word+'</div><div class="ar">'+(w.why||"")+'</div></div></div>';}).join(""):"")+
     '<div class="chapnav" style="padding:16px 0">'+
       (LES.wrong.length?'<button class="primary" onclick="hkReviewWrong()">راجع اللي غلطت فيه ›</button>':'')+
-      '<button onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>';
+      '<button onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>'+
+    /* الذكر في مكانه المعلن: بلوك بعنوان «ذكر» في آخر الشاشة — مش سطر سايب وسط المحتوى */
+    '<div class="dhikrbox"><div class="dhikr-ttl">ذكر</div><div class="dhikr-txt">'+hkDhikr()+'</div></div>';
   /* الاحتفال لازم يظهر مرة في كل درس — كان بيتخطى تماماً */
   try {
     if (typeof window.hkShowCelebrate === "function") { window.hkShowCelebrate(); }

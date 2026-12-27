@@ -86,7 +86,8 @@
       + "#" + OV_ID + " .hkr-score{text-align:center;padding:6px 0 2px}"
       + "#" + OV_ID + " .hkr-big{font-size:34px;font-weight:800;direction:ltr}"
       + "#" + OV_ID + " .hkr-sub{color:#9FB4BE;font-size:13px;margin-top:4px}"
-      + ".hkr-open{display:block;width:100%;margin:10px 0 0;height:44px;border-radius:12px;border:1px dashed #FFC36B;background:transparent;color:#FFC36B;font-size:14px;font-weight:800;cursor:pointer}";
+      + ".hkr-open{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:0 0 10px;padding:0 16px;border-radius:14px;border:0;background:#F5A524;color:#2A1A00;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(245,165,36,.26)}"
+      + ".hkr-open:active{transform:scale(.99)}";
     c.textContent += "#hkReadOv .hkr-card *{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word;max-width:100%}";
     c.textContent += "#hkReadOv .hkr-card{overflow:visible;padding-bottom:20px}";
     document.head.appendChild(c);
@@ -203,7 +204,8 @@
     b.className = "hkr-open";
     b.textContent = "🗣️ اقرا بصوت عالي — 3 جمل";
     b.onclick = function () { open(st.id); };
-    host.appendChild(b);
+    /* فوق الطية: فوق محتوى المقدمة */
+    host.insertBefore(b, host.firstChild);
   }
   try {
     var mo = new MutationObserver(function () { addIntroButton(); });
