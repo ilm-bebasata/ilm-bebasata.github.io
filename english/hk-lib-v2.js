@@ -178,7 +178,10 @@
       '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ Practice</button></div>';
     html += shown;
     if (!expanded && all.length > rows.length) {
-      html += '<button class="hl2-all" onclick="HKLIB2.expand()">See all ' + all.length + ' stories →</button>';
+      /* الزر كان بيقول «stories» وبيعدّ الحوارات كمان (44 بدل 40) —
+         والكارت في المسار بيقول 40 قصة. الاتنين بقوا نفس التفصيل. */
+      var lbl = nDial ? (all.length + ' stories and dialogues') : (all.length + ' stories');
+      html += '<button class="hl2-all" onclick="HKLIB2.expand()">See all ' + lbl + ' →</button>';
     } else if (expanded && all.length > 4) {
       html += '<button class="hl2-all" onclick="HKLIB2.collapse()">Show less</button>';
     }

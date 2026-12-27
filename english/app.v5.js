@@ -311,7 +311,7 @@ function renderLevels(){
       '<div class="badge">'+L.code+'</div>'+
       '<div style="flex:1;min-width:0">'+
         '<h3>'+L.name+'</h3>'+
-        '<p>'+L.desc+' <span class="lvl-n" dir="rtl">· '+arr.length+' قصة</span></p>'+
+        '<p>'+L.desc+' <span class="lvl-n" dir="rtl">· '+arr.length+' قصة'+dCount(L.code)+'</span></p>'+
         '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="lvlmeta">'+cov.learned+' من '+cov.total+' كلمة · '+pct+'%</div>'+
       '</div>'+
@@ -321,6 +321,8 @@ function renderLevels(){
   box.innerHTML=html;
   hydrateIcons(box);
 }
+/* الحوارات مش قصص — بنعدّها لوحدها عشان رقم الكارت يطابق هيدر المكتبة */
+function dCount(code){try{var d=STORIES.filter(function(s){return s.level===code && s.kind==='dialogue';}).length;return d?(' · '+d+' حوارات'):'';}catch(e){return '';}}
 function openLevel(code){libLevel=code;renderLib();go("s-lib");}
 function renderLib(){
   var arr=STORIES.filter(function(s){return s.level===libLevel && !s.imported && !s.isBook && !s.book;});
