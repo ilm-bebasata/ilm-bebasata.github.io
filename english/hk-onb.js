@@ -186,6 +186,8 @@
     document.getElementById('obGo').onclick = step4b;
     document.getElementById('obSkip').onclick = function () {
       try { ST.level = String(ls(K_LEVEL) || 'A1').toUpperCase(); } catch (e) {}
+      /* «تخطّي» لازم يسيب مستوى محفوظ، وإلا بوابة المستوى تفضل ترجّع المستخدم للبيت */
+      try { if (!ls(K_LEVEL)) { lset(K_LEVEL, ST.level || 'A1'); } } catch (e) {}
       finish(false);
     };
     document.getElementById('obHave').onclick = function () {

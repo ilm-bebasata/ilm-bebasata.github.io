@@ -201,7 +201,19 @@
   }
 
   function gate() {
-    if (get()) return false;
+    if (get()) { gate._sent = false; return false; }
+    /* الأونبوردنج ممكن يسلّم مستوى في حالته من غير ما يكتب المفتاح الأساسي
+       (ده اللي كان بيحصل مع «تخطّي دلوقتي»): نتبنّاه بدل ما نلفّ المستخدم على شاشة المستوى. */
+    try {
+      var obS = JSON.parse(localStorage.getItem('hk_onb_v1') || 'null');
+      if (obS && obS.done && obS.level && /^(A1|A2|B1|B2|C1|C2)$/.test(String(obS.level).toUpperCase())) {
+        try { set(String(obS.level).toUpperCase(), 'onboarding'); } catch (e0) {}
+        if (get()) { gate._sent = false; return false; }
+      }
+    } catch (e1) {}
+    /* نلفّ المستخدم على شاشة المستوى مرة واحدة بس — قبل كده كان بيتنادى كل ثانية
+       (من renderPath) فالصفحة ترجع لفوق والمكتبة وكلماتي يقفلوا في أقل من ثانية. */
+    if (gate._sent) return true;
     /* الأونبوردنغ نفسه بيسأل عن المستوى (سؤال 1 من 2)، فمينفعش نقلب الشاشة
        لـ«اختار مستواك» وهو لسه شغّال — ده كان بيخلي التطبيق يفتح على شاشة
        المستوى ورا شاشة الترحيب بدل ما يفتح على المسار. */
@@ -214,7 +226,11 @@
       var onbS = JSON.parse(localStorage.getItem('hk_onb_v1') || 'null');
       if (!onbS || !onbS.done) return false;
     } catch (e) {}
-    try { if (typeof window.go === 'function') window.go('s-levels'); } catch (e) {}
+    gate._sent = true;
+    try {
+      var cur = document.querySelector('section.screen.on');
+      if (!cur || cur.id !== 's-levels') { if (typeof window.go === 'function') window.go('s-levels'); }
+    } catch (e) {}
     return true;
   }
   function emptyPath() {
