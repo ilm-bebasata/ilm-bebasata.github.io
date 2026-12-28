@@ -336,14 +336,16 @@
       chooseList({ options: shuffle([it.ar].concat(others)), answer: it.ar }, body, "");
       return;
     }
-    chooseList(it, body, it.promptAr || "اختار الإجابة الصح");
+    var pr = it.promptAr || (it.ar ? "إيه الكلمة اللي معناها «" + it.ar + "»؟" : "اختار الإجابة الصح");
+    chooseList(it, body, pr);
   }
   function renderListen(it, body) {
-    body.appendChild(header(it.promptAr || "اسمع واختار المعنى"));
-    var b = el("button", "playBtn", "🔊 اسمع");
+    body.appendChild(header(it.promptAr || "اسمع الكلمة في جملة واختار معناها"));
+    var b = el("button", "playBtn", "🔊 اسمع الجملة");
     b.onclick = function () { playFile(it.audioUrl); };
     body.appendChild(b);
     playFile(it.audioUrl);
+    if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
     chooseList(it, body, "");
   }
 
@@ -483,7 +485,8 @@
 
   /* ===== ترتيب الحروف: المربع بيسيب مكانه والبلاكة بترجع ===== */
   function renderOrder(it, body) {
-    body.appendChild(header(it.promptAr || "كوّن الكلمة"));
+    body.appendChild(header(it.promptAr || "رتّب الحروف عشان تكوّن الكلمة"));
+    if (it.ar) body.appendChild(el("div", "hintLine", "المعنى: " + it.ar));
     var target = String(it.answer || it.tifinagh || "");
     var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
     var slots = el("div", "seq"), bank = el("div", "bank"), picked = [];

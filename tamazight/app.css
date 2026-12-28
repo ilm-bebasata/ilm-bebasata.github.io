@@ -151,3 +151,5 @@ body{
   border:2px dashed var(--border);border-radius:var(--r16);touch-action:none}
 .tile.used{opacity:.28;pointer-events:none}
 .seq .slot.filled{cursor:pointer}
+.sentLine{direction:ltr;text-align:center;color:var(--ink2);font-size:14.5px;line-height:1.7;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin:0 0 14px}
