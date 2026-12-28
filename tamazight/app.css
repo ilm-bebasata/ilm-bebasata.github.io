@@ -158,3 +158,6 @@ body{
   color:var(--ink);border-radius:8px;padding:3px 10px;font:900 10.5px/1.2 inherit;letter-spacing:.8px;white-space:nowrap}
 .node .startBubble:after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:#0E1A1F;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
 .nodes{padding-top:22px}
+.levels{scrollbar-width:none;-ms-overflow-style:none}
+.levels::-webkit-scrollbar{display:none}
+#sPath{scrollbar-width:thin}
