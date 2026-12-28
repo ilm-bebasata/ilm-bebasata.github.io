@@ -161,107 +161,83 @@
     return el("h2", "qTitle", prompt || "");
   }
 
+  function optButton(text, sub) {
+    var o = el("button", "opt", "<span class='tif'>" + text + "</span>" + (sub ? "<small style='color:#A9BDC4;font-size:12px;display:block'>" + sub + "</small>" : ""));
+    return o;
+  }
+
+  function renderOptions(it, body, opts, correct, prompt) {
+    body.appendChild(header(prompt));
+    var box = el("div", "opts" + (opts.length <= 2 ? " two" : ""));
+    var picked = null;
+    opts.forEach(function (t) {
+      var o = optButton(t, "");
+      o.onclick = function () {
+        if (Q.locked) return;
+        [].forEach.call(box.children, function (c) { c.classList.remove("sel"); });
+        o.classList.add("sel"); picked = t;
+        $("btnCheck").disabled = false;
+      };
+      box.appendChild(o);
+    });
+    body.appendChild(box);
+    Q.check = function () { if (picked === null) return; answer(picked === correct, correct, box, picked); };
+    $("btnCheck").disabled = true;
+  }
+
   function renderListen(it, body) {
-    body.appendChild(header(it.promptAr || "اسمع واختار"));
+    var prompt = it.promptAr || "اسمع واختار";
+    body.appendChild(header(prompt));
     var b = el("button", "playBtn", "🔊 اسمع");
     b.onclick = function () { play(AUD[it.audioUrl]); };
     body.appendChild(b);
     play(AUD[it.audioUrl]);
-    var opts = el("div", "opts two");
-    var correct = it.tifinagh;
-    var list = shuffle([correct].concat(distractors(correct, 3)));
-    var picked = null;
-    list.forEach(function (t) {
-      var o = el("button", "opt", "<span class='tif'>" + t + "</span>");
-      o.onclick = function () {
-        if (Q.locked) return;
-        [].forEach.call(opts.children, function (c) { c.classList.remove("sel"); });
-        o.classList.add("sel"); picked = t;
-        $("btnCheck").disabled = false;
-      };
-      opts.appendChild(o);
-    });
-    body.appendChild(opts);
-    Q.check = function () {
-      if (picked === null) return;
-      answer(picked === correct, correct, opts, picked);
-    };
-    $("btnCheck").disabled = true;
+    var opts = it.options && it.options.length ? it.options : [it.answer];
+    renderOptions(it, body, opts, it.answer, "");
   }
 
   function renderChoice(it, body) {
-    body.appendChild(header(it.promptAr || ("إيه معنى " + it.tifinagh + "؟")));
-    var opts = el("div", "opts two");
-    var correct, list;
-    if (it.kind === "letter") {
-      correct = it.tifinagh;
-      list = shuffle([correct].concat(it.distractors || distractors(correct, 2)));
-    } else {
-      correct = it.tifinagh;
-      var others = [];
-      Q.items.forEach(function (x) { if (x !== it && x.tifinagh && x.tifinagh !== correct) others.push(x.tifinagh); });
-      list = shuffle([correct].concat(shuffle(others).slice(0, 3)));
-    }
-    var picked = null;
-    list.forEach(function (t) {
-      var o = el("button", "opt", "<span class='tif'>" + t + "</span>" + (letterOf(t) && letterOf(t).latin ? "<small style='color:#A9BDC4;font-size:12px;direction:ltr;display:block'>" + letterOf(t).latin + "</small>" : ""));
-      o.onclick = function () {
-        if (Q.locked) return;
-        [].forEach.call(opts.children, function (c) { c.classList.remove("sel"); });
-        o.classList.add("sel"); picked = t;
-        $("btnCheck").disabled = false;
-      };
-      opts.appendChild(o);
-    });
-    body.appendChild(opts);
-    Q.check = function () { if (picked === null) return; answer(picked === correct, correct, opts, picked); };
-    $("btnCheck").disabled = true;
+    var prompt = it.promptAr || ("إيه معنى " + it.tifinagh + "؟");
+    if (it.emoji) prompt = prompt + " " + it.emoji;
+    var opts = (it.options && it.options.length) ? it.options : [it.answer];
+    renderOptions(it, body, opts, it.answer, prompt);
   }
 
   function renderWrite(it, body) {
     body.appendChild(header(it.promptAr || "اكتب"));
-    if (it.kind === "letter") {
-      body.appendChild(el("div", "bigLetter", it.tifinagh));
-      body.appendChild(el("div", "latin", it.name || ""));
-      body.appendChild(el("div", "muted", "اكتب نطق الحرف بحروف لاتينية"));
-    } else {
-      body.appendChild(el("div", "bigLetter", it.tifinagh));
-      body.appendChild(el("div", "latin", it.latin || ""));
-      body.appendChild(el("div", "muted", "اكتب الكلمة بالحروف اللاتينية"));
-    }
+    if (it.emoji) body.appendChild(el("div", "bigLetter", it.emoji));
+    else body.appendChild(el("div", "bigLetter", it.tifinagh || ""));
+    body.appendChild(el("div", "latin", it.latin || ""));
+    body.appendChild(el("div", "muted", "اكتب الكلمة بالحروف اللاتينية"));
     var inp = el("input", "writeIn");
     inp.setAttribute("autocapitalize", "off");
     inp.setAttribute("autocomplete", "off");
-    inp.placeholder = "…";
     body.appendChild(inp);
-    var target = String(it.latin || "").toLowerCase().replace(/[^a-z]/g, "");
+    var target = String(it.answer || it.latin || "").toLowerCase().replace(/[^a-z]/g, "");
     inp.addEventListener("input", function () { $("btnCheck").disabled = !inp.value.trim(); });
     Q.check = function () {
       var v = inp.value.trim().toLowerCase().replace(/[^a-z]/g, "");
-      var ok = v && (v === target || target.indexOf(v) === 0);
-      answer(ok, target, null, null);
+      answer(v && v === target, target, null, null);
     };
     $("btnCheck").disabled = true;
     setTimeout(function () { try { inp.focus(); } catch (e) {} }, 150);
   }
 
   function renderMatch(it, body) {
-    body.appendChild(header(it.promptAr || "وصّل كل حرف بصوته"));
-    var letters = (it.letters || []).slice(0, 4);
-    var pairs = letters.map(function (t) { return { t: t, ar: (letterOf(t) || {}).ar || "—" }; });
+    body.appendChild(header(it.promptAr || "وصّل كل كلمة بمعناها"));
+    var pairs = (it.pairs && it.pairs.length) ? it.pairs : [{ tifinagh: it.tifinagh, ar: it.ar }];
+    pairs = pairs.slice(0, 4);
     var left = el("div", "pairs");
     var right = el("div", "pairs");
     var sel = null, matched = 0;
     shuffle(pairs).forEach(function (p) {
-      var b = el("button", "pairBtn", p.t);
-      b.setAttribute("data-k", p.t);
-      b.onclick = function () { pick(b, p.t, "t"); };
+      var b = el("button", "pairBtn", p.tifinagh);
+      b.onclick = function () { pick(b, p.tifinagh, "t"); };
       left.appendChild(b);
     });
     shuffle(pairs).forEach(function (p) {
       var b = el("button", "pairBtn", p.ar);
-      b.setAttribute("data-k", p.t);
-      b.onclick = function () { pick(b, p.t, "ar"); };
+      b.onclick = function () { pick(b, p.tifinagh, "ar"); };
       right.appendChild(b);
     });
     function pick(btn, key, side) {
@@ -274,25 +250,24 @@
         sel.btn.classList.add("done"); sel.btn.classList.remove("sel");
         sel = null; matched++;
         setFb(true, "صح ✓");
-        if (matched === pairs.length) { Q.check = function () { answer(true, "", null, null); }; $("btnCheck").disabled = false; }
+        if (matched === pairs.length) { $("btnCheck").disabled = false; }
       } else {
         btn.classList.add("bad");
-        var s = sel; sel = null;
+        var prev = sel; sel = null;
         setFb(false, "مش مطابق — جرّب تاني");
-        setTimeout(function () { btn.classList.remove("bad"); if (s) s.btn.classList.remove("sel"); }, 600);
+        setTimeout(function () { btn.classList.remove("bad"); if (prev) prev.btn.classList.remove("sel"); }, 600);
       }
     }
     body.appendChild(left);
     body.appendChild(right);
-    Q.check = null;
+    Q.check = function () { answer(true, "", null, null); };
     $("btnCheck").disabled = true;
-    $("btnCheck").textContent = "تحقق";
   }
 
   function renderOrder(it, body) {
     body.appendChild(header(it.promptAr || "رتّب الحروف"));
-    var letters = (it.letters || []).slice(0, 3);
-    var target = letters.join("");
+    var target = String(it.answer || it.tifinagh || "");
+    var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
     var seq = el("div", "seq");
     var picked = [];
     var pool = el("div", "opts two");
@@ -310,7 +285,6 @@
     });
     for (var i = 0; i < letters.length; i++) seq.appendChild(el("div", "slot"));
     body.appendChild(seq);
-    body.appendChild(el("div", "muted", "الترتيب المطلوب: " + target));
     body.appendChild(pool);
     Q.check = function () { answer(picked.join("") === target, target, null, null); };
     $("btnCheck").disabled = true;
