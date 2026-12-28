@@ -113,7 +113,7 @@
               it.arDisplay = it.arDisplay || letterAr(it.tifinagh);
               var dis = (it.distractors && it.distractors.length) ? it.distractors : shuffle(LETTERS.filter(function (x) { return x !== it.tifinagh; })).slice(0, 2);
               it.options = shuffle([it.tifinagh].concat(dis));
-              it.promptAr = "اختار شكل الحرف اللي صوته زي «" + it.arDisplay + "»";
+              it.promptAr = it.audioUrl ? "اسمع الحرف واختار شكله الصح" : "اختار شكل الحرف اللي صوته زي «" + it.arDisplay + "»";
               if (ex === "write") it.inputMode = "trace";
             } else if (k === "drill" || k === "exam") {
               var pool = (it.letters && it.letters.length) ? it.letters.slice() : LETTERS.slice();
@@ -178,12 +178,12 @@
       card.appendChild(el("h3", null, u.titleAr));
       card.appendChild(el("div", "sub", playable ? (u.lessons.length + " دروس") : "قريبًا"));
       var nodes = el("div", "nodes");
-      (u.lessons || []).forEach(function (l) {
+      (u.lessons || []).forEach(function (l, idx) {
         var done = !!S.done[l.id];
         var can = !!(l.items && l.items.length);
         var isNext = !done && can && !nextFound; if (isNext) nextFound = true;
         var b = el("button", "node" + (done ? " done" : "") + (isNext ? " now" : "") + (can ? "" : " lock"));
-        b.innerHTML = "<span class='circle'>" + (done ? "✓" : (isNext ? "★" : (can ? "•" : "🔒"))) + "</span>" +
+        b.innerHTML = "<span class='circle'>" + (done ? "✓" : (isNext ? "★" : (can ? String(idx + 1) : "🔒"))) + "</span>" +
           (isNext ? "<span class='startBubble'>START</span>" : "");
         if (can) b.onclick = function () { startLesson(l); };
         else b.onclick = function () { note("الدرس ده لسه مش جاهز."); };
@@ -334,6 +334,15 @@
       body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
       var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
       chooseList({ options: shuffle([it.ar].concat(others)), answer: it.ar }, body, "");
+      return;
+    }
+    if (it.kind === "letter" && it.audioUrl) {
+      body.appendChild(header(it.promptAr || "اسمع الحرف واختار شكله الصح"));
+      var lb = el("button", "playBtn", "🔊 اسمع الحرف");
+      lb.onclick = function () { playFile(it.audioUrl); };
+      body.appendChild(lb);
+      playFile(it.audioUrl);
+      chooseList(it, body, "");
       return;
     }
     var pr = it.promptAr || (it.ar ? "إيه الكلمة اللي معناها «" + it.ar + "»؟" : "اختار الإجابة الصح");

@@ -161,3 +161,7 @@ body{
 .levels{scrollbar-width:none;-ms-overflow-style:none}
 .levels::-webkit-scrollbar{display:none}
 #sPath{scrollbar-width:thin}
+/* مفيش شريط سكرول ظاهر في أي مكان */
+html,body,#sPath,.levels{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#sPath::-webkit-scrollbar,.levels::-webkit-scrollbar{display:none;width:0;height:0}
+.node .circle{font-size:23px;font-weight:900;letter-spacing:0}
