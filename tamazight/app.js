@@ -92,9 +92,26 @@
 
   /* ===== كروت الكلمات ===== */
   var WORDS = {}, ARPOOL = [];
+  var EMOJI = {
+    "حاسوب": "💻", "ساعة": "⌚", "مطر": "🌧️", "حصان": "🐴", "قمر": "🌙", "شهر": "📅", "شمس": "☀️",
+    "ماء": "💧", "نار": "🔥", "خبز": "🍞", "لحم": "🥩", "تين": "🍈", "زيتون": "🫒", "ملح": "🧂",
+    "شاي": "🍵", "قهوة": "☕", "حليب": "🥛", "بيض": "🥚", "سمك": "🐟", "دجاج": "🐔", "بقرة": "🐄",
+    "كلب": "🐕", "قط": "🐈", "طير": "🐦", "أسد": "🦁", "فيل": "🐘", "جمل": "🐪", "غنم": "🐑",
+    "بيت": "🏠", "باب": "🚪", "نافذة": "🪟", "كتاب": "📖", "قلم": "✏️", "ورقة": "📄", "مدرسة": "🏫",
+    "سوق": "🏪", "طريق": "🛣️", "جبل": "⛰️", "بحر": "🌊", "شجرة": "🌳", "زهرة": "🌸", "عين": "👁️",
+    "يد": "✋", "فم": "👄", "قلب": "❤️", "ولد": "👦", "بنت": "👧", "امرأة": "👩", "أب": "👨",
+    "أم": "👩‍🦰", "أخ": "🧑", "أخت": "👧", "أحمر": "🔴", "أخضر": "🟢", "أزرق": "🔵", "أصفر": "🟡",
+    "أبيض": "⚪", "أسود": "⚫", "واحد": "1️⃣", "اثنان": "2️⃣", "ثلاثة": "3️⃣", "أربعة": "4️⃣",
+    "خمسة": "5️⃣", "ستة": "6️⃣", "سبعة": "7️⃣", "ثمانية": "8️⃣", "تسعة": "9️⃣", "عشرة": "🔟",
+    "صباح": "🌅", "ليل": "🌙", "يوم": "📆", "سنة": "🗓️", "طعام": "🍽️", "سماء": "🌌", "أرض": "🏞️",
+    "ريح": "🌬️", "ثلج": "❄️", "طماطم": "🍅", "بطاطا": "🥔", "زيت": "🫗", "عسل": "🍯", "موز": "🍌",
+    "برتقال": "🍊", "عنب": "🍇", "ليمون": "🍋", "تفاح": "🍎", "حقيبة": "🎒", "مفتاح": "🔑", "كرسي": "🪑"
+  };
+  function emo(ar) { return EMOJI[String(ar || "").trim()] || ""; }
   function wordCard(t) {
     var w = WORDS[t] || {};
-    return "<div class='wcard'><div class='wtif'>" + t + "</div>" +
+    var em = emo(w.ar);
+    return "<div class='wcard'>" + (em ? "<div class='wemoji'>" + em + "</div>" : "") + "<div class='wtif'>" + t + "</div>" +
       (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
       (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
   }
@@ -173,14 +190,15 @@
     var L = levelOf(curLevel), wrap = $("pathWrap");
     wrap.innerHTML = "";
     $("hudXp").textContent = S.xp + " نقطة";
-    $("hudStreak").textContent = Object.keys(S.done).length + " درس ✓";
+    $("hudStreak").innerHTML = "<img class='hudFox' src='assets/png/fox-happy.png' alt=''>" + Object.keys(S.done).length;
     if (!L) return;
     if (L.locked) { wrap.appendChild(el("div", "unit", "<h3>" + L.titleAr + "</h3><div class='sub'>قريبًا</div>")); return; }
     var nextFound = false;
     (L.units || []).forEach(function (u) {
       var playable = (u.lessons || []).some(function (l) { return l.items && l.items.length; });
       var card = el("div", "unit");
-      card.appendChild(el("h3", null, u.titleAr));
+      var unitDone = (u.lessons || []).length > 0 && (u.lessons || []).every(function (l) { return !!S.done[l.id]; });
+      card.appendChild(el("h3", null, u.titleAr + (unitDone ? " <span class='cup'>🏆</span>" : "")));
       card.appendChild(el("div", "sub", playable ? (u.lessons.length + " دروس") : "قريبًا"));
       var nodes = el("div", "nodes");
       (u.lessons || []).forEach(function (l, idx) {
@@ -188,7 +206,10 @@
         var can = !!(l.items && l.items.length);
         var isNext = !done && can && !nextFound; if (isNext) nextFound = true;
         var b = el("button", "node" + (done ? " done" : "") + (isNext ? " now" : "") + (can ? "" : " lock"));
-        b.innerHTML = "<span class='circle'>" + (done ? "✓" : (isNext ? "★" : (can ? String(idx + 1) : "🔒"))) + "</span>" +
+        var lastInUnit = idx === (u.lessons.length - 1);
+        var face = done ? "✓" : (isNext ? "★" : (can ? String(idx + 1) : "🔒"));
+        if (can && lastInUnit && !done) face = "🎁";
+        b.innerHTML = "<span class='circle" + (can && lastInUnit ? " chest" : "") + "'>" + face + "</span>" +
           (isNext ? "<span class='startBubble'>START</span>" : "");
         if (can) b.onclick = function () { startLesson(l); };
         else b.onclick = function () { note("الدرس ده لسه مش جاهز."); };
@@ -229,12 +250,20 @@
     fill.style.width = pct + "%";
     fill.style.background = pct >= 70 ? "#F2A03D" : "#3FD4C0";
   }
-  function setFb() { var f = $("fb"); f.className = "fb"; f.innerHTML = ""; f.style.display = "none"; }
-  function showSheet(kind, html) {
+  function setFb() {
     var f = $("fb");
+    f.className = "fb"; f.innerHTML = ""; f.style.display = "none";
+    var b = $("btnCheck"), foot = $("lessonFoot");
+    if (b && foot && b.parentNode !== foot) foot.appendChild(b);
+    document.body.classList.remove("sheetOpen");
+  }
+  function showSheet(kind, html) {
+    var f = $("fb"), b = $("btnCheck");
     f.className = "fb sheet " + kind;
     f.innerHTML = html;
     f.style.display = "block";
+    document.body.classList.add("sheetOpen");
+    if (b) f.appendChild(b);
   }
   function header(t) { return el("h2", "qTitle", t || ""); }
 
@@ -276,7 +305,7 @@
       var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
       var extra = (it.kind !== "letter" && it.tifinagh) ? wordCard(it.tifinagh) : "";
       showSheet("good", "<div class='sheetTitle'>" + praise + "</div>" + extra +
-        (Q.streak >= 3 ? "<div class='combo'>" + Q.streak + " IN A ROW</div>" : ""));
+        (Q.streak >= 3 ? "<div class='combo' dir='ltr'>" + Q.streak + " IN A ROW</div>" : ""));
     } else {
       Q.wrong++; Q.streak = 0; Q.hearts = Math.max(0, Q.hearts - 1);
       paintHearts(); tone(false);
@@ -303,7 +332,9 @@
 
   function optionBtn(text) {
     var w = WORDS[text] || {};
-    return el("button", "opt", "<span class='tif'>" + text + "</span>" +
+    var em = emo(w.ar || text);
+    return el("button", "opt", (em ? "<span class='oemoji'>" + em + "</span>" : "") +
+      "<span class='tif'>" + text + "</span>" +
       (w.latin ? "<small dir='ltr'>" + w.latin + "</small>" : ""));
   }
   function markOptions(box, correct, picked, ok) {
@@ -496,10 +527,22 @@
           if (id[(y2 * W + x2) * 4 + 3] > 60) ink[Math.floor(x2 / gw) + Math.floor(y2 / gh) * COLS] = 1;
         }
       }
-      var hit = 0;
-      for (var i = 0; i < guide.length; i++) if (guide[i] && ink[i]) hit++;
+      var hit = 0, inkCells = 0;
+      for (var i = 0; i < guide.length; i++) { if (ink[i]) inkCells++; if (guide[i] && ink[i]) hit++; }
       var cov = need ? hit / need : 0;
-      judge(it, cov >= 0.55, target);
+      var prec = inkCells ? hit / inkCells : 0;
+      it._cov = cov; it._prec = prec;
+      if (cov < 0.55 || prec < 0.5) {
+        showSheet("bad", "<div class='sheetTitle'>الرسم مش مطابق للشكل</div>" +
+          "<div class='sol'>" + target + "</div>" +
+          "<small class='muted'>تغطية الشكل " + Math.round(cov * 100) + "% · دقة الرسم " + Math.round(prec * 100) + "% — لازم ترسم فوق الشكل الباهت نفسه.</small>");
+        Q.answered = true; Q.nextPending = true; Q.check = null;
+        $("btnCheck").textContent = "جرّب تاني";
+        $("btnCheck").className = "btn primary";
+        $("btnCheck").onclick = function () { Q.nextPending = false; Q.answered = false; $("btnCheck").onclick = CHECK_HANDLER; renderQ(); };
+        return;
+      }
+      judge(it, true, target);
     };
   }
 
@@ -611,34 +654,47 @@
     go("sDone");
   }
 
-  /* ================= المصادر ================= */
-  function renderSources() {
-    var box = $("srcList"); box.innerHTML = "";
-    var seen = {};
-    D.levels.forEach(function (L) {
-      (L.units || []).forEach(function (u) {
-        (u.lessons || []).forEach(function (l) {
-          (l.items || []).forEach(function (it) {
-            if (!it.audioUrl || seen[it.audioUrl]) return;
-            seen[it.audioUrl] = 1;
-            var d = el("div", "src");
-            d.innerHTML = "<b>" + (it.tifinagh || "") + " <span dir='ltr' style='color:#A9BDC4;font-size:13px'>" + (it.latin || "") + "</span>" +
-              (it.ar ? "<span class='tag'>" + it.ar + "</span>" : "") + "</b>" +
-              "<small>المتحدث: " + (it.speaker || "—") + " · الرخصة: " + (it.license || "—") + "</small>" +
-              "<small>المصدر: " + (it.source || "—") + "</small><small>" + (audioSrc(it.audioUrl) || it.audioUrl) + "</small>";
-            box.appendChild(d);
-          });
-        });
-      });
-    });
-    if (!box.children.length) box.innerHTML = "<div class='muted'>لسه مفيش تسجيلات.</div>";
-  }
-
   /* ================= ربط الأزرار ================= */
-  $("btnCheck").onclick = function () {
+  function CHECK_HANDLER() {
     if (Q.nextPending) { Q.nextPending = false; next(); return; }
     if (typeof Q.check === "function") Q.check();
-  };
+  }
+  $("btnCheck").onclick = CHECK_HANDLER;
+  var tools3 = el("div", "miniTools");
+  function miniBtn(label, title, fn) {
+    var b = el("button", "miniBtn", label);
+    b.setAttribute("title", title); b.setAttribute("aria-label", title);
+    b.onclick = function (e) { e.preventDefault(); fn(); };
+    return b;
+  }
+  tools3.appendChild(miniBtn("🔊", "اسمع تاني", function () {
+    var it = Q.queue[Q.i];
+    if (it && audioSrc(it.audioUrl)) playFile(it.audioUrl);
+    else note("مفيش تسجيل للعنصر ده.");
+  }));
+  tools3.appendChild(miniBtn("↻", "أعد الإجابة", function () {
+    if (Q.nextPending) return;
+    renderQ();
+  }));
+  tools3.appendChild(miniBtn("⚑", "إبلاغ عن التمرين", function () {
+    var it = Q.queue[Q.i] || {};
+    var w = el("div", "modal");
+    w.innerHTML = "<div class='mbox'><h3>إبلاغ عن التمرين</h3><p class='muted'>إيه الغلط في التمرين ده؟</p>" +
+      "<textarea id='repTxt' class='writeIn' rows='3' placeholder='اكتب الملاحظة'></textarea>" +
+      "<button class='btn primary' id='repSend'>ابعت</button><button class='btn ghost' id='repCancel'>إلغاء</button></div>";
+    document.body.appendChild(w);
+    $("repCancel").onclick = function () { w.remove(); };
+    $("repSend").onclick = function () {
+      var t = ($("repTxt").value || "").trim();
+      if (!t) { note("اكتب الملاحظة الأول."); return; }
+      var all = [];
+      try { all = JSON.parse(localStorage.getItem("tifinagh_reports") || "[]"); } catch (e) { all = []; }
+      all.push({ id: it.id || "", ex: it.exercise || "", text: t, at: Date.now() });
+      try { localStorage.setItem("tifinagh_reports", JSON.stringify(all)); } catch (e) { note("مش قادر أحفظ الإبلاغ على الجهاز ده."); }
+      w.remove(); note("شكرًا — البلاغ اتحفظ.");
+    };
+  }));
+  $("lessonFoot").insertBefore(tools3, $("fb"));
   $("btnQuit").onclick = function () { go("sPath"); renderPath(); };
   $("btnDoneBack").onclick = function () { go("sPath"); renderPath(); };
   var mb = $("btnMistakeBack");
@@ -686,7 +742,6 @@
     $("profStats").innerHTML = "<div>" + (S.xp || 0) + "<small>نقطة</small></div><div>" +
       Object.keys(S.done).length + "<small>درس</small></div><div>" + (L ? L.cefr : "—") + "<small>مستوى</small></div>";
   }
-  $("btnSources").onclick = function () { renderSources(); go("sSources"); };
   $("btnReset").onclick = function () {
     var w = el("div", "modal");
     w.innerHTML = "<div class='mbox'><h3>تصفير التقدم؟</h3><p class='muted'>هيمسح النقط والدروس المكتملة والمستوى.</p><button class='btn primary' id='yesReset'>امسح</button><button class='btn ghost' id='noReset'>إلغاء</button></div>";

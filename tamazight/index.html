@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B161A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/png/icon-192.png">
-<link rel="stylesheet" href="app.css?v=10">
+<link rel="stylesheet" href="app.css?v=12">
 </head>
 <body>
 <div id="app">
@@ -34,7 +34,7 @@
       <div class="hearts" id="hearts">❤❤❤</div>
     </header>
     <div class="lessonBody" id="lessonBody"></div>
-    <footer class="lessonFoot">
+    <footer class="lessonFoot" id="lessonFoot">
       <div class="fb" id="fb"></div>
       <button class="btn primary" id="btnCheck" disabled>تحقق</button>
     </footer>
@@ -62,15 +62,6 @@
     </div>
   </section>
 
-  <!-- مصادر الصوت -->
-  <section class="screen" id="sSources">
-    <header class="top">
-      <div class="brand">مصادر الصوت</div>
-    </header>
-    <p class="note">كل تسجيل هنا مفتوح ومُرخّص. ذكر المتحدث والرخصة والمصدر إلزامي قانونًا.</p>
-    <div id="srcList"></div>
-    <div class="pad"></div>
-  </section>
 
   <!-- الدوريات -->
   <section class="screen" id="sLeagues">
@@ -90,7 +81,12 @@
     <header class="top"><div class="brand">ملفي</div></header>
     <div class="profTop"><div class="avatar">ⵣ</div><div><b>محمد</b><div class="muted">يتعلّم الأمازيغية · تيفيناغ</div></div></div>
     <div class="stats" id="profStats"></div>
-    <button class="rowBtn" id="btnSources"><b>مصادر الصوت والتراخيص</b><span>›</span></button>
+    <div class="about">
+      <b>عن التطبيق</b>
+      <small>أصوات الحروف: Lhoussine AIT TAYFST · CC BY 4.0 · ويكيميديا كومنز</small>
+      <small>أصوات الكلمات: Mozilla Common Voice (zgh) · CC0</small>
+      <small>المفردات: Peace Corps Morocco Tamazight–English Dictionary 2007 · Public Domain</small>
+    </div>
     <button class="rowBtn" id="btnReset"><b>تصفير التقدم</b><span>›</span></button>
     <div class="pad"></div>
   </section>
@@ -104,7 +100,7 @@
 </div>
 
 <script src="data.js?v=6"></script>
-<script src="app.js?v=9"></script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
+<script src="app.js?v=11"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=12").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
 </body>
 </html>
