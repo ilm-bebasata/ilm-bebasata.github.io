@@ -334,15 +334,17 @@ body.noNav .nav{display:none!important}
 
 /* ================= القاموس ================= */
 .dcSearch{position:relative;margin:2px 0 10px}
-.dcSearch input{width:100%;box-sizing:border-box;background:#0E1A1F;border:1px solid var(--border);border-radius:14px;color:var(--ink);font:600 16px/1.4 inherit;padding:12px 42px 12px 14px;outline:none}
+.dcSearch input{width:100%;box-sizing:border-box;background:#0E1A1F;border:1px solid var(--border);border-radius:14px;color:var(--ink);font:600 16px/1.4 inherit;padding:12px 14px 12px 42px;outline:none}
 .dcSearch input::placeholder{color:var(--ink2);font-weight:500;font-size:13.5px}
 .dcSearch input:focus{border-color:var(--accent)}
-.dcClear{position:absolute;inset-inline-start:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink2);font-size:15px;padding:8px;cursor:pointer}
+.dcSearch input::-webkit-search-cancel-button,.dcSearch input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+.dcClear{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink2);font-size:15px;padding:8px;cursor:pointer}
 .dcFilters{display:flex;gap:8px;margin:0 0 10px;align-items:stretch}
 .dchip{background:#0E1A1F;border:1px solid var(--border);color:var(--ink2);border-radius:999px;font:700 12px/1 inherit;padding:10px 12px;cursor:pointer;white-space:nowrap}
 .dchip.on{color:#06201C;background:var(--accent);border-color:var(--accent)}
 .dselect{flex:1;min-width:0;background:#0E1A1F;border:1px solid var(--border);color:var(--ink);border-radius:12px;font:600 12.5px/1 inherit;padding:10px 8px}
-.dcList{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:16px;-webkit-overflow-scrolling:touch}
+.dcList{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.dcList::-webkit-scrollbar{display:none;width:0;height:0}
 .dcRow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:start;background:#0E1A1F;border:1px solid var(--border);border-radius:14px;padding:11px 13px;color:var(--ink);cursor:pointer;font-family:inherit}
 .dcMain{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dcT{font-size:20px;line-height:1.3}
