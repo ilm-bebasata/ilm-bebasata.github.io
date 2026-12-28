@@ -398,5 +398,5 @@
 
   renderChips();
   renderPath();
-  window.TAM = { S: S, renderPath: renderPath, go: go };
+  window.TAM = { S: S, renderPath: renderPath, go: go, Q: Q };
 })();
