@@ -1,0 +1,81 @@
+{
+  "icons": [
+    {
+      "word": "ماء",
+      "key": "water",
+      "svg": "svg/ic-water.svg",
+      "png": "png/ic-water.png",
+      "png_light": "png/ic-water-light.png"
+    },
+    {
+      "word": "خبز",
+      "key": "bread",
+      "svg": "svg/ic-bread.svg",
+      "png": "png/ic-bread.png",
+      "png_light": "png/ic-bread-light.png"
+    },
+    {
+      "word": "بيت",
+      "key": "house",
+      "svg": "svg/ic-house.svg",
+      "png": "png/ic-house.png",
+      "png_light": "png/ic-house-light.png"
+    },
+    {
+      "word": "سوق",
+      "key": "market",
+      "svg": "svg/ic-market.svg",
+      "png": "png/ic-market.png",
+      "png_light": "png/ic-market-light.png"
+    },
+    {
+      "word": "طريق",
+      "key": "road",
+      "svg": "svg/ic-road.svg",
+      "png": "png/ic-road.png",
+      "png_light": "png/ic-road-light.png"
+    },
+    {
+      "word": "دكتور",
+      "key": "doctor",
+      "svg": "svg/ic-doctor.svg",
+      "png": "png/ic-doctor.png",
+      "png_light": "png/ic-doctor-light.png"
+    },
+    {
+      "word": "عيلة",
+      "key": "family",
+      "svg": "svg/ic-family.svg",
+      "png": "png/ic-family.png",
+      "png_light": "png/ic-family-light.png"
+    },
+    {
+      "word": "شمس",
+      "key": "sun",
+      "svg": "svg/ic-sun.svg",
+      "png": "png/ic-sun.png",
+      "png_light": "png/ic-sun-light.png"
+    },
+    {
+      "word": "قمر",
+      "key": "moon",
+      "svg": "svg/ic-moon.svg",
+      "png": "png/ic-moon.png",
+      "png_light": "png/ic-moon-light.png"
+    },
+    {
+      "word": "مدرسة",
+      "key": "school",
+      "svg": "svg/ic-school.svg",
+      "png": "png/ic-school.png",
+      "png_light": "png/ic-school-light.png"
+    }
+  ],
+  "grid": "96x96",
+  "stroke": 6.5,
+  "palette": {
+    "dark": "#EAF2F5",
+    "light": "#17292F",
+    "accent": "#3FD4C0"
+  }
+}

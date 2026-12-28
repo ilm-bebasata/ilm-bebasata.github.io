@@ -108,10 +108,17 @@
     "برتقال": "🍊", "عنب": "🍇", "ليمون": "🍋", "تفاح": "🍎", "حقيبة": "🎒", "مفتاح": "🔑", "كرسي": "🪑"
   };
   function emo(ar) { return EMOJI[String(ar || "").trim()] || ""; }
+  var ICONS = {
+    "ماء": "assets/icons/ic-water.svg", "خبز": "assets/icons/ic-bread.svg", "بيت": "assets/icons/ic-house.svg",
+    "سوق": "assets/icons/ic-market.svg", "طريق": "assets/icons/ic-road.svg", "دكتور": "assets/icons/ic-doctor.svg",
+    "عيلة": "assets/icons/ic-family.svg", "شمس": "assets/icons/ic-sun.svg", "قمر": "assets/icons/ic-moon.svg",
+    "مدرسة": "assets/icons/ic-school.svg"
+  };
+  function icon(ar) { return ICONS[String(ar || "").trim()] || ""; }
   function wordCard(t) {
     var w = WORDS[t] || {};
-    var em = emo(w.ar);
-    return "<div class='wcard'>" + (em ? "<div class='wemoji'>" + em + "</div>" : "") + "<div class='wtif'>" + t + "</div>" +
+    var em = emo(w.ar), ic = icon(w.ar);
+    return "<div class='wcard'>" + (ic ? "<img class='wicon' src='" + ic + "' alt=''>" : (em ? "<div class='wemoji'>" + em + "</div>" : "")) + "<div class='wtif'>" + t + "</div>" +
       (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
       (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
   }
@@ -331,8 +338,8 @@
 
   function optionBtn(text) {
     var w = WORDS[text] || {};
-    var em = emo(w.ar || text);
-    return el("button", "opt", (em ? "<span class='oemoji'>" + em + "</span>" : "") +
+    var em = emo(w.ar || text), ic = icon(w.ar || text);
+    return el("button", "opt", (ic ? "<img class='oicon' src='" + ic + "' alt=''>" : (em ? "<span class='oemoji'>" + em + "</span>" : "")) +
       "<span class='tif'>" + text + "</span>" +
       (w.latin ? "<small dir='ltr'>" + w.latin + "</small>" : ""));
   }
