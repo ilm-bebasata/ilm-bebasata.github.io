@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><script>
+/* قياس: مهام طويلة أثناء التحميل + زمن أول تفاعل (مش بيأثر على التطبيق) */
+window.__lt=[];window.__fi=null;
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){window.__lt.push(Math.round(e.duration));});}).observe({entryTypes:["longtask"]});}catch(e){}
+try{new PerformanceObserver(function(l){var e=l.getEntries()[0];if(e)window.__fi=Math.round(e.processingStart-e.startTime);}).observe({type:"first-input",buffered:true});}catch(e){}
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B161A">
@@ -2290,5 +2296,6 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-audio-ids.js?v=1"></script>
 <script src="hk-audio.js?v=4"></script>
 <script src="hk-next.js?v=2"></script>
+<script src="hk-sounds.js?v=1"></script>
 </body>
 </html>
