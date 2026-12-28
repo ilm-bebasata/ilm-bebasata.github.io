@@ -328,3 +328,5 @@ body.noNav #sOnb{height:100dvh}
 .scA{color:var(--danger);font-weight:900;direction:ltr}
 #sDone.on{overflow-y:auto;scrollbar-width:none}
 #sDone.on::-webkit-scrollbar{display:none}
+/* شريط التنقل بيختفي خالص جوه الدرس */
+body.noNav .nav{display:none!important}
