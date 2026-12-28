@@ -622,10 +622,14 @@
   /* ===== بطاقة تعرّف / قراءة: مش بتتحسب في النتيجة ===== */
   function renderShow(it, body) {
     it._noCount = it.assessment === false || it.exercise === "show";
-    body.appendChild(header(it.promptAr || (it.exercise === "read" ? "اقرا الجملة" : "كلمة جديدة")));
+    var hp = it.promptAr || (it.exercise === "read" ? "اقرا الجملة" : "كلمة جديدة");
+    var wrec = it.tifinagh ? (WORDS[it.tifinagh] || {}) : null;
+    var arInCard = !!(wrec && wrec.ar && wrec.ar === it.ar);
+    if (arInCard) { var cut = hp.indexOf(" = "); if (cut > 0) hp = hp.slice(0, cut); }
+    body.appendChild(header(hp));
     if (it.tifinagh) body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
     if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
-    if (it.ar) body.appendChild(el("div", "hintLine", it.ar));
+    if (it.ar && !arInCard) body.appendChild(el("div", "hintLine", it.ar));
     if (it.feedbackAr) body.appendChild(el("div", "hintLine", it.feedbackAr));
     if (it.audioUrl) {
       var b = el("button", "playBtn", "🔊 اسمع");
