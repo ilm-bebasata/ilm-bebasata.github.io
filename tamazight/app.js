@@ -114,6 +114,32 @@
   }
 
   function letterOf(t) { return LET[t] || null; }
+
+  /* كل كلمة بتتعرض بالتلاتة: تيفيناغ + لاتيني + عربي (والإنجليزي سطر صغير لو المحتوى فيه) */
+  var WORDS = {};
+  (function () {
+    (D.levels || []).forEach(function (L) {
+      (L.units || []).forEach(function (u) {
+        (u.lessons || []).forEach(function (l) {
+          (l.items || []).forEach(function (it) {
+            if (it.tifinagh && it.kind !== 'letter') {
+              WORDS[it.tifinagh] = { latin: it.latin || '', ar: it.ar || '', en: it.en || '', emoji: it.emoji || '' };
+            }
+          });
+        });
+      });
+    });
+  })();
+
+  function wordCard(t, withTif) {
+    var w = WORDS[t] || {};
+    return "<div class='wcard'>" +
+      (withTif ? "<div class='wtif'>" + t + "</div>" : "") +
+      (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
+      (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") +
+      (w.en ? "<div class='wen' dir='ltr'>" + w.en + "</div>" : "") +
+      "</div>";
+  }
   function distractors(except, n) {
     var pool = Object.keys(LET).filter(function (k) { return k !== except; });
     return shuffle(pool).slice(0, n);
@@ -162,7 +188,9 @@
   }
 
   function optButton(text, sub) {
-    var o = el("button", "opt", "<span class='tif'>" + text + "</span>" + (sub ? "<small style='color:#A9BDC4;font-size:12px;display:block'>" + sub + "</small>" : ""));
+    var w = WORDS[text] || {};
+    var extra = sub || w.latin || "";
+    var o = el("button", "opt", "<span class='tif'>" + text + "</span>" + (extra ? "<small style='color:#A9BDC4;font-size:12px;display:block;direction:ltr'>" + extra + "</small>" : ""));
     return o;
   }
 
@@ -206,9 +234,8 @@
   function renderWrite(it, body) {
     body.appendChild(header(it.promptAr || "اكتب"));
     if (it.emoji) body.appendChild(el("div", "bigLetter", it.emoji));
-    else body.appendChild(el("div", "bigLetter", it.tifinagh || ""));
-    body.appendChild(el("div", "latin", it.latin || ""));
-    body.appendChild(el("div", "muted", "اكتب الكلمة بالحروف اللاتينية"));
+    if (it.ar) body.appendChild(el("div", "latin", it.ar));
+    body.appendChild(el("div", "muted", "اكتب نطق الكلمة بالحروف اللاتينية"));
     var inp = el("input", "writeIn");
     inp.setAttribute("autocapitalize", "off");
     inp.setAttribute("autocomplete", "off");
@@ -304,6 +331,14 @@
       });
     }
     if (ok) { Q.correct++; setFb(true, "صح ✓"); } else { Q.wrong++; setFb(false, "الإجابة الصح: " + correct); }
+    try {
+      var it = Q.items[Q.i];
+      if (it && it.kind !== "letter" && it.tifinagh) {
+        var card = el("div", null, wordCard(it.tifinagh, true));
+        card.style.margin = "10px 0";
+        $("fb").appendChild(card);
+      }
+    } catch (e) {}
     CHECK_MODE = "next";
     $("btnCheck").textContent = "كمّل ›";
     $("btnCheck").disabled = false;
