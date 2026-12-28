@@ -19,8 +19,10 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   var audio = new Audio();
+  window.__lastAudio = null;
   function play(src) {
     if (!src) return;
+    window.__lastAudio = src;
     try { audio.pause(); } catch (e) {}
     audio.src = src;
     audio.currentTime = 0;
@@ -117,6 +119,14 @@
     return shuffle(pool).slice(0, n);
   }
 
+  var CHECK_MODE = "check";
+  function resetCheck(label) {
+    CHECK_MODE = "check";
+    var b = $("btnCheck");
+    b.textContent = label || "تحقق";
+    b.disabled = true;
+  }
+
   function setFb(ok, text) {
     var f = $("fb");
     f.className = "fb " + (ok ? "good" : "bad");
@@ -129,6 +139,7 @@
     $("fb").textContent = "";
     $("fb").className = "fb";
     $("pbarFill").style.width = Math.round(Q.i / Q.items.length * 100) + "%";
+    resetCheck("تحقق");
 
     if (Q.i >= Q.items.length) { finishLesson(); return; }
     var it = Q.items[Q.i];
@@ -317,9 +328,9 @@
       });
     }
     if (ok) { Q.correct++; setFb(true, "صح ✓"); } else { Q.wrong++; setFb(false, "الإجابة الصح: " + correct); }
+    CHECK_MODE = "next";
     $("btnCheck").textContent = "كمّل ›";
     $("btnCheck").disabled = false;
-    $("btnCheck").onclick = function () { $("btnCheck").onclick = null; $("btnCheck").textContent = "تحقق"; next(); };
   }
 
   function next() {
@@ -370,7 +381,10 @@
   }
 
   /* ---------- ربط ---------- */
-  $("btnCheck").onclick = function () { if (typeof Q.check === "function") Q.check(); };
+  $("btnCheck").onclick = function () {
+    if (CHECK_MODE === "next") { resetCheck("تحقق"); next(); return; }
+    if (typeof Q.check === "function") Q.check();
+  };
   $("btnQuit").onclick = function () { go("sPath"); renderPath(); };
   $("btnDoneBack").onclick = function () { go("sPath"); renderPath(); };
   [].forEach.call(document.querySelectorAll(".nav button"), function (b) {
