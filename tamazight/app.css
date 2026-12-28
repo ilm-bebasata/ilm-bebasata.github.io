@@ -165,3 +165,33 @@ body{
 html,body,#sPath,.levels{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,#sPath::-webkit-scrollbar,.levels::-webkit-scrollbar{display:none;width:0;height:0}
 .node .circle{font-size:23px;font-weight:900;letter-spacing:0}
+/* الدرس من غير شريط تنقل */
+body.noNav #app{padding-bottom:0}
+body.noNav .screen{height:100dvh}
+/* الدوريات */
+.leagueHead{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r16);padding:14px;margin-bottom:12px}
+.lgShape{font-size:30px;color:var(--accent);line-height:1}
+.lgList{display:flex;flex-direction:column;gap:6px;overflow-y:auto;scrollbar-width:none}
+.lgList::-webkit-scrollbar{display:none}
+.lgRow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px}
+.lgRow.me{border-color:var(--accent);background:rgba(63,212,192,.12);font-weight:900}
+.lgPos{width:22px;text-align:center;color:var(--ink2);font-weight:900}
+.lgRow.up .lgPos{color:var(--accent)}
+.lgRow.up .lgPos::after{content:"▲";font-size:8px;display:block;line-height:1}
+.lgNm{flex:1}
+.lgX{color:var(--ink2);font-size:13px}
+/* المهام */
+.quest{background:var(--surface);border:1px solid var(--border);border-radius:var(--r16);padding:14px;margin-bottom:10px}
+.quest.done{border-color:var(--accent)}
+.qHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:15px}
+.qXp{color:var(--warm);font-size:12.5px;font-weight:900}
+.qBar{height:10px;background:var(--raised);border-radius:var(--rpill);overflow:hidden;margin-bottom:6px}
+.qBar i{display:block;height:100%;background:var(--accent)}
+/* ملفي */
+.profTop{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--raised);border:2px solid var(--accent);display:grid;place-items:center;font-size:28px;color:var(--accent)}
+.rowBtn{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--surface);border:1px solid var(--border);
+  color:var(--ink);border-radius:var(--r16);padding:16px;font:800 15px/1.4 inherit;margin-bottom:10px;cursor:pointer}
+.rowBtn span{color:var(--ink2)}
+#sLeagues.on,#sQuests.on,#sProfile.on{overflow-y:auto;scrollbar-width:none}
+#sLeagues.on::-webkit-scrollbar,#sQuests.on::-webkit-scrollbar,#sProfile.on::-webkit-scrollbar{display:none}

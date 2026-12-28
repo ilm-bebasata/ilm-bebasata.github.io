@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B161A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/png/icon-192.png">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -72,14 +72,39 @@
     <div class="pad"></div>
   </section>
 
+  <!-- الدوريات -->
+  <section class="screen" id="sLeagues">
+    <header class="top"><div class="brand">الدوريات</div><div class="hud"><span class="pill" id="lgXp">0 نقطة</span></div></header>
+    <div class="leagueHead"><span class="lgShape" id="lgShape">◆</span><div><b id="lgName">الدوري البرونزي</b><small class="muted">أول ٣ بيطلعوا للدوري اللي بعده</small></div></div>
+    <div class="lgList" id="lgList"></div>
+  </section>
+
+  <!-- المهام -->
+  <section class="screen" id="sQuests">
+    <header class="top"><div class="brand">مهام اليوم</div><div class="hud"><span class="pill" id="qsXp">0 نقطة</span></div></header>
+    <div id="questList"></div>
+  </section>
+
+  <!-- ملفي -->
+  <section class="screen" id="sProfile">
+    <header class="top"><div class="brand">ملفي</div></header>
+    <div class="profTop"><div class="avatar">ⵣ</div><div><b>محمد</b><div class="muted">يتعلّم الأمازيغية · تيفيناغ</div></div></div>
+    <div class="stats" id="profStats"></div>
+    <button class="rowBtn" id="btnSources"><b>مصادر الصوت والتراخيص</b><span>›</span></button>
+    <button class="rowBtn" id="btnReset"><b>تصفير التقدم</b><span>›</span></button>
+    <div class="pad"></div>
+  </section>
+
   <nav class="nav">
     <button data-nav="sPath" class="on"><b>ⵣ</b><span>المسار</span></button>
-    <button data-nav="sSources"><b>🎧</b><span>المصادر</span></button>
+    <button data-nav="sLeagues"><b>◆</b><span>الدوريات</span></button>
+    <button data-nav="sQuests"><b>★</b><span>المهام</span></button>
+    <button data-nav="sProfile"><b>◍</b><span>ملفي</span></button>
   </nav>
 </div>
 
-<script src="data.js?v=5"></script>
-<script src="app.js?v=8"></script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=9").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
+<script src="data.js?v=6"></script>
+<script src="app.js?v=9"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
 </body>
 </html>

@@ -150,6 +150,11 @@
   /* ================= المسار ================= */
   var curLevel = "pre-a1";
   function levelOf(id) { return D.levels.filter(function (l) { return l.id === id; })[0]; }
+  function levelOfLesson(id) {
+    var out = null;
+    D.levels.forEach(function (L) { (L.units || []).forEach(function (u) { (u.lessons || []).forEach(function (l) { if (l.id === id) out = L.id; }); }); });
+    return out;
+  }
   function setLevel(id) {
     if (!levelOf(id)) return;
     curLevel = id; S.level = id; save();
@@ -193,6 +198,7 @@
     });
   }
   function go(id) {
+    document.body.classList.toggle("noNav", id === "sLesson");
     var list = document.querySelectorAll(".screen");
     for (var i = 0; i < list.length; i++) list[i].classList.toggle("on", list[i].id === id);
     var navs = document.querySelectorAll(".nav button");
@@ -201,13 +207,15 @@
   }
 
   /* ================= الدرس ================= */
-  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, streak: 0, mistakes: [], hearts: 5, answered: false, nextPending: false, check: null };
+  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, streak: 0, mistakes: [], hearts: 5, answered: false, nextPending: false, check: null, reviewed: false };
 
   function startLesson(lesson) {
     if (!lesson.items || !lesson.items.length) { note("الدرس ده مفيهوش تمارين لسه."); return; }
     Q.queue = lesson.items.slice();
     Q.i = 0; Q.correct = 0; Q.wrong = 0; Q.lesson = lesson; Q.streak = 0; Q.mistakes = []; Q.hearts = 5;
-    Q.answered = false; Q.nextPending = false; Q.check = null;
+    Q.answered = false; Q.nextPending = false; Q.check = null; Q.reviewed = false;
+    var lvId = levelOfLesson(lesson.id);
+    if (lvId && lvId !== curLevel) { curLevel = lvId; S.level = lvId; save(); renderChips(); }
     go("sLesson");
     renderQ();
   }
@@ -257,6 +265,7 @@
   }
 
   function judge(it, ok, correct) {
+    if (Q.answered) return;
     Q.answered = true;
     var btn = $("btnCheck");
     btn.disabled = false;
@@ -305,12 +314,14 @@
       else if (txt === picked && !ok) c.classList.add("badChoice");
     });
   }
-  function chooseList(it, body, prompt) {
+  function chooseList(it, body, prompt, ovr) {
+    var options = (ovr && ovr.options) ? ovr.options : it.options;
+    var answer = (ovr && ovr.answer != null) ? ovr.answer : it.answer;
     if (prompt) body.appendChild(header(prompt));
     if (it.emoji) body.appendChild(el("div", "qemoji", it.emoji));
-    var box = el("div", "opts" + (it.options.length <= 2 ? " two" : ""));
+    var box = el("div", "opts" + (options.length <= 2 ? " two" : ""));
     var picked = null;
-    it.options.forEach(function (t) {
+    options.forEach(function (t) {
       var o = optionBtn(t);
       o.onclick = function () {
         if (Q.answered) return;
@@ -323,9 +334,9 @@
     body.appendChild(box);
     Q.check = function () {
       if (picked === null) return;
-      var ok = picked === it.answer;
-      markOptions(box, it.answer, picked, ok);
-      judge(it, ok, it.answer);
+      var ok = picked === answer;
+      markOptions(box, answer, picked, ok);
+      judge(it, ok, answer);
     };
   }
   function renderChoice(it, body) {
@@ -333,7 +344,7 @@
       body.appendChild(header("إيه معنى الكلمة دي؟"));
       body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
       var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
-      chooseList({ options: shuffle([it.ar].concat(others)), answer: it.ar }, body, "");
+      chooseList(it, body, "", { options: shuffle([it.ar].concat(others)), answer: it.ar });
       return;
     }
     if (it.kind === "letter" && it.audioUrl) {
@@ -572,7 +583,8 @@
 
   /* ================= نهاية الدرس ================= */
   function finishQueue() {
-    if (Q.mistakes.length) {
+    if (Q.mistakes.length && !Q.reviewed) {
+      Q.reviewed = true;
       var list = Q.mistakes.slice();
       Q.mistakes = [];
       Q.queue = list.map(function (it) { it._prev = true; return it; });
@@ -631,11 +643,64 @@
   $("btnDoneBack").onclick = function () { go("sPath"); renderPath(); };
   var mb = $("btnMistakeBack");
   if (mb) mb.onclick = function () { Q.i = 0; Q.nextPending = false; Q.check = null; go("sLesson"); renderQ(); };
+  /* ================= الدوريات ================= */
+  var LEAGUES = [{ n: "برونزية", s: "◆" }, { n: "فضية", s: "■" }, { n: "ذهبية", s: "▲" }, { n: "زمردية", s: "●" }, { n: "ماسية", s: "★" }];
+  var RIVALS = ["ياسين", "سلمى", "أمين", "نورة", "كريم", "هدى", "رضا", "مريم", "أنس"];
+  function leagueIdx() { return Math.min(LEAGUES.length - 1, Math.floor((S.xp || 0) / 300)); }
+  function renderLeagues() {
+    var L = LEAGUES[leagueIdx()];
+    $("lgXp").textContent = (S.xp || 0) + " نقطة";
+    $("lgShape").textContent = L.s;
+    $("lgName").textContent = "الدوري " + L.n;
+    var rows = RIVALS.map(function (n, i) { return { name: n, xp: 240 - i * 22 + (i * 7) % 11 }; });
+    rows.push({ name: "محمد (إنت)", xp: S.xp || 0, me: true });
+    rows.sort(function (a, b) { return b.xp - a.xp; });
+    var box = $("lgList"); box.innerHTML = "";
+    rows.forEach(function (r, i) {
+      var d = el("div", "lgRow" + (r.me ? " me" : "") + (i < 3 ? " up" : ""));
+      d.innerHTML = "<span class='lgPos'>" + (i + 1) + "</span><span class='lgNm'>" + r.name + "</span><span class='lgX'>" + r.xp + "</span>";
+      box.appendChild(d);
+    });
+  }
+  /* ================= المهام ================= */
+  function renderQuests() {
+    $("qsXp").textContent = (S.xp || 0) + " نقطة";
+    var done = Object.keys(S.done).length;
+    var qs = [
+      { t: "كمّل درس واحد", now: Math.min(done, 1), max: 1, xp: 10 },
+      { t: "كمّل ٣ دروس", now: Math.min(done, 3), max: 3, xp: 20 },
+      { t: "اجمع ٥٠ نقطة", now: Math.min(S.xp || 0, 50), max: 50, xp: 15 }
+    ];
+    var box = $("questList"); box.innerHTML = "";
+    qs.forEach(function (q) {
+      var pct = Math.round(q.now / q.max * 100);
+      var d = el("div", "quest" + (pct >= 100 ? " done" : ""));
+      d.innerHTML = "<div class='qHead'><b>" + q.t + "</b><span class='qXp'>+" + q.xp + " نقطة</span></div>" +
+        "<div class='qBar'><i style='width:" + pct + "%'></i></div><small class='muted'>" + q.now + " / " + q.max + "</small>";
+      box.appendChild(d);
+    });
+  }
+  /* ================= ملفي ================= */
+  function renderProfile() {
+    var L = levelOf(S.level) || levelOf("pre-a1");
+    $("profStats").innerHTML = "<div>" + (S.xp || 0) + "<small>نقطة</small></div><div>" +
+      Object.keys(S.done).length + "<small>درس</small></div><div>" + (L ? L.cefr : "—") + "<small>مستوى</small></div>";
+  }
+  $("btnSources").onclick = function () { renderSources(); go("sSources"); };
+  $("btnReset").onclick = function () {
+    var w = el("div", "modal");
+    w.innerHTML = "<div class='mbox'><h3>تصفير التقدم؟</h3><p class='muted'>هيمسح النقط والدروس المكتملة والمستوى.</p><button class='btn primary' id='yesReset'>امسح</button><button class='btn ghost' id='noReset'>إلغاء</button></div>";
+    document.body.appendChild(w);
+    $("yesReset").onclick = function () { S.xp = 0; S.done = {}; S.level = "pre-a1"; save(); w.remove(); curLevel = "pre-a1"; renderChips(); renderPath(); renderProfile(); };
+    $("noReset").onclick = function () { w.remove(); };
+  };
   [].forEach.call(document.querySelectorAll(".nav button"), function (b) {
     b.onclick = function () {
       var t = b.getAttribute("data-nav");
-      if (t === "sSources") renderSources();
       if (t === "sPath") renderPath();
+      if (t === "sLeagues") renderLeagues();
+      if (t === "sQuests") renderQuests();
+      if (t === "sProfile") renderProfile();
       go(t);
     };
   });
