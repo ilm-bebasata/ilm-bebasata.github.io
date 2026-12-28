@@ -251,10 +251,9 @@
     fill.style.background = pct >= 70 ? "#F2A03D" : "#3FD4C0";
   }
   function setFb() {
-    var f = $("fb");
-    f.className = "fb"; f.innerHTML = ""; f.style.display = "none";
-    var b = $("btnCheck"), foot = $("lessonFoot");
+    var f = $("fb"), b = $("btnCheck"), foot = $("lessonFoot");
     if (b && foot && b.parentNode !== foot) foot.appendChild(b);
+    f.className = "fb"; f.innerHTML = ""; f.style.display = "none";
     document.body.classList.remove("sheetOpen");
   }
   function showSheet(kind, html) {
