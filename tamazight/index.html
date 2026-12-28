@@ -7,10 +7,36 @@
 <meta name="theme-color" content="#0B161A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/png/icon-192.png">
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 </head>
 <body>
 <div id="app">
+
+  <!-- الأونبوردينج -->
+  <section class="screen" id="sOnb">
+    <div class="onbBox">
+      <div class="onbFox"><img src="assets/png/fox-happy.png" alt=""></div>
+      <div class="onbStep" id="onb1">
+        <h2>اختار لغتك</h2>
+        <p class="muted">هنتكلم معاك بالعربي، والمحتوى أمازيغي بالتيفيناغ.</p>
+        <button class="onbOpt on" data-lang="ar"><b>العربية</b><small>العربية · RTL</small></button>
+        <button class="btn primary" id="onbNext1">كمّل</button>
+      </div>
+      <div class="onbStep" id="onb2" hidden>
+        <h2>إيه مستواك في الأمازيغية؟</h2>
+        <p class="muted">ده بيساعدنا نبدأ من المكان الصح.</p>
+        <button class="onbOpt on" data-lvl="zero"><b>مبتدئ تمامًا</b><small>مش عارف الحروف</small></button>
+        <button class="onbOpt" data-lvl="some"><b>أعرف شوية</b><small>أعرف كلمات وحروف</small></button>
+        <button class="btn primary" id="onbNext2">كمّل</button>
+      </div>
+      <div class="onbStep" id="onb3" hidden>
+        <h2>نبدأ إزاي؟</h2>
+        <p class="muted">تقدر تبدأ من الصفر أو نختبرك بسرعة ونحدد مستواك.</p>
+        <button class="btn primary" id="onbZero">ابدأ من الصفر</button>
+        <button class="btn ghost" id="onbTest">اعرف مستواي (٦ أسئلة)</button>
+      </div>
+    </div>
+  </section>
 
   <!-- المسار -->
   <section class="screen on" id="sPath">
@@ -100,7 +126,7 @@
 </div>
 
 <script src="data.js?v=6"></script>
-<script src="app.js?v=12"></script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=13").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
+<script src="app.js?v=13"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=14").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
 </body>
 </html>

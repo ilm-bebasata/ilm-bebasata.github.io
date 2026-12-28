@@ -643,6 +643,15 @@
     var total = Q.correct + Q.wrong;
     var pct = total ? Math.round(Q.correct / total * 100) : 100;
     var add = 10 + (pct === 100 ? 5 : 0);
+    if (Q.lesson && Q.lesson.id === "placement") {
+      var okN = Q.correct;
+      var lvl = okN >= 4 ? "a1" : "pre-a1";
+      S.onboarded = true; S.level = lvl; save();
+      curLevel = lvl; renderChips(); renderPath();
+      note(okN >= 4 ? "مستواك A1 — بدأنا من هناك." : "هنبدأ من الصفر — الحروف والكلمات الأولى.");
+      go("sPath");
+      return;
+    }
     if (Q.lesson && Q.lesson.id) S.done[Q.lesson.id] = { at: Date.now(), pct: pct };
     S.xp = (S.xp || 0) + add;
     save();
@@ -759,9 +768,43 @@
     };
   });
 
+  /* ================= الأونبوردينج ================= */
+  var onbLvl = "zero";
+  function onbShow(n) {
+    ["onb1", "onb2", "onb3"].forEach(function (id, i) { $(id).hidden = (i + 1 !== n); });
+  }
+  [].forEach.call(document.querySelectorAll("#sOnb .onbOpt"), function (b) {
+    b.onclick = function () {
+      var box = b.parentNode;
+      [].forEach.call(box.querySelectorAll(".onbOpt"), function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      if (b.getAttribute("data-lvl")) onbLvl = b.getAttribute("data-lvl");
+    };
+  });
+  $("onbNext1").onclick = function () { onbShow(2); };
+  $("onbNext2").onclick = function () { onbShow(3); };
+  $("onbZero").onclick = function () {
+    S.onboarded = true; S.level = "pre-a1"; save();
+    curLevel = "pre-a1"; renderChips(); renderPath();
+    var first = levelOf("pre-a1").units[0].lessons[0];
+    startLesson(first);
+  };
+  $("onbTest").onclick = function () {
+    var pool = [];
+    D.levels.forEach(function (L) {
+      if (L.id !== "a1") return;
+      (L.units || []).forEach(function (u) { (u.lessons || []).forEach(function (l) { (l.items || []).forEach(function (it) { if (it.kind === "word" && it.exercise === "choice" && !it.rev) pool.push(it); }); }); });
+    });
+    if (!pool.length) { note("مفيش أسئلة اختبار جاهزة."); return; }
+    var pick = shuffle(pool).slice(0, 6).map(function (it) { return JSON.parse(JSON.stringify(it)); });
+    S.onboarded = true; save();
+    startLesson({ id: "placement", titleAr: "اختبار تحديد المستوى", items: pick });
+  };
+
   loadState();
   prepare();
   curLevel = levelOf(S.level) ? S.level : "pre-a1";
   renderChips(); renderPath();
+  if (!S.onboarded) { onbShow(1); go("sOnb"); }
   window.TAM = { S: S, Q: Q, D: D, startLesson: startLesson, renderPath: renderPath, go: go, level: setLevel };
 })();
