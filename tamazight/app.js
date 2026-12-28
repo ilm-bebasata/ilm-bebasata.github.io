@@ -232,11 +232,13 @@
     var sel = null, matched = 0;
     shuffle(pairs).forEach(function (p) {
       var b = el("button", "pairBtn", p.tifinagh);
+      b.setAttribute("data-k", p.tifinagh);
       b.onclick = function () { pick(b, p.tifinagh, "t"); };
       left.appendChild(b);
     });
     shuffle(pairs).forEach(function (p) {
       var b = el("button", "pairBtn", p.ar);
+      b.setAttribute("data-k", p.tifinagh);
       b.onclick = function () { pick(b, p.tifinagh, "ar"); };
       right.appendChild(b);
     });
