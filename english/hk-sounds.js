@@ -88,7 +88,11 @@
       if (on()) { last = 0; play(); }
     };
     paintToggle(b);
-    grid.appendChild(b);
+    /* مكانه جنب «الإعدادات» عشان يبان من غير ما المستخدم ينزل لآخر الشيت */
+    var items = Array.from(grid.querySelectorAll("button.it"));
+    var setBtn = items.filter(function (x) { return /الإعدادات/.test(x.textContent || ""); })[0];
+    if (setBtn && setBtn.parentNode) { setBtn.parentNode.insertBefore(b, setBtn.nextSibling); }
+    else { grid.appendChild(b); }
   }
 
   var mo = new MutationObserver(function () { inject(); });
