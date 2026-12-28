@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تيفيناغ — تعلّم الأمازيغية</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- المسار -->
+  <section class="screen on" id="sPath">
+    <header class="top">
+      <div class="brand">ⵣ <span>تيفيناغ</span></div>
+      <div class="hud">
+        <span class="pill" id="hudXp">0 نقطة</span>
+        <span class="pill" id="hudStreak">0 🔥</span>
+      </div>
+    </header>
+    <div class="levels" id="levelChips"></div>
+    <div class="pathWrap" id="pathWrap"></div>
+    <div class="pad"></div>
+  </section>
+
+  <!-- الدرس -->
+  <section class="screen" id="sLesson">
+    <header class="lessonTop">
+      <button class="iconBtn" id="btnQuit" aria-label="خروج">✕</button>
+      <div class="pbar"><i id="pbarFill"></i></div>
+      <div class="hearts" id="hearts">❤❤❤</div>
+    </header>
+    <div class="lessonBody" id="lessonBody"></div>
+    <footer class="lessonFoot">
+      <div class="fb" id="fb"></div>
+      <button class="btn primary" id="btnCheck" disabled>تحقق</button>
+    </footer>
+  </section>
+
+  <!-- نهاية الدرس -->
+  <section class="screen" id="sDone">
+    <div class="doneBox">
+      <img id="doneFox" src="assets/png/fox-celebrate.png" alt="">
+      <h2 id="doneTitle">خلصت الدرس!</h2>
+      <p class="muted" id="doneSub"></p>
+      <div class="stats" id="doneStats"></div>
+      <button class="btn primary" id="btnDoneBack">رجوع للمسار</button>
+    </div>
+  </section>
+
+  <!-- مصادر الصوت -->
+  <section class="screen" id="sSources">
+    <header class="top">
+      <div class="brand">مصادر الصوت</div>
+    </header>
+    <p class="note">كل تسجيل هنا مفتوح ومُرخّص. ذكر المتحدث والرخصة والمصدر إلزامي قانونًا.</p>
+    <div id="srcList"></div>
+    <div class="pad"></div>
+  </section>
+
+  <nav class="nav">
+    <button data-nav="sPath" class="on"><b>ⵣ</b><span>المسار</span></button>
+    <button data-nav="sSources"><b>🎧</b><span>المصادر</span></button>
+  </nav>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
