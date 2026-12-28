@@ -237,6 +237,7 @@
     });
   }
   function go(id) {
+    if (typeof clearModals === "function") clearModals();
     document.body.classList.toggle("noNav", id === "sLesson");
     var list = document.querySelectorAll(".screen");
     for (var i = 0; i < list.length; i++) list[i].classList.toggle("on", list[i].id === id);
@@ -345,7 +346,10 @@
     Q.check = null;
     Q.nextPending = true;
   }
+  function clearModals() { [].forEach.call(document.querySelectorAll(".modal"), function (m) { m.remove(); }); }
   function refillModal() {
+    if (((document.querySelector(".screen.on") || {}).id) !== "sLesson") return;
+    clearModals();
     var w = el("div", "modal");
     w.innerHTML = "<div class='mbox'><h3>خلصت القلوب</h3><p class='muted'>القلوب بتترجع مجانًا — مفيش دفع.</p><button class='btn primary' id='refillBtn'>رجّع القلوب</button></div>";
     document.body.appendChild(w);
