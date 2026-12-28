@@ -231,3 +231,5 @@ body.noNav #sOnb{height:100dvh}
 /* أيقونات الكلمات */
 .opt .oicon{width:46px;height:46px;display:block;margin:0 auto 4px}
 .wcard .wicon{width:54px;height:54px;display:block;margin:0 auto 2px}
+.seq.words .slot{width:auto;min-width:58px;max-width:46%;padding:0 10px;font-size:17px}
+.bank .tile{font-size:19px}

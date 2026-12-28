@@ -394,6 +394,7 @@
       return;
     }
     var pr = it.promptAr || (it.ar ? "إيه الكلمة اللي معناها «" + it.ar + "»؟" : "اختار الإجابة الصح");
+    if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
     chooseList(it, body, pr);
   }
   function renderListen(it, body) {
@@ -436,7 +437,7 @@
     var need = target.split("");
     var extra = shuffle(LETTERS.filter(function (x) { return need.indexOf(x) < 0; })).slice(0, 2);
     var tiles = shuffle(need.concat(extra));
-    var slots = el("div", "seq"), bank = el("div", "bank"), picked = [];
+    var slots = el("div", "seq" + (target.indexOf(" ") >= 0 ? " words" : "")), bank = el("div", "bank"), picked = [];
     function repaint() {
       slots.innerHTML = "";
       for (var i = 0; i < need.length; i++) {
@@ -558,7 +559,7 @@
     if (it.ar) body.appendChild(el("div", "hintLine", "المعنى: " + it.ar));
     var target = String(it.answer || it.tifinagh || "");
     var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
-    var slots = el("div", "seq"), bank = el("div", "bank"), picked = [];
+    var slots = el("div", "seq" + (target.indexOf(" ") >= 0 ? " words" : "")), bank = el("div", "bank"), picked = [];
     function repaint() {
       slots.innerHTML = "";
       for (var i = 0; i < letters.length; i++) {
