@@ -117,7 +117,7 @@
   function icon(ar) { return ICONS[String(ar || "").trim()] || ""; }
   function wordCard(t) {
     var w = WORDS[t] || {};
-    var em = emo(w.ar), ic = icon(w.ar);
+    var em = w.emoji || emo(w.ar), ic = icon(w.ar);
     return "<div class='wcard'>" + (ic ? "<img class='wicon' src='" + ic + "' alt=''>" : (em ? "<div class='wemoji'>" + em + "</div>" : "")) + "<div class='wtif'>" + t + "</div>" +
       (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
       (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
@@ -160,7 +160,7 @@
                 it.promptAr = "اكتب الحرف بالإصبع على الشبكة";
               }
             } else if (k === "word") {
-              if (it.tifinagh) WORDS[it.tifinagh] = { latin: it.latin || "", ar: it.ar || "", en: it.en || "" };
+              if (it.tifinagh) WORDS[it.tifinagh] = { latin: it.latin || "", ar: it.ar || "", en: it.en || "", emoji: it.emoji || "" };
               if (it.ar && ARPOOL.indexOf(it.ar) < 0) ARPOOL.push(it.ar);
               if (ex === "write") it.inputMode = "tap-letters";
               if (ex === "choice" && idx % 3 === 2) it.rev = true;
@@ -338,7 +338,7 @@
 
   function optionBtn(text) {
     var w = WORDS[text] || {};
-    var em = emo(w.ar || text), ic = icon(w.ar || text);
+    var em = w.emoji || emo(w.ar || text), ic = icon(w.ar || text);
     return el("button", "opt", (ic ? "<img class='oicon' src='" + ic + "' alt=''>" : (em ? "<span class='oemoji'>" + em + "</span>" : "")) +
       "<span class='tif'>" + text + "</span>" +
       (w.latin ? "<small dir='ltr'>" + w.latin + "</small>" : ""));
