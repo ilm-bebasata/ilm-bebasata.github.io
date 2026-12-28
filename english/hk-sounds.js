@@ -95,5 +95,5 @@
   if (document.readyState !== "loading") inject();
   else document.addEventListener("DOMContentLoaded", inject);
 
-  window.HKSnd = { play: play, on: on, set: set };
+  window.HKSnd = { play: play, on: on, set: set, state: function () { return ctx ? ctx.state : null; }, decoded: function () { return !!buf; } };
 })();
