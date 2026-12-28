@@ -362,7 +362,7 @@
     var options = ((ovr && ovr.options) ? ovr.options : it.options || []).filter(function (x) { return x != null && String(x).trim() !== "" && String(x) !== "undefined"; });
     var answer = (ovr && ovr.answer != null) ? ovr.answer : it.answer;
     if (prompt) body.appendChild(header(prompt));
-    if (it.emoji && !it._noEmoji) body.appendChild(el("div", "qemoji", it.emoji));
+    /* إيموجي السؤال كان بيدي الإجابة — الخيارات هي اللي بتحمل الصور */
     var box = el("div", "opts" + (options.length <= 2 ? " two" : ""));
     var picked = null;
     options.forEach(function (t) {
