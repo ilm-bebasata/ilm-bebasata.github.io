@@ -680,6 +680,8 @@
 
   /* ================= نهاية الدرس ================= */
   function finishQueue() {
+    /* اختبار المستوى مابيرجعش لشاشة مراجعة الأخطاء — بيخلص وبيحدد المستوى على طول */
+    if (Q.lesson && Q.lesson.id === "placement") { finishLesson(); return; }
     if (Q.mistakes.length && !Q.reviewed) {
       Q.reviewed = true;
       var list = Q.mistakes.slice();
