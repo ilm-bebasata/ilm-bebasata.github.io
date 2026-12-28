@@ -4,15 +4,20 @@
   --onAccent:#07201D; --r10:10px; --r16:16px; --rpill:999px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100dvh;overflow:hidden}
 body{
   background:var(--bg);color:var(--ink);
   font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
   font-size:16px;line-height:1.6;
 }
-#app{max-width:520px;margin:0 auto;min-height:100%;position:relative;padding-bottom:78px}
-.screen{display:none;padding:16px 16px 8px}
-.screen.on{display:block}
+#app{max-width:520px;margin:0 auto;height:100dvh;position:relative;padding-bottom:70px;overflow:hidden}
+.screen{display:none;padding:12px 16px 8px;height:calc(100dvh - 70px);overflow:hidden}
+.screen.on{display:flex;flex-direction:column}
+/* المسار بس هو اللي بيتسكرول */
+#sPath.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#sLesson.on,#sDone.on,#sMistakes.on,#sSources.on{display:flex;flex-direction:column}
+#lessonBody{flex:1;overflow:hidden;min-height:0}
+#sSources.on{overflow-y:auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
 .brand{font-weight:900;font-size:20px;display:flex;align-items:center;gap:8px}
 .brand span{font-size:17px}
@@ -72,7 +77,7 @@ body{
 .seq{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}
 .seq .slot{width:56px;height:56px;border-radius:14px;border:2px dashed var(--border);display:grid;place-items:center;font-size:26px}
 .seq .slot.filled{border-style:solid;border-color:var(--accent);background:rgba(63,212,192,.12)}
-.lessonFoot{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(180deg,rgba(11,22,26,0),var(--bg) 40%)}
+.lessonFoot{flex:0 0 auto;padding:8px 0 6px}
 .fb{min-height:24px;font-weight:800;font-size:14.5px;margin-bottom:8px}
 .fb.good{color:var(--accent)}
 .fb.bad{color:var(--danger)}
