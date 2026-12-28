@@ -3,7 +3,13 @@
    الهايلايت على الجملة كاملة، مش كلمة بكلمة.
    التحميل مرة واحدة عند أول ضغطة، وبعدها من الكاش (أوفلاين). */
 (function () {
-  var BASE = "https://github.com/ilm-bebasata/ilm-bebasata.github.io/releases/download/audio-a1/";
+  /* الملفات في الريبو نفسه: على الويب بنجيبها من نفس الموقع،
+     وجوه التطبيق (localhost) بنجيبها من raw.githubusercontent اللي بيسمح بـCORS.
+     GitHub Releases مش بيبعت CORS فمينفعش للـfetch من المتصفح. */
+  var BASES = [
+    "audio/",
+    "https://raw.githubusercontent.com/ilm-bebasata/ilm-bebasata.github.io/main/english/audio/"
+  ];
   var CACHE = "hk-audio-v1";
   var ids = window.HK_AUDIO_IDS || [];
   var mem = {};       // id -> {url, map, total}
@@ -26,11 +32,17 @@
     return el;
   }
 
-  async function blobUrl(url) {
+  function candidates(name) {
+    var out = [];
+    for (var i = 0; i < BASES.length; i++) out.push(BASES[i] + name);
+    return out;
+  }
+
+  async function fetchOne(url) {
     try {
       var c = await caches.open(CACHE);
       var hit = await c.match(url);
-      if (hit) return URL.createObjectURL(await hit.blob());
+      if (hit) return hit;
     } catch (e) {}
     var res = await fetch(url, { mode: "cors" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -38,17 +50,25 @@
       var c2 = await caches.open(CACHE);
       await c2.put(url, res.clone());
     } catch (e) {}
-    return URL.createObjectURL(await res.blob());
+    return res;
+  }
+
+  async function fetchAsset(name) {
+    var list = candidates(name), last = null;
+    for (var i = 0; i < list.length; i++) {
+      try { return await fetchOne(list[i]); } catch (e) { last = e; }
+    }
+    throw last || new Error("unreachable");
   }
 
   function load(id) {
     if (mem[id]) return Promise.resolve(mem[id]);
     if (pending[id]) return pending[id];
     pending[id] = (async function () {
-      var url = await blobUrl(BASE + id + ".mp3");
+      var url = URL.createObjectURL(await (await fetchAsset(id + ".mp3")).blob());
       var map = [], total = 0;
       try {
-        var r = await fetch(BASE + id + ".json", { mode: "cors" });
+        var r = await fetchAsset(id + ".json");
         if (r.ok) {
           var j = await r.json();
           map = j.sentences || [];
