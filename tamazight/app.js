@@ -86,7 +86,7 @@
         if (isNext) nextFound = true;
         var b = el("button", "node" + (done ? " done" : "") + (isNext ? " now" : "") + (playable ? "" : " lock"));
         b.innerHTML = "<span class='circle'>" + (done ? "✓" : (playable ? (idx + 1) : "🔒")) + "</span>" +
-          "<span class='lbl'>" + (l.titleAr || "").replace(/^.*—\s*/, "") + "</span>";
+          "<span class='lbl'>" + ((l.goalAr || l.titleAr || "").slice(0, 24)) + "</span>";
         if (playable) b.onclick = function () { startLesson(L, u, l); };
         nodes.appendChild(b);
       });
