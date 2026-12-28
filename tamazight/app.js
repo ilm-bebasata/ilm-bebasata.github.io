@@ -302,6 +302,7 @@
     if (ex === "write") return renderWrite(it, body);
     if (ex === "match") return renderMatch(it, body);
     if (ex === "order") return renderOrder(it, body);
+    if (ex === "show" || ex === "read") return renderShow(it, body);
     note("نوع التمرين ده مش معروف: " + ex);
     Q.i++; renderQ();
   }
@@ -312,6 +313,12 @@
     var btn = $("btnCheck");
     btn.disabled = false;
     btn.style.display = "block";
+    if (it._noCount) {
+      showSheet("good", "<div class='sheetTitle'>" + (PRAISE[0]) + "</div>");
+      Q.check = null; Q.nextPending = true;
+      $("btnCheck").textContent = "كمّل"; $("btnCheck").className = "btn primary"; $("btnCheck").disabled = false;
+      return;
+    }
     if (ok) {
       Q.correct++; Q.streak++;
       tone(true);
@@ -603,6 +610,24 @@
       judge(it, picked.map(function (p) { return p.ch; }).join("") === target, target);
     };
     repaint();
+  }
+
+  /* ===== بطاقة تعرّف / قراءة: مش بتتحسب في النتيجة ===== */
+  function renderShow(it, body) {
+    it._noCount = it.assessment === false || it.exercise === "show";
+    body.appendChild(header(it.promptAr || (it.exercise === "read" ? "اقرا الجملة" : "كلمة جديدة")));
+    if (it.tifinagh) body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
+    if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
+    if (it.ar) body.appendChild(el("div", "hintLine", it.ar));
+    if (it.feedbackAr) body.appendChild(el("div", "hintLine", it.feedbackAr));
+    if (it.audioUrl) {
+      var b = el("button", "playBtn", "🔊 اسمع");
+      b.onclick = function () { playFile(it.audioUrl); };
+      body.appendChild(b);
+    }
+    $("btnCheck").disabled = false;
+    $("btnCheck").textContent = "كمّل";
+    Q.check = function () { judge(it, true, ""); };
   }
 
   /* ===== مطابقة: بتخلص لوحدها من غير زرار ===== */
