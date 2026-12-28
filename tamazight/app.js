@@ -875,11 +875,11 @@
           "<span class='dcHead'><b class='dcT'>" + e.t + "</b>" +
             (e.latin ? "<small class='dcLat' dir='ltr'>" + e.latin + "</small>" : "") +
           "</span>" +
-          "<span class='dcAr'>" + e.ar + "</span>" +
+          "<span class='dcLine'><span class='dcAr'>" + e.ar + "</span>" +
+            "<small class='dcSub'>" + e.unit + "</small></span>" +
         "</span>" +
         "<span class='dcMeta'>" +
           (e.audio ? "<i class='dcSpk' data-a='" + e.audio + "' role='button' aria-label='اسمع الكلمة'>🔊</i>" : "") +
-          "<small>" + e.unit + "</small>" +
         "</span></button>";
     }).join("");
   }
