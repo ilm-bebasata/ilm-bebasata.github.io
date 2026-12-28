@@ -38,25 +38,21 @@
     return out;
   }
 
-  async function fetchOne(url) {
-    try {
-      var c = await caches.open(CACHE);
-      var hit = await c.match(url);
-      if (hit) return hit;
-    } catch (e) {}
-    var res = await fetch(url, { mode: "cors" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    try {
-      var c2 = await caches.open(CACHE);
-      await c2.put(url, res.clone());
-    } catch (e) {}
-    return res;
-  }
-
-  async function fetchAsset(name) {
+  async function getBlob(name) {
     var list = candidates(name), last = null;
     for (var i = 0; i < list.length; i++) {
-      try { return await fetchOne(list[i]); } catch (e) { last = e; }
+      try {
+        var c = await caches.open(CACHE);
+        var hit = await c.match(list[i]);
+        if (hit) return await hit.blob();
+        var res = await fetch(list[i], { mode: "cors" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        var b = await res.blob();
+        try {
+          c.put(list[i], new Response(b, { headers: { "Content-Type": b.type || "application/octet-stream" } })).catch(function () {});
+        } catch (e) {}
+        return b;
+      } catch (e) { last = e; }
     }
     throw last || new Error("unreachable");
   }
@@ -65,15 +61,14 @@
     if (mem[id]) return Promise.resolve(mem[id]);
     if (pending[id]) return pending[id];
     pending[id] = (async function () {
-      var url = URL.createObjectURL(await (await fetchAsset(id + ".mp3")).blob());
+      var blob = await getBlob(id + ".mp3");
+      var url = URL.createObjectURL(blob);
       var map = [], total = 0;
       try {
-        var r = await fetchAsset(id + ".json");
-        if (r.ok) {
-          var j = await r.json();
-          map = j.sentences || [];
-          total = j.total || 0;
-        }
+        var jb = await getBlob(id + ".json");
+        var j = JSON.parse(await jb.text());
+        map = j.sentences || [];
+        total = j.total || 0;
       } catch (e) {}
       mem[id] = { url: url, map: map, total: total };
       return mem[id];
