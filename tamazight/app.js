@@ -394,8 +394,9 @@
       return;
     }
     var pr = it.promptAr || (it.ar ? "إيه الكلمة اللي معناها «" + it.ar + "»؟" : "اختار الإجابة الصح");
+    body.appendChild(header(pr));
     if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
-    chooseList(it, body, pr);
+    chooseList(it, body, "");
   }
   function renderListen(it, body) {
     body.appendChild(header(it.promptAr || "اسمع الكلمة في جملة واختار معناها"));

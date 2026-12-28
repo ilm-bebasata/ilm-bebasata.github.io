@@ -233,3 +233,13 @@ body.noNav #sOnb{height:100dvh}
 .wcard .wicon{width:54px;height:54px;display:block;margin:0 auto 2px}
 .seq.words .slot{width:auto;min-width:58px;max-width:46%;padding:0 10px;font-size:17px}
 .bank .tile{font-size:19px}
+/* مساحة أضيق عشان ٣ خيارات تبان كاملة */
+.opts{gap:8px}
+.opt{padding:10px 12px}
+.opt .oemoji{font-size:26px;margin-bottom:0}
+.opt .oicon{width:36px;height:36px;margin-bottom:2px}
+.opt .tif{font-size:22px}
+.qTitle{font-size:17.5px;margin-bottom:8px}
+.sentLine{font-size:13.5px;padding:6px 10px;margin-bottom:8px}
+.qemoji{font-size:40px;margin:0 0 6px}
+.playBtn{padding:12px 22px;font-size:15px;margin-bottom:10px}
