@@ -32,6 +32,7 @@
   }
 
   function play() {
+    window.__hkPlays = (window.__hkPlays || 0) + 1;
     if (!on()) return;
     var t = Date.now();
     if (t - last < 70) return;      /* ما يبقاش متكرر بسرعة */
