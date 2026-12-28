@@ -1,0 +1,277 @@
+/* حكايات — مشغّل الصوت المسجّل
+   MP3 لكل قصة + JSON بتوقيت كل جملة (ch, si, start, end).
+   الهايلايت على الجملة كاملة، مش كلمة بكلمة.
+   التحميل مرة واحدة عند أول ضغطة، وبعدها من الكاش (أوفلاين). */
+(function () {
+  var BASE = "https://github.com/ilm-bebasata/ilm-bebasata.github.io/releases/download/audio-a1/";
+  var CACHE = "hk-audio-v1";
+  var ids = window.HK_AUDIO_IDS || [];
+  var mem = {};       // id -> {url, map, total}
+  var pending = {};   // id -> Promise
+  var el = null;
+  var curId = null;
+  var playing = false;
+  var stopAt = 0;
+
+  function has(id) { return ids.indexOf(id) >= 0; }
+
+  function audio() {
+    if (!el) {
+      el = document.createElement("audio");
+      el.setAttribute("playsinline", "");
+      el.preload = "auto";
+      el.style.display = "none";
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  async function blobUrl(url) {
+    try {
+      var c = await caches.open(CACHE);
+      var hit = await c.match(url);
+      if (hit) return URL.createObjectURL(await hit.blob());
+    } catch (e) {}
+    var res = await fetch(url, { mode: "cors" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    try {
+      var c2 = await caches.open(CACHE);
+      await c2.put(url, res.clone());
+    } catch (e) {}
+    return URL.createObjectURL(await res.blob());
+  }
+
+  function load(id) {
+    if (mem[id]) return Promise.resolve(mem[id]);
+    if (pending[id]) return pending[id];
+    pending[id] = (async function () {
+      var url = await blobUrl(BASE + id + ".mp3");
+      var map = [], total = 0;
+      try {
+        var r = await fetch(BASE + id + ".json", { mode: "cors" });
+        if (r.ok) {
+          var j = await r.json();
+          map = j.sentences || [];
+          total = j.total || 0;
+        }
+      } catch (e) {}
+      mem[id] = { url: url, map: map, total: total };
+      return mem[id];
+    })();
+    pending[id].catch(function () { delete pending[id]; });
+    return pending[id];
+  }
+
+  function rangeOf(d, ch) {
+    var first = null, last = null;
+    for (var i = 0; i < d.map.length; i++) {
+      if (d.map[i].ch === ch) { if (!first) first = d.map[i]; last = d.map[i]; }
+    }
+    return first ? { start: first.start, end: last.end } : null;
+  }
+
+  function hlClear() {
+    var n = document.querySelectorAll("#rText .sent.on");
+    for (var i = 0; i < n.length; i++) n[i].classList.remove("on");
+  }
+
+  function hl(si) {
+    var n = document.querySelectorAll("#rText .sent");
+    for (var i = 0; i < n.length; i++) n[i].classList.toggle("on", +n[i].dataset.s === si);
+  }
+
+  function paint() {
+    var b = document.getElementById("hkAudBtn");
+    if (b) b.innerHTML = playing ? "⏸ وقف الصوت" : "<i class=ic-hp></i> اسمع القصة";
+    var rp = document.getElementById("rPlay");
+    if (rp) rp.textContent = playing ? "⏸ وقف" : "▶ اسمع القصة";
+  }
+
+  function busy(b, on) {
+    if (!b) return;
+    b.disabled = !!on;
+    b.innerHTML = on ? "بنجهّز الصوت…" : "<i class=ic-hp></i> اسمع القصة";
+  }
+
+  function onTime() {
+    var d = mem[curId];
+    if (!d) return;
+    var t = el.currentTime;
+    if (stopAt && t >= stopAt) { stopAt = 0; stop(); return; }
+    var bar = document.getElementById("hkAudProg");
+    if (bar && d.total) bar.style.width = Math.min(100, (t / d.total) * 100) + "%";
+    var s = null;
+    for (var i = 0; i < d.map.length; i++) {
+      if (t >= d.map[i].start && t < d.map[i].end) { s = d.map[i]; break; }
+    }
+    if (!s) return;
+    try {
+      if (window.R && s.ch !== R.ch) {
+        R.ch = s.ch;
+        if (typeof renderChapter === "function") renderChapter();
+      }
+    } catch (e) {}
+    hl(s.si);
+  }
+
+  function stop() {
+    if (el) { try { el.pause(); } catch (e) {} }
+    playing = false;
+    stopAt = 0;
+    hlClear();
+    try { if (window.R) R.playing = false; } catch (e) {}
+    paint();
+  }
+
+  async function playChapter(st, ch, btn) {
+    if (!st || !has(st.id)) return false;
+    var d;
+    if (!mem[st.id]) {
+      busy(btn, true);
+      try { d = await load(st.id); } catch (e) { busy(btn, false); toast("مش قادر أنزّل الصوت — اتأكد من النت وجرب تاني"); return false; }
+      busy(btn, false);
+    } else {
+      d = mem[st.id];
+    }
+    curId = st.id;
+    var r = rangeOf(d, ch);
+    if (!r) return false;
+    var a = audio();
+    a.src = d.url;
+    a.onended = function () {
+      playing = false; hlClear(); paint();
+      if (typeof onChapterFinished === "function") onChapterFinished();
+    };
+    a.ontimeupdate = onTime;
+    stopAt = 0;
+    try { a.currentTime = r.start; } catch (e) {}
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { playing = false; paint(); });
+    playing = true;
+    try { if (window.R) R.playing = true; } catch (e) {}
+    paint();
+    return true;
+  }
+
+  async function playSentence(st, ch, si) {
+    if (!st || !has(st.id)) return false;
+    if (!mem[st.id]) { try { await load(st.id); } catch (e) { return false; } }
+    var d = mem[st.id], s = null;
+    for (var i = 0; i < d.map.length; i++) {
+      if (d.map[i].ch === ch && d.map[i].si === si) { s = d.map[i]; break; }
+    }
+    if (!s) return false;
+    curId = st.id;
+    var a = audio();
+    a.src = d.url;
+    a.onended = null;
+    a.ontimeupdate = onTime;
+    try { a.currentTime = s.start; } catch (e) {}
+    stopAt = s.end + 0.15;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+    playing = true;
+    hl(si);
+    paint();
+    return true;
+  }
+
+  /* كلمة مفردة: نسمّع الجملة اللي فيها الكلمة من الصوت المسجّل */
+  function sayText(text, cb) {
+    var st = window.R && R.story;
+    if (!st || !has(st.id)) return false;
+    var w = String(text || "").toLowerCase().match(/[a-z']+/);
+    if (!w) return false;
+    var word = w[0];
+    var chs = st.chapters || [];
+    for (var ci = 0; ci < chs.length; ci++) {
+      var sents = chs[ci].sentences || [];
+      for (var si = 0; si < sents.length; si++) {
+        var en = String(sents[si].en || "").toLowerCase();
+        var re = new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+        if (re.test(en)) {
+          playSentence(st, ci, si).then(function () { if (cb) setTimeout(cb, 0); });
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function toggle(st, btn) {
+    if (playing) { stop(); return; }
+    if (!st || !has(st.id)) return;
+    playChapter(st, window.R ? R.ch : 0, btn);
+  }
+
+  /* ===== واجهة المشغّل جوه شاشة القراءة ===== */
+  function decorate() {
+    var ab = document.getElementById("rAudio");
+    var st = window.R && R.story;
+    if (!ab || !st) return;
+    if (!has(st.id)) return;
+    ab.innerHTML =
+      '<div class="hkaud">' +
+      '<button class="listenb" id="hkAudBtn"><i class=ic-hp></i> اسمع القصة</button>' +
+      '<div class="hkaudbar"><span id="hkAudProg"></span></div>' +
+      '<div class="audsync" id="rSync">بيتحمّل مرة واحدة ويتخزن على الجهاز — بعد كده بيشتغل من غير نت</div>' +
+      '</div>';
+    var b = document.getElementById("hkAudBtn");
+    if (b) b.onclick = function () { toggle(st, b); };
+    paint();
+  }
+
+  var style = document.createElement("style");
+  style.textContent =
+    ".hkaud{margin-top:6px}" +
+    ".hkaudbar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 6px}" +
+    "#hkAudProg{display:block;height:100%;width:0;background:#1FBFA0;border-radius:4px;transition:width .25s linear}" +
+    "#rText .sent.on{background:rgba(31,191,160,.16);border-radius:7px;box-shadow:0 0 0 3px rgba(31,191,160,.08)}" +
+    "#rText .sent.on .ar{opacity:.95}";
+  document.head.appendChild(style);
+
+  /* اعتراض زرار «اتكلم» قبل هاندلر app.js */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var pb = t.closest("#rPlay");
+    if (pb && window.R && R.story && has(R.story.id)) {
+      e.preventDefault(); e.stopPropagation();
+      toggle(R.story, document.getElementById("hkAudBtn"));
+      return;
+    }
+    var sen = t.closest("#rText .sent");
+    if (sen && !t.closest(".w") && window.R && R.story && has(R.story.id)) {
+      e.preventDefault(); e.stopPropagation();
+      playSentence(R.story, R.ch, +sen.dataset.s);
+    }
+  }, true);
+
+  /* غلاف renderChapter: يزرع المشغّل بعد كل رسم */
+  var _render = window.renderChapter;
+  if (typeof _render === "function") {
+    window.renderChapter = function () {
+      var out = _render.apply(this, arguments);
+      try { decorate(); } catch (e) {}
+      return out;
+    };
+  }
+
+  /* TTS يبقى fallback صامت: مفيش رسالة «الصوت مش مدعوم» في وش المستخدم */
+  var _speak = window.speak;
+  window.speak = function (text, accent, rate, cb) {
+    try { if (sayText(text, cb)) return; } catch (e) {}
+    if (window.speechSynthesis && typeof _speak === "function") return _speak(text, accent, rate, cb);
+    if (cb) cb();
+  };
+
+  window.HKAudio = {
+    has: has,
+    load: load,
+    playChapter: playChapter,
+    playSentence: playSentence,
+    say: sayText,
+    stop: stop,
+    isPlaying: function () { return playing; }
+  };
+})();
