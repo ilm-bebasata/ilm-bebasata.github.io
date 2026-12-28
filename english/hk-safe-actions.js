@@ -59,6 +59,13 @@
   document.addEventListener("click", function (e) {
     var b = e.target && e.target.closest ? e.target.closest("#obGo,#obGo2,#obGo3,#obTest,#obKnow,#obHave,#obSkip,#obQNext") : null;
     if (!b) return;
+    if (typeof b.onclick !== "function") {
+      /* الزرار مش مربوط خالص: نشغّل السلوك الافتراضي في نفس الضغطة */
+      try { fallback(b); } catch (err) {}
+      b.onclick = function () { fallback(b); };
+      b.setAttribute("data-hk-safe", "1");
+      return;
+    }
     if (!b.getAttribute("data-hk-safe")) guard(b);
   }, true);
 
