@@ -245,7 +245,7 @@
     if (Q.i >= Q.queue.length) { finishQueue(); return; }
     var it = Q.queue[Q.i];
     var ex = it.exercise;
-    if (ex === "listen" && !audioSrc(it.audioUrl)) ex = "choice";
+    if (ex === "listen" && !audioSrc(it.audioUrl)) { it._noAudio = true; ex = "choice"; }
     if (it._prev) body.appendChild(el("div", "prevBadge", "PREVIOUS MISTAKE"));
     if (ex === "listen") return renderListen(it, body);
     if (ex === "choice") return renderChoice(it, body);
@@ -329,7 +329,7 @@
     };
   }
   function renderChoice(it, body) {
-    if (it.rev && it.tifinagh) {
+    if ((it.rev || it._noAudio) && it.tifinagh) {
       body.appendChild(header("إيه معنى الكلمة دي؟"));
       body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
       var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
@@ -438,6 +438,7 @@
         }
       }
     }
+    cvs.__trace = { guide: guide, need: need, W: W, H: H, COLS: COLS, ROWS: ROWS, gw: gw, gh: gh };
     var drawing = false, lastX = 0, lastY = 0, hasInk = false;
     function pos(e) {
       var r = cvs.getBoundingClientRect();
