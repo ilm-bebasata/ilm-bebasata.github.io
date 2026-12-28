@@ -11,12 +11,33 @@ KEYSTORE="${KEYSTORE:-/workspace/android/keys/hakayat2.jks}"
 APPID="com.basata.hakayat2"
 
 mkdir -p "$WORK/www"
-rsync -a --delete "$SRC/english/" "$WORK/www/" 2>/dev/null || { rm -rf "$WORK/www"; cp -r "$SRC/english" "$WORK/www"; }
+rm -rf "$WORK/www"; mkdir -p "$WORK/www"; if command -v rsync >/dev/null 2>&1; then rsync -a --exclude "audio/" "$SRC/english/" "$WORK/www/"; else cp -r "$SRC/english/." "$WORK/www/"; rm -rf "$WORK/www/audio"; fi
 cd "$WORK"
 [ -d node_modules/@capacitor ] || npm i --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
+
+# صوت: WebView الأندرويد بيمنع التشغيل التلقائي افتراضيًا وبيطلع «الصوت مش مدعوم».
+# بنسمح بالتشغيل بعد أول لمسة من المستخدم.
+MA="android/app/src/main/java/com/basata/hakayat2/MainActivity.java"
+if [ -f "$MA" ] && ! grep -q mediaPlaybackRequiresUserGesture "$MA"; then
+python3 - "$MA" <<'HKPATCH'
+import io,sys
+p=sys.argv[1]
+s=io.open(p,encoding='utf-8').read()
+new = """public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try { getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false); } catch (Throwable t) {}
+    }
+}"""
+s=s.replace("public class MainActivity extends BridgeActivity {}", new)
+io.open(p,'w',encoding='utf-8').write(s)
+HKPATCH
+fi
+
 sed -i 's|<string name="app_name">[^<]*</string>|<string name="app_name">حكايات</string>|' android/app/src/main/res/values/strings.xml
 grep -q 'signingConfigs' android/app/build.gradle || python3 - "$KEYSTORE" <<'PY'
 import io,sys
