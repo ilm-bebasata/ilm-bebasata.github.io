@@ -352,7 +352,7 @@
     });
   }
   function chooseList(it, body, prompt, ovr) {
-    var options = (ovr && ovr.options) ? ovr.options : it.options;
+    var options = ((ovr && ovr.options) ? ovr.options : it.options || []).filter(function (x) { return x != null && String(x).trim() !== "" && String(x) !== "undefined"; });
     var answer = (ovr && ovr.answer != null) ? ovr.answer : it.answer;
     if (prompt) body.appendChild(header(prompt));
     if (it.emoji) body.appendChild(el("div", "qemoji", it.emoji));
@@ -377,7 +377,7 @@
     };
   }
   function renderChoice(it, body) {
-    if ((it.rev || it._noAudio) && it.tifinagh) {
+    if (it.rev && it.kind === "word" && it.tifinagh && it.ar) {
       body.appendChild(header("إيه معنى الكلمة دي؟"));
       body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
       var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
