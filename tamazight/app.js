@@ -59,7 +59,10 @@
   /* ===== الصوت: مسار audio/ + رسالة عند أي فشل ===== */
   var AUDIO = new Audio();
   AUDIO.preload = "auto";
+  var audioErrShown = false;
   AUDIO.addEventListener("error", function () {
+    if (audioErrShown) return;
+    audioErrShown = true;
     note("التسجيل مش راضي يشتغل: " + (window.__lastAudio || "ملف ناقص"));
   });
   function audioSrc(url) {
@@ -76,7 +79,11 @@
     AUDIO.src = src;
     try { AUDIO.currentTime = 0; } catch (e) { note("مش قادر أرجّع التسجيل لأوله."); }
     var p = AUDIO.play();
-    if (p && p.catch) p.catch(function () { note("المتصفح منع التشغيل — دوس على 🔊 تاني."); });
+    if (p && p.catch) p.catch(function () {
+      if (audioErrShown) return;
+      audioErrShown = true;
+      note("المتصفح منع التشغيل — دوس على 🔊 تاني.");
+    });
   }
   var AC = null;
   function tone(ok) {
@@ -355,7 +362,7 @@
     var options = ((ovr && ovr.options) ? ovr.options : it.options || []).filter(function (x) { return x != null && String(x).trim() !== "" && String(x) !== "undefined"; });
     var answer = (ovr && ovr.answer != null) ? ovr.answer : it.answer;
     if (prompt) body.appendChild(header(prompt));
-    if (it.emoji) body.appendChild(el("div", "qemoji", it.emoji));
+    if (it.emoji && !it._noEmoji) body.appendChild(el("div", "qemoji", it.emoji));
     var box = el("div", "opts" + (options.length <= 2 ? " two" : ""));
     var picked = null;
     options.forEach(function (t) {
@@ -399,6 +406,7 @@
     chooseList(it, body, "");
   }
   function renderListen(it, body) {
+    it._noEmoji = true;
     body.appendChild(header(it.promptAr || "اسمع الكلمة في جملة واختار معناها"));
     var b = el("button", "playBtn", "🔊 اسمع الجملة");
     b.onclick = function () { playFile(it.audioUrl); };
