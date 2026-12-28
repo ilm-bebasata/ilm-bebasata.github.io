@@ -94,6 +94,55 @@
     }
   }
 
+  /* خلص قصة من أي مسار (قراءة / كلمات / كويز): علامة واحدة + كارت «القصة اللي بعدها» */
+  function markDone(id) {
+    var st = (window.STORIES || []).filter(function (x) { return x.id === id; })[0];
+    if (!st) return;
+    try {
+      S.read[id] = true;
+      S.pos[id] = Math.max(0, (st.chapters ? st.chapters.length : 1) - 1);
+      S.lastStory = id;
+      save();
+      if (typeof renderHome === "function") renderHome();
+      if (typeof renderPath === "function") renderPath();
+    } catch (e) {}
+    overlay(st);
+  }
+
+  /* قصة خلصت قبل كده بتفتح من الأول، مش على آخر فصل */
+  var _open = window.openStory;
+  if (typeof _open === "function") {
+    window.openStory = function (id) {
+      var out = _open.apply(this, arguments);
+      try {
+        if (window.S && S.read && S.read[id] && window.R && R.story && R.story.id === id) {
+          var last = R.story.chapters.length - 1;
+          if (R.ch >= last) { R.ch = 0; if (typeof renderChapter === "function") renderChapter(); }
+        }
+      } catch (e) {}
+      return out;
+    };
+  }
+
+  /* شاشة نتيجة الدرس (كلمات/كويز) = القصة خلصت: نعرض «القصة اللي بعدها» */
+  function watchResult() {
+    var box = document.getElementById("resultArea");
+    if (!box || box.__hkWatch) return;
+    box.__hkWatch = 1;
+    var mo = new MutationObserver(function () {
+      var t = (box.textContent || "");
+      if (t.indexOf("نتيجة الدرس") >= 0 || t.indexOf("من") >= 0 && t.indexOf("صح") >= 0) {
+        var id = (window.LES && LES.story && LES.story.id) || (window.R && R.story && R.story.id);
+        if (id) { setTimeout(function () { markDone(id); }, 1200); }
+      }
+    });
+    mo.observe(box, { childList: true, subtree: true });
+  }
+  document.addEventListener("DOMContentLoaded", function () { setTimeout(watchResult, 1500); });
+  setTimeout(watchResult, 2000);
+
+  window.HKNext = { show: overlay, markDone: markDone, nextOf: nextOf };
+
   var _finish = window.onChapterFinished;
   if (typeof _finish === "function") {
     window.onChapterFinished = function () {
@@ -103,7 +152,7 @@
       /* آخر فصل: نسجّل الإتمام بنفسنا ونعرض السلسلة بدل ما نروح لصفحة الكلمات */
       try {
         S.read[st.id] = true;
-        S.pos[st.id] = st.chapters.length;
+        S.pos[st.id] = Math.max(0, st.chapters.length - 1);
         S.lastStory = st.id;
         save();
         if (typeof renderHome === "function") renderHome();

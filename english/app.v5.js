@@ -992,7 +992,7 @@ function onChapterFinished(){
     R.ch++; renderChapter(); toast("الفصل خلص ✓");
     window.scrollTo({top:0,behavior:"smooth"});
   } else {
-    S.read[st.id]=true; S.pos[st.id]=st.chapters.length; save();
+    S.read[st.id]=true; S.pos[st.id]=Math.max(0,st.chapters.length-1); save();
     renderHome();
     celebrate(20,"خلصت «"+st.titleAr+"» — كلمة جديدة كل يوم",3);
     setTimeout(function(){openWords(st.id);},3000);
@@ -1046,7 +1046,7 @@ function nextChapter(){
   if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
-    S.pos[R.story.id]=R.story.chapters.length; save();
+    S.pos[R.story.id]=Math.max(0,R.story.chapters.length-1); save();
     if(lessonOf(R.story.id)){
       if(typeof hkStepMark==='function') hkStepMark(R.story.id,2);
       if(typeof startWordTest==='function' && startWordTest()){ return; }

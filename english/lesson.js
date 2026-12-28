@@ -317,7 +317,7 @@ function finishExercises(){
       S.read[LES.story.id] = true;
       S.step = S.step || {}; S.step[LES.story.id] = 4;
       if (typeof renderPath === "function") { try { renderPath(); } catch (e2) {} }
-      S.pos[LES.story.id] = LES.story.chapters ? LES.story.chapters.length : (S.pos[LES.story.id] || 0);
+      S.pos[LES.story.id] = LES.story.chapters ? Math.max(0, LES.story.chapters.length - 1) : (S.pos[LES.story.id] || 0);
       if (typeof save === "function") { save(); }
       if (typeof renderHome === "function") { renderHome(); }
     }
