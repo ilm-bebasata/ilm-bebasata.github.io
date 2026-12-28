@@ -209,6 +209,11 @@
     wrap.innerHTML = "";
     $("hudXp").textContent = S.xp + " نقطة";
     $("hudStreak").innerHTML = "<img class='hudFox' src='assets/png/fox-happy.png' alt=''>" + Object.keys(S.done).length;
+    var rl = $("rankLine");
+    if (rl) {
+      var rank = leagueRank();
+      rl.innerHTML = "ترتيبك <b>#" + rank.pos + "</b> في الدوري " + LEAGUES[leagueIdx()].n + " · " + (S.xp || 0) + " نقطة";
+    }
     if (!L) return;
     if (L.locked) { wrap.appendChild(el("div", "unit", "<h3>" + L.titleAr + "</h3><div class='sub'>قريبًا</div>")); return; }
     var nextFound = false;
@@ -218,6 +223,11 @@
       var unitDone = (u.lessons || []).length > 0 && (u.lessons || []).every(function (l) { return !!S.done[l.id]; });
       card.appendChild(el("h3", null, u.titleAr + (unitDone ? " <span class='cup'>🏆</span>" : "")));
       card.appendChild(el("div", "sub", playable ? (u.lessons.length + " دروس") : "قريبًا"));
+      if (playable) {
+        var gb = el("button", "unitBook", "📖 دليل الوحدة");
+        gb.onclick = function () { openGuide(u); };
+        card.appendChild(gb);
+      }
       var nodes = el("div", "nodes");
       (u.lessons || []).forEach(function (l, idx) {
         var done = !!S.done[l.id];
@@ -728,6 +738,14 @@
           (r.ok ? "" : "<span class='scA'>" + (r.sol || "") + "</span>") + "</div>";
       }).join("");
     }
+    var dq = $("doneQuests");
+    if (dq) {
+      dq.innerHTML = "<div class='dqHead'>مهام اليوم</div>" + questsList().map(function (q) {
+        var pct = Math.min(100, Math.round(q.now / q.max * 100));
+        return "<div class='quest" + (pct >= 100 ? " done" : "") + "'><div class='qHead'><b>" + q.t + "</b><span class='qXp'>+" + q.xp + " نقطة</span></div>" +
+          "<div class='qBar'><i style='width:" + pct + "%'></i></div></div>";
+      }).join("");
+    }
     go("sDone");
   }
 
@@ -780,30 +798,80 @@
   var LEAGUES = [{ n: "البرونزي", s: "◆" }, { n: "الفضي", s: "■" }, { n: "الذهبي", s: "▲" }, { n: "الزمردي", s: "●" }, { n: "الماسي", s: "★" }];
   var RIVALS = ["ياسين", "سلمى", "أمين", "نورة", "كريم", "هدى", "رضا", "مريم", "أنس"];
   function leagueIdx() { return Math.min(LEAGUES.length - 1, Math.floor((S.xp || 0) / 300)); }
+  function leagueRows() {
+    var rows = RIVALS.map(function (n, i) { return { name: n, xp: 240 - i * 22 + (i * 7) % 11 }; });
+    rows.push({ name: "محمد", xp: S.xp || 0, me: true });
+    rows.sort(function (a, b) { return b.xp - a.xp; });
+    return rows;
+  }
+  function leagueRank() {
+    var rows = leagueRows();
+    for (var i = 0; i < rows.length; i++) if (rows[i].me) return { pos: i + 1, of: rows.length };
+    return { pos: rows.length, of: rows.length };
+  }
   function renderLeagues() {
     var L = LEAGUES[leagueIdx()];
     $("lgXp").textContent = (S.xp || 0) + " نقطة";
     $("lgShape").textContent = L.s;
     $("lgName").textContent = "الدوري " + L.n;
-    var rows = RIVALS.map(function (n, i) { return { name: n, xp: 240 - i * 22 + (i * 7) % 11 }; });
-    rows.push({ name: "محمد", xp: S.xp || 0, me: true });
-    rows.sort(function (a, b) { return b.xp - a.xp; });
+    var rows = leagueRows();
     var box = $("lgList"); box.innerHTML = "";
     rows.forEach(function (r, i) {
+      if (i === 3) box.appendChild(el("div", "promo", "<i></i>منطقة الصعود<i></i>"));
       var d = el("div", "lgRow" + (r.me ? " me" : "") + (i < 3 ? " up" : ""));
-      d.innerHTML = "<span class='lgPos'>" + (i + 1) + "</span><span class='lgNm'>" + r.name + "</span><span class='lgX'>" + r.xp + "</span>";
+      d.innerHTML = "<span class='lgPos'>" + (i + 1) + "</span>" +
+        "<span class='lgAv'>" + (r.name || "؟").charAt(0) + "</span>" +
+        "<span class='lgNm'>" + r.name + "</span><span class='lgX'>" + r.xp + "</span>";
       box.appendChild(d);
     });
   }
+  /* ================= دليل الوحدة ================= */
+  function openGuide(u) {
+    $("gdTitle").textContent = u.titleAr || "دليل الوحدة";
+    var wrap = $("gdWrap"); wrap.innerHTML = "";
+    var phrases = [], tips = [];
+    (u.lessons || []).forEach(function (l) {
+      (l.items || []).forEach(function (it) {
+        if (it.kind === "letter") return;
+        if (it.tifinagh && it.ar && phrases.length < 10 && !phrases.some(function (p) { return p.t === it.tifinagh; })) {
+          var w = WORDS[it.tifinagh] || {};
+          phrases.push({ t: it.tifinagh, latin: w.latin || it.latin || "", ar: w.ar || it.ar, audio: it.audioUrl || "" });
+        }
+        if (it.kind === "grammar" && it.promptAr && tips.length < 2 && tips.indexOf(it.promptAr) < 0) tips.push(it.promptAr);
+      });
+    });
+    if (phrases.length) {
+      wrap.appendChild(el("div", "gdSec", "KEY PHRASES — عبارات الوحدة"));
+      phrases.forEach(function (p) {
+        var c = el("div", "gdCard");
+        c.innerHTML = "<span class='gdMain'><b class='gdT'>" + p.t + "</b>" +
+          (p.latin ? "<small class='gdLat' dir='ltr'>" + p.latin + "</small>" : "") +
+          "<span class='gdAr'>" + p.ar + "</span></span>" +
+          (p.audio ? "<i class='dcSpk' data-a='" + p.audio + "' role='button' aria-label='اسمع'>🔊</i>" : "");
+        var spk = c.querySelector(".dcSpk");
+        if (spk) spk.onclick = function (ev) { ev.stopPropagation(); playFile(spk.getAttribute("data-a")); };
+        wrap.appendChild(c);
+      });
+    }
+    var tipTxt = tips.length ? tips.join(" · ") : "التيفيناغ بتتقرا من اليمين للشمال، واللاتيني اللي تحت الكلمة هو النطق. جرّب تقرا الكلمة بصوت عالي قبل ما تكمّل.";
+    wrap.appendChild(el("div", "gdSec", "TIP — نصيحة"));
+    wrap.appendChild(el("div", "gdTip", "<b>خد بالك</b>" + tipTxt));
+    go("sGuide");
+  }
+  $("gdBack").onclick = function () { go("sPath"); renderPath(); };
+
   /* ================= المهام ================= */
-  function renderQuests() {
-    $("qsXp").textContent = (S.xp || 0) + " نقطة";
+  function questsList() {
     var done = Object.keys(S.done).length;
-    var qs = [
+    return [
       { t: "كمّل درس واحد", now: Math.min(done, 1), max: 1, xp: 10 },
       { t: "كمّل ٣ دروس", now: Math.min(done, 3), max: 3, xp: 20 },
       { t: "اجمع ٥٠ نقطة", now: Math.min(S.xp || 0, 50), max: 50, xp: 15 }
     ];
+  }
+  function renderQuests() {
+    $("qsXp").textContent = (S.xp || 0) + " نقطة";
+    var qs = questsList();
     var box = $("questList"); box.innerHTML = "";
     qs.forEach(function (q) {
       var pct = Math.round(q.now / q.max * 100);

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B161A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/png/icon-192.png">
-<link rel="stylesheet" href="app.css?v=28">
+<link rel="stylesheet" href="app.css?v=29">
 </head>
 <body>
 <div id="app">
@@ -48,6 +48,7 @@
       </div>
     </header>
     <div class="levels" id="levelChips"></div>
+    <div class="rankLine" id="rankLine"></div>
     <div class="pathWrap" id="pathWrap"></div>
     <div class="pad"></div>
   </section>
@@ -85,7 +86,8 @@
       <p class="muted" id="doneSub"></p>
       <div class="stats" id="doneStats"></div>
       <div class="scoreList" id="doneCard"></div>
-      <button class="btn primary" id="btnDoneBack">رجوع للمسار</button>
+      <div class="doneQuests" id="doneQuests"></div>
+      <button class="btn primary" id="btnDoneBack">كمّل</button>
     </div>
   </section>
 
@@ -132,6 +134,12 @@
     <div class="dcList" id="dcList"></div>
   </section>
 
+  <!-- دليل الوحدة -->
+  <section class="screen" id="sGuide">
+    <header class="top"><div class="brand" id="gdTitle">دليل الوحدة</div><button class="iconBtn" id="gdBack" aria-label="رجوع">✕</button></header>
+    <div class="gdWrap" id="gdWrap"></div>
+  </section>
+
   <nav class="nav">
     <button data-nav="sPath" class="on"><b>ⵣ</b><span>المسار</span></button>
     <button data-nav="sLeagues"><b>◆</b><span>الدوريات</span></button>
@@ -142,7 +150,7 @@
 </div>
 
 <script src="data.js?v=24"></script>
-<script src="app.js?v=45"></script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=45").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
+<script src="app.js?v=46"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=46").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
 </body>
 </html>
