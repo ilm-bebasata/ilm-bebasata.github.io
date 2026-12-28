@@ -330,3 +330,4 @@ body.noNav #sOnb{height:100dvh}
 #sDone.on::-webkit-scrollbar{display:none}
 /* شريط التنقل بيختفي خالص جوه الدرس */
 body.noNav .nav{display:none!important}
+.dialectNote{font-size:11.5px;color:var(--warm);text-align:center;margin:-4px 0 10px;opacity:.9}

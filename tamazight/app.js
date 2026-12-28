@@ -410,6 +410,7 @@
     }
     var pr = it.promptAr || (it.ar ? "إيه الكلمة اللي معناها «" + it.ar + "»؟" : "اختار الإجابة الصح");
     body.appendChild(header(pr));
+    if (it.dialectNote) body.appendChild(el("div", "dialectNote", it.dialectNote));
     if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
     chooseList(it, body, "");
   }
@@ -420,6 +421,7 @@
     b.onclick = function () { playFile(it.audioUrl); };
     body.appendChild(b);
     playFile(it.audioUrl);
+    if (it.dialectNote) body.appendChild(el("div", "dialectNote", it.dialectNote));
     if (it.sentence) body.appendChild(el("div", "sentLine", it.sentence));
     chooseList(it, body, "");
   }
@@ -624,6 +626,7 @@
       var b = el("button", "playBtn", "🔊 اسمع");
       b.onclick = function () { playFile(it.audioUrl); };
       body.appendChild(b);
+      if (it.dialectNote) body.appendChild(el("div", "dialectNote", it.dialectNote));
     }
     $("btnCheck").disabled = false;
     $("btnCheck").textContent = "كمّل";
