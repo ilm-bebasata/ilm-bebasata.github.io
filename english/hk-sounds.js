@@ -57,11 +57,12 @@
     play();
   }, true);
 
-  /* أول لمسة في الصفحة: نفكّ ترميز الملف مرة واحدة */
-  document.addEventListener("pointerdown", function once() {
-    document.removeEventListener("pointerdown", once, true);
-    ensureCtx(); decode();
-  }, true);
+  /* نفكّ ترميز الملف قبل أول لمسة (فك الترميز مش محتاج لمسة، التشغيل بس) */
+  function prefetch() {
+    try { ensureCtx(); decode(); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(prefetch, 1200); });
+  else setTimeout(prefetch, 1200);
 
   /* زرار الإطفاء جوه «المزيد» */
   function paintToggle(el) {
