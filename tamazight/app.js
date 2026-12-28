@@ -4,7 +4,7 @@
   var LET = D.letters || {};
   var AUD = D.audioMap || {};
   var KEY = "tifinagh_v2", OLDKEY = "tifinagh_v1";
-  var S = { xp: 0, done: {}, streak: 0, level: "pre-a1" };
+  var S = { xp: 0, done: {}, streak: 0, level: "" };
   function $(id) { return document.getElementById(id); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -41,7 +41,7 @@
       if (old) {
         try {
           var o = JSON.parse(old);
-          if (o && typeof o === "object") { S.xp = o.xp || 0; S.done = o.done || {}; S.streak = o.streak || 0; S.level = o.level || "pre-a1"; }
+          if (o && typeof o === "object") { S.xp = o.xp || 0; S.done = o.done || {}; S.streak = o.streak || 0; S.level = o.level || ""; }
         } catch (e) { note("ملف التقدم القديم تالف — بدأنا من الأول."); }
         writeRaw(KEY, JSON.stringify(S));
         note("نقلنا تقدمك من النسخة القديمة.");
@@ -399,7 +399,8 @@
     if (it.rev && it.kind === "word" && it.tifinagh && it.ar) {
       body.appendChild(header("إيه معنى الكلمة دي؟"));
       body.appendChild(el("div", "qcard", wordCard(it.tifinagh, true)));
-      var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
+      var clean = function (x) { return String(x).replace(/\s*\([^)]*\)\s*/g, "").trim(); };
+      var others = shuffle(ARPOOL.filter(function (x) { return clean(x) !== clean(it.ar); })).slice(0, 2).map(clean);
       chooseList(it, body, "", { options: shuffle([it.ar].concat(others)), answer: it.ar });
       return;
     }
@@ -804,7 +805,7 @@
   }
   /* ================= ملفي ================= */
   function renderProfile() {
-    var L = levelOf(S.level) || levelOf("pre-a1");
+    var L = levelOf(S.level) || firstLevel();
     $("profStats").innerHTML = "<div>" + (S.xp || 0) + "<small>نقطة</small></div><div>" +
       Object.keys(S.done).length + "<small>درس</small></div><div>" + (L ? L.cefr : "—") + "<small>مستوى</small></div>";
   }
@@ -886,7 +887,7 @@
   (function () {
     var L = firstLevel();
     curLevel = levelOf(S.level) ? S.level : (L ? L.id : (D.levels[0] ? D.levels[0].id : ""));
-    if (!S.level && L) { S.level = L.id; save(); }
+    if (!levelOf(S.level) && L) { S.level = L.id; save(); }
   })();
   renderChips(); renderPath();
   if (!S.onboarded) { onbShow(1); go("sOnb"); }
