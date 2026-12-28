@@ -871,11 +871,15 @@
     if (!list.length) { box.innerHTML = "<div class='dcEmpty'>مفيش كلمة بالبحث ده. جرّب حروف أقل.</div>"; return; }
     box.innerHTML = list.map(function (e) {
       return "<button class='dcRow' data-t='" + e.t + "'>" +
-        "<span class='dcMain'><b class='dcT'>" + e.t + "</b>" +
-        (e.latin ? "<small class='dcLat' dir='ltr'>" + e.latin + "</small>" : "") +
-        "<span class='dcAr'>" + e.ar + "</span></span>" +
-        "<span class='dcMeta'><small>" + e.unit + "</small>" +
-        (e.audio ? "<i class='dcSpk' data-a='" + e.audio + "' role='button' aria-label='اسمع الكلمة'>🔊</i>" : "") +
+        "<span class='dcMain'>" +
+          "<span class='dcHead'><b class='dcT'>" + e.t + "</b>" +
+            (e.latin ? "<small class='dcLat' dir='ltr'>" + e.latin + "</small>" : "") +
+          "</span>" +
+          "<span class='dcAr'>" + e.ar + "</span>" +
+        "</span>" +
+        "<span class='dcMeta'>" +
+          (e.audio ? "<i class='dcSpk' data-a='" + e.audio + "' role='button' aria-label='اسمع الكلمة'>🔊</i>" : "") +
+          "<small>" + e.unit + "</small>" +
         "</span></button>";
     }).join("");
   }
