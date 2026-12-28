@@ -1697,40 +1697,41 @@ body.hk-en .aboutp{text-align:left}
 })();
 
 </script>
-<script src="stories.js?v=12"></script>
-<script src="stories-meta.js?v=3"></script>
-<script src="hk-story-loader.js?v=34"></script>
-<script src="chapter-art.js?v=2"></script>
-<script src="celebrate.js?v=3"></script>
-<script src="hk-goal-fix.js?v=4"></script>
-<script src="grammar.js?v=1"></script>
-<script src="voa-stories.js?v=12"></script>
-<script src="vocab.js?v=11"></script>
-<script src="art.js?v=22"></script>
-<script src="hk-vocab-cefr.js?v=2"></script>
+<script defer src="stories.js?v=12"></script>
+<script defer src="stories-meta.js?v=3"></script>
+<script defer src="hk-story-loader.js?v=34"></script>
+<script defer src="chapter-art.js?v=2"></script>
+<script defer src="celebrate.js?v=3"></script>
+<script defer src="hk-goal-fix.js?v=4"></script>
+<script defer src="grammar.js?v=1"></script>
+<script defer src="voa-stories.js?v=12"></script>
+<script defer src="vocab.js?v=11"></script>
+<script defer src="art.js?v=22"></script>
+<script defer src="hk-vocab-cefr.js?v=2"></script>
 <script src="hk-vocab-forms.js?v=2" defer></script>
-<script src="street.js?v=5"></script>
-<script src="hk-dialogue-levels.js?v=2"></script>
-<script src="hk-dialogues.js?v=3"></script>
-<script src="book-a1.js?v=2"></script>
-<script src="book-a2.js?v=2"></script>
-<script src="book-b1.js?v=2"></script>
-<script src="stories-voa-batch1-7224f484.js?v=3"></script>
-<script src="stories-original-batch1-f8861317.js?v=3"></script>
-<script src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script src="app.v5.js?v=136"></script>
-<script src="progress.js?v=13"></script>
-<script src="lesson.js?v=29"></script>
-<script src="hk-ex-types.js?v=2"></script>
-<script src="hk-word-pos.js?v=1"></script>
-<script src="extra.js?v=24"></script>
-<script src="knowlearn.js?v=6"></script>
-<script src="guide.js?v=4"></script>
+<script defer src="street.js?v=5"></script>
+<script defer src="hk-dialogue-levels.js?v=2"></script>
+<script defer src="hk-dialogues.js?v=3"></script>
+<script defer src="book-a1.js?v=2"></script>
+<script defer src="book-a2.js?v=2"></script>
+<script defer src="book-b1.js?v=2"></script>
+<script defer src="stories-voa-batch1-7224f484.js?v=3"></script>
+<script defer src="stories-original-batch1-f8861317.js?v=3"></script>
+<script defer src="stories-classics-batch1-2ad3c165.js?v=2"></script>
+<script defer src="app.v5.js?v=136"></script>
+<script defer src="progress.js?v=13"></script>
+<script defer src="lesson.js?v=29"></script>
+<script defer src="hk-ex-types.js?v=2"></script>
+<script defer src="hk-word-pos.js?v=1"></script>
+<script defer src="extra.js?v=24"></script>
+<script defer src="knowlearn.js?v=6"></script>
+<script defer src="guide.js?v=4"></script>
 <link rel="stylesheet" href="practice.css?v=4">
 <link rel="stylesheet" href="hk-cardbg.css?v=1">
-<script src="bidi.js"></script>
+<script defer src="bidi.js"></script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var KEY='hk_onb_v1';
   var LV=[['A1','مبتدئ خالص','كلمات بسيطة وجمل قصيرة'],
@@ -1836,8 +1837,116 @@ body.hk-en .aboutp{text-align:left}
   }
   setTimeout(boot,600);
 })();
+});}else{
+(function(){
+  var KEY='hk_onb_v1';
+  var LV=[['A1','مبتدئ خالص','كلمات بسيطة وجمل قصيرة'],
+          ['A2','مبتدئ','تحكي عن يومك وحاجاتك'],
+          ['B1','متوسط','تفهم وتتكلم في مواضيع يومية'],
+          ['B2','فوق المتوسط','تقرأ مقالات وتتناقش'],
+          ['C1','متقدم','تفهم النصوص الطويلة والمعاني الدقيقة'],
+          ['C2','إتقان','زي الناطق الأصلي']];
+  var GOALS=['سفر','شغل','امتحان','أفلام ومسلسلات','أقرأ كتب'];
+  var MINS=[5,10,15,20];
+  var state={step:0,level:null,goal:null,mins:10};
+  function done(){ try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;} }
+  function save(){ state.done=true; localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  function el(html){ var d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+  function root(){ return document.getElementById('onb'); }
+
+  function render(){
+    var r=root(); if(!r) return;
+    var prog=Math.min(100, Math.round((state.step/4)*100));
+    var body='';
+    if(state.step===0){
+      body='<h1>اتعلم إنجليزي بحكايات حقيقية</h1>'+
+           '<p class="sub">قصص قصيرة، كل جملة مترجمة، وكل كلمة لها معنى. من أول دقيقة هتقرأ مش بس تحفظ.</p>'+
+           '<button class="ob-big" data-act="next">يلا نبدأ</button>'+
+           '<button class="ob-link" data-act="go1">عندي حساب — دخول</button>';
+    } else if(state.step===1){
+      body='<h1>تحب نعمل حساب؟</h1>'+
+           '<p class="sub">من غير حساب شغال عادي، وتقدمك بيتحفظ على جهازك. الحساب بس لو عايز تشترك في غرف الشات وتلاقي تقدمك على أي جهاز.</p>'+
+           '<button class="ob-big" data-act="google">كمّل بجوجل</button>'+
+           '<button class="ob-ghost" data-act="email">بالإيميل</button>'+
+           '<button class="ob-ghost" data-act="next">كمّل من غير حساب</button>'+
+           '<p class="ob-note">غرف الشات محتاجة حساب. القصص والكروت والقواميس مش محتاجة.</p>';
+    } else if(state.step===2){
+      var cards='';
+      LV.forEach(function(x){
+        cards+='<button class="ob-card'+(state.level===x[0]?' on':'')+'" data-act="lvl" data-v="'+x[0]+'">'+
+               '<span class="code">'+x[0]+'</span><span><span class="tt">'+x[1]+'</span><span class="dd">'+x[2]+'</span></span></button>';
+      });
+      body='<h1>إنت فين في الإنجليزي؟</h1>'+cards+
+           (state.level?'<button class="ob-big" data-act="next" style="margin-top:8px">كمّل</button>':'')+
+           '<button class="ob-ghost" data-act="next">مش عارف؟ كمّل بأول مستوى</button>'+
+           '<button class="ob-link" data-act="next">حدده بعدين</button>';
+    } else if(state.step===3){
+      var g='',m='';
+      GOALS.forEach(function(x){ g+='<button class="chip'+(state.goal===x?' on':'')+'" data-act="goal" data-v="'+x+'">'+x+'</button>'; });
+      MINS.forEach(function(x){ m+='<button class="chip'+(state.mins===x?' on':'')+'" data-act="mins" data-v="'+x+'">'+x+' دقيقة</button>'; });
+      body='<h1>هدفك إيه؟</h1><div class="chips">'+g+'</div>'+
+           '<div class="ob-lbl">كام دقيقة في اليوم؟</div><div class="chips">'+m+'</div>'+
+           '<div class="ob-live" id="obLive"></div>'+
+           '<button class="ob-big" data-act="finish" style="margin-top:16px">تمام، وريني أول قصة</button>';
+    } else {
+      body='<h1>خلصت أول قصة 🎉</h1><p class="sub">ده أول يوم في السلسلة. كل يوم قصة، وهتلاقي نفسك بتقرأ أسرع.</p>'+
+           '<button class="ob-big" data-act="close">يلا بينا</button>';
+    }
+    r.innerHTML='<div class="ob-top">'+(state.step>0?'<button class="ob-back" data-act="back">‹</button>':'<span style="width:34px"></span>')+
+      '<div class="ob-prog"><i style="width:'+prog+'%"></i></div></div>'+
+      '<div class="ob-body">'+body+'</div>';
+    var live=document.getElementById('obLive');
+    if(live) live.textContent=state.mins+' دقايق = قصة قصيرة كل يوم ≈ '+(state.mins*3)+' كلمة جديدة في الأسبوع';
+  }
+
+  function firstStory(){
+    try{
+      var lvl=state.level||'A1';
+      var L=STORIES.filter(function(s){return s.level===lvl;});
+      if(!L.length) L=STORIES.slice(0,1);
+      var pick=L.filter(function(s){return !S.read[s.id];})[0]||L[0];
+      if(pick){ openStory(pick.id); return true; }
+    }catch(e){}
+    return false;
+  }
+
+  function finish(){
+    save();
+    try{ window.libLevel=state.level||'A1'; }catch(e){}
+    var r=root(); if(r) r.classList.add('hide');
+    if(!firstStory()){ try{ go('s-path'); }catch(e){} }
+  }
+
+  document.addEventListener('click', function(e){
+    var t=e.target.closest?e.target.closest('[data-act]'):null; if(!t) return;
+    var act=t.getAttribute('data-act'), v=t.getAttribute('data-v');
+    if(act==='next'){ state.step=Math.min(4,state.step+1); render(); }
+    else if(act==='go1'){ state.step=1; render(); }
+    else if(act==='back'){ state.step=Math.max(0,state.step-1); render(); }
+    else if(act==='lvl'){ state.level=v; render(); }
+    else if(act==='goal'){ state.goal=v; render(); }
+    else if(act==='mins'){ state.mins=parseInt(v,10); render(); }
+    else if(act==='finish'){ finish(); }
+    else if(act==='close'){ var r=root(); if(r) r.classList.add('hide'); try{ go('s-path'); }catch(err){} }
+    else if(act==='google'||act==='email'){
+      if(window.HKAuth&&window.HKAuth.open){ window.HKAuth.open(act); }
+      else { try{ toastMsg('الحساب بيتجهز — كمّل من غير حساب دلوقتي'); }catch(err){} }
+    }
+  });
+
+  function boot(){
+    if(done()){ return; }
+    var r=document.createElement('div'); r.id='onb';
+    document.body.appendChild(r);
+    render();
+  }
+  setTimeout(boot,600);
+})();
+}
 </script>
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 (function(){
   var KEY='hk_w2w_v1';
   var cur=null;
@@ -1938,9 +2047,112 @@ body.hk-en .aboutp{text-align:left}
   setInterval(sync, 1200);
   document.addEventListener('click', function(){ setTimeout(sync,150); }, true);
 })();
+});}else{
+(function(){
+  var KEY='hk_w2w_v1';
+  var cur=null;
+  var _open=window.openStory;
+  if(typeof _open==='function'){
+    window.openStory=function(id){
+      try{ cur=(typeof STORIES!=='undefined')?STORIES.filter(function(s){return s.id===id;})[0]:null; }catch(e){ cur=null; }
+      var r=_open.apply(this,arguments);
+      setTimeout(sync,120);
+      return r;
+    };
+  }
+  function norm(w){ return (w||'').replace(/[\u2019]/g,"'").replace(/[^A-Za-z']/g,'').toLowerCase(); }
+  function glossFor(word){
+    if(!cur||!cur.gloss) return '';
+    var g=cur.gloss, k=norm(word);
+    if(g[k]) return g[k];
+    if(k.length>3 && k.slice(-1)==='s' && g[k.slice(0,-1)]) return g[k.slice(0,-1)];
+    if(k.length>4 && k.slice(-2)==='es' && g[k.slice(0,-2)]) return g[k.slice(0,-2)];
+    if(k.length>4 && k.slice(-3)==='ing' && g[k.slice(0,-3)]) return g[k.slice(0,-3)];
+    if(k.length>3 && k.slice(-2)==='ed' && g[k.slice(0,-2)]) return g[k.slice(0,-2)];
+    return '';
+  }
+  function add(){
+    var sents=document.querySelectorAll('#rText .sent');
+    sents.forEach(function(s){
+      if(!s.hasAttribute('dir')) s.setAttribute('dir','ltr');
+      s.childNodes.forEach(function(n){
+        if(n.nodeType===3 && !n.nodeValue.trim() && n.parentNode) n.parentNode.removeChild(n);
+      });
+      s.querySelectorAll('.w').forEach(function(w){
+        if(w.hasAttribute('data-gloss')) return;
+        var g=glossFor(w.firstChild?w.firstChild.nodeValue:w.textContent);
+        if(!g) return;
+        w.setAttribute('data-gloss', g);
+      });
+    });
+  }
+  function remove(){
+    var glossed=document.querySelectorAll('#rText .w[data-gloss]').length;
+    document.querySelectorAll('#rText .w[data-gloss]').forEach(function(e){ e.removeAttribute('data-gloss'); });
+    document.querySelectorAll('#rText .sent[dir]').forEach(function(e){ e.removeAttribute('dir'); });
+    /* مفيش معاني اتشالت = مفيش حاجة محتاجة إعادة رسم. من غير السطر ده الفصل بيتعاد
+       رسمه كل ١.٢ ثانية، وصوت القصة وحالة التشغيل بيضيعوا مع كل رسمة. */
+    if(!glossed) return;
+    try{ if(document.getElementById('s-read').classList.contains('on')) renderChapter(); }catch(e){}
+  }
+  function enabled(){ try{ return localStorage.getItem(KEY)==='1'; }catch(e){ return false; } }
+  function apply(){
+    var on=enabled() && document.getElementById('s-read').classList.contains('on');
+    document.body.classList.toggle('w2w', on);
+    if(on) add(); else remove();
+    var b=document.getElementById('rW2W');
+    if(b) b.classList.toggle('on', enabled());
+  }
+  (function(){
+    var _start=window.startStory;
+    if(typeof _start==='function'){
+      window.startStory=function(id){
+        try{ cur=(typeof STORIES!=='undefined')?STORIES.filter(function(s){return s.id===id;})[0]:null; }catch(e){}
+        var r=_start.apply(this,arguments);
+        setTimeout(apply,60);
+        return r;
+      };
+    }
+    var _rc=window.renderChapter;
+    var ART_MAP={rooster:'garden',rice:'cake',doctor:'office',coffee:'shopfront',school:'school',car:'bus',football:'garden',fish:'sea',baker:'cake',library:'bookshop',shoes:'shopfront',haircut:'office',boat:'sea',icecream:'cake',saving:'wallet',lamp:'window'};
+    if(typeof _rc==='function'){
+      window.renderChapter=function(){
+        try{
+          var st=R.story;
+          if(st && typeof ART!=='undefined' && !ART[st.art]) st.art=ART_MAP[st.art]||'cat';
+        }catch(e){}
+        var r=_rc.apply(this,arguments);
+        if(enabled()) add();
+        return r;
+      };
+    }
+  })();
+  function sync(){
+    try{
+      var rd=document.getElementById('s-read');
+      document.body.classList.toggle('reading', !!(rd&&rd.classList.contains('on')));
+      var onb=document.getElementById('onb');
+      document.body.classList.toggle('onb', !!(onb && !onb.classList.contains('hide')));
+    }catch(e){}
+    var b=document.getElementById('rW2W');
+    if(b && !b.dataset.wired){
+      b.dataset.wired='1';
+      b.onclick=function(){
+        var v=enabled()?'0':'1';
+        localStorage.setItem(KEY,v);
+        apply();
+      };
+    }
+    apply();
+  }
+  setInterval(sync, 1200);
+  document.addEventListener('click', function(){ setTimeout(sync,150); }, true);
+})();
+}
 </script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 /* v21: merge Arabic grammar notes into stories that lack them */
 (function(){
   try{
@@ -1973,9 +2185,44 @@ body.hk-en .aboutp{text-align:left}
     });
   }catch(e){}
 })();
+});}else{
+/* v21: merge Arabic grammar notes into stories that lack them */
+(function(){
+  try{
+    if(typeof STORIES==='undefined') return;
+    if(typeof STORIES_A1_NEW!=='undefined'){
+      var have={}; STORIES.forEach(function(s){have[s.id]=1;});
+      STORIES_A1_NEW.forEach(function(s){ if(!have[s.id]) STORIES.push(s); });
+    }
+    if(typeof STORIES_A2B1_NEW!=='undefined'){
+      var have2={}; STORIES.forEach(function(s){have2[s.id]=1;});
+      STORIES_A2B1_NEW.forEach(function(s){ if(!have2[s.id]) STORIES.push(s); });
+    }
+    if(typeof STORIES_DIARY!=='undefined'){
+      var have3={}; STORIES.forEach(function(s){have3[s.id]=1;});
+      STORIES_DIARY.forEach(function(s){ if(!have3[s.id]) STORIES.push(s); });
+    }
+    if(typeof STORIES_A1_CORE!=='undefined'){
+      var have4={}; STORIES.forEach(function(s){have4[s.id]=1;});
+      STORIES_A1_CORE.forEach(function(s){ if(!have4[s.id]) STORIES.push(s); });
+    }
+    [typeof BOOKS_A1!=='undefined'?BOOKS_A1:[],typeof BOOKS_A2!=='undefined'?BOOKS_A2:[],typeof BOOKS_B1!=='undefined'?BOOKS_B1:[]].forEach(function(list){
+      var haveB={}; STORIES.forEach(function(s){haveB[s.id]=1;});
+      list.forEach(function(s){ s.isBook=1; s.book=1; if(!haveB[s.id]) STORIES.push(s); });
+    });
+    if(typeof GRAMMAR==='undefined') return;
+    STORIES.forEach(function(s){
+      var g=GRAMMAR[s.id]; if(!g) return;
+      s.lesson=s.lesson||{};
+      if(!s.lesson.grammar||!s.lesson.grammar.length){ s.lesson.grammar=[{t:g.rule,b:g.explain}]; }
+    });
+  }catch(e){}
+})();
+}
 </script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 /* v30: make every level selectable, not just A1/A2/B1 */
 (function(){
   try{
@@ -1985,9 +2232,21 @@ body.hk-en .aboutp{text-align:left}
     extra.forEach(function(x){ if(!have[x[0]]) LEVELS.push({code:x[0],name:x[1],desc:x[2]}); });
   }catch(e){}
 })();
+});}else{
+/* v30: make every level selectable, not just A1/A2/B1 */
+(function(){
+  try{
+    if(typeof LEVELS==='undefined') return;
+    var extra=[['B2','فوق المتوسط','قصص أطول ولغة أغنى'],['C1','متقدم','تعبيرات وأسلوب'],['C2','متقدم جدًا','لغة أصلية كاملة']];
+    var have={}; LEVELS.forEach(function(l){have[l.code]=1;});
+    extra.forEach(function(x){ if(!have[x[0]]) LEVELS.push({code:x[0],name:x[1],desc:x[2]}); });
+  }catch(e){}
+})();
+}
 </script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 /* v32: chapter art, ambience, celebrations */
 (function(){
   function $(s){ return document.querySelector(s); }
@@ -2052,9 +2311,76 @@ body.hk-en .aboutp{text-align:left}
   setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
   setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
 })();
+});}else{
+/* v32: chapter art, ambience, celebrations */
+(function(){
+  function $(s){ return document.querySelector(s); }
+  // quick row -> hidden FABs
+  function wireQuick(){
+    var c=document.getElementById('goChat'), p=document.getElementById('goPractice');
+    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ var f=document.getElementById('hkFab'); if(f) f.click(); }; }
+    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ var f=document.getElementById('hkpFab'); if(f) f.click(); }; }
+  }
+  /* الموسيقى اتشالت من التطبيق (طلب محمد): مفيش ambience ولا زرار موسيقى.
+     الأصوات التانية (صح/غلط/XP/ترقية) شغالة زي ما هي من celebrate.js. */
+  // mute button
+  function wireAmb(){
+    var l=document.getElementById('rListen');
+    if(l && !l.dataset.w){ l.dataset.w='1'; l.onclick=function(){
+      /* جوه القارئ مفيش #listenFirst، فالزرار كان بيعمل ولا حاجة.
+         نوصّله بمحرك القراءة نفسه اللي بيحرّك التظليل. */
+      var x=document.getElementById('listenFirst');
+      if(x){ x.click(); return; }
+      try{
+        if(window.R && window.R.story && typeof window.speakSentence==='function'){
+          if(!window.R.playing){ window.R.playing=true; }
+          window.speakSentence(0); return;
+        }
+      }catch(e){}
+    }; }
+    /* زرار الموسيقى اتشال */
+  }
+  // chapter art + page sound + streak
+  var _rc=window.renderChapter;
+  if(typeof _rc==='function'){
+    window.renderChapter=function(){
+      var r=_rc.apply(this,arguments);
+      try{
+        var st=R.story, ch=st.chapters[R.ch], el=document.getElementById('rArt');
+        if(el && typeof CHAPTER_ART==='function') el.innerHTML=CHAPTER_ART(st,R.ch,ch.title);
+      }catch(e){}
+      wireAmb();
+      return r;
+    };
+  }
+  // page sound on chapter nav + celebration on finishing a story
+  document.addEventListener('click', function(e){
+    var t=e.target.closest && e.target.closest('#rNext,#rPrev');
+    if(!t) return;
+    try{
+      if(window.AMBIENCE) AMBIENCE.sfx('page');
+      if(t.id==='rNext'){
+        var last = R && R.story && R.ch===R.story.chapters.length-1;
+        if(last && window.CELEBRATE){ CELEBRATE.done({xp:20}); CELEBRATE.addMinutes(4); }
+      }
+    }catch(err){}
+  }, true);
+  // streak + daily
+  function paintStreak(){
+    try{
+      if(!window.CELEBRATE) return;
+      var n=CELEBRATE.touchStreak();
+      var el=document.getElementById('streakN'); if(el) el.textContent=n;
+    }catch(e){}
+  }
+  setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
+  setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
+})();
+}
 </script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 /* v35: tap a sentence to hear it; higher levels start with Arabic hidden */
 (function(){
   document.addEventListener('click', function(e){
@@ -2087,9 +2413,44 @@ body.hk-en .aboutp{text-align:left}
     };
   }
 })();
+});}else{
+/* v35: tap a sentence to hear it; higher levels start with Arabic hidden */
+(function(){
+  document.addEventListener('click', function(e){
+    var s=e.target.closest && e.target.closest('#rText .sent');
+    if(!s) return;
+    if(e.target.closest('.w')) return;
+    try{
+      var i=+s.getAttribute('data-s');
+      var st=R&&R.story, ch=st&&st.chapters[R.ch];
+      if(!ch||!ch.sentences[i]) return;
+      var txt=ch.sentences[i].en;
+      if(window.AMBIENCE) AMBIENCE.sfx('cup');
+      if(window.speechSynthesis){
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(txt);
+        u.lang='en-US'; u.rate=R.rate||1;
+        speechSynthesis.speak(u);
+      }
+    }catch(err){}
+  }, true);
+  var _start=window.startStory;
+  if(typeof _start==='function'){
+    window.startStory=function(id){
+      var r=_start.apply(this,arguments);
+      try{
+        var st=R&&R.story;
+        if(st && ['B2','C1','C2'].indexOf(st.level)>=0){ R.showAr=false; renderChapter(); }
+      }catch(e){}
+      return r;
+    };
+  }
+})();
+}
 </script>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 (function(){
   try{
     if(typeof STORIES==='undefined'||typeof ART==='undefined') return;
@@ -2098,6 +2459,16 @@ body.hk-en .aboutp{text-align:left}
     STORIES.forEach(function(s){ if(!ART[s.art]) s.art=M[s.art]||first; });
   }catch(e){}
 })();
+});}else{
+(function(){
+  try{
+    if(typeof STORIES==='undefined'||typeof ART==='undefined') return;
+    var M={rooster:'garden',rice:'cake',doctor:'office',coffee:'shopfront',school:'school',car:'bus',football:'garden',fish:'sea',baker:'cake',library:'bookshop',shoes:'shopfront',haircut:'office',boat:'sea',icecream:'cake',saving:'wallet',lamp:'window',street:'bus',farm:'garden',clinic:'office',airport:'station',bicycle:'bus',museum:'bookshop',park:'garden',gift:'cake',lostphone:'phonetable',village:'garden',dog:'garden'};
+    var first=Object.keys(ART)[0];
+    STORIES.forEach(function(s){ if(!ART[s.art]) s.art=M[s.art]||first; });
+  }catch(e){}
+})();
+}
 </script>
 <style>
 .pnode.done .pn-lab,.pnode.cur .pn-lab,.pnode .pn-lab.on{color:#0B1A10!important}
@@ -2107,6 +2478,7 @@ body.hk-en .aboutp{text-align:left}
 </style>
 
 <script>
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){
 /* v43: punctuation is a bare text node between word spans; wrap it so it tucks against the word */
 (function(){
   var CLOSE=/^[,.!?;:\u061F\u060C'"\u201D\u2019\u00BB)\]]+/;
@@ -2142,11 +2514,48 @@ body.hk-en .aboutp{text-align:left}
   window.addEventListener('load',function(){ setTimeout(fixPunct,300); });
   setTimeout(fixPunct,1200);
 })();
+});}else{
+/* v43: punctuation is a bare text node between word spans; wrap it so it tucks against the word */
+(function(){
+  var CLOSE=/^[,.!?;:\u061F\u060C'"\u201D\u2019\u00BB)\]]+/;
+  var OPEN=/^["\u201C\u2018\u00AB(\[]+$/;
+  function wrapSent(sent){
+    var kids=[].slice.call(sent.childNodes);
+    for(var i=0;i<kids.length;i++){
+      var n=kids[i];
+      if(n.nodeType===3){
+        var t=n.nodeValue||'';
+        var m=t.match(CLOSE);
+        if(m && m[0]){
+          var sp=document.createElement('span');
+          sp.className='punct';
+          sp.textContent=m[0];
+          var rest=t.slice(m[0].length);
+          sent.insertBefore(sp,n);
+          if(rest) n.nodeValue=rest; else sent.removeChild(n);
+        }
+      } else if(n.nodeType===1 && n.classList && n.classList.contains('w')){
+        var wt=(n.textContent||'').trim();
+        if(wt && wt.length<=2 && CLOSE.test(wt)){ n.classList.add('punct'); }
+        else if(wt && OPEN.test(wt)){ n.classList.add('punct','qopen'); }
+      }
+    }
+  }
+  function fixPunct(){
+    var sents=document.querySelectorAll('#rText .sent');
+    for(var i=0;i<sents.length;i++) wrapSent(sents[i]);
+  }
+  var el=document.getElementById('rText');
+  if(el && window.MutationObserver){ new MutationObserver(fixPunct).observe(el,{childList:true,subtree:true}); }
+  window.addEventListener('load',function(){ setTimeout(fixPunct,300); });
+  setTimeout(fixPunct,1200);
+})();
+}
 </script>
-<script src="hk-books-shelf.js?v=4"></script>
-<script src="cleanup.js?v=26"></script>
-<script src="hk-chapter-session.js?v=3"></script>
-<script src="hk-ngsl-stories.js?v=3"></script>
+<script defer src="hk-books-shelf.js?v=4"></script>
+<script defer src="cleanup.js?v=26"></script>
+<script defer src="hk-chapter-session.js?v=3"></script>
+<script defer src="hk-ngsl-stories.js?v=3"></script>
 <!-- azkar -->
 <script src="hk-errors-fix.js" defer></script>
 <script src="hk-text-fix.js?v=2" defer></script>
@@ -2159,20 +2568,20 @@ body.hk-en .aboutp{text-align:left}
 <script src="hakayat-ds.js" defer></script>
 <script src="hk-declutter.js?v=5" defer></script>
 <script src="hk-reader-header.js?v=2" defer></script>
-<script src="hk-levels-lock.js?v=16"></script>
-<script src="hk-copy-fix.js?v=15"></script>
-<script src="hk-plan.js?v=6"></script>
-<script src="hk-fun.js?v=5"></script>
-<script src="hk-order-fix.js?v=3"></script>
-<script src="hk-level-fix.js?v=4"></script>
-<script src="hk-story-levels.js?v=1"></script>
-<script src="hk-cardbg.js?v=2"></script>
-<script src="hk-ui-en.js?v=1"></script>
-<script src="hk-ui-fixes.js?v=3"></script>
-<script src="hk-analytics.js?v=1"></script>
-<script src="hk-listen.js?v=11"></script>
-<script src="hk-dialogue-fill.js?v=18"></script>
-<script src="hk-read-aloud.js?v=12"></script>
+<script defer src="hk-levels-lock.js?v=16"></script>
+<script defer src="hk-copy-fix.js?v=15"></script>
+<script defer src="hk-plan.js?v=6"></script>
+<script defer src="hk-fun.js?v=5"></script>
+<script defer src="hk-order-fix.js?v=3"></script>
+<script defer src="hk-level-fix.js?v=4"></script>
+<script defer src="hk-story-levels.js?v=1"></script>
+<script defer src="hk-cardbg.js?v=2"></script>
+<script defer src="hk-ui-en.js?v=1"></script>
+<script defer src="hk-ui-fixes.js?v=3"></script>
+<script defer src="hk-analytics.js?v=1"></script>
+<script defer src="hk-listen.js?v=11"></script>
+<script defer src="hk-dialogue-fill.js?v=18"></script>
+<script defer src="hk-read-aloud.js?v=12"></script>
 
 <script id="hk-v108-boot">
 /* v108: بوابة عرض — شاشة المسار تظهر بعد ما الكروت المحقونة (hkplPath · hkd-card ·
@@ -2270,14 +2679,14 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
   },true);
 }catch(e){}})();
 </script>
-<script src="hk-onb.js?v=16"></script>
+<script defer src="hk-onb.js?v=16"></script>
 <script src="hk-update.js?v=3" defer></script>
 <script src="hk-pages.js?v=8" defer></script>
-<script src="hk-lib-order.js?v=7"></script>
-<script src="hk-quiz-fill.js?v=4"></script>
-<script src="hk-msa-gloss.js?v=3"></script>
-<script src="hk-story-rewrites.js?v=5"></script>
-<script src="hk-gloss-fix.js?v=1"></script>
+<script defer src="hk-lib-order.js?v=7"></script>
+<script defer src="hk-quiz-fill.js?v=4"></script>
+<script defer src="hk-msa-gloss.js?v=3"></script>
+<script defer src="hk-story-rewrites.js?v=5"></script>
+<script defer src="hk-gloss-fix.js?v=1"></script>
 <script src="hk-story-vocab.js?v=20" defer></script>
 <script src="hk-level-goal.js?v=12" defer></script>
 <script src="hk-home-clean.js?v=3" defer></script>
@@ -2287,15 +2696,15 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-dialogue-view.js?v=1" defer></script>
 <noscript><div style="padding:18px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#EAF2F3;background:#0B161A"><p>صفحات المستويات في حكايات: <a href="/english/levels/a1/">A1</a> · <a href="/english/levels/a2/">A2</a> · <a href="/english/levels/b1/">B1</a> · <a href="/english/levels/b2/">B2</a> · <a href="/english/levels/c1/">C1</a> · <a href="/english/levels/c2/">C2</a></p><p><a href="/english/">افتح التطبيق</a> · <a href="/get/">حمّل التطبيق على الموبايل</a></p></div></noscript>
 <link rel="stylesheet" href="hk-app-feel.css?v=2">
-<script src="hk-word-base-ar.js?v=2"></script>
-<script src="hk-word-ar-extra.js?v=1"></script>
-<script src="hk-app-feel.js?v=4"></script>
+<script defer src="hk-word-base-ar.js?v=2"></script>
+<script defer src="hk-word-ar-extra.js?v=1"></script>
+<script defer src="hk-app-feel.js?v=4"></script>
 <script src="hk-defer.js?v=2"></script>
-<script src="hk-lib-v2.js?v=21"></script>
-<script src="hk-covers.js?v=5"></script>
-<script src="hk-audio-ids.js?v=1"></script>
-<script src="hk-audio.js?v=4"></script>
-<script src="hk-next.js?v=2"></script>
-<script src="hk-sounds.js?v=1"></script>
+<script defer src="hk-lib-v2.js?v=21"></script>
+<script defer src="hk-covers.js?v=5"></script>
+<script defer src="hk-audio-ids.js?v=1"></script>
+<script defer src="hk-audio.js?v=4"></script>
+<script defer src="hk-next.js?v=2"></script>
+<script defer src="hk-sounds.js?v=1"></script>
 </body>
 </html>
