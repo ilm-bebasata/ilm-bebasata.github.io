@@ -242,13 +242,13 @@
   }
 
   /* ================= الدرس ================= */
-  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, streak: 0, mistakes: [], hearts: 5, answered: false, nextPending: false, check: null, reviewed: false };
+  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, streak: 0, mistakes: [], hearts: 5, answered: false, nextPending: false, check: null, reviewed: false, results: [] };
 
   function startLesson(lesson) {
     if (!lesson.items || !lesson.items.length) { note("الدرس ده مفيهوش تمارين لسه."); return; }
     Q.queue = lesson.items.slice();
     Q.i = 0; Q.correct = 0; Q.wrong = 0; Q.lesson = lesson; Q.streak = 0; Q.mistakes = []; Q.hearts = 5;
-    Q.answered = false; Q.nextPending = false; Q.check = null; Q.reviewed = false;
+    Q.answered = false; Q.nextPending = false; Q.check = null; Q.reviewed = false; Q.results = [];
     var lvId = levelOfLesson(lesson.id);
     if (lvId && lvId !== curLevel) { curLevel = lvId; S.level = lvId; save(); renderChips(); }
     go("sLesson");
@@ -328,6 +328,7 @@
       showSheet("bad", "<div class='sheetTitle'>الإجابة الصح:</div><div class='sol'>" + sol + "</div>");
       if (Q.hearts === 0) setTimeout(refillModal, 400);
     }
+    Q.results.push({ q: it.tifinagh || it.sentence || it.answer || "", ok: !!ok, sol: String(correct || it.answer || it.tifinagh || "") });
     btn.textContent = "كمّل";
     btn.className = "btn primary";
     Q.check = null;
@@ -675,7 +676,15 @@
     $("doneFox").src = pct >= 60 ? "assets/png/fox-celebrate.png" : "assets/png/fox-cheer.png";
     $("doneTitle").textContent = pct >= 60 ? "برافو! خلصت الدرس" : "خلصت — كمّل وإنت بتتحسن";
     $("doneSub").textContent = (Q.lesson && Q.lesson.titleAr) || "";
-    $("doneStats").innerHTML = "<div>" + Q.correct + "/" + total + "<small>صح</small></div><div>" + pct + "%<small>دقة</small></div><div>+" + add + "<small>نقطة</small></div>";
+    $("doneStats").innerHTML = "<div>+" + add + "<small>نقطة</small></div><div>" + pct + "%<small>دقة</small></div><div>" + Q.correct + "/" + total + "<small>صح</small></div>";
+    var card = $("doneCard");
+    if (card) {
+      card.innerHTML = Q.results.map(function (r) {
+        return "<div class='scRow " + (r.ok ? "ok" : "no") + "'><span class='scMark'>" + (r.ok ? "✓" : "✕") + "</span>" +
+          "<span class='scQ'>" + (r.q || "—") + "</span>" +
+          (r.ok ? "" : "<span class='scA'>" + (r.sol || "") + "</span>") + "</div>";
+      }).join("");
+    }
     go("sDone");
   }
 

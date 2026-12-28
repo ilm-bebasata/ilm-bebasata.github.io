@@ -316,3 +316,15 @@ body.noNav #sOnb{height:100dvh}
 .sentLine{font-size:13.5px;padding:6px 10px;margin-bottom:8px}
 .qemoji{font-size:40px;margin:0 0 6px}
 .playBtn{padding:12px 22px;font-size:15px;margin-bottom:10px}
+/* سكوركارد نهاية الدرس */
+.scoreList{text-align:start;max-height:34dvh;overflow-y:auto;margin:0 0 16px;scrollbar-width:none}
+.scoreList::-webkit-scrollbar{display:none}
+.scRow{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:15px}
+.scRow.ok{border-color:rgba(63,212,192,.5)}
+.scRow.no{border-color:rgba(255,123,114,.5)}
+.scMark{font-weight:900;color:var(--accent);width:16px}
+.scRow.no .scMark{color:var(--danger)}
+.scQ{flex:1;direction:ltr;text-align:start}
+.scA{color:var(--danger);font-weight:900;direction:ltr}
+#sDone.on{overflow-y:auto;scrollbar-width:none}
+#sDone.on::-webkit-scrollbar{display:none}
