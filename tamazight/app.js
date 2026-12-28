@@ -49,7 +49,7 @@
     } else {
       try {
         var n = JSON.parse(raw);
-        if (n && typeof n === "object") { S.xp = n.xp || 0; S.done = n.done || {}; S.streak = n.streak || 0; S.level = n.level || "pre-a1"; }
+        if (n && typeof n === "object") { S.xp = n.xp || 0; S.done = n.done || {}; S.streak = n.streak || 0; S.level = n.level || ""; S.onboarded = !!n.onboarded; }
       } catch (e) { note("ملف التقدم تالف — بدأنا من الأول."); }
     }
     if (!S.done || typeof S.done !== "object" || Object.prototype.toString.call(S.done) === "[object Array]") S.done = {};
@@ -122,12 +122,12 @@
     "مدرسة": "assets/icons/ic-school.svg"
   };
   function icon(ar) { return ICONS[String(ar || "").trim()] || ""; }
-  function wordCard(t) {
+  function wordCard(t, hideAr) {
     var w = WORDS[t] || {};
     var em = w.emoji || emo(w.ar), ic = icon(w.ar);
     return "<div class='wcard'>" + (ic ? "<img class='wicon' src='" + ic + "' alt=''>" : (em ? "<div class='wemoji'>" + em + "</div>" : "")) + "<div class='wtif'>" + t + "</div>" +
       (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
-      (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
+      (w.ar && !hideAr ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
   }
 
   /* ===== تجهيز كل عنصر ناقص مرة واحدة ===== */
@@ -144,7 +144,11 @@
               it.arDisplay = it.arDisplay || letterAr(it.tifinagh);
               var dis = (it.distractors && it.distractors.length) ? it.distractors : shuffle(LETTERS.filter(function (x) { return x !== it.tifinagh; })).slice(0, 2);
               it.options = shuffle([it.tifinagh].concat(dis));
-              it.promptAr = it.audioUrl ? "اسمع الحرف واختار شكله الصح" : "اختار شكل الحرف اللي صوته زي «" + it.arDisplay + "»";
+              if (ex === "choice" || ex === "listen") {
+                it.promptAr = it.audioUrl ? "اسمع الحرف واختار شكله الصح" : "اختار شكل الحرف اللي صوته زي «" + it.arDisplay + "»";
+              } else {
+                it.promptAr = "اتعرف على الحرف " + it.tifinagh;
+              }
               if (ex === "write") it.inputMode = "trace";
             } else if (k === "drill" || k === "exam") {
               var pool = (it.letters && it.letters.length) ? it.letters.slice() : LETTERS.slice();
@@ -394,7 +398,7 @@
   function renderChoice(it, body) {
     if (it.rev && it.kind === "word" && it.tifinagh && it.ar) {
       body.appendChild(header("إيه معنى الكلمة دي؟"));
-      body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
+      body.appendChild(el("div", "qcard", wordCard(it.tifinagh, true)));
       var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
       chooseList(it, body, "", { options: shuffle([it.ar].concat(others)), answer: it.ar });
       return;
@@ -691,7 +695,7 @@
     var add = 10 + (pct === 100 ? 5 : 0);
     if (Q.lesson && Q.lesson.id === "placement") {
       var okN = Q.correct;
-      var lvl = okN >= 4 ? "a1" : "pre-a1";
+      var lvl = okN >= 4 ? "a1" : (firstLevel() ? firstLevel().id : "a1");
       S.onboarded = true; S.level = lvl; save();
       curLevel = lvl; renderChips(); renderPath();
       note(okN >= 4 ? "مستواك A1 — بدأنا من هناك." : "هنبدأ من الصفر — الحروف والكلمات الأولى.");
@@ -808,7 +812,11 @@
     var w = el("div", "modal");
     w.innerHTML = "<div class='mbox'><h3>تصفير التقدم؟</h3><p class='muted'>هيمسح النقط والدروس المكتملة والمستوى.</p><button class='btn primary' id='yesReset'>امسح</button><button class='btn ghost' id='noReset'>إلغاء</button></div>";
     document.body.appendChild(w);
-    $("yesReset").onclick = function () { S.xp = 0; S.done = {}; S.level = "pre-a1"; save(); w.remove(); curLevel = "pre-a1"; renderChips(); renderPath(); renderProfile(); };
+    $("yesReset").onclick = function () {
+      var L = firstLevel();
+      S.xp = 0; S.done = {}; S.level = L ? L.id : ""; save(); w.remove();
+      curLevel = L ? L.id : curLevel; renderChips(); renderPath(); renderProfile();
+    };
     $("noReset").onclick = function () { w.remove(); };
   };
   [].forEach.call(document.querySelectorAll(".nav button"), function (b) {
@@ -837,11 +845,29 @@
   });
   $("onbNext1").onclick = function () { onbShow(2); };
   $("onbNext2").onclick = function () { onbShow(3); };
+  function firstLevel() {
+    for (var i = 0; i < D.levels.length; i++) {
+      if (!D.levels[i].locked && (D.levels[i].units || []).length) return D.levels[i];
+    }
+    return null;
+  }
+  function firstLesson() {
+    var L = firstLevel();
+    if (!L) return null;
+    for (var u = 0; u < L.units.length; u++) {
+      for (var l = 0; l < L.units[u].lessons.length; l++) {
+        if ((L.units[u].lessons[l].items || []).length) return L.units[u].lessons[l];
+      }
+    }
+    return null;
+  }
   $("onbZero").onclick = function () {
-    S.onboarded = true; S.level = "pre-a1"; save();
-    curLevel = "pre-a1"; renderChips(); renderPath();
-    var first = levelOf("pre-a1").units[0].lessons[0];
-    startLesson(first);
+    var L = firstLevel(), lesson = firstLesson();
+    S.onboarded = true;
+    if (L) { S.level = L.id; curLevel = L.id; }
+    save(); renderChips(); renderPath();
+    if (lesson) startLesson(lesson);
+    else { note("المنهج مش محمّل — جرّب تحدّث الصفحة."); go("sPath"); }
   };
   $("onbTest").onclick = function () {
     var pool = [];
@@ -857,7 +883,11 @@
 
   loadState();
   prepare();
-  curLevel = levelOf(S.level) ? S.level : "pre-a1";
+  (function () {
+    var L = firstLevel();
+    curLevel = levelOf(S.level) ? S.level : (L ? L.id : (D.levels[0] ? D.levels[0].id : ""));
+    if (!S.level && L) { S.level = L.id; save(); }
+  })();
   renderChips(); renderPath();
   if (!S.onboarded) { onbShow(1); go("sOnb"); }
   window.TAM = { S: S, Q: Q, D: D, startLesson: startLesson, renderPath: renderPath, go: go, level: setLevel };
