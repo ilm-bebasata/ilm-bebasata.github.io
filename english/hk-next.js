@@ -1,10 +1,19 @@
 /* حكايات — سلسلة القصص: بعد إتمام قصة، «القصة اللي بعدها» على طول بدون رجوع للمكتبة.
    آخر قصة في المستوى: اختبار المستوى (لو متاح) أو المستوى اللي بعده. */
 (function () {
+  /* نفس ترتيب المكتبة (hk-lib-v2.storiesOf): آخر نسخة من كل id،
+     بدون المحتوى المرفوع والكتب والديالوجات. */
   function levelStories(st) {
-    var all = window.STORIES || [];
-    var lv = st.level;
-    return all.filter(function (x) { return x.level === lv; });
+    var all = window.STORIES || [], last = {}, i, out = [];
+    for (i = 0; i < all.length; i++) { if (all[i] && all[i].id) last[all[i].id] = i; }
+    for (i = 0; i < all.length; i++) {
+      var s = all[i];
+      if (!s || !s.id || last[s.id] !== i) continue;
+      if (s.level !== st.level) continue;
+      if (s.imported || s.isBook || s.book || s.kind === 'dialogue') continue;
+      out.push(s);
+    }
+    return out;
   }
 
   function nextOf(st) {
