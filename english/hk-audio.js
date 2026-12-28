@@ -6,11 +6,13 @@
   /* الملفات في الريبو نفسه: على الويب بنجيبها من نفس الموقع،
      وجوه التطبيق (localhost) بنجيبها من raw.githubusercontent اللي بيسمح بـCORS.
      GitHub Releases مش بيبعت CORS فمينفعش للـfetch من المتصفح. */
+  /* النسخة v2: الملفات اتولدت من جديد بصوت وسرعة مختلفين. المسار نفسه
+     جزء من مفتاح الكاش، فمستحيل يختلط ملف قديم (166 wpm) بتوقيت جديد (105 wpm). */
   var BASES = [
-    "audio/",
-    "https://raw.githubusercontent.com/ilm-bebasata/ilm-bebasata.github.io/main/english/audio/"
+    "audio/v2/",
+    "https://raw.githubusercontent.com/ilm-bebasata/ilm-bebasata.github.io/main/english/audio/v2/"
   ];
-  var CACHE = "hk-audio-v1";
+  var CACHE = "hk-audio-v2";
   var ids = window.HK_AUDIO_IDS || [];
   var mem = {};       // id -> {url, map, total}
   var pending = {};   // id -> Promise
@@ -20,6 +22,17 @@
   var stopAt = 0;
 
   function has(id) { return ids.indexOf(id) >= 0; }
+
+  /* كاش النسخة القديمة (نفس الأسماء بمحتوى مختلف) بيتشال بالكامل */
+  try {
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) {
+        for (var i = 0; i < ks.length; i++) {
+          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old") { caches.delete(ks[i]); }
+        }
+      }).catch(function () {});
+    }
+  } catch (e) {}
 
   function audio() {
     if (!el) {
@@ -119,7 +132,14 @@
     for (var i = 0; i < d.map.length; i++) {
       if (t >= d.map[i].start && t < d.map[i].end) { s = d.map[i]; break; }
     }
-    if (!s) return;
+    if (!s) {
+      /* بعد آخر جملة في التوقيت: لو الصوت لسه شغال، منسيبش الشاشة معلقة */
+      if (d.map.length && t >= d.map[d.map.length - 1].end - 0.2) {
+        hl(d.map[d.map.length - 1].si);
+        if (!stopAt && t >= (d.total || 0) - 0.3) { finish(); }
+      }
+      return;
+    }
     try {
       if (window.R && s.ch !== R.ch) {
         R.ch = s.ch;
@@ -127,6 +147,16 @@
       }
     } catch (e) {}
     hl(s.si);
+  }
+
+  function finish() {
+    if (!playing) return;
+    playing = false;
+    stopAt = 0;
+    hlClear();
+    try { if (window.R) R.playing = false; } catch (e) {}
+    paint();
+    if (typeof onChapterFinished === "function") { try { onChapterFinished(); } catch (e) {} }
   }
 
   function stop() {
@@ -153,10 +183,7 @@
     if (!r) return false;
     var a = audio();
     a.src = d.url;
-    a.onended = function () {
-      playing = false; hlClear(); paint();
-      if (typeof onChapterFinished === "function") onChapterFinished();
-    };
+    a.onended = function () { finish(); };
     a.ontimeupdate = onTime;
     stopAt = 0;
     try { a.currentTime = r.start; } catch (e) {}
