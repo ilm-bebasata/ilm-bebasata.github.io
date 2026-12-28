@@ -153,3 +153,8 @@ body{
 .seq .slot.filled{cursor:pointer}
 .sentLine{direction:ltr;text-align:center;color:var(--ink2);font-size:14.5px;line-height:1.7;
   background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin:0 0 14px}
+.node{position:relative}
+.node .startBubble{position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:#0E1A1F;border:1px solid var(--border);
+  color:var(--ink);border-radius:8px;padding:3px 10px;font:900 10.5px/1.2 inherit;letter-spacing:.8px;white-space:nowrap}
+.node .startBubble:after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%) rotate(45deg);width:7px;height:7px;background:#0E1A1F;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.nodes{padding-top:22px}

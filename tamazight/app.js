@@ -184,7 +184,7 @@
         var isNext = !done && can && !nextFound; if (isNext) nextFound = true;
         var b = el("button", "node" + (done ? " done" : "") + (isNext ? " now" : "") + (can ? "" : " lock"));
         b.innerHTML = "<span class='circle'>" + (done ? "✓" : (isNext ? "★" : (can ? "•" : "🔒"))) + "</span>" +
-          "<span class='lbl'>" + ((l.goalAr || l.titleAr || "").slice(0, 24)) + "</span>";
+          (isNext ? "<span class='startBubble'>START</span>" : "");
         if (can) b.onclick = function () { startLesson(l); };
         else b.onclick = function () { note("الدرس ده لسه مش جاهز."); };
         nodes.appendChild(b);
