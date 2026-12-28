@@ -807,6 +807,100 @@
       box.appendChild(d);
     });
   }
+  /* ================= القاموس ================= */
+  var DICT = [], DC = { q: "", f: "all", unit: "" };
+  function foldAr(x) {
+    return String(x || "").replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A").replace(/\u0629/g, "\u0647")
+      .replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064A");
+  }
+  function foldLat(x) {
+    var m = { "\u1E93": "z", "\u1E0D": "d", "\u1E6D": "t", "\u1E25": "h", "\u1E63": "s", "\u0263": "gh", "\u025B": "e", "\u1E5B": "r", "\u010D": "c", "\u0161": "s", "\u017E": "z", "\u0101": "a", "\u012B": "i", "\u016B": "u" };
+    var y = String(x || "").toLowerCase().replace(/[\u1E93\u1E0D\u1E6D\u1E25\u1E63\u0263\u025B\u1E5B\u010D\u0161\u017E\u0101\u012B\u016B]/g, function (c) { return m[c] || c; });
+    return y.normalize ? y.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : y;
+  }
+  function buildDict() {
+    DICT = [];
+    var seen = {}, unitOrder = [];
+    (D.levels || []).forEach(function (L) {
+      (L.units || []).forEach(function (u) {
+        var un = u.titleAr || u.title || "";
+        if (unitOrder.indexOf(un) < 0) unitOrder.push(un);
+        (u.lessons || []).forEach(function (l) {
+          (l.items || []).forEach(function (it) {
+            if (it.kind === "letter" || !it.tifinagh || !it.ar) return;
+            var t = it.tifinagh, e = seen[t];
+            if (!e) {
+              e = seen[t] = { t: t, latin: "", ar: it.ar, audio: "", unit: un, cefr: L.cefr || L.id, lesson: l };
+              DICT.push(e);
+            }
+            if (!e.latin && it.latin) e.latin = it.latin;
+            if (!e.audio && it.audioUrl) e.audio = it.audioUrl;
+          });
+        });
+      });
+    });
+    DICT.forEach(function (e) {
+      var w = WORDS[e.t] || {};
+      if (!e.latin && w.latin) e.latin = w.latin;
+      if (!e.ar && w.ar) e.ar = w.ar;
+      e.sAr = foldAr(e.ar); e.sLat = foldLat(e.latin);
+      e.order = unitOrder.indexOf(e.unit);
+    });
+    DICT.sort(function (a, b) {
+      if (a.order !== b.order) return a.order - b.order;
+      return a.sLat < b.sLat ? -1 : a.sLat > b.sLat ? 1 : 0;
+    });
+    var sel = $("dcUnit");
+    if (sel) sel.innerHTML = "<option value=''>كل الوحدات</option>" + unitOrder.map(function (u) {
+      return "<option value='" + String(u).replace(/'/g, "&#39;") + "'>" + u + "</option>";
+    }).join("");
+  }
+  function renderDict() {
+    if (!DICT.length) buildDict();
+    var qr = String(DC.q || "").trim(), qa = foldAr(qr), ql = foldLat(qr);
+    var list = DICT.filter(function (e) {
+      if (DC.f === "audio" && !e.audio) return false;
+      if (DC.unit && e.unit !== DC.unit) return false;
+      if (!qr) return true;
+      return e.t.indexOf(qr) >= 0 || e.sAr.indexOf(qa) >= 0 || (e.sLat && e.sLat.indexOf(ql) >= 0);
+    });
+    var cnt = $("dcCount"); if (cnt) cnt.textContent = list.length + " كلمة";
+    var box = $("dcList"); if (!box) return;
+    if (!list.length) { box.innerHTML = "<div class='dcEmpty'>مفيش كلمة بالبحث ده. جرّب حروف أقل.</div>"; return; }
+    box.innerHTML = list.map(function (e) {
+      return "<button class='dcRow' data-t='" + e.t + "'>" +
+        "<span class='dcMain'><b class='dcT'>" + e.t + "</b>" +
+        (e.latin ? "<small class='dcLat' dir='ltr'>" + e.latin + "</small>" : "") +
+        "<span class='dcAr'>" + e.ar + "</span></span>" +
+        "<span class='dcMeta'><small>" + e.unit + "</small>" +
+        (e.audio ? "<i class='dcSpk' data-a='" + e.audio + "' role='button' aria-label='اسمع الكلمة'>🔊</i>" : "") +
+        "</span></button>";
+    }).join("");
+  }
+  function openDictWord(t) {
+    for (var i = 0; i < DICT.length; i++) if (DICT[i].t === t) { startLesson(DICT[i].lesson); return; }
+  }
+  if ($("dcInput")) {
+    $("dcInput").addEventListener("input", function () { DC.q = this.value; renderDict(); });
+    $("dcClear").onclick = function () { DC.q = ""; $("dcInput").value = ""; renderDict(); $("dcInput").focus(); };
+    $("dcUnit").onchange = function () { DC.unit = this.value; renderDict(); };
+    [].forEach.call(document.querySelectorAll(".dchip"), function (b) {
+      b.onclick = function () {
+        DC.f = b.getAttribute("data-f");
+        [].forEach.call(document.querySelectorAll(".dchip"), function (x) { x.classList.toggle("on", x === b); });
+        renderDict();
+      };
+    });
+    $("dcList").addEventListener("click", function (ev) {
+      var spk = ev.target.closest ? ev.target.closest(".dcSpk") : null;
+      if (spk) { ev.preventDefault(); ev.stopPropagation(); playFile(spk.getAttribute("data-a")); return; }
+      var row = ev.target.closest ? ev.target.closest(".dcRow") : null;
+      if (row) openDictWord(row.getAttribute("data-t"));
+    });
+  }
+
   /* ================= ملفي ================= */
   function renderProfile() {
     var L = levelOf(S.level) || firstLevel();
@@ -830,6 +924,7 @@
       if (t === "sPath") renderPath();
       if (t === "sLeagues") renderLeagues();
       if (t === "sQuests") renderQuests();
+      if (t === "sDict") renderDict();
       if (t === "sProfile") renderProfile();
       go(t);
     };
@@ -888,6 +983,7 @@
 
   loadState();
   prepare();
+  buildDict();
   (function () {
     var L = firstLevel();
     curLevel = levelOf(S.level) ? S.level : (L ? L.id : (D.levels[0] ? D.levels[0].id : ""));
@@ -895,5 +991,5 @@
   })();
   renderChips(); renderPath();
   if (!S.onboarded) { onbShow(1); go("sOnb"); }
-  window.TAM = { S: S, Q: Q, D: D, startLesson: startLesson, renderPath: renderPath, go: go, level: setLevel };
+  window.TAM = { S: S, Q: Q, D: D, DICT: DICT, DC: DC, renderDict: renderDict, buildDict: buildDict, startLesson: startLesson, renderPath: renderPath, go: go, level: setLevel };
 })();

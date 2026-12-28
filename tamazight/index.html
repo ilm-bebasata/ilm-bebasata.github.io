@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B161A">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/png/icon-192.png">
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 </head>
 <body>
 <div id="app">
@@ -116,16 +116,33 @@
     <div class="pad"></div>
   </section>
 
+
+  <!-- القاموس -->
+  <section class="screen" id="sDict">
+    <header class="top"><div class="brand">القاموس</div><div class="hud"><span class="pill" id="dcCount">0 كلمة</span></div></header>
+    <div class="dcSearch">
+      <input id="dcInput" type="search" placeholder="اكتب بالعربي أو التيفيناغ أو اللاتيني" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="dcClear" id="dcClear" aria-label="مسح">✕</button>
+    </div>
+    <div class="dcFilters">
+      <button class="dchip on" id="dcAll" data-f="all">كل الكلمات</button>
+      <button class="dchip" id="dcAudio" data-f="audio">بصوت</button>
+      <select id="dcUnit" class="dselect"><option value="">كل الوحدات</option></select>
+    </div>
+    <div class="dcList" id="dcList"></div>
+  </section>
+
   <nav class="nav">
     <button data-nav="sPath" class="on"><b>ⵣ</b><span>المسار</span></button>
     <button data-nav="sLeagues"><b>◆</b><span>الدوريات</span></button>
     <button data-nav="sQuests"><b>★</b><span>المهام</span></button>
+    <button data-nav="sDict"><b>⌕</b><span>القاموس</span></button>
     <button data-nav="sProfile"><b>◍</b><span>ملفي</span></button>
   </nav>
 </div>
 
 <script src="data.js?v=24"></script>
-<script src="app.js?v=38"></script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=38").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
+<script src="app.js?v=39"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=39").catch(function(e){var d=document.createElement("div");d.className="toast on";d.textContent="التطبيق مش هيشتغل أوفلاين: "+e.message;document.body.appendChild(d);});}</script>
 </body>
 </html>
