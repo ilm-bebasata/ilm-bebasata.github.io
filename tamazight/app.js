@@ -3,50 +3,95 @@
   var D = window.CURRICULUM || { levels: [] };
   var LET = D.letters || {};
   var AUD = D.audioMap || {};
-  var KEY = "tifinagh_v2";
-  var S = { xp: 0, done: {}, streak: 0 };
-  try { var raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw) || S; } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var KEY = "tifinagh_v2", OLDKEY = "tifinagh_v1";
+  var S = { xp: 0, done: {}, streak: 0, level: "pre-a1" };
   function $(id) { return document.getElementById(id); }
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function hasTif(s) { return /[\u2D30-\u2D7F]/.test(String(s || "")); }
+  function hash(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return h; }
 
-  var PRAISE = ["أحسنت!", "برافو!", "تمام كده!", "إجابة صح!", "شغل نضيف!"];
+  /* ===== رسائل: ممنوع أي catch فاضي ===== */
+  var toast = null;
+  function note(msg) {
+    try {
+      if (!toast) { toast = el("div", "toast"); document.body.appendChild(toast); }
+      toast.textContent = msg;
+      toast.classList.add("on");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(function () { toast.classList.remove("on"); }, 4500);
+    } catch (e) {
+      window.alert(msg);
+    }
+  }
+
+  /* ===== التخزين + الترحيل من tifinagh_v1 ===== */
+  function readRaw(k) {
+    try { return localStorage.getItem(k); }
+    catch (e) { note("التخزين مقفول في المتصفح ده — التقدم مش هيتحفظ."); return null; }
+  }
+  function writeRaw(k, v) {
+    try { localStorage.setItem(k, v); return true; }
+    catch (e) { note("مش قادر أحفظ التقدم على الجهاز ده."); return false; }
+  }
+  function loadState() {
+    var raw = readRaw(KEY);
+    if (!raw) {
+      var old = readRaw(OLDKEY);
+      if (old) {
+        try {
+          var o = JSON.parse(old);
+          if (o && typeof o === "object") { S.xp = o.xp || 0; S.done = o.done || {}; S.streak = o.streak || 0; S.level = o.level || "pre-a1"; }
+        } catch (e) { note("ملف التقدم القديم تالف — بدأنا من الأول."); }
+        writeRaw(KEY, JSON.stringify(S));
+        note("نقلنا تقدمك من النسخة القديمة.");
+      }
+    } else {
+      try {
+        var n = JSON.parse(raw);
+        if (n && typeof n === "object") { S.xp = n.xp || 0; S.done = n.done || {}; S.streak = n.streak || 0; S.level = n.level || "pre-a1"; }
+      } catch (e) { note("ملف التقدم تالف — بدأنا من الأول."); }
+    }
+    if (!S.done || typeof S.done !== "object" || Object.prototype.toString.call(S.done) === "[object Array]") S.done = {};
+  }
+  function save() { writeRaw(KEY, JSON.stringify(S)); }
+
+  /* ===== الصوت: مسار audio/ + رسالة عند أي فشل ===== */
   var AUDIO = new Audio();
-  window.__lastAudio = null;
-  function playFile(src) {
-    if (!src) return;
+  AUDIO.preload = "auto";
+  AUDIO.addEventListener("error", function () {
+    note("التسجيل مش راضي يشتغل: " + (window.__lastAudio || "ملف ناقص"));
+  });
+  function audioSrc(url) {
+    var f = AUD[url];
+    if (!f) return null;
+    if (/^https?:/.test(f)) return f;
+    return "audio/" + String(f).replace(/^\.?\//, "").replace(/^audio\//, "");
+  }
+  function playFile(url) {
+    var src = audioSrc(url);
+    if (!src) { note("مفيش تسجيل للعنصر ده — كمّل بالقراءة."); return; }
     window.__lastAudio = src;
-    try { AUDIO.pause(); } catch (e) {}
-    AUDIO.src = src; AUDIO.currentTime = 0;
-    var p = AUDIO.play(); if (p && p.catch) p.catch(function () {});
+    try { AUDIO.pause(); } catch (e) { note("مش قادر أوقف التسجيل السابق."); }
+    AUDIO.src = src;
+    try { AUDIO.currentTime = 0; } catch (e) { note("مش قادر أرجّع التسجيل لأوله."); }
+    var p = AUDIO.play();
+    if (p && p.catch) p.catch(function () { note("المتصفح منع التشغيل — دوس على 🔊 تاني."); });
   }
   var AC = null;
   function tone(ok) {
     try {
-      if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return; AC = new C(); }
+      if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) { note("الجهاز مش بيدعم النغمات."); return; } AC = new C(); }
       if (AC.state === "suspended") AC.resume();
       var o = AC.createOscillator(), g = AC.createGain();
-      o.type = "sine";
-      o.frequency.value = ok ? 880 : 220;
-      g.gain.value = 0.08;
+      o.type = "sine"; o.frequency.value = ok ? 880 : 220; g.gain.value = 0.08;
       o.connect(g); g.connect(AC.destination);
       o.start(); o.stop(AC.currentTime + (ok ? 0.12 : 0.2));
-    } catch (e) {}
+    } catch (e) { note("مش قادر أشغّل النغمة."); }
   }
 
-  var WORDS = {};
-  (function () {
-    (D.levels || []).forEach(function (L) {
-      (L.units || []).forEach(function (u) {
-        (u.lessons || []).forEach(function (l) {
-          (l.items || []).forEach(function (it) {
-            if (it.tifinagh && it.kind !== "letter") WORDS[it.tifinagh] = { latin: it.latin || "", ar: it.ar || "", en: it.en || "" };
-          });
-        });
-      });
-    });
-  })();
+  /* ===== كروت الكلمات ===== */
+  var WORDS = {}, ARPOOL = [];
   function wordCard(t) {
     var w = WORDS[t] || {};
     return "<div class='wcard'><div class='wtif'>" + t + "</div>" +
@@ -54,20 +99,71 @@
       (w.ar ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
   }
 
+  /* ===== تجهيز كل عنصر ناقص مرة واحدة ===== */
+  var LETTERS = Object.keys(LET);
+  function letterAr(t) { return (LET[t] || {}).ar || ""; }
+  function prepare() {
+    (D.levels || []).forEach(function (L) {
+      (L.units || []).forEach(function (u) {
+        (u.lessons || []).forEach(function (l) {
+          (l.items || []).forEach(function (it, idx) {
+            var k = it.kind, ex = it.exercise;
+            if (k === "letter") {
+              it.answer = it.tifinagh;
+              it.arDisplay = it.arDisplay || letterAr(it.tifinagh);
+              var dis = (it.distractors && it.distractors.length) ? it.distractors : shuffle(LETTERS.filter(function (x) { return x !== it.tifinagh; })).slice(0, 2);
+              it.options = shuffle([it.tifinagh].concat(dis));
+              it.promptAr = "اختار شكل الحرف اللي صوته زي «" + it.arDisplay + "»";
+              if (ex === "write") it.inputMode = "trace";
+            } else if (k === "drill" || k === "exam") {
+              var pool = (it.letters && it.letters.length) ? it.letters.slice() : LETTERS.slice();
+              var seed = hash(it.id || idx);
+              if (ex === "choice") {
+                var t = pool[seed % pool.length];
+                it.answer = t;
+                it.options = shuffle([t].concat(shuffle(pool.filter(function (x) { return x !== t; })).slice(0, 2)));
+                it.promptAr = "اختار الحرف اللي صوته زي «" + letterAr(t) + "»";
+              } else if (ex === "match") {
+                it.pairs = shuffle(pool).slice(0, 4).map(function (x) { return { tifinagh: x, ar: letterAr(x) }; });
+                it.promptAr = "وصّل كل حرف بصوته";
+              } else if (ex === "order") {
+                var three = shuffle(pool).slice(0, 3);
+                it.letters = three; it.answer = three.join("");
+                it.promptAr = "رتّب الحروف زي الترتيب: " + three.map(letterAr).join(" · ");
+              } else if (ex === "write") {
+                it.answer = pool[seed % pool.length];
+                it.inputMode = "trace";
+                it.promptAr = "اكتب الحرف بالإصبع على الشبكة";
+              }
+            } else if (k === "word") {
+              if (it.tifinagh) WORDS[it.tifinagh] = { latin: it.latin || "", ar: it.ar || "", en: it.en || "" };
+              if (it.ar && ARPOOL.indexOf(it.ar) < 0) ARPOOL.push(it.ar);
+              if (ex === "write") it.inputMode = "tap-letters";
+              if (ex === "choice" && idx % 3 === 2) it.rev = true;
+            }
+          });
+        });
+      });
+    });
+  }
+
   /* ================= المسار ================= */
   var curLevel = "pre-a1";
   function levelOf(id) { return D.levels.filter(function (l) { return l.id === id; })[0]; }
-
+  function setLevel(id) {
+    if (!levelOf(id)) return;
+    curLevel = id; S.level = id; save();
+    renderChips(); renderPath();
+  }
   function renderChips() {
     var box = $("levelChips"); box.innerHTML = "";
     D.levels.forEach(function (L) {
       var b = el("button", "chip" + (L.id === curLevel ? " on" : "") + (L.locked ? " lock" : ""));
       b.textContent = L.cefr + (L.locked ? " 🔒" : "");
-      b.onclick = function () { if (L.locked) return; curLevel = L.id; renderChips(); renderPath(); };
+      b.onclick = function () { if (L.locked) { note("المستوى ده لسه مقفول."); return; } setLevel(L.id); };
       box.appendChild(b);
     });
   }
-
   function renderPath() {
     var L = levelOf(curLevel), wrap = $("pathWrap");
     wrap.innerHTML = "";
@@ -82,38 +178,39 @@
       card.appendChild(el("h3", null, u.titleAr));
       card.appendChild(el("div", "sub", playable ? (u.lessons.length + " دروس") : "قريبًا"));
       var nodes = el("div", "nodes");
-      (u.lessons || []).forEach(function (l, idx) {
+      (u.lessons || []).forEach(function (l) {
         var done = !!S.done[l.id];
         var can = !!(l.items && l.items.length);
         var isNext = !done && can && !nextFound; if (isNext) nextFound = true;
         var b = el("button", "node" + (done ? " done" : "") + (isNext ? " now" : "") + (can ? "" : " lock"));
-        b.innerHTML = "<span class='circle'>" + (done ? "✓" : (can ? (idx + 1) : "🔒")) + "</span>" +
+        b.innerHTML = "<span class='circle'>" + (done ? "✓" : (isNext ? "★" : (can ? "•" : "🔒"))) + "</span>" +
           "<span class='lbl'>" + ((l.goalAr || l.titleAr || "").slice(0, 24)) + "</span>";
         if (can) b.onclick = function () { startLesson(l); };
+        else b.onclick = function () { note("الدرس ده لسه مش جاهز."); };
         nodes.appendChild(b);
       });
       card.appendChild(nodes); wrap.appendChild(card);
     });
   }
-
   function go(id) {
     var list = document.querySelectorAll(".screen");
     for (var i = 0; i < list.length; i++) list[i].classList.toggle("on", list[i].id === id);
     var navs = document.querySelectorAll(".nav button");
     for (var j = 0; j < navs.length; j++) navs[j].classList.toggle("on", navs[j].getAttribute("data-nav") === id);
-    window.scrollTo(0, 0);
+    try { window.scrollTo(0, 0); } catch (e) { note("مش قادر أرجّع الصفحة لفوق."); }
   }
 
   /* ================= الدرس ================= */
-  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, locked: false, streak: 0, mistakes: [], hearts: 5, answered: false };
+  var Q = { queue: [], i: 0, correct: 0, wrong: 0, lesson: null, streak: 0, mistakes: [], hearts: 5, answered: false, nextPending: false, check: null };
 
   function startLesson(lesson) {
+    if (!lesson.items || !lesson.items.length) { note("الدرس ده مفيهوش تمارين لسه."); return; }
     Q.queue = lesson.items.slice();
-    Q.i = 0; Q.correct = 0; Q.wrong = 0; Q.lesson = lesson; Q.locked = false; Q.streak = 0; Q.mistakes = []; Q.hearts = 5;
+    Q.i = 0; Q.correct = 0; Q.wrong = 0; Q.lesson = lesson; Q.streak = 0; Q.mistakes = []; Q.hearts = 5;
+    Q.answered = false; Q.nextPending = false; Q.check = null;
     go("sLesson");
     renderQ();
   }
-
   function paintHearts() {
     var h = ""; for (var i = 0; i < 5; i++) h += i < Q.hearts ? "❤" : "🤍";
     $("hearts").textContent = h;
@@ -124,14 +221,14 @@
     fill.style.width = pct + "%";
     fill.style.background = pct >= 70 ? "#F2A03D" : "#3FD4C0";
   }
-
-  function setFb() { $("fb").className = "fb"; $("fb").innerHTML = ""; $("fb").style.display = "none"; }
+  function setFb() { var f = $("fb"); f.className = "fb"; f.innerHTML = ""; f.style.display = "none"; }
   function showSheet(kind, html) {
     var f = $("fb");
     f.className = "fb sheet " + kind;
     f.innerHTML = html;
     f.style.display = "block";
   }
+  function header(t) { return el("h2", "qTitle", t || ""); }
 
   function renderQ() {
     var body = $("lessonBody");
@@ -139,35 +236,77 @@
     setFb();
     paintHearts();
     paintProgress();
-    $("btnCheck").textContent = "تحقق";
-    $("btnCheck").disabled = true;
-    $("btnCheck").style.display = "block";
-    Q.answered = false; Q.locked = false;
+    var btn = $("btnCheck");
+    btn.textContent = "تحقق";
+    btn.disabled = true;
+    btn.style.display = "block";
+    Q.answered = false; Q.nextPending = false; Q.check = null;
 
     if (Q.i >= Q.queue.length) { finishQueue(); return; }
     var it = Q.queue[Q.i];
     var ex = it.exercise;
-    if (ex === "listen" && !AUD[it.audioUrl]) ex = "choice";
+    if (ex === "listen" && !audioSrc(it.audioUrl)) ex = "choice";
     if (it._prev) body.appendChild(el("div", "prevBadge", "PREVIOUS MISTAKE"));
     if (ex === "listen") return renderListen(it, body);
     if (ex === "choice") return renderChoice(it, body);
     if (ex === "write") return renderWrite(it, body);
     if (ex === "match") return renderMatch(it, body);
     if (ex === "order") return renderOrder(it, body);
-    next();
+    note("نوع التمرين ده مش معروف: " + ex);
+    Q.i++; renderQ();
   }
 
-  function header(t) { return el("h2", "qTitle", t || ""); }
+  function judge(it, ok, correct) {
+    Q.answered = true;
+    var btn = $("btnCheck");
+    btn.disabled = false;
+    btn.style.display = "block";
+    if (ok) {
+      Q.correct++; Q.streak++;
+      tone(true);
+      var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+      var extra = (it.kind !== "letter" && it.tifinagh) ? wordCard(it.tifinagh) : "";
+      showSheet("good", "<div class='sheetTitle'>" + praise + "</div>" + extra +
+        (Q.streak >= 3 ? "<div class='combo'>" + Q.streak + " IN A ROW</div>" : ""));
+    } else {
+      Q.wrong++; Q.streak = 0; Q.hearts = Math.max(0, Q.hearts - 1);
+      paintHearts(); tone(false);
+      it._prev = true;
+      if (Q.mistakes.indexOf(it) < 0) Q.mistakes.push(it);
+      var sol = String(correct || it.answer || it.tifinagh || "");
+      showSheet("bad", "<div class='sheetTitle'>الإجابة الصح:</div><div class='sol'>" + sol + "</div>");
+      if (Q.hearts === 0) setTimeout(refillModal, 400);
+    }
+    btn.textContent = "كمّل";
+    btn.className = "btn primary";
+    Q.check = null;
+    Q.nextPending = true;
+  }
+  function refillModal() {
+    var w = el("div", "modal");
+    w.innerHTML = "<div class='mbox'><h3>خلصت القلوب</h3><p class='muted'>القلوب بتترجع مجانًا — مفيش دفع.</p><button class='btn primary' id='refillBtn'>رجّع القلوب</button></div>";
+    document.body.appendChild(w);
+    $("refillBtn").onclick = function () { Q.hearts = 5; paintHearts(); w.remove(); };
+  }
+  function next() { Q.i++; renderQ(); }
+
+  var PRAISE = ["أحسنت!", "برافو!", "تمام كده!", "إجابة صح!", "شغل نضيف!"];
 
   function optionBtn(text) {
     var w = WORDS[text] || {};
-    var b = el("button", "opt", "<span class='tif'>" + text + "</span>" +
+    return el("button", "opt", "<span class='tif'>" + text + "</span>" +
       (w.latin ? "<small dir='ltr'>" + w.latin + "</small>" : ""));
-    return b;
   }
-
+  function markOptions(box, correct, picked, ok) {
+    [].forEach.call(box.children, function (c) {
+      c.classList.remove("sel");
+      var txt = (c.querySelector(".tif") || c).textContent.trim();
+      if (txt === correct) c.classList.add("ok");
+      else if (txt === picked && !ok) c.classList.add("badChoice");
+    });
+  }
   function chooseList(it, body, prompt) {
-    body.appendChild(header(prompt));
+    if (prompt) body.appendChild(header(prompt));
     if (it.emoji) body.appendChild(el("div", "qemoji", it.emoji));
     var box = el("div", "opts" + (it.options.length <= 2 ? " two" : ""));
     var picked = null;
@@ -189,62 +328,178 @@
       judge(it, ok, it.answer);
     };
   }
-
-  function markOptions(box, correct, picked, ok) {
-    [].forEach.call(box.children, function (c) {
-      c.classList.remove("sel");
-      var txt = (c.querySelector(".tif") || c).textContent.trim();
-      if (txt === correct) c.classList.add("ok");
-      else if (txt === picked && !ok) c.classList.add("badChoice");
-    });
+  function renderChoice(it, body) {
+    if (it.rev && it.tifinagh) {
+      body.appendChild(header("إيه معنى الكلمة دي؟"));
+      body.appendChild(el("div", "qcard", wordCard(it.tifinagh)));
+      var others = shuffle(ARPOOL.filter(function (x) { return x !== it.ar; })).slice(0, 2);
+      chooseList({ options: shuffle([it.ar].concat(others)), answer: it.ar }, body, "");
+      return;
+    }
+    chooseList(it, body, it.promptAr || "اختار الإجابة الصح");
   }
-
   function renderListen(it, body) {
-    body.appendChild(header(it.promptAr || "اسمع واختار"));
+    body.appendChild(header(it.promptAr || "اسمع واختار المعنى"));
     var b = el("button", "playBtn", "🔊 اسمع");
-    b.onclick = function () { playFile(AUD[it.audioUrl]); };
+    b.onclick = function () { playFile(it.audioUrl); };
     body.appendChild(b);
-    playFile(AUD[it.audioUrl]);
-    chooseList({ options: it.options, answer: it.answer }, body, "");
+    playFile(it.audioUrl);
+    chooseList(it, body, "");
   }
 
-  function renderChoice(it, body) { chooseList(it, body, it.promptAr || "اختار الإجابة الصح"); }
-
+  /* ===== كتابة: إملاء بالحروف / تتبّع بالإصبع / كتابة لاتينية ===== */
   function renderWrite(it, body) {
+    var target = it.tifinagh || it.answer || "";
+    if (it.inputMode === "tap-letters" && hasTif(target)) return renderSpell(it, body, target);
+    if (hasTif(target)) return renderTrace(it, body, target);
+    return renderType(it, body, String(it.answer || ""));
+  }
+  function renderType(it, body, target) {
     body.appendChild(header(it.promptAr || "اكتب"));
-    if (it.emoji) body.appendChild(el("div", "qemoji", it.emoji));
-    if (it.ar) body.appendChild(el("div", "latin", it.ar));
+    if (it.ar) body.appendChild(el("div", "hintLine", it.ar));
     var inp = el("input", "writeIn");
     inp.setAttribute("autocapitalize", "off"); inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("spellcheck", "false"); inp.setAttribute("dir", "ltr");
     body.appendChild(inp);
-    var target = String(it.answer || it.latin || "").toLowerCase().replace(/[^a-z]/g, "");
+    var want = target.toLowerCase().replace(/[^a-z]/g, "");
     inp.addEventListener("input", function () { $("btnCheck").disabled = !inp.value.trim(); });
     Q.check = function () {
       var v = inp.value.trim().toLowerCase().replace(/[^a-z]/g, "");
-      judge(it, v === target, target);
+      judge(it, v === want, target);
     };
-    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+    setTimeout(function () {
+      try { inp.focus(); } catch (e) { note("دوس على الخانة عشان تكتب."); }
+    }, 120);
   }
-
-  /* بنك كلمات: الكلمة بتسيب مكانها رمادي، والضغط عليها بترجعها */
-  function renderOrder(it, body) {
-    body.appendChild(header(it.promptAr || "كوّن الكلمة"));
-    var target = String(it.answer || it.tifinagh || "");
-    var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
-    var slots = el("div", "seq");
-    var bank = el("div", "bank");
-    var picked = [];
-    for (var i = 0; i < letters.length; i++) slots.appendChild(el("div", "slot"));
+  function renderSpell(it, body, target) {
+    body.appendChild(header(it.promptAr || "اكتب الكلمة بحروفها"));
+    if (it.ar) body.appendChild(el("div", "hintLine", "المعنى: " + it.ar));
+    var need = target.split("");
+    var extra = shuffle(LETTERS.filter(function (x) { return need.indexOf(x) < 0; })).slice(0, 2);
+    var tiles = shuffle(need.concat(extra));
+    var slots = el("div", "seq"), bank = el("div", "bank"), picked = [];
     function repaint() {
       slots.innerHTML = "";
-      for (var i = 0; i < letters.length; i++) {
-        var s = el("div", "slot" + (picked[i] ? " filled" : ""));
-        if (picked[i]) { s.textContent = picked[i].ch; }
-        slots.appendChild(s);
+      for (var i = 0; i < need.length; i++) {
+        (function (i) {
+          var s = el("div", "slot" + (picked[i] ? " filled" : ""));
+          s.textContent = picked[i] ? picked[i].ch : "";
+          if (picked[i]) s.onclick = function () { if (Q.answered) return; picked.splice(i, 1); repaint(); };
+          slots.appendChild(s);
+        })(i);
       }
       [].forEach.call(bank.children, function (b) {
         var used = picked.some(function (p) { return p.idx === +b.dataset.i; });
         b.classList.toggle("used", used);
+        b.disabled = used;
+      });
+      $("btnCheck").disabled = picked.length === 0;
+    }
+    tiles.forEach(function (ch, idx) {
+      var b = el("button", "tile", ch);
+      b.dataset.i = idx;
+      b.onclick = function () {
+        if (Q.answered) return;
+        var at = picked.findIndex(function (p) { return p.idx === idx; });
+        if (at >= 0) picked.splice(at, 1); else picked.push({ idx: idx, ch: ch });
+        repaint();
+      };
+      bank.appendChild(b);
+    });
+    body.appendChild(slots); body.appendChild(bank);
+    Q.check = function () {
+      var made = picked.map(function (p) { return p.ch; }).join("");
+      judge(it, made === target, target);
+    };
+    repaint();
+  }
+
+  /* ===== تتبّع الحرف بالإصبع على شبكة، والتصحيح بتغطية الشكل ===== */
+  function renderTrace(it, body, target) {
+    body.appendChild(header(it.promptAr || "اكتب الحرف بالإصبع على الشبكة"));
+    body.appendChild(el("div", "hintLine", "الحرف: <b class='tifBig'>" + target + "</b> <span class='muted'>صوته: " + letterAr(target) + "</span>"));
+    var W = 300, H = 220, COLS = 12, ROWS = 9;
+    var cvs = document.createElement("canvas");
+    cvs.width = W; cvs.height = H; cvs.className = "traceCanvas";
+    body.appendChild(cvs);
+    var ctx = cvs.getContext("2d");
+    var g = document.createElement("canvas"); g.width = W; g.height = H;
+    var gx = g.getContext("2d");
+    gx.fillStyle = "#EAF2F5"; gx.textAlign = "center"; gx.textBaseline = "middle";
+    gx.font = "bold 150px 'Cairo','Segoe UI',sans-serif";
+    gx.fillText(target, W / 2, H / 2 + 4);
+    var gw = W / COLS, gh = H / ROWS;
+    var guide = new Uint8Array(COLS * ROWS), need = 0, pd = gx.getImageData(0, 0, W, H).data;
+    for (var y = 0; y < H; y++) {
+      for (var x = 0; x < W; x++) {
+        if (pd[(y * W + x) * 4 + 3] > 40) {
+          var c = Math.floor(x / gw) + Math.floor(y / gh) * COLS;
+          if (!guide[c]) { guide[c] = 1; need++; }
+        }
+      }
+    }
+    var drawing = false, lastX = 0, lastY = 0, hasInk = false;
+    function pos(e) {
+      var r = cvs.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+    }
+    cvs.addEventListener("pointerdown", function (e) {
+      if (Q.answered) return;
+      drawing = true;
+      var p = pos(e); lastX = p.x; lastY = p.y;
+      try { cvs.setPointerCapture(e.pointerId); } catch (err) { note("لو خرجت بره المربع الخط هيتقطع."); }
+      ctx.strokeStyle = "#3FD4C0"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+      hasInk = true; $("btnCheck").disabled = false;
+    });
+    cvs.addEventListener("pointermove", function (e) {
+      if (!drawing || Q.answered) return;
+      var p = pos(e);
+      ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+      lastX = p.x; lastY = p.y;
+    });
+    function stop() { drawing = false; }
+    cvs.addEventListener("pointerup", stop);
+    cvs.addEventListener("pointerleave", stop);
+    cvs.addEventListener("pointercancel", stop);
+    var clr = el("button", "btn ghost", "امسح وأعد الرسم");
+    clr.onclick = function () { ctx.clearRect(0, 0, W, H); hasInk = false; $("btnCheck").disabled = true; };
+    body.appendChild(clr);
+    Q.check = function () {
+      if (!hasInk) { note("ارسم الحرف الأول."); return; }
+      var id = ctx.getImageData(0, 0, W, H).data, ink = new Uint8Array(COLS * ROWS);
+      for (var y2 = 0; y2 < H; y2++) {
+        for (var x2 = 0; x2 < W; x2++) {
+          if (id[(y2 * W + x2) * 4 + 3] > 60) ink[Math.floor(x2 / gw) + Math.floor(y2 / gh) * COLS] = 1;
+        }
+      }
+      var hit = 0;
+      for (var i = 0; i < guide.length; i++) if (guide[i] && ink[i]) hit++;
+      var cov = need ? hit / need : 0;
+      judge(it, cov >= 0.55, target);
+    };
+  }
+
+  /* ===== ترتيب الحروف: المربع بيسيب مكانه والبلاكة بترجع ===== */
+  function renderOrder(it, body) {
+    body.appendChild(header(it.promptAr || "كوّن الكلمة"));
+    var target = String(it.answer || it.tifinagh || "");
+    var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
+    var slots = el("div", "seq"), bank = el("div", "bank"), picked = [];
+    function repaint() {
+      slots.innerHTML = "";
+      for (var i = 0; i < letters.length; i++) {
+        (function (i) {
+          var s = el("div", "slot" + (picked[i] ? " filled" : ""));
+          s.textContent = picked[i] ? picked[i].ch : "";
+          if (picked[i]) s.onclick = function () { if (Q.answered) return; picked.splice(i, 1); repaint(); };
+          slots.appendChild(s);
+        })(i);
+      }
+      [].forEach.call(bank.children, function (b) {
+        var used = picked.some(function (p) { return p.idx === +b.dataset.i; });
+        b.classList.toggle("used", used);
+        b.disabled = used;
       });
       $("btnCheck").disabled = picked.length === 0;
     }
@@ -254,22 +509,19 @@
       b.onclick = function () {
         if (Q.answered) return;
         var at = picked.findIndex(function (p) { return p.idx === idx; });
-        if (at >= 0) { picked.splice(at, 1); repaint(); return; }
-        picked.push({ idx: idx, ch: t });
+        if (at >= 0) picked.splice(at, 1); else picked.push({ idx: idx, ch: t });
         repaint();
       };
       bank.appendChild(b);
     });
-    body.appendChild(slots);
-    body.appendChild(bank);
+    body.appendChild(slots); body.appendChild(bank);
     Q.check = function () {
-      var made = picked.map(function (p) { return p.ch; }).join("");
-      judge(it, made === target, target);
+      judge(it, picked.map(function (p) { return p.ch; }).join("") === target, target);
     };
     repaint();
   }
 
-  /* مطابقة: بتخلص لوحدها من غير CHECK */
+  /* ===== مطابقة: بتخلص لوحدها من غير زرار ===== */
   function renderMatch(it, body) {
     body.appendChild(header(it.promptAr || "وصّل كل كلمة بمعناها"));
     var pairs = (it.pairs && it.pairs.length) ? it.pairs.slice(0, 4) : [{ tifinagh: it.tifinagh, ar: it.ar }];
@@ -284,7 +536,7 @@
         btn.classList.add("done"); btn.classList.remove("sel");
         sel.btn.classList.add("done"); sel.btn.classList.remove("sel");
         sel = null; matched++; tone(true);
-        if (matched === pairs.length) { judge(it, true, ""); }
+        if (matched === pairs.length) judge(it, true, "");
       } else {
         var prev = sel; sel = null;
         btn.classList.add("badChoice");
@@ -305,67 +557,32 @@
     $("btnCheck").style.display = "none";
   }
 
-  function judge(it, ok, correct) {
-    Q.answered = true;
-    $("btnCheck").disabled = false;
-    if (ok) {
-      Q.correct++; Q.streak++;
-      tone(true);
-      var praise = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-      var extra = (it.kind !== "letter" && it.tifinagh) ? wordCard(it.tifinagh) : "";
-      showSheet("good", "<div class='sheetTitle'>" + praise + "</div>" + extra +
-        (Q.streak >= 3 ? "<div class='combo'>" + Q.streak + " IN A ROW</div>" : ""));
-      $("btnCheck").textContent = "كمّل";
-      $("btnCheck").className = "btn primary";
-    } else {
-      Q.wrong++; Q.streak = 0; Q.hearts = Math.max(0, Q.hearts - 1);
-      paintHearts(); tone(false);
-      it._prev = true;
-      if (Q.mistakes.indexOf(it) < 0) Q.mistakes.push(it);
-      showSheet("bad", "<div class='sheetTitle'>الإجابة الصح:</div><div class='sol'>" + (correct || "") + "</div>");
-      $("btnCheck").textContent = "كمّل";
-      $("btnCheck").className = "btn primary";
-      if (Q.hearts === 0) setTimeout(refillModal, 400);
-    }
-    $("btnCheck").onclick = null;
-    Q.nextPending = true;
-  }
-
-  function refillModal() {
-    var w = el("div", "modal");
-    w.innerHTML = "<div class='mbox'><h3>خلصت القلوب</h3><p class='muted'>القلوب بتترجع مجانًا — مفيش دفع.</p><button class='btn primary' id='refillBtn'>رجّع القلوب</button></div>";
-    document.body.appendChild(w);
-    $("refillBtn").onclick = function () { Q.hearts = 5; paintHearts(); w.remove(); };
-  }
-
-  function next() { Q.i++; renderQ(); }
-
+  /* ================= نهاية الدرس ================= */
   function finishQueue() {
-    /* مراجعة الغلط الأول */
     if (Q.mistakes.length) {
       var list = Q.mistakes.slice();
       Q.mistakes = [];
       Q.queue = list.map(function (it) { it._prev = true; return it; });
-      Q.i = 0;
+      Q.i = 0; Q.nextPending = false; Q.check = null;
       go("sMistakes");
       $("mistakeList").innerHTML = list.map(function (it) {
-        return "<div class='mrow'>" + wordCard(it.tifinagh || "") + "</div>";
+        return "<div class='mrow'>" + wordCard(it.tifinagh || it.answer || "") + "</div>";
       }).join("");
       return;
     }
     finishLesson();
   }
-
   function finishLesson() {
     var total = Q.correct + Q.wrong;
     var pct = total ? Math.round(Q.correct / total * 100) : 100;
-    S.done[Q.lesson.id] = { at: Date.now(), pct: pct };
-    S.xp = (S.xp || 0) + 10 + (pct === 100 ? 5 : 0);
+    var add = 10 + (pct === 100 ? 5 : 0);
+    if (Q.lesson && Q.lesson.id) S.done[Q.lesson.id] = { at: Date.now(), pct: pct };
+    S.xp = (S.xp || 0) + add;
     save();
     $("doneFox").src = pct >= 60 ? "assets/png/fox-celebrate.png" : "assets/png/fox-cheer.png";
     $("doneTitle").textContent = pct >= 60 ? "برافو! خلصت الدرس" : "خلصت — كمّل وإنت بتتحسن";
-    $("doneSub").textContent = Q.lesson.titleAr || "";
-    $("doneStats").innerHTML = "<div>" + Q.correct + "/" + total + "<small>صح</small></div><div>" + pct + "%<small>دقة</small></div><div>+" + (10 + (pct === 100 ? 5 : 0)) + "<small>نقطة</small></div>";
+    $("doneSub").textContent = (Q.lesson && Q.lesson.titleAr) || "";
+    $("doneStats").innerHTML = "<div>" + Q.correct + "/" + total + "<small>صح</small></div><div>" + pct + "%<small>دقة</small></div><div>+" + add + "<small>نقطة</small></div>";
     go("sDone");
   }
 
@@ -383,7 +600,7 @@
             d.innerHTML = "<b>" + (it.tifinagh || "") + " <span dir='ltr' style='color:#A9BDC4;font-size:13px'>" + (it.latin || "") + "</span>" +
               (it.ar ? "<span class='tag'>" + it.ar + "</span>" : "") + "</b>" +
               "<small>المتحدث: " + (it.speaker || "—") + " · الرخصة: " + (it.license || "—") + "</small>" +
-              "<small>المصدر: " + (it.source || "—") + "</small><small>" + it.audioUrl + "</small>";
+              "<small>المصدر: " + (it.source || "—") + "</small><small>" + (audioSrc(it.audioUrl) || it.audioUrl) + "</small>";
             box.appendChild(d);
           });
         });
@@ -392,14 +609,15 @@
     if (!box.children.length) box.innerHTML = "<div class='muted'>لسه مفيش تسجيلات.</div>";
   }
 
-  /* ================= ربط ================= */
+  /* ================= ربط الأزرار ================= */
   $("btnCheck").onclick = function () {
     if (Q.nextPending) { Q.nextPending = false; next(); return; }
     if (typeof Q.check === "function") Q.check();
   };
   $("btnQuit").onclick = function () { go("sPath"); renderPath(); };
   $("btnDoneBack").onclick = function () { go("sPath"); renderPath(); };
-  var mb = $("btnMistakeBack"); if (mb) mb.onclick = function () { Q.i = 0; go("sLesson"); renderQ(); };
+  var mb = $("btnMistakeBack");
+  if (mb) mb.onclick = function () { Q.i = 0; Q.nextPending = false; Q.check = null; go("sLesson"); renderQ(); };
   [].forEach.call(document.querySelectorAll(".nav button"), function (b) {
     b.onclick = function () {
       var t = b.getAttribute("data-nav");
@@ -409,6 +627,9 @@
     };
   });
 
+  loadState();
+  prepare();
+  curLevel = levelOf(S.level) ? S.level : "pre-a1";
   renderChips(); renderPath();
-  window.TAM = { S: S, Q: Q, renderPath: renderPath, go: go };
+  window.TAM = { S: S, Q: Q, D: D, startLesson: startLesson, renderPath: renderPath, go: go, level: setLevel };
 })();

@@ -135,3 +135,19 @@ body{
 .modal .mbox{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;max-width:380px;text-align:center}
 .modal h3{margin:0 0 8px}
 .mrow{margin:10px 0}
+
+/* رسائل الأخطاء */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(-14px);top:10px;max-width:92vw;z-index:90;
+  background:#3A1A18;border:1px solid #FF7B72;color:#FFD9D5;border-radius:12px;padding:10px 14px;
+  font:800 13px/1.5 inherit;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* كتابة */
+.hintLine{text-align:center;color:var(--ink2);font-size:15px;margin:0 0 12px}
+.hintLine b{color:var(--ink)}
+.tifBig{font-size:30px;vertical-align:-4px}
+.qcard{margin:0 auto 12px;max-width:320px}
+.traceCanvas{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;background:var(--surface);
+  border:2px dashed var(--border);border-radius:var(--r16);touch-action:none}
+.tile.used{opacity:.28;pointer-events:none}
+.seq .slot.filled{cursor:pointer}

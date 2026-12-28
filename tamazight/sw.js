@@ -1,5 +1,5 @@
-var C='tifinagh-v2';
-var SHELL=['./','./index.html','./app.css','./app.js','./data.js'];
+var C='tifinagh-v4';
+var SHELL=['./','./index.html','./app.css','./app.js','./data.js','./manifest.json','./assets/png/icon-192.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){
     return Promise.all(SHELL.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){return null;});}));
