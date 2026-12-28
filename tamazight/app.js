@@ -708,7 +708,7 @@
   var mb = $("btnMistakeBack");
   if (mb) mb.onclick = function () { Q.i = 0; Q.nextPending = false; Q.check = null; go("sLesson"); renderQ(); };
   /* ================= الدوريات ================= */
-  var LEAGUES = [{ n: "برونزية", s: "◆" }, { n: "فضية", s: "■" }, { n: "ذهبية", s: "▲" }, { n: "زمردية", s: "●" }, { n: "ماسية", s: "★" }];
+  var LEAGUES = [{ n: "البرونزي", s: "◆" }, { n: "الفضي", s: "■" }, { n: "الذهبي", s: "▲" }, { n: "الزمردي", s: "●" }, { n: "الماسي", s: "★" }];
   var RIVALS = ["ياسين", "سلمى", "أمين", "نورة", "كريم", "هدى", "رضا", "مريم", "أنس"];
   function leagueIdx() { return Math.min(LEAGUES.length - 1, Math.floor((S.xp || 0) / 300)); }
   function renderLeagues() {
@@ -717,7 +717,7 @@
     $("lgShape").textContent = L.s;
     $("lgName").textContent = "الدوري " + L.n;
     var rows = RIVALS.map(function (n, i) { return { name: n, xp: 240 - i * 22 + (i * 7) % 11 }; });
-    rows.push({ name: "محمد (إنت)", xp: S.xp || 0, me: true });
+    rows.push({ name: "محمد", xp: S.xp || 0, me: true });
     rows.sort(function (a, b) { return b.xp - a.xp; });
     var box = $("lgList"); box.innerHTML = "";
     rows.forEach(function (r, i) {

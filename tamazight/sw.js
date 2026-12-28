@@ -1,4 +1,4 @@
-var C='tifinagh-v14';
+var C='tifinagh-v15';
 var SHELL=['./','./index.html','./app.css','./app.js','./data.js','./manifest.json','./assets/png/icon-192.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){

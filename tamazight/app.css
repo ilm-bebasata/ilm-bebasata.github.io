@@ -226,3 +226,5 @@ body.sheetOpen .lessonFoot{padding-bottom:calc(8px + env(safe-area-inset-bottom)
 .onbOpt.on{border-color:var(--accent);background:rgba(63,212,192,.12)}
 .onbBox .btn{margin-top:6px}
 body.noNav #sOnb{height:100dvh}
+.leagueHead small{display:block;margin-top:3px;line-height:1.5}
+.leagueHead>div{min-width:0}
