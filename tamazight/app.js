@@ -445,6 +445,12 @@
     chooseList(it, body, "");
   }
 
+  function missingText(n, isWords) {
+    if (n === 1) { return isWords ? "لسه فاضل كلمة" : "لسه فاضل حرف"; }
+    if (n === 2) { return isWords ? "لسه فاضل كلمتين" : "لسه فاضل حرفين"; }
+    if (n <= 10) { return "لسه فاضل " + n + (isWords ? " كلمات" : " حروف"); }
+    return "لسه فاضل " + n + (isWords ? " كلمة" : " حرف");
+  }
   /* ===== كتابة: إملاء بالحروف / تتبّع بالإصبع / كتابة لاتينية ===== */
   function renderWrite(it, body) {
     var target = it.tifinagh || it.answer || "";
@@ -493,7 +499,7 @@
       });
       $("btnCheck").disabled = picked.length < need.length;
       var hint = document.getElementById("seqHint");
-      if (hint) { hint.textContent = picked.length && picked.length < need.length ? ("لسه فاضل " + (need.length - picked.length) + " حروف") : ""; }
+      if (hint) { hint.textContent = picked.length && picked.length < need.length ? missingText(need.length - picked.length, false) : ""; }
     }
     tiles.forEach(function (ch, idx) {
       var b = el("button", "tile", ch);
@@ -619,7 +625,7 @@
       });
       $("btnCheck").disabled = picked.length < letters.length;
       var hint2 = document.getElementById("seqHint");
-      if (hint2) { hint2.textContent = picked.length && picked.length < letters.length ? ("لسه فاضل " + (letters.length - picked.length) + " حروف") : ""; }
+      if (hint2) { hint2.textContent = picked.length && picked.length < letters.length ? missingText(letters.length - picked.length, String(target).indexOf(" ") >= 0) : ""; }
     }
     shuffle(letters).forEach(function (t, idx) {
       var b = el("button", "tile", t);
