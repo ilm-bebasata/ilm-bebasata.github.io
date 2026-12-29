@@ -491,7 +491,9 @@
         b.classList.toggle("used", used);
         b.disabled = used;
       });
-      $("btnCheck").disabled = picked.length === 0;
+      $("btnCheck").disabled = picked.length < need.length;
+      var hint = document.getElementById("seqHint");
+      if (hint) { hint.textContent = picked.length && picked.length < need.length ? ("لسه فاضل " + (need.length - picked.length) + " حروف") : ""; }
     }
     tiles.forEach(function (ch, idx) {
       var b = el("button", "tile", ch);
@@ -504,8 +506,10 @@
       };
       bank.appendChild(b);
     });
-    body.appendChild(slots); body.appendChild(bank);
+    body.appendChild(slots); body.appendChild(el("div", "seqHint muted", "")).id = "seqHint";
+    body.appendChild(bank);
     Q.check = function () {
+      if (picked.length < need.length) { return; }
       var made = picked.map(function (p) { return p.ch; }).join("");
       judge(it, made === target, target);
     };
@@ -613,7 +617,9 @@
         b.classList.toggle("used", used);
         b.disabled = used;
       });
-      $("btnCheck").disabled = picked.length === 0;
+      $("btnCheck").disabled = picked.length < letters.length;
+      var hint2 = document.getElementById("seqHint");
+      if (hint2) { hint2.textContent = picked.length && picked.length < letters.length ? ("لسه فاضل " + (letters.length - picked.length) + " حروف") : ""; }
     }
     shuffle(letters).forEach(function (t, idx) {
       var b = el("button", "tile", t);
@@ -626,8 +632,10 @@
       };
       bank.appendChild(b);
     });
-    body.appendChild(slots); body.appendChild(bank);
+    body.appendChild(slots); body.appendChild(el("div", "seqHint muted", "")).id = "seqHint";
+    body.appendChild(bank);
     Q.check = function () {
+      if (picked.length < letters.length) { return; }
       judge(it, picked.map(function (p) { return p.ch; }).join("") === target, target);
     };
     repaint();
