@@ -51,7 +51,9 @@
     d.style.cssText = 'position:fixed;bottom:2px;left:8px;font:700 9px/1.2 Cairo,"Segoe UI",sans-serif;color:#54757C;z-index:9998;pointer-events:none;opacity:.85;direction:ltr';
     document.body.appendChild(d);
   }
-  if (document.body) { stamp(); } else { document.addEventListener('DOMContentLoaded', stamp); }
+  /* شريط النسخة الثابت اتشال من الشاشات: كان بيتقطع وبيتداخل مع زرار «اسمع القصة»
+     وأسماء التابات. رقم النسخة ظاهر في «عن التطبيق» بس (about() تحت). */
+  window.hkBuildStamp = stamp;   /* متاح لو حاجة احتاجته */
 
   /* سطر واضح في «عن التطبيق» لو الشاشة موجودة */
   function about() {
