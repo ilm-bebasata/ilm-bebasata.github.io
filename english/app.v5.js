@@ -549,11 +549,12 @@ function renderPath(){
       : ((st.level||"A1")+" · "+lsn+" "+((lsn>=3&&lsn<=10)?"دروس":"درس")+" · "+wds+" "+((wds>=3&&wds<=10)?"كلمات":"كلمة"));
   }
   var sn=document.getElementById("pStreak"); if(sn) sn.textContent=(S.streak&&S.streak.n)||0;
+  /* خطوتين بس على المسار: الكلمات والقصة. «اختبار الكلمات» و«الفهم» كانوا كروت
+     مقفولة بتسكت لما تدوس عليها، وهما أصلاً شغالين جوّه الدرس أوتوماتيك
+     (قصة → تمارين الدرس → كويز القصة → الخلاصة)، فمكانهم مش هنا. */
   var steps=[
     {k:"words", label:hkT("الكلمات","Words"), open:true},
-    {k:"story", label:hkT("القصة · الجزء 1","Story · part 1"), open:true},
-    {k:"test",  label:hkT("اختبار الكلمات","Word test"), open:false},
-    {k:"quiz",  label:hkT("الفهم","Comprehension"), open:false}
+    {k:"story", label:hkT("القصة · الجزء 1","Story · part 1"), open:true}
   ];
   var doneSteps=(typeof hkStepOf==='function')?hkStepOf(st.id):(S.read[st.id]?4:0);
   var html="";

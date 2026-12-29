@@ -89,11 +89,10 @@ function renderIntro(les){
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function startExercises(items,phase){
   LES.ex=items.slice(); LES.qi=0; LES.correct=0; LES.wrong=[]; LES.phase=phase;
-  /* العنوان لازم يطابق اسم الخطوة في المسار: «اختبار الكلمات» ثم «الفهم».
-     قبل كده الاتنين كانوا «تمارين الدرس»، فالمستخدم مش عارف هو في أنهي خطوة. */
+  /* اسم الشاشة زي ما هو في التدفق: «تمارين الدرس» ثم «كويز القصة» */
   try{
     var xt=document.getElementById("exTitle");
-    if(xt){ xt.textContent = (phase==="quiz") ? "الفهم" : "اختبار الكلمات"; }
+    if(xt){ xt.textContent = (phase==="quiz") ? "كويز القصة" : "تمارين الدرس"; }
   }catch(e){}
   /* المقام = عدد الأسئلة اللي اتعرضت فعلاً، مش عدد الضغطات */
   LES.phaseTotal=LES.ex.length; LES.counted=false;

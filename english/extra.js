@@ -205,7 +205,7 @@ function openWords(id){
       '<button class="spk" style="'+(saved?'background:#eef7f1;color:#1f9d63':'')+'" onclick="toggleKey(\''+key+'\',\''+k.w+'\',\''+k.ar.replace(/'/g,"")+'\',this)">'+(saved?'✓':'＋')+'</button>'+
     '</div>';
   });
-  html+='<div class="chapnav" style="padding:14px 0 6px"><button class="primary" onclick="go(\'s-levels\');renderLib()">رجوع للمكتبة</button><button onclick="startCards()">راجع كلماتك 🃏</button></div>';
+  html+='<div class="chapnav" style="padding:14px 0 6px"><button class="primary" onclick="go(\'s-lib\')">رجوع للمكتبة</button><button onclick="startCards()">راجع كلماتك 🃏</button></div>';
   document.getElementById("wordsList").innerHTML=html;
   go("s-words");
 }
