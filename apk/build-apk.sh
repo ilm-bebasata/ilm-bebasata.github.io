@@ -10,6 +10,24 @@ WORK="${WORK:-/tmp/apk}"                      # مكان البناء (مش في
 KEYSTORE="${KEYSTORE:-/workspace/android/keys/hakayat2.jks}"
 APPID="com.basata.hakayat2"
 
+# مصدر واحد للحقيقة لرقم النسخة: بصمة البيلد في english/hk-build.js
+# (كان hk-build.js بيتطلب بـ?v=1 ثابت والكاش 10 دقايق، فالمتصفح بيفضل ماسك نسخة قديمة
+# والشريط بيعرض رقم غلط. هنا الـ?v= وversionName/versionCode كلهم بيتزامنوا مع البصمة.)
+BUILDSTR=$(grep -o "var BUILD = '[^']*'" "$SRC/english/hk-build.js" | sed "s/var BUILD = '//;s/'.*//")
+BVER=$(printf '%s' "$BUILDSTR" | awk '{print $1}')
+BCODE=$(printf '%s' "$BUILDSTR" | sed -n 's/.*build \([0-9]*\).*/\1/p')
+if [ -z "$BVER" ] || [ -z "$BCODE" ]; then echo "BUILD REFUSED: مش لاقي بصمة صالحة في english/hk-build.js"; exit 4; fi
+echo "build stamp: $BUILDSTR"
+python3 - "$SRC/english/index.html" "$BCODE" <<'PYBUMP'
+import io,sys,re
+p,code=sys.argv[1],sys.argv[2]
+s=io.open(p,encoding='utf-8').read()
+s2=re.sub(r'hk-build\.js\?v=\d+', 'hk-build.js?v=%s' % code, s)
+if s2!=s:
+    io.open(p,'w',encoding='utf-8').write(s2)
+    print("index.html: hk-build.js?v ->", code)
+PYBUMP
+
 mkdir -p "$WORK/www"
 rm -rf "$WORK/www"; mkdir -p "$WORK/www"
 # نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
@@ -29,6 +47,16 @@ cd "$WORK"
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
+# رقم النسخة جوه أندرويد بيتبع نفس البصمة (مش بيتعدل بالإيد)
+python3 - "$WORK/android/app/build.gradle" "$BVER" "$BCODE" <<'PYVER'
+import io,sys,re
+p,ver,code=sys.argv[1],sys.argv[2],sys.argv[3]
+s=io.open(p,encoding='utf-8').read()
+s=re.sub(r'versionCode\s+\d+', 'versionCode %s' % code, s, count=1)
+s=re.sub(r'versionName\s+"[^"]*"', 'versionName "%s"' % ver, s, count=1)
+io.open(p,'w',encoding='utf-8').write(s)
+print("gradle: versionName", ver, "versionCode", code)
+PYVER
 python3 "$SRC/apk/verify-package.py" "$SRC/english/index.html" "$WORK/android/app/src/main/assets/public" || { echo "BUILD REFUSED: ملفات ناقصة في الحزمة"; exit 3; }
 
 # صوت: WebView الأندرويد بيمنع التشغيل التلقائي افتراضيًا وبيطلع «الصوت مش مدعوم».

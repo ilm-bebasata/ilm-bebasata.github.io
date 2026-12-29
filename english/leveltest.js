@@ -1,14 +1,14 @@
 /*!
  * حكايات — leveltest.js v1
- * وحدة مستقلة: اختبار تحديد المستوى (TOTAL سؤال تكيّفي) + تغيير المستوى من غير مسح أي تقدم + مسح صريح.
+ * وحدة مستقلة: اختبار تحديد المستوى (TOTAL سؤال بتوزيع ثابت) + تغيير المستوى من غير مسح أي تقدم + مسح صريح.
  * ES5 · ملف واحد · بدون مكتبات · بدون شبكة · localStorage بمفاتيح hk_
  * لا يعدّل index.html ولا يمسح مفاتيح التطبيق (ilm_hakayat_v1).
  */
 (function(){
 "use strict";
-if (window.HKLevelTest && window.HKLevelTest.__v >= 2) return;
+if (window.HKLevelTest && window.HKLevelTest.__v >= 3) return;
 
-var VERSION = 2;
+var VERSION = 3;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
 var TOTAL = 20; /* ٢٠ سؤال موزعين على الست مستويات */
 var START = 1; /* A2 */
@@ -361,11 +361,11 @@ function levelRec(p, code){
 
 /* ---------- المحرك التكيّفي ---------- */
 function newTest(){
-  return {v:1, startedAt:Date.now(), lvl:START, picks:[], answers:[], done:false, result:null, seed:(Math.floor(Math.random() * 90000) + (Date.now() % 997))};
+  return {v:1, startedAt:Date.now(), picks:[], answers:[], done:false, result:null, plan:null, seed:(Math.floor(Math.random() * 90000) + (Date.now() % 997))};
 }
 function loadTest(){
   var st = rd(K_TEST);
-  if (!st || st.v !== 1 || !st.picks) return null;
+  if (!st || st.v !== 1 || !st.picks || !st.plan) return null;
   if (st.done && !st.result) return null;
   return st;
 }
@@ -389,16 +389,25 @@ function poolFor(lv, kind, used){
   }
   return out;
 }
+/* توزيع ثابت للأسئلة: كل حد بياخد نفس المستويات بنفس العدد، فالدرجة بتتقارن بين الناس،
+   والترتيب من الأسهل للأصعب. الاختيار جوه المستوى بس هو اللي بيتغير بالـseed. */
+var BLUEPRINT = [["A1",5],["A2",4],["B1",4],["B2",3],["C1",2],["C2",2]];
+function buildPlan(seed){
+  var plan = [], i, j, lv, n, pool, ord;
+  for (i = 0; i < BLUEPRINT.length; i++) {
+    lv = BLUEPRINT[i][0]; n = BLUEPRINT[i][1];
+    pool = poolFor(lv, null, {});
+    ord = shuffle(pool.length, seed + i * 131);
+    for (j = 0; j < n && j < pool.length; j++) plan.push(pool[ord[j]].id);
+  }
+  return plan;
+}
 function nextQuestion(st){
-  var used = {}, i, slot = st.picks.length;
-  for (i = 0; i < slot; i++) used[st.picks[i].id] = 1;
-  var wantGap = (slot % 4 === 3);
-  var lv = ORDER[st.lvl];
-  var pool = poolFor(lv, wantGap ? "g" : "v", used);
-  if (!pool.length) pool = poolFor(lv, null, used);
-  if (!pool.length) pool = poolFor(null, null, used);
-  if (!pool.length) return null;
-  var q = pool[(st.seed + slot * 3) % pool.length];
+  if (!st.plan || !st.plan.length) st.plan = buildPlan(st.seed);
+  var slot = st.picks.length;
+  if (slot >= st.plan.length) return null;
+  var q = byId(st.plan[slot]);
+  if (!q) return null;
   var pick = {id:q.id, ord:shuffle(q.o.length, st.seed + slot * 5)};
   st.picks.push(pick);
   wr(K_TEST, st);
@@ -415,7 +424,6 @@ function answer(st, ch){
   if (!pick) return false;
   var ci = correctIndex(pick), ok = (ch === ci);
   st.answers.push({id:pick.id, ok:ok ? 1 : 0, ch:ch});
-  st.lvl = Math.max(0, Math.min(ORDER.length - 1, st.lvl + (ok ? 1 : -1)));
   if (st.answers.length >= TOTAL) {
     st.done = true;
     st.result = grade(st);
@@ -424,8 +432,17 @@ function answer(st, ch){
   wr(K_TEST, st);
   return ok;
 }
+/* الدرجة → المستوى: تصاعدي بالتصميم.
+   الشرائح دي اتظبطت على التوزيع الثابت فوق (٥ A1 · ٤ A2 · ٤ B1 · ٣ B2 · ٢ C1 · ٢ C2 = ٢٠ سؤال)،
+   ومفيش أي حالة درجة أعلى فيها بتطلع مستوى أوطى: كل شريحة أعلى من اللي قبلها. */
+var SCORE_BANDS = [[9,"A1"],[12,"A2"],[15,"B1"],[17,"B2"],[18,"C1"],[20,"C2"]];
+function levelForScore(ok){
+  var i;
+  for (i = 0; i < SCORE_BANDS.length; i++) if (ok <= SCORE_BANDS[i][0]) return SCORE_BANDS[i][1];
+  return "C2";
+}
 function grade(st){
-  var per = {}, i, a, q, ok = 0, d, p, ab = START, K = 0.6;
+  var per = {}, i, a, q, ok = 0;
   for (i = 0; i < st.answers.length; i++) {
     a = st.answers[i];
     q = byId(a.id);
@@ -433,17 +450,12 @@ function grade(st){
     if (!per[q.l]) per[q.l] = {n:0, ok:0};
     per[q.l].n++;
     if (a.ok) { per[q.l].ok++; ok++; }
-    /* تقدير القدرة (شبيه Elo): كل إجابة تقرّب المستوى من اللي جاوبت فيه صح */
-    d = ORDER.indexOf(q.l) - ab;
-    p = 1 / (1 + Math.pow(10, d / 0.9));
-    ab = ab + K * ((a.ok ? 1 : 0) - p);
-    if (ab < -0.4) ab = -0.4;
-    if (ab > 5.4) ab = 5.4;
   }
-  var idx = Math.round(ab);
-  if (idx < 0) idx = 0;
-  if (idx > 5) idx = 5;
-  return {level:ORDER[idx], ok:ok, total:st.answers.length, per:per, ability:Math.round(ab * 100) / 100, at:Date.now()};
+  var level = levelForScore(ok), idx = ORDER.indexOf(level);
+  var lo = idx === 0 ? 0 : SCORE_BANDS[idx-1][0] + 1, hi = SCORE_BANDS[idx][0];
+  var frac = (ok - lo + 1) / (hi - lo + 1);
+  return {level:level, ok:ok, total:st.answers.length, per:per,
+          ability:Math.round((idx + Math.max(0, Math.min(1, frac))) * 100) / 100, at:Date.now()};
 }
 function recordResult(res){
   /* نتيجة الاختبار دليل على المستوى: لازم تفتح المستوى اللي وصله،
