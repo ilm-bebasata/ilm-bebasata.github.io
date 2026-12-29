@@ -128,7 +128,9 @@
     document.body.appendChild(box);
 
     var inp = el("input", null, "hkimpFile");
-    inp.type = "file"; inp.accept = "application/pdf,.pdf";
+    /* accept بـ mime واحد بس: إضافة الامتداد ".pdf" بتخلي منتقي الملفات
+       على بعض نسخ أندرويد ما يفتحش خالص (شغال على الويب، بيفشل جوه الـWebView). */
+    inp.type = "file"; inp.accept = "application/pdf";
     inp.style.display = "none";
     document.body.appendChild(inp);
     inp.addEventListener("change", function () { if (inp.files && inp.files[0]) startFile(inp.files[0]); });
@@ -195,7 +197,19 @@
       var c = document.getElementById("hkimpPriv");
       if (c && c.parentNode) c.parentNode.removeChild(c);
     };
-    $("hkimpPick").onclick = function () { $("hkimpFile").click(); };
+    $("hkimpPick").onclick = function () {
+      var inp = $("hkimpFile");
+      var opened = false;
+      inp.addEventListener("change", function () { opened = true; }, { once: true });
+      try { inp.click(); } catch (e) {}
+      /* ممنوع سكوت: لو منتقي الملفات مفتحش، نقول للمستخدم يعمل إيه */
+      setTimeout(function () {
+        if (opened || S.busy) return;
+        if (!inp.files || !inp.files.length) {
+          toast("اختيار الملف مفتحش — جرّب تختار الـPDF من تطبيق «الملفات» على الموبايل، أو افتح التطبيق من المتصفح");
+        }
+      }, 3000);
+    };
     $("hkimpCancel").onclick = close;
   }
 

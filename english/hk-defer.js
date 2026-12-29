@@ -26,7 +26,7 @@
     ["srs.js", 1],
     ["hk-level-exam.js", 9],
     ["hk-lv-explain.js", 2],
-    ["hk-import.js", 45]
+    ["hk-import.js", 46]
   ];
 
   var started = false;
