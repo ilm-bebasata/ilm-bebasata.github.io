@@ -17,7 +17,7 @@
     ["auth.js", 6],
     ["groupchat.js", 4],
     ["platform.js", 6],
-    ["leveltest.js", 5],
+    /* leveltest.js بقى محمّل مرة واحدة من index.html — شيلناه من هنا عشان مايتحمّلش مرتين */
     ["streakfreeze.js", 3],
     ["dashboard.js", 9],
     ["talker.js", 5],
