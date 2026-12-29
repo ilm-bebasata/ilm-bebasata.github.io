@@ -378,6 +378,18 @@ function shuffle(n, seed){
   }
   return a;
 }
+/* ترتيب الخيارات: فيشر-ييتس حقيقي بـMath.random.
+   دالة shuffle القديمة كانت محددة (deterministic) وبتحط الإجابة الصح في المركز الأول
+   بنسبة عالية — اللي بيخمّن «أول اختيار» كان بيطلع A2 وهو مش عارف حاجة. */
+function shuffleOpts(n){
+  var a = [], i, j, t;
+  for (i = 0; i < n; i++) a.push(i);
+  for (i = n - 1; i > 0; i--) {
+    j = Math.floor(Math.random() * (i + 1));
+    t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
 function poolFor(lv, kind, used){
   var out = [], i, q;
   for (i = 0; i < BANK.length; i++) {
@@ -392,6 +404,21 @@ function poolFor(lv, kind, used){
 /* توزيع ثابت للأسئلة: كل حد بياخد نفس المستويات بنفس العدد، فالدرجة بتتقارن بين الناس،
    والترتيب من الأسهل للأصعب. الاختيار جوه المستوى بس هو اللي بيتغير بالـseed. */
 var BLUEPRINT = [["A1",5],["A2",4],["B1",4],["B2",3],["C1",2],["C2",2]];
+/* مواضع الإجابة الصح: ٥ لكل موضع من الأربعة (٢٥٪ بالظبط) ومخلوطة —
+   فمستحيل موضع واحد ياخد أكتر من ٣٠٪ في اختبار من ٢٠ سؤال. */
+function buildPositions(n){
+  var pos = [], i, per = Math.ceil(n / 4);
+  for (i = 0; i < 4; i++) { for (var k = 0; k < per && pos.length < n; k++) pos.push(i); }
+  for (i = pos.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = pos[i]; pos[i] = pos[j]; pos[j] = t; }
+  return pos;
+}
+function ordWith(q, target){
+  var others = [], ord = [], i, j, t, k = 0;
+  for (i = 0; i < q.o.length; i++) { if (i !== q.a) others.push(i); }
+  for (i = others.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = others[i]; others[i] = others[j]; others[j] = t; }
+  for (i = 0; i < q.o.length; i++) { ord.push(i === target ? q.a : others[k++]); }
+  return ord;
+}
 function buildPlan(seed){
   var plan = [], i, j, lv, n, pool, ord;
   for (i = 0; i < BLUEPRINT.length; i++) {
@@ -404,11 +431,13 @@ function buildPlan(seed){
 }
 function nextQuestion(st){
   if (!st.plan || !st.plan.length) st.plan = buildPlan(st.seed);
+  if (!st.pos || st.pos.length !== st.plan.length) st.pos = buildPositions(st.plan.length);
   var slot = st.picks.length;
   if (slot >= st.plan.length) return null;
   var q = byId(st.plan[slot]);
   if (!q) return null;
-  var pick = {id:q.id, ord:shuffle(q.o.length, st.seed + slot * 5)};
+  var target = (st.pos[slot] || 0) % q.o.length;
+  var pick = {id:q.id, ord:ordWith(q, target)};
   st.picks.push(pick);
   wr(K_TEST, st);
   return pick;
