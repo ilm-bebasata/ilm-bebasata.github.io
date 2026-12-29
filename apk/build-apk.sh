@@ -11,7 +11,13 @@ KEYSTORE="${KEYSTORE:-/workspace/android/keys/hakayat2.jks}"
 APPID="com.basata.hakayat2"
 
 mkdir -p "$WORK/www"
-rm -rf "$WORK/www"; mkdir -p "$WORK/www"; if command -v rsync >/dev/null 2>&1; then rsync -a --exclude "audio/" "$SRC/english/" "$WORK/www/"; else cp -r "$SRC/english/." "$WORK/www/"; rm -rf "$WORK/www/audio"; fi
+rm -rf "$WORK/www"; mkdir -p "$WORK/www"
+# نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
+EXCLUDES=(--exclude "audio/" --exclude "app (2).*" --exclude "app (3).*" --exclude "app.v[0-9]*.*" \
+  --exclude "index (*.html" --exclude "index-*.html" --exclude "index.v*.html" \
+  --exclude "sw54.js" --exclude "sw-upload*.js" --exclude "sw (*).js" \
+  --exclude "model*.html" --exclude "perf-test.html" --exclude "script-cat.html" --exclude "*.patch")
+if command -v rsync >/dev/null 2>&1; then rsync -a "${EXCLUDES[@]}" "$SRC/english/" "$WORK/www/"; else cp -r "$SRC/english/." "$WORK/www/"; rm -rf "$WORK/www/audio"; fi
 cd "$WORK"
 [ -d node_modules/@capacitor ] || npm i --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
