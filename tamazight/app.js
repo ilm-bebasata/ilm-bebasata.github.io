@@ -125,7 +125,7 @@
   function wordCard(t, hideAr) {
     var w = WORDS[t] || {};
     var em = w.emoji || emo(w.ar), ic = icon(w.ar);
-    return "<div class='wcard'>" + (ic ? "<img class='wicon' src='" + ic + "' alt=''>" : (em ? "<div class='wemoji'>" + em + "</div>" : "")) + "<div class='wtif'>" + t + "</div>" +
+    return "<div class='wcard'>" + (ic ? "<img class='wicon' src='" + ic + "' alt=''>" : (em ? "<div class='wemoji'>" + em + "</div>" : "")) + "<div class='wtif' dir='ltr' style='unicode-bidi:isolate'>" + t + "</div>" +
       (w.latin ? "<div class='wlat' dir='ltr'>" + w.latin + "</div>" : "") +
       (w.ar && !hideAr ? "<div class='war'>" + w.ar + "</div>" : "") + "</div>";
   }
@@ -485,6 +485,8 @@
     var extra = shuffle(LETTERS.filter(function (x) { return need.indexOf(x) < 0; })).slice(0, 2);
     var tiles = shuffle(need.concat(extra));
     var slots = el("div", "seq" + (target.indexOf(" ") >= 0 ? " words" : "")), bank = el("div", "bank"), picked = [];
+    slots.setAttribute("dir", "ltr"); slots.style.unicodeBidi = "isolate";
+    bank.setAttribute("dir", "ltr"); bank.style.unicodeBidi = "isolate";
     function repaint() {
       slots.innerHTML = "";
       for (var i = 0; i < need.length; i++) {
@@ -617,6 +619,8 @@
       return (raw && raw.length === target.length) ? raw : target.split("");
     })();
     var slots = el("div", "seq" + (isWords ? " words" : "")), bank = el("div", "bank"), picked = [];
+    slots.setAttribute("dir", "ltr"); slots.style.unicodeBidi = "isolate";
+    bank.setAttribute("dir", "ltr"); bank.style.unicodeBidi = "isolate";
     function repaint() {
       slots.innerHTML = "";
       for (var i = 0; i < letters.length; i++) {

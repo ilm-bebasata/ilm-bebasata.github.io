@@ -383,3 +383,5 @@ body.noNav .nav{display:none!important}
 .doneQuests{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .doneQuests .dqHead{font:700 11px/1 inherit;color:var(--ink2);letter-spacing:.4px;text-align:start}
 .seqHint{text-align:center;font-size:12px;min-height:16px;margin:6px 0 2px}
+.seq,.bank{direction:ltr}
+.sentLine{direction:ltr;unicode-bidi:isolate}
