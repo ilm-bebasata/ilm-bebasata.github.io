@@ -870,8 +870,8 @@
         + "</div></div>");
     }
     if (window.SCREENS && SCREENS.push) {
-      if (SCREENS.indexOf("s-hkx-topics") < 0) SCREENS.push("s-hkx-topics");
-      if (SCREENS.indexOf("s-hkx-write") < 0) SCREENS.push("s-hkx-write");
+      if (typeof window.hkRegisterScreen === "function") window.hkRegisterScreen("s-hkx-topics"); else if (SCREENS.indexOf("s-hkx-topics") < 0) SCREENS.push("s-hkx-topics");
+      if (typeof window.hkRegisterScreen === "function") window.hkRegisterScreen("s-hkx-write"); else if (SCREENS.indexOf("s-hkx-write") < 0) SCREENS.push("s-hkx-write");
     }
   }
   function openScreen(id) {

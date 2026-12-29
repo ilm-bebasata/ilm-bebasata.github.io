@@ -24,6 +24,20 @@ function toast(msg){var el=document.getElementById("toast");el.textContent=msg;e
 /* ============ التنقل ============ */
 var SCREENS=["s-celebrate","s-path","s-levels","s-lib","s-intro","s-ex","s-read","s-quiz","s-result","s-words","s-vocab","s-mine","s-cards","s-about"];
 var NAVMAP={"s-celebrate":"s-path","s-path":"s-path","s-levels":"s-path","s-lib":"s-levels","s-vocab":"s-vocab","s-mine":"s-mine","s-cards":"s-cards","s-about":"s-levels"};
+/* ضمّ طابور الشاشات اللي الموديولات سجّلته قبل تحميل الملف ده (hk-dialogues مثلاً).
+   المصدر: hkRegisterScreen في index.html. */
+(function(){
+  var q=(window.HK_SCREENS||[]), qm=(window.HK_NAVMAP||{}), i, id;
+  for(i=0;i<q.length;i++){ if(SCREENS.indexOf(q[i])<0) SCREENS.push(q[i]); }
+  for(id in qm){ if(qm.hasOwnProperty(id)&&!NAVMAP[id]) NAVMAP[id]=qm[id]; }
+  window.SCREENS=SCREENS; window.NAVMAP=NAVMAP;
+  window.hkRegisterScreen=function(id2,nav){
+    if(!id2) return false;
+    if(SCREENS.indexOf(id2)<0) SCREENS.push(id2);
+    if(nav) NAVMAP[id2]=nav;
+    return true;
+  };
+})();
 /* سطر ذكر هادي — يتغير كل مرة، ومش بيتكرر مرتين ورا بعض */
 var HK_DHIKR=['صلّى الله عليه وسلّم','سبحان الله وبحمده','لا إله إلا الله','أستغفر الله','الحمد لله'];
 function hkDhikr(){
@@ -209,6 +223,17 @@ function hkDecorate(id){
   }
 }
 function go(id){
+  /* شاشة مش مسجّلة: نتأكد الأول إن العنصر موجود فعلاً. لو موجود بنسجّله (وبنحذّر
+     في الكونسول)، ولو مش موجود بنطلع خطأ واضح ونلغي التنقل — بدل شاشة سودا صامتة. */
+  if(SCREENS.indexOf(id)<0){
+    if(document.getElementById(id)){
+      SCREENS.push(id);
+      try{console.warn('[hk] go("'+id+'"): الشاشة كانت مش مسجّلة في SCREENS — سجّلتها دلوقتي. ضيفها في SCREENS أو نادي hkRegisterScreen("'+id+'") وقت التحميل.');}catch(e){}
+    }else{
+      try{console.error('[hk] go("'+id+'"): مفيش عنصر بالـid ده ومش مسجّلة في SCREENS — التنقل اتلغى بدل شاشة سودا.');}catch(e){}
+      return false;
+    }
+  }
   if(current==="s-read" && id!=="s-read") stopPlay();
   SCREENS.forEach(function(s){var el=document.getElementById(s);if(el)el.classList.toggle("on",s===id);});
   current=id;

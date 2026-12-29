@@ -390,7 +390,7 @@
   function openGuide() {
     buildScreen();
     try {
-      if (window.SCREENS && window.SCREENS.push && window.SCREENS.indexOf("s-guide") < 0) window.SCREENS.push("s-guide");
+      if (typeof window.hkRegisterScreen === "function") window.hkRegisterScreen("s-guide"); else if (window.SCREENS && window.SCREENS.indexOf("s-guide") < 0) window.SCREENS.push("s-guide");
     } catch (e) {}
     goSafe("s-guide");
     var nb = document.querySelector(".nav");

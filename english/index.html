@@ -5,6 +5,19 @@
 window.__lt=[];window.__fi=null;
 try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){window.__lt.push(Math.round(e.duration));});}).observe({entryTypes:["longtask"]});}catch(e){}
 try{new PerformanceObserver(function(l){var e=l.getEntries()[0];if(e)window.__fi=Math.round(e.processingStart-e.startTime);}).observe({type:"first-input",buffered:true});}catch(e){}
+
+/* طابور تسجيل الشاشات: أي موديول بيتحمّل قبل app.v5.js بيسجّل شاشته هنا،
+   وapp.v5.js بيضم الطابور لـSCREENS لما يتحمّل. قبل كده الإضافة كانت بتضيع
+   بصمت (SCREENS لسه مش موجود) وgo() كان بيطفي كل الشاشات ويطلّع شاشة سودا. */
+window.HK_SCREENS=[];window.HK_NAVMAP={};
+window.hkRegisterScreen=function(id,nav){
+  if(!id)return false;
+  if(window.HK_SCREENS.indexOf(id)<0)window.HK_SCREENS.push(id);
+  if(nav)window.HK_NAVMAP[id]=nav;
+  if(window.SCREENS&&window.SCREENS.indexOf(id)<0)window.SCREENS.push(id);
+  if(nav&&window.NAVMAP)window.NAVMAP[id]=nav;
+  return true;
+};
 </script>
 
 <meta charset="UTF-8">
@@ -1712,14 +1725,14 @@ body.hk-en .aboutp{text-align:left}
 <script src="hk-vocab-forms.js?v=2" defer></script>
 <script defer src="street.js?v=5"></script>
 <script defer src="hk-dialogue-levels.js?v=2"></script>
-<script defer src="hk-dialogues.js?v=3"></script>
+<script defer src="hk-dialogues.js?v=4"></script>
 <script defer src="book-a1.js?v=2"></script>
 <script defer src="book-a2.js?v=2"></script>
 <script defer src="book-b1.js?v=2"></script>
 <script defer src="stories-voa-batch1-7224f484.js?v=3"></script>
 <script defer src="stories-original-batch1-f8861317.js?v=3"></script>
 <script defer src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script defer src="app.v5.js?v=137"></script>
+<script defer src="app.v5.js?v=138"></script>
 <script defer src="progress.js?v=13"></script>
 <script defer src="lesson.js?v=29"></script>
 <script defer src="hk-ex-types.js?v=2"></script>
@@ -2695,7 +2708,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-home-clean.js?v=3" defer></script>
 <script src="hk-no-streak.js?v=2" defer></script>
 <script src="hk-tr-bg.js?v=1" defer></script>
-<script src="hk-nav-more.js?v=8" defer></script>
+<script src="hk-nav-more.js?v=9" defer></script>
 <script src="hk-dialogue-view.js?v=1" defer></script>
 <noscript><div style="padding:18px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#EAF2F3;background:#0B161A"><p>صفحات المستويات في حكايات: <a href="/english/levels/a1/">A1</a> · <a href="/english/levels/a2/">A2</a> · <a href="/english/levels/b1/">B1</a> · <a href="/english/levels/b2/">B2</a> · <a href="/english/levels/c1/">C1</a> · <a href="/english/levels/c2/">C2</a></p><p><a href="/english/">افتح التطبيق</a> · <a href="/get/">حمّل التطبيق على الموبايل</a></p></div></noscript>
 <link rel="stylesheet" href="hk-app-feel.css?v=2">

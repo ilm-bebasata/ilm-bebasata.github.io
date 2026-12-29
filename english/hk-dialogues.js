@@ -73,8 +73,13 @@
       '</div>' +
       '<div class="wrap" id="talkWrap"></div>';
     document.body.appendChild(sec);
-    if (typeof SCREENS !== "undefined" && SCREENS.indexOf("s-talk") < 0) SCREENS.push("s-talk");
-    try { if (typeof NAVMAP !== "undefined") NAVMAP["s-talk"] = "s-talk"; } catch (e) {}
+    /* التسجيل عن طريق hkRegisterScreen: الملف ده بيتحمّل قبل app.v5.js،
+       فـSCREENS/NAVMAP لسه مش موجودين والإضافة المباشرة كانت بتضيع بصمت. */
+    try {
+      if (typeof window.hkRegisterScreen === "function") window.hkRegisterScreen("s-talk", "s-talk");
+      else if (typeof SCREENS !== "undefined" && SCREENS.indexOf("s-talk") < 0) SCREENS.push("s-talk");
+      if (typeof NAVMAP !== "undefined") NAVMAP["s-talk"] = "s-talk";
+    } catch (e) {}
   }
 
   function buildList() {
