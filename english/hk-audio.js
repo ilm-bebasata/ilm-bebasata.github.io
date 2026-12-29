@@ -9,9 +9,10 @@
   /* النسخة v2: الملفات اتولدت من جديد بصوت وسرعة مختلفين. المسار نفسه
      جزء من مفتاح الكاش، فمستحيل يختلط ملف قديم (166 wpm) بتوقيت جديد (105 wpm). */
   var BASES = [
-    "audio/v2/",
-    "https://raw.githubusercontent.com/ilm-bebasata/ilm-bebasata.github.io/main/english/audio/v2/"
+    "audio/v2/",                                                   /* جوه الحزمة / نفس الأصل */
+    "https://ilm-bebasata.github.io/english/audio/v2/"             /* سيرفر الموقع (CDN) */
   ];
+  var NET_TIMEOUT = 7000;   /* مهلة قصيرة: مفيش انتظار للأبد ورا «بنجهّز الصوت…» */
   var CACHE = "hk-audio-v2";
   var ids = window.HK_AUDIO_IDS || [];
   var mem = {};       // id -> {url, map, total}
@@ -45,6 +46,10 @@
     return el;
   }
 
+  function timeoutSignal(ms) {
+    try { if (window.AbortController) { var c = new AbortController(); setTimeout(function () { try { c.abort(); } catch (e) {} }, ms); return c.signal; } } catch (e) {}
+    return undefined;
+  }
   function candidates(name) {
     var out = [];
     for (var i = 0; i < BASES.length; i++) out.push(BASES[i] + name);
@@ -58,7 +63,7 @@
         var c = await caches.open(CACHE);
         var hit = await c.match(list[i]);
         if (hit) return await hit.blob();
-        var res = await fetch(list[i], { mode: "cors" });
+        var res = await fetch(list[i], { mode: "cors", signal: timeoutSignal(NET_TIMEOUT) });
         if (!res.ok) throw new Error("HTTP " + res.status);
         var b = await res.blob();
         try {
@@ -173,7 +178,7 @@
     var d;
     if (!mem[st.id]) {
       busy(btn, true);
-      try { d = await load(st.id); } catch (e) { busy(btn, false); toast("مش قادر أنزّل الصوت — اتأكد من النت وجرب تاني"); return false; }
+      try { d = await load(st.id); } catch (e) { busy(btn, false); audioFailed(st, btn); return false; }
       busy(btn, false);
     } else {
       d = mem[st.id];
@@ -247,6 +252,29 @@
   }
 
   /* ===== واجهة المشغّل جوه شاشة القراءة ===== */
+  /* فشل التحميل: رسالة واضحة + زرار «حاول تاني» بدل السكوت أو الانتظار */
+  function audioFailed(st, btn) {
+    try { if (btn) { btn.disabled = false; } } catch (e) {}
+    var ab = document.getElementById("rAudio");
+    var box = ab && ab.querySelector(".hkaud");
+    if (box && !document.getElementById("hkAudRetry")) {
+      var r = document.createElement("button");
+      r.id = "hkAudRetry";
+      r.type = "button";
+      r.textContent = "🔄 حاول تاني";
+      r.style.cssText = "margin:8px 0 0;padding:10px 14px;border-radius:12px;border:1px solid #3FD4C0;background:transparent;color:#3FD4C0;font:800 14px/1 inherit";
+      r.onclick = function () {
+        var t = document.getElementById("rAudio");
+        if (t) { var x = document.getElementById("hkAudRetry"); if (x && x.parentNode) { x.parentNode.removeChild(x); } }
+        playChapter(st, (window.R && R.ch) || 0, document.getElementById("hkAudBtn"));
+      };
+      box.appendChild(r);
+    }
+    var sync = document.getElementById("rSync");
+    if (sync) { sync.textContent = "الصوت محتاج نت أول مرة (القصة بتيجي لوحدها، مش التطبيق كله). بعد التحميل بيشتغل أوفلاين."; }
+    toast("مش قادر أنزّل الصوت — اتأكد من النت ودوس «حاول تاني»");
+  }
+
   function decorate() {
     var ab = document.getElementById("rAudio");
     var st = window.R && R.story;

@@ -42,7 +42,8 @@
       'body:has(#s-read.hk-paged.on) #s-read.hk-paged{padding-bottom:0!important}',
       '#s-read.hk-paged #hktfBar{flex:0 0 auto;margin:0 12px}',
       /* شريط الفصول لازم يفضل ظاهر: التنقل بين الصفحات جوه الفصل بس، والقصة ممكن يكون فيها 3 فصول */
-      '#s-read.hk-paged .chapnav{display:flex!important;flex:0 0 auto}',
+      /* «الفصل اللي بعده» القديم اتشال من القارئ المقفول: زرار «التالي» بقى بيعمل شغله */
+      '#s-read.hk-paged .chapnav{display:none!important}',
       '#s-read.hk-paged .controls{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}',
       '#s-read.hk-paged .controls .ctl{flex-wrap:nowrap;flex:0 0 auto}',
       '#s-read.hk-paged .controls button{flex:0 0 auto;white-space:nowrap}',
@@ -119,8 +120,8 @@
                   '<button id="hkNext" class="nx" type="button">' + T('التالي ›', 'Next ›') + '</button>';
     var text = el('rText');
     scr.insertBefore(d, text ? text.nextSibling : null);
-    el('hkPrev').onclick = function () { go(P.cur - 1); };
-    el('hkNext').onclick = function () { go(P.cur + 1); };
+    el('hkPrev').onclick = function () { prev(); };
+    el('hkNext').onclick = function () { next(); };
 
     /* سوايب أفقي على منطقة النص */
     var sx = 0, sy = 0, moved = false;
@@ -143,6 +144,51 @@
     }
   }
 
+  /* آخر صفحة في الفصل؟ */
+  function lastPage() { return P.cur >= (P.pages.length || 1) - 1; }
+  function lastChapter() {
+    try { return !window.R || !R.story || !R.story.chapters || R.ch >= R.story.chapters.length - 1; }
+    catch (e) { return true; }
+  }
+  function lessonHere() {
+    try { return (typeof lessonOf === 'function' && R.story) ? lessonOf(R.story.id) : null; }
+    catch (e) { return null; }
+  }
+  /* نص زرار «التالي» بيقول هو هيعمل إيه بالظبط — مفيش زرار بيسكت */
+  function nextLabel() {
+    if (!lastPage()) { return T('التالي ›', 'Next ›'); }
+    if (!lastChapter()) { return T('الفصل اللي بعده ›', 'Next chapter ›'); }
+    return lessonHere() ? T('اختبار الكلمات ›', 'Word test ›') : T('خلّص القصة ›', 'Finish ›');
+  }
+  function prevLabel() {
+    return (P.cur === 0 && !firstChapter()) ? T('‹ الفصل اللي فات', '‹ Back a chapter') : T('‹ السابق', '‹ Back');
+  }
+  function firstChapter() {
+    try { return !window.R || !R.story || !R.ch || R.ch <= 0; }
+    catch (e) { return true; }
+  }
+  /* «التالي»: صفحة جوه الفصل، وفي آخر صفحة بينقل للفصل اللي بعده أو يفتح اختبار الكلمات.
+     قبل كده كان بيبقى disabled في آخر صفحة والمستخدم يقف مكانه. */
+  function next() {
+    if (!lastPage()) { go(P.cur + 1); return; }
+    if (typeof nextChapter === 'function') { try { nextChapter(); return; } catch (e) {} }
+    if (lastChapter()) { try { go('s-path'); return; } catch (e) {} }
+  }
+  /* «السابق»: صفحة، وفي أول صفحة بيرجع للفصل اللي فات */
+  function prev() {
+    if (P.cur > 0) { go(P.cur - 1); return; }
+    if (firstChapter()) { return; }
+    try { R.ch--; R.pgLast = 1; renderChapter(); } catch (e) {}
+  }
+  /* آخر صفحة في آخر فصل = القصة خلصت: بنفتح خطوة «اختبار الكلمات» في المسار على طول
+     (قبل كده كانت بتتقفل لحد ما المستخدم يدوس «الفصل اللي بعده» بنفسه) */
+  function markStoryDone() {
+    try {
+      if (!lastPage() || !lastChapter()) { return; }
+      if (typeof hkStepMark === 'function' && R.story) { hkStepMark(R.story.id, 2); }
+    } catch (e) {}
+  }
+
   function go(i) {
     if (i < 0 || i >= P.pages.length || i === P.cur) { return; }
     stopSpeak();
@@ -161,8 +207,11 @@
     var cnt = el('hkPageCnt');
     if (cnt) { cnt.textContent = (P.cur + 1) + ' / ' + n; }
     var pv = el('hkPrev'), nx = el('hkNext');
-    if (pv) { pv.disabled = P.cur === 0; }
-    if (nx) { nx.disabled = P.cur >= n - 1; }
+    /* ممنوع أي زرار تنقّل يبقى مقفول من غير سبب ظاهر: التالي دايمًا شغال،
+       والسابق بيختفي بس في أول صفحة من أول فصل (مفيش حاجة وراه). */
+    if (pv) { pv.disabled = false; pv.textContent = prevLabel(); pv.style.visibility = (P.cur === 0 && firstChapter()) ? 'hidden' : ''; }
+    if (nx) { nx.disabled = false; nx.textContent = nextLabel(); }
+    markStoryDone();
 
     /* مؤشر جنب عنوان الفصل */
     /* مؤشر الصفحات في شريط التنقّل بس (#hkPageCnt). كان فيه بادج تاني جنب عنوان الفصل

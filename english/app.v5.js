@@ -464,8 +464,10 @@ function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return
 function toastMsg(msg){
   var d=document.getElementById("hkToast");
   if(!d){d=document.createElement("div");d.id="hkToast";document.body.appendChild(d);}
+  /* الرسالة لازم تبان فوق أي حاجة (كانت z-index 420 فبتختفي تحت شاشات وأشرطة) */
+  d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:96px;max-width:86vw;padding:11px 16px;border-radius:14px;background:#223C45;color:#EAF2F5;font:700 14px/1.5 Cairo,system-ui,sans-serif;text-align:center;z-index:2147483000;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none";
   d.textContent=msg;d.className="on";
-  clearTimeout(d._t);d._t=setTimeout(function(){d.className="";},1600);
+  clearTimeout(d._t);d._t=setTimeout(function(){d.className="";},2200);
 }
 /* تبديل اللغة: فقاعة الثعلب وخطوات المسار ترجع تترسم بالنص الصح */
 (function(){
@@ -585,7 +587,12 @@ function pathTapStep(i,sid){
   if(sid){ for(var q=0;q<L.length;q++){ if(L[q].id===sid){ st=L[q]; break; } } }
   if(!st) st=L[0];
   var done=(typeof hkStepOf==='function')?hkStepOf(st.id):(S.read[st.id]?4:0);
-  if(i>done){ toastMsg("خلّص الخطوة اللي قبلها الأول"); return; }
+  if(i>done){
+    /* كل خطوة مقفولة بتقول اللي بيفتحها بالاسم — ممنوع ضغطة تسكت */
+    var need=["ابدأ بالكلمات الأول — دوس على العقدة الأولى","خلّص القصة الأول — كمّل القراءة لآخر فصل","خلّص تمارين الكلمات الأول — التمارين هي اللي بتفتح الفهم"][Math.max(0,Math.min(2,i-1))];
+    toastMsg(need);
+    return;
+  }
   if(i===2 && typeof startWordTest==='function'){ LES.story=st; if(startWordTest()) return; }
   if(i===3 && typeof startQuiz==='function'){
     LES.story=st; LES.carry=LES.carry||[];
