@@ -445,6 +445,9 @@
     chooseList(it, body, "");
   }
 
+  function normSeq(x) {
+    return String(x || "").replace(/[\u00A0\u2007\u202F]/g, " ").replace(/\s+/g, " ").trim();
+  }
   function missingText(n, isWords) {
     if (n === 1) { return isWords ? "لسه فاضل كلمة" : "لسه فاضل حرف"; }
     if (n === 2) { return isWords ? "لسه فاضل كلمتين" : "لسه فاضل حرفين"; }
@@ -605,14 +608,21 @@
   function renderOrder(it, body) {
     body.appendChild(header(it.promptAr || "رتّب الحروف عشان تكوّن الكلمة"));
     if (it.ar) body.appendChild(el("div", "hintLine", "المعنى: " + it.ar));
-    var target = String(it.answer || it.tifinagh || "");
-    var letters = (it.letters && it.letters.length) ? it.letters.slice() : target.split("");
-    var slots = el("div", "seq" + (target.indexOf(" ") >= 0 ? " words" : "")), bank = el("div", "bank"), picked = [];
+    var target = normSeq(it.answer || it.tifinagh || "");
+    var isWords = target.indexOf(" ") >= 0;
+    /* قطع من غير شرائح فاضية: المسافة كانت بتتحول شريحة فاضية، ولما الشريحتين
+       يتلزقوا من غير مسافة المقارنة بترجع غلط على إجابة صح. */
+    var letters = isWords ? target.split(" ") : (function () {
+      var raw = (it.letters && it.letters.length) ? it.letters.filter(function (x) { return String(x).trim() !== ""; }) : null;
+      return (raw && raw.length === target.length) ? raw : target.split("");
+    })();
+    var slots = el("div", "seq" + (isWords ? " words" : "")), bank = el("div", "bank"), picked = [];
     function repaint() {
       slots.innerHTML = "";
       for (var i = 0; i < letters.length; i++) {
         (function (i) {
           var s = el("div", "slot" + (picked[i] ? " filled" : ""));
+          s.setAttribute("dir", "ltr"); s.style.unicodeBidi = "isolate";
           s.textContent = picked[i] ? picked[i].ch : "";
           if (picked[i]) s.onclick = function () { if (Q.answered) return; picked.splice(i, 1); repaint(); };
           slots.appendChild(s);
@@ -629,6 +639,7 @@
     }
     shuffle(letters).forEach(function (t, idx) {
       var b = el("button", "tile", t);
+      b.setAttribute("dir", "ltr"); b.style.unicodeBidi = "isolate";
       b.dataset.i = idx;
       b.onclick = function () {
         if (Q.answered) return;
@@ -642,7 +653,8 @@
     body.appendChild(bank);
     Q.check = function () {
       if (picked.length < letters.length) { return; }
-      judge(it, picked.map(function (p) { return p.ch; }).join("") === target, target);
+      var made = picked.map(function (p) { return p.ch; }).join(isWords ? " " : "");
+      judge(it, normSeq(made) === target, target);
     };
     repaint();
   }
