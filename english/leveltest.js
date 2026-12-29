@@ -503,7 +503,7 @@ function resetTestProgress(){
 /* ---------- ستايل (ثيم غامق، مفيش أسطح بيضاء) ---------- */
 var CSS = [
 "#hklRoot{--bg:#131F24;--bg2:#1B2A31;--card:#1B2A31;--card2:#22323A;--line:#37464F;--ink:#F1F7FB;--mut:#9BB0BA;--org:#58CC02;--orgink:#0B1A10;--ok:#6FDB8B;--bad:#FF8A8A;--gold:#FFC800;",
-"position:fixed;inset:0;z-index:99990;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Cairo,'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.6;font-size:16px;}",
+"position:fixed;inset:0;z-index:100002;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Cairo,'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.6;font-size:16px;}",
 "#hklRoot *{box-sizing:border-box;}",
 "#hklRoot .hkl-wrap{max-width:560px;margin:0 auto;padding:0 16px 40px;}",
 "#hklRoot .hkl-top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;}",
@@ -647,8 +647,31 @@ function ensureRoot(){
   return root;
 }
 
+/* الأونبوردينج طبقة position:fixed بكامل الشاشة وpointer-events:auto فوق التطبيق كله،
+   فلما الاختبار يتفتح من جواه كان بيظهر تحته والمستخدم مش شايف حاجة.
+   بنخفي الأونبوردينج مدة الاختبار ونرجّعه زي ما كان لو المستخدم قفل من غير ما يكمّل. */
+var _onbSaved = null;
+function onbHide(){
+  var o = document.getElementById('hkOnb') || document.getElementById('obwrap');
+  if (!o || _onbSaved) { return; }
+  _onbSaved = { el: o, display: o.style.display, pe: o.style.pointerEvents, vis: o.style.visibility, aria: o.getAttribute('aria-hidden') };
+  o.style.display = 'none';
+  o.style.pointerEvents = 'none';
+  o.setAttribute('aria-hidden', 'true');
+}
+function onbShow(){
+  if (!_onbSaved) { return; }
+  var o = _onbSaved.el;
+  o.style.display = _onbSaved.display || '';
+  o.style.pointerEvents = _onbSaved.pe || '';
+  o.style.visibility = _onbSaved.vis || '';
+  if (_onbSaved.aria === null) { o.removeAttribute('aria-hidden'); } else { o.setAttribute('aria-hidden', _onbSaved.aria); }
+  _onbSaved = null;
+}
+
 function open(view){
   ensureRoot();
+  onbHide();
   UI.prevOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
   UI.root.style.display = "block";
@@ -662,6 +685,7 @@ function close(){
   if (UI.root) UI.root.style.display = "none";
   document.body.style.overflow = UI.prevOverflow || "";
   UI.answered = false;
+  onbShow();
 }
 function render(){
   if (!UI.root) return;

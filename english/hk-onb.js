@@ -59,7 +59,7 @@
     var s = document.createElement('style');
     s.id = 'hkOnbCSS';
     s.textContent = [
-      '#hkOnb{position:fixed;inset:0;z-index:1200;background:var(--ds-bg,#0B161A);color:var(--ds-ink,#EAF2F5);display:flex;flex-direction:column;padding:20px 18px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}',
+      '#hkOnb{position:fixed;inset:0;z-index:55;background:var(--ds-bg,#0B161A);color:var(--ds-ink,#EAF2F5);display:flex;flex-direction:column;padding:20px 18px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}',
       '#hkOnb.hide{display:none}',
       'body.hkonb-on #onb{display:none!important}',
       '#hkOnb .obwrap{max-width:520px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column}',
@@ -147,13 +147,13 @@
             var c2 = getComputedStyle(lg);
             if (c2.display === 'none' || c2.opacity === '0' || tries > 60) {
               clearInterval(wait);
-              if (!CLOSED && !done() && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; }
+              if (!CLOSED && !done() && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '55'; }
             }
           }, 200);
         }
       }
     } catch (e) {}
-    try { if (!CLOSED && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '99999'; } } catch (e) {}
+    try { if (!CLOSED && ST.root) { ST.root.style.display = 'flex'; ST.root.style.zIndex = '55'; } } catch (e) {}
   }
 
   /* اتقفل خلاص: ممنوع أي حاجة ترجّعه تاني (كان فيه interval بيرجّع display:flex
