@@ -62,4 +62,21 @@ s=s.replace("        release {\n            minifyEnabled false", "        relea
 io.open(p,'w').write(s)
 PY
 cd android && ./gradlew --no-daemon -q assembleRelease
+
+# صفحة التحميل لازم تشاور على نفس البيلد ده (كانت بتشاور على 1.0.2 من 5 إصدارات)
+VER=$(grep -o 'versionName "[^"]*"' android/app/build.gradle | head -1 | sed 's/versionName "//;s/"//')
+CODE=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | head -1 | awk '{print $2}')
+SIZE=$(stat -c%s android/app/build/outputs/apk/release/app-release.apk)
+python3 - "$SRC/get/index.html" "$VER" "$CODE" "$SIZE" <<'PYPAGE'
+import io,sys,re
+p,ver,code,size=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
+s=io.open(p,encoding='utf-8').read()
+url="https://github.com/ilm-bebasata/ilm-bebasata.github.io/releases/download/app-hakayat-v%s/hakayat-%s.apk" % (ver,ver)
+s=re.sub(r'href="https://github.com/ilm-bebasata/ilm-bebasata.github.io/releases/[^"]*\.apk"', 'href="%s"' % url, s)
+mb="%.1f" % (size/1048576.0)
+s=re.sub(r'(<span[^>]*id="apkVer"[^>]*>)[^<]*(</span>)', r'\g<1>%s · build %s · %s MB\g<2>' % (ver,code,mb), s)
+io.open(p,'w',encoding='utf-8').write(s)
+print("get page ->", url, mb, "MB")
+PYPAGE
+
 echo "APK: $WORK/android/app/build/outputs/apk/release/app-release.apk"
