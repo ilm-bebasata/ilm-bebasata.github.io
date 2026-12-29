@@ -21,7 +21,7 @@
     ["streakfreeze.js", 3],
     ["dashboard.js", 9],
     ["talker.js", 5],
-    ["azkar.js", 1],
+    ["azkar.js", 2],
     ["listenbook.js", 4],
     ["srs.js", 1],
     ["hk-level-exam.js", 9],

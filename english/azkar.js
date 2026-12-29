@@ -567,7 +567,7 @@
     root.setAttribute("dir", L === "en" ? "ltr" : "rtl");
     var sal = salawat();
     salNum.textContent = num(sal);
-    root.querySelector("[data-saltxt]").textContent = "\u0635\u0644\u0651 \u0639\u0644\u0649 \u0627\u0644\u0646\u0628\u064a \u2670";
+    root.querySelector("[data-saltxt]").textContent = "\u0635\u0644\u0651 \u0639\u0644\u0649 \u0627\u0644\u0646\u0628\u064a";
     var ssrc = root.querySelector("[data-salsrc]");
     if (ssrc) ssrc.textContent = L === "en" ? "Quran 33:56 · Muslim 408" : "قرآن ٣٣:٥٦ · مسلم ٤٠٨";
     titleEl.textContent = L === "en" ? "Azkar" : "أذكار";
