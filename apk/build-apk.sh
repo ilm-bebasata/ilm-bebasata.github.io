@@ -13,9 +13,15 @@ APPID="com.basata.hakayat2"
 mkdir -p "$WORK/www"
 rm -rf "$WORK/www"; mkdir -p "$WORK/www"
 # نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
-EXCLUDES=(--exclude "audio/" --exclude "app (2).*" --exclude "app (3).*" --exclude "app.v[0-9]*.*" \
+# ملاحظة: ممنوع تستثني بنمط عام زي app.v[0-9]*.* — ده شال app.v5.js وapp.v7.css
+# اللي التطبيق بيعتمد عليهم فعلاً وكسر 1.0.8. الاستثناءات هنا بأسماء صريحة بس.
+EXCLUDES=(--exclude "audio/" --exclude "app (2).*" --exclude "app (3).*" \
+  --exclude "app.v3.*" --exclude "app.v4.*" --exclude "app.v6.*" --exclude "app.v7.js" \
+  --exclude "app.v8.*" --exclude "app.v9.*" --exclude "app.v10*" --exclude "app.v11.*" \
+  --exclude "app.css" --exclude "app.js" --exclude "app.v5.css" \
   --exclude "index (*.html" --exclude "index-*.html" --exclude "index.v*.html" \
   --exclude "sw54.js" --exclude "sw-upload*.js" --exclude "sw (*).js" \
+  --exclude "stories (4).js" --exclude "shots/*(3).png" --exclude "shots/*(2).png" \
   --exclude "model*.html" --exclude "perf-test.html" --exclude "script-cat.html" --exclude "*.patch")
 if command -v rsync >/dev/null 2>&1; then rsync -a "${EXCLUDES[@]}" "$SRC/english/" "$WORK/www/"; else cp -r "$SRC/english/." "$WORK/www/"; rm -rf "$WORK/www/audio"; fi
 cd "$WORK"
@@ -23,6 +29,7 @@ cd "$WORK"
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
+python3 "$SRC/apk/verify-package.py" "$SRC/english/index.html" "$WORK/android/app/src/main/assets/public" || { echo "BUILD REFUSED: ملفات ناقصة في الحزمة"; exit 3; }
 
 # صوت: WebView الأندرويد بيمنع التشغيل التلقائي افتراضيًا وبيطلع «الصوت مش مدعوم».
 # بنسمح بالتشغيل بعد أول لمسة من المستخدم.
@@ -64,9 +71,9 @@ PY
 cd android && ./gradlew --no-daemon -q assembleRelease
 
 # صفحة التحميل لازم تشاور على نفس البيلد ده (كانت بتشاور على 1.0.2 من 5 إصدارات)
-VER=$(grep -o 'versionName "[^"]*"' android/app/build.gradle | head -1 | sed 's/versionName "//;s/"//')
-CODE=$(grep -o 'versionCode [0-9]*' android/app/build.gradle | head -1 | awk '{print $2}')
-SIZE=$(stat -c%s android/app/build/outputs/apk/release/app-release.apk)
+VER=$(grep -o 'versionName "[^"]*"' "$WORK/android/app/build.gradle" | head -1 | sed 's/versionName "//;s/"//')
+CODE=$(grep -o 'versionCode [0-9]*' "$WORK/android/app/build.gradle" | head -1 | awk '{print $2}')
+SIZE=$(stat -c%s "$WORK/android/app/build/outputs/apk/release/app-release.apk")
 python3 - "$SRC/get/index.html" "$VER" "$CODE" "$SIZE" <<'PYPAGE'
 import io,sys,re
 p,ver,code,size=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
