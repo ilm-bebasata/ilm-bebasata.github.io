@@ -156,7 +156,10 @@ body{
 .fb.bad{color:var(--danger)}
 .btn{width:100%;border:0;border-radius:var(--r16);padding:16px;font:900 17px/1 inherit;cursor:pointer}
 .btn.primary{background:var(--accent);color:var(--onAccent);box-shadow:0 4px 0 #2aa896}
-.btn.primary:disabled{opacity:.4;box-shadow:none}
+.btn.primary:disabled{opacity:1;background:var(--raised);color:var(--ink2);border:1px solid var(--border);box-shadow:none}
+button:disabled,.btn:disabled{cursor:not-allowed}
+.btn:disabled{filter:saturate(.35)}
+button:disabled:not(.btn){opacity:.5}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--ink2);margin-top:10px}
 
 /* النهاية */
