@@ -421,7 +421,14 @@
     /* سطر «راجع مستوى أقدم» */
     var link = document.getElementById(ID_LINK);
     if (!lows.length) {
-      if (link && link.parentNode) { link.parentNode.removeChild(link); }
+      /* بدل ما الزرار يختفي أو يبقى ميت: يفضل مكانه، معطّل، ومكتوب عليه السبب */
+      if (link) {
+        link.disabled = true;
+        link.setAttribute('aria-disabled', 'true');
+        link.style.opacity = '.55';
+        link.style.cursor = 'default';
+        link.textContent = 'مفيش مستوى أقدم متاح';
+      }
     } else if (!link) {
       link = mk('button', null, ID_LINK);
       link.type = 'button';
@@ -429,8 +436,14 @@
       link.setAttribute('aria-haspopup', 'dialog');
       link.onclick = openOldSheet;
       if (wrap.firstChild) { wrap.insertBefore(link, wrap.firstChild); } else { wrap.appendChild(link); }
-    } else if (link.parentNode !== wrap) {
-      wrap.insertBefore(link, wrap.firstChild);
+    } else {
+      /* الهاندلر بيتفقد لو حد أعاد بناء العنصر أو استنسخه — نربطه تاني كل رسمة */
+      link.disabled = false;
+      link.removeAttribute('aria-disabled');
+      link.style.opacity = '';
+      link.style.cursor = '';
+      if (link.onclick !== openOldSheet) { link.onclick = openOldSheet; }
+      if (link.parentNode !== wrap) { wrap.insertBefore(link, wrap.firstChild); }
     }
 
     var card = document.getElementById(ID_NEXT);
@@ -638,12 +651,24 @@
     }
   }
   function openOldSheet() {
-    buildSheet();
-    renderSheet();
-    var bg = document.getElementById(ID_BG), sh = document.getElementById(ID_SHEET);
+    /* أي خطأ هنا كان بيبلع الضغطة في سكوت: الزرار موجود وعليه onclick
+       والشاشة ما بتتغيرش. دلوقتي بنفتح الشيت بأي حال، ولو فشل بنقول السبب. */
+    var bg, sh;
+    try { buildSheet(); } catch (e) { try { console.warn('[hkl] buildSheet', e); } catch (e2) {} }
+    try { renderSheet(); } catch (e) {
+      try { console.warn('[hkl] renderSheet', e); } catch (e2) {}
+      sh = document.getElementById(ID_SHEET);
+      if (sh) { sh.innerHTML = '<button class="hkl-sh-x" type="button" aria-label="إغلاق">✕</button>' +
+        '<div class="hkl-sh-t">مستويات أقدم</div>' +
+        '<div class="hkl-sh-s">مفيش مستوى أقدم متاح دلوقتي.</div>'; 
+        var x0 = sh.querySelector('.hkl-sh-x'); if (x0) { x0.onclick = closeOldSheet; } }
+    }
+    bg = document.getElementById(ID_BG);
+    sh = document.getElementById(ID_SHEET);
     if (bg) { bg.classList.add('on'); }
     if (sh) { sh.classList.add('on'); }
     document.documentElement.classList.add('hklk-lock');
+    try { if (typeof window.hkTrack === 'function') { window.hkTrack('old_levels_open', {}); } } catch (e) {}
   }
   function closeOldSheet() {
     var bg = document.getElementById(ID_BG), sh = document.getElementById(ID_SHEET);
@@ -651,6 +676,18 @@
     if (sh) { sh.classList.remove('on'); }
     document.documentElement.classList.remove('hklk-lock');
   }
+
+  /* شبكة أمان: أي ضغطة جوه #hklOldLink توصل للشيت حتى لو الهاندلر المباشر ضاع */
+  try {
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('#hklOldLink') : null;
+      if (!el) { return; }
+      if (el.disabled || el.getAttribute('aria-disabled') === 'true') { return; }
+      var sh = document.getElementById(ID_SHEET);
+      if (sh && sh.classList.contains('on')) { return; }   /* الشيت مفتوح خلاص */
+      openOldSheet();
+    }, true);
+  } catch (e) {}
 
   /* ---------------- المكتبة ---------------- */
   function idOfStoryCard(card) {

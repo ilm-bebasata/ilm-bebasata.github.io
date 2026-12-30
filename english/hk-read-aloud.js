@@ -226,6 +226,34 @@
   } catch (e) {}
   setInterval(addIntroButton, 1200);
 
+  /* مدخل تاني: المقدمة بتتخطى لما القصة تفتح من المكتبة أو من المسار،
+     فالتمرين كان موجود ومفيش طريق ليه. زرار 🗣 في شريط القارئ جنب «▶ اتكلم». */
+  function addReaderButton() {
+    var play = document.getElementById("rPlay");
+    if (!play || !play.parentNode) { return; }
+    var b = document.getElementById("rReadAloud");
+    if (!b) {
+      b = document.createElement("button");
+      b.type = "button";
+      b.id = "rReadAloud";
+      b.className = "play";
+      b.textContent = "🗣 اقرا بصوت عالي";
+      b.style.cssText = "margin-top:8px";
+      play.parentNode.insertBefore(b, play.nextSibling);
+    }
+    var cur = (window.R && R.story && R.story.id) || "";
+    if (cur && b.getAttribute("data-sid") !== cur) {
+      b.setAttribute("data-sid", cur);
+      b.onclick = function () { open(cur); };
+    }
+    b.style.display = cur ? "" : "none";
+  }
+  setInterval(addReaderButton, 900);
+  try {
+    var mo2 = new MutationObserver(function () { addReaderButton(); });
+    mo2.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+
   /* supported() بترجع false دايماً: مفيش تعرّف على الكلام في التطبيق خلاص */
   window.HKRead = { v: 3, open: open, close: close, supported: function () { return false; } };
 })();
