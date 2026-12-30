@@ -485,7 +485,12 @@
     { lv: "B1", q: "He said he ___ finish the report by Friday.", o: ["will", "would", "would have"], a: 1, why: "كلام غير مباشر: will بتتحول would." },
     { lv: "B1", q: "“Reliable” is closest in meaning to:", o: ["dependable", "expensive", "talkative"], a: 0, why: "reliable = dependable = تعتمد عليه." },
     { lv: "B1", q: "The meeting was put ___ until Monday.", o: ["off", "out", "up"], a: 0, why: "put off = يأجّل." },
-    { lv: "B1", q: "Despite ___ hard, he didn't pass.", o: ["study", "studying", "studied"], a: 1, why: "بعد despite بنستخدم اسم/فعل + ing." }
+    { lv: "B1", q: "Despite ___ hard, he didn't pass.", o: ["study", "studying", "studied"], a: 1, why: "بعد despite بنستخدم اسم/فعل + ing." },
+    { lv: "B2", q: "The proposal was turned ___ because of the budget.", o: ["down", "off", "up"], a: 0, why: "turn down = يرفض." },
+    { lv: "B2", q: "Hardly ___ the room when the phone rang.", o: ["he had entered", "had he entered", "he entered"], a: 1, why: "بعد Hardly في أول الجملة بنقلب الترتيب: had he entered." },
+    { lv: "C1", q: "“Ambiguous” most nearly means:", o: ["open to more than one meaning", "extremely clear", "carefully planned"], a: 0, why: "ambiguous = له أكتر من معنى / غامض." },
+    { lv: "C1", q: "Had I known, I ___ differently.", o: ["would act", "would have acted", "acted"], a: 1, why: "الشرط الثالث: had + التالت، والنتيجة would have + التالت." },
+    { lv: "C2", q: "The committee's decision was tantamount ___ a rejection.", o: ["to", "for", "of"], a: 0, why: "tantamount to = بيعادل / زي." }
   ];
   var PL = null;
 
@@ -495,7 +500,7 @@
   }
 
   function renderPlQ() {
-    head("اختبار تحديد المستوى", "20 سؤال من A1 لـ C2 — مش محتاج تجيب كل حاجة صح");
+    head("اختبار تحديد المستوى", PLQ.length + " سؤال من A1 لـ C2 — مش محتاج تجيب كل حاجة صح");
     var it = PLQ[PL.i];
     var pct = Math.round((PL.i / PLQ.length) * 100);
     var h = '<div class="hkp-bar"><i style="width:' + pct + '%"></i></div>';
