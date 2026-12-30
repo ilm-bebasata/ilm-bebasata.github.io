@@ -108,9 +108,10 @@
         else if (_sel) { _given = (_sel.textContent || '').trim(); }
         if (_inp && _inp.value) { _given = String(_inp.value); }
       } catch (e2) {}
+      var _bw = String(it.w == null ? '' : it.w).replace(/[\s?!.\u061F\u060C]+$/g, '');
       var _q = it.type === 'spell' ? 'اسمع الكلمة واكتبها صح'
              : (it.type === 'listen' ? 'اسمع الكلمة واختارها'
-             : (it.type === 'meaning' ? ('إيه معنى ' + it.w + '؟') : ''));
+             : (it.type === 'meaning' ? ('إيه معنى ' + _bw + '؟') : ''));
       var _cor = (it.options && it.options[it.answer] != null) ? String(it.options[it.answer]) : String(it.w || '');
       LES.wrong.push({ word: it.w, why: it.why || '', ex: it, q: _q, given: _given, correct: _cor });
     } catch (e) {} }

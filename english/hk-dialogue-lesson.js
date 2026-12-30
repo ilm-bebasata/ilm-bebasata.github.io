@@ -17,6 +17,8 @@
   window.__hkdl = 1;
 
   function sh(a) { var i, j, t; for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* الكلمة ممكن تكون جملة سؤال — لو دخلت زي ما هي يبقى عندنا «؟؟» في آخر السؤال */
+  function bare(w) { return String(w == null ? "" : w).replace(/[\s?!.\u061F\u060C]+$/g, ""); }
   function isDlg(st) { return !!st && (st.kind === "dialogue" || /^street-/.test(String(st.id || ""))); }
   function sents(st) {
     var out = [];
@@ -40,7 +42,7 @@
       }
       if (opts.length < 2) { return; }
       sh(opts);
-      ex.push({ type: "mcq", q: "إيه معنى " + k.w + "؟", options: opts, answer: k.ar, word: k.w, why: k.w + " = " + k.ar });
+      ex.push({ type: "mcq", q: "إيه معنى " + bare(k.w) + "؟", options: opts, answer: k.ar, word: k.w, why: k.w + " = " + k.ar });
     });
 
     /* 2) إملاء — كلمة واحدة مفردة */
