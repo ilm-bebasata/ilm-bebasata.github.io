@@ -92,8 +92,29 @@
     });
   }
 
+  /* تطبيع العربي: «حيطة» و«الحائط» نفس المعنى — من غير ده السطر بيطلع زيادة */
+  function arNorm(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u064B-\u0652\u0640]/g, "")
+      .replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627")
+      .replace(/\u0649/g, "\u064A")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/^\u0627\u0644/, "")
+      .replace(/(\u064A\u0646|\u0648\u0646|\u0627\u062A|\u0647\u0627|\u0647\u0645|\u0646\u0627)$/, "")
+      .replace(/[^\u0621-\u064A]/g, "")
+      .trim();
+  }
+  function sameAr(a, b) {
+    a = arNorm(a); b = arNorm(b);
+    if (!a || !b) { return false; }
+    if (a === b) { return true; }
+    if (a.length >= 3 && b.indexOf(a) >= 0) { return true; }
+    if (b.length >= 3 && a.indexOf(b) >= 0) { return true; }
+    return false;
+  }
   function show(el, tr, ar) {
-    var has = String(tr).indexOf(String(ar).split(/[،,/]/)[0].trim()) >= 0;
+    var alts = String(ar).split(/[\u060C,\/]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    var has = alts.some(function (x) { return sameAr(tr, x); });
     if (has) { el.style.display = "none"; return; }             /* المعنى القاموسي مطابق للسياق */
     el.innerHTML = '<b style="opacity:.85">في الجملة دي:</b> ' + esc(tr);
     el.style.display = "block";

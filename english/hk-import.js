@@ -114,7 +114,8 @@
       "#hkimp .bar{height:8px;background:#16222f;border-radius:99px;overflow:hidden}",
       "#hkimp .bar i{display:block;height:100%;width:0;background:#22d3b8;transition:width .25s}",
       "#hkimp .warn{background:#3a2410;border-color:#7a4a12;color:#ffd7a1}",
-      "#hkimp .stat{font-size:13px;color:#8fa3b8}",
+      "#hkimp .stat{font-size:13px;color:#8fa3b8;display:block;line-height:1.7}",
+      "#hkimp .stat bdi,#hkimp .stat span{display:inline!important;unicode-bidi:isolate}",
       "#hkimp .lvl{display:flex;gap:6px;flex-wrap:wrap}",
       "#hkimp .lvl button{padding:9px 13px;border-radius:10px;border:1px solid #24344a;background:#152130;color:#e8eef5;font-size:14px}",
       "#hkimp .lvl button.on{background:#22d3b8;color:#04211d;border-color:#22d3b8;font-weight:700}"
