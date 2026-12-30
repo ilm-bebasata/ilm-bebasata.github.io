@@ -74,12 +74,27 @@
     return el;
   }
 
+  /* السطر يظهر للكلمات اللي ليها أكتر من نوع واحد بس، ولما النوع في الجملة
+     يختلف عن أول نوع في القاموس (rose = وردة/ارتفع). غير كده مفيش لبس، ومفيش سطر.
+     القياس (٣٠ ديسمبر): ٨ من ١٠ كلمات عادية كانت بتطلع السطر — ده كان واسع أوي. */
+  function ambiguous(word, ctx) {
+    var P = window.HK_POS && window.HK_POS[String(word || "").toLowerCase()];
+    if (!P) { return false; }
+    var tags = String(P).replace(/[^a-z]/g, "");
+    if (tags.length < 2) { return false; }
+    var c = "";
+    try { c = window.posByContext ? String(window.posByContext(P, word, ctx) || "") : ""; } catch (e) { c = ""; }
+    if (!c) { return false; }
+    return c.charAt(0) !== tags.charAt(0);
+  }
+
   function run() {
     var SH = window.SH || {};
     var word = SH.word, ar = SH.ar, ctx = SH.ctx;
     var el = line();
     if (el) { el.style.display = "none"; el.textContent = ""; }
     if (!word || !ar || !ctx || !el) { return; }
+    if (!ambiguous(word, ctx)) { return; }
     var sent = sentenceWith(ctx, word);
     if (!sent || sent.split(/\s+/).length > 28) { return; }     /* جملة واحدة قصيرة بس */
     var key = sent.toLowerCase();
