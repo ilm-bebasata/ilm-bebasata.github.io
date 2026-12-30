@@ -222,7 +222,15 @@
     if (S.busy) return;
     S.busy = true;
     S.file = file;
-    S.title = (file.name || "قصة").replace(/\.pdf$/i, "");
+    /* اسم الملف مش عنوان: نشيل الامتداد والشرطات والأرقام الزايدة.
+       لو مفيش حاجة صالحة، نسيب الخانة فاضية بدل "test-story". */
+    S.title = (function (nm) {
+      var t = String(nm || "").replace(/\.[A-Za-z0-9]{1,5}$/, "");
+      t = t.replace(/[_\-]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!/[A-Za-z\u0600-\u06FF]/.test(t)) { return ""; }
+      if (/^(test|untitled|document|scan|img|image|file)\b/i.test(t)) { return ""; }
+      return t.slice(0, 60);
+    })(file.name);
     title("بنقرا الملف…");
     prog(4, "بنفتح الملف…");
     var fr = new FileReader();
@@ -677,8 +685,8 @@
         try {
           var st = vocabStats(S.text);
           if (!st.total) return '';
-          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.local + '</b> كلمة من مكتبتنا · <b>' + st.net +
-            '</b> كلمة ترجمة جديدة</p>';
+          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.total + '</b> كلمة مختلفة في الملف · <b>' +
+            st.known + '</b> معروفة عندنا · <b>' + st.need + '</b> محتاجة ترجمة</p>';
         } catch (e) { return ''; }
       })() +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
@@ -1172,7 +1180,12 @@
     var want = picked.length;
     var local = 0;
     picked.forEach(function (k) { if (gloss[k]) local++; });
-    return { local: local, net: picked.length - local, picked: picked.length, total: uniqN };
+    /* أرقام حقيقية عن الملف الحالي (مش عدد الكلمات المختارة اللي محدود بـ20،
+       وده اللي كان بيخلي ملفين مختلفين يطلعوا نفس الرقم) */
+    var glossAll = 0;
+    Object.keys(freq).forEach(function (k) { if (gloss[k]) glossAll++; });
+    return { local: local, net: picked.length - local, picked: picked.length,
+             total: uniqN, known: glossAll, need: uniqN - glossAll };
   }
 
   var LV_IDX = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
