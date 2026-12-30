@@ -25,7 +25,7 @@ function posByContext(codes,word,ctx){
   try{
     if(prev&&has("n")&&window.HK_POS){
       var pc=window.HK_POS[prev]||"";
-      if(pc.indexOf("a")>=0 && pc.indexOf("n")<0) return "noun";
+      if(pc.indexOf("a")>=0) return "noun";
     }
   }catch(e){}
   if(prev==="to"&&has("v")) return "verb";
