@@ -77,8 +77,11 @@
   /* السطر يظهر للكلمات اللي ليها أكتر من نوع واحد بس، ولما النوع في الجملة
      يختلف عن أول نوع في القاموس (rose = وردة/ارتفع). غير كده مفيش لبس، ومفيش سطر.
      القياس (٣٠ ديسمبر): ٨ من ١٠ كلمات عادية كانت بتطلع السطر — ده كان واسع أوي. */
+  var STOP = " am is are was were be been being do does did have has had will would can could may might must shall should not no".split(" ");
   function ambiguous(word, ctx) {
-    var P = window.HK_POS && window.HK_POS[String(word || "").toLowerCase()];
+    var w = String(word || "").toLowerCase();
+    if (STOP.indexOf(w) >= 0) { return false; }      /* أفعال مساعدة: اللبس نحوي مش معنوي */
+    var P = window.HK_POS && window.HK_POS[w];
     if (!P) { return false; }
     var tags = String(P).replace(/[^a-z]/g, "");
     if (tags.length < 2) { return false; }
