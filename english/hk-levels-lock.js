@@ -931,6 +931,9 @@
     ].join('');
     (document.head || document.documentElement).appendChild(st);
   }
+  /* نفس البوب-أب المتوحّد للمستوى المقفول — المكتبة بتستخدمه بدل الشريط الصغير */
+  try { window.HKLockNote = { open: openLockNote, close: closeLockNote }; } catch (e) {}
+
   function openExamNow() {
     /* «اختبر مستواك» = اختبار تحديد المستوى (leveltest.js) اللي بيغيّر المستوى فعلاً.
        HKExam هو اختبار نهاية المستوى وبيترفض لو المستوى مش مخلص — فمكانوش يشتغل هنا. */

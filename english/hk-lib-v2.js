@@ -215,6 +215,10 @@
     function chipClick(c) {
       if (!lockedCode(c)) { openLevel(c); return; }
       var prev = ORD[Math.max(0, iOf(c) - 1)];
+      /* نفس البوب-أب بتاع شاشة المستويات — كان هنا شريط صغير 195×120 بشكل مختلف */
+      try {
+        if (window.HKLockNote && typeof window.HKLockNote.open === "function") { window.HKLockNote.open(c); return; }
+      } catch (e) {}
       var msg = "المستوى " + c + " مقفول — خلّص " + prev + " الأول";
       try {
         if (typeof window.hkUndoBar === "function") {

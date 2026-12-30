@@ -216,7 +216,16 @@
       var lv = el.getAttribute("data-lv");
       if (lv) { LV = lv; renderPick(); return; }
       var sid = el.getAttribute("data-story");
-      if (sid) { startQuiz(sid); return; }
+      if (sid) {
+        /* الليستة بتترسم قبل ما القصص توصل أحياناً: الضغطة البدري كانت بتقفل
+           الشيت من غير أي حاجة — بنقول «ثانية» ونرجّع الليستة. */
+        if (!stories().length) {
+          toast("الليستة لسه بتحمّل — جرّب بعد ثانية");
+          setTimeout(function () { try { renderPick(); } catch (e) {} }, 500);
+          return;
+        }
+        startQuiz(sid); return;
+      }
     }, true);
     /* نسخ ثابتة جوه الصفحة (مش عايمة): المسار والمكتبة. الزرار العايم بيقعد فوق الكروت على الشاشة الضيقة */
     (function mountPathButton(){
@@ -335,7 +344,11 @@
   function renderPick() {
     head("اختبار كلمات الدرس", "5 أسئلة من كلمات الدرس نفسه");
     var all = stories();
-    if (!all.length) { body('<div class="hkp-empty">القصص لسه بتحمّل… جرّب تاني بعد ثانية.</div>'); return; }
+    if (!all.length) {
+      body('<div class="hkp-empty">القصص لسه بتحمّل… جرّب تاني بعد ثانية.</div>');
+      setTimeout(function () { try { if (!document.querySelector('#hkpBody [data-story]')) { renderPick(); } } catch (e) {} }, 450);
+      return;
+    }
     var lvls = levels().map(function (L) { return L.code; });
     var h = '<div class="hkp-levelrow">' + '<button type="button" class="hkp-lv' + (LV === "all" ? " on" : "") + '" data-lv="all">كل المستويات</button>';
     lvls.forEach(function (c) { h += '<button type="button" class="hkp-lv' + (LV === c ? " on" : "") + '" data-lv="' + esc(c) + '">' + esc(c) + "</button>"; });
