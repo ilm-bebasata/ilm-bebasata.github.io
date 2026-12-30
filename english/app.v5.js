@@ -223,6 +223,10 @@ function hkDecorate(id){
   }
 }
 function go(id){
+  /* نتذكر آخر شاشة قبل القارئ عشان زرار الإغلاق يرجع لها */
+  try {
+    if (id === "s-read" && current && current !== "s-read") { window.HK_READER_FROM = current; }
+  } catch (e) {}
   /* شاشة مش مسجّلة: نتأكد الأول إن العنصر موجود فعلاً. لو موجود بنسجّله (وبنحذّر
      في الكونسول)، ولو مش موجود بنطلع خطأ واضح ونلغي التنقل — بدل شاشة سودا صامتة. */
   if(SCREENS.indexOf(id)<0){
@@ -461,6 +465,13 @@ function hkT(ar,en){ return hkEnUI()?en:ar; }
 function enWords(n){ n=Math.round(Number(n)||0); return n+(n===1?" new word":" new words"); }
 function enMins(n){ n=Math.round(Number(n)||0); return n+(n===1?" min":" min"); }
 function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return i;}return L.length;}
+/* الـFAB العايم كان بيغطي نص في شاشات فيها محتوى لآخر الشاشة */
+(function(){
+  var st=document.createElement("style");
+  st.id="hkFabPadCSS";
+  st.textContent="#s-levels .wrap,#s-talk .wrap,#s-mine .wrap,#s-lib .wrap{padding-bottom:112px!important}";
+  try{ (document.head||document.documentElement).appendChild(st); }catch(e){}
+})();
 function toastMsg(msg){
   var d=document.getElementById("hkToast");
   if(!d){d=document.createElement("div");d.id="hkToast";document.body.appendChild(d);}
@@ -621,7 +632,15 @@ function openStory(id){
   R.showAr=false; R.rate=ratePref(); R.playing=false;
   renderChapter(); go("s-read");
 }
-function closeReader(){stopPlay(); if(R.story)renderLib(); go("s-lib");}
+/* القارئ بيرجع للمكان اللي اتفتح منه: المحادثات ترجع للمحادثات،
+   المكتبة للمكتبة، والمسار للمسار. قبل كده كان دايمًا بيروح للمكتبة. */
+function closeReader(){
+  stopPlay();
+  var back = window.HK_READER_FROM || "s-lib";
+  if (back === "s-read") { back = "s-lib"; }
+  try { if (back === "s-lib" && R.story) renderLib(); } catch (e) {}
+  go(back);
+}
 function tokenize(text){
   var out=[],re=/[A-Za-z]+(?:['\u2019-][A-Za-z]+)*/g,m,last=0;
   while((m=re.exec(text))){
