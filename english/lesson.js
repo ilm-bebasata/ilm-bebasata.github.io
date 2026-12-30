@@ -193,7 +193,7 @@ function renderExercise(){
       fb.textContent=verdict+" · الإجابة النموذجية: "+(it.answer||"")+" (تشابه "+Math.round(ratio*100)+"%)";
       try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
       if(verdict!=="راجع"){ LES.correct++; try{ LES.all.correct++; }catch(e){} }
-      else { LES.wrong.push({word:(it.answer||'').slice(0,60), why:'إجابة مفتوحة · تشابه '+Math.round(ratio*100)+'%', ex:it}); }
+      else { LES.wrong.push({word:(it.answer||'').slice(0,60), why:'إجابة مفتوحة · تشابه '+Math.round(ratio*100)+'%', ex:it, q:it.q||'', given:txt, correct:it.answer||''}); }
       ob.textContent='كمّل ›';
       ob.onclick=nextExercise;
       if(ta) ta.disabled=false;
@@ -221,7 +221,7 @@ function renderExercise(){
           var pr2=it.pairs[+sel.dataset.i];
           b.classList.add("bad"); setTimeout(function(){b.classList.remove("bad");},600);
           feedback(false, pr2[0]+" = "+pr2[1], box);
-          LES.wrong.push({word:pr2[0], why:"توصيل غلط", ex:it});
+          LES.wrong.push({word:pr2[0], why:"توصيل غلط", ex:it, q:"وصّل الكلمة بمعناها", given:pr2[0], correct:pr2[0]+" = "+pr2[1]});
           srsMark(pr2[0]);
         }
       };
@@ -255,7 +255,7 @@ function renderExercise(){
       try{ ok=(ans===normOrd(it.answer)); }catch(e){ ok=false; }
       try{ feedback(ok, it.why||"", box); }catch(e){}
       try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
-      if(ok){LES.correct++; try{ LES.all.correct++; }catch(e){}} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it});}
+      if(ok){LES.correct++; try{ LES.all.correct++; }catch(e){}} else {LES.wrong.push({word:it.answer, why:"ترتيب الجملة", ex:it, q:"رتّب الكلمات جملة صحيحة", given:picked.join(" "), correct:it.answer||""});}
       continueBtn(box);
     };
   }
@@ -267,7 +267,13 @@ function answerMcq(it, i, box){
   if(!ok) box.querySelectorAll(".opt")[it.answer].classList.add("ok");
   if(it.say) speak(it.say,"en-US",0.85);
   try{ LES.all=LES.all||{correct:0,total:0,wrong:[]}; LES.all.total++; }catch(e){}
-  if(ok){ LES.correct++; try{ LES.all.correct++; }catch(e){} } else { LES.wrong.push({word:it.word||it.q, why:it.why||"", ex:it}); if(it.word)srsMark(it.word); }
+  if(ok){ LES.correct++; try{ LES.all.correct++; }catch(e){} } else {
+    var _op=it.options||[];
+    LES.wrong.push({word:it.word||it.q, why:it.why||"", ex:it, q:it.q||"",
+      given:(_op[i]!=null?String(_op[i]):""),
+      correct:(_op[it.answer]!=null?String(_op[it.answer]):String(it.answer==null?"":it.answer))});
+    if(it.word)srsMark(it.word);
+  }
   feedback(ok, it.why||"", box);
   continueBtn(box);
 }
@@ -290,6 +296,28 @@ function feedback(ok, why, box){
   f.innerHTML=(ok?"✓ صح. ":"✗ مش صح. ")+(why||"");
 }
 function nextExercise(){ LES.qi++; renderExercise(); }
+/* كارت خطأ واحد: السؤال + اللي اخترته + الإجابة الصح + الشرح */
+function hkEscX(x){ return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function hkWrongList(list){
+  var seen={}, out=[];
+  (list||[]).forEach(function(w){
+    if(!w) return;
+    var k=String(w.q||w.word||"")+"|"+String(w.correct||"");
+    if(seen[k]) return;
+    seen[k]=1; out.push(w);
+  });
+  if(!out.length) return "";
+  var h='<div class="sec-title">مراجعة الأخطاء · '+out.length+' سؤال</div>';
+  out.forEach(function(w){
+    h+='<div class="card" style="margin:0 0 10px;padding:14px">'+
+      (w.q?'<div class="qtext" style="font-size:15px;margin:0 0 8px">'+hkEscX(w.q)+'</div>':'')+
+      (w.given?'<div class="ar" style="color:#FF9C8B">إجابتك: '+hkEscX(w.given)+'</div>':'')+
+      (w.correct?'<div class="en" style="color:#3FD4C0">الصح: '+hkEscX(w.correct)+'</div>':'')+
+      (w.why?'<div class="ar" style="opacity:.85;margin-top:4px">الشرح: '+hkEscX(w.why)+'</div>':'')+
+      '</div>';
+  });
+  return h;
+}
 function finishExercises(){
   /* جولة المراجعة خلصت: نرجّع نتيجة الدرس الأصلية ونقفل الجولة —
      قبل كده كانت الشاشة ترجع لكويز كامل من الأول. */
@@ -333,6 +361,7 @@ function finishExercises(){
       S.pos[LES.story.id] = LES.story.chapters ? Math.max(0, LES.story.chapters.length - 1) : (S.pos[LES.story.id] || 0);
       if (typeof save === "function") { save(); }
       if (typeof renderHome === "function") { renderHome(); }
+      try { if (window.HKSTREAK) { HKSTREAK.mark(); } } catch (e) {}
     }
   } catch (e) {}
   // النتيجة = مجموع التمارين + الكويز
@@ -352,9 +381,9 @@ function finishExercises(){
     '<div class="card result"><div class="rnum">'+pct+'%</div>'+
     '<div class="rsub">'+LES.correct+' من '+total+' صح · دقة '+pct+'%</div>'+
     '<div class="rtxt">'+(LES.correct===total?"ممتاز! كل الإجابات صح.":(LES.correct>=total*0.7?"كويس جدًا، شوية مراجعة وتوصل.":"محتاج مراجعة تانية، الكلمات الصعبة اتضافت لمكتبتك."))+'</div></div>'+
-    (LES.wrong.length?'<div class="sec-title">الأخطاء</div>'+LES.wrong.map(function(w){return '<div class="card rowcard"><div style="flex:1"><div class="en">'+w.word+'</div><div class="ar">'+(w.why||"")+'</div></div></div>';}).join(""):"")+
+    hkWrongList(LES.wrong)+
     '<div class="chapnav" style="padding:16px 0">'+
-      (LES.wrong.length?'<button class="primary" onclick="hkReviewWrong()">راجع اللي غلطت فيه ›</button>':'')+
+      (LES.wrong.length?'<button class="primary" onclick="hkReviewWrong()">أعد الأسئلة اللي غلطت فيها بس ›</button>':'')+
       '<button onclick="go(\'s-levels\')">رجوع للرئيسية</button><button onclick="startCards()">راجع كلماتك</button></div>'+
     /* الذكر في مكانه المعلن: بلوك بعنوان «ذكر» في آخر الشاشة — مش سطر سايب وسط المحتوى */
     '<div class="dhikrbox"><div class="dhikr-ttl">ذكر</div><div class="dhikr-txt">'+hkDhikr()+'</div></div>';

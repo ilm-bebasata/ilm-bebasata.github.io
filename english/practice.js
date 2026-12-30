@@ -236,7 +236,7 @@
     return UI;
   }
   /* الزرار العائم يختفي في الشاشات المليانة (القارئ والتمارين) عشان م يغطّيش أزرارها */
-  var HIDE_ON = { "s-read": 1, "s-ex": 1, "s-quiz": 1, "s-result": 1, "s-celebrate": 1, "s-intro": 1 };
+  var HIDE_ON = { "s-read": 1, "s-ex": 1, "s-quiz": 1, "s-result": 1, "s-celebrate": 1, "s-intro": 1, "s-talk": 1, "s-levels": 1, "s-words": 1, "s-cards": 1 };
   function syncFab() {
     if (!UI) return;
     var cur = window.current || "";
@@ -409,6 +409,7 @@
   }
 
   function renderResult() {
+    try { if (window.HKSTREAK) { HKSTREAK.mark(); } } catch (e) {}
     var total = Q.items.length, c = Q.correct;
     var pct = Math.round((c / total) * 100);
     head("نتيجة الاختبار", Q.titleAr || Q.title);
@@ -516,6 +517,7 @@
   }
 
   function renderPlResult() {
+    try { if (window.HKSTREAK) { HKSTREAK.mark(); } } catch (e) {}
     var lv = suggestLevel(PL.band);
     head("نتيجة تحديد المستوى", "المستوى اللي تبدأ منه");
     var names = { A1: "مبتدئ", A2: "ما قبل المتوسط", B1: "متوسط" };
@@ -610,6 +612,7 @@
   }
 
   function revDone() {
+    try { if (window.HKSTREAK) { HKSTREAK.mark(); } } catch (e) {}
     head("خلصت المراجعة", "النتيجة");
     PS.stats.reviews += RV.list.length;
     save();

@@ -35,6 +35,8 @@ body:has(#s-lib.on) .hkp-fab{display:none!important}
   font-family:"Nunito","Cairo",system-ui,sans-serif;
 }
 .hkp-fab:active{transform:translateY(1px)}
+/* [hidden] كان بيتكسح بـ display:inline-flex فالفاب يفضل ظاهر في القارئ فوق «▶ اتكلم» */
+.hkp-fab[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .hkp-fab .hkp-ic{font-size:16px;line-height:1}
 .hkp-fab .hkp-badge{
   background:#0B1A10; color:#58CC02;
