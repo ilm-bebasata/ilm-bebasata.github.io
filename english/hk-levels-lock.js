@@ -954,9 +954,16 @@
     }
 
     var card = tgt.closest('#levelsList .card.lvl');
-    if (card && chosenLevel()) {
+    if (card) {
       var code = codeOfLevelCard(card);
-      if (code) {
+      /* كارت مقفول بيرد دايمًا — حتى لو المستخدم لسه ماختارش مستوى */
+      if (code && !levelOpen(code)) {
+        e.preventDefault();
+        if (e.stopImmediatePropagation) { e.stopImmediatePropagation(); }
+        openLockNote(code);
+        return;
+      }
+      if (code && chosenLevel()) {
         /* الضغط على كارت مستوى بيفتح مكتبته (مراجعة/معاينة) ومش بيغيّر
            مستوى المستخدم - المستوى بيطلع باختبار المستوى بس. */
         e.preventDefault();
