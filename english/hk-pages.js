@@ -105,7 +105,13 @@
     var sameCh = (P.chKey === chKey);
     P.chKey = chKey;
     P.pages = pages;
-    P.cur = (sameCh && prevN === pages.length) ? Math.min(prevCur, Math.max(0, pages.length - 1)) : 0;
+    if (sameCh && prevN === pages.length) {
+      P.cur = Math.min(prevCur, Math.max(0, pages.length - 1));
+    } else {
+      /* فصل جديد: نرجع لآخر صفحة قراها المستخدم فيه، ولو مفيش سجل نبدأ من الأولى */
+      var saved = rposGet(curStory(), curCh());
+      P.cur = (saved != null && saved < pages.length) ? saved : 0;
+    }
     if (P.cur >= pages.length) { P.cur = Math.max(0, pages.length - 1); }
     paint();
     /* تمريرة تانية بعد ما التخطيط يستقر (الخطوط بتتحمّل والتغليف بيتغيّر) */
@@ -176,8 +182,30 @@
     if (i < 0 || i >= P.pages.length || i === P.cur) { return; }
     stopSpeak();
     P.cur = i;
+    rposSet(curStory(), curCh(), i);
     paint();
   }
+
+  /* آخر صفحة قراها المستخدم في كل فصل — بنرجع لها زي أي تطبيق قراءة */
+  var K_RPOS = "hk_rpos_v1";
+  function rposAll() { try { return JSON.parse(localStorage.getItem(K_RPOS) || "{}") || {}; } catch (e) { return {}; } }
+  function rposGet(story, ch) {
+    try {
+      var a = rposAll(), s = a[story];
+      return (s && typeof s[ch] === "number" && s[ch] >= 0) ? s[ch] : null;
+    } catch (e) { return null; }
+  }
+  function rposSet(story, ch, pg) {
+    try {
+      if (!story || ch == null || pg == null) { return; }
+      var a = rposAll();
+      a[story] = a[story] || {};
+      a[story][ch] = pg;
+      localStorage.setItem(K_RPOS, JSON.stringify(a));
+    } catch (e) {}
+  }
+  function curStory() { try { return (window.R && R.story && R.story.id) || ""; } catch (e) { return ""; } }
+  function curCh() { try { return (window.R && typeof R.ch === "number") ? R.ch : 0; } catch (e) { return 0; } }
 
   function paint() {
     var box = el('rText');
