@@ -116,9 +116,11 @@
     pending["w:" + id].catch(function () { delete pending["w:" + id]; });
   }
 
+  var lastWordSi = -1;
   function wordOn(si, t) {
     var m = curId && wmap[curId];
     if (!m) return;
+    if (lastWordSi !== si) { wordClear(); lastWordSi = si; }
     var ch = (window.R && typeof R.ch === "number") ? R.ch : null;
     var list = (ch == null) ? null : m[ch + ":" + si];
     if (!list || !list.length) return;
