@@ -24,7 +24,7 @@
       '#hkMoreSheet.on{display:block}' +
       '#hkMoreSheet .bg{position:absolute;inset:0;background:rgba(3,10,16,.62)}' +
       '#hkMoreSheet .box{position:absolute;left:0;right:0;bottom:0;background:#0F1B24;border-top-left-radius:22px;' +
-        'border-top-right-radius:22px;padding:16px 14px calc(26px + env(safe-area-inset-bottom,0px));'
+        'border-top-right-radius:22px;padding:16px 14px calc(26px + env(safe-area-inset-bottom,0px));' +
         'max-height:calc(100dvh - 110px);overflow:auto;-webkit-overflow-scrolling:touch;direction:rtl;' +
         'font-family:Cairo,system-ui,sans-serif;color:#E8EEF5}' +
       '#hkMoreSheet h3{margin:2px 0 12px;font-size:17px}' +
