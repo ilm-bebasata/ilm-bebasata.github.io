@@ -80,6 +80,38 @@
   }
 
   /* 2) شيت المزيد */
+  /* طبقة قديمة اترمت مخفية بتخلّي الدالة ترجع فوراً (settings مثلاً بترجع لو
+     .hkf-set موجود) — فالزرار يبقى ميت. بنشيل المخفي قبل النداء. */
+  function clearStale(sel) {
+    try {
+      var ns = document.querySelectorAll(sel), i, n, cs;
+      for (i = 0; i < ns.length; i++) {
+        n = ns[i]; cs = getComputedStyle(n);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || n.getBoundingClientRect().height === 0) {
+          if (n.parentNode) { n.parentNode.removeChild(n); }
+        }
+      }
+    } catch (e) {}
+  }
+  function visibleNow(sel) {
+    try {
+      var ns = document.querySelectorAll(sel), i, n, r;
+      for (i = 0; i < ns.length; i++) {
+        n = ns[i]; r = n.getBoundingClientRect();
+        if (r.height > 40 && r.width > 40 && getComputedStyle(n).display !== 'none') { return true; }
+      }
+    } catch (e) {}
+    return false;
+  }
+  /* لو الإجراء مفتحش حاجة: نقول للمستخدم بدل السكوت، ونطبع السبب في الكونسول */
+  function failed(title, err) {
+    try { console.warn('[more] ' + title + ' did not open', err || ''); } catch (e) {}
+    try {
+      if (typeof window.toastMsg === 'function') { window.toastMsg('«' + title + '» مش راضي يفتح — جرّب تاني'); }
+      else if (typeof window.toast === 'function') { window.toast('«' + title + '» مش راضي يفتح — جرّب تاني'); }
+    } catch (e) {}
+  }
+
   function item(icon, title, sub, fn) {
     var b = document.createElement('button');
     b.className = 'it';
@@ -117,12 +149,19 @@
       closeSheet();                                   /* اقفل شيت المزيد الأول */
       /* كان بيدوس على زرار «المزيد» نفسه، فالشيت يقفل ويفتح تاني ومفيش شاشة إحصائيات */
       setTimeout(function () {
-        if (window.DASHBOARD && typeof DASHBOARD.open === 'function') { try { DASHBOARD.open(); return; } catch (e) {} }
+        var err = null;
+        clearStale('[class*=dash],#hkDash,#dashRoot');
+        if (window.DASHBOARD && typeof DASHBOARD.open === 'function') { try { DASHBOARD.open(); } catch (e) { err = e; } }
+        if (visibleNow('[class*=dash],#hkDash,#dashRoot')) { return; }
         if (typeof window.go === 'function') { go('s-mine'); }
+        if (!visibleNow('#s-mine.on')) { failed('إحصائياتك', err); }
       }, 140);
     }));
     grid.appendChild(item('⚙️', 'الإعدادات', 'الصوت والتنبيهات', function () {
-      if (window.HKFUN && HKFUN.settings) { HKFUN.settings(); }
+      clearStale('.hkf-set');
+      var e1 = null;
+      if (window.HKFUN && HKFUN.settings) { try { HKFUN.settings(); } catch (e) { e1 = e; } }
+      if (!visibleNow('.hkf-set')) { failed('الإعدادات', e1); }
     }));
     grid.appendChild(item('ℹ️', 'عن التطبيق', 'مجاني بالكامل', function () {
       if (typeof window.go === 'function') { go('s-about'); }
@@ -134,12 +173,19 @@
     grid.appendChild(item('🎯', 'غيّر مستواي', 'اختبار 20 سؤال يحدد مستواك', function () {
       closeSheet();
       setTimeout(function () {
-        if (window.HKLevelTest && typeof HKLevelTest.open === 'function') { try { HKLevelTest.open(); return; } catch (e) {} }
+        var err = null;
+        if (window.HKLevelTest && typeof HKLevelTest.open === 'function') { try { HKLevelTest.open(); } catch (e) { err = e; } }
+        if (visibleNow('#hklRoot')) { return; }
         if (typeof window.go === 'function') { go('s-levels'); }
+        if (!visibleNow('#s-levels.on')) { failed('غيّر مستواي', err); }
       }, 140);
     }));
     grid.appendChild(item('✎', 'تدريب', 'اختبار كلمات ومراجعة', function () {
-      var b = document.getElementById('hkpPathBtn');
+      if (window.HKPractice && typeof HKPractice.open === 'function') {
+        try { HKPractice.open(); } catch (e) {}
+        if (visibleNow('#hkpSheet.on') || visibleNow('#hkpBg.on')) { return; }
+      }
+      var b = document.getElementById('hkpPathBtn') || document.getElementById('hkpFab');
       if (b) { b.click(); return; }
       if (typeof window.go === 'function') { go('s-cards'); }
     }));
