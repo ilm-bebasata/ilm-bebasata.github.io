@@ -73,6 +73,8 @@
       + "padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;bottom:0!important}"
       + "body #s-read .controls #rPlay,body #s-read .controls #rReadAloud{height:44px!important;min-height:44px!important;max-height:44px!important}"
       + "body #s-read .controls #hkPlayRow{flex-wrap:nowrap!important}"
+      /* الزرار كان نصّه رمادي فاتح على تيل = تباين 1.06:1 (مش باين). نفس ألوان الزرار اللي جنبه. */
+      + "body #s-read .controls #rReadAloud{background:#3FD4C0!important;color:#07201D!important;border-color:#3FD4C0!important;font-weight:800!important}"
       + "#" + OV_ID + " .hkr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}"
       + "#" + OV_ID + " .hkr-ttl{font-size:15px;font-weight:800}"
       + "#" + OV_ID + " .hkr-cnt{font-size:12px;font-weight:800;color:#9FB4BE;direction:ltr}"
