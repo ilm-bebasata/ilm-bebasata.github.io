@@ -231,6 +231,18 @@
   function addReaderButton() {
     var play = document.getElementById("rPlay");
     if (!play || !play.parentNode) { return; }
+    /* صف واحد ظاهر: «▶ اتكلم» + «🗣 اقرا بصوت عالي» جنب بعض — قبل كده
+       الزرار كان بينزل سطر تحت وبيطلع برّه الشاشة (y=853 على 844). */
+    var row = document.getElementById("hkPlayRow");
+    if (!row) {
+      row = document.createElement("div");
+      row.id = "hkPlayRow";
+      row.style.cssText = "display:flex;gap:8px;align-items:stretch;flex:1 1 auto;min-width:0";
+      play.parentNode.insertBefore(row, play);
+      row.appendChild(play);
+      play.style.flex = "1 1 auto";
+      play.style.minWidth = "0";
+    }
     var b = document.getElementById("rReadAloud");
     if (!b) {
       b = document.createElement("button");
@@ -238,8 +250,10 @@
       b.id = "rReadAloud";
       b.className = "play";
       b.textContent = "🗣 اقرا بصوت عالي";
-      b.style.cssText = "margin-top:8px";
-      play.parentNode.insertBefore(b, play.nextSibling);
+      b.style.cssText = "flex:0 0 auto;white-space:nowrap";
+      row.appendChild(b);
+    } else if (b.parentNode !== row) {
+      row.appendChild(b);
     }
     var cur = (window.R && R.story && R.story.id) || "";
     if (cur && b.getAttribute("data-sid") !== cur) {
