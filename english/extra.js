@@ -30,6 +30,9 @@ function posByContext(codes,word,ctx){
      والاسم بيتعرف من الأداة اللي قبله (فوق) زي «a look of surprise». */
   if(next&&/^(of|in|on|at|for|with|from|by|into|about|under|over|behind)$/.test(next)&&has("v")) return "verb";
   if(/ly$/.test(w)&&has("d")) return "adverb";
+  /* كلمة ليها أكتر من نوع ومفيش إشارة من السياق: نوع غلط أوحش من مفيش نوع
+     (قرار محمد، ٣٠ ديسمبر) — «rose» كانت بتطلع «اسم» وهي فعل. */
+  if(c.length>1) return "";
   return POSCODE[c[0]]||"";
 }
 function posAr(word,key){
