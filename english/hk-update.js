@@ -1,43 +1,59 @@
 /* ============ حكايات — تنبيه التحديث ============
-   المشكلة: الـservice worker بيكاش الملفات، فمستخدم فتح التطبيق قبل كده ممكن يقعد
-   على نسخة قديمة من غير ما يدري (شوف سكرين «2 قصة» اللي كان بيشوفه مستخدم على نسخة قديمة).
-   الحل: نقارن رقم كاش السيرفر (sw.js → CACHE) بأقدم كاش شغال عند المستخدم،
-   ولو السيرفر أحدث نظهر سطر واضح: «فيه تحديث — اضغط».
-   الضغط بيطلب تحديث الـSW، والـSW بيعمل skipWaiting + clients.claim، وبعدها reload.
+   المشكلة: المستخدم ممكن يقعد على نسخة قديمة من غير ما يدري.
+   الحل: نقارن رقم البيلد اللي الصفحة شغالة بيه (HK_BUILD) برقم البيلد اللي على
+   السيرفر (hk-build.js)، ولو السيرفر أحدث نظهر سطر واضح: «فيه تحديث — اضغط».
+   ليه مش مقارنة الكاشات؟ لأن الـSW بينزّل كاش النسخة الجديدة في الخلفية قبل ما
+   الصفحة تتحدّث، فمقارنة «أكبر كاش» كانت بتقول «إنت محدّث» والصفحة لسه قديمة.
+   الضغط بيطلب تحديث الـSW، ويستنى الـSW الجديد ياخد التحكم، وبعدها reload.
 */
 (function () {
   var BAR_ID = 'hkUpdBar';
-  var POLL_MS = 5 * 60 * 1000;
+  var POLL_MS = 2 * 60 * 1000;
+  var KEY_SEEN = 'hk_upd_seen_v2';        /* مفتاح جديد: الأرقام القديمة كانت أرقام كاش */
   var checked = 0;
 
-  function serverVersion() {
-    return fetch('sw.js?cb=' + Date.now(), { cache: 'no-store' })
+  function log() {
+    try {
+      var a = ['[hk-update]'];
+      for (var i = 0; i < arguments.length; i++) { a.push(arguments[i]); }
+      console.log.apply(console, a);
+    } catch (e) {}
+  }
+
+  function num(re, txt) {
+    var m = String(txt || '').match(re);
+    return m ? Number(m[1]) : null;
+  }
+
+  function serverBuild() {
+    return fetch('hk-build.js?cb=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
-      .then(function (txt) {
-        if (!txt) { return null; }
-        var m = txt.match(/CACHE\s*=\s*['"]hakayat-v(\d+)['"]/);
-        return m ? Number(m[1]) : null;
-      })
+      .then(function (t) { return t ? num(/build\s+(\d+)/, t) : null; })
       .catch(function () { return null; });
   }
 
-  function activeVersion() {
+  function pageBuild() {
+    return num(/build\s+(\d+)/, window.HK_BUILD);
+  }
+
+  /* احتياطي: أكبر رقم كاش شغال — بنستخدمه بس لو رقم البيلد مش معروف */
+  function cacheVersion() {
     if (!window.caches || !caches.keys) { return Promise.resolve(null); }
     return caches.keys().then(function (keys) {
-      var nums = keys.map(function (k) {
-        var m = String(k).match(/hakayat-v(\d+)/);
-        return m ? Number(m[1]) : null;
-      }).filter(function (n) { return n != null; });
+      var nums = [];
+      for (var i = 0; i < keys.length; i++) {
+        var n = num(/hakayat-v(\d+)/, keys[i]);
+        if (n != null) { nums.push(n); }
+      }
       return nums.length ? Math.max.apply(null, nums) : null;
     }).catch(function () { return null; });
   }
 
   function show(server) {
     if (document.getElementById(BAR_ID)) { return; }
-    /* مرة واحدة بس لكل نسخة — كان بيفضل على كل الشاشات وبياكل 62px من فوق */
     var seen = 0;
-    try { seen = Number(localStorage.getItem('hk_upd_seen') || 0); } catch (e) {}
-    if (server && seen >= server) { return; }
+    try { seen = Number(localStorage.getItem(KEY_SEEN) || 0); } catch (e) {}
+    if (server && seen >= server) { log('already seen', server); return; }
     var bar = document.createElement('button');
     bar.type = 'button';
     bar.id = BAR_ID;
@@ -66,22 +82,31 @@
       setTimeout(reload, 6000);
     });
     document.body.appendChild(bar);
-    try { localStorage.setItem('hk_upd_seen', String(server || 0)); } catch (e) {}
+    try { localStorage.setItem(KEY_SEEN, String(server || 0)); } catch (e) {}
     setTimeout(function () { if (bar && bar.parentNode) { bar.parentNode.removeChild(bar); } }, 8000);
   }
 
   function check() {
-    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) { return; }
     checked++;
-    Promise.all([serverVersion(), activeVersion()]).then(function (r) {
-      var server = r[0], active = r[1];
-      if (server == null || active == null) { return; }
-      if (server > active) { show(server); return; }
-      /* النسخة اتحدّثت لوحدها؟ نخفي السطر بدل ما يفضل معلّق */
+    var page = pageBuild();
+    var ctrl = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    Promise.all([serverBuild(), cacheVersion()]).then(function (r) {
+      var server = r[0], cache = r[1];
+      var decision = 'unknown';
+      if (server != null && page != null) {
+        decision = server > page ? 'update' : 'current';
+      } else if (server != null && cache != null) {
+        decision = server > cache ? 'update(cache)' : 'current(cache)';
+      }
+      log('page=' + page, 'server=' + server, 'cache=' + cache, 'controller=' + ctrl, '->', decision);
+      if (decision === 'update' || decision === 'update(cache)') { show(server); return; }
       var bar = document.getElementById(BAR_ID);
-      if (bar && server != null && server <= active) { bar.parentNode.removeChild(bar); }
+      if (bar && decision.indexOf('current') === 0) { bar.parentNode.removeChild(bar); }
     });
   }
+
+  /* تريجر يدوي للاختبار: window.__hkUpdateCheck() */
+  window.__hkUpdateCheck = check;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () { setTimeout(check, 2500); });
@@ -90,4 +115,5 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && checked < 50) { check(); }
   });
+  window.addEventListener('focus', function () { if (checked < 50) { check(); } });
 })();
