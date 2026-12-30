@@ -193,8 +193,54 @@
     var rows = expanded ? all : all.slice(0, 4);
     var shown = rows.map(cardRow).join("");
 
+    /* التبويبات المقفولة لازم تبان مقفولة، والضغط عليها يرد بحاجة
+       (قبل كده الضغط كان بيسكت خالص والمستخدم يفتكر التطبيق باظ) */
+    var ORD = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    function iOf(c) { return ORD.indexOf(String(c || "").toUpperCase()); }
+    function curLvl() {
+      try {
+        if (window.HKLevelTest && typeof HKLevelTest.currentLevel === "function") { return HKLevelTest.currentLevel(); }
+        return localStorage.getItem("hk_level_v1") || "A1";
+      } catch (e) { return "A1"; }
+    }
+    function unlockedLvl() {
+      try { return String(localStorage.getItem("hk_unlocked_v1") || "").toUpperCase(); } catch (e) { return ""; }
+    }
+    function lockedCode(c) {
+      var i = iOf(c), un = iOf(unlockedLvl()), cur = iOf(curLvl());
+      if (i < 0) { return false; }
+      if (un >= 0 && i <= un) { return false; }
+      return i > cur + 1;                       /* المستوى اللي بعده مسموح كتشويقة */
+    }
+    function chipClick(c) {
+      if (!lockedCode(c)) { openLevel(c); return; }
+      var prev = ORD[Math.max(0, iOf(c) - 1)];
+      var msg = "المستوى " + c + " مقفول — خلّص " + prev + " الأول";
+      try {
+        if (typeof window.hkUndoBar === "function") {
+          window.hkUndoBar(msg, function () { try { go("s-levels"); } catch (e) {} });
+          var bar = document.getElementById("hkUndoBar");
+          if (bar) { var b = bar.querySelector("button"); if (b) { b.textContent = "روح للمستويات"; } }
+        } else if (typeof window.toastMsg === "function") {
+          window.toastMsg(msg);
+        }
+      } catch (e) {}
+    }
+    try { window.hkChipClick = chipClick; window.hkLevelLocked = lockedCode; } catch (e) {}
+    try {
+      if (!document.getElementById("hl2LockCSS")) {
+        var _st = document.createElement("style");
+        _st.id = "hl2LockCSS";
+        _st.textContent = ".hl2-chip.locked{opacity:.5;border-style:dashed}" +
+          ".hl2-chip.locked .lk{font-size:11px;margin-inline-end:4px;opacity:.9}";
+        (document.head || document.documentElement).appendChild(_st);
+      }
+    } catch (e) {}
     var chips = (window.LEVELS || []).map(function (L) {
-      return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + '" onclick="openLevel(\'' + L.code + '\')">' + L.code + '</button>';
+      var lk = lockedCode(L.code);
+      return '<button class="hl2-chip' + (L.code === code ? ' on' : '') + (lk ? ' locked' : '') +
+        '" onclick="window.hkChipClick(\'' + L.code + '\')"' + (lk ? ' aria-disabled="true"' : '') + '>' +
+        (lk ? '<span class="lk">🔒</span>' : '') + L.code + '</button>';
     }).join("");
 
     /* العدد من نفس تعريف stats.json: الحوارات مش قصص — بنعدّها لوحدها */
