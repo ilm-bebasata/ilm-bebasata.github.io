@@ -386,6 +386,7 @@ function finishExercises(){
       if (typeof save === "function") { save(); }
       if (typeof renderHome === "function") { renderHome(); }
       try { if (window.HKSTREAK) { HKSTREAK.mark(); } } catch (e) {}
+      try { if (window.HKSTATS) { HKSTATS.add('lesson'); } } catch (e) {}
     }
   } catch (e) {}
   // النتيجة = مجموع التمارين + الكويز
@@ -458,6 +459,7 @@ function srsMark(word){
   var k=norm(word);
   S.review=S.review||{};
   S.review[k]=(S.review[k]||0)+1;
+  try{ if(window.HKSTATS) HKSTATS.add('word'); }catch(e){}
   if(!S.words[k]){
     var st=LES.story, ar=(st&&st.gloss[k])||"";
     S.words[k]={en:word, ar:ar, story:st?st.id:"", ctx:"", ts:Date.now()};

@@ -150,13 +150,10 @@
       closeSheet();                                   /* اقفل شيت المزيد الأول */
       /* كان بيدوس على زرار «المزيد» نفسه، فالشيت يقفل ويفتح تاني ومفيش شاشة إحصائيات */
       setTimeout(function () {
-        var err = null;
-        clearStale('[class*=dash],#hkDash,#dashRoot');
-        if (window.DASHBOARD && typeof DASHBOARD.open === 'function') { try { DASHBOARD.open(); } catch (e) { err = e; } }
-        if (visibleNow('[class*=dash],#hkDash,#dashRoot')) { return; }
-        if (typeof window.go === 'function') { go('s-mine'); }
-        if (!visibleNow('#s-mine.on')) { failed('إحصائياتك', err); }
-      }, 140);
+        if (window.HKSTATS && typeof HKSTATS.open === 'function') { try { HKSTATS.open(); } catch (e) {} }
+        if (visibleNow('#hkStats')) { return; }
+        failed('إحصائياتك');
+      }, 120);
     }));
     grid.appendChild(item('⚙️', 'الإعدادات', 'الصوت والتنبيهات', function () {
       clearStale('.hkf-set');
