@@ -34,7 +34,7 @@
       '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
       '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
       '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
-      '#s-read.hk-paged .controls{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;padding:6px 10px calc(28px + env(safe-area-inset-bottom,0px))!important;flex:0 0 auto!important;height:auto!important;min-height:56px!important;overflow-x:auto!important;overflow-y:hidden!important}',
+      '#s-read.hk-paged .controls{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:8px;padding:6px 10px calc(28px + env(safe-area-inset-bottom,0px))!important;flex:0 0 auto!important;height:calc(84px + env(safe-area-inset-bottom,0px))!important;min-height:calc(84px + env(safe-area-inset-bottom,0px))!important;align-items:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important}',
       '#s-read.hk-paged .controls .ctl{display:flex!important;flex-wrap:nowrap!important;gap:8px}',
       '#s-read.hk-paged .controls button{flex:0 0 auto!important;white-space:nowrap!important}',
       'body:has(#s-read.hk-paged.on) nav.nav{display:none!important}',
