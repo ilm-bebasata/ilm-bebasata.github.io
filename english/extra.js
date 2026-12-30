@@ -236,7 +236,31 @@ function renderMine(){
   });
   box.innerHTML=html;
 }
-function delWord(k){delete S.words[k];save();renderMine();renderHome();toast("اتشالت من المكتبة");}
+/* حذف بتراجع ٥ ثواني: الكلمة تختفي فورًا مع «تراجع» — مفيش حذف نهائي بدوسة واحدة */
+function hkUndoBar(msg, undo){
+  var old=document.getElementById("hkUndoBar"); if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var bar=document.createElement("div"); bar.id="hkUndoBar";
+  bar.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:2147483000;display:flex;align-items:center;gap:12px;max-width:88vw;padding:11px 14px;border-radius:14px;background:#223C45;color:#EAF2F5;font:700 14px/1.4 Cairo,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45);direction:rtl";
+  var t=document.createElement("span"); t.textContent=msg;
+  var b=document.createElement("button"); b.type="button"; b.textContent="تراجع";
+  b.style.cssText="border:0;border-radius:10px;padding:8px 12px;background:#3FD4C0;color:#07201D;font:800 14px/1 inherit;cursor:pointer";
+  bar.appendChild(t); bar.appendChild(b); document.body.appendChild(bar);
+  var done=false;
+  var timer=setTimeout(function(){ done=true; if(bar.parentNode) bar.parentNode.removeChild(bar); },5000);
+  b.onclick=function(){ if(done) return; done=true; clearTimeout(timer); if(bar.parentNode) bar.parentNode.removeChild(bar); try{undo();}catch(e){} };
+}
+function delWord(k){
+  var snap=S.words[k]?JSON.parse(JSON.stringify(S.words[k])):null;
+  if(!snap){delete S.words[k];save();renderMine();renderHome();return;}
+  var name=snap.en||k;
+  delete S.words[k];save();renderMine();renderHome();
+  hkUndoBar('اتشالت «'+name+'»',function(){
+    S.words[k]=snap; save();
+    try{renderMine();}catch(e){}
+    try{renderHome();}catch(e){}
+    try{renderVocab();}catch(e){}
+  });
+}
 
 /* ============ فلاش كاردز ============ */
 var FC={deck:[],i:0,known:0,total:0,flip:false};

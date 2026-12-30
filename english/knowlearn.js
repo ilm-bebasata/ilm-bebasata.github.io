@@ -118,16 +118,58 @@
     refresh();
   }
 
+  /* حذف بتراجع: بنشيل الكلمة فورًا (الإحساس سريع) وبنسيب ٥ ثواني «تراجع».
+     قبل كده كانت دوسة غلط واحدة تضيّع الكلمة نهائي من غير تأكيد ولا رجوع. */
+  function hkUndoBar(msg, undo) {
+    var old = document.getElementById("hkUndoBar");
+    if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    var bar = document.createElement("div");
+    bar.id = "hkUndoBar";
+    bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:2147483000;" +
+      "display:flex;align-items:center;gap:12px;max-width:88vw;padding:11px 14px;border-radius:14px;" +
+      "background:#223C45;color:#EAF2F5;font:700 14px/1.4 Cairo,system-ui,sans-serif;" +
+      "box-shadow:0 10px 30px rgba(0,0,0,.45);direction:rtl";
+    var t = document.createElement("span");
+    t.textContent = msg;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "تراجع";
+    b.style.cssText = "border:0;border-radius:10px;padding:8px 12px;background:#3FD4C0;color:#07201D;font:800 14px/1 inherit;cursor:pointer";
+    bar.appendChild(t); bar.appendChild(b);
+    document.body.appendChild(bar);
+    var done = false;
+    var timer = setTimeout(function () { done = true; if (bar.parentNode) bar.parentNode.removeChild(bar); }, 5000);
+    b.onclick = function () {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+      try { undo(); } catch (e) {}
+    };
+  }
+
   function forget(word) {
     var k = nk(word);
     if (!k) return;
-    var wasLib = L[k] && L[k].lib;
+    var snapL = L[k] ? JSON.parse(JSON.stringify(L[k])) : null;
+    var snapW = W[k] ? JSON.parse(JSON.stringify(W[k])) : null;
+    var snapS = (window.S && S.words && S.words[k]) ? JSON.parse(JSON.stringify(S.words[k])) : null;
+    var wasLib = !!(L[k] && L[k].lib) || !!snapS;
     delete L[k];
     delete W[k];
     writeStore(K_LEARN, L);
     writeStore(K_KNOW, W);
     if (wasLib) libRemove(word);
     refresh();
+    hkUndoBar('اتشالت «' + word + '»', function () {
+      if (snapL) L[k] = snapL;
+      if (snapW) W[k] = snapW;
+      writeStore(K_LEARN, L);
+      writeStore(K_KNOW, W);
+      if (snapS && window.S && S.words) { S.words[k] = snapS; try { if (typeof window.save === "function") window.save(); } catch (e) {} }
+      try { if (typeof window.renderMine === "function") window.renderMine(); } catch (e) {}
+      try { if (typeof window.renderHome === "function") window.renderHome(); } catch (e) {}
+      refresh();
+    });
   }
 
   /* ================= CSS ================= */

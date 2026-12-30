@@ -80,7 +80,12 @@ function leftWords(n){
   return n+' كلمة فاضلة';
 }
 function toggleVocabWord(key,en,btn){
-  if(S.words[key]){delete S.words[key];toast("اتشالت من مكتبتك");}
+  if(S.words[key]){
+    var _snap=JSON.parse(JSON.stringify(S.words[key]));
+    delete S.words[key];
+    if(typeof hkUndoBar==="function") hkUndoBar('اتشالت «'+(_snap.en||key)+'»',function(){ S.words[key]=_snap; save(); try{renderVocab();}catch(e){} try{renderMine();}catch(e){} try{renderHome();}catch(e){} });
+    else toast("اتشالت من مكتبتك");
+  }
   else{S.words[key]={en:en,ar:(VOCAB[vocabLevel]||[]).filter(function(p){return norm(p[0])===key;}).map(function(p){return p[1];})[0]||"",story:"",ctx:"",ts:Date.now()};toast("اتضافت لمكتبتك ✓");}
   save();renderVocab();renderHome();renderMine();
 }
