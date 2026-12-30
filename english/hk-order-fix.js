@@ -193,7 +193,7 @@
         LES.all = LES.all || { correct: 0, total: 0, wrong: [] };
         LES.all.total++;
         if (ok) { LES.correct++; LES.all.correct++; }
-        else { if (LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة", ex: it }); }
+        else { if (LES.wrong) LES.wrong.push({ word: it.answer, why: "ترتيب الجملة", ex: it, q: "رتّب الكلمات جملة صحيحة", given: ans, correct: it.answer }); }
       }
     } catch (e) {}
 

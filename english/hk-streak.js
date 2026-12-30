@@ -101,8 +101,33 @@
       '</div>';
     if (card.innerHTML !== html) { card.innerHTML = html; }
   }
+  /* شريط في المسار — الهيدر القديم (الشيب) بيتشال على الموبايل، فالشريط ده
+     هو اللي بيبان دايماً: 🔥 3 يوم متواصل · أطول سلسلة 5 */
+  function paintStrip(n) {
+    var host = document.getElementById("s-path");
+    if (!host) { return; }
+    var wrap = host.querySelector(".pathwrap");
+    if (!wrap) { return; }
+    var el = document.getElementById("hkstStrip");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "hkstStrip";
+      el.className = "hkst-strip";
+      el.style.cssText = "display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 13px;border-radius:14px;" +
+        "background:rgba(255,150,0,.12);border:1px solid rgba(255,150,0,.35);font-weight:800;font-size:13.5px;line-height:1.3";
+      wrap.insertBefore(el, wrap.firstChild);
+    }
+    var best = longest();
+    var html = '<span style="font-size:17px;line-height:1">🔥</span>' +
+      '<span style="flex:1;min-width:0">' + (n ? arDay(n) + " متواصل" : "ابدأ سلسلتك النهارده") +
+      '<span style="display:block;font-weight:600;font-size:11.5px;opacity:.8;margin-top:2px">' +
+      (n ? "خلّي السلسلة مكمّلة: درس أو مراجعة كل يوم" : "خلص درس أو مراجعة النهارده") +
+      (best > n ? " · أطول سلسلة: " + arDay(best) : "") + '</span></span>';
+    if (el.innerHTML !== html) { el.innerHTML = html; }
+  }
   function paint() {
     var n = count();
+    try { paintStrip(n); } catch (e) {}
     try { paintChip(n); } catch (e) {}
     try { paintCard(n); } catch (e) {}
   }

@@ -97,7 +97,23 @@
   function score(it, ok, box) {
     try { LES.all = LES.all || { correct: 0, total: 0, wrong: [] }; LES.all.total++; } catch (e) {}
     if (ok) { try { LES.correct++; LES.all.correct++; } catch (e) {} }
-    else { try { LES.wrong.push({ word: it.w, why: it.why || '', ex: it }); } catch (e) {} }
+    else { try {
+      /* التفاصيل اللي بتظهر في شاشة النتيجة: السؤال، اللي اخترته، الإجابة الصح */
+      var _given = '';
+      try {
+        var _bad = box ? box.querySelector('.opt.bad') : null;
+        var _sel = box ? box.querySelector('.opt.sel') : null;
+        var _inp = box ? box.querySelector('#hkSpellIn') : null;
+        if (_bad) { _given = (_bad.textContent || '').trim(); }
+        else if (_sel) { _given = (_sel.textContent || '').trim(); }
+        if (_inp && _inp.value) { _given = String(_inp.value); }
+      } catch (e2) {}
+      var _q = it.type === 'spell' ? 'اسمع الكلمة واكتبها صح'
+             : (it.type === 'listen' ? 'اسمع الكلمة واختارها'
+             : (it.type === 'meaning' ? ('إيه معنى ' + it.w + '؟') : ''));
+      var _cor = (it.options && it.options[it.answer] != null) ? String(it.options[it.answer]) : String(it.w || '');
+      LES.wrong.push({ word: it.w, why: it.why || '', ex: it, q: _q, given: _given, correct: _cor });
+    } catch (e) {} }
     try { if (typeof feedback === 'function') { feedback(ok, it.why || '', box); } } catch (e) {}
     try { if (typeof continueBtn === 'function') { continueBtn(box); } } catch (e) {}
   }

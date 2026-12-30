@@ -310,7 +310,8 @@ function hkWrongList(list){
   var h='<div class="sec-title">مراجعة الأخطاء · '+out.length+' سؤال</div>';
   out.forEach(function(w){
     h+='<div class="card" style="margin:0 0 10px;padding:14px">'+
-      (w.q?'<div class="qtext" style="font-size:15px;margin:0 0 8px">'+hkEscX(w.q)+'</div>':'')+
+      (w.q?'<div class="qtext" style="font-size:15px;margin:0 0 8px">'+hkEscX(w.q)+'</div>':
+        (w.word?'<div class="en" style="margin:0 0 8px">'+hkEscX(w.word)+'</div>':''))+
       (w.given?'<div class="ar" style="color:#FF9C8B">إجابتك: '+hkEscX(w.given)+'</div>':'')+
       (w.correct?'<div class="en" style="color:#3FD4C0">الصح: '+hkEscX(w.correct)+'</div>':'')+
       (w.why?'<div class="ar" style="opacity:.85;margin-top:4px">الشرح: '+hkEscX(w.why)+'</div>':'')+
