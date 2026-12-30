@@ -120,7 +120,13 @@
     var text = el('rText');
     scr.insertBefore(d, text ? text.nextSibling : null);
     el('hkPrev').onclick = function () { go(P.cur - 1); };
-    el('hkNext').onclick = function () { go(P.cur + 1); };
+    /* «التالي»: صفحة جوه الفصل، وفي آخر صفحة بينقل للفصل اللي بعده (أو يفتح
+       اختبار الكلمات في آخر فصل). قبل كده كان بيبقى disabled في آخر صفحة والمستخدم يقف. */
+    el('hkNext').onclick = function () {
+      if (P.cur < (P.pages.length || 1) - 1) { go(P.cur + 1); return; }
+      try { if (typeof nextChapter === 'function') { nextChapter(); return; } } catch (e) {}
+      try { go('s-path'); } catch (e) {}
+    };
 
     /* سوايب أفقي على منطقة النص */
     var sx = 0, sy = 0, moved = false;
@@ -162,7 +168,22 @@
     if (cnt) { cnt.textContent = (P.cur + 1) + ' / ' + n; }
     var pv = el('hkPrev'), nx = el('hkNext');
     if (pv) { pv.disabled = P.cur === 0; }
-    if (nx) { nx.disabled = P.cur >= n - 1; }
+    if (nx) {
+      /* ممنوع زرار تنقّل مقفول: النص بيقول هو هيعمل إيه */
+      nx.disabled = false;
+      try {
+        if (P.cur < n - 1) { nx.textContent = T('التالي ›', 'Next ›'); }
+        else {
+          var lastCh = true;
+          try { lastCh = !window.R || !R.story || !R.story.chapters || R.ch >= R.story.chapters.length - 1; } catch (e) { lastCh = true; }
+          var hasLesson = false;
+          try { hasLesson = !!(typeof lessonOf === 'function' && R.story && lessonOf(R.story.id)); } catch (e) { hasLesson = false; }
+          nx.textContent = lastCh ? (hasLesson ? T('اختبار الكلمات ›', 'Word test ›') : T('خلّص القصة ›', 'Finish ›'))
+                                  : T('الفصل اللي بعده ›', 'Next chapter ›');
+          if (lastCh) { try { if (typeof hkStepMark === 'function' && R.story) hkStepMark(R.story.id, 2); } catch (e) {} }
+        }
+      } catch (e) { nx.textContent = T('التالي ›', 'Next ›'); }
+    }
 
     /* مؤشر جنب عنوان الفصل */
     /* مؤشر الصفحات في شريط التنقّل بس (#hkPageCnt). كان فيه بادج تاني جنب عنوان الفصل
