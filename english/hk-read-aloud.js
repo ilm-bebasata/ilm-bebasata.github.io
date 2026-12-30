@@ -67,9 +67,11 @@
       + "#" + OV_ID + "{position:fixed;inset:0;z-index:9998;background:rgba(8,12,16,.86);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl}"
       + "#" + OV_ID + " .hkr-card{display:block!important;width:100%;max-width:390px;background:#121A20;border:1px solid #22303A;border-radius:18px;padding:18px 16px 16px;color:#EAF2F5;box-shadow:0 18px 50px rgba(0,0,0,.5)}"
       + "#" + OV_ID + " .hkr-card>*{display:block;width:auto}"
-      + "#s-read .controls{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;bottom:0!important}"
-      + "#s-read .controls #hkPlayRow{padding-bottom:0}"
-      + "#s-read #rReadAloud,#s-read #rPlay{min-height:46px}"
+      /* الشريط كان بارتفاع ثابت 56px و overflow:hidden، فصف الأزرار (50px)
+         كان بيتقص من تحت والنص بيتقطع. بنخلي الارتفاع تلقائي + أمان الشاشة. */
+      + "#s-read .controls{height:auto!important;min-height:56px!important;overflow:visible!important;"
+      + "padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;bottom:0!important}"
+      + "#s-read .controls #hkPlayRow{flex-wrap:nowrap!important}"
       + "#" + OV_ID + " .hkr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}"
       + "#" + OV_ID + " .hkr-ttl{font-size:15px;font-weight:800}"
       + "#" + OV_ID + " .hkr-cnt{font-size:12px;font-weight:800;color:#9FB4BE;direction:ltr}"
