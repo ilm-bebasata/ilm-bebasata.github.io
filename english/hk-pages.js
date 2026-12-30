@@ -97,9 +97,16 @@
     });
     var prevN = (P.pages && P.pages.length) || 0;
     var prevCur = P.cur || 0;
+    /* الفصل اتغيّر؟ نبدأ من أول صفحة مهما كان عدد الصفحات.
+       قبل كده لو عدد صفحات الفصل الجديد = عدد القديم، كنا بنحافظ على رقم الصفحة،
+       فالمستخدم كان بيفتح الفصل الجديد على آخر صفحة (أو على صفحة فاضية). */
+    var chKey = "";
+    try { chKey = (window.R && R.story ? R.story.id : "") + ":" + (window.R ? R.ch : 0); } catch (e) { chKey = ""; }
+    var sameCh = (P.chKey === chKey);
+    P.chKey = chKey;
     P.pages = pages;
-    /* نفس عدد الصفحات = نفس التقسيم: سيب المستخدم في مكانه */
-    P.cur = (prevN === pages.length) ? Math.min(prevCur, Math.max(0, pages.length - 1)) : 0;
+    P.cur = (sameCh && prevN === pages.length) ? Math.min(prevCur, Math.max(0, pages.length - 1)) : 0;
+    if (P.cur >= pages.length) { P.cur = Math.max(0, pages.length - 1); }
     paint();
     /* تمريرة تانية بعد ما التخطيط يستقر (الخطوط بتتحمّل والتغليف بيتغيّر) */
     if (!P.again) {
