@@ -127,11 +127,37 @@
     var b = mk('button', null, 'hkCont');
     b.type = 'button';
     b.innerHTML = '<span aria-hidden="true">▶</span> كمّل من حيث وقفت';
+    /* «كمّل من حيث وقفت» لازم يفتح أي حاجة كانت آخر مرة: قصة من المسار أو حوار.
+       قبل كده كان بينادي openStory في try/catch فاضي — لو آخر حاجة كانت حوار،
+       openStory بترفض وترجع، فالزرار كان بيسكت تمامًا. */
     b.onclick = function () {
       var id = null;
       try { id = localStorage.getItem(LS_LAST); } catch (e) {}
-      if (id && typeof window.openStory === 'function') {
-        try { window.openStory(id); return; } catch (e) {}
+      if (id) {
+        var st = null;
+        try {
+          var all = window.STORIES || [];
+          for (var i = 0; i < all.length; i++) { if (all[i] && all[i].id === id) { st = all[i]; } }
+        } catch (e) {}
+        var isTalk = st && (st.kind === "dialogue" || st.isDialogue);
+        if (isTalk) {
+          try {
+            if (window.hkDialogues && typeof window.hkDialogues.open === "function") { window.hkDialogues.open(); return; }
+            if (typeof window.go === "function") { window.go("s-talk"); return; }
+          } catch (e) {}
+        }
+        if (st && typeof window.openStory === "function") {
+          try { window.openStory(id); return; }
+          catch (e) {
+            try { if (typeof window.toastMsg === "function") { window.toastMsg("مش قادر أفتح «" + (st.titleAr || st.title || id) + "» — رجعت للمسار"); } } catch (e2) {}
+          }
+        }
+        if (!st) {
+          /* مش لاقيها في القصص: يمكن حوار */
+          try {
+            if (window.hkDialogues && typeof window.hkDialogues.open === "function") { window.hkDialogues.open(); return; }
+          } catch (e) {}
+        }
       }
       var cur = q('#pathList .pnode.cur') || q('#pathList .pnode:not(.locked)');
       if (cur) { cur.click(); return; }
@@ -139,7 +165,8 @@
         try { window.pathStart(); return; } catch (e) {}
       }
       var sb = q('#s-path .startbtn');
-      if (sb) { sb.click(); }
+      if (sb) { sb.click(); return; }
+      try { if (typeof window.toastMsg === "function") { window.toastMsg("مفيش حاجة نكملها — اختار درس من المسار"); } } catch (e) {}
     };
     var banner = wrap.querySelector('.unitbanner');
     if (banner) { wrap.insertBefore(b, banner); }
