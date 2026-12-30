@@ -23,8 +23,16 @@ function openStory(id){
   var st=STORIES.filter(function(x){return x.id===id;})[0];
   if(!st) return;
   var les=lessonOf(id);
-  if(les){ LES.story=st; renderIntro(les); go("s-intro"); }
-  else { startStory(id); }
+  /* لو القصة ليها موضع محفوظ، ندخل القارئ على طول من الموضع ده
+     بدل ما نعيد مقدمة الدرس كل مرة (كانت بتخلي المستخدم يفتح القصة مرتين). */
+  var hasPos=false;
+  try{
+    var rp=JSON.parse(localStorage.getItem("hk_rpos_v1")||"{}")[id];
+    if(rp && Object.keys(rp).length) hasPos=true;
+  }catch(e){}
+  try{ if(window.S && S.pos && S.pos[id]>0) hasPos=true; }catch(e){}
+  if(les && !hasPos){ LES.story=st; renderIntro(les); go("s-intro"); }
+  else { if(les) LES.story=st; startStory(id); }
 }
 function startStory(id){
   R.story=STORIES.filter(function(s){return s.id===id;})[0];
