@@ -177,7 +177,7 @@
     var bg = document.createElement("div");
     bg.className = "hkp-bg";
     bg.id = "hkpBg";
-    bg.addEventListener("click", close);
+    bg.addEventListener("click", function (e) { if (e.target === bg) { close(); } });
 
     var sheet = document.createElement("div");
     sheet.className = "hkp-sheet";
@@ -194,6 +194,30 @@
     document.body.appendChild(bg);
     document.body.appendChild(sheet);
     document.body.appendChild(fab);
+    /* أزرار الشيت كانت بتضيع: أي إعادة رسم بتشيل الهاندلر المباشر، وأي
+       هاندلر عام على المستند بيقفل الشيت في نفس الضغطة. المستمع ده بيشتغل
+       في مرحلة capture وبيمنع الانتشار، فالصفوف بتفتح اللي المفروض تفتحه. */
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      if (!t.closest("#hkpSheet")) { return; }
+      var el = t.closest("[data-act],[data-lv],[data-story]");
+      if (!el) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      if (el.disabled) { return; }
+      var a = el.getAttribute("data-act");
+      if (a) {
+        if (a === "wordtest") { renderPick(); }
+        else if (a === "placement") { startPlacement(); }
+        else if (a === "review") { renderReview(); }
+        return;
+      }
+      var lv = el.getAttribute("data-lv");
+      if (lv) { LV = lv; renderPick(); return; }
+      var sid = el.getAttribute("data-story");
+      if (sid) { startQuiz(sid); return; }
+    }, true);
     /* نسخ ثابتة جوه الصفحة (مش عايمة): المسار والمكتبة. الزرار العايم بيقعد فوق الكروت على الشاشة الضيقة */
     (function mountPathButton(){
       function mk(id, txtAr, txtEn){
@@ -288,7 +312,6 @@
     }
     h += '<div class="hkp-foot">حكايات · علم ببساطة</div>';
     body(h);
-    bindHome();
   }
   function tile(act, ic, t, s) {
     return '<button type="button" class="hkp-tile" data-act="' + act + '">' +
@@ -329,12 +352,6 @@
         '<span class="hkp-due">' + n + " أسئلة</span></button>";
     });
     body(h);
-    UI.body.querySelectorAll("[data-lv]").forEach(function (b) {
-      b.addEventListener("click", function () { LV = b.getAttribute("data-lv"); renderPick(); });
-    });
-    UI.body.querySelectorAll("[data-story]").forEach(function (b) {
-      b.addEventListener("click", function () { startQuiz(b.getAttribute("data-story")); });
-    });
   }
 
   /* ---------- تشغيل الاختبار ---------- */
