@@ -905,6 +905,13 @@
   }
   /* الضغط على مستوى مقفول بيفتح رسالة فيها الشرط وزرار للاختبار —
      قبل كده كان توست بيختفي في ثانيتين ومفيش أي طريقة يعرف منها إيه المطلوب. */
+  function prevLevelOf(code) {
+    try {
+      var i = ORDER.indexOf(norm(code));
+      if (i > 0) { return ORDER[i - 1]; }
+      return userLevel();
+    } catch (e) { return userLevel(); }
+  }
   function openLockNote(code) {
     try { closeLockNote(); } catch (e) {}
     lockNoteCSS();
@@ -916,7 +923,9 @@
     box.setAttribute('aria-modal', 'true');
     box.setAttribute('dir', isEn() ? 'ltr' : 'rtl');
     /* t() بيستبدل {a} بنفسه — الاستبدال اليدوي كان بيلاقيها متشالة فيطلع الفراغ */
-    var why = t('lockWhy', userLevel());
+    /* المستوى اللي قبله مباشرة: B2 بعد B1 · C1 بعد B2 · C2 بعد C1
+       (قبل كده كان بياخد مستواك الحالي، فـC1 كان بيقول «بيفتح لما تخلص A2») */
+    var why = t('lockWhy', prevLevelOf(code));
     var hasTest = false;
     try { hasTest = !!(window.HKLevelTest && typeof window.HKLevelTest.open === 'function'); } catch (e) {}
     var html2 = '<div class="hklk-note-t">' + esc(t('lockTitle')) + ' · ' + esc(norm(code)) + '</div>' +

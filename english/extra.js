@@ -246,7 +246,7 @@ function hkUndoBar(msg, undo){
   b.style.cssText="border:0;border-radius:10px;padding:8px 12px;background:#3FD4C0;color:#07201D;font:800 14px/1 inherit;cursor:pointer";
   bar.appendChild(t); bar.appendChild(b); document.body.appendChild(bar);
   var done=false;
-  var timer=setTimeout(function(){ done=true; if(bar.parentNode) bar.parentNode.removeChild(bar); },5000);
+  var timer=setTimeout(function(){ done=true; if(bar.parentNode) bar.parentNode.removeChild(bar); },7000);
   b.onclick=function(){ if(done) return; done=true; clearTimeout(timer); if(bar.parentNode) bar.parentNode.removeChild(bar); try{undo();}catch(e){} };
 }
 function delWord(k){
