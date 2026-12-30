@@ -20,6 +20,10 @@ function posByContext(codes,word,ctx){
   var SUBJ={he:1,she:1,it:1,they:1,i:1,we:1,you:1,who:1};
   var AUX={is:1,am:1,are:1,was:1,were:1,be:1,been:1,being:1,have:1,has:1,had:1,do:1,does:1,did:1,will:1,would:1,shall:1,should:1,can:1,could:1,may:1,might:1,must:1,not:1,"n't":1,to:1,never:1,also:1,just:1};
   var has=function(x){return c.indexOf(x)>=0;};
+  /* «a small cat»: أداة قبلها + اسم بعدها + الكلمة ينفع صفة → صفة مش اسم */
+  try{
+    if(prev&&DET[prev]&&has("a")&&has("n")&&next&&window.HK_POS&&(window.HK_POS[next]||"").indexOf("n")>=0) return "adjective";
+  }catch(e){}
   if(prev&&DET[prev]&&has("n")) return "noun";
   /* صفة قبل الكلمة + الكلمة ينفع اسم → اسم: «a red rose» مش فعل */
   try{
