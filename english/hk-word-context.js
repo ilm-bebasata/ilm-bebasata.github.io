@@ -104,12 +104,21 @@
       .replace(/[^\u0621-\u064A]/g, "")
       .trim();
   }
+  /* هيكل الكلمة: من غير الحروف الضعيفة (ا و ي ئ ء) والهاء الأخيرة
+     «حيطة» → ح ط   ·   «الحائط» → ح ط   (نفس الجذر، عامية/فصحى) */
+  function arSk(s) {
+    return arNorm(s)
+      .replace(/[\u0627\u0648\u064A\u0621\u0626\u0624]/g, "")
+      .replace(/\u0647$/, "");
+  }
   function sameAr(a, b) {
     a = arNorm(a); b = arNorm(b);
     if (!a || !b) { return false; }
     if (a === b) { return true; }
     if (a.length >= 3 && b.indexOf(a) >= 0) { return true; }
     if (b.length >= 3 && a.indexOf(b) >= 0) { return true; }
+    var ka = arSk(a), kb = arSk(b);
+    if (ka && ka === kb && ka.length >= 2) { return true; }
     return false;
   }
   function show(el, tr, ar) {
