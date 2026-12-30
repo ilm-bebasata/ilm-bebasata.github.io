@@ -69,9 +69,9 @@
       + "#" + OV_ID + " .hkr-card>*{display:block;width:auto}"
       /* الشريط كان بارتفاع ثابت 56px و overflow:hidden، فصف الأزرار (50px)
          كان بيتقص من تحت والنص بيتقطع. بنخلي الارتفاع تلقائي + أمان الشاشة. */
-      + "#s-read .controls{height:auto!important;min-height:56px!important;overflow:visible!important;"
+      + "body #s-read .controls{height:auto!important;min-height:56px!important;overflow:visible!important;"
       + "padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;bottom:0!important}"
-      + "#s-read .controls #hkPlayRow{flex-wrap:nowrap!important}"
+      + "body #s-read .controls #hkPlayRow{flex-wrap:nowrap!important}"
       + "#" + OV_ID + " .hkr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}"
       + "#" + OV_ID + " .hkr-ttl{font-size:15px;font-weight:800}"
       + "#" + OV_ID + " .hkr-cnt{font-size:12px;font-weight:800;color:#9FB4BE;direction:ltr}"
