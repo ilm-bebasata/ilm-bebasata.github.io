@@ -30,10 +30,12 @@
 
     var wrap = document.createElement("div");
     wrap.id = "hkNextWrap";
-    wrap.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(8,12,16,.82);display:flex;align-items:flex-end;justify-content:center;padding:16px;backdrop-filter:blur(3px)";
+    /* شيت صغير تحت، من غير تعتيم كامل: الاحتفال (XP والدقة والنجوم) لازم يبان.
+       وبيظهر بعد ثانيتين عشان المستخدم يشوف إنجازه الأول. */
+    wrap.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:9999;background:transparent;display:flex;align-items:flex-end;justify-content:center;padding:10px 12px 14px;pointer-events:none";
 
     var card = document.createElement("div");
-    card.style.cssText = "width:100%;max-width:460px;background:#101a20;border:1px solid rgba(31,191,160,.35);border-radius:20px;padding:18px 16px 16px;box-shadow:0 -8px 40px rgba(0,0,0,.5)";
+    card.style.cssText = "width:100%;max-width:420px;background:#101a20;border:1px solid rgba(31,191,160,.35);border-radius:18px;padding:12px 14px 12px;box-shadow:0 -6px 28px rgba(0,0,0,.42);pointer-events:auto";
 
     var title = document.createElement("div");
     title.style.cssText = "font-weight:800;font-size:18px;color:#EAF6F3;margin-bottom:6px;text-align:center";
@@ -78,7 +80,11 @@
     card.appendChild(secondary);
     card.appendChild(auto);
     wrap.appendChild(card);
+    wrap.style.opacity = "0";
     document.body.appendChild(wrap);
+    setTimeout(function () {
+      try { wrap.style.transition = "opacity .25s ease"; wrap.style.opacity = "1"; } catch (e) {}
+    }, 2000);
 
     /* انتقال تلقائي بعد ٧ ثواني لو المستخدم سابه (بس لو في قصة بعدها) */
     if (n.next) {
