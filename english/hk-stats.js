@@ -104,7 +104,8 @@
           '<div class="hks-card"><b>' + ar(d.left) + '</b><span>درس فاضل</span></div>' +
         '</div>' +
         '<div class="hks-sec">نشاط آخر ٧ أيام</div>' +
-        '<div class="hks-bars">' + bars + '</div>' +
+        ((d.weekWords + d.weekLessons) ? ('<div class="hks-bars">' + bars + '</div>')
+          : '<div class="hks-empty" style="padding:18px 14px">لسه مفيش نشاط الأسبوع ده — أول درس وهتبدأ تظهر هنا.</div>') +
         '<div class="hks-grid" style="margin-top:10px">' +
           '<div class="hks-card"><b>' + ar(d.weekWords) + '</b><span>كلمة اتلمست الأسبوع ده</span></div>' +
           '<div class="hks-card"><b>' + ar(d.weekLessons) + '</b><span>درس خلصته الأسبوع ده</span></div>' +
