@@ -15,8 +15,10 @@
     '#introBody .card.gram::before{content:"📐 القاعدة";display:inline-block;' +
       'font:800 11.5px/1 Cairo,system-ui,sans-serif;color:#FFC46B;background:rgba(255,183,77,.16);' +
       'border:1px solid rgba(255,183,77,.45);border-radius:999px;padding:4px 10px;margin:0 0 8px}',
+    '#introBody .card.gram .gt,#introBody .card.gram .gb{direction:rtl!important;unicode-bidi:isolate!important;text-align:right!important}',
     '#introBody .card.gram .gt{color:#FFD79A!important;font-weight:900!important}',
     '#introBody .card.gram .gb{color:#F6E7CE!important}',
+    '#introBody .card.gram .gb bdi{unicode-bidi:isolate}',
     /* ٢) الشرح بعد الإجابة في التمارين والكويز — نفس اللون */
     '#fb.on{background:rgba(255,183,77,.13)!important;border:1px solid rgba(255,183,77,.45)!important;' +
       'border-inline-start:4px solid #FFB74D!important;color:#FFE9C9!important;border-radius:14px!important}',
