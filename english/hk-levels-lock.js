@@ -999,7 +999,9 @@
       }
     }
 
-    var card = tgt.closest('#levelsList .card.lvl');
+    /* الشيبس في شاشة المستويات هي `.lvl` مش `.card.lvl` — الشرط القديم
+       كان بيفوّت الضغطة تماماً، فالمستوى المقفول ما بيردّش بأي رسالة. */
+    var card = tgt.closest('#levelsList .lvl, #levelsList .card.lvl');
     if (card) {
       var code = codeOfLevelCard(card);
       /* كارت مقفول بيرد دايمًا — حتى لو المستخدم لسه ماختارش مستوى */
