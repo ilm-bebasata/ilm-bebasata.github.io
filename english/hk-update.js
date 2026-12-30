@@ -55,12 +55,15 @@
       var done = false;
       function reload() { if (done) { return; } done = true; location.reload(); }
       try {
+        /* نستنى الـSW الجديد ياخد التحكم (skipWaiting + clients.claim) قبل الـreload،
+           وإلا الصفحة بترجع تتحمّل من النسخة القديمة وتفضل على نفس البيلد. */
+        navigator.serviceWorker.addEventListener('controllerchange', function () { setTimeout(reload, 500); });
         navigator.serviceWorker.getRegistration().then(function (reg) {
           var p = reg && reg.update ? reg.update() : Promise.resolve();
-          p.then(function () { setTimeout(reload, 800); }).catch(reload);
+          p.then(function () { setTimeout(reload, 2500); }).catch(reload);
         }).catch(reload);
       } catch (e) { reload(); }
-      setTimeout(reload, 4000);
+      setTimeout(reload, 6000);
     });
     document.body.appendChild(bar);
     try { localStorage.setItem('hk_upd_seen', String(server || 0)); } catch (e) {}

@@ -1,4 +1,4 @@
-var CACHE='hakayat-v563';
+var CACHE='hakayat-v564';
 var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js'];
 /* التحميل المسبق بقى ١٢ ملف أساسي بدل ~١٤٠: الباقي بيتخزن عند أول استخدام (netFetch).
    الـprecache القديم كان بينافس تحميل التطبيق نفسه في أول فتح (90 سكربت). */
@@ -23,7 +23,7 @@ self.addEventListener('fetch',function(e){
   /* أي فتح صفحة: من الشبكة الأول. قبل كده كان الـHTML بيتاخد من الكاش،
      فالمستخدم يقعد على نسخة قديمة من غير ما يعرف (سبب سكرين «2 قصة»). */
   if(e.request.mode==='navigate'){
-    e.respondWith(fetch(e.request).then(function(resp){
+    e.respondWith(fetch(e.request,{cache:'no-cache'}).then(function(resp){
       var copy=resp.clone();
       caches.open(CACHE).then(function(c){c.put(e.request,copy);});
       return resp;
@@ -37,7 +37,7 @@ self.addEventListener('fetch',function(e){
   var asset=/\.(js|css)$/i.test(url.pathname);
   var net=same&&(asset||NET.some(function(f){return url.pathname.endsWith(f.split('?')[0]);}));
   if(net){
-    e.respondWith(fetch(e.request).then(function(resp){
+    e.respondWith(fetch(e.request,{cache:'no-cache'}).then(function(resp){
       var copy=resp.clone();
       caches.open(CACHE).then(function(c){c.put(e.request,copy);});
       return resp;
