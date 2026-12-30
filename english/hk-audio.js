@@ -15,7 +15,8 @@
   var NET_TIMEOUT = 7000;   /* مهلة قصيرة: مفيش انتظار للأبد ورا «بنجهّز الصوت…» */
   var CACHE = "hk-audio-v2";
   var ids = window.HK_AUDIO_IDS || [];
-  var mem = {};       // id -> {url, map, total}
+  var mem = {};       // id -> {url, map, total, words}
+  var wmap = {};      // id -> { "ch:si" -> [{w,start,end}] }  (توقيت الكلمات، بيتحمّل مرة واحدة)
   var pending = {};   // id -> Promise
   var el = null;
   var curId = null;
@@ -88,11 +89,62 @@
         map = j.sentences || [];
         total = j.total || 0;
       } catch (e) {}
-      mem[id] = { url: url, map: map, total: total };
+      mem[id] = { url: url, map: map, total: total, words: null };
+      loadWords(id);
       return mem[id];
     })();
     pending[id].catch(function () { delete pending[id]; });
     return pending[id];
+  }
+
+  /* توقيت الكلمات: ملف صغير لكل قصة، بيتحمّل لما القصة تفتح بس.
+     لو فشل (نت وقع) بنكمل بتوقيت الجملة عادي ومن غير أي رسالة. */
+  function loadWords(id) {
+    if (wmap[id] || pending["w:" + id]) return;
+    pending["w:" + id] = (async function () {
+      try {
+        var blob = await getBlob(id + ".words.json");
+        var j = JSON.parse(await blob.text());
+        var m = {};
+        (j.sentences || []).forEach(function (s) {
+          m[s.ch + ":" + s.si] = s.words || null;
+        });
+        wmap[id] = m;
+        if (mem[id]) mem[id].words = m;
+      } catch (e) {}
+    })();
+    pending["w:" + id].catch(function () { delete pending["w:" + id]; });
+  }
+
+  function wordOn(si, t) {
+    var m = curId && wmap[curId];
+    if (!m) return;
+    var ch = (window.R && typeof R.ch === "number") ? R.ch : null;
+    var list = (ch == null) ? null : m[ch + ":" + si];
+    if (!list || !list.length) return;
+    var box = null;
+    var sents = document.querySelectorAll("#rText .sent");
+    for (var i = 0; i < sents.length; i++) { if (+sents[i].dataset.s === si) { box = sents[i]; break; } }
+    if (!box) return;
+    var els = box.querySelectorAll(".w");
+    if (!els.length) return;
+    var idx = -1;
+    for (var k = 0; k < list.length && k < els.length; k++) {
+      if (t >= list[k].start && t < list[k].end) { idx = k; break; }
+    }
+    if (idx < 0) {
+      /* بين كلمتين أو بعد آخر كلمة: نثبّت على أقرب كلمة عدّت */
+      for (var k2 = list.length - 1; k2 >= 0; k2--) { if (t >= list[k2].start) { idx = k2; break; } }
+    }
+    for (var j = 0; j < els.length; j++) {
+      var on = (j === idx);
+      if (on !== els[j].classList.contains("on")) els[j].classList.toggle("on", on);
+    }
+  }
+
+  function wordClear() {
+    var n = document.querySelectorAll("#rText .w.on");
+    for (var i = 0; i < n.length; i++) n[i].classList.remove("on");
   }
 
   function rangeOf(d, ch) {
@@ -152,6 +204,7 @@
       }
     } catch (e) {}
     hl(s.si);
+    wordOn(s.si, t);
   }
 
   function finish() {
@@ -159,6 +212,7 @@
     playing = false;
     stopAt = 0;
     hlClear();
+    wordClear();
     try { if (window.R) R.playing = false; } catch (e) {}
     paint();
     if (typeof onChapterFinished === "function") { try { onChapterFinished(); } catch (e) {} }
@@ -169,6 +223,7 @@
     playing = false;
     stopAt = 0;
     hlClear();
+    wordClear();
     try { if (window.R) R.playing = false; } catch (e) {}
     paint();
   }

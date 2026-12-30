@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var BUILD = '1.0.10 · build 68 · 2026-12-30';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
+  var BUILD = '1.0.10 · build 69 · 2026-12-30';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
   var KEY = 'hk_build';
   window.HK_BUILD = BUILD;
 
