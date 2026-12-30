@@ -46,7 +46,9 @@ function startStory(id){
    والترتيب. بنلفّه في <bdi dir="ltr"> عشان يفضل مكانه زي ما هو مكتوب. */
 function hkIsoLatin(str){
   var t=String(str==null?"":str);
-  return t.replace(/[\x21-\x7E][\x20-\x7E]*/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>';});
+  /* الأقواس والفاصلة كانت بتتشال مع الكلمة الإنجليزية فبتتلخبط في العربي —
+     بنعزل حروف/أرقام إنجليزي بس، والعلامات تفضل في سياق العربي. */
+  return t.replace(/[A-Za-z0-9][A-Za-z0-9'\u2019.\- ]*[A-Za-z0-9]|[A-Za-z0-9]/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>';});
 }
 
 function renderIntro(les){
