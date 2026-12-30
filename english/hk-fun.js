@@ -265,7 +265,7 @@
     var l = document.createElement('link');
     l.id = 'hkf-css';
     l.rel = 'stylesheet';
-    l.href = 'hk-fun.css?v=3';
+    l.href = 'hk-fun.css?v=4';
     document.head.appendChild(l);
   }
 
@@ -636,6 +636,7 @@
     var title = last ? 'خلصت القصة!' : 'خلصت الفصل!';
     var sub = story.title + ((story.chapters[ch] && story.chapters[ch].title) ? ' · ' + story.chapters[ch].title : '');
     var ov = el('div', 'hkf-ov');
+    /* البانر بيختفي لوحده بعد 2.4 ثانية — مش محتاج دوسة */
     ov.innerHTML = '<div class="hkf-card" role="dialog" aria-modal="true" aria-label="' + title + '">' +
       '<div class="hkf-foxwrap">' + fox(104, true) + '</div>' +
       '<h2 class="hkf-ttl">' + title + '</h2>' +
@@ -663,6 +664,10 @@
       if (t.closest('[data-go]')) { kill(ov); lock(false); goNext(last); return; }
       if (t === ov || t.closest('[data-x]')) { kill(ov); lock(false); }
     });
+    /* البانر بيختفي لوحده بعد 2.4 ثانية — مش لازم يدوس «اقفل» */
+    setTimeout(function () {
+      try { if (ov && ov.parentNode && !ov.__goed) { kill(ov); lock(false); } } catch (e) {}
+    }, 2400);
     RUN.shown = Date.now();
     return ov;
   }
