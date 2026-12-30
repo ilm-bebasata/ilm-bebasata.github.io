@@ -894,6 +894,15 @@ function setActive(words,i){
   clearHL();
   if(!words[i])return;
   words[i].el.classList.add("on");
+  /* الجملة كلها تتعلّم كمان: في وضع TTS كان .sent.on فاضل فالتظليل على مستوى الجملة مش باين */
+  try{
+    var sen=words[i].el.closest?words[i].el.closest(".sent"):null;
+    if(sen){
+      var all=document.querySelectorAll("#rText .sent.on");
+      for(var q=0;q<all.length;q++){ if(all[q]!==sen) all[q].classList.remove("on"); }
+      sen.classList.add("on");
+    }
+  }catch(e){}
   /* كلمة واحدة بس منوّرة في أي لحظة */
   document.querySelectorAll("#rText .w.on").forEach(function(e){ if(e!==words[i].el) e.classList.remove("on"); });
   var r=words[i].el.getBoundingClientRect();

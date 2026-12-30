@@ -244,7 +244,7 @@
       row = document.createElement("div");
       row.id = "hkPlayRow";
       /* مسافة سفلية: الزرار كان آخره عند 839 من 844، وشريط تنقّل الموبايل بيغطيه */
-      row.style.cssText = "display:flex;gap:8px;align-items:stretch;flex:1 1 auto;min-width:0;margin-bottom:calc(12px + env(safe-area-inset-bottom, 0px))";
+      row.style.cssText = "display:flex;gap:8px;align-items:stretch;flex:1 1 auto;min-width:0";
       play.parentNode.insertBefore(row, play);
       row.appendChild(play);
       play.style.flex = "1 1 auto";
