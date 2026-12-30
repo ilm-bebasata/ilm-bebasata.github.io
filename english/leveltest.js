@@ -526,7 +526,9 @@ function setLevel(code, why){
   if (typeof window.libLevel !== "undefined") window.libLevel = code;
   /* المستوى اتغيّر فعلًا: نطلع كارت المستوى الجديد */
   if (from && from !== code) {
-    try { if (window.CELEBRATE && CELEBRATE.levelUp) { CELEBRATE.levelUp(ORDER.indexOf(code) + 1); } } catch (e) {}
+    /* مش بنطلعه فوراً: كان بيغطي نتيجة اختبار المستوى في نفس اللحظة.
+       بنحتفظ بيه وبنطلعه بعد ما شاشة الاختبار تقفل. */
+    try { window.__hkPendingLevelUp = ORDER.indexOf(code) + 1; } catch (e) {}
   }
   return kept;
 }
@@ -727,6 +729,16 @@ function close(){
   document.body.style.overflow = UI.prevOverflow || "";
   UI.answered = false;
   onbShow();
+  /* مودال «وصلت لمستوى X» كان بيطلع فوق نتيجة الاختبار — بقى يطلع بعد الإغلاق */
+  try {
+    var p = window.__hkPendingLevelUp;
+    if (p) {
+      window.__hkPendingLevelUp = 0;
+      setTimeout(function () {
+        try { if (window.CELEBRATE && CELEBRATE.levelUp) { CELEBRATE.levelUp(p); } } catch (e) {}
+      }, 420);
+    }
+  } catch (e) {}
 }
 function render(){
   if (!UI.root) return;

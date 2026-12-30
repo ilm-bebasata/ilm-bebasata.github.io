@@ -1,4 +1,4 @@
-var CACHE='hakayat-v551';
+var CACHE='hakayat-v552';
 var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js'];
 /* التحميل المسبق بقى ١٢ ملف أساسي بدل ~١٤٠: الباقي بيتخزن عند أول استخدام (netFetch).
    الـprecache القديم كان بينافس تحميل التطبيق نفسه في أول فتح (90 سكربت). */

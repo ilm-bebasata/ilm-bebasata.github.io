@@ -177,7 +177,7 @@
     body(
       '<div class="card"><h3>من ملف PDF لدرس كامل</h3>' +
       '<p>اختار ملف PDF من جهازك. لو الملف نص عادي، النص بيتقرا على طول. لو الملف صور صفحات (كتب ممسوحة)، التطبيق بيحوّل الصور لنص (OCR) وبعدها بتشوف النص وتعدّله قبل ما يتحوّل درس.</p>' +
-      '<p class="stat">الحد الحالي: ' + MAX_PAGES + ' صفحة · ' + Math.round(MAX_CHARS / 1000) + ' ألف حرف.</p></div>' +
+      '<p class="stat" dir="rtl">الحد الحالي: <bdi dir="ltr">' + MAX_PAGES + '</bdi> صفحة · <bdi dir="ltr">' + Math.round(MAX_CHARS / 1000) + '</bdi> ألف حرف.</p></div>' +
       privacyNotice() +
       draftCard() +
       '<button class="big" id="hkimpPick">اختار ملف PDF</button>' +
