@@ -900,6 +900,16 @@ function setActive(words,i){
   if(r.top<120||r.bottom>window.innerHeight-140){words[i].el.scrollIntoView({block:"center",behavior:"smooth"});}
 }
 function durOf(t){return (105+58*t.length)/R.rate;}
+/* وزن الكلمة للتظليل: طولها + وقفة الترقيم اللي بعدها.
+   بنوزّع بيه المدة الحقيقية للجملة، فالسرعة بتتظبط لوحدها على أي جهاز. */
+function wWeight(w){
+  var t=String((w&&w.text)!=null?w.text:w||"");
+  var g=1+Math.min(12,t.length)/6;
+  if(/[,;:]$/.test(t))g+=0.7;
+  if(/[.!?]$/.test(t))g+=1.4;
+  return g;
+}
+function wTotal(words){var W=0;for(var k=0;k<words.length;k++){W+=wWeight(words[k]);}return W||1;}
 var playTimers=[];
 function clearTimers(){playTimers.forEach(clearTimeout);playTimers=[];}
 function stopPlay(){
@@ -986,6 +996,14 @@ function speakSentence(i){
     clearTimers();
     try{
       var act=(performance.now()-(R.sentStart||performance.now()))/1000;
+      /* معايرة من المدة الحقيقية: ms لكل وحدة وزن — بتشتغل على أي جهاز وأي سرعة */
+      var W2=wTotal(words);
+      if(act>0.5 && W2>0){
+        var per=act*1000/W2;
+        if(per>60 && per<1200){
+          R.msPerW=Math.round(((R.msPerW||216)*0.6 + per*0.4));
+        }
+      }
       var est=0; words.forEach(function(w){est+=durOf(w.text);});
       if(act>0.4 && est>0.3){
         var k=act/est;
@@ -1031,10 +1049,14 @@ function runVisual(words,i,scale){
 }
 function runTimers(words,i,scale){
   clearTimers();
-  var t=0, sc=scale||1;
+  /* معامل التوقيت: مللي لكل وحدة وزن، بيتظبط من مدة الجملة الحقيقية اللي فاتت */
+  var perW=(R.msPerW||216)*(scale||1);
+  var W=wTotal(words), t=0;
   words.forEach(function(w,k){
-    playTimers.push(setTimeout(function(){setActive(words,k);},t));
-    t+=durOf(w.text)*sc;
+    (function(k2){
+      playTimers.push(setTimeout(function(){setActive(words,k2);},t));
+    })(k);
+    t+=wWeight(w)*perW;
   });
   playTimers.push(setTimeout(function(){ if(R.playing && !synth) speakSentence(i+1); },t+250));
 }
