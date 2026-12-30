@@ -279,7 +279,7 @@
     var h = "";
     h += '<div class="hkp-sub">التقدم كله محفوظ على جهازك. الاختبار 5 أسئلة من كلمات الدرس نفسه.</div>';
     h += tile("wordtest", "✎", "اختبار كلمات الدرس", "اختار درس واختبر 5 كلمات منه — تصحيح فوري ونتيجة");
-    h += tile("placement", "◎", "اختبار تحديد المستوى", PS.placement ? ("مستواك الحالي: " + PS.placement.level + " · تقدر تعيده") : "15 سؤال من A1 لـ B1 يقولك تبدأ منين");
+    h += tile("placement", "◎", "اختبار تحديد المستوى", PS.placement ? ("مستواك الحالي: " + PS.placement.level + " · تقدر تعيده") : "20 سؤال من A1 لـ C2 يقولك تبدأ منين");
     h += tile("review", "🔁", "المراجعة المتباعدة", due ? (due + " كلمة مستنية المراجعة دلوقتي") : "الكلمات اللي بتغلط فيها بترجع بعد 1 و3 و7 أيام");
     if (PS.stats.quizzes) {
       h += '<div class="hkp-card hkp-row"><div class="hkp-grow"><div class="hkp-en" style="font-size:13.5px">اختباراتك: ' + PS.stats.quizzes +
@@ -464,7 +464,7 @@
   }
 
   function renderPlQ() {
-    head("اختبار تحديد المستوى", "15 سؤال من A1 لـ B1 — مش محتاج تجيب كل حاجة صح");
+    head("اختبار تحديد المستوى", "20 سؤال من A1 لـ C2 — مش محتاج تجيب كل حاجة صح");
     var it = PLQ[PL.i];
     var pct = Math.round((PL.i / PLQ.length) * 100);
     var h = '<div class="hkp-bar"><i style="width:' + pct + '%"></i></div>';

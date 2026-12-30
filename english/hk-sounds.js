@@ -69,8 +69,9 @@
   function paintToggle(el) {
     if (!el) return;
     var isOn = on();
-    el.innerHTML = '<i aria-hidden="true">' + (isOn ? "🔔" : "🔕") + "</i><span>الأصوات</span><small>" +
-      (isOn ? "شغالة — دوس تقفلها" : "مقفولة — دوس تشغلها") + "</small>";
+    /* التسمية كانت «الأصوات» فالناس تفتكرها اختيار صوت الراوي — هي مفتاح كتم بس */
+    el.innerHTML = '<i aria-hidden="true">' + (isOn ? "🔔" : "🔕") + "</i><span>الصوت والمؤثرات</span><small>" +
+      (isOn ? "مفتوح — دوس تكتمه" : "مكتوم — دوس تفتحه") + "</small>";
   }
 
   function inject() {
