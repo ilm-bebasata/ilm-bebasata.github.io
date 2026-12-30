@@ -916,10 +916,13 @@
     var st = document.createElement('style');
     st.id = 'hklkNoteCSS';
     st.textContent = [
-      '#hklkNoteBg{position:fixed;inset:0;background:rgba(4,12,16,.72);z-index:9998}',
-      '#hklkNote{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;',
-      'width:min(92vw,380px);background:#13232B;border:1px solid #274049;border-radius:18px;',
-      'padding:18px 18px 14px;color:#EAF2F5;box-shadow:0 18px 44px rgba(0,0,0,.45)}',
+      /* z-index كان 9998/9999 — أوفرلاي اختبار المستوى بيقعد على 100002،
+         فالبوب-أب كان بيطلع تحته ومقصوص. وكمان سقف ارتفاع للأجهزة الصغيرة. */
+      '#hklkNoteBg{position:fixed;inset:0;background:rgba(4,12,16,.72);z-index:100060}',
+      '#hklkNote{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100061;',
+      'width:min(92vw,380px);max-height:86vh;overflow:auto;-webkit-overflow-scrolling:touch;',
+      'background:#13232B;border:1px solid #274049;border-radius:18px;',
+      'padding:18px 18px calc(14px + env(safe-area-inset-bottom,0px));color:#EAF2F5;box-shadow:0 18px 44px rgba(0,0,0,.45)}',
       '#hklkNote .hklk-note-t{font-size:17px;font-weight:900;margin-bottom:8px}',
       '#hklkNote .hklk-note-b{font-size:14px;line-height:1.6;color:#B9CCD3;margin-bottom:14px}',
       '#hklkNote button{display:block;width:100%;min-height:48px;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer}',

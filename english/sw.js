@@ -1,4 +1,4 @@
-var CACHE='hakayat-v549';
+var CACHE='hakayat-v550';
 var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js'];
 /* التحميل المسبق بقى ١٢ ملف أساسي بدل ~١٤٠: الباقي بيتخزن عند أول استخدام (netFetch).
    الـprecache القديم كان بينافس تحميل التطبيق نفسه في أول فتح (90 سكربت). */
@@ -30,7 +30,12 @@ self.addEventListener('fetch',function(e){
     }).catch(function(){ return caches.match(e.request).then(function(hit){ return hit || caches.match('./index.html'); }); }));
     return;
   }
-  var net=same&&NET.some(function(f){return url.pathname.endsWith(f.split('?')[0]);});
+  /* أي سكربت أو ستايل من نفس الموقع: من الشبكة الأول.
+     قبل كده كان بيتاخد من الكاش بـignoreSearch، فالملف القديم (بـ?v= قديم)
+     يفضل يخدم مهما غيّرنا — ده اللي خلّى أزرار «المزيد» و«التدريب» ميتة عند
+     المتفحص وهي شغالة عندي. */
+  var asset=/\.(js|css)$/i.test(url.pathname);
+  var net=same&&(asset||NET.some(function(f){return url.pathname.endsWith(f.split('?')[0]);}));
   if(net){
     e.respondWith(fetch(e.request).then(function(resp){
       var copy=resp.clone();
@@ -41,7 +46,7 @@ self.addEventListener('fetch',function(e){
   }
   e.respondWith(caches.match(e.request).then(function(hit){
     if(hit) return hit;
-    if(!url.search) return caches.match(e.request,{ignoreSearch:true}).then(function(h2){ return h2 || netFetch(); });
+    if(!url.search && !asset) return caches.match(e.request,{ignoreSearch:true}).then(function(h2){ return h2 || netFetch(); });
     return netFetch();
   }));
   function netFetch(){
