@@ -51,6 +51,25 @@ function hkIsoLatin(str){
   return t.replace(/[A-Za-z0-9][A-Za-z0-9'\u2019.\- ]*[A-Za-z0-9]|[A-Za-z0-9]/g,function(m){return '<bdi dir="ltr">'+m+'</bdi>';});
 }
 
+/* النص المخلوط عربي/إنجليزي: أي مصطلح إنجليزي بيطلع في سطر لوحده باتجاهه،
+   والعربي (بأقواسه وعلاماته) بيفضل في سطر عربي نضيف — من غير أي قلب. */
+function hkEscT(x){
+  return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function hkSegText(x){
+  var t=String(x==null?"":x);
+  var re=/[A-Za-z0-9][A-Za-z0-9'\u2019.\-\/ ]*[A-Za-z0-9]|[A-Za-z0-9]/g;
+  var out="", last=0, m;
+  while((m=re.exec(t))!==null){
+    var before=t.slice(last,m.index);
+    if(before){ out+='<span class="hkg-ar">'+hkEscT(before)+'</span>'; }
+    out+='<span class="hkg-en" dir="ltr">'+hkEscT(m[0])+'</span>';
+    last=m.index+m[0].length;
+  }
+  var tail=t.slice(last);
+  if(tail){ out+='<span class="hkg-ar">'+hkEscT(tail)+'</span>'; }
+  return out;
+}
 function renderIntro(les){
   var st=LES.story;
   /* دروس مستوردة قديمة ممكن يكون ناقصها gloss/key/grammar — من غير الحمايات دي
@@ -70,7 +89,7 @@ function renderIntro(les){
   });
   var gHtml="";
   (les.grammar||[]).forEach(function(g){
-    gHtml+='<div class="card gram"><div class="gt">'+hkIsoLatin(g.t)+'</div><div class="gb">'+hkIsoLatin(g.b)+'</div></div>';
+    gHtml+='<div class="card gram"><div class="gt">'+hkSegText(g.t)+'</div><div class="gb">'+hkSegText(g.b)+'</div></div>';
   });
   document.getElementById("introTitle").textContent=st.titleAr;
   /* درس مستورد بنص مكسور: نقولها للطالب قبل ما يذاكر */

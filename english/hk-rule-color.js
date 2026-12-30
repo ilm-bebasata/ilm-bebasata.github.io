@@ -18,7 +18,10 @@
     '#introBody .card.gram .gt,#introBody .card.gram .gb{direction:rtl!important;unicode-bidi:isolate!important;text-align:right!important}',
     '#introBody .card.gram .gt{color:#FFD79A!important;font-weight:900!important}',
     '#introBody .card.gram .gb{color:#F6E7CE!important}',
-    '#introBody .card.gram .gb bdi{unicode-bidi:isolate}',
+    '#introBody .card.gram .hkg-ar{display:inline;direction:rtl;unicode-bidi:isolate}',
+    '#introBody .card.gram .hkg-en{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;' +
+      'font:800 13px/1.5 Nunito,Cairo,system-ui,sans-serif;color:#FFE3B0;background:rgba(255,183,77,.10);' +
+      'border-radius:8px;padding:3px 8px;margin:5px 0}',
     /* ٢) الشرح بعد الإجابة في التمارين والكويز — نفس اللون */
     '#fb.on{background:rgba(255,183,77,.13)!important;border:1px solid rgba(255,183,77,.45)!important;' +
       'border-inline-start:4px solid #FFB74D!important;color:#FFE9C9!important;border-radius:14px!important}',
