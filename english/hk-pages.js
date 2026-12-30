@@ -126,7 +126,23 @@
                   '<button id="hkNext" class="nx" type="button">' + T('التالي ›', 'Next ›') + '</button>';
     var text = el('rText');
     scr.insertBefore(d, text ? text.nextSibling : null);
-    el('hkPrev').onclick = function () { go(P.cur - 1); };
+    /* «السابق»: صفحة ورا، وفي أول صفحة بيرجع للفصل اللي فات (آخر صفحة فيه).
+       قبل كده كان بيتعطّل في أول صفحة، ومكانش فيه زرار ظاهر يرجعك لفصل سابق. */
+    el('hkPrev').onclick = function () {
+      if (P.cur > 0) { go(P.cur - 1); return; }
+      try {
+        if (window.R && R.story && R.ch > 0) {
+          R.ch--;
+          if (typeof renderChapter === 'function') { renderChapter(); }
+          try { P.again = 0; } catch (e) {}
+          setTimeout(function () {
+            try {
+              if (P.pages && P.pages.length) { P.cur = P.pages.length - 1; paint(); }
+            } catch (e) {}
+          }, 60);
+        }
+      } catch (e) {}
+    };
     /* «التالي»: صفحة جوه الفصل، وفي آخر صفحة بينقل للفصل اللي بعده (أو يفتح
        اختبار الكلمات في آخر فصل). قبل كده كان بيبقى disabled في آخر صفحة والمستخدم يقف. */
     el('hkNext').onclick = function () {
@@ -174,7 +190,16 @@
     var cnt = el('hkPageCnt');
     if (cnt) { cnt.textContent = (P.cur + 1) + ' / ' + n; }
     var pv = el('hkPrev'), nx = el('hkNext');
-    if (pv) { pv.disabled = P.cur === 0; }
+    if (pv) {
+      /* مفعّل دايمًا إلا في أول صفحة من أول فصل (مفيش حاجة وراه) */
+      var atStart = false;
+      try { atStart = (P.cur === 0) && (!window.R || !R.story || !R.ch || R.ch <= 0); } catch (e) { atStart = false; }
+      pv.disabled = atStart;
+      try {
+        if (P.cur === 0 && !atStart) { pv.textContent = T('‹ الفصل اللي فات', '‹ Back a chapter'); }
+        else { pv.textContent = T('‹ السابق', '‹ Back'); }
+      } catch (e) {}
+    }
     if (nx) {
       /* ممنوع زرار تنقّل مقفول: النص بيقول هو هيعمل إيه */
       nx.disabled = false;
