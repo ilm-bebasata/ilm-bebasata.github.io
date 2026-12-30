@@ -42,24 +42,24 @@
     }
 
     sw.onclick = function () {
+      /* الطلب لازم يتنادى جوه الضغطة نفسها (المتصفحات بترفض من غير gesture) */
       var cur = get(), on2 = !cur.on;
+      if (on2) {
+        try {
+          if (window.Notification && Notification.requestPermission) {
+            Notification.requestPermission().then(function (p2) {
+              if (p2 === "denied") {
+                say("الإشعارات مرفوضة — لازم تسمح بيها من إعدادات المتصفح/الجهاز");
+              }
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      }
       var t2 = cur.time || "20:00";
       if (on2) {
         set({ on: true, time: t2 });
         paint(true, t2);
-        try {
-          if (window.Notification && Notification.requestPermission) {
-            Notification.requestPermission().then(function (p) {
-              if (p === "denied") {
-                say("الإشعارات مرفوضة — لازم تسمح بيها من إعدادات المتصفح/الجهاز عشان التذكير يوصلك");
-              } else {
-                say("التذكير اتفعّل — هيفكرك كل يوم الساعة " + t2);
-              }
-            }).catch(function () {});
-          } else {
-            say("التذكير محفوظ على جهازك — الإشعارات مش متاحة في النسخة دي");
-          }
-        } catch (e) {}
+        say("التذكير اتفعّل — هيفكرك كل يوم الساعة " + t2);
       } else {
         set({ on: false, time: t2 });
         paint(false, t2);
@@ -86,7 +86,21 @@
     grid.appendChild(build());
   }
 
+  /* أي صف قديم (نسخة سابقة من الشيت) بيتشال وبيتبني من الحالة المحفوظة */
+  function resync() {
+    var st = get(), sub = document.getElementById("hkRemSub"), sw = document.getElementById("hkRemSw"), tw = document.getElementById("hkRemTimeWrap"), ti = document.getElementById("hkRemTime");
+    if (!sub || !sw) { return; }
+    var t = st.time || "20:00", on = !!st.on;
+    sub.textContent = label(on, t);
+    sw.textContent = on ? "مفتوح" : "مقفول";
+    sw.style.background = on ? "#3FD4C0" : "transparent";
+    sw.style.color = on ? "#07201D" : "#CFE7E2";
+    sw.style.borderColor = on ? "#3FD4C0" : "#3a4d57";
+    if (tw) { tw.style.display = on ? "flex" : "none"; }
+    if (ti && ti.value !== t) { ti.value = t; }
+  }
+
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", inject); } else { inject(); }
-  setInterval(inject, 1500);
+  setInterval(function () { inject(); try { resync(); } catch (e) {} }, 1500);
   window.HKReminder = { get: get, set: set, refresh: inject };
 })();

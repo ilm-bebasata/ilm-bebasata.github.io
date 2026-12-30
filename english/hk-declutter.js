@@ -139,13 +139,8 @@
           var all = window.STORIES || [];
           for (var i = 0; i < all.length; i++) { if (all[i] && all[i].id === id) { st = all[i]; } }
         } catch (e) {}
-        var isTalk = st && (st.kind === "dialogue" || st.isDialogue);
-        if (isTalk) {
-          try {
-            if (window.hkDialogues && typeof window.hkDialogues.open === "function") { window.hkDialogues.open(); return; }
-            if (typeof window.go === "function") { window.go("s-talk"); return; }
-          } catch (e) {}
-        }
+        /* الحوار كمان بيتفتح بـopenStory (زي ما المراجع جربه) — قبل كده كنا
+           بنحوّله لشاشة المحادثات العامة بدل الحوار نفسه */
         if (st && typeof window.openStory === "function") {
           try { window.openStory(id); return; }
           catch (e) {

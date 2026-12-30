@@ -469,7 +469,8 @@ function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return
 (function(){
   var st=document.createElement("style");
   st.id="hkFabPadCSS";
-  st.textContent="#s-levels .wrap,#s-talk .wrap,#s-mine .wrap,#s-lib .wrap{padding-bottom:112px!important}";
+  st.textContent="#s-levels .wrap,#s-talk .wrap,#s-mine .wrap,#s-lib .wrap{padding-bottom:132px!important}" +
+    "body:has(#s-talk.on) #hkpFab,body:has(#s-levels.on) #hkpFab{display:none!important}";
   try{ (document.head||document.documentElement).appendChild(st); }catch(e){}
 })();
 function toastMsg(msg){
