@@ -13,15 +13,15 @@
   var LIST = [
     ["reading.js", 2],
     ["explain.js", 2],
-    ["practice.js", 9],
-    ["auth.js", 6],
+    ["practice.js", 10],
+    ["auth.js", 7],
     ["groupchat.js", 4],
     ["platform.js", 6],
     /* leveltest.js بقى محمّل مرة واحدة من index.html — شيلناه من هنا عشان مايتحمّلش مرتين */
     ["streakfreeze.js", 3],
     ["dashboard.js", 9],
     ["talker.js", 5],
-    ["azkar.js", 2],
+    ["azkar.js", 3],
     ["listenbook.js", 4],
     ["srs.js", 2],
     ["hk-level-exam.js", 10],
