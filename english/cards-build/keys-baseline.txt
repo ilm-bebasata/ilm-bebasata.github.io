@@ -139,6 +139,7 @@ lesson
 letter
 letterfar
 library
+librarycard
 lostphone
 marathon
 market
@@ -186,5 +187,6 @@ voa-whale-safe
 voa-whales-eat
 voa-world-cup-surprise
 wallet
+waterbill
 winterjourney
 wrongtrain
