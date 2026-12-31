@@ -1,190 +1,186 @@
 {
  "story": "wallet",
  "title": "The Lost Wallet",
- "titleAr": "المحفظة الضايعة",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 25,
+ "count": 22,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "wallet-c1-s1",
    "sentence": "The wallet was under the seat of the bus, and the money inside it was more than Tarek earned in a week.",
    "svg": "wallet-c1-s1.svg",
    "web": "wallet-c1-s1_web.png",
-   "web_bytes": 4335,
-   "redrawn": "current-text"
+   "web_bytes": 7012,
+   "slot": "c1-s1"
   },
   {
    "id": "wallet-c1-s2",
-   "sentence": "There is money inside, and a photo of a small girl with a red ribbon.",
+   "sentence": "He was on his way to work, and the bus was almost empty, and nobody was watching him.",
    "svg": "wallet-c1-s2.svg",
    "web": "wallet-c1-s2_web.png",
-   "web_bytes": 5729
+   "web_bytes": 5623,
+   "slot": "c1-s2"
   },
   {
    "id": "wallet-c1-s3",
-   "sentence": "He could keep the money. Nobody is watching, and he needs it.",
+   "sentence": "Inside there was a photo of a small girl with a red band in her hair.",
    "svg": "wallet-c1-s3.svg",
    "web": "wallet-c1-s3_web.png",
-   "web_bytes": 6802
+   "web_bytes": 5133,
+   "slot": "c1-s3"
   },
   {
    "id": "wallet-c1-s4",
-   "sentence": "But he knows it is wrong, so he looks for a name or an address.",
+   "sentence": "His rent was due on Thursday, and he counted the money twice.",
    "svg": "wallet-c1-s4.svg",
    "web": "wallet-c1-s4_web.png",
-   "web_bytes": 7125
-  },
-  {
-   "id": "wallet-c1-s5",
-   "sentence": "At the back of the wallet there is a small card: Adel Hassan, driver.",
-   "svg": "wallet-c1-s5.svg",
-   "web": "wallet-c1-s5_web.png",
-   "web_bytes": 5573
+   "web_bytes": 6215,
+   "slot": "c1-s4"
   },
   {
    "id": "wallet-c2-s1",
-   "sentence": "After work, Tarek takes the metro to the address on the card.",
+   "sentence": "At the back of the wallet there was a small card with a name and an address: Adel Hassan, driver.",
    "svg": "wallet-c2-s1.svg",
    "web": "wallet-c2-s1_web.png",
-   "web_bytes": 6938
+   "web_bytes": 4961,
+   "slot": "c2-s1"
   },
   {
    "id": "wallet-c2-s2",
-   "sentence": "The building is old, and the lift does not work.",
+   "sentence": "Tarek put the wallet in his bag and worked all day with it next to him.",
    "svg": "wallet-c2-s2.svg",
    "web": "wallet-c2-s2_web.png",
-   "web_bytes": 8693
+   "web_bytes": 5152,
+   "slot": "c2-s2"
   },
   {
    "id": "wallet-c2-s3",
-   "sentence": "He climbs to the fourth floor and knocks on a green door.",
+   "sentence": "At six he took the metro to the address, and the building was older than anything in his street.",
    "svg": "wallet-c2-s3.svg",
    "web": "wallet-c2-s3_web.png",
-   "web_bytes": 6931
+   "web_bytes": 5287,
+   "slot": "c2-s3"
   },
   {
    "id": "wallet-c2-s4",
-   "sentence": "A woman opens it. Her eyes are red, and a little girl stands behind her.",
+   "sentence": "The lift did not work, so he climbed to the fourth floor and knocked on a green door.",
    "svg": "wallet-c2-s4.svg",
    "web": "wallet-c2-s4_web.png",
-   "web_bytes": 10583
-  },
-  {
-   "id": "wallet-c2-s5",
-   "sentence": "\"You found it,\" the woman says. \"My husband has been looking all day.\"",
-   "svg": "wallet-c2-s5.svg",
-   "web": "wallet-c2-s5_web.png",
-   "web_bytes": 11563
+   "web_bytes": 5482,
+   "slot": "c2-s4"
   },
   {
    "id": "wallet-c3-s1",
-   "sentence": "Adel comes home an hour later and sees the wallet on the table.",
+   "sentence": "A woman opened the door, and her eyes were red, and a small girl stood behind her.",
    "svg": "wallet-c3-s1.svg",
    "web": "wallet-c3-s1_web.png",
-   "web_bytes": 7021
+   "web_bytes": 10100,
+   "slot": "c3-s1"
   },
   {
    "id": "wallet-c3-s2",
-   "sentence": "He sits down slowly, like a tired man.",
+   "sentence": "\"You found it,\" the woman said. \"My husband has searched every street since yesterday.\"",
    "svg": "wallet-c3-s2.svg",
    "web": "wallet-c3-s2_web.png",
-   "web_bytes": 5653
+   "web_bytes": 7899,
+   "slot": "c3-s2"
   },
   {
    "id": "wallet-c3-s3",
    "sentence": "She was so worried that her hands were shaking, and she could not finish a sentence.",
    "svg": "wallet-c3-s3.svg",
    "web": "wallet-c3-s3_web.png",
-   "web_bytes": 6374,
-   "redrawn": "current-text"
+   "web_bytes": 5192,
+   "slot": "c3-s3"
   },
   {
    "id": "wallet-c3-s4",
-   "sentence": "He takes out two notes and gives them to Tarek.",
+   "sentence": "Tarek sat on the edge of the sofa and waited, because there was nothing to say yet.",
    "svg": "wallet-c3-s4.svg",
    "web": "wallet-c3-s4_web.png",
-   "web_bytes": 6471
-  },
-  {
-   "id": "wallet-c3-s5",
-   "sentence": "Tarek looks at the little girl and pushes the money back.",
-   "svg": "wallet-c3-s5.svg",
-   "web": "wallet-c3-s5_web.png",
-   "web_bytes": 8909
+   "web_bytes": 8874,
+   "slot": "c3-s4"
   },
   {
    "id": "wallet-c4-s1",
-   "sentence": "\"Make me a cup of tea instead,\" he says.",
+   "sentence": "Adel came home an hour later, and when he saw the wallet on the table he sat down slowly.",
    "svg": "wallet-c4-s1.svg",
    "web": "wallet-c4-s1_web.png",
-   "web_bytes": 9167
+   "web_bytes": 8576,
+   "slot": "c4-s1"
   },
   {
    "id": "wallet-c4-s2",
-   "sentence": "They sit in the small kitchen for an hour, and Adel tells him about his work.",
+   "sentence": "\"The money is for my daughter's medicine,\" he said. \"I was sure it was gone.\"",
    "svg": "wallet-c4-s2.svg",
    "web": "wallet-c4-s2_web.png",
-   "web_bytes": 8956
+   "web_bytes": 5502,
+   "slot": "c4-s2"
   },
   {
    "id": "wallet-c4-s3",
-   "sentence": "He drives the same bus line every day, and he knows every street.",
+   "sentence": "He took two notes out of the wallet and pushed them across the table.",
    "svg": "wallet-c4-s3.svg",
    "web": "wallet-c4-s3_web.png",
-   "web_bytes": 6710
+   "web_bytes": 5352,
+   "slot": "c4-s3"
   },
   {
    "id": "wallet-c4-s4",
-   "sentence": "\"If you ever need anything,\" Adel says, \"you know where I live.\"",
+   "sentence": "Tarek looked at the girl and pushed them back. \"Make me a cup of tea instead,\" he said.",
    "svg": "wallet-c4-s4.svg",
    "web": "wallet-c4-s4_web.png",
-   "web_bytes": 9569
-  },
-  {
-   "id": "wallet-c4-s5",
-   "sentence": "Tarek laughs, and they shake hands at the door.",
-   "svg": "wallet-c4-s5.svg",
-   "web": "wallet-c4-s5_web.png",
-   "web_bytes": 6528
+   "web_bytes": 7091,
+   "slot": "c4-s4"
   },
   {
    "id": "wallet-c5-s1",
-   "sentence": "Two months later, Tarek loses his own bag in a taxi with his work papers inside.",
+   "sentence": "They sat in the small kitchen for an hour, and Adel stayed calm and told him about the bus line and every street on it.",
    "svg": "wallet-c5-s1.svg",
    "web": "wallet-c5-s1_web.png",
-   "web_bytes": 7673
+   "web_bytes": 7467,
+   "slot": "c5-s1"
   },
   {
    "id": "wallet-c5-s2",
-   "sentence": "He does not know the driver, and he does not know the number of the car.",
+   "sentence": "Two months later Tarek left his own bag in a taxi, with his work papers and his passport inside.",
    "svg": "wallet-c5-s2.svg",
    "web": "wallet-c5-s2_web.png",
-   "web_bytes": 7509
+   "web_bytes": 6493,
+   "slot": "c5-s2"
   },
   {
    "id": "wallet-c5-s3",
-   "sentence": "He remembers Adel, and he calls him.",
+   "sentence": "He did not know the driver and he did not know the number of the car, so he called Adel.",
    "svg": "wallet-c5-s3.svg",
    "web": "wallet-c5-s3_web.png",
-   "web_bytes": 7453
+   "web_bytes": 5076,
+   "slot": "c5-s3"
   },
   {
    "id": "wallet-c5-s4",
-   "sentence": "Adel knows three taxi drivers in that street, and by night the bag is back.",
+   "sentence": "Adel knew three drivers on that street, and by nine at night the bag was at Tarek's door.",
    "svg": "wallet-c5-s4.svg",
    "web": "wallet-c5-s4_web.png",
-   "web_bytes": 9643
+   "web_bytes": 4079,
+   "slot": "c5-s4"
   },
   {
    "id": "wallet-c5-s5",
-   "sentence": "Tarek sits on his bed and thinks: a wallet is a small thing, but it carries a whole life.",
+   "sentence": "The driver had heard the story of the wallet on the bus line, and he refused the money too.",
    "svg": "wallet-c5-s5.svg",
    "web": "wallet-c5-s5_web.png",
-   "web_bytes": 7415
+   "web_bytes": 8427,
+   "slot": "c5-s5"
+  },
+  {
+   "id": "wallet-c5-s6",
+   "sentence": "Tarek put the wallet in a drawer and kept the photo of the girl in his mind: a small thing carries a whole life.",
+   "svg": "wallet-c5-s6.svg",
+   "web": "wallet-c5-s6_web.png",
+   "web_bytes": 5352,
+   "slot": "c5-s6"
   }
  ]
 }
