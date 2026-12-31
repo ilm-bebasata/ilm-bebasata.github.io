@@ -13,12 +13,7 @@ var S=loadState();
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 function pad(n){return n<10?"0"+n:""+n;}
 function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
-function touchStreak(){
-  var today=new Date(), t=dstr(today), y=new Date(today.getTime()-86400000), ys=dstr(y);
-  if(S.streak.last===t) return;
-  S.streak.n = (S.streak.last===ys) ? (S.streak.n||0)+1 : 1;
-  S.streak.last=t; save();
-}
+function touchStreak(){ /* الستريك اتشال — مفيش عدّ أيام */ return 0; }
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on");},1900);}
 
 /* ============ التنقل ============ */

@@ -370,16 +370,7 @@ var CELEBRATE = (function () {
     write(STREAK_KEY, { n: Math.max(0, Number(n) || 0), last: today() });
     return getStreak();
   }
-  function touchStreak() {
-    var s = read(STREAK_KEY, null) || {}, n, y;
-    if (s.last === today()) return Number(s.n) || 0;
-    y = new Date();
-    y.setDate(y.getDate() - 1);
-    var yk = y.getFullYear() + '-' + ('0' + (y.getMonth() + 1)).slice(-2) + '-' + ('0' + y.getDate()).slice(-2);
-    n = (s.last === yk) ? (Number(s.n) || 0) + 1 : 1;
-    write(STREAK_KEY, { n: n, last: today() });
-    return n;
-  }
+  function touchStreak() { /* الستريك اتشال نهائيًا — مفيش كتابة ولا عدّ */ return 0; }
   function streakInfo() { return read(STREAK_KEY, { n: 0, last: '' }); }
 
   /* extra styles that only matter for the floating XP toast */

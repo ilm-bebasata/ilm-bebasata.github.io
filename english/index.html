@@ -831,7 +831,6 @@ body.hk-en .aboutp{text-align:left}
 
   <section id="s-levels" class="screen">
     <div class="top">
-      <div class="streak"><i class=ic-fire></i> <b id="streakN">0</b> يوم</div>
       <div class="brand hk-brand-lock" style="display:flex;align-items:center;gap:9px"><img src="hk-icon-192.png" alt="" style="height:34px;width:34px;border-radius:10px;display:block"><span style="display:flex;flex-direction:column;line-height:1.05"><b style="font-size:18px;font-weight:900;color:#F1F7FB">حكايات</b><i style="font-style:normal;font-size:10px;font-weight:900;letter-spacing:1.1px;color:#9BB0BA;margin-top:3px">Hekayat</i></span></div>
       <div class="appname">حكايات <small>اتعلم إنجليزي بالقصص — مستوى بمستوى</small></div>
     </div>
@@ -1717,7 +1716,7 @@ body.hk-en .aboutp{text-align:left}
 <script defer src="chapter-art.js?v=2"></script>
 <script defer src="celebrate.js?v=3"></script>
 <script defer src="hk-goal-fix.js?v=4"></script>
-<script defer src="grammar.js?v=1"></script>
+<script defer src="grammar.js?v=2"></script>
 <script defer src="voa-stories.js?v=12"></script>
 <script defer src="vocab.js?v=11"></script>
 <script defer src="art.js?v=22"></script>
@@ -1740,7 +1739,7 @@ body.hk-en .aboutp{text-align:left}
 <script defer src="hk-stats.js?v=4"></script>
 <script defer src="hk-word-context.js?v=5"></script>
 <script defer src="hk-ex-types.js?v=99"></script>
-<script defer src="hk-word-pos.js?v=1"></script>
+<script defer src="hk-word-pos.js?v=2"></script>
 <script defer src="hk-word-pos-extra.js?v=2"></script>
 <script defer src="extra.js?v=31"></script>
 <script defer src="knowlearn.js?v=6"></script>
@@ -2320,13 +2319,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     }catch(err){}
   }, true);
   // streak + daily
-  function paintStreak(){
-    try{
-      if(!window.CELEBRATE) return;
-      var n=CELEBRATE.touchStreak();
-      var el=document.getElementById('streakN'); if(el) el.textContent=n;
-    }catch(e){}
-  }
+  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد ٢٣/١٢) */ }
   setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
   setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
 })();
@@ -2385,13 +2378,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     }catch(err){}
   }, true);
   // streak + daily
-  function paintStreak(){
-    try{
-      if(!window.CELEBRATE) return;
-      var n=CELEBRATE.touchStreak();
-      var el=document.getElementById('streakN'); if(el) el.textContent=n;
-    }catch(e){}
-  }
+  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد ٢٣/١٢) */ }
   setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
   setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
 })();
@@ -2593,13 +2580,13 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=5"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=92"></script>
+<script src="hk-build.js?v=93"></script>
 <script defer src="leveltest.js?v=7"></script>
-<script defer src="hk-story-levels.js?v=1"></script>
+<script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
-<script defer src="hk-ui-en.js?v=1"></script>
+<script defer src="hk-ui-en.js?v=2"></script>
 <script defer src="hk-ui-fixes.js?v=3"></script>
-<script defer src="hk-analytics.js?v=1"></script>
+<script defer src="hk-analytics.js?v=2"></script>
 <script defer src="hk-listen.js?v=99"></script>
 <script defer src="hk-dialogue-fill.js?v=18"></script>
 <script defer src="hk-read-aloud.js?v=21"></script>
@@ -2707,19 +2694,19 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script defer src="hk-quiz-fill.js?v=4"></script>
 <script defer src="hk-msa-gloss.js?v=3"></script>
 <script defer src="hk-story-rewrites.js?v=5"></script>
-<script defer src="hk-gloss-fix.js?v=1"></script>
+<script defer src="hk-gloss-fix.js?v=2"></script>
 <script src="hk-story-vocab.js?v=20" defer></script>
 <script src="hk-level-goal.js?v=12" defer></script>
 <script src="hk-home-clean.js?v=3" defer></script>
 <script src="hk-no-streak.js?v=2" defer></script>
-<script src="hk-tr-bg.js?v=1" defer></script>
+<script src="hk-tr-bg.js?v=2" defer></script>
 <script src="hk-nav-more.js?v=13" defer></script>
-<script src="hk-reader-sheet.js?v=1" defer></script>
-<script src="hk-dialogue-view.js?v=1" defer></script>
+<script src="hk-reader-sheet.js?v=2" defer></script>
+<script src="hk-dialogue-view.js?v=2" defer></script>
 <noscript><div style="padding:18px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#EAF2F3;background:#0B161A"><p>صفحات المستويات في حكايات: <a href="/english/levels/a1/">A1</a> · <a href="/english/levels/a2/">A2</a> · <a href="/english/levels/b1/">B1</a> · <a href="/english/levels/b2/">B2</a> · <a href="/english/levels/c1/">C1</a> · <a href="/english/levels/c2/">C2</a></p><p><a href="/english/">افتح التطبيق</a> · <a href="/get/">حمّل التطبيق على الموبايل</a></p></div></noscript>
 <link rel="stylesheet" href="hk-app-feel.css?v=2">
 <script defer src="hk-word-base-ar.js?v=2"></script>
-<script defer src="hk-word-ar-extra.js?v=1"></script>
+<script defer src="hk-word-ar-extra.js?v=2"></script>
 <script defer src="hk-app-feel.js?v=4"></script>
 <script src="hk-defer.js?v=14"></script>
 <script defer src="hk-lib-v2.js?v=23"></script>
@@ -2728,9 +2715,9 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script defer src="hk-audio.js?v=15"></script>
 <script defer src="hk-next.js?v=4"></script>
 <script defer src="hk-sounds.js?v=6"></script>
-<script defer src="hk-onb-legacy.js?v=1"></script>
-<script src="hk-dcards-data.js?v=1"></script>
-<script src="hk-dcard.js?v=1"></script>
+<script defer src="hk-onb-legacy.js?v=2"></script>
+<script src="hk-dcards-data.js?v=2"></script>
+<script src="hk-dcard.js?v=2"></script>
 <script defer src="app/loader.js?v=1"></script>
 </body>
 </html>
