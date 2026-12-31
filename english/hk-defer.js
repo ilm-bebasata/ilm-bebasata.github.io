@@ -24,7 +24,7 @@
     ["azkar.js", 2],
     ["listenbook.js", 4],
     ["srs.js", 2],
-    ["hk-level-exam.js", 9],
+    ["hk-level-exam.js", 10],
     ["hk-lv-explain.js", 2],
     ["hk-import.js", 49],
     ["hk-reminder.js", 2]

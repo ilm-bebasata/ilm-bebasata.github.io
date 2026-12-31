@@ -327,6 +327,34 @@
     return null;
   }
 
+  /* أنواع الكلمات + شكل التصريف: مشهد الفخ لازم يكون كلمة تنفع في نفس المكان،
+     مش أي كلمة من المستوى. من غير الفلتر ده كانت الاختيارات عشوائية تمامًا
+     (nine / travel / ear / hot) فالاختبار ما بيقيسش حاجة. */
+  var NUMWORD = {one:1,two:1,three:1,four:1,five:1,six:1,seven:1,eight:1,nine:1,ten:1,eleven:1,twelve:1,twenty:1,thirty:1,hundred:1,thousand:1,first:1,second:1,third:1};
+  var DETWORD = {a:1,an:1,the:1,this:1,that:1,these:1,those:1,my:1,his:1,her:1,their:1,our:1,your:1,some:1,any:1,every:1,no:1,each:1};
+  function posOf(w) {
+    try {
+      var P = window.HK_POS || {};
+      var v = P[w] || P[String(w).toLowerCase()] || "";
+      return String(v).charAt(0);
+    } catch (e) { return ""; }
+  }
+  function shapeOf(w) {
+    if (/ing$/.test(w)) { return "ing"; }
+    if (/ied$/.test(w) || /ed$/.test(w)) { return "ed"; }
+    if (/[^s]s$/.test(w) && w.length > 3) { return "s"; }
+    return "b";
+  }
+  function fitsSlot(ans, cand, prevWord) {
+    var pa = posOf(ans), pc = posOf(cand);
+    if (pa && pc && pa !== pc) { return false; }
+    if (shapeOf(cand) !== shapeOf(ans)) { return false; }
+    if (NUMWORD[ans] && !NUMWORD[cand]) { return false; }
+    if (DETWORD[prevWord] && pc !== "n") { return false; }
+    if (pa === "v" && !/^(i|you|we|they|he|she|it|to|can|could|will|would|should|must|may|might|do|does|did|not|don't|doesn't|didn't)$/.test(prevWord || "")) { return false; }
+    return true;
+  }
+
   function makeCloze(p, used) {
     var tries = 0, s, ws, idx, w;
     while (tries++ < 70) {
@@ -343,11 +371,13 @@
       used['c:' + w] = 1;
       var blanked = s.en.replace(new RegExp('\\b' + ws[idx].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b'), '____');
       var others = [], j;
+      var prevW = idx > 0 ? normWord(ws[idx - 1]) : "";
       for (j = 0; j < p.vocab.length; j++) {
         var cw = p.vocab[j][0];
         if (cw === w) { continue; }
         if (new RegExp('\\b' + cw + '\\b', 'i').test(s.en)) { continue; }
         if (Math.abs(cw.length - w.length) > 3) { continue; }
+        if (!fitsSlot(w, cw, prevW)) { continue; }
         others.push(cw);
       }
       others = uniq(shuffle(others)).slice(0, 3);
