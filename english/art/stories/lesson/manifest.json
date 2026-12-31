@@ -1,105 +1,137 @@
 {
  "story": "lesson",
  "title": "The English Lesson",
- "titleAr": "درس الإنجليزي",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 13,
+ "count": 16,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "lesson-c1-s1",
    "sentence": "Kareem is forty, and tonight is his first English lesson.",
    "svg": "lesson-c1-s1.svg",
    "web": "lesson-c1-s1_web.png",
-   "web_bytes": 7181
+   "web_bytes": 6183,
+   "slot": "c1-s1"
   },
   {
    "id": "lesson-c1-s2",
-   "sentence": "He sits at the back of the class and hides his book.",
+   "sentence": "He sits at the back of the class and hides his book under the desk.",
    "svg": "lesson-c1-s2.svg",
    "web": "lesson-c1-s2_web.png",
-   "web_bytes": 12072
+   "web_bytes": 10211,
+   "slot": "c1-s2"
   },
   {
    "id": "lesson-c1-s3",
-   "sentence": "The teacher asks, \"What is your name?\" and he says nothing.",
+   "sentence": "The teacher asks: \"What is your name?\" and he says nothing.",
    "svg": "lesson-c1-s3.svg",
    "web": "lesson-c1-s3_web.png",
-   "web_bytes": 12486
+   "web_bytes": 9751,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "lesson-c1-s4",
+   "sentence": "The language is difficult, and the words are very small in his mouth.",
+   "svg": "lesson-c1-s4.svg",
+   "web": "lesson-c1-s4_web.png",
+   "web_bytes": 6968,
+   "slot": "c1-s4"
   },
   {
    "id": "lesson-c2-s1",
-   "sentence": "After class, a young woman stops him at the door.",
+   "sentence": "After class a young woman stops him at the door.",
    "svg": "lesson-c2-s1.svg",
    "web": "lesson-c2-s1_web.png",
-   "web_bytes": 9622
+   "web_bytes": 9825,
+   "slot": "c2-s1"
   },
   {
    "id": "lesson-c2-s2",
-   "sentence": "\"I am Rana. I am a nurse,\" she says slowly.",
+   "sentence": "\"I am Rana. I am a nurse,\" she says slowly. \"I am learning too.\"",
    "svg": "lesson-c2-s2.svg",
    "web": "lesson-c2-s2_web.png",
-   "web_bytes": 9242
+   "web_bytes": 9796,
+   "slot": "c2-s2"
   },
   {
    "id": "lesson-c2-s3",
    "sentence": "\"I am Kareem,\" he says. \"I work in a shop.\"",
    "svg": "lesson-c2-s3.svg",
    "web": "lesson-c2-s3_web.png",
-   "web_bytes": 11067
+   "web_bytes": 9576,
+   "slot": "c2-s3"
   },
   {
    "id": "lesson-c2-s4",
    "sentence": "They practise three sentences every day after that.",
    "svg": "lesson-c2-s4.svg",
    "web": "lesson-c2-s4_web.png",
-   "web_bytes": 8977
-  },
-  {
-   "id": "lesson-c2-s5",
-   "sentence": "At home, Kareem writes the sentences on the wall.",
-   "svg": "lesson-c2-s5.svg",
-   "web": "lesson-c2-s5_web.png",
-   "web_bytes": 8265
+   "web_bytes": 10622,
+   "slot": "c2-s4"
   },
   {
    "id": "lesson-c3-s1",
-   "sentence": "Two months later, a tourist asks Kareem for water.",
+   "sentence": "At home Kareem writes the sentences on the wall of his room.",
    "svg": "lesson-c3-s1.svg",
    "web": "lesson-c3-s1_web.png",
-   "web_bytes": 10078
+   "web_bytes": 6240,
+   "slot": "c3-s1"
   },
   {
    "id": "lesson-c3-s2",
-   "sentence": "He answers in English, and the man thanks him.",
+   "sentence": "On Fridays he studies in the library, and the man there knows his name now.",
    "svg": "lesson-c3-s2.svg",
    "web": "lesson-c3-s2_web.png",
-   "web_bytes": 10579
+   "web_bytes": 9082,
+   "slot": "c3-s2"
   },
   {
    "id": "lesson-c3-s3",
-   "sentence": "Kareem calls Rana and says one long sentence, laughing.",
+   "sentence": "Two months later a tourist stops him in the street and asks for water.",
    "svg": "lesson-c3-s3.svg",
    "web": "lesson-c3-s3_web.png",
-   "web_bytes": 8061
+   "web_bytes": 10104,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "lesson-c3-s4",
+   "sentence": "Kareem answers in English, and the man thanks him twice.",
+   "svg": "lesson-c3-s4.svg",
+   "web": "lesson-c3-s4_web.png",
+   "web_bytes": 10074,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "lesson-c4-s1",
+   "sentence": "On Sunday the teacher asks him to say one sentence in front of everybody.",
+   "svg": "lesson-c4-s1.svg",
+   "web": "lesson-c4-s1_web.png",
+   "web_bytes": 11184,
+   "slot": "c4-s1"
   },
   {
    "id": "lesson-c4-s2",
    "sentence": "Kareem stands up, and his hands are cold, and the class is quiet.",
    "svg": "lesson-c4-s2.svg",
    "web": "lesson-c4-s2_web.png",
-   "web_bytes": 9268,
+   "web_bytes": 10745,
    "slot": "c4-s2"
+  },
+  {
+   "id": "lesson-c4-s3",
+   "sentence": "\"I am Kareem,\" he says, \"and I am learning.\"",
+   "svg": "lesson-c4-s3.svg",
+   "web": "lesson-c4-s3_web.png",
+   "web_bytes": 6519,
+   "slot": "c4-s3"
   },
   {
    "id": "lesson-c4-s4",
    "sentence": "The class claps, and Rana laughs and says: \"It is possible.\"",
    "svg": "lesson-c4-s4.svg",
    "web": "lesson-c4-s4_web.png",
-   "web_bytes": 8791,
+   "web_bytes": 11566,
    "slot": "c4-s4"
   }
  ]
