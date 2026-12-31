@@ -1,5 +1,5 @@
 /* ============================================================
-   حكايات · hk-dialogue-fill.js · v13
+   حكايات · hk-dialogue-fill.js · v14
    فرق 2 مع دولينجو: «إكمال الحوار».
    بيعرض سطر من الحوار ناقص + السطر اللي قبله كسياق، والطالب يختار
    السطر الصح من 3 اختيارات (الصح + 2 من حوارات تانية بنفس المستوى).
@@ -10,7 +10,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKDlgFill && window.HKDlgFill.v >= 13) { return; }
+  if (window.HKDlgFill && window.HKDlgFill.v >= 14) { return; }
 
   var ROUND = 5;
   var CSS_ID = "hkDlgCSS";
@@ -68,20 +68,30 @@
     return sameLevel.length >= 8 ? sameLevel : pool.concat(sameLevel);
   }
 
-  /* أسئلة الجولة من الحوار الحالي: سطر + اللي قبله */
+  /* أسئلة الجولة من الحوار الحالي: سطر + اللي قبله.
+     A1 سطوره قصيرة (Five. / Ten.)، فلو الشرط ٤ كلمات الحوار كان بيطلع
+     سؤال واحد أو اتنين — بننزل لسطرين كلمات لو الجولة ما كملتش. */
   function buildItems(st) {
+    var items = collect(st, 4);
+    if (items.length < ROUND) { items = collect(st, 2); }
+    return items;
+  }
+
+  function collect(st, minWords) {
     var items = [];
     var last = null;                       /* السطر اللي قبله — بيمتد بين الفصول */
-    (st.chapters || []).forEach(function (c) {
+    (st.chapters || []).forEach(function (c, ci) {
       var ss = c.sentences || [];
       for (var i = 0; i < ss.length; i++) {
         var x = ss[i];
         var en = String(x.en || "").trim();
         if (!en) { continue; }
-        /* سؤال من غير سطر سياق = سؤال مش له معنى — مش بنسأله */
-        if (last && words(en) >= 4 && !(/\bmilk\b/i.test(en) && /\bsugar\b/i.test(en))) {
+        /* سؤال من غير سطر سياق = سؤال مش له معنى — مش بنسأله.
+           وكمان السطر اللي بيردّد كلام السطر اللي قبله (٣ كلمات مشتركة أو
+           أكتر) إجابته باينة من السياق، فمش فراغ حقيقي — بنشيله. */
+        if (last && words(en) >= minWords && shareWords(contentWords(en), contentWords(last.en)) < 3) {
           items.push({
-            en: en, ar: x.ar || "", sp: x.sp || "", story: st.id, idx: items.length,
+            en: en, ar: x.ar || "", sp: x.sp || "", story: st.id, idx: items.length, ch: ci,
             prevEn: String(last.en || "").trim(),
             prevAr: last.ar || "",
             prevSp: last.sp || ""
@@ -157,8 +167,13 @@
     seen[norm(it.en)] = 1;
     var others = (pool || []).filter(function (c) {
       if (!c || !c.en || c.story === it.story) { return false; }
-      if (level && c.lvl === level) { return false; }          /* ممنوع سطر من حوار تاني بنفس المستوى */
       return true;
+    });
+    /* نفس المستوى الأول (نفس الأسلوب والإيقاع) وبعده باقي المستويات:
+       الخيار الغلط من مستوى تاني كان بيبان من بعيد جداً. */
+    others.sort(function (a, b) {
+      var la = (a.lvl === level) ? 0 : 1, lb = (b.lvl === level) ? 0 : 1;
+      return la - lb;
     });
     for (var i = 0; i < others.length && out.length < 3; i++) {
       var c = others[i];
@@ -306,17 +321,61 @@
     track("dlg_done", { ok: S.ok, total: S.items.length });
   }
 
+  /* ترتيب الأسئلة: موزّعة على الحوار كله (الفصلين)، وكل جولة تبدأ من
+     مكان مختلف — عشان «جولة تانية» ما تبقاش نفس الخمس أسئلة بالظبط. */
+  var ROUNDN = {};
+  function spreadIdx(all, take, round) {
+    var byCh = {}, order = [], out = [], i;
+    for (i = 0; i < all.length; i++) {
+      var c = all[i].ch || 0;
+      if (!byCh[c]) { byCh[c] = []; order.push(c); }
+      byCh[c].push(i);
+    }
+    order.sort(function (a, b) { return a - b; });
+    var per = Math.ceil(take / order.length);
+    for (i = 0; i < order.length && out.length < take; i++) {
+      var arr = byCh[order[i]];
+      var start = arr.length ? (round % arr.length) : 0;
+      for (var j = 0; j < per && j < arr.length && out.length < take; j++) {
+        out.push(arr[(start + j) % arr.length]);
+      }
+    }
+    out.sort(function (a, b) { return a - b; });
+    return out;
+  }
+
+  /* جولة كاملة لحوار: أسئلة موزّعة على الفصلين، وحشو جديد كل مرة.
+     USED كان بيتجمّع على مستوى المستوى كله، فبعد جولة أو اتنين المخزون
+     بيخلص والأسئلة تنقص لحد ما التمرين يقفل. بقى بيتفضّى كل جولة. */
+  function buildRound(st, round) {
+    var all = buildItems(st);
+    if (!all.length) { return null; }
+    var pool = allLines();
+    var take = Math.min(ROUND, all.length);
+    var order = spreadIdx(all, take, round || 0);
+    var picked = [], rest = [], i;
+    for (i = 0; i < all.length; i++) {
+      if (order.indexOf(i) > -1) { picked.push(all[i]); } else { rest.push(all[i]); }
+    }
+    USED = {};
+    var plan = planRound(picked, pool, st.level, st, false);
+    if (plan.length < take && rest.length) {
+      plan = plan.concat(planRound(rest, pool, st.level, st, false));
+    }
+    plan = plan.slice(0, take);
+    if (!plan.length) { USED = {}; plan = planRound(all, pool, st.level, st, true).slice(0, take); }
+    plan.sort(function (a, b) { return a.it.idx - b.it.idx; });
+    return { all: all, plan: plan, pool: pool };
+  }
+
   function open(storyId) {
     styles();
     var st = storyId ? storyById(storyId) : currentStory();
     if (!isDialogue(st)) { return false; }
-    var all = buildItems(st);
-    if (!all.length) { return false; }   /* حتى لو سؤال واحد: التمرين يفتح */
-    var pool = allLines();
-    var picked = all.slice(0, Math.min(ROUND * 3, all.length));   /* بالترتيب: الجولة بتمشي مع القصة */
-    var plan = planRound(picked, pool, st.level, st, false).slice(0, ROUND);
-    if (!plan.length) { plan = planRound(picked, pool, st.level, st, true).slice(0, ROUND); }
-    if (!plan.length) { return false; }
+    var built = buildRound(st, ROUNDN[st.id] || 0);
+    if (!built || !built.plan.length) { return false; }   /* حتى لو سؤال واحد: التمرين يفتح */
+    ROUNDN[st.id] = (ROUNDN[st.id] || 0) + 1;
+    var plan = built.plan, pool = built.pool;
     S = { st: st, items: plan.map(function (p) { return p.it; }), plan: plan, i: 0, ok: 0, answered: false, pool: pool };
 
     close();
@@ -388,6 +447,6 @@
   } catch (e) {}
   setInterval(tick, 1200);
 
-  window.HKDlgFill = { v: 13, open: open, close: close, items: buildItems, pool: linePool,
+  window.HKDlgFill = { v: 14, open: open, close: close, items: buildItems, pool: linePool, round: buildRound,
     optionsFor: pickOptions, plan: planRound, resetUsed: function () { USED = {}; } };
 })();
