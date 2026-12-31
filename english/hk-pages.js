@@ -31,8 +31,11 @@
       '#s-read.hk-paged .reader-art{display:block!important;flex:0 0 auto;width:100%;height:auto!important;aspect-ratio:360/200;max-height:32vh;margin:0 auto 6px;overflow:hidden;border-radius:14px}',
       '#s-read.hk-paged .reader-art svg{width:100%!important;height:100%!important;display:block}',
       '#s-read.hk-paged .reader-art svg{width:100%!important;height:auto!important;max-height:32vh;display:block;margin:0 auto}',
-      '#s-read.hk-paged #rAudio .audsync,#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
-      '#s-read.hk-paged #rAudio{display:none}',
+      '#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
+      /* الصوت المسجّل بيظهر في الوضع المقسّم: الزرار اللي المستخدم شايفه يشغّل التسجيل نفسه.
+         بنخفي بس المشغّل الأصلي القديم وزرار «اسمع الأول» بتاع app.v5. */
+      '#s-read.hk-paged #rAudio{display:block}',
+      '#s-read.hk-paged #rAudio audio,#s-read.hk-paged #rAudio #listenFirst{display:none}',
       '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
       '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
       '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
