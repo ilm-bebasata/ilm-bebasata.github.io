@@ -13,7 +13,7 @@
   var LIST = [
     ["reading.js", 2],
     ["explain.js", 2],
-    ["practice.js", 10],
+    ["practice.js", 11],
     ["auth.js", 7],
     ["groupchat.js", 4],
     ["platform.js", 6],
