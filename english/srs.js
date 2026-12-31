@@ -29,7 +29,6 @@
       week: "الأسبوع ده",
       wLearn: "كلمة اتعلمتها",
       wRev: "مراجعة",
-      wStreak: "أطول سلسلة",
       days: "يوم",
       noWords: "لسه مفيش كلمات في مكتبتك — اقرأ قصة واضغط أي كلمة تضيفها",
       noWordsTitle: "مكتبتك فاضية",
@@ -68,7 +67,6 @@
       week: "This week",
       wLearn: "words learned",
       wRev: "reviews",
-      wStreak: "best streak",
       days: "days",
       noWords: "Your word library is empty — open a story and add a word",
       noWordsTitle: "Your library is empty",
@@ -299,24 +297,13 @@
     }
   }
   function weekStats() {
-    var out = { learned: 0, reviews: 0, streak: 0 }, k, i, d;
+    var out = { learned: 0, reviews: 0 }, k, i, d;
     for (i = 0; i < 7; i++) {
       d = addDays(today(), -i);
       if (C.days[d]) {
         out.learned += C.days[d].l || 0;
         out.reviews += C.days[d].r || 0;
       }
-    }
-    /* أطول سلسلة أيام فيها مراجعة */
-    var keys = [], run = 0, prev = null;
-    for (k in C.days) if (C.days.hasOwnProperty(k)) keys.push(k);
-    keys.sort();
-    for (i = 0; i < keys.length; i++) {
-      if (!C.days[keys[i]].r) { run = 0; prev = null; continue; }
-      if (prev && diffDays(prev, keys[i]) === 1) run++;
-      else run = 1;
-      prev = keys[i];
-      if (run > out.streak) out.streak = run;
     }
     return out;
   }
@@ -431,7 +418,6 @@
       '<div class="hks-wk">' +
         '<div><b id="hksWLearn">0</b><span id="hksWLearnL"></span></div>' +
         '<div><b id="hksWRev">0</b><span id="hksWRevL"></span></div>' +
-        '<div><b id="hksWStreak">0</b><span id="hksWStreakL"></span></div>' +
       '</div>';
     var stats = wrap.querySelector(".stats");
     if (stats && stats.nextSibling) wrap.insertBefore(card, stats.nextSibling);
@@ -509,8 +495,6 @@
       txt(document.getElementById("hksWLearnL"), t("wLearn"));
       txt(document.getElementById("hksWRev"), wk.reviews);
       txt(document.getElementById("hksWRevL"), t("wRev"));
-      txt(document.getElementById("hksWStreak"), wk.streak);
-      txt(document.getElementById("hksWStreakL"), t("wStreak"));
     }
 
     /* شريط المسار */
