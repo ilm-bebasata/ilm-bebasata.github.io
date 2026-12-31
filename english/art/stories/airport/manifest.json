@@ -1,132 +1,154 @@
 {
  "story": "airport",
  "title": "The Airport Mix-Up",
- "titleAr": "لخبطة المطار",
  "level": "A2",
- "size": [
-  800,
-  450
- ],
- "count": 17,
+ "count": 18,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A2.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "airport-c1-s1",
    "sentence": "Mona is flying to Istanbul for a work meeting.",
    "svg": "airport-c1-s1.svg",
    "web": "airport-c1-s1_web.png",
-   "web_bytes": 7274
+   "web_bytes": 6332,
+   "slot": "c1-s1"
   },
   {
    "id": "airport-c1-s2",
-   "sentence": "At the airport, she puts her black bag on the belt and looks at her phone.",
+   "sentence": "At the airport she puts her black bag on the belt and looks at her phone.",
    "svg": "airport-c1-s2.svg",
    "web": "airport-c1-s2_web.png",
-   "web_bytes": 7055
+   "web_bytes": 5387,
+   "slot": "c1-s2"
   },
   {
    "id": "airport-c1-s3",
-   "sentence": "A man next to her has the same black bag.",
+   "sentence": "A man next to her has the same black bag, and he is also looking at his phone.",
    "svg": "airport-c1-s3.svg",
    "web": "airport-c1-s3_web.png",
-   "web_bytes": 9852
+   "web_bytes": 8919,
+   "slot": "c1-s3"
   },
   {
    "id": "airport-c2-s1",
-   "sentence": "At the gate, she opens the bag to take her papers.",
+   "sentence": "At the gate she opens the bag to take her papers.",
    "svg": "airport-c2-s1.svg",
    "web": "airport-c2-s1_web.png",
-   "web_bytes": 7019
+   "web_bytes": 5251,
+   "slot": "c2-s1"
   },
   {
    "id": "airport-c2-s2",
-   "sentence": "Inside there are tools, a blue shirt, and a photo of two children.",
+   "sentence": "Inside there is a blue shirt, a small radio, and a photo of two children.",
    "svg": "airport-c2-s2.svg",
    "web": "airport-c2-s2_web.png",
-   "web_bytes": 7450
+   "web_bytes": 3211,
+   "slot": "c2-s2"
   },
   {
    "id": "airport-c2-s3",
    "sentence": "Her heart stops. Her passport is in the other bag.",
    "svg": "airport-c2-s3.svg",
    "web": "airport-c2-s3_web.png",
-   "web_bytes": 6933
+   "web_bytes": 5498,
+   "slot": "c2-s3"
   },
   {
    "id": "airport-c2-s4",
    "sentence": "She runs back, but the belt is empty and the man is gone.",
    "svg": "airport-c2-s4.svg",
    "web": "airport-c2-s4_web.png",
-   "web_bytes": 6925
+   "web_bytes": 5020,
+   "slot": "c2-s4"
   },
   {
    "id": "airport-c2-s5",
-   "sentence": "She sits on a chair and tries to think about the colour of his coat.",
+   "sentence": "She sits on a chair and tries to remember the colour of his coat.",
    "svg": "airport-c2-s5.svg",
    "web": "airport-c2-s5_web.png",
-   "web_bytes": 8445
-  },
-  {
-   "id": "airport-c2-s6",
-   "sentence": "A woman with a baby tells her not to cry, and gives her a paper cup.",
-   "svg": "airport-c2-s6.svg",
-   "web": "airport-c2-s6_web.png",
-   "web_bytes": 10307
+   "web_bytes": 6189,
+   "slot": "c2-s5"
   },
   {
    "id": "airport-c3-s1",
-   "sentence": "She speaks to a woman at the desk, and her voice shakes.",
+   "sentence": "At the desk a woman calls the airport police.",
    "svg": "airport-c3-s1.svg",
    "web": "airport-c3-s1_web.png",
-   "web_bytes": 8798
+   "web_bytes": 8698,
+   "slot": "c3-s1"
   },
   {
    "id": "airport-c3-s2",
-   "sentence": "The woman calls the security office and writes a short announcement.",
+   "sentence": "Ten minutes later a tall man comes with her bag and a red face.",
    "svg": "airport-c3-s2.svg",
    "web": "airport-c3-s2_web.png",
-   "web_bytes": 8978
+   "web_bytes": 9089,
+   "slot": "c3-s2"
   },
   {
    "id": "airport-c3-s3",
-   "sentence": "Ten minutes later, a tall man comes with her bag and a red face.",
+   "sentence": "\"Very sorry,\" he says. \"I did not look. My bag is the same.\"",
    "svg": "airport-c3-s3.svg",
    "web": "airport-c3-s3_web.png",
-   "web_bytes": 10081
+   "web_bytes": 8750,
+   "slot": "c3-s3"
   },
   {
    "id": "airport-c3-s4",
-   "sentence": "\"I am very sorry,\" he says. \"I did not look.\"",
+   "sentence": "Mona takes her bag and runs to the gate. The plane is still there.",
    "svg": "airport-c3-s4.svg",
    "web": "airport-c3-s4_web.png",
-   "web_bytes": 9609
+   "web_bytes": 6116,
+   "slot": "c3-s4"
   },
   {
    "id": "airport-c4-s1",
-   "sentence": "Mona takes her bag and runs to the gate. The plane is still there.",
+   "sentence": "She sits in her seat, and her hands are still cold.",
    "svg": "airport-c4-s1.svg",
    "web": "airport-c4-s1_web.png",
-   "web_bytes": 7904
+   "web_bytes": 5209,
+   "slot": "c4-s1"
   },
   {
    "id": "airport-c4-s2",
-   "sentence": "She sits in her seat, and her hands are still cold.",
+   "sentence": "She opens the bag for her papers, and she finds a second passport inside.",
    "svg": "airport-c4-s2.svg",
    "web": "airport-c4-s2_web.png",
-   "web_bytes": 6596
+   "web_bytes": 5192,
+   "slot": "c4-s2"
   },
   {
    "id": "airport-c4-s3",
-   "sentence": "The woman next to her smiles and gives her water.",
+   "sentence": "The name is not hers. The photo is not hers.",
    "svg": "airport-c4-s3.svg",
    "web": "airport-c4-s3_web.png",
-   "web_bytes": 8488
+   "web_bytes": 2434,
+   "slot": "c4-s3"
   },
   {
    "id": "airport-c4-s4",
-   "sentence": "Mona laughs for the first time that day.",
+   "sentence": "She looks up. The tall man is sitting two seats in front of her.",
    "svg": "airport-c4-s4.svg",
    "web": "airport-c4-s4_web.png",
-   "web_bytes": 6055
+   "web_bytes": 8999,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "airport-c4-s5",
+   "sentence": "She stands up with the passport in her hand.",
+   "svg": "airport-c4-s5.svg",
+   "web": "airport-c4-s5_web.png",
+   "web_bytes": 5128,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "airport-c4-s6",
+   "sentence": "The plane door closes.",
+   "svg": "airport-c4-s6.svg",
+   "web": "airport-c4-s6_web.png",
+   "web_bytes": 3854,
+   "slot": "c4-s6"
   }
  ]
 }
