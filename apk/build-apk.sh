@@ -47,6 +47,9 @@ cd "$WORK"
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
+# أيقونة وشاشة البداية: npx cap add android بيرجّع أيقونة Capacitor الافتراضية كل مرة،
+# فالباك بيتحط بعد الـsync ودايمًا قبل الـgradle — وإلا الـAPK بيطلع بأيقونة غلط.
+python3 "$SRC/apk/iconpack/apply-iconpack.py" android/app/src/main/res
 # رقم النسخة جوه أندرويد بيتبع نفس البصمة (مش بيتعدل بالإيد)
 python3 - "$WORK/android/app/build.gradle" "$BVER" "$BCODE" <<'PYVER'
 import io,sys,re

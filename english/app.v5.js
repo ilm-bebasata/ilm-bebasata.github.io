@@ -1125,6 +1125,9 @@ function nextChapter(){
   if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
+    /* وصل لآخر فصل ودوس «التالي» = القصة اتقرت. قبل كده S.read كان بيتكتب
+       من مسار الصوت بس، فاللي بيقرا وبيتمرّن من غير ما يسمع كان بيفضل صفر. */
+    S.read[R.story.id]=true;
     S.pos[R.story.id]=Math.max(0,R.story.chapters.length-1); save();
     if(lessonOf(R.story.id)){
       if(typeof hkStepMark==='function') hkStepMark(R.story.id,2);
