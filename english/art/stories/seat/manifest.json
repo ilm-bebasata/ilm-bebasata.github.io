@@ -1,121 +1,114 @@
 {
  "story": "seat",
  "title": "A Small Kindness",
- "titleAr": "لطف صغير",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 12,
+ "count": 13,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Mariam takes the bus to work every morning at seven.",
-   "file": "seat-c1-s1.png",
+   "id": "seat-c1-s1",
+   "sentence": "The bus is full, and Mariam's feet hurt before she gets on it.",
    "svg": "seat-c1-s1.svg",
    "web": "seat-c1-s1_web.png",
-   "web_bytes": 8068
+   "web_bytes": 6188,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "The bus is full, and she stands near the door with her bag.",
-   "file": "seat-c1-s2.png",
+   "id": "seat-c1-s2",
+   "sentence": "She stands near the door with her bag, and an old woman gets on. Mariam is tired, and her feet hurt.",
    "svg": "seat-c1-s2.svg",
    "web": "seat-c1-s2_web.png",
-   "web_bytes": 14272
+   "web_bytes": 11172,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "An old woman gets on and looks for a seat.",
-   "file": "seat-c1-s3.png",
+   "id": "seat-c1-s3",
+   "sentence": "The woman looks at the seats, and there are no seats.",
    "svg": "seat-c1-s3.svg",
    "web": "seat-c1-s3_web.png",
-   "web_bytes": 15179
+   "web_bytes": 12693,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "Mariam gives her seat to the woman, and the woman smiles.",
-   "file": "seat-c2-s1.png",
+   "id": "seat-c2-s1",
+   "sentence": "Mariam gives her seat to the woman, and the woman smiles.",
    "svg": "seat-c2-s1.svg",
    "web": "seat-c2-s1_web.png",
-   "web_bytes": 10525
+   "web_bytes": 11030,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "\"Thank you, my daughter,\" the woman says.",
-   "file": "seat-c2-s2.png",
+   "id": "seat-c2-s2",
+   "sentence": "\"Thank you, my daughter,\" she says.",
    "svg": "seat-c2-s2.svg",
    "web": "seat-c2-s2_web.png",
-   "web_bytes": 11537
+   "web_bytes": 11681,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "Mariam holds the metal bar and stands for twenty minutes.",
-   "file": "seat-c2-s3.png",
+   "id": "seat-c2-s3",
+   "sentence": "Mariam holds the bar for twenty minutes, and her feet hurt, and she says nothing.",
    "svg": "seat-c2-s3.svg",
    "web": "seat-c2-s3_web.png",
-   "web_bytes": 13533
+   "web_bytes": 8472,
+   "slot": "c2-s3"
   },
   {
-   "n": 7,
-   "id": "c2s4",
-   "en": "Her feet hurt, but she does not say anything.",
-   "file": "seat-c2-s4.png",
-   "svg": "seat-c2-s4.svg",
-   "web": "seat-c2-s4_web.png",
-   "web_bytes": 12991
-  },
-  {
-   "n": 8,
-   "id": "c3s1",
-   "en": "The next morning, the same woman is at the bus stop.",
-   "file": "seat-c3-s1.png",
+   "id": "seat-c3-s1",
+   "sentence": "The next morning the same woman is at the bus stop with a small bag of bread.",
    "svg": "seat-c3-s1.svg",
    "web": "seat-c3-s1_web.png",
-   "web_bytes": 8079
+   "web_bytes": 8279,
+   "slot": "c3-s1"
   },
   {
-   "n": 9,
-   "id": "c3s2",
-   "en": "She has a small bag of bread and gives it to Mariam.",
-   "file": "seat-c3-s2.png",
+   "id": "seat-c3-s2",
+   "sentence": "\"You gave me your seat,\" she says. \"Take this.\"",
    "svg": "seat-c3-s2.svg",
    "web": "seat-c3-s2_web.png",
-   "web_bytes": 11026
-  },
-  {
-   "n": 10,
-   "id": "c3s3",
-   "en": "\"You gave me your seat yesterday,\" she says. \"Take this.\"",
-   "file": "seat-c3-s3.png",
-   "svg": "seat-c3-s3.svg",
-   "web": "seat-c3-s3_web.png",
-   "web_bytes": 11775
-  },
-  {
-   "n": 11,
-   "id": "c3s4",
-   "en": "Mariam laughs, and they sit together all the way to work.",
-   "file": "seat-c3-s4.png",
-   "svg": "seat-c3-s4.svg",
-   "web": "seat-c3-s4_web.png",
-   "web_bytes": 9753
+   "web_bytes": 9019,
+   "slot": "c3-s2"
   },
   {
    "id": "seat-c3-s3",
-   "en": "They sit together, and the woman asks about her work. It was a small kindness, and it cost Mariam nothing.",
+   "sentence": "They sit together, and the woman asks about her work. It was a small kindness, and it cost Mariam nothing.",
    "svg": "seat-c3-s3.svg",
    "web": "seat-c3-s3_web.png",
-   "web_bytes": 8033,
-   "slot": "c3-s3",
-   "file": "seat-c3-s3.png"
+   "web_bytes": 7968,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "seat-c4-s1",
+   "sentence": "On Monday a new manager comes to Mariam's office.",
+   "svg": "seat-c4-s1.svg",
+   "web": "seat-c4-s1_web.png",
+   "web_bytes": 8412,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "seat-c4-s2",
+   "sentence": "It is the woman from the bus, and she is wearing a black coat.",
+   "svg": "seat-c4-s2.svg",
+   "web": "seat-c4-s2_web.png",
+   "web_bytes": 8386,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "seat-c4-s3",
+   "sentence": "\"Good morning,\" the woman says. \"I know one thing about you already.\"",
+   "svg": "seat-c4-s3.svg",
+   "web": "seat-c4-s3_web.png",
+   "web_bytes": 9094,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "seat-c4-s4",
+   "sentence": "Mariam's face is red, and the woman laughs and gives her a chair. Her morning changed in one minute.",
+   "svg": "seat-c4-s4.svg",
+   "web": "seat-c4-s4_web.png",
+   "web_bytes": 8587,
+   "slot": "c4-s4"
   }
  ]
 }
