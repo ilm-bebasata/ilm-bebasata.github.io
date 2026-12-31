@@ -1,210 +1,234 @@
 {
  "story": "interview",
  "title": "The Interview",
- "titleAr": "المقابلة",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
  "count": 28,
- "source": "stories-text-B1.js",
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "interview-c1-s1",
    "sentence": "Hisham has an interview at nine for a job he has wanted for seven months.",
    "svg": "interview-c1-s1.svg",
    "web": "interview-c1-s1_web.png",
-   "web_bytes": 7221
+   "web_bytes": 6421,
+   "slot": "c1-s1"
   },
   {
    "id": "interview-c1-s2",
    "sentence": "He stands in the lift with his folder against his chest and says his first answer to himself three times.",
    "svg": "interview-c1-s2.svg",
    "web": "interview-c1-s2_web.png",
-   "web_bytes": 7038
+   "web_bytes": 6049,
+   "slot": "c1-s2"
   },
   {
    "id": "interview-c1-s3",
    "sentence": "The last time he wore this shirt was at the factory, on the day he refused to sign a paper.",
    "svg": "interview-c1-s3.svg",
    "web": "interview-c1-s3_web.png",
-   "web_bytes": 8323
+   "web_bytes": 6829,
+   "slot": "c1-s3"
   },
   {
    "id": "interview-c1-s4",
    "sentence": "The paper said that a machine was safe, and the machine was not safe.",
    "svg": "interview-c1-s4.svg",
    "web": "interview-c1-s4_web.png",
-   "web_bytes": 3384
+   "web_bytes": 3702,
+   "slot": "c1-s4"
   },
   {
    "id": "interview-c1-s5",
    "sentence": "He lost that job after four months, and he has not found another one since.",
    "svg": "interview-c1-s5.svg",
    "web": "interview-c1-s5_web.png",
-   "web_bytes": 7268
+   "web_bytes": 5385,
+   "slot": "c1-s5"
   },
   {
    "id": "interview-c2-s1",
    "sentence": "Three men sit behind a long table, and the one in the middle asks his questions quickly.",
    "svg": "interview-c2-s1.svg",
    "web": "interview-c2-s1_web.png",
-   "web_bytes": 10347
+   "web_bytes": 12225,
+   "slot": "c2-s1"
   },
   {
    "id": "interview-c2-s2",
    "sentence": "Hisham answers well about machines and about people, and the man on the left writes something down.",
    "svg": "interview-c2-s2.svg",
    "web": "interview-c2-s2_web.png",
-   "web_bytes": 10641
+   "web_bytes": 12483,
+   "slot": "c2-s2"
   },
   {
    "id": "interview-c2-s3",
    "sentence": "Then the man on the right looks up, and Hisham stops speaking in the middle of a sentence.",
    "svg": "interview-c2-s3.svg",
    "web": "interview-c2-s3_web.png",
-   "web_bytes": 11910
+   "web_bytes": 12852,
+   "slot": "c2-s3"
   },
   {
    "id": "interview-c2-s4",
    "sentence": "He knows this face. It is the manager from the factory, the one who put the paper in front of him.",
    "svg": "interview-c2-s4.svg",
    "web": "interview-c2-s4_web.png",
-   "web_bytes": 10289
+   "web_bytes": 8335,
+   "slot": "c2-s4"
   },
   {
    "id": "interview-c2-s5",
    "sentence": "\"We have met,\" the man says. \"He is difficult. He was difficult there too.\"",
    "svg": "interview-c2-s5.svg",
    "web": "interview-c2-s5_web.png",
-   "web_bytes": 11846
+   "web_bytes": 7870,
+   "slot": "c2-s5"
   },
   {
    "id": "interview-c2-s6",
    "sentence": "The room is silent, and the man in the middle closes his folder.",
    "svg": "interview-c2-s6.svg",
    "web": "interview-c2-s6_web.png",
-   "web_bytes": 10066
+   "web_bytes": 13002,
+   "slot": "c2-s6"
   },
   {
    "id": "interview-c3-s1",
    "sentence": "\"Wait outside,\" the man in the middle says, and Hisham waits in the hall for eleven minutes.",
    "svg": "interview-c3-s1.svg",
    "web": "interview-c3-s1_web.png",
-   "web_bytes": 11705
+   "web_bytes": 6290,
+   "slot": "c3-s1"
   },
   {
    "id": "interview-c3-s2",
    "sentence": "Through the door he hears two voices, and he cannot hear the words, only the shape of them.",
    "svg": "interview-c3-s2.svg",
    "web": "interview-c3-s2_web.png",
-   "web_bytes": 7733
+   "web_bytes": 5344,
+   "slot": "c3-s2"
   },
   {
    "id": "interview-c3-s3",
    "sentence": "He thinks about the seven months, and about his father's shop that closed in the spring, and about the rent.",
    "svg": "interview-c3-s3.svg",
    "web": "interview-c3-s3_web.png",
-   "web_bytes": 10374
+   "web_bytes": 5993,
+   "slot": "c3-s3"
   },
   {
    "id": "interview-c3-s4",
    "sentence": "When the door opens, the manager comes out first and walks past him without looking.",
    "svg": "interview-c3-s4.svg",
    "web": "interview-c3-s4_web.png",
-   "web_bytes": 10131
+   "web_bytes": 8276,
+   "slot": "c3-s4"
   },
   {
    "id": "interview-c3-s5",
    "sentence": "Then the man in the middle calls him back and asks one question: \"Why did you refuse?\"",
    "svg": "interview-c3-s5.svg",
    "web": "interview-c3-s5_web.png",
-   "web_bytes": 10813
+   "web_bytes": 7693,
+   "slot": "c3-s5"
   },
   {
    "id": "interview-c4-s1",
    "sentence": "Hisham tells him about the machine, and about the man who lost two fingers in the same machine a year before.",
    "svg": "interview-c4-s1.svg",
    "web": "interview-c4-s1_web.png",
-   "web_bytes": 8417
+   "web_bytes": 5502,
+   "slot": "c4-s1"
   },
   {
    "id": "interview-c4-s2",
    "sentence": "He says the number of the report he wrote and the date, because he remembers both.",
    "svg": "interview-c4-s2.svg",
    "web": "interview-c4-s2_web.png",
-   "web_bytes": 6969
+   "web_bytes": 6885,
+   "slot": "c4-s2"
   },
   {
    "id": "interview-c4-s3",
    "sentence": "The man in the middle opens a drawer and takes out a printed page.",
    "svg": "interview-c4-s3.svg",
    "web": "interview-c4-s3_web.png",
-   "web_bytes": 6209
+   "web_bytes": 5927,
+   "slot": "c4-s3"
   },
   {
    "id": "interview-c4-s4",
    "sentence": "\"This came from your old company,\" he says. \"We bought them in June. Your report is why every machine in that building was checked last year.\"",
    "svg": "interview-c4-s4.svg",
    "web": "interview-c4-s4_web.png",
-   "web_bytes": 10233
+   "web_bytes": 8691,
+   "slot": "c4-s4"
   },
   {
    "id": "interview-c4-s5",
    "sentence": "\"Then you know why I said no,\" Hisham says.",
    "svg": "interview-c4-s5.svg",
    "web": "interview-c4-s5_web.png",
-   "web_bytes": 8653
+   "web_bytes": 7973,
+   "slot": "c4-s5"
   },
   {
    "id": "interview-c4-s6",
    "sentence": "\"I know,\" the man says. \"That is not the question. The question is whether you can work with him.\"",
    "svg": "interview-c4-s6.svg",
    "web": "interview-c4-s6_web.png",
-   "web_bytes": 10407
+   "web_bytes": 10984,
+   "slot": "c4-s6"
   },
   {
    "id": "interview-c5-s1",
    "sentence": "Hisham gets the job, and the salary is more than he asked for.",
    "svg": "interview-c5-s1.svg",
    "web": "interview-c5-s1_web.png",
-   "web_bytes": 8466
+   "web_bytes": 8474,
+   "slot": "c5-s1"
   },
   {
    "id": "interview-c5-s2",
    "sentence": "On Sunday he arrives at eight, and the manager is waiting at the door with a paper in his hand.",
    "svg": "interview-c5-s2.svg",
    "web": "interview-c5-s2_web.png",
-   "web_bytes": 9274
+   "web_bytes": 8837,
+   "slot": "c5-s2"
   },
   {
    "id": "interview-c5-s3",
    "sentence": "\"Read it,\" he says. \"Then sign it.\"",
    "svg": "interview-c5-s3.svg",
    "web": "interview-c5-s3_web.png",
-   "web_bytes": 8793
+   "web_bytes": 8787,
+   "slot": "c5-s3"
   },
   {
    "id": "interview-c5-s4",
    "sentence": "Hisham reads it twice. It is a list of checks for the machines, and it is correct.",
    "svg": "interview-c5-s4.svg",
    "web": "interview-c5-s4_web.png",
-   "web_bytes": 6276
+   "web_bytes": 5193,
+   "slot": "c5-s4"
   },
   {
    "id": "interview-c5-s5",
    "sentence": "He signs, and the manager puts the paper in a file and says nothing more about the factory.",
    "svg": "interview-c5-s5.svg",
    "web": "interview-c5-s5_web.png",
-   "web_bytes": 7802
+   "web_bytes": 7910,
+   "slot": "c5-s5"
   },
   {
    "id": "interview-c5-s6",
    "sentence": "At the end of the first week, Hisham finds a note in his desk: \"The man with two fingers works in building two. He asked about you.\"",
    "svg": "interview-c5-s6.svg",
    "web": "interview-c5-s6_web.png",
-   "web_bytes": 6945
+   "web_bytes": 4906,
+   "slot": "c5-s6"
   }
  ]
 }

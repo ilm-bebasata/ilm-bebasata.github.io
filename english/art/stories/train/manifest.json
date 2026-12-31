@@ -1,188 +1,258 @@
 {
  "story": "train",
  "title": "The Night Train to Alexandria",
- "titleAr": "قطر الليل للإسكندرية",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 25,
+ "count": 31,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "train-c1-s1",
-   "sentence": "The train to Alexandria leaves at eleven at night, and the platform is almost empty.",
+   "sentence": "The train to Alexandria leaves at eleven, and Yassin is on the platform an hour early with one small bag.",
    "svg": "train-c1-s1.svg",
    "web": "train-c1-s1_web.png",
-   "web_bytes": 8350
+   "web_bytes": 6405,
+   "slot": "c1-s1"
   },
   {
    "id": "train-c1-s2",
-   "sentence": "Yassin puts his small bag under the seat and looks out of the window.",
+   "sentence": "At six in the morning a car will come to the hospital and take his father to a home for old people.",
    "svg": "train-c1-s2.svg",
    "web": "train-c1-s2_web.png",
-   "web_bytes": 6914
+   "web_bytes": 3037,
+   "slot": "c1-s2"
   },
   {
    "id": "train-c1-s3",
-   "sentence": "He is going to see his father, who has been ill for two months.",
+   "sentence": "His brother signed the papers on Monday, and Yassin has one night to stop it.",
    "svg": "train-c1-s3.svg",
    "web": "train-c1-s3_web.png",
-   "web_bytes": 10697
+   "web_bytes": 4641,
+   "slot": "c1-s3"
   },
   {
    "id": "train-c1-s4",
-   "sentence": "They have not spoken since a bad argument last winter.",
+   "sentence": "He has not seen his father since a bad argument last winter, and he has not spoken to his brother since Monday.",
    "svg": "train-c1-s4.svg",
    "web": "train-c1-s4_web.png",
-   "web_bytes": 10151
+   "web_bytes": 7740,
+   "slot": "c1-s4"
+  },
+  {
+   "id": "train-c1-s5",
+   "sentence": "The screen above the platform changes, and the word under the name of the train is not a time.",
+   "svg": "train-c1-s5.svg",
+   "web": "train-c1-s5_web.png",
+   "web_bytes": 5622,
+   "slot": "c1-s5"
+  },
+  {
+   "id": "train-c1-s6",
+   "sentence": "It is \"delay\".",
+   "svg": "train-c1-s6.svg",
+   "web": "train-c1-s6_web.png",
+   "web_bytes": 6062,
+   "slot": "c1-s6"
   },
   {
    "id": "train-c2-s1",
-   "sentence": "An old woman with a heavy basket sits opposite him.",
+   "sentence": "The train comes forty minutes late, and then it stops again outside Tanta.",
    "svg": "train-c2-s1.svg",
    "web": "train-c2-s1_web.png",
-   "web_bytes": 11733
+   "web_bytes": 6895,
+   "slot": "c2-s1"
   },
   {
    "id": "train-c2-s2",
-   "sentence": "She asks him to help her put the basket on the shelf, and he does.",
+   "sentence": "The guard walks through the train and says the same sentence to every row: \"One hour. Maybe two.\"",
    "svg": "train-c2-s2.svg",
    "web": "train-c2-s2_web.png",
-   "web_bytes": 10918
+   "web_bytes": 5159,
+   "slot": "c2-s2"
   },
   {
    "id": "train-c2-s3",
-   "sentence": "\"Are you travelling alone?\" she asks.",
+   "sentence": "The man opposite Yassin is old, and he has a heavy bag between his feet and a watch that he checks every minute.",
    "svg": "train-c2-s3.svg",
    "web": "train-c2-s3_web.png",
-   "web_bytes": 12566
+   "web_bytes": 7566,
+   "slot": "c2-s3"
   },
   {
    "id": "train-c2-s4",
-   "sentence": "\"Yes,\" he says. \"I am going to my father. He is in hospital.\"",
+   "sentence": "He has taken this train every week for thirty years, and he says the train was worse in his time.",
    "svg": "train-c2-s4.svg",
    "web": "train-c2-s4_web.png",
-   "web_bytes": 12083
+   "web_bytes": 5554,
+   "slot": "c2-s4"
   },
   {
    "id": "train-c2-s5",
-   "sentence": "The woman is quiet for a moment, then she says, \"Go before it is too late.\"",
+   "sentence": "Yassin tells him about the car at six, and the old man looks at his watch for a long time.",
    "svg": "train-c2-s5.svg",
    "web": "train-c2-s5_web.png",
-   "web_bytes": 11832
+   "web_bytes": 7550,
+   "slot": "c2-s5"
+  },
+  {
+   "id": "train-c2-s6",
+   "sentence": "\"Then you have five hours,\" he says, \"and this train has four of them.\"",
+   "svg": "train-c2-s6.svg",
+   "web": "train-c2-s6_web.png",
+   "web_bytes": 7154,
+   "slot": "c2-s6"
   },
   {
    "id": "train-c3-s1",
-   "sentence": "The train moves slowly through small villages and empty fields.",
+   "sentence": "At two in the morning the train moves again, and Yassin counts the stations like a man counting money.",
    "svg": "train-c3-s1.svg",
    "web": "train-c3-s1_web.png",
-   "web_bytes": 3722
+   "web_bytes": 6209,
+   "slot": "c3-s1"
   },
   {
    "id": "train-c3-s2",
-   "sentence": "Yassin cannot sleep, so he watches his own face in the dark window.",
+   "sentence": "At Damanhour it stops for twenty minutes, and he stands at the door with his bag in his hand.",
    "svg": "train-c3-s2.svg",
    "web": "train-c3-s2_web.png",
-   "web_bytes": 8319
+   "web_bytes": 6943,
+   "slot": "c3-s2"
   },
   {
    "id": "train-c3-s3",
-   "sentence": "He remembers his father teaching him to ride a bicycle on a hot Friday.",
+   "sentence": "The old man writes an address on a piece of paper: his cousin has a car and lives ten minutes from the hospital.",
    "svg": "train-c3-s3.svg",
    "web": "train-c3-s3_web.png",
-   "web_bytes": 12038
+   "web_bytes": 5244,
+   "slot": "c3-s3"
   },
   {
    "id": "train-c3-s4",
-   "sentence": "Then he remembers the words he said in the argument, and he feels cold.",
+   "sentence": "\"Call him at five,\" he says. \"He wakes early for work.\"",
    "svg": "train-c3-s4.svg",
    "web": "train-c3-s4_web.png",
-   "web_bytes": 11043
+   "web_bytes": 5622,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "train-c3-s5",
+   "sentence": "Yassin's phone has no charge left, and there is no place on the train to charge it.",
+   "svg": "train-c3-s5.svg",
+   "web": "train-c3-s5_web.png",
+   "web_bytes": 5127,
+   "slot": "c3-s5"
+  },
+  {
+   "id": "train-c3-s6",
+   "sentence": "He puts the paper in his pocket and looks at the dark outside, and the dark does not move fast enough.",
+   "svg": "train-c3-s6.svg",
+   "web": "train-c3-s6_web.png",
+   "web_bytes": 5313,
+   "slot": "c3-s6"
   },
   {
    "id": "train-c4-s1",
-   "sentence": "At two in the morning, the train stops, and the sea air comes through the door.",
+   "sentence": "The train reaches Alexandria at ten to six, and Yassin runs.",
    "svg": "train-c4-s1.svg",
    "web": "train-c4-s1_web.png",
-   "web_bytes": 6716
+   "web_bytes": 6957,
+   "slot": "c4-s1"
   },
   {
    "id": "train-c4-s2",
-   "sentence": "The old woman gives him a small paper bag. \"Bread for the road,\" she says.",
+   "sentence": "There is a car in front of the hospital with its lights on, and a man in a uniform is carrying a bag to the back.",
    "svg": "train-c4-s2.svg",
    "web": "train-c4-s2_web.png",
-   "web_bytes": 12215
+   "web_bytes": 6143,
+   "slot": "c4-s2"
   },
   {
    "id": "train-c4-s3",
-   "sentence": "Yassin takes a taxi to the hospital and walks to the third floor.",
+   "sentence": "Yassin stops in the middle of the road and cannot move.",
    "svg": "train-c4-s3.svg",
    "web": "train-c4-s3_web.png",
-   "web_bytes": 8478
+   "web_bytes": 5682,
+   "slot": "c4-s3"
   },
   {
    "id": "train-c4-s4",
-   "sentence": "His father is awake, looking at the ceiling.",
+   "sentence": "Then he sees the bag. It is his father's old bag with the broken handle, and it is standing on the ground next to an old man in a coat.",
    "svg": "train-c4-s4.svg",
    "web": "train-c4-s4_web.png",
-   "web_bytes": 5273
+   "web_bytes": 7702,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "train-c4-s5",
+   "sentence": "His father is sitting on the step outside the door with his hands on his knees.",
+   "svg": "train-c4-s5.svg",
+   "web": "train-c4-s5_web.png",
+   "web_bytes": 5616,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "train-c4-s6",
+   "sentence": "\"I told them I was waiting for my son,\" he says. \"They can wait too.\"",
+   "svg": "train-c4-s6.svg",
+   "web": "train-c4-s6_web.png",
+   "web_bytes": 4937,
+   "slot": "c4-s6"
   },
   {
    "id": "train-c5-s1",
-   "sentence": "\"I came on the night train,\" Yassin says.",
+   "sentence": "The man in the uniform speaks into his phone, and Yassin hears his brother's voice from far away.",
    "svg": "train-c5-s1.svg",
    "web": "train-c5-s1_web.png",
-   "web_bytes": 9100
+   "web_bytes": 7471,
+   "slot": "c5-s1"
   },
   {
    "id": "train-c5-s2",
-   "sentence": "His father turns his head slowly and smiles.",
+   "sentence": "They sit on the step and share the bread Yassin bought at the station, and nobody says sorry.",
    "svg": "train-c5-s2.svg",
    "web": "train-c5-s2_web.png",
-   "web_bytes": 8770
+   "web_bytes": 7441,
+   "slot": "c5-s2"
   },
   {
    "id": "train-c5-s3",
-   "sentence": "\"You are late,\" he says. \"But you came.\"",
+   "sentence": "\"The flat is sold,\" his father says. \"That is why he wants me in that place. Not because of my leg.\"",
    "svg": "train-c5-s3.svg",
    "web": "train-c5-s3_web.png",
-   "web_bytes": 9284
+   "web_bytes": 4913,
+   "slot": "c5-s3"
   },
   {
    "id": "train-c5-s4",
-   "sentence": "They talk until the sun comes up, and the room is full of light.",
+   "sentence": "Yassin looks at the bag with the broken handle and understands that his brother has been telling them both a lie for a month.",
    "svg": "train-c5-s4.svg",
    "web": "train-c5-s4_web.png",
-   "web_bytes": 9805
+   "web_bytes": 7549,
+   "slot": "c5-s4"
   },
   {
    "id": "train-c5-s5",
-   "sentence": "Yassin takes the bread from the paper bag and they share it.",
+   "sentence": "At eight the car leaves with nobody inside it.",
    "svg": "train-c5-s5.svg",
    "web": "train-c5-s5_web.png",
-   "web_bytes": 9379
+   "web_bytes": 8072,
+   "slot": "c5-s5"
   },
   {
    "id": "train-c5-s6",
-   "sentence": "Before he leaves, he calls his mother and tells her he arrived.",
+   "sentence": "\"And the argument?\" his father asks.",
    "svg": "train-c5-s6.svg",
    "web": "train-c5-s6_web.png",
-   "web_bytes": 8658
+   "web_bytes": 6781,
+   "slot": "c5-s6"
   },
   {
    "id": "train-c5-s7",
-   "sentence": "On the train home, he sleeps with his head on the window.",
+   "sentence": "\"It can wait,\" Yassin says. \"It waited a year already.\"",
    "svg": "train-c5-s7.svg",
    "web": "train-c5-s7_web.png",
-   "web_bytes": 6910
-  },
-  {
-   "id": "train-c5-s8",
-   "sentence": "He wakes up when the first light touches the fields.",
-   "svg": "train-c5-s8.svg",
-   "web": "train-c5-s8_web.png",
-   "web_bytes": 7788
+   "web_bytes": 7120,
+   "slot": "c5-s7"
   }
  ]
 }
