@@ -774,6 +774,24 @@ for (const st of stories) {
   else { skipped++; report.push(st._L + '\t' + st.id + '\t' + (r.skip || '?')); }
 }
 
+/* حارس: ممنوع المولّد يكتب ملف فيه كروت أقل من اللي على القرص.
+   كان بيقصّ المجموعة بصمت (150 → 112 → 102) وده اللي ضيّع 48 كارت. */
+(function guardNoShrink() {
+  const liveFile = path.join(APP, 'hk-dcards-data.js');
+  if (!fs.existsSync(liveFile)) { return; }
+  let liveKeys = [];
+  try {
+    const m = fs.readFileSync(liveFile, 'utf8').match(/window\.HK_DCARDS\s*=\s*(\{[\s\S]*\})/);
+    if (m) { liveKeys = Object.keys(JSON.parse(m[1])); }
+  } catch (e) { liveKeys = []; }
+  if (!liveKeys.length) { return; }
+  const newKeys = Object.keys(cards);
+  const lost = liveKeys.filter(k => newKeys.indexOf(k) === -1);
+  if (lost.length) {
+    throw new Error('REFUSED: gen.js هيكتب ' + newKeys.length + ' كارت بدل ' + liveKeys.length + ' — كروت ضايعة: ' + lost.join(', '));
+  }
+})();
+
 const outDir = path.join(APP, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 /* ملف الداتا بيتكتب في جذر الأب (english/) عشان هو اللي بيتحمّل في index.html */

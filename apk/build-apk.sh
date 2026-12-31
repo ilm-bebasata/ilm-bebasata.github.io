@@ -28,6 +28,12 @@ if s2!=s:
     print("index.html: hk-build.js?v ->", code)
 PYBUMP
 
+# حارس الكروت: لو HK_DCARDS فقد أي كارت من cards-build/keys-baseline.txt البيلد بيقف هنا
+# (المولّد قصّ المجموعة 150 → 102 بصمت وضيّع 48 كارت، فالحارس بيمنع تكرارها)
+if ! node "$SRC/english/cards-build/check-keys.js" "$SRC/english/hk-dcards-data.js" "$SRC/english/cards-build/keys-baseline.txt"; then
+  echo "BUILD REFUSED: HK_DCARDS فقد كروت — شوف الأسماء فوق"; exit 5
+fi
+
 mkdir -p "$WORK/www"
 rm -rf "$WORK/www"; mkdir -p "$WORK/www"
 # نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
