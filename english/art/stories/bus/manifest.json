@@ -2,169 +2,145 @@
  "story": "bus",
  "title": "The Bus Was Late",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 16,
+ "count": 17,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Omar is a nurse, and today is his first day at a new hospital.",
-   "file": "bus-c1-s1.png",
+   "id": "bus-c1-s1",
+   "sentence": "Omar is a nurse, and today is his first day at the new hospital.",
    "svg": "bus-c1-s1.svg",
-   "bytes": 7291,
    "web": "bus-c1-s1_web.png",
-   "web_bytes": 6622
+   "web_bytes": 6587,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "He wakes up at five and puts on his white shirt.",
-   "file": "bus-c1-s2.png",
+   "id": "bus-c1-s2",
+   "sentence": "He wakes up at five and puts on his white shirt.",
    "svg": "bus-c1-s2.svg",
-   "bytes": 9085,
    "web": "bus-c1-s2_web.png",
-   "web_bytes": 8193
+   "web_bytes": 7126,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "\"Do not be late,\" his mother says at the door.",
-   "file": "bus-c1-s3.png",
+   "id": "bus-c1-s3",
+   "sentence": "At the door his mother says one thing: \"Do not be late.\"",
    "svg": "bus-c1-s3.svg",
-   "bytes": 10607,
    "web": "bus-c1-s3_web.png",
-   "web_bytes": 9780
+   "web_bytes": 9576,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "Ten minutes pass, and the bus does not come.",
-   "file": "bus-c2-s1.png",
+   "id": "bus-c1-s4",
+   "sentence": "At the bus stop he meets an old man with a small bag.",
+   "svg": "bus-c1-s4.svg",
+   "web": "bus-c1-s4_web.png",
+   "web_bytes": 9057,
+   "slot": "c1-s4"
+  },
+  {
+   "id": "bus-c2-s1",
+   "sentence": "Ten minutes pass, and the bus does not come.",
    "svg": "bus-c2-s1.svg",
-   "bytes": 8401,
    "web": "bus-c2-s1_web.png",
-   "web_bytes": 7825
+   "web_bytes": 8989,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "\"Is the bus late today?\" he asks an old man.",
-   "file": "bus-c2-s2.png",
+   "id": "bus-c2-s2",
+   "sentence": "\"Is the bus late today?\" Omar asks the old man.",
    "svg": "bus-c2-s2.svg",
-   "bytes": 12503,
    "web": "bus-c2-s2_web.png",
-   "web_bytes": 11291
+   "web_bytes": 10041,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "\"It is always late on Monday,\" the man says.",
-   "file": "bus-c2-s3.png",
+   "id": "bus-c2-s3",
+   "sentence": "\"It is always late on Monday,\" the man says, and he smiles.",
    "svg": "bus-c2-s3.svg",
-   "bytes": 12503,
    "web": "bus-c2-s3_web.png",
-   "web_bytes": 11467
+   "web_bytes": 9291,
+   "slot": "c2-s3"
   },
   {
-   "n": 7,
-   "id": "c2s4",
-   "en": "Omar starts to walk, then he runs down the street.",
-   "file": "bus-c2-s4.png",
+   "id": "bus-c2-s4",
+   "sentence": "Omar starts to walk, then he runs down the street.",
    "svg": "bus-c2-s4.svg",
-   "bytes": 7584,
    "web": "bus-c2-s4_web.png",
-   "web_bytes": 6985
+   "web_bytes": 5488,
+   "slot": "c2-s4"
   },
   {
-   "n": 8,
-   "id": "c3s1",
-   "en": "A yellow taxi stops next to him.",
-   "file": "bus-c3-s1.png",
+   "id": "bus-c3-s1",
+   "sentence": "A yellow taxi stops next to him.",
    "svg": "bus-c3-s1.svg",
-   "bytes": 8612,
    "web": "bus-c3-s1_web.png",
-   "web_bytes": 7875
+   "web_bytes": 6883,
+   "slot": "c3-s1"
   },
   {
-   "n": 9,
-   "id": "c3s2",
-   "en": "\"I have no money,\" Omar says.",
-   "file": "bus-c3-s2.png",
+   "id": "bus-c3-s2",
+   "sentence": "\"I have no money,\" Omar says.",
    "svg": "bus-c3-s2.svg",
-   "bytes": 9597,
    "web": "bus-c3-s2_web.png",
-   "web_bytes": 8960
+   "web_bytes": 7872,
+   "slot": "c3-s2"
   },
   {
-   "n": 10,
-   "id": "c3s3",
-   "en": "\"Get in,\" the driver says. \"I know that hospital.\"",
-   "file": "bus-c3-s3.png",
+   "id": "bus-c3-s3",
+   "sentence": "\"Get in,\" the driver says. \"I know that hospital.\"",
    "svg": "bus-c3-s3.svg",
-   "bytes": 10558,
    "web": "bus-c3-s3_web.png",
-   "web_bytes": 9712
-  },
-  {
-   "n": 11,
-   "id": "c4s1",
-   "en": "Omar arrives late, and his face is red.",
-   "file": "bus-c4-s1.png",
-   "svg": "bus-c4-s1.svg",
-   "bytes": 8521,
-   "web": "bus-c4-s1_web.png",
-   "web_bytes": 7591
-  },
-  {
-   "n": 12,
-   "id": "c4s2",
-   "en": "The head nurse, Nadia, looks at him and smiles.",
-   "file": "bus-c4-s2.png",
-   "svg": "bus-c4-s2.svg",
-   "bytes": 9351,
-   "web": "bus-c4-s2_web.png",
-   "web_bytes": 8487
-  },
-  {
-   "n": 13,
-   "id": "c4s3",
-   "en": "\"It is your first day,\" she says. \"Go and help the man in room two.\"",
-   "file": "bus-c4-s3.png",
-   "svg": "bus-c4-s3.svg",
-   "bytes": 9662,
-   "web": "bus-c4-s3_web.png",
-   "web_bytes": 8940
-  },
-  {
-   "n": 14,
-   "id": "c4s4",
-   "en": "At night he calls his mother. \"The bus was late, but the day was good.\"",
-   "file": "bus-c4-s4.png",
-   "svg": "bus-c4-s4.svg",
-   "bytes": 7071,
-   "web": "bus-c4-s4_web.png",
-   "web_bytes": 6265
+   "web_bytes": 8053,
+   "slot": "c3-s3"
   },
   {
    "id": "bus-c3-s4",
-   "en": "The taxi stops at the door at eight, and Omar runs inside.",
+   "sentence": "The taxi stops at the door at eight, and Omar runs inside.",
    "svg": "bus-c3-s4.svg",
    "web": "bus-c3-s4_web.png",
-   "web_bytes": 7646,
-   "slot": "c3-s4",
-   "file": "bus-c3-s4.png"
+   "web_bytes": 8537,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "bus-c4-s1",
+   "sentence": "He is late, and his face is red.",
+   "svg": "bus-c4-s1.svg",
+   "web": "bus-c4-s1_web.png",
+   "web_bytes": 5837,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "bus-c4-s2",
+   "sentence": "The head nurse looks at him and smiles. \"First day,\" she says. \"Go to room two.\"",
+   "svg": "bus-c4-s2.svg",
+   "web": "bus-c4-s2_web.png",
+   "web_bytes": 9927,
+   "slot": "c4-s2"
   },
   {
    "id": "bus-c4-s3",
-   "en": "In room two the old man from the bus stop is waiting with his small bag.",
+   "sentence": "In room two the old man from the bus stop is waiting with his small bag.",
    "svg": "bus-c4-s3.svg",
    "web": "bus-c4-s3_web.png",
-   "web_bytes": 6399,
-   "slot": "c4-s3",
-   "file": "bus-c4-s3.png"
+   "web_bytes": 9330,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "bus-c4-s4",
+   "sentence": "\"You ran,\" the old man says. \"I told you the bus is always late.\"",
+   "svg": "bus-c4-s4.svg",
+   "web": "bus-c4-s4_web.png",
+   "web_bytes": 9579,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "bus-c4-s5",
+   "sentence": "At night Omar calls his mother: \"The bus was late, but the day was good.\"",
+   "svg": "bus-c4-s5.svg",
+   "web": "bus-c4-s5_web.png",
+   "web_bytes": 6630,
+   "slot": "c4-s5"
   }
  ]
 }
