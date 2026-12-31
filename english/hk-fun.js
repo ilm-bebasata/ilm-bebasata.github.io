@@ -78,31 +78,31 @@
     return '<svg viewBox="0 0 200 220" width="' + size + '" height="' + Math.round(size * 1.1) +
       '" aria-hidden="true" focusable="false" style="display:block">' +
       '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#FF9C4A"/><stop offset="100%" stop-color="#F2802B"/></linearGradient></defs>' +
-      '<ellipse cx="100" cy="206" rx="46" ry="7" fill="#000" opacity="0.07"/>' +
-      (cheer ? '<ellipse cx="40" cy="150" rx="15" ry="22" fill="#F2802B" transform="rotate(-25 40 150)"/>' +
-        '<ellipse cx="160" cy="150" rx="15" ry="22" fill="#F2802B" transform="rotate(25 160 150)"/>' : '') +
-      '<path d="M42 96 L30 44 L76 70 Z" fill="#F2802B"/><path d="M158 96 L170 44 L124 70 Z" fill="#F2802B"/>' +
-      '<path d="M44 92 L38 60 L70 76 Z" fill="#FFD9B8"/><path d="M156 92 L162 60 L130 76 Z" fill="#FFD9B8"/>' +
+      '<stop offset="0%" stop-color="var(--warm)"/><stop offset="100%" stop-color="var(--warm)"/></linearGradient></defs>' +
+      '<ellipse cx="100" cy="206" rx="46" ry="7" fill="var(--ink-3)" opacity="0.07"/>' +
+      (cheer ? '<ellipse cx="40" cy="150" rx="15" ry="22" fill="var(--warm)" transform="rotate(-25 40 150)"/>' +
+        '<ellipse cx="160" cy="150" rx="15" ry="22" fill="var(--warm)" transform="rotate(25 160 150)"/>' : '') +
+      '<path d="M42 96 L30 44 L76 70 Z" fill="var(--warm)"/><path d="M158 96 L170 44 L124 70 Z" fill="var(--warm)"/>' +
+      '<path d="M44 92 L38 60 L70 76 Z" fill="var(--gold)"/><path d="M156 92 L162 60 L130 76 Z" fill="var(--gold)"/>' +
       '<ellipse cx="100" cy="120" rx="62" ry="66" fill="url(#' + id + ')"/>' +
-      '<ellipse cx="100" cy="150" rx="34" ry="30" fill="#FFE9D2"/>' +
-      '<circle cx="78" cy="98" r="19" fill="#fff"/><circle cx="122" cy="98" r="19" fill="#fff"/>' +
-      '<circle cx="80" cy="101" r="8.5" fill="#3C3C3C"/><circle cx="124" cy="101" r="8.5" fill="#3C3C3C"/>' +
-      '<circle cx="83" cy="97" r="3" fill="#fff"/><circle cx="127" cy="97" r="3" fill="#fff"/>' +
-      '<circle cx="57" cy="126" r="8" fill="#FF7A7A" opacity="0.35"/>' +
-      '<circle cx="143" cy="126" r="8" fill="#FF7A7A" opacity="0.35"/>' +
-      '<path d="M100 118 l10 9 -10 9 -10 -9 z" fill="#3C3C3C"/>' +
-      '<path d="M86 146 q14 10 28 0" stroke="#3C3C3C" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-      (cheer ? '<path d="M158 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#FFC800"/>' +
-        '<path d="M42 34 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="#FFC800" opacity="0.8"/>' : '') +
+      '<ellipse cx="100" cy="150" rx="34" ry="30" fill="var(--gold)"/>' +
+      '<circle cx="78" cy="98" r="19" fill="var(--on-dark)"/><circle cx="122" cy="98" r="19" fill="var(--on-dark)"/>' +
+      '<circle cx="80" cy="101" r="8.5" fill="var(--ink-3)"/><circle cx="124" cy="101" r="8.5" fill="var(--ink-3)"/>' +
+      '<circle cx="83" cy="97" r="3" fill="var(--on-dark)"/><circle cx="127" cy="97" r="3" fill="var(--on-dark)"/>' +
+      '<circle cx="57" cy="126" r="8" fill="var(--bad)" opacity="0.35"/>' +
+      '<circle cx="143" cy="126" r="8" fill="var(--bad)" opacity="0.35"/>' +
+      '<path d="M100 118 l10 9 -10 9 -10 -9 z" fill="var(--ink-3)"/>' +
+      '<path d="M86 146 q14 10 28 0" stroke="var(--ink-3)" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+      (cheer ? '<path d="M158 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="var(--warm)"/>' +
+        '<path d="M42 34 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z" fill="var(--warm)" opacity="0.8"/>' : '') +
       '</svg>';
   }
 
   var I_XP = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="display:block">' +
     '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg>';
   var I_FLAME = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="display:block">' +
-    '<path d="M12 2c1.6 3.4-.6 4.7-1.9 6.6C8.6 10.8 7 12.2 7 14.6A5 5 0 0 0 17 14.6c0-2-1-3.2-2.1-4.6-1.3-1.7-2.6-3.2-2.9-8z" fill="#FF9600"/>' +
-    '<path d="M12 9c.9 1.7-.4 2.6-1 3.7-.6 1-1.1 1.6-1.1 2.6a2.1 2.1 0 0 0 4.2 0c0-1-.5-1.7-1.1-2.7-.6-1-.9-2.2-1-3.6z" fill="#FFC800"/></svg>';
+    '<path d="M12 2c1.6 3.4-.6 4.7-1.9 6.6C8.6 10.8 7 12.2 7 14.6A5 5 0 0 0 17 14.6c0-2-1-3.2-2.1-4.6-1.3-1.7-2.6-3.2-2.9-8z" fill="var(--warm)"/>' +
+    '<path d="M12 9c.9 1.7-.4 2.6-1 3.7-.6 1-1.1 1.6-1.1 2.6a2.1 2.1 0 0 0 4.2 0c0-1-.5-1.7-1.1-2.7-.6-1-.9-2.2-1-3.6z" fill="var(--warm)"/></svg>';
 
   /* ---------- أصوات Web Audio ---------- */
   var AC = null, DEAD = false;
@@ -115,8 +115,6 @@
   }
   function muted() {
     if (st().mute) { return true; }
-    /* v1.2: مفتاح الصوت واحد — شيت «المزيد» بيكتب hk_snd_v1، فلازم نسمعه هنا */
-    try { if (localStorage.getItem('hk_snd_v1') === '0') { return true; } } catch (e) {}
     try { if (window.AMBIENCE && AMBIENCE.isMuted && AMBIENCE.isMuted()) { return true; } } catch (e) {}
     return false;
   }
@@ -267,7 +265,7 @@
     var l = document.createElement('link');
     l.id = 'hkf-css';
     l.rel = 'stylesheet';
-    l.href = 'hk-fun.css?v=5';
+    l.href = 'hk-fun.css?v=4';
     document.head.appendChild(l);
   }
 
@@ -291,7 +289,21 @@
       c.className = 'hkf-xp hkf-xp-home';
       tp.appendChild(c);
     }
-    /* بطاقة الإعدادات القديمة في «عن التطبيق» اتشالت — الإعدادات ليها مكان واحد */
+    var about = qs('#s-about .wrap');
+    if (about && !$('hkfAbout')) {
+      var card = el('div', 'hkf-about');
+      card.id = 'hkfAbout';
+      card.setAttribute('dir', 'rtl');
+      card.innerHTML = '<div class="hkf-sett"><b>الإعدادات</b></div>' +
+        '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
+        '<button class="hkf-sw" type="button" data-sw="1" aria-pressed="' + (st().mute ? 'false' : 'true') +
+        '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
+        '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
+        '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + st().xp + '</span></div>';
+      about.appendChild(card);
+      var sw = card.querySelector('[data-sw]');
+      if (sw) { sw.onclick = function () { toggleMute(sw); }; }
+    }
   }
   function countUp(node, from, to) {
     if (!node) { return; }
@@ -342,51 +354,11 @@
     var o = st();
     o.mute = !o.mute;
     save(o);
-    try { localStorage.setItem('hk_snd_v1', o.mute ? '0' : '1'); } catch (e) {}
-    try { if (window.HKSnd && typeof HKSnd.refresh === 'function') { HKSnd.refresh(); } } catch (e) {}
     var all = qsa('[data-sw]'), i;
     for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', o.mute ? 'false' : 'true'); }
     if (btn) { btn.setAttribute('aria-pressed', o.mute ? 'false' : 'true'); }
     if (!o.mute) { sfx('ok'); }
     return o.mute;
-  }
-  /* ---------- الإعدادات ---------- */
-  function langNow() {
-    try { return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar'; } catch (e) { return 'ar'; }
-  }
-  function wbgNow() {
-    try { if (typeof window.wbgOn === 'function') { return !!window.wbgOn(); } return localStorage.getItem('hk_wordbg_on') === 'true'; } catch (e) { return false; }
-  }
-  function wbgSetSafe(on) {
-    try {
-      if (typeof window.wbgSet === 'function') { window.wbgSet(on); return; }
-      localStorage.setItem('hk_wordbg_on', on ? 'true' : 'false');
-    } catch (e) {}
-  }
-  function wbgConsent() {
-    try { if (typeof window.wbgConsent === 'function') { return !!window.wbgConsent(); } return localStorage.getItem('hk_wordbg_consent') === 'true'; } catch (e) { return false; }
-  }
-  function paintWbg(btn) {
-    if (!btn) { return; }
-    var on = wbgNow();
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    /* نفس الصف موجود في «عن التطبيق» — نخليه يطابق */
-    var other = $('hkWbgSw');
-    if (other && other !== btn) {
-      other.setAttribute('aria-checked', on ? 'true' : 'false');
-      other.classList.toggle('on', on);
-      other.style.background = on ? '#3FD4C0' : '#1b2c33';
-      var knob = other.querySelector('i');
-      if (knob) { knob.style.background = on ? '#07201D' : '#7C8B90'; knob.style.insetInlineStart = on ? '27px' : '3px'; }
-    }
-  }
-  function paintLang(ov) {
-    var cur = langNow(), bs = qsa('[data-hkflang]', ov), i;
-    for (i = 0; i < bs.length; i++) {
-      var on = bs[i].getAttribute('data-hkflang') === cur;
-      bs[i].className = 'hkf-segb' + (on ? ' on' : '');
-      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
   }
   function settings() {
     if (qs('.hkf-set')) { return; }
@@ -397,50 +369,18 @@
       '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
       '<button class="hkf-sw" id="hkfSw" type="button" aria-pressed="' + (o.mute ? 'false' : 'true') +
       '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
-      '<p class="hkf-note">أصوات صح وغلط وإنجاز ونقرة الزراير — مفتاح واحد في كل التطبيق.</p>' +
-      '<div class="hkf-row"><span class="hkf-lbl">لغة الواجهة</span>' +
-      '<span class="hkf-seg"><button class="hkf-segb" type="button" data-hkflang="ar">عربي</button>' +
-      '<button class="hkf-segb" type="button" data-hkflang="en">English</button></span></div>' +
-      '<div class="hkf-row"><span class="hkf-lbl">خلفية كلمات متحركة</span>' +
-      '<button class="hkf-sw" id="hkfWbg" type="button" aria-pressed="false" aria-label="خلفية كلمات متحركة"><i></i></button></div>' +
-      '<p class="hkf-note">كلمات من مستواك بتتحرك بهدوء في الخلفية — من غير نت ومن غير أي بيانات.</p>' +
+      '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + o.xp + '</span></div>' +
-      '<div class="hkf-row"><span class="hkf-lbl">مستوى النقاط</span><span class="hkf-val">' + Math.floor(o.xp / XP_LV + 1) + '</span></div>' +
+      '<div class="hkf-row"><span class="hkf-lbl">المستوى</span><span class="hkf-val">' + Math.floor(o.xp / XP_LV + 1) + '</span></div>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجابات صح</span><span class="hkf-val">' + o.ok + ' / ' + o.ans + '</span></div>' +
       '<button class="hkf-btn ghost" type="button" data-x="1">تمام</button></div>';
     document.body.appendChild(ov);
     lock(true);
     var sw = $('hkfSw');
     if (sw) { sw.onclick = function () { toggleMute(sw); }; }
-    var wb = $('hkfWbg');
-    paintWbg(wb);
-    if (wb) {
-      wb.onclick = function () {
-        if (wbgNow()) { wbgSetSafe(false); paintWbg(wb); return; }
-        if (wbgConsent()) { wbgSetSafe(true); paintWbg(wb); return; }
-        /* أول مرة: إذن صريح قبل ما يشتغل (طلب محمد) */
-        if (typeof window.wbgConsentDialog === 'function') {
-          window.wbgConsentDialog();
-          var t = setInterval(function () {
-            if (!document.getElementById('hkWbgAsk')) { clearInterval(t); paintWbg(wb); }
-          }, 300);
-        }
-      };
-    }
-    paintLang(ov);
     ov.addEventListener('click', function (e) {
-      var b = (e.target && e.target.closest) ? e.target.closest('[data-hkflang]') : null;
-      if (b) {
-        var l = b.getAttribute('data-hkflang');
-        try {
-          if (window.HKLang && typeof window.HKLang.set === 'function') { window.HKLang.set(l); }
-          else { localStorage.setItem('hk_lang_v1', l); }
-        } catch (e2) {}
-        paintLang(ov);
-        return;
-      }
-      var t2 = e.target;
-      if (t2 === ov || (t2 && t2.closest && t2.closest('[data-x]'))) { kill(ov); lock(false); }
+      var t = e.target;
+      if (t === ov || (t && t.closest && t.closest('[data-x]'))) { kill(ov); lock(false); }
     });
     var esc = function (e) {
       if (e && (e.key === 'Escape' || e.keyCode === 27)) { kill(ov); lock(false); document.removeEventListener('keydown', esc, true); }

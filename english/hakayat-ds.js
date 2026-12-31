@@ -11,11 +11,14 @@
 (function () {
   'use strict';
 
+  /* الألوان بقت متغيّرات من hk-theme.css، مش قيم ثابتة: الشيم ده بقى بيترجم
+     الألوان القديمة لأسماء الثيم، فأي ثيم (فاتح أو غامق) بيمشي على الموديولات
+     اللي بتحقن الـCSS وقت التشغيل. */
   var T = {
-    bg: '#0B161A', surface: '#17292F', raised: '#223C45',
-    ink: '#EAF2F5', ink2: '#A9BDC4',
-    accent: '#3FD4C0', warm: '#F2A03D', danger: '#FF7B72',
-    onAccent: '#07201D', onWarm: '#241503', onDanger: '#2A0B09'
+    bg: 'var(--bg)', surface: 'var(--surface)', raised: 'var(--surface-3)',
+    ink: 'var(--ink)', ink2: 'var(--ink-2)',
+    accent: 'var(--brand)', warm: 'var(--warm)', danger: 'var(--bad)',
+    onAccent: 'var(--on-brand)', onWarm: 'var(--on-warm)', onDanger: 'var(--on-bad)'
   };
 
   /* legacy hex -> token. Roles were read off the live app, so each entry is
@@ -84,7 +87,7 @@
 
   /* soft tints, so tinted blocks keep their job without adding a colour */
   var TINT = {
-    accent: 'rgba(63,212,192,.12)', warm: 'rgba(242,160,61,.14)', danger: 'rgba(255,123,114,.14)'
+    accent: 'var(--brand-soft)', warm: 'var(--warm-soft)', danger: 'var(--bad-soft)'
   };
   var MAP_TINT = {
     '#16301e': TINT.accent, '#142b1c': TINT.accent, '#2c3d1e': TINT.accent,
@@ -94,22 +97,22 @@
   };
 
   var RGBA = {
-    'rgba(22,38,90,.06)': 'rgba(0,0,0,.35)', 'rgba(22,38,90,.05)': 'rgba(0,0,0,.35)',
-    'rgba(22,38,90,.09)': 'rgba(0,0,0,.35)', 'rgba(22,38,90,.07)': 'rgba(0,0,0,.35)',
-    'rgba(22,38,90,.16)': 'rgba(0,0,0,.4)', 'rgba(22,38,90,.35)': 'rgba(0,0,0,.45)',
-    'rgba(59,59,79,.06)': 'rgba(0,0,0,.3)', 'rgba(59,59,79,.04)': 'rgba(0,0,0,.3)',
-    'rgba(244,112,31,.3)': 'rgba(0,0,0,.35)', 'rgba(244,112,31,.28)': 'rgba(0,0,0,.35)',
-    'rgba(244,112,31,.25)': 'rgba(0,0,0,.35)', 'rgba(244,112,31,.34)': 'rgba(0,0,0,.35)',
-    'rgba(244,112,31,.35)': 'rgba(0,0,0,.35)', 'rgba(255,138,60,.35)': 'rgba(0,0,0,.35)',
-    'rgba(88,204,2,.25)': 'rgba(0,0,0,.35)', 'rgba(88,167,0,.2)': 'rgba(0,0,0,.35)',
-    'rgba(13,23,64,.55)': 'rgba(4,10,12,.72)', 'rgba(12,18,45,.45)': 'rgba(4,10,12,.72)',
-    'rgba(8,14,18,.72)': 'rgba(4,10,12,.72)',
-    'rgba(255,255,255,.92)': 'rgba(234,242,245,.10)', 'rgba(255,255,255,.97)': 'rgba(234,242,245,.10)',
-    'rgba(255,255,255,.14)': 'rgba(234,242,245,.10)', 'rgba(255,255,255,.15)': 'rgba(234,242,245,.10)',
-    'rgba(255,255,255,.18)': 'rgba(234,242,245,.10)', 'rgba(255,255,255,.2)': 'rgba(234,242,245,.12)',
-    'rgba(255,255,255,.22)': 'rgba(234,242,245,.14)', 'rgba(255,255,255,.5)': 'rgba(234,242,245,.24)',
-    'rgba(253,248,241,.94)': 'rgba(23,41,47,.96)', 'rgba(253,248,241,.96)': 'rgba(23,41,47,.96)',
-    'rgba(55,70,79,.55)': 'rgba(34,60,69,.6)'
+    'var(--line-2)': 'rgba(0,0,0,.35)', 'var(--line-2)': 'rgba(0,0,0,.35)',
+    'var(--line-2)': 'rgba(0,0,0,.35)', 'var(--line-2)': 'rgba(0,0,0,.35)',
+    'var(--line)': 'rgba(0,0,0,.4)', 'var(--line)': 'rgba(0,0,0,.45)',
+    'var(--line-2)': 'rgba(0,0,0,.3)', 'var(--line-2)': 'rgba(0,0,0,.3)',
+    'var(--scrim)': 'rgba(0,0,0,.35)', 'var(--scrim)': 'rgba(0,0,0,.35)',
+    'var(--scrim)': 'rgba(0,0,0,.35)', 'var(--scrim)': 'rgba(0,0,0,.35)',
+    'var(--scrim)': 'rgba(0,0,0,.35)', 'var(--scrim)': 'rgba(0,0,0,.35)',
+    'var(--scrim)': 'rgba(0,0,0,.35)', 'var(--scrim)': 'rgba(0,0,0,.35)',
+    'var(--overlay)': 'rgba(4,10,12,.72)', 'var(--overlay)': 'rgba(4,10,12,.72)',
+    'var(--overlay)': 'rgba(4,10,12,.72)',
+    'var(--line-2)': 'rgba(234,242,245,.10)', 'var(--line-2)': 'rgba(234,242,245,.10)',
+    'var(--line-2)': 'rgba(234,242,245,.10)', 'var(--line-2)': 'rgba(234,242,245,.10)',
+    'var(--line-2)': 'rgba(234,242,245,.10)', 'var(--line-2)': 'rgba(234,242,245,.12)',
+    'var(--line-2)': 'rgba(234,242,245,.14)', 'var(--line)': 'rgba(234,242,245,.24)',
+    'var(--surface)': 'rgba(23,41,47,.96)', 'var(--surface)': 'rgba(23,41,47,.96)',
+    'var(--line)': 'rgba(34,60,69,.6)'
   };
 
   var ALL = {};
@@ -135,12 +138,12 @@
     text = text.replace(new RegExp('(outline(?:-color)?\\s*:\\s*)' + W, 'gi'), '$1' + T.raised);
     text = text.replace(new RegExp('(fill\\s*:\\s*)' + W, 'gi'), '$1' + T.ink);
 
-    return text.replace(COLOR_RE, function (m) {
+    return text.replace(COLOR_RE, function (m, off) {
       var s = m.toLowerCase().replace(/\s+/g, '');
       if (s.charAt(0) === '#') {
         if (s.length === 4) s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
         if (s.length === 9) s = s.slice(0, 7);
-        return ALL[s] || m;
+        return ALL[s] || autoToken(s, text, off) || m;
       }
       var body = s.slice(s.indexOf('(') + 1, -1);
       var n = body.split(',').map(parseFloat);
@@ -149,18 +152,90 @@
         var hex = toHex(n[0], n[1], n[2]);
         return ALL[hex] || m;
       }
-      return RGBA['rgba(' + n[0] + ',' + n[1] + ',' + n[2] + ',' + n[3] + ')'] || m;
+      return RGBA['rgba(' + n[0] + ',' + n[1] + ',' + n[2] + ',' + n[3] + ')'] || 'var(--line-2)';
     });
+  }
+
+  /* أي لون قديم مش في الجدول بيتحوّل لأقرب اسم ثيم بدل ما يفضل ثابت.
+     نفس منطق التصنيف اللي في hk-theme.css: الخلفيات للأسطح، والنصوص للأحناء. */
+  function hexToRgb(s) {
+    if (s.charAt(0) !== '#') { return null; }
+    var h = s.slice(1);
+    if (h.length === 3) { h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; }
+    if (h.length > 6) { h = h.slice(0, 6); }
+    if (h.length !== 6) { return null; }
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function hslOf(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0;
+    if (mx !== mn) {
+      var d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      if (mx === r) { h = (g - b) / d + (g < b ? 6 : 0); }
+      else if (mx === g) { h = (b - r) / d + 2; }
+      else { h = (r - g) / d + 4; }
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function propAt(text, idx) {
+    var m = text.slice(0, idx).match(/([-a-zA-Z]+)\s*:\s*[^;{}]*$/);
+    return m ? m[1].toLowerCase() : '';
+  }
+  function surfaceFor(l) {
+    if (l <= 0.055) { return 'var(--bg-2)'; }
+    if (l <= 0.10) { return 'var(--bg)'; }
+    if (l <= 0.13) { return 'var(--surface)'; }
+    if (l <= 0.22) { return 'var(--surface-2)'; }
+    if (l <= 0.34) { return 'var(--surface-3)'; }
+    return 'var(--surface)';
+  }
+  function autoToken(s, text, idx) {
+    var rgb = hexToRgb(s);
+    if (!rgb) { return null; }
+    var p = propAt(text, idx);
+    var isbg = /^background/.test(p) || p === 'fill';
+    var isborder = /^border|outline|stroke|box-shadow/.test(p);
+    var istext = p === 'color' || p === 'caret-color';
+    var hs = hslOf(rgb[0], rgb[1], rgb[2]), h = hs[0], sat = hs[1], l = hs[2];
+    if (istext && l < 0.32) {
+      if (sat < 0.35) { return 'var(--ink-3)'; }
+      if (h >= 140 && h <= 205) { return 'var(--on-brand)'; }
+      if (h >= 75 && h < 140) { return 'var(--on-ok)'; }
+      if (h >= 20 && h < 60) { return 'var(--on-warm)'; }
+      if (h < 20 || h > 335) { return 'var(--on-bad)'; }
+      return 'var(--on-brand)';
+    }
+    if (isborder && l < 0.42) { return 'var(--line)'; }
+    if (isbg && l < 0.34) { return surfaceFor(l); }
+    if (sat > 0.35 && l >= 0.34 && l < 0.94) {
+      if (h >= 140 && h <= 205) { return 'var(--brand)'; }
+      if (h >= 75 && h < 140) { return l < 0.62 ? 'var(--ok)' : 'var(--ok-l)'; }
+      if (h > 205 && h <= 250) { return 'var(--blue)'; }
+      if (h > 250 && h <= 320) { return 'var(--purple)'; }
+      if (h >= 20 && h < 60) { return l < 0.75 ? 'var(--warm)' : 'var(--gold)'; }
+      return 'var(--bad)';
+    }
+    if (isbg) { return surfaceFor(l); }
+    if (isborder) { return 'var(--line)'; }
+    if (l >= 0.90) { return 'var(--ink)'; }
+    if (l <= 0.55) { return 'var(--ink-3)'; }
+    if (l <= 0.75) { return 'var(--ink-2)'; }
+    return 'var(--ink)';
   }
 
   function fixSheet(ss) {
     var rules;
+    /* hk-theme.css هو مصدر الألوان نفسه — ممنوع أي إعادة كتابة عليه */
+    if (ss.href && ss.href.indexOf('hk-theme') >= 0) { return; }
     try { rules = ss.cssRules; } catch (e) { return; }
     if (!rules) return;
     for (var i = 0; i < rules.length; i++) {
       var r = rules[i];
       if (!r || !r.cssText) continue;
       var t = r.cssText;
+      if (t.indexOf('--') >= 0) continue;   /* متغيّرات الثيم مش ألوان قديمة */
       var nt = recolor(t);
       if (nt !== t) {
         try { ss.deleteRule(i); ss.insertRule(nt, i); } catch (e) { /* leave as-is */ }
@@ -247,7 +322,6 @@
 
   /* ---------- boot ---------- */
   function run() {
-    raiseTokens();
     fixAll();
     oneMascot();
     hud();
@@ -270,7 +344,7 @@
           if (n.nodeType === 1 && (n.tagName === 'STYLE' || n.tagName === 'LINK' || n.id === 'pGoal')) { hit = true; }
         }
       }
-      if (hit) { fixAll(); raiseTokens(); oneMascot(); hud(); }
+      if (hit) { fixAll(); oneMascot(); hud(); }
     });
     mo.observe(document.documentElement, { childList: true, subtree: true });
   }

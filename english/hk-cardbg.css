@@ -16,43 +16,43 @@
 /* طبقة الخلفية (بتنشئها hk-cardbg.js) */
 #s-cards > .fcbg{
   position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:#0B161A;
+  background:var(--bg);
   transition:background-color .25s ease,opacity .2s ease;
 }
 #s-cards > .fcbg:after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(11,22,26,.44),rgba(11,22,26,.52));
+  background:linear-gradient(180deg,var(--line-2),var(--line-2));
 }
 
 /* الكارت نفسه بياخد لون الخلفية (الوش والضهر) */
 #s-cards .face.front{
-  background:linear-gradient(150deg,var(--fct-f1,#223C45),var(--fct-f2,#111C4A))!important;
-  box-shadow:0 10px 26px rgba(0,0,0,.42);
+  background:linear-gradient(150deg,var(--fct-f1,var(--surface-2)),var(--fct-f2,var(--surface-2)))!important;
+  box-shadow:0 10px 26px var(--line-2);
 }
 #s-cards .face.back{
-  background:var(--fct-b,#17292F)!important;
-  border:1px solid rgba(234,242,245,.09)!important;
-  box-shadow:0 10px 26px rgba(0,0,0,.42);
+  background:var(--fct-b,var(--surface-2))!important;
+  border:1px solid var(--brand-soft)!important;
+  box-shadow:0 10px 26px var(--line-2);
 }
 /* النص فوق أي خلفية: تباين مضمون (اتقاس فعليًا — شوف تقرير التسليم) */
-#s-cards .face.front .en{color:#FFFFFF!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-#s-cards .face.front .hint{color:#D3DCF7!important}
-#s-cards .face.back .ar{color:#EAF2F5!important}
-#s-cards .face.back .ex{color:#B7C6CC!important}
-#s-cards .fcmeta{color:#C6D6DC!important}
-#s-cards .hintline{color:#B7C6CC!important}
+#s-cards .face.front .en{color:var(--ink)!important;text-shadow:0 1px 2px var(--line-2)}
+#s-cards .face.front .hint{color:var(--blue)!important}
+#s-cards .face.back .ar{color:var(--brand)!important}
+#s-cards .face.back .ex{color:var(--ink)!important}
+#s-cards .fcmeta{color:var(--ink)!important}
+#s-cards .hintline{color:var(--ink)!important}
 
 /* ---------- زرار «خلفية» (صغير، في الهيدر) ---------- */
 #s-cards .fcbg-btn{
   position:absolute;inset-inline-end:12px;top:12px;z-index:6;
   width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
   display:grid;place-items:center;border-radius:14px;
-  background:rgba(11,22,26,.42);border:1px solid rgba(234,242,245,.20);
-  color:#EAF2F5;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:var(--line-2);border:1px solid var(--brand-soft);
+  color:var(--brand);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   transition:transform .12s ease,border-color .12s ease;
 }
 #s-cards .fcbg-btn:active{transform:scale(.94)}
-#s-cards .fcbg-btn[aria-expanded="true"]{border-color:#58CC02;box-shadow:0 0 0 2px rgba(88,204,2,.28)}
+#s-cards .fcbg-btn[aria-expanded="true"]{border-color:var(--line);box-shadow:0 0 0 2px var(--ok-soft)}
 #s-cards .fcbg-btn svg{width:22px;height:22px;display:block}
 
 /* الزراير العايمة والمسكوت مش بيتحطوا فوق الشيت */
@@ -61,7 +61,7 @@ body.fcbg-open #hkgFab,body.fcbg-open .mascotwrap{display:none!important}
 
 /* ---------- شيت الخلفيات ---------- */
 .fcbg-scrim{
-  position:fixed;inset:0;z-index:319;background:rgba(4,10,12,.58);
+  position:fixed;inset:0;z-index:319;background:var(--line-2);
   opacity:0;pointer-events:none;transition:opacity .18s ease;
 }
 .fcbg-scrim.on{opacity:1;pointer-events:auto}
@@ -69,27 +69,27 @@ body.fcbg-open #hkgFab,body.fcbg-open .mascotwrap{display:none!important}
 .fcbg-sheet{
   position:fixed;inset-inline:0;bottom:0;z-index:320;
   transform:translateY(103%);transition:transform .22s ease;
-  background:#12232A;border-top:1px solid rgba(234,242,245,.12);
+  background:var(--surface);border-top:1px solid var(--line-2);
   border-radius:20px 20px 0 0;
   padding:6px 12px calc(14px + env(safe-area-inset-bottom));
   max-height:82vh;overflow-y:auto;overscroll-behavior:contain;
-  color:#EAF2F5;font-family:inherit;
+  color:var(--brand);font-family:inherit;
 }
 .fcbg-sheet.on{transform:none}
-.fcbg-grab{width:44px;height:4px;border-radius:99px;background:rgba(234,242,245,.22);margin:6px auto 10px}
+.fcbg-grab{width:44px;height:4px;border-radius:99px;background:var(--brand-soft);margin:6px auto 10px}
 
 .fcbg-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .fcbg-h1{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 .fcbg-h1 b{font-size:15.5px;font-weight:800}
-.fcbg-h1 span{font-size:11.5px;font-weight:700;color:#9BB0BA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcbg-h1 span{font-size:11.5px;font-weight:700;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fcbg-x{
   width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:13px;
   display:grid;place-items:center;font-size:16px;font-weight:800;
-  background:rgba(234,242,245,.06);border:1px solid rgba(234,242,245,.14);color:#EAF2F5;
+  background:var(--brand-soft);border:1px solid var(--brand-soft);color:var(--brand);
 }
 
 .fcbg-grp{
-  font-size:11.5px;font-weight:800;color:#9BB0BA;letter-spacing:0;
+  font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:0;
   margin:6px 2px 6px;
 }
 .fcbg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
@@ -97,23 +97,23 @@ body.fcbg-open #hkgFab,body.fcbg-open .mascotwrap{display:none!important}
 .fcbg-opt{
   min-width:0;min-height:44px;padding:6px 4px 5px;border-radius:13px;
   display:flex;flex-direction:column;align-items:center;gap:5px;
-  background:rgba(234,242,245,.045);border:1px solid rgba(234,242,245,.13);
-  color:#C8D8DE;font-size:11px;font-weight:800;line-height:1.2;
+  background:var(--brand-soft);border:1px solid var(--brand-soft);
+  color:var(--ink);font-size:11px;font-weight:800;line-height:1.2;
 }
 .fcbg-opt .sw{
   display:block;width:100%;height:34px;border-radius:9px;
-  border:1px solid rgba(0,0,0,.35);background:#0B161A;
+  border:1px solid var(--line-2);background:var(--bg);
 }
 .fcbg-opt .nm{
   max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .fcbg-opt[aria-checked="true"]{
-  border-color:#58CC02;background:rgba(88,204,2,.14);color:#FFFFFF;
+  border-color:var(--line);background:var(--ok-soft);color:var(--ink);
 }
-.fcbg-opt[aria-checked="true"] .sw{box-shadow:0 0 0 2px rgba(88,204,2,.55)}
+.fcbg-opt[aria-checked="true"] .sw{box-shadow:0 0 0 2px var(--ok-soft)}
 .fcbg-opt:active{transform:scale(.97)}
 
 .fcbg-note{
-  margin:10px 2px 0;font-size:11px;line-height:1.6;color:#8FA3AD;text-align:center;
+  margin:10px 2px 0;font-size:11px;line-height:1.6;color:var(--ink-2);text-align:center;
 }
 

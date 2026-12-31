@@ -67,8 +67,8 @@
       el = document.createElement("div");
       el.id = "shInCtx";
       el.dir = "rtl";
-      el.style.cssText = "margin-top:8px;font:600 13px/1.6 Cairo,system-ui,sans-serif;color:#FFE3B0;" +
-        "background:rgba(255,183,77,.10);border:1px solid rgba(255,183,77,.30);border-radius:10px;padding:8px 10px;display:none";
+      el.style.cssText = "margin-top:8px;font:600 13px/1.6 Cairo,system-ui,sans-serif;color:var(--gold);" +
+        "background:rgba(255,183,77,.10);border:1px solid var(--warm-soft);border-radius:10px;padding:8px 10px;display:none";
       mean.parentNode.insertBefore(el, mean.nextSibling);
     }
     return el;

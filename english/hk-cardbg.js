@@ -28,38 +28,38 @@
   /* الثيمات: ألوان الوش/الضهر/الخلفية. كله CSS خالص. */
   var THEMES = [
     { n: 1, mood: "calm", ar: "بسيط", en: "Plain",
-      bg: "#0B161A", f1: "#223C45", f2: "#111C4A", b: "#17292F" },
+      bg: "var(--ink-3)", f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 2, mood: "calm", ar: "نجوم", en: "Starry",
-      bg: "radial-gradient(circle,rgba(234,242,245,.55) 0 1px,transparent 1.7px)," +
-          "radial-gradient(circle,rgba(234,242,245,.32) 0 1px,transparent 1.7px)," +
-          "radial-gradient(120% 80% at 50% 0%,#16204A 0%,#0A1220 72%)",
+      bg: "radial-gradient(circle,var(--brand-soft) 0 1px,transparent 1.7px)," +
+          "radial-gradient(circle,var(--brand-soft) 0 1px,transparent 1.7px)," +
+          "radial-gradient(120% 80% at 50% 0%,var(--ink-3) 0%,var(--ink-3) 72%)",
       bgSize: "46px 46px,71px 71px,auto", bgPos: "0 0,23px 31px,0 0",
-      f1: "#26325F", f2: "#141B3B", b: "#1A2340" },
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 3, mood: "calm", ar: "بحر", en: "Sea",
-      bg: "radial-gradient(120% 80% at 50% 0%,#0E2F3A 0%,#0B161A 68%)",
-      f1: "#14414E", f2: "#0C2333", b: "#123540" },
+      bg: "radial-gradient(120% 80% at 50% 0%,var(--ink-3) 0%,var(--ink-3) 68%)",
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 4, mood: "calm", ar: "غروب", en: "Sunset",
-      bg: "radial-gradient(120% 80% at 50% 0%,#3A2A17 0%,#0B161A 68%)",
-      f1: "#4A3A22", f2: "#2A1D10", b: "#2C2416" },
+      bg: "radial-gradient(120% 80% at 50% 0%,var(--ink-3) 0%,var(--ink-3) 68%)",
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 5, mood: "fun", ar: "حديقة", en: "Garden",
-      bg: "radial-gradient(120% 80% at 50% 0%,#15301F 0%,#0B161A 68%)",
-      f1: "#1F4531", f2: "#0F2A1D", b: "#173425" },
+      bg: "radial-gradient(120% 80% at 50% 0%,var(--ink-3) 0%,var(--ink-3) 68%)",
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 6, mood: "fun", ar: "شبكة", en: "Grid",
-      bg: "repeating-linear-gradient(0deg,rgba(88,204,2,.10) 0 1px,transparent 1px 26px)," +
-          "repeating-linear-gradient(90deg,rgba(88,204,2,.10) 0 1px,transparent 1px 26px)," +
-          "#101E24",
-      f1: "#22343D", f2: "#16232B", b: "#1B2A31" },
+      bg: "repeating-linear-gradient(0deg,var(--ok-soft) 0 1px,transparent 1px 26px)," +
+          "repeating-linear-gradient(90deg,var(--ok-soft) 0 1px,transparent 1px 26px)," +
+          "var(--ink-3)",
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 7, mood: "fun", ar: "فجر", en: "Dawn",
-      bg: "linear-gradient(180deg,#3A1F4A 0%,#4A2338 44%,#0B161A 100%)",
-      f1: "#40295E", f2: "#231638", b: "#2B1E3D" },
+      bg: "linear-gradient(180deg,var(--ink-3) 0%,var(--ink-3) 44%,var(--ink-3) 100%)",
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" },
     { n: 8, mood: "fun", ar: "احتفال", en: "Confetti",
-      bg: "radial-gradient(circle,rgba(255,201,77,.34) 0 2.6px,transparent 3.2px)," +
-          "radial-gradient(circle,rgba(63,212,192,.30) 0 2px,transparent 2.6px)," +
-          "radial-gradient(circle,rgba(255,123,114,.26) 0 2.2px,transparent 2.8px)," +
-          "#191030",
+      bg: "radial-gradient(circle,var(--warm-soft) 0 2.6px,transparent 3.2px)," +
+          "radial-gradient(circle,var(--brand-soft) 0 2px,transparent 2.6px)," +
+          "radial-gradient(circle,var(--bad-soft) 0 2.2px,transparent 2.8px)," +
+          "var(--ink-3)",
       bgSize: "58px 58px,36px 36px,47px 47px,auto",
       bgPos: "0 0,17px 21px,29px 11px,0 0",
-      f1: "#3B2358", f2: "#1E1435", b: "#26183D" }
+      f1: "var(--ink-3)", f2: "var(--ink-3)", b: "var(--ink-3)" }
   ];
 
   var TXT = {

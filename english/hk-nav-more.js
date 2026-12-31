@@ -22,19 +22,19 @@
     st.textContent =
       '#hkMoreSheet{position:fixed;inset:0;z-index:100002;display:none}' +
       '#hkMoreSheet.on{display:block}' +
-      '#hkMoreSheet .bg{position:absolute;inset:0;background:rgba(3,10,16,.62)}' +
-      '#hkMoreSheet .box{position:absolute;left:0;right:0;bottom:0;background:#0F1B24;border-top-left-radius:22px;' +
+      '#hkMoreSheet .bg{position:absolute;inset:0;background:var(--line-2)}' +
+      '#hkMoreSheet .box{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-top-left-radius:22px;' +
         'border-top-right-radius:22px;padding:16px 14px calc(26px + env(safe-area-inset-bottom,0px));' +
         'max-height:calc(100dvh - 110px);overflow:auto;-webkit-overflow-scrolling:touch;direction:rtl;' +
-        'font-family:Cairo,system-ui,sans-serif;color:#E8EEF5}' +
+        'font-family:Cairo,system-ui,sans-serif;color:var(--blue)}' +
       '#hkMoreSheet h3{margin:2px 0 12px;font-size:17px}' +
       '#hkMoreSheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
-      '#hkMoreSheet .it{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#16242F;' +
-        'border:1px solid #26384A;border-radius:16px;padding:14px 12px;color:#E8EEF5;font:800 14px/1.2 Cairo,system-ui,sans-serif;' +
+      '#hkMoreSheet .it{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--surface-2);' +
+        'border:1px solid #26384A;border-radius:16px;padding:14px 12px;color:var(--blue);font:800 14px/1.2 Cairo,system-ui,sans-serif;' +
         'cursor:pointer;text-align:right;min-height:76px}' +
       '#hkMoreSheet .it i{font-style:normal;font-size:22px}' +
       '#hkMoreSheet .it small{font-weight:600;font-size:11.5px;opacity:.72}' +
-      '#hkMoreSheet .x{position:absolute;top:10px;left:12px;background:none;border:0;color:#9FB4C0;font-size:20px;cursor:pointer}' +
+      '#hkMoreSheet .x{position:absolute;top:10px;left:12px;background:none;border:0;color:var(--ink-2);font-size:20px;cursor:pointer}' +
       '.hk-nav-more{position:relative}';
     (document.head || document.documentElement).appendChild(st);
   }

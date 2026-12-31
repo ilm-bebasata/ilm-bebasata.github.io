@@ -8,21 +8,6 @@
 #hkOverlay,
 #hkToast { font-family: "Cairo", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif; }
 
-:root {
-  --hk-navy: #16265a;
-  --hk-navy2: #0d1740;
-  --hk-org: #ff8a3c;
-  --hk-org2: #f4701f;
-  --hk-cream: #fdf8f1;
-  --hk-ink: #1b2145;
-  --hk-mut: #5c6590;
-  --hk-card: #ffffff;
-  --hk-line: #e7e1d4;
-  --hk-ok: #1f9d63;
-  --hk-bad: #c0392b;
-  --hk-shadow: 0 10px 30px rgba(22, 38, 90, .16);
-}
-
 /* ---------- الزرار العايم ---------- */
 #hkFab {
   position: fixed;
@@ -33,13 +18,13 @@
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: linear-gradient(160deg, #1e3378, #0f1a45 75%);
-  color: #fff;
+  background: linear-gradient(160deg, var(--surface-2), var(--bg-2) 75%);
+  color: var(--on-dark);
   font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 10px 24px rgba(22, 38, 90, .35);
+  box-shadow: 0 10px 24px var(--line-2);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: transform .15s ease;
@@ -53,7 +38,7 @@
   position: fixed;
   inset: 0;
   z-index: 400;
-  background: rgba(13, 23, 64, .55);
+  background: var(--line-2);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: flex-end;
@@ -90,8 +75,8 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   align-items: center;
   gap: 10px;
   padding: 14px 14px 12px;
-  background: linear-gradient(160deg, #1e3378, #0f1a45 72%);
-  color: #fff;
+  background: linear-gradient(160deg, var(--surface-2), var(--bg-2) 72%);
+  color: var(--on-dark);
   position: relative;
   flex: 0 0 auto;
 }
@@ -101,14 +86,14 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   width: 34px; height: 34px;
   border-radius: 12px;
   display: grid; place-items: center;
-  background: rgba(255, 255, 255, .14);
-  border: 1px solid rgba(255, 255, 255, .2);
-  color: #fff;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+  color: var(--on-dark);
   font-size: 15px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.hk-x:active, .hk-acct:active { background: rgba(255, 255, 255, .26); }
+.hk-x:active, .hk-acct:active { background: var(--line-2); }
 
 .hk-body {
   flex: 1 1 auto;
@@ -137,15 +122,15 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   padding: 13px 14px;
   border-radius: 14px;
   border: 1.5px solid var(--hk-line);
-  background: #fff;
+  background: var(--surface);
   color: var(--hk-ink);
   font-size: 15px;
   font-family: inherit;
   outline: none;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
-.hk-input::placeholder { color: #9aa0bd; }
-.hk-input:focus { border-color: var(--hk-navy); box-shadow: 0 0 0 3px rgba(22, 38, 90, .1); }
+.hk-input::placeholder { color: var(--ink-2); }
+.hk-input:focus { border-color: var(--hk-navy); box-shadow: 0 0 0 3px var(--line-2); }
 .hk-code { text-align: center; font-size: 22px; letter-spacing: 6px; font-weight: 800; }
 
 .hk-btn {
@@ -153,7 +138,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   padding: 13px 14px;
   border-radius: 14px;
   background: var(--hk-navy);
-  color: #fff;
+  color: var(--on-dark);
   font-size: 14.5px;
   font-weight: 800;
   font-family: inherit;
@@ -163,7 +148,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
 }
 .hk-btn:disabled { opacity: .65; }
 .hk-btn:active { transform: scale(.99); }
-.hk-btn.hk-ghost { background: #fff; color: var(--hk-navy); border: 1.5px solid var(--hk-line); }
+.hk-btn.hk-ghost { background: var(--surface); color: var(--hk-navy); border: 1.5px solid var(--hk-line); }
 
 .hk-link {
   background: none;
@@ -190,7 +175,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   width: 100%;
   padding: 12px 14px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--hk-line);
   color: var(--hk-ink);
   font-family: inherit;
@@ -199,7 +184,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.hk-oauth:active { background: #f7f4ee; }
+.hk-oauth:active { background: var(--surface); }
 .hk-oauth-ic { display: grid; place-items: center; width: 20px; height: 20px; }
 .hk-or {
   display: flex;
@@ -236,7 +221,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   min-width: 56px;
   padding: 7px 10px;
   border-radius: 13px;
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--hk-line);
   color: var(--hk-navy);
   font-family: inherit;
@@ -248,9 +233,9 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
 .hk-chip.on {
   background: var(--hk-navy);
   border-color: var(--hk-navy);
-  color: #fff;
+  color: var(--on-dark);
 }
-.hk-chip.on small { color: #c9d2f2; }
+.hk-chip.on small { color: var(--ink-2); }
 
 /* ---------- الرسائل ---------- */
 .hk-msgs {
@@ -267,16 +252,16 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   position: relative;
   max-width: 84%;
   align-self: flex-start;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hk-line);
   border-radius: 14px 14px 14px 4px;
   padding: 8px 11px 9px;
-  box-shadow: 0 2px 6px rgba(22, 38, 90, .05);
+  box-shadow: 0 2px 6px var(--line-2);
 }
 .hk-msg.mine {
   align-self: flex-end;
-  background: #eef2ff;
-  border-color: #d6ddf7;
+  background: var(--surface);
+  border-color: var(--blue);
   border-radius: 14px 14px 4px 14px;
 }
 .hk-mhead {
@@ -287,7 +272,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   margin-bottom: 2px;
 }
 .hk-mhead b { color: var(--hk-navy); font-weight: 800; }
-.hk-mhead span { color: #9aa0bd; font-size: 10px; }
+.hk-mhead span { color: var(--ink-2); font-size: 10px; }
 .hk-mbody {
   font-size: 13.5px;
   line-height: 1.6;
@@ -304,7 +289,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   font-family: inherit;
   font-size: 10px;
   font-weight: 700;
-  color: #9aa0bd;
+  color: var(--ink-2);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -369,7 +354,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hk-line);
   border-radius: 16px;
   padding: 12px;
@@ -379,7 +364,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   border-radius: 14px;
   display: grid; place-items: center;
   background: var(--hk-navy);
-  color: #fff;
+  color: var(--on-dark);
   font-size: 18px;
   font-weight: 800;
   flex: 0 0 auto;
@@ -389,7 +374,7 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
 .hk-acct-info span { font-size: 11.5px; color: var(--hk-mut); word-break: break-all; }
 
 .hk-priv {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hk-line);
   border-radius: 16px;
   padding: 12px;
@@ -409,8 +394,8 @@ html.hk-lock, html.hk-lock body { overflow: hidden; }
   width: max-content;
   max-width: 84vw;
   z-index: 420;
-  background: #1b2145;
-  color: #fff;
+  background: var(--ink);
+  color: var(--on-dark);
   font-size: 12.5px;
   font-weight: 700;
   padding: 10px 16px;

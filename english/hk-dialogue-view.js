@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-dialogue-view.js · v2
+   حكايات · hk-dialogue-view.js · v1
    شاشة المحادثة تبقى محادثة (شكوى محمد، ٢٣ ديسمبر): «الجمل ورا بعضها
    متعرفش مين اللي بيتكلم».
    - كل سطر يبدأ ببادج اسم المتكلم (أو A / B لو مش معروف).
@@ -11,8 +11,8 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.__hkdv >= 2) { return; }
-  window.__hkdv = 2;
+  if (window.__hkdv) { return; }
+  window.__hkdv = 1;
 
   var COLORS = ['#2f6f4f', '#2b4f74', '#6b3f6e', '#7a4a20'];
   var NAMES = ['A', 'B', 'C', 'D'];
@@ -23,30 +23,16 @@
     st.id = 'hkdvCSS';
     st.textContent =
       '#rText .sent.hkdv{display:block;margin:10px 0;padding:10px 12px;border-radius:14px;' +
-        'max-width:86%;line-height:1.9;border:1px solid rgba(255,255,255,.08)}' +
-      '#rText .sent.hkdv-r{margin-right:0;margin-left:auto;background:rgba(43,79,116,.30)}' +
-      '#rText .sent.hkdv-l{margin-left:0;margin-right:auto;background:rgba(47,111,79,.28)}' +
-      '#rText .hkdv-spk{display:inline-block;font:800 11.5px/1 Cairo,system-ui,sans-serif;color:#0B1A10;' +
-        'background:#93D333;border-radius:999px;padding:3px 9px;margin:0 0 6px;vertical-align:middle}' +
-      '#rText .sent.hkdv-l .hkdv-spk{background:#7FB2E5}' +
+        'max-width:86%;line-height:1.9;border:1px solid var(--line-2)}' +
+      '#rText .sent.hkdv-r{margin-right:0;margin-left:auto;background:var(--line-2)}' +
+      '#rText .sent.hkdv-l{margin-left:0;margin-right:auto;background:var(--line-2)}' +
+      '#rText .hkdv-spk{display:inline-block;font:800 11.5px/1 Cairo,system-ui,sans-serif;color:var(--on-brand);' +
+        'background:var(--ok);border-radius:999px;padding:3px 9px;margin:0 0 6px;vertical-align:middle}' +
+      '#rText .sent.hkdv-l .hkdv-spk{background:var(--blue)}' +
       '#rText .sent.hkdv .ar{display:block;margin-top:6px;opacity:.9;font-size:.95em}' +
       '#rText .sent.hkdv .hkdv-spk-ar{display:block;font:800 10.5px/1 Cairo,system-ui,sans-serif;' +
         'opacity:.75;margin-top:2px}';
     (document.head || document.documentElement).appendChild(st);
-  }
-
-  /* اسم المتكلم من بيانات السطر نفسه (sentences[i].sp).
-     القارئ بيرسم الجملة الإنجليزية بس، فالنص مفيهوش «اسم:» — القصّ على
-     النص كان بيرجع دايمًا فاضي والبادج يبقى A/B بالتبادل حتى لو المتكلم
-     واحد في سطرين ورا بعض. */
-  function speakerName(story, i) {
-    try {
-      var ch = (window.R && R.story === story) ? story.chapters[R.ch] : null;
-      if (!ch) { ch = story.chapters[0]; }
-      var sen = ch && ch.sentences ? ch.sentences[i] : null;
-      if (sen && sen.sp) { return String(sen.sp).replace(/\s+/g, ' ').trim(); }
-    } catch (e) {}
-    return '';
   }
 
   function speakerOf(sent) {
@@ -96,11 +82,9 @@
     for (var i = 0; i < sents.length; i++) {
       var s = sents[i];
       if (s.classList.contains('hkdv')) { continue; }
-      var idx = parseInt(s.getAttribute('data-s'), 10);
-      var name = speakerName(story, isNaN(idx) ? i : idx);
       var sp = speakerOf(s);
+      var name = sp.name;
       if (sp.cut) { cutChars(s, sp.cut); }
-      if (!name) { name = sp.name; }
       if (!name) { name = NAMES[order.length % 2]; }
       if (byName[name] == null) { byName[name] = order.length; order.push(name); }
       var side = byName[name] % 2 === 0 ? 'hkdv-r' : 'hkdv-l';
@@ -142,7 +126,7 @@
   }
 
   function boot() { css(); hook(); setInterval(hook, 1500); }
-  window.HKDialogueView = { paint: paint, speakerOf: speakerOf, speakerName: speakerName };
+  window.HKDialogueView = { paint: paint, speakerOf: speakerOf };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
   else { boot(); }
 })();

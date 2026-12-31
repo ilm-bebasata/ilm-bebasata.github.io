@@ -152,7 +152,7 @@ html #gcWrap{
   line-height:1.5!important;
 }
 #gcWrap#gcWrap .gc-m.gc-mine .gc-bd{
-  background:rgba(7,32,29,.14)!important;
+  background:var(--line-2)!important;
   color:var(--ds-on-accent)!important;
 }
 
@@ -164,7 +164,7 @@ html #gcWrap{
   margin-inline-start:auto!important;
   font-variant-numeric:tabular-nums;
 }
-#gcWrap#gcWrap .gc-m.gc-mine .gc-tm{color:rgba(7,32,29,.72)!important}
+#gcWrap#gcWrap .gc-m.gc-mine .gc-tm{color:var(--line-2)!important}
 
 /* نص الرسالة */
 #gcWrap#gcWrap .gc-b2{
@@ -315,7 +315,7 @@ html #gcWrap{
 }
 
 /* ---------- 1.7 شيت اسمك ---------- */
-#gcWrap#gcWrap .gc-sheetwrap{background:rgba(4,10,12,.72)!important}
+#gcWrap#gcWrap .gc-sheetwrap{background:var(--line-2)!important}
 #gcWrap#gcWrap .gc-sheet{
   background:var(--ds-surface)!important;
   border-top:1px solid var(--ds-border)!important;
@@ -412,7 +412,7 @@ html #gcWrap{
 #gcFab#gcFab .gc-fic{background:var(--ds-on-accent)!important;border-radius:4px!important}
 #gcFab#gcFab .gc-fic:after{background:var(--ds-on-accent)!important}
 #gcFab#gcFab .gc-fbd{
-  background:rgba(7,32,29,.16)!important;
+  background:var(--line-2)!important;
   color:var(--ds-on-accent)!important;
   border-radius:var(--ds-r-pill)!important;
   font-size:var(--ds-fs-xs)!important;
@@ -443,7 +443,7 @@ html #hkPanel .hk-mhead{font-size:var(--ds-fs-xs)!important;gap:var(--ds-s2)!imp
 html #hkPanel .hk-mhead b{color:var(--ds-ink)!important}
 html #hkPanel .hk-msg.mine .hk-mhead b{color:var(--ds-on-accent)!important}
 html #hkPanel .hk-mhead span{color:var(--ds-ink-2)!important;font-size:11.5px!important}
-html #hkPanel .hk-msg.mine .hk-mhead span{color:rgba(7,32,29,.72)!important}
+html #hkPanel .hk-msg.mine .hk-mhead span{color:var(--line-2)!important}
 html #hkPanel .hk-rep{color:var(--ds-ink-2)!important;font-size:11.5px!important;min-height:44px;display:inline-flex;align-items:center}
 html #hkPanel .hk-send{border-radius:var(--ds-r-sm)!important;width:48px!important;height:48px!important}
 html #hkPanel .hk-ta{border-radius:var(--ds-r-sm)!important;font-size:var(--ds-fs-md)!important}

@@ -318,7 +318,7 @@ var DASHBOARD = (function () {
   ];
   function flameIcon(sz) {
     return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" aria-hidden="true" style="vertical-align:-2px">' +
-      '<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.5.7-2.7 1.6-3.8C9.4 9.6 10 8.6 10 7c1 .8 1.6 1.8 1.8 3 .4-1.2.4-3 .2-7z" fill="#FF9600"/></svg>';
+      '<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.5.7-2.7 1.6-3.8C9.4 9.6 10 8.6 10 7c1 .8 1.6 1.8 1.8 3 .4-1.2.4-3 .2-7z" fill="var(--warm)"/></svg>';
   }
   /* أيقونات SVG جوّه الكود — مفيش إيموجي ولا ملفات خارجية */
   function badgeIcon(id) {
@@ -451,32 +451,32 @@ var DASHBOARD = (function () {
   }
 
   /* ---------------- CSS ---------------- */
-  var C = { bg: '#131F24', card: '#1B2A31', card2: '#202F36', line: '#37464F',
-    text: '#F1F7FB', soft: '#9BB0BA', green: '#58CC02', greenD: '#46A302',
-    gold: '#FFC800', goldD: '#B26A00', fox: '#FF9600', red: '#FF4B4B', blue: '#1CB0F6' };
+  var C = { bg: 'var(--ink-3)', card: 'var(--ink-3)', card2: 'var(--ink-3)', line: 'var(--ink-3)',
+    text: 'var(--ink)', soft: 'var(--ink-2)', green: 'var(--ok)', greenD: 'var(--ink-3)',
+    gold: 'var(--warm)', goldD: 'var(--warm)', fox: 'var(--warm)', red: 'var(--bad)', blue: 'var(--brand)' };
   var CSS = '' +
     '.hkd-card{margin:0 16px 12px;background:' + C.card + ';border:1px solid ' + C.line + ';border-radius:18px;' +
       'padding:12px;display:flex;align-items:center;gap:12px;direction:rtl;color:' + C.text + ';font-family:inherit}' +
     '.hkd-ring{position:relative;width:64px;height:64px;flex:0 0 64px;border-radius:50%;' +
-      'background:conic-gradient(' + C.green + ' calc(var(--p,0) * 1%), #2B3B43 0);display:flex;align-items:center;justify-content:center}' +
+      'background:conic-gradient(' + C.green + ' calc(var(--p,0) * 1%), var(--surface-2) 0);display:flex;align-items:center;justify-content:center}' +
     '.hkd-ring:after{content:"";position:absolute;inset:7px;border-radius:50%;background:' + C.card + '}' +
     '.hkd-ring b{position:relative;z-index:1;font-size:15px;font-weight:800;color:' + C.text + ';direction:ltr}' +
-    '.hkd-ring.gold{background:conic-gradient(' + C.gold + ' calc(var(--p,0) * 1%), #2B3B43 0)}' +
+    '.hkd-ring.gold{background:conic-gradient(' + C.gold + ' calc(var(--p,0) * 1%), var(--surface-2) 0)}' +
     '.hkd-cmain{flex:1 1 auto;min-width:0;padding-inline-end:8px}' +
     '.hkd-ct{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}' +
     '.hkd-cs{font-size:11.5px;color:' + C.soft + ';margin-top:3px;overflow-wrap:anywhere;line-height:1.35}' +
     '.hkd-dots{display:flex;gap:4px;margin-top:7px}' +
-    '.hkd-dots i{width:14px;height:6px;border-radius:3px;background:#2B3B43;display:block}' +
+    '.hkd-dots i{width:14px;height:6px;border-radius:3px;background:var(--surface-2);display:block}' +
     '.hkd-dots i.on{background:' + C.green + '}' +
     '.hkd-dots i.some{background:' + C.gold + '}' +
     '.hkd-dots i.off{background:' + C.blue + '}' +
     '@media (max-width:360px){.hkd-card{gap:8px;padding:10px}.hkd-ring{width:56px;height:56px;flex-basis:56px}.hkd-go{padding:7px 8px;font-size:11.5px}}' +
     '.hkd-go{flex:0 0 auto;background:' + C.card2 + ';border:1px solid ' + C.line + ';color:' + C.text + ';' +
       'border-radius:12px;padding:8px 10px;font:800 12px/1 inherit;font-family:inherit;cursor:pointer}' +
-    '.hkd-fire{display:inline-flex;align-items:center;gap:4px;background:#2A2417;border:1px solid ' + C.goldD + ';' +
+    '.hkd-fire{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border:1px solid ' + C.goldD + ';' +
       'color:' + C.gold + ';border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800}' +
     /* ---- overlay ---- */
-    '.hkd-bg{position:fixed;inset:0;background:rgba(8,14,18,.72);z-index:9990;display:none}' +
+    '.hkd-bg{position:fixed;inset:0;background:var(--line-2);z-index:9990;display:none}' +
     '.hkd-bg.on{display:block}' +
     '.hkd-sheet{position:fixed;inset:0;z-index:9991;display:none;flex-direction:column;direction:rtl;' +
       'background:' + C.bg + ';color:' + C.text + ';font-family:inherit}' +
@@ -498,7 +498,7 @@ var DASHBOARD = (function () {
     /* ring big */
     '.hkd-big{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}' +
     '.hkd-bigring{position:relative;width:150px;height:150px;border-radius:50%;' +
-      'background:conic-gradient(' + C.green + ' calc(var(--p,0) * 1%), #2B3B43 0);display:flex;align-items:center;justify-content:center}' +
+      'background:conic-gradient(' + C.green + ' calc(var(--p,0) * 1%), var(--surface-2) 0);display:flex;align-items:center;justify-content:center}' +
     '.hkd-bigring:after{content:"";position:absolute;inset:13px;border-radius:50%!important;background:' + C.card + '}' +
     /* الحلقة الكبيرة كانت بتطلع مربع لأن border-radius كان بيتغلب من ستايل تاني */
     /* ستايل التوكِنز [class*="hkd-"] بيغلب border-radius، فبنرفع الأولوية */
@@ -519,17 +519,17 @@ var DASHBOARD = (function () {
     /* 7 day bars */
     '.hkd-week{display:flex;gap:6px;align-items:flex-end;height:96px;margin-top:6px}' +
     '.hkd-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}' +
-    '.hkd-bar{width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:#2B3B43;min-height:4px;position:relative;transition:height .3s}' +
+    '.hkd-bar{width:100%;max-width:26px;border-radius:6px 6px 3px 3px;background:var(--surface-2);min-height:4px;position:relative;transition:height .3s}' +
     '.hkd-bar.on{background:' + C.green + '}' +
     '.hkd-bar.some{background:' + C.gold + '}' +
     '.hkd-bar.off{background:' + C.blue + '}' +
     '.hkd-col small{font-size:10px;color:' + C.soft + '}' +
     '.hkd-col.today small{color:' + C.green + ';font-weight:800}' +
     /* week grid */
-    '.hkd-wrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(55,70,79,.5)}' +
+    '.hkd-wrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line-2)}' +
     '.hkd-wrow:last-child{border-bottom:0}' +
     '.hkd-wrow .d{width:52px;font-size:12px;color:' + C.soft + '}' +
-    '.hkd-wrow .t{flex:1;height:9px;border-radius:999px;background:#2B3B43;overflow:hidden}' +
+    '.hkd-wrow .t{flex:1;height:9px;border-radius:999px;background:var(--surface-2);overflow:hidden}' +
     '.hkd-wrow .t i{display:block;height:100%;border-radius:999px;background:' + C.green + '}' +
     '.hkd-wrow .t i.part{background:' + C.gold + '}' +
     '.hkd-wrow .v{width:44px;text-align:left;font-size:11px;color:' + C.soft + ';direction:ltr}' +
@@ -542,10 +542,10 @@ var DASHBOARD = (function () {
     '.hkd-cal .wd{font-size:10.5px;color:' + C.soft + ';text-align:center;padding-bottom:2px}' +
     '.hkd-cal .d{aspect-ratio:1/1;border-radius:9px;background:' + C.card2 + ';border:1px solid transparent;' +
       'display:flex;align-items:center;justify-content:center;font-size:12px;color:' + C.soft + ';position:relative}' +
-    '.hkd-cal .d.done{background:' + C.green + ';color:#0E1A1F;font-weight:800}' +
-    '.hkd-cal .d.some{background:#2F4A28;color:#B8F397;font-weight:800;border-color:' + C.greenD + '}' +
-    '.hkd-cal .d.miss{background:#33211F;color:#FF9A9A;border-color:#5A2C2C}' +
-    '.hkd-cal .d.off{background:#12283A;color:#7FD8F5;border-color:#1F4A63}' +
+    '.hkd-cal .d.done{background:' + C.green + ';color:var(--on-brand);font-weight:800}' +
+    '.hkd-cal .d.some{background:var(--surface-3);color:var(--ok-l);font-weight:800;border-color:' + C.greenD + '}' +
+    '.hkd-cal .d.miss{background:var(--surface-2);color:var(--bad);border-color:var(--line)}' +
+    '.hkd-cal .d.off{background:var(--surface-2);color:var(--brand);border-color:var(--line)}' +
     '.hkd-cal .d.future{opacity:.35}' +
     '.hkd-cal .d.old{opacity:.55}' +
     '.hkd-cal .d.today{outline:2px solid ' + C.gold + ';outline-offset:1px}' +
@@ -555,7 +555,7 @@ var DASHBOARD = (function () {
     /* badges */
     '.hkd-badges{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}' +
     '.hkd-badge{background:' + C.card2 + ';border:1px solid ' + C.line + ';border-radius:14px;padding:9px 4px;text-align:center}' +
-    '.hkd-badge.on{border-color:' + C.goldD + ';background:#2A2417}' +
+    '.hkd-badge.on{border-color:' + C.goldD + ';background:var(--surface)}' +
     '.hkd-badge .ic{height:24px;display:flex;align-items:center;justify-content:center;color:' + C.soft + ';opacity:.6}' +
     '.hkd-badge.on .ic{color:' + C.gold + ';opacity:1}' +
     '.hkd-badge .nm{font-size:11px;font-weight:800;margin-top:3px;line-height:1.25;color:' + C.text + '}' +
@@ -564,14 +564,14 @@ var DASHBOARD = (function () {
     '.hkd-offrow{display:flex;gap:6px;flex-wrap:wrap}' +
     '.hkd-offrow button{background:' + C.card2 + ';border:1px solid ' + C.line + ';color:' + C.text + ';border-radius:11px;' +
       'padding:8px 10px;font:800 11.5px/1.2 inherit;font-family:inherit;cursor:pointer;text-align:center;min-width:56px}' +
-    '.hkd-offrow button.on{background:#12283A;border-color:' + C.blue + ';color:#7FD8F5}' +
+    '.hkd-offrow button.on{background:var(--surface-2);border-color:' + C.blue + ';color:var(--brand)}' +
     '.hkd-goalrow button.on{background:' + C.card2 + ';border-color:' + C.green + ';color:' + C.text + '}' +
     '.hkd-note{font-size:11px;color:' + C.soft + ';margin-top:8px;line-height:1.6}' +
-    '.hkd-btn{width:100%;background:' + C.green + ';color:#0E1A1F;border:0;border-radius:13px;padding:12px;' +
+    '.hkd-btn{width:100%;background:' + C.green + ';color:var(--on-brand);border:0;border-radius:13px;padding:12px;' +
       'font:800 14px/1 inherit;font-family:inherit;cursor:pointer;margin-top:10px}' +
     '.hkd-btn.gold{background:' + C.gold + '}' +
     '.hkd-btn.ghost{background:' + C.card2 + ';color:' + C.text + ';border:1px solid ' + C.line + '}' +
-    '.hkd-alert{background:#2A2417;border:1px solid ' + C.goldD + ';border-radius:14px;padding:12px;margin-bottom:12px}' +
+    '.hkd-alert{background:var(--surface);border:1px solid ' + C.goldD + ';border-radius:14px;padding:12px;margin-bottom:12px}' +
     '.hkd-alert b{color:' + C.gold + ';font-size:13px;display:block;margin-bottom:4px}' +
     '.hkd-alert p{font-size:11.5px;color:' + C.text + ';line-height:1.6;margin:0 0 2px}' +
     '@media(max-width:360px){.hkd-badges{grid-template-columns:repeat(4,1fr)}}';
@@ -904,9 +904,9 @@ var DASHBOARD = (function () {
       '<div class="hkd-cal">' + wd + cells + '</div>' +
       '<div class="hkd-legend">' +
         '<span><i style="background:' + C.green + '"></i>هدف مكتمل ' + tal.done + '</span>' +
-        '<span><i style="background:#2F4A28"></i>فيه نشاط ' + tal.some + '</span>' +
-        '<span><i style="background:#5A2C2C"></i>فات ' + tal.miss + '</span>' +
-        '<span><i style="background:#1F4A63"></i>راحة ' + tal.off + '</span>' +
+        '<span><i style="background:var(--surface-3)"></i>فيه نشاط ' + tal.some + '</span>' +
+        '<span><i style="background:var(--surface-3)"></i>فات ' + tal.miss + '</span>' +
+        '<span><i style="background:var(--surface-3)"></i>راحة ' + tal.off + '</span>' +
       '</div>' +
       '<div class="hkd-note">' + (tal.done + tal.some) + ' يوم فيهم نشاط الشهر ده · الأيام الرمادية قبل ما الوحدة تتثبت مش محسوبة عليك.</div>' +
     '</div>' +

@@ -15,16 +15,7 @@
   --hks-1:4px;  --hks-2:8px;  --hks-3:12px; --hks-4:16px; --hks-5:24px; --hks-6:32px;
 
   /* 2 · البلوك الواحد */
-  --hks-r:16px; --hks-r-sm:12px;
-  --hks-line:#223C45;
-  --hks-surface:#17292F;
-  --hks-surface-2:#1B3138;
-  --hks-ink:#EAF2F5;
-  --hks-ink2:#A9BDC4;
-  --hks-accent:#3FD4C0;
-  --hks-warm:#F2A03D;
-  --hks-page:#0B161A;
-}
+  --hks-r:16px; --hks-r-sm:12px}
 
 /* ==========================================================================
    1 · إيقاع واحد لكل الشاشات
@@ -93,7 +84,7 @@
   box-shadow:none!important;
 }
 /* البلوكات اللي جوه بلوك: حد أخف عشان مايبقاش صندوق جوه صندوق */
-.card .card,.card .rowcard,.hks-card .card,.hkpl .card{border-color:#1E353D!important;background:var(--hks-surface-2)!important}
+.card .card,.card .rowcard,.hks-card .card,.hkpl .card{border-color:var(--line)!important;background:var(--hks-surface-2)!important}
 
 /* صف الإحصائيات: بلوك واحد بـ3 خانات بدل 3 كروت سايبة */
 .stats{
@@ -186,7 +177,7 @@
 .pathlist::before{
   content:"";position:absolute;top:var(--hks-5);bottom:var(--hks-5);
   width:4px;border-radius:var(--hks-1);
-  background:#2E4A55;
+  background:var(--surface-3);
   inset-inline-start:50%;transform:translateX(-50%);
 }
 .pnode{
@@ -471,8 +462,8 @@
 /* locked path-node labels: the node's .42 opacity dimmed the label too, so a
    locked label sat at ~2.9:1. Keep the label at full opacity and lift its ink
    so it stays readable while the node itself still reads as locked. */
-#pathList .pnode.locked .pn-lab{opacity:1!important;color:#8FA6AE!important}
-#pathList .pnode.locked .pn-lab .pn-lab-t{color:#8FA6AE!important}
+#pathList .pnode.locked .pn-lab{opacity:1!important;color:var(--ink-2)!important}
+#pathList .pnode.locked .pn-lab .pn-lab-t{color:var(--ink-2)!important}
 
 /* ==========================================================================
    9 · دفعة v115: هيدر القارئ + ثيم الشات + شرايب التقدم
@@ -491,12 +482,12 @@
 #s-lib .hkbs-bar,#s-lib .pbar{
   height:6px!important;
   border-radius:999px!important;
-  background:#3E5F6C!important;
+  background:var(--surface-3)!important;
 }
 #s-lib .hkbs-bar i,#s-lib .pbar i,#s-lib .pbar > span,#s-lib .pbar > i{
   height:100%!important;
   border-radius:999px!important;
-  background:var(--ds-warm,#F2A03D)!important;
+  background:var(--ds-warm,var(--warm))!important;
 }
 /* 9د · إشعار القفل (toast) في القارئ كان بيقعد فوق سطرين من نص القصة.
    في القارئ بنحطه في شريط الصورة اللي فوق (109px هيدر + 12) — مساحة مش نص. */

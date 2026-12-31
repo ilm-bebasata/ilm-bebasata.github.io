@@ -7,41 +7,6 @@
 
 /* ---------- 1. The palette: 8 colours, one job each ---------------------- */
 :root{
-  /* --ds-bg       page background, the darkest step                     */
-  --ds-bg:#0B161A;
-  /* --ds-surface  cards, bars, sheets: anything that holds content      */
-  --ds-surface:#17292F;
-  /* --ds-raised   raised controls, and the border colour (same value:
-                   a border is a 1px raised edge)                        */
-  --ds-raised:#223C45;
-  --ds-border:var(--ds-raised);
-  /* --ds-ink      primary text, icons on dark                           */
-  --ds-ink:#EAF2F5;
-  /* --ds-ink-2    secondary text, meta, captions                        */
-  --ds-ink-2:#A9BDC4;
-  /* --ds-accent   progress, primary action, active state, success       */
-  --ds-accent:#3FD4C0;
-  /* --ds-warm     streak, XP, word of the day, attention                */
-  --ds-warm:#F2A03D;
-  /* --ds-danger   wrong answers, destructive                            */
-  --ds-danger:#FF7B72;
-
-  /* text that sits on a filled colour */
-  --ds-on-accent:#07201D;
-  --ds-on-warm:#241503;
-  --ds-on-danger:#2A0B09;
-
-  /* tints: the same 8 hues at low alpha, not new colours */
-  --ds-accent-08:rgba(63,212,192,.10);
-  --ds-accent-16:rgba(63,212,192,.18);
-  --ds-accent-32:rgba(63,212,192,.34);
-  --ds-warm-08:rgba(242,160,61,.12);
-  --ds-warm-32:rgba(242,160,61,.34);
-  --ds-danger-08:rgba(255,123,114,.12);
-  --ds-danger-32:rgba(255,123,114,.36);
-  --ds-ink-06:rgba(234,242,245,.06);
-  --ds-ink-12:rgba(234,242,245,.12);
-  --ds-ink-24:rgba(234,242,245,.24);
 
   /* ---------- 2. Type: one Arabic family, one Latin family -------------- */
   --ds-ar:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
@@ -68,52 +33,17 @@
   --ds-r-md:16px;   /* cards, sheets, big buttons   */
   --ds-r-pill:999px;
 
-  /* ---------- 5. Elevation: 3 shadows ----------------------------------- */
-  --ds-e1:0 1px 0 rgba(0,0,0,.35);
-  --ds-e2:0 10px 24px rgba(0,0,0,.35);
-  --ds-e3:0 18px 48px rgba(0,0,0,.55);
-
   /* ---------- 6. Motion -------------------------------------------------- */
   --ds-dur-1:120ms;
   --ds-dur-2:200ms;
   --ds-dur-3:320ms;
-  --ds-ease:cubic-bezier(.2,.8,.2,1);
-}
+  --ds-ease:cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- legacy variable aliases -------------------------------------
    The app carries three stacked :root blocks. Instead of deleting them,
    every name they define is re-pointed at the tokens above, so anything
    still using var(--primary2) etc. lands on the same 8 colours.          */
-:root{
-  --bg:var(--ds-bg)!important; --canvas:var(--ds-bg)!important; --cream:var(--ds-bg)!important;
-  --surface:var(--ds-surface)!important; --card:var(--ds-surface)!important; --card2:var(--ds-raised)!important;
-  --field:var(--ds-bg)!important;
-  --border:var(--ds-border)!important; --border2:var(--ds-border)!important;
-  --line:var(--ds-border)!important;
-  --ink:var(--ds-ink)!important; --ink-strong:var(--ds-ink)!important; --ink-display:var(--ds-ink)!important;
-  --ink2:var(--ds-ink)!important; --ink-strong2:var(--ds-ink)!important;
-  --ink-muted:var(--ds-ink-2)!important; --ink-soft:var(--ds-ink-2)!important;
-  --ink-muted2:var(--ds-ink-2)!important; --ink-soft2:var(--ds-ink-2)!important;
-  --mut:var(--ds-ink-2)!important; --muted:var(--ds-ink-2)!important;
-  --navy:var(--ds-ink)!important; --navy2:var(--ds-ink)!important;
-  --primary:var(--ds-accent)!important; --primary-dark:var(--ds-accent)!important;
-  --primary-pressed:var(--ds-accent)!important; --primary2:var(--ds-accent)!important;
-  --primary-pressed2:var(--ds-accent)!important;
-  --primary-soft:var(--ds-accent-16)!important; --primary-soft2:var(--ds-accent-16)!important;
-  --primary-mint:var(--ds-accent)!important;
-  --ok:var(--ds-accent)!important; --macaw:var(--ds-accent)!important; --macaw2:var(--ds-accent)!important;
-  --blue:var(--ds-accent)!important; --blue2:var(--ds-accent)!important;
-  --purple:var(--ds-accent)!important; --beetle:var(--ds-accent)!important;
-  --org:var(--ds-warm)!important; --org2:var(--ds-warm)!important;
-  --orange2:var(--ds-warm)!important; --accent:var(--ds-warm)!important;
-  --gold:var(--ds-warm)!important; --bee:var(--ds-warm)!important; --fox:var(--ds-warm)!important;
-  --bad:var(--ds-danger)!important; --bad2:var(--ds-danger)!important;
-  --cardinal:var(--ds-danger)!important; --cardinal2:var(--ds-danger)!important;
-  --pastel1:var(--ds-accent-16)!important; --pastel2:var(--ds-accent-32)!important;
-  --shadow:var(--ds-e2)!important;
-  --r-lg:var(--ds-r-md)!important; --r-md:var(--ds-r-sm)!important;
-  --r-sm:var(--ds-r-sm)!important; --lip:0px!important;
-}
+:root{ --lip:0px!important}
 
 /* ---------- 7. Base ------------------------------------------------------ */
 html,body{background:var(--ds-bg)!important;color:var(--ds-ink)}
@@ -388,7 +318,7 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 
 /* ---------- 17. Sheets, toasts, misc -------------------------------------- */
 .sheet,.sheet-bg{background:var(--ds-surface)!important;border-top:1px solid var(--ds-border)!important;border-radius:var(--ds-r-md) var(--ds-r-md) 0 0!important;box-shadow:var(--ds-e3)!important}
-.sheet-bg{background:rgba(4,10,12,.7)!important;border:0!important}
+.sheet-bg{background:var(--line-2)!important;border:0!important}
 .sheet .grab{background:var(--ds-raised)!important}
 .sheet .word,.sheet h3,.sheet .ttl{color:var(--ds-ink)!important}
 .sheet .mean{color:var(--ds-ink-2)!important}
@@ -460,7 +390,7 @@ input::placeholder,textarea::placeholder{color:var(--ds-ink-2);opacity:1}
 
 /* ---------- 20. Progress dashboard (#hkd-*) ------------------------------ */
 .hkd-sheet{background:var(--ds-bg)!important;color:var(--ds-ink)!important}
-.hkd-bg{background:rgba(4,10,12,.72)!important}
+.hkd-bg{background:var(--line-2)!important}
 .hkd-head{border-bottom:1px solid var(--ds-border)!important}
 .hkd-head h2{color:var(--ds-ink);font-size:var(--ds-fs-lg)}
 .hkd-x{background:var(--ds-raised)!important;border:1px solid var(--ds-border)!important;color:var(--ds-ink)!important;border-radius:var(--ds-r-sm)}
@@ -554,7 +484,7 @@ button,.chip,.opt,.pnode,.card{transition:background var(--ds-dur-1) var(--ds-ea
 .hkm-card,.hkr-card,.hklb-card{box-shadow:var(--ds-e1)!important}
 #gcFab,.hk-bubble,#hkToast,.gc-toast,.toast{box-shadow:var(--ds-e2)!important}
 #hkpSheet,#hkpBg,#sheetBg,.sheet-bg,.hkd-sheet,#hkPanel{box-shadow:var(--ds-e3)!important}
-.sheet-bg,#sheetBg,.hkd-bg,#hkpBg,#hkOverlay{background:rgba(4,10,12,.72)!important}
+.sheet-bg,#sheetBg,.hkd-bg,#hkpBg,#hkOverlay{background:var(--line-2)!important}
 
 /* ---------- 24. Auth sheet (#hkOverlay) --------------------------------
    It shipped as a light cream sheet with navy buttons inside a dark app.
