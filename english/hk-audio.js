@@ -520,7 +520,6 @@
     if (sen && window.R && R.story && has(R.story.id)) {
       /* سطر محادثة (.hkdv) بيتلمس على كلمة في الأغلب، فلازم الضغطة على الكلمة تشغّل
          سطر التسجيل كمان. في القارئ العادي سيبنا الكلمة لزرارها زي ما هو. */
-      try { console.log("[hkdbg] tap si="+sen.dataset.s+" onWord="+!!t.closest(".w")+" tag="+(t.tagName||"")+" fu="+String(window.__hkForceUntimed)); } catch(e){}
       var onWord = !!t.closest(".w");
       var isDlg = !!(sen.classList && sen.classList.contains("hkdv"));
       var si0 = +sen.dataset.s;
@@ -548,7 +547,6 @@
             try { hlClear(); } catch (x) {}
             /* كلاس خاص بينا: hlClear/onTime بتشيل .on مع أي صوت شغال، فالتظليل كان بيختفي
                في نفس اللحظة. hk-line-say مش بيتلمس. */
-            try { console.log("[hkdbg] linesay si="+si); } catch(e){}
             try { sen.classList.add("hk-line-say"); } catch (x) {}
             var txt = "";
             try {
