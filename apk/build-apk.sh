@@ -51,6 +51,30 @@ cd "$WORK"
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
+# دخول جوجل جوه التطبيق: متصفح النظام + رجوع بـdeep link (جوجل بترفض OAuth جوه WebView)
+# deep link لدخول جوجل: لازم intent-filter على scheme التطبيق، وإلا المتصفح بيفتح
+# التطبيق من غير ما يقدر يرجّع التوكن. بيتحط بعد cap add/sync لأنهم بيعيدوا كتابة المانيفست.
+python3 - "$WORK/android/app/src/main/AndroidManifest.xml" "$APPID" <<'HKMAN'
+import io,sys
+p,appid=sys.argv[1],sys.argv[2]
+s=io.open(p,encoding='utf-8').read()
+if appid in s and 'auth-callback' in s:
+    print("manifest: deep link already present")
+    raise SystemExit
+filt=('            <intent-filter>\n'
+      '                <action android:name="android.intent.action.VIEW" />\n'
+      '                <category android:name="android.intent.category.DEFAULT" />\n'
+      '                <category android:name="android.intent.category.BROWSABLE" />\n'
+      '                <data android:scheme="%s" android:host="auth-callback" />\n' % appid
+      + '            </intent-filter>\n'
+      + '        </activity>')
+if '        </activity>' not in s:
+    raise SystemExit("manifest: مفيش </activity> — وقف البناء")
+s=s.replace('        </activity>', filt, 1)
+io.open(p,'w',encoding='utf-8').write(s)
+print("manifest: deep link intent-filter added for", appid)
+HKMAN
+
 # أيقونة وشاشة البداية: npx cap add android بيرجّع أيقونة Capacitor الافتراضية كل مرة،
 # فالباك بيتحط بعد الـsync ودايمًا قبل الـgradle — وإلا الـAPK بيطلع بأيقونة غلط.
 python3 "$SRC/apk/iconpack/apply-iconpack.py" android/app/src/main/res

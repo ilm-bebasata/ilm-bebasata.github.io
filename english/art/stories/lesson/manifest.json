@@ -1,0 +1,90 @@
+{
+ "story": "lesson",
+ "title": "The English Lesson",
+ "titleAr": "درس الإنجليزي",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 11,
+ "sentences": [
+  {
+   "id": "lesson-c1-s1",
+   "sentence": "Kareem is forty, and tonight is his first English lesson.",
+   "svg": "lesson-c1-s1.svg",
+   "web": "lesson-c1-s1_web.png",
+   "web_bytes": 7181
+  },
+  {
+   "id": "lesson-c1-s2",
+   "sentence": "He sits at the back of the class and hides his book.",
+   "svg": "lesson-c1-s2.svg",
+   "web": "lesson-c1-s2_web.png",
+   "web_bytes": 12072
+  },
+  {
+   "id": "lesson-c1-s3",
+   "sentence": "The teacher asks, \"What is your name?\" and he says nothing.",
+   "svg": "lesson-c1-s3.svg",
+   "web": "lesson-c1-s3_web.png",
+   "web_bytes": 12486
+  },
+  {
+   "id": "lesson-c2-s1",
+   "sentence": "After class, a young woman stops him at the door.",
+   "svg": "lesson-c2-s1.svg",
+   "web": "lesson-c2-s1_web.png",
+   "web_bytes": 9622
+  },
+  {
+   "id": "lesson-c2-s2",
+   "sentence": "\"I am Rana. I am a nurse,\" she says slowly.",
+   "svg": "lesson-c2-s2.svg",
+   "web": "lesson-c2-s2_web.png",
+   "web_bytes": 9242
+  },
+  {
+   "id": "lesson-c2-s3",
+   "sentence": "\"I am Kareem,\" he says. \"I work in a shop.\"",
+   "svg": "lesson-c2-s3.svg",
+   "web": "lesson-c2-s3_web.png",
+   "web_bytes": 11067
+  },
+  {
+   "id": "lesson-c2-s4",
+   "sentence": "They practise three sentences every day after that.",
+   "svg": "lesson-c2-s4.svg",
+   "web": "lesson-c2-s4_web.png",
+   "web_bytes": 8977
+  },
+  {
+   "id": "lesson-c2-s5",
+   "sentence": "At home, Kareem writes the sentences on the wall.",
+   "svg": "lesson-c2-s5.svg",
+   "web": "lesson-c2-s5_web.png",
+   "web_bytes": 8265
+  },
+  {
+   "id": "lesson-c3-s1",
+   "sentence": "Two months later, a tourist asks Kareem for water.",
+   "svg": "lesson-c3-s1.svg",
+   "web": "lesson-c3-s1_web.png",
+   "web_bytes": 10078
+  },
+  {
+   "id": "lesson-c3-s2",
+   "sentence": "He answers in English, and the man thanks him.",
+   "svg": "lesson-c3-s2.svg",
+   "web": "lesson-c3-s2_web.png",
+   "web_bytes": 10579
+  },
+  {
+   "id": "lesson-c3-s3",
+   "sentence": "Kareem calls Rana and says one long sentence, laughing.",
+   "svg": "lesson-c3-s3.svg",
+   "web": "lesson-c3-s3_web.png",
+   "web_bytes": 8061
+  }
+ ]
+}

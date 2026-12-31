@@ -34,6 +34,41 @@
   };
 
   var LS_KEY = "hk_auth_v1";   /* مفتاح مستقل عن ilm_hakayat_v1 */
+
+  /* ---------- التطبيق الأندرويد (Capacitor) ----------
+     جوه الـAPK الأوريجن https://localhost، وجوجل بترفض OAuth جوه WebView،
+     وسوبابيز مش بتقبل https://localhost في قائمة الرجوع. فالدخول بره: متصفح
+     النظام + رجوع بـdeep link على scheme التطبيق. على الويب كل ده متجاهل. */
+  var NATIVE = (function () {
+    try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; }
+  })();
+  var DEEP_SCHEME = "com.basata.hakayat2";
+  var DEEP_URL = DEEP_SCHEME + "://auth-callback";
+  /* صفحة الرجوع بعد جوجل: لازم تفضل على أوريجن مسموح في سوبابيز، والصفحة
+     نفسها بتحوّل التوكن للتطبيق بالـdeep link (سكريبت hkAppAuthBounce). */
+  var APP_RETURN = "https://ilm-bebasata.github.io/english/index.html?from=app";
+
+  /* شاشة اختيار اللغة (#hkLang, z-index 100001) والأونبوردنج (#onb) بيترسموا
+     فوق لوحة الحساب، فلما الدخول يرجع من جوجل أو من لينك استرجاع على جهاز جديد
+     اللوحة بتفتح تحتهم ومش بتتبان. بنشيلهم بس في لحظة الرجوع دي. */
+  function dismissOnboarding() {
+    try {
+      ["onb", "hkLang"].forEach(function (id) {
+        var o = document.getElementById(id);
+        if (o) { o.style.display = "none"; o.classList.remove("on"); }
+      });
+      document.body.classList.remove("onb", "hk-picking");
+    } catch (e) {}
+  }
+
+  function capPlugin(name) {
+    try {
+      var C = window.Capacitor;
+      if (C && C.Plugins && C.Plugins[name]) return C.Plugins[name];
+      if (C && typeof C.registerPlugin === "function") return C.registerPlugin(name);
+    } catch (e) {}
+    return null;
+  }
   var ST = {
     session: null,
     profile: null,
@@ -546,7 +581,8 @@
 
   /* ---- نسيت كلمة السر ---- */
   function backUrl() {
-    return location.origin + location.pathname;
+    /* جوه التطبيق لينك الاسترجاع لازم يرجع بـdeep link، مش https://localhost */
+    return NATIVE ? APP_RETURN : (location.origin + location.pathname);
   }
 
   function viewForgot() {
@@ -985,6 +1021,8 @@
   }
 
   function oauth(provider) {
+    /* جوه التطبيق: متصفح النظام + deep link (جوجل بترفض WebView) */
+    if (NATIVE && nativeOauth(provider)) return;
     var back = location.origin + location.pathname;
     var btn = UI.body && UI.body.querySelector('[data-act="' + provider + '"]');
     if (btn) { btn.disabled = true; btn.classList.add("hk-busy"); }
@@ -1191,8 +1229,53 @@
     return "الدخول مش تمام: " + (p.error_description || p.error || "جرّب تاني");
   }
 
+  /* ---------- المسار الأصلي للتطبيق (Android) ---------- */
+  function nativeOauth(provider) {
+    var url = CFG.url + "/auth/v1/authorize?provider=" + encodeURIComponent(provider) +
+      "&redirect_to=" + encodeURIComponent(APP_RETURN);
+    var B = capPlugin("Browser");
+    if (B && B.open) {
+      try { B.open({ url: url }); return true; } catch (e) {}
+    }
+    /* لو البلجن مش متسطب، برضه بنطلع بره الـWebView */
+    try { window.open(url, "_system"); return true; } catch (e) {}
+    return false;
+  }
+
+  function handleDeepLink(u) {
+    var s = String(u || "");
+    if (s.indexOf(DEEP_SCHEME + "://") !== 0) return false;
+    var i = s.indexOf("#");
+    var B = capPlugin("Browser");
+    if (B && B.close) { try { B.close(); } catch (e) {} }
+    if (i < 0) { toast("رجعت من غير جلسة، جرّب تاني"); return true; }
+    return consumeAuthHash(s.slice(i + 1));
+  }
+
+  function wireDeepLinks() {
+    if (!NATIVE) return;
+    var App = capPlugin("App");
+    if (!App) return;
+    try {
+      if (App.addListener) {
+        App.addListener("appUrlOpen", function (ev) {
+          try { handleDeepLink(ev && (ev.url || ev.data)); } catch (e) {}
+        });
+      }
+      /* فتح التطبيق من اللينك وهو مقفول */
+      if (App.getLaunchUrl) {
+        App.getLaunchUrl().then(function (r) {
+          if (r && r.url) handleDeepLink(r.url);
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
   function handleOAuthReturn() {
-    var raw = (location.hash || "").replace(/^#/, "");
+    return consumeAuthHash((location.hash || "").replace(/^#/, ""));
+  }
+
+  function consumeAuthHash(raw) {
     if (!raw) return false;
     /* مهم: Supabase بيرجّع الأخطاء في الـhash كـ error=… من غير access_token،
        وكان الكود القديم بيتجاهلها فالمستخدم بيرجع للشاشة الأولى ومفيش أي رسالة. */
@@ -1217,6 +1300,7 @@
     if (p.type === "recovery") {
       /* openPanel() بيحط ST.view = "chat"، فبنفتح اللوحة يدوي عشان شاشة
          كلمة السر الجديدة تفضل ظاهرة */
+      dismissOnboarding();
       UI.overlay.classList.remove("hk-hide");
       document.documentElement.classList.add("hk-lock");
       ST.view = "newpass";
@@ -1225,6 +1309,7 @@
       return true;
     }
     ST.view = "account";
+    dismissOnboarding();
     openPanel();
     loadAll().then(function () { render(); syncAcct(); }).catch(function () { syncAcct(); });
     return true;
@@ -1235,6 +1320,7 @@
     if (!CFG.url || CFG.url.indexOf("__") === 0) return;  /* إعدادات فاضية: مانلمسش الصفحة */
     buildShell();
     var hadOAuth = handleOAuthReturn();
+    wireDeepLinks();
     if (!hadOAuth && loadSession()) {
       loadAll().catch(function () {});
     }

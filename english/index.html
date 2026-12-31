@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script id="hkAppAuthBounce">
+/* رجوع دخول جوجل من الـAPK: سوبابيز بترجّع على الصفحة دي بـ?from=app، فبنبعت
+   التوكن للتطبيق نفسه عن طريق deep link. لو التطبيق مش مسطب الصفحة بتكمل عادي
+   وauth.js بياخد الجلسة زي الويب. */
+(function () {
+  if (!/[?&]from=app(?:&|$)/.test(location.search)) { return; }
+  var h = location.hash || "";
+  if (h.indexOf("access_token=") < 0 && h.indexOf("error") < 0) { return; }
+  try { location.replace("com.basata.hakayat2://auth-callback" + h); } catch (e) {}
+})();
+</script>
 <script id="hkThemeBoot">
 /* اختيار الثيم لازم يتحدد قبل أول رسمة، وإلا الصفحة تطلع غامقة وتقلب فاتحة.
    ده أصغر سكريبت ممكن: بيقرا الاختيار المحفوظ، يحسبه (فاتح/غامق/حسب الموبايل)،
@@ -2614,7 +2625,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=104"></script>
+<script src="hk-build.js?v=105"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
