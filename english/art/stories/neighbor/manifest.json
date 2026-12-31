@@ -1,90 +1,113 @@
 {
  "story": "neighbor",
- "title": "The New Neighbour",
- "titleAr": "جار جديد",
+ "title": "Tea with the Neighbor",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 11,
+ "count": 13,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "neighbor-c1-s1",
-   "sentence": "A new family moves into the flat next to Hassan.",
+   "sentence": "The new neighbor's children cry all night, and Hassan has not slept for three days.",
    "svg": "neighbor-c1-s1.svg",
    "web": "neighbor-c1-s1_web.png",
-   "web_bytes": 8718
+   "web_bytes": 7071,
+   "slot": "c1-s1"
   },
   {
    "id": "neighbor-c1-s2",
-   "sentence": "He hears boxes and children all day, and he cannot sleep.",
+   "sentence": "He hears boxes and small feet above his bed.",
    "svg": "neighbor-c1-s2.svg",
    "web": "neighbor-c1-s2_web.png",
-   "web_bytes": 7119
+   "web_bytes": 5650,
+   "slot": "c1-s2"
   },
   {
    "id": "neighbor-c1-s3",
-   "sentence": "At night he knocks on their door and asks them to be quiet.",
+   "sentence": "At midnight he goes up and knocks on the door. He lives alone, and he likes his quiet.",
    "svg": "neighbor-c1-s3.svg",
    "web": "neighbor-c1-s3_web.png",
-   "web_bytes": 7400
+   "web_bytes": 6890,
+   "slot": "c1-s3"
   },
   {
    "id": "neighbor-c2-s1",
-   "sentence": "The mother opens the door. Her face is tired.",
+   "sentence": "The mother opens the door, and her face is tired.",
    "svg": "neighbor-c2-s1.svg",
    "web": "neighbor-c2-s1_web.png",
-   "web_bytes": 9848
+   "web_bytes": 9829,
+   "slot": "c2-s1"
   },
   {
    "id": "neighbor-c2-s2",
    "sentence": "\"I am sorry,\" she says. \"The children are afraid of the dark.\"",
    "svg": "neighbor-c2-s2.svg",
    "web": "neighbor-c2-s2_web.png",
-   "web_bytes": 14053
+   "web_bytes": 10897,
+   "slot": "c2-s2"
   },
   {
    "id": "neighbor-c2-s3",
-   "sentence": "Hassan looks at the empty room behind her and says nothing.",
+   "sentence": "Hassan looks behind her: the room is empty. There is no table, no bed, only two small bags.",
    "svg": "neighbor-c2-s3.svg",
    "web": "neighbor-c2-s3_web.png",
-   "web_bytes": 9592
-  },
-  {
-   "id": "neighbor-c2-s4",
-   "sentence": "He goes home, finds a small lamp, and takes it to them.",
-   "svg": "neighbor-c2-s4.svg",
-   "web": "neighbor-c2-s4_web.png",
-   "web_bytes": 7752
+   "web_bytes": 7624,
+   "slot": "c2-s3"
   },
   {
    "id": "neighbor-c3-s1",
-   "sentence": "The next evening, the mother brings him a cup of tea.",
+   "sentence": "He goes home, finds a small lamp, and takes it to them.",
    "svg": "neighbor-c3-s1.svg",
    "web": "neighbor-c3-s1_web.png",
-   "web_bytes": 10664
+   "web_bytes": 6552,
+   "slot": "c3-s1"
   },
   {
    "id": "neighbor-c3-s2",
-   "sentence": "\"The children sleep now,\" she says. \"Thank you.\"",
+   "sentence": "\"It is not much,\" he says, \"but it is light.\"",
    "svg": "neighbor-c3-s2.svg",
    "web": "neighbor-c3-s2_web.png",
-   "web_bytes": 10368
+   "web_bytes": 11256,
+   "slot": "c3-s2"
   },
   {
    "id": "neighbor-c3-s3",
-   "sentence": "Hassan drinks the tea, and the building feels quiet and warm.",
+   "sentence": "The children put it between them, and the flat is quiet.",
    "svg": "neighbor-c3-s3.svg",
    "web": "neighbor-c3-s3_web.png",
-   "web_bytes": 6860
+   "web_bytes": 8709,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "neighbor-c4-s1",
+   "sentence": "The next evening the mother brings him a cup of tea.",
+   "svg": "neighbor-c4-s1.svg",
+   "web": "neighbor-c4-s1_web.png",
+   "web_bytes": 9971,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "neighbor-c4-s2",
+   "sentence": "\"They sleep now,\" she says. \"Thank you.\"",
+   "svg": "neighbor-c4-s2.svg",
+   "web": "neighbor-c4-s2_web.png",
+   "web_bytes": 10628,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "neighbor-c4-s3",
+   "sentence": "Hassan drinks the tea in his quiet flat, and for the first time in years the quiet is not good.",
+   "svg": "neighbor-c4-s3.svg",
+   "web": "neighbor-c4-s3_web.png",
+   "web_bytes": 5869,
+   "slot": "c4-s3"
   },
   {
    "id": "neighbor-c4-s4",
    "sentence": "So on Friday he visits them again, and now the noise does not wake him. One small lamp changed the whole building.",
    "svg": "neighbor-c4-s4.svg",
    "web": "neighbor-c4-s4_web.png",
-   "web_bytes": 8809,
+   "web_bytes": 11822,
    "slot": "c4-s4"
   }
  ]
