@@ -1,112 +1,122 @@
 {
  "story": "lastbus",
  "title": "The Last Bus Home",
- "titleAr": "آخر باص",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 11,
+ "count": 14,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Youssef works late, and tonight he runs to catch the last bus.",
-   "file": "lastbus-c1-s1.png",
+   "id": "lastbus-c1-s1",
+   "sentence": "Youssef runs for the last bus, and the station is already dark.",
    "svg": "lastbus-c1-s1.svg",
    "web": "lastbus-c1-s1_web.png",
-   "web_bytes": 9178
+   "web_bytes": 6690,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "The station is dark, and there is only one old bus.",
-   "file": "lastbus-c1-s2.png",
+   "id": "lastbus-c1-s2",
+   "sentence": "There is one old bus, and he gets on and sits at the back.",
    "svg": "lastbus-c1-s2.svg",
    "web": "lastbus-c1-s2_web.png",
-   "web_bytes": 4932
+   "web_bytes": 5636,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "He gets on and sits at the back.",
-   "file": "lastbus-c1-s3.png",
+   "id": "lastbus-c1-s3",
+   "sentence": "He counts his money: enough for a ticket, not enough for a taxi.",
    "svg": "lastbus-c1-s3.svg",
    "web": "lastbus-c1-s3_web.png",
-   "web_bytes": 12333
+   "web_bytes": 6297,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "After ten minutes, he sees streets he does not know.",
-   "file": "lastbus-c2-s1.png",
+   "id": "lastbus-c2-s1",
+   "sentence": "After ten minutes he sees streets he does not know.",
    "svg": "lastbus-c2-s1.svg",
    "web": "lastbus-c2-s1_web.png",
-   "web_bytes": 8388
+   "web_bytes": 5581,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "\"Is this bus going to Abbasia?\" he asks the driver.",
-   "file": "lastbus-c2-s2.png",
+   "id": "lastbus-c2-s2",
+   "sentence": "\"Is this bus going to Abbasia?\" he asks the driver.",
    "svg": "lastbus-c2-s2.svg",
    "web": "lastbus-c2-s2_web.png",
-   "web_bytes": 12917
+   "web_bytes": 9732,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "\"No, my son,\" the driver says. \"This is the last one, but it goes east.\"",
-   "file": "lastbus-c2-s3.png",
+   "id": "lastbus-c2-s3",
+   "sentence": "\"No, my son,\" the driver says. \"This is the last one, and it goes east.\"",
    "svg": "lastbus-c2-s3.svg",
    "web": "lastbus-c2-s3_web.png",
-   "web_bytes": 12801
+   "web_bytes": 9676,
+   "slot": "c2-s3"
   },
   {
-   "n": 7,
-   "id": "c2s4",
-   "en": "Youssef's phone is dead, and he has no money for a taxi.",
-   "file": "lastbus-c2-s4.png",
+   "id": "lastbus-c2-s4",
+   "sentence": "His phone is dead, and the night is cold.",
    "svg": "lastbus-c2-s4.svg",
    "web": "lastbus-c2-s4_web.png",
-   "web_bytes": 8356
+   "web_bytes": 5176,
+   "slot": "c2-s4"
   },
   {
-   "n": 8,
-   "id": "c3s1",
-   "en": "The driver stops at a small cafe and buys him tea.",
-   "file": "lastbus-c3-s1.png",
+   "id": "lastbus-c3-s1",
+   "sentence": "The driver stops at a small cafe, but the door is closed. He knocks, and the man inside opens it and makes tea.",
    "svg": "lastbus-c3-s1.svg",
    "web": "lastbus-c3-s1_web.png",
-   "web_bytes": 11582
+   "web_bytes": 9001,
+   "slot": "c3-s1"
   },
   {
-   "n": 9,
-   "id": "c3s2",
-   "en": "\"Wait here,\" he says. \"My friend passes this way at midnight.\"",
-   "file": "lastbus-c3-s2.png",
+   "id": "lastbus-c3-s2",
+   "sentence": "\"Wait here,\" he says. \"My friend passes at midnight.\"",
    "svg": "lastbus-c3-s2.svg",
    "web": "lastbus-c3-s2_web.png",
-   "web_bytes": 10585
+   "web_bytes": 9326,
+   "slot": "c3-s2"
   },
   {
-   "n": 10,
-   "id": "c3s3",
-   "en": "The friend takes Youssef home, and he sleeps before the sun.",
-   "file": "lastbus-c3-s3.png",
+   "id": "lastbus-c3-s3",
+   "sentence": "At midnight the driver comes back in his own car. \"My friend is sleeping,\" he says. \"Get in.\"",
    "svg": "lastbus-c3-s3.svg",
    "web": "lastbus-c3-s3_web.png",
-   "web_bytes": 8702
+   "web_bytes": 8722,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "lastbus-c4-s1",
+   "sentence": "He drives Youssef home and does not take money.",
+   "svg": "lastbus-c4-s1.svg",
+   "web": "lastbus-c4-s1_web.png",
+   "web_bytes": 7171,
+   "slot": "c4-s1"
   },
   {
    "id": "lastbus-c4-s2",
-   "en": "\"But my ticket?\" Youssef says.",
+   "sentence": "\"But my ticket?\" Youssef says.",
    "svg": "lastbus-c4-s2.svg",
    "web": "lastbus-c4-s2_web.png",
-   "web_bytes": 9255,
-   "file": "lastbus-c4-s2.png",
+   "web_bytes": 7393,
    "slot": "c4-s2"
+  },
+  {
+   "id": "lastbus-c4-s3",
+   "sentence": "\"You paid for the ticket,\" the driver says. \"The car is free.\"",
+   "svg": "lastbus-c4-s3.svg",
+   "web": "lastbus-c4-s3_web.png",
+   "web_bytes": 7588,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "lastbus-c4-s4",
+   "sentence": "Youssef sleeps before the sun, and in the morning he writes the driver's name on a paper.",
+   "svg": "lastbus-c4-s4.svg",
+   "web": "lastbus-c4-s4_web.png",
+   "web_bytes": 4967,
+   "slot": "c4-s4"
   }
  ]
 }
