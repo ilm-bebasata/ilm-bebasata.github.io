@@ -1,0 +1,139 @@
+{
+ "story": "dog",
+ "title": "The Lost Dog",
+ "titleAr": "الكلب الضايع",
+ "level": "A2",
+ "size": [
+  800,
+  450
+ ],
+ "count": 18,
+ "sentences": [
+  {
+   "id": "dog-c1-s1",
+   "sentence": "On Friday evening, Yara walks in the park with her little sister.",
+   "svg": "dog-c1-s1.svg",
+   "web": "dog-c1-s1_web.png",
+   "web_bytes": 9589
+  },
+  {
+   "id": "dog-c1-s2",
+   "sentence": "Behind a tree, they find a small brown dog with a red collar.",
+   "svg": "dog-c1-s2.svg",
+   "web": "dog-c1-s2_web.png",
+   "web_bytes": 11159
+  },
+  {
+   "id": "dog-c1-s3",
+   "sentence": "The dog is thin, and one of his legs is hurt.",
+   "svg": "dog-c1-s3.svg",
+   "web": "dog-c1-s3_web.png",
+   "web_bytes": 8498
+  },
+  {
+   "id": "dog-c1-s4",
+   "sentence": "He looks at them with big eyes and moves his tail slowly.",
+   "svg": "dog-c1-s4.svg",
+   "web": "dog-c1-s4_web.png",
+   "web_bytes": 5583
+  },
+  {
+   "id": "dog-c2-s1",
+   "sentence": "\"Can we take him home?\" the sister asks.",
+   "svg": "dog-c2-s1.svg",
+   "web": "dog-c2-s1_web.png",
+   "web_bytes": 11289
+  },
+  {
+   "id": "dog-c2-s2",
+   "sentence": "\"We cannot keep him,\" Yara says. \"Someone is looking for him.\"",
+   "svg": "dog-c2-s2.svg",
+   "web": "dog-c2-s2_web.png",
+   "web_bytes": 11109
+  },
+  {
+   "id": "dog-c2-s3",
+   "sentence": "They give him water and bread, and he eats very fast.",
+   "svg": "dog-c2-s3.svg",
+   "web": "dog-c2-s3_web.png",
+   "web_bytes": 10928
+  },
+  {
+   "id": "dog-c2-s4",
+   "sentence": "On the collar there is a small metal plate with a number.",
+   "svg": "dog-c2-s4.svg",
+   "web": "dog-c2-s4_web.png",
+   "web_bytes": 8132
+  },
+  {
+   "id": "dog-c3-s1",
+   "sentence": "Yara calls the number from her mother's phone.",
+   "svg": "dog-c3-s1.svg",
+   "web": "dog-c3-s1_web.png",
+   "web_bytes": 8292
+  },
+  {
+   "id": "dog-c3-s2",
+   "sentence": "A woman answers and starts to cry. \"Is he alive?\" she asks.",
+   "svg": "dog-c3-s2.svg",
+   "web": "dog-c3-s2_web.png",
+   "web_bytes": 8896
+  },
+  {
+   "id": "dog-c3-s3",
+   "sentence": "Twenty minutes later, an old man comes running into the park.",
+   "svg": "dog-c3-s3.svg",
+   "web": "dog-c3-s3_web.png",
+   "web_bytes": 8836
+  },
+  {
+   "id": "dog-c3-s4",
+   "sentence": "The dog stands up and moves his tail very fast.",
+   "svg": "dog-c3-s4.svg",
+   "web": "dog-c3-s4_web.png",
+   "web_bytes": 8362
+  },
+  {
+   "id": "dog-c4-s1",
+   "sentence": "The man says the dog's name is Zaki, and he has been lost for two days.",
+   "svg": "dog-c4-s1.svg",
+   "web": "dog-c4-s1_web.png",
+   "web_bytes": 8786
+  },
+  {
+   "id": "dog-c4-s2",
+   "sentence": "\"Thank you,\" he says. \"He is my only friend.\"",
+   "svg": "dog-c4-s2.svg",
+   "web": "dog-c4-s2_web.png",
+   "web_bytes": 8930
+  },
+  {
+   "id": "dog-c4-s3",
+   "sentence": "On Saturday, the old man comes to the park with Zaki and a bag of sweets.",
+   "svg": "dog-c4-s3.svg",
+   "web": "dog-c4-s3_web.png",
+   "web_bytes": 11807
+  },
+  {
+   "id": "dog-c4-s4",
+   "sentence": "Yara and her sister play with the dog all evening.",
+   "svg": "dog-c4-s4.svg",
+   "web": "dog-c4-s4_web.png",
+   "web_bytes": 10402
+  },
+  {
+   "id": "dog-c4-s5",
+   "sentence": "Before they go home, the old man writes their number on a small card.",
+   "svg": "dog-c4-s5.svg",
+   "web": "dog-c4-s5_web.png",
+   "web_bytes": 10831
+  },
+  {
+   "id": "dog-c4-s6",
+   "sentence": "\"If Zaki runs away again,\" he says, \"call me first.\"",
+   "svg": "dog-c4-s6.svg",
+   "web": "dog-c4-s6_web.png",
+   "web_bytes": 11536
+  }
+ ]
+}
