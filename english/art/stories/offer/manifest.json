@@ -1,0 +1,160 @@
+{
+ "story": "offer",
+ "title": "A Difficult Decision",
+ "titleAr": "قرار صعب",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 21,
+ "sentences": [
+  {
+   "id": "offer-c1-s1",
+   "sentence": "On a hot Tuesday in July, Tamer receives a letter from a company in Dubai.",
+   "svg": "offer-c1-s1.svg",
+   "web": "offer-c1-s1_web.png",
+   "web_bytes": 7888
+  },
+  {
+   "id": "offer-c1-s2",
+   "sentence": "They offer him a job with three times his salary and a flat near the sea.",
+   "svg": "offer-c1-s2.svg",
+   "web": "offer-c1-s2_web.png",
+   "web_bytes": 7317
+  },
+  {
+   "id": "offer-c1-s3",
+   "sentence": "He reads the letter twice, then he puts it in his pocket and says nothing to his wife.",
+   "svg": "offer-c1-s3.svg",
+   "web": "offer-c1-s3_web.png",
+   "web_bytes": 9609
+  },
+  {
+   "id": "offer-c2-s1",
+   "sentence": "Tamer has a small bookshop in the old street. His father opened it forty years ago.",
+   "svg": "offer-c2-s1.svg",
+   "web": "offer-c2-s1_web.png",
+   "web_bytes": 7371
+  },
+  {
+   "id": "offer-c2-s2",
+   "sentence": "The shop does not make much money, but the people of the street know him.",
+   "svg": "offer-c2-s2.svg",
+   "web": "offer-c2-s2_web.png",
+   "web_bytes": 10001
+  },
+  {
+   "id": "offer-c2-s3",
+   "sentence": "Every afternoon, students come to read and to ask him about books.",
+   "svg": "offer-c2-s3.svg",
+   "web": "offer-c2-s3_web.png",
+   "web_bytes": 10026
+  },
+  {
+   "id": "offer-c2-s4",
+   "sentence": "He knows every corner, every broken shelf, and the smell of the old paper.",
+   "svg": "offer-c2-s4.svg",
+   "web": "offer-c2-s4_web.png",
+   "web_bytes": 7741
+  },
+  {
+   "id": "offer-c3-s1",
+   "sentence": "At night he tells his wife, Rania, about the letter.",
+   "svg": "offer-c3-s1.svg",
+   "web": "offer-c3-s1_web.png",
+   "web_bytes": 10658
+  },
+  {
+   "id": "offer-c3-s2",
+   "sentence": "She is quiet for a long time. Then she asks, \"What do you want?\"",
+   "svg": "offer-c3-s2.svg",
+   "web": "offer-c3-s2_web.png",
+   "web_bytes": 10413
+  },
+  {
+   "id": "offer-c3-s3",
+   "sentence": "\"I want the money,\" he says. \"But I do not want to be a stranger in my own life.\"",
+   "svg": "offer-c3-s3.svg",
+   "web": "offer-c3-s3_web.png",
+   "web_bytes": 10571
+  },
+  {
+   "id": "offer-c3-s4",
+   "sentence": "His daughter, who is fifteen, listens from the kitchen door.",
+   "svg": "offer-c3-s4.svg",
+   "web": "offer-c3-s4_web.png",
+   "web_bytes": 13304
+  },
+  {
+   "id": "offer-c4-s1",
+   "sentence": "For three days he cannot sleep. He walks around the shop and touches the shelves.",
+   "svg": "offer-c4-s1.svg",
+   "web": "offer-c4-s1_web.png",
+   "web_bytes": 6783
+  },
+  {
+   "id": "offer-c4-s2",
+   "sentence": "On the fourth day, an old teacher comes in and asks for a book for his grandson.",
+   "svg": "offer-c4-s2.svg",
+   "web": "offer-c4-s2_web.png",
+   "web_bytes": 12182
+  },
+  {
+   "id": "offer-c4-s3",
+   "sentence": "Tamer finds it in two minutes, and the teacher says, \"Nobody else could do that.\"",
+   "svg": "offer-c4-s3.svg",
+   "web": "offer-c4-s3_web.png",
+   "web_bytes": 11706
+  },
+  {
+   "id": "offer-c4-s4",
+   "sentence": "Tamer smiles and decides. He writes a short letter, thanks the company, and says no.",
+   "svg": "offer-c4-s4.svg",
+   "web": "offer-c4-s4_web.png",
+   "web_bytes": 8027
+  },
+  {
+   "id": "offer-c5-s1",
+   "sentence": "But he does not stay the same. He opens a small corner for coffee and puts four chairs outside.",
+   "svg": "offer-c5-s1.svg",
+   "web": "offer-c5-s1_web.png",
+   "web_bytes": 8186
+  },
+  {
+   "id": "offer-c5-s2",
+   "sentence": "Young people start to come in the evening, and the shop becomes louder and busier.",
+   "svg": "offer-c5-s2.svg",
+   "web": "offer-c5-s2_web.png",
+   "web_bytes": 12264
+  },
+  {
+   "id": "offer-c5-s3",
+   "sentence": "His wife helps him, and his daughter draws a new sign with her own hands.",
+   "svg": "offer-c5-s3.svg",
+   "web": "offer-c5-s3_web.png",
+   "web_bytes": 9677
+  },
+  {
+   "id": "offer-c5-s4",
+   "sentence": "\"We are not rich,\" he tells Rania one night. \"But this street is ours.\"",
+   "svg": "offer-c5-s4.svg",
+   "web": "offer-c5-s4_web.png",
+   "web_bytes": 10811
+  },
+  {
+   "id": "offer-c5-s5",
+   "sentence": "In December, the shop has its best month in ten years.",
+   "svg": "offer-c5-s5.svg",
+   "web": "offer-c5-s5_web.png",
+   "web_bytes": 8048
+  },
+  {
+   "id": "offer-c5-s6",
+   "sentence": "Tamer keeps the Dubai letter in a drawer, as a reminder of the road he did not take.",
+   "svg": "offer-c5-s6.svg",
+   "web": "offer-c5-s6_web.png",
+   "web_bytes": 6543
+  }
+ ]
+}
