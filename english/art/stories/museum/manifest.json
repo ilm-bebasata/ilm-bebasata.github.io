@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 18,
+ "count": 19,
  "sentences": [
   {
    "id": "museum-c1-s1",
@@ -134,6 +134,14 @@
    "svg": "museum-c4-s4.svg",
    "web": "museum-c4-s4_web.png",
    "web_bytes": 8474
+  },
+  {
+   "id": "museum-c2-s4",
+   "sentence": "When he looked up, the class was gone, and the room was full of ancient jewellery in glass boxes.",
+   "svg": "museum-c2-s4.svg",
+   "web": "museum-c2-s4_web.png",
+   "web_bytes": 6667,
+   "slot": "c2-s4"
   }
  ]
 }

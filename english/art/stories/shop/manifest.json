@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 10,
+ "count": 12,
  "sentences": [
   {
    "n": 1,
@@ -98,6 +98,24 @@
    "svg": "shop-c3-s3.svg",
    "web": "shop-c3-s3_web.png",
    "web_bytes": 17990
+  },
+  {
+   "id": "shop-c2-s4",
+   "en": "At nine the shop is still closed, and five people stand outside and wait.",
+   "svg": "shop-c2-s4.svg",
+   "web": "shop-c2-s4_web.png",
+   "web_bytes": 7933,
+   "slot": "c2-s4",
+   "file": "shop-c2-s4.png"
+  },
+  {
+   "id": "shop-c3-s2",
+   "en": "He opens the shop and sells bread to the five people, and he writes every price on a paper.",
+   "svg": "shop-c3-s2.svg",
+   "web": "shop-c3-s2_web.png",
+   "web_bytes": 10511,
+   "slot": "c3-s2",
+   "file": "shop-c3-s2.png"
   }
  ]
 }

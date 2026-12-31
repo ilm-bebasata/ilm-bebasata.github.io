@@ -11,10 +11,11 @@
  "sentences": [
   {
    "id": "wallet-c1-s1",
-   "sentence": "On his way to work, Tarek finds a brown wallet under the seat of the bus.",
+   "sentence": "The wallet was under the seat of the bus, and the money inside it was more than Tarek earned in a week.",
    "svg": "wallet-c1-s1.svg",
    "web": "wallet-c1-s1_web.png",
-   "web_bytes": 9355
+   "web_bytes": 4335,
+   "redrawn": "current-text"
   },
   {
    "id": "wallet-c1-s2",
@@ -95,10 +96,11 @@
   },
   {
    "id": "wallet-c3-s3",
-   "sentence": "\"The money is for my daughter's medicine,\" he says. \"I was sure it was gone.\"",
+   "sentence": "She was so worried that her hands were shaking, and she could not finish a sentence.",
    "svg": "wallet-c3-s3.svg",
    "web": "wallet-c3-s3_web.png",
-   "web_bytes": 9753
+   "web_bytes": 6374,
+   "redrawn": "current-text"
   },
   {
    "id": "wallet-c3-s4",

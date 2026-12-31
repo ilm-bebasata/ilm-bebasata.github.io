@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 17,
+ "count": 18,
  "sentences": [
   {
    "id": "cat-c1-s1",
@@ -127,6 +127,14 @@
    "svg": "cat-c4-s4.svg",
    "web": "cat-c4-s4_web.png",
    "web_bytes": 10029
+  },
+  {
+   "id": "cat-c4-s3",
+   "sentence": "The cat looks at her for a long time, then it goes into the box.",
+   "svg": "cat-c4-s3.svg",
+   "web": "cat-c4-s3_web.png",
+   "web_bytes": 5994,
+   "slot": "c4-s3"
   }
  ]
 }

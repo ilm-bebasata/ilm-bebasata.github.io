@@ -6,7 +6,7 @@
   800,
   450
  ],
- "count": 14,
+ "count": 16,
  "sentences": [
   {
    "n": 1,
@@ -147,6 +147,24 @@
    "bytes": 7071,
    "web": "bus-c4-s4_web.png",
    "web_bytes": 6265
+  },
+  {
+   "id": "bus-c3-s4",
+   "en": "The taxi stops at the door at eight, and Omar runs inside.",
+   "svg": "bus-c3-s4.svg",
+   "web": "bus-c3-s4_web.png",
+   "web_bytes": 7646,
+   "slot": "c3-s4",
+   "file": "bus-c3-s4.png"
+  },
+  {
+   "id": "bus-c4-s3",
+   "en": "In room two the old man from the bus stop is waiting with his small bag.",
+   "svg": "bus-c4-s3.svg",
+   "web": "bus-c4-s3_web.png",
+   "web_bytes": 6399,
+   "slot": "c4-s3",
+   "file": "bus-c4-s3.png"
   }
  ]
 }

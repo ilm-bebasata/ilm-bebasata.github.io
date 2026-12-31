@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 13,
+ "count": 14,
  "sentences": [
   {
    "n": 1,
@@ -125,6 +125,15 @@
    "svg": "key-c4-s4.svg",
    "web": "key-c4-s4_web.png",
    "web_bytes": 10179
+  },
+  {
+   "id": "key-c4-s4",
+   "en": "Her grandmother laughs. \"I am old, and my eyes are good. And you walk slowly when you are afraid.\"",
+   "svg": "key-c4-s4.svg",
+   "web": "key-c4-s4_web.png",
+   "web_bytes": 8985,
+   "slot": "c4-s4",
+   "file": "key-c4-s4.png"
   }
  ]
 }

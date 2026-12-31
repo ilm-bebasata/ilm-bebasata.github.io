@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 17,
+ "count": 18,
  "sentences": [
   {
    "id": "village-c1-s1",
@@ -109,10 +109,11 @@
   },
   {
    "id": "village-c4-s2",
-   "sentence": "Karim is sitting with the boys of the village, eating bread and cheese.",
+   "sentence": "In the morning the neighbour comes with bread and cheese and says thank you three times.",
    "svg": "village-c4-s2.svg",
    "web": "village-c4-s2_web.png",
-   "web_bytes": 10864
+   "web_bytes": 8622,
+   "redrawn": "current-text"
   },
   {
    "id": "village-c4-s3",
@@ -127,6 +128,14 @@
    "svg": "village-c4-s4.svg",
    "web": "village-c4-s4_web.png",
    "web_bytes": 9343
+  },
+  {
+   "id": "village-c4-s5",
+   "sentence": "\"School starts on Monday,\" his father says.",
+   "svg": "village-c4-s5.svg",
+   "web": "village-c4-s5_web.png",
+   "web_bytes": 7551,
+   "slot": "c4-s5"
   }
  ]
 }

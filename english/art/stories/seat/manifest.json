@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 11,
+ "count": 12,
  "sentences": [
   {
    "n": 1,
@@ -107,6 +107,15 @@
    "svg": "seat-c3-s4.svg",
    "web": "seat-c3-s4_web.png",
    "web_bytes": 9753
+  },
+  {
+   "id": "seat-c3-s3",
+   "en": "They sit together, and the woman asks about her work. It was a small kindness, and it cost Mariam nothing.",
+   "svg": "seat-c3-s3.svg",
+   "web": "seat-c3-s3_web.png",
+   "web_bytes": 8033,
+   "slot": "c3-s3",
+   "file": "seat-c3-s3.png"
   }
  ]
 }
