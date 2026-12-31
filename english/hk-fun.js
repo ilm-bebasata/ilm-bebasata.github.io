@@ -115,6 +115,8 @@
   }
   function muted() {
     if (st().mute) { return true; }
+    /* v1.2: مفتاح الصوت واحد — شيت «المزيد» بيكتب hk_snd_v1، فلازم نسمعه هنا */
+    try { if (localStorage.getItem('hk_snd_v1') === '0') { return true; } } catch (e) {}
     try { if (window.AMBIENCE && AMBIENCE.isMuted && AMBIENCE.isMuted()) { return true; } } catch (e) {}
     return false;
   }
@@ -265,7 +267,7 @@
     var l = document.createElement('link');
     l.id = 'hkf-css';
     l.rel = 'stylesheet';
-    l.href = 'hk-fun.css?v=4';
+    l.href = 'hk-fun.css?v=5';
     document.head.appendChild(l);
   }
 
@@ -289,21 +291,7 @@
       c.className = 'hkf-xp hkf-xp-home';
       tp.appendChild(c);
     }
-    var about = qs('#s-about .wrap');
-    if (about && !$('hkfAbout')) {
-      var card = el('div', 'hkf-about');
-      card.id = 'hkfAbout';
-      card.setAttribute('dir', 'rtl');
-      card.innerHTML = '<div class="hkf-sett"><b>الإعدادات</b></div>' +
-        '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
-        '<button class="hkf-sw" type="button" data-sw="1" aria-pressed="' + (st().mute ? 'false' : 'true') +
-        '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
-        '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
-        '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + st().xp + '</span></div>';
-      about.appendChild(card);
-      var sw = card.querySelector('[data-sw]');
-      if (sw) { sw.onclick = function () { toggleMute(sw); }; }
-    }
+    /* بطاقة الإعدادات القديمة في «عن التطبيق» اتشالت — الإعدادات ليها مكان واحد */
   }
   function countUp(node, from, to) {
     if (!node) { return; }
@@ -354,11 +342,51 @@
     var o = st();
     o.mute = !o.mute;
     save(o);
+    try { localStorage.setItem('hk_snd_v1', o.mute ? '0' : '1'); } catch (e) {}
+    try { if (window.HKSnd && typeof HKSnd.refresh === 'function') { HKSnd.refresh(); } } catch (e) {}
     var all = qsa('[data-sw]'), i;
     for (i = 0; i < all.length; i++) { all[i].setAttribute('aria-pressed', o.mute ? 'false' : 'true'); }
     if (btn) { btn.setAttribute('aria-pressed', o.mute ? 'false' : 'true'); }
     if (!o.mute) { sfx('ok'); }
     return o.mute;
+  }
+  /* ---------- الإعدادات ---------- */
+  function langNow() {
+    try { return String(localStorage.getItem('hk_lang_v1') || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar'; } catch (e) { return 'ar'; }
+  }
+  function wbgNow() {
+    try { if (typeof window.wbgOn === 'function') { return !!window.wbgOn(); } return localStorage.getItem('hk_wordbg_on') === 'true'; } catch (e) { return false; }
+  }
+  function wbgSetSafe(on) {
+    try {
+      if (typeof window.wbgSet === 'function') { window.wbgSet(on); return; }
+      localStorage.setItem('hk_wordbg_on', on ? 'true' : 'false');
+    } catch (e) {}
+  }
+  function wbgConsent() {
+    try { if (typeof window.wbgConsent === 'function') { return !!window.wbgConsent(); } return localStorage.getItem('hk_wordbg_consent') === 'true'; } catch (e) { return false; }
+  }
+  function paintWbg(btn) {
+    if (!btn) { return; }
+    var on = wbgNow();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    /* نفس الصف موجود في «عن التطبيق» — نخليه يطابق */
+    var other = $('hkWbgSw');
+    if (other && other !== btn) {
+      other.setAttribute('aria-checked', on ? 'true' : 'false');
+      other.classList.toggle('on', on);
+      other.style.background = on ? '#3FD4C0' : '#1b2c33';
+      var knob = other.querySelector('i');
+      if (knob) { knob.style.background = on ? '#07201D' : '#7C8B90'; knob.style.insetInlineStart = on ? '27px' : '3px'; }
+    }
+  }
+  function paintLang(ov) {
+    var cur = langNow(), bs = qsa('[data-hkflang]', ov), i;
+    for (i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-hkflang') === cur;
+      bs[i].className = 'hkf-segb' + (on ? ' on' : '');
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
   }
   function settings() {
     if (qs('.hkf-set')) { return; }
@@ -369,18 +397,50 @@
       '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
       '<button class="hkf-sw" id="hkfSw" type="button" aria-pressed="' + (o.mute ? 'false' : 'true') +
       '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
-      '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
+      '<p class="hkf-note">أصوات صح وغلط وإنجاز ونقرة الزراير — مفتاح واحد في كل التطبيق.</p>' +
+      '<div class="hkf-row"><span class="hkf-lbl">لغة الواجهة</span>' +
+      '<span class="hkf-seg"><button class="hkf-segb" type="button" data-hkflang="ar">عربي</button>' +
+      '<button class="hkf-segb" type="button" data-hkflang="en">English</button></span></div>' +
+      '<div class="hkf-row"><span class="hkf-lbl">خلفية كلمات متحركة</span>' +
+      '<button class="hkf-sw" id="hkfWbg" type="button" aria-pressed="false" aria-label="خلفية كلمات متحركة"><i></i></button></div>' +
+      '<p class="hkf-note">كلمات من مستواك بتتحرك بهدوء في الخلفية — من غير نت ومن غير أي بيانات.</p>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + o.xp + '</span></div>' +
-      '<div class="hkf-row"><span class="hkf-lbl">المستوى</span><span class="hkf-val">' + Math.floor(o.xp / XP_LV + 1) + '</span></div>' +
+      '<div class="hkf-row"><span class="hkf-lbl">مستوى النقاط</span><span class="hkf-val">' + Math.floor(o.xp / XP_LV + 1) + '</span></div>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجابات صح</span><span class="hkf-val">' + o.ok + ' / ' + o.ans + '</span></div>' +
       '<button class="hkf-btn ghost" type="button" data-x="1">تمام</button></div>';
     document.body.appendChild(ov);
     lock(true);
     var sw = $('hkfSw');
     if (sw) { sw.onclick = function () { toggleMute(sw); }; }
+    var wb = $('hkfWbg');
+    paintWbg(wb);
+    if (wb) {
+      wb.onclick = function () {
+        if (wbgNow()) { wbgSetSafe(false); paintWbg(wb); return; }
+        if (wbgConsent()) { wbgSetSafe(true); paintWbg(wb); return; }
+        /* أول مرة: إذن صريح قبل ما يشتغل (طلب محمد) */
+        if (typeof window.wbgConsentDialog === 'function') {
+          window.wbgConsentDialog();
+          var t = setInterval(function () {
+            if (!document.getElementById('hkWbgAsk')) { clearInterval(t); paintWbg(wb); }
+          }, 300);
+        }
+      };
+    }
+    paintLang(ov);
     ov.addEventListener('click', function (e) {
-      var t = e.target;
-      if (t === ov || (t && t.closest && t.closest('[data-x]'))) { kill(ov); lock(false); }
+      var b = (e.target && e.target.closest) ? e.target.closest('[data-hkflang]') : null;
+      if (b) {
+        var l = b.getAttribute('data-hkflang');
+        try {
+          if (window.HKLang && typeof window.HKLang.set === 'function') { window.HKLang.set(l); }
+          else { localStorage.setItem('hk_lang_v1', l); }
+        } catch (e2) {}
+        paintLang(ov);
+        return;
+      }
+      var t2 = e.target;
+      if (t2 === ov || (t2 && t2.closest && t2.closest('[data-x]'))) { kill(ov); lock(false); }
     });
     var esc = function (e) {
       if (e && (e.key === 'Escape' || e.keyCode === 27)) { kill(ov); lock(false); document.removeEventListener('keydown', esc, true); }

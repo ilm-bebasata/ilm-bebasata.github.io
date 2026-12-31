@@ -125,38 +125,6 @@ function wbgConsentDialog(){
     d.remove(); wbgSet(true);
   };
 }
-function hkWbgSettings(){
-  var host=document.getElementById('s-about');
-  if(!host || document.getElementById('hkWbgRow')) return;
-  var wrap=host.querySelector('.wrap') || host;
-  var row=document.createElement('div');
-  row.id='hkWbgRow';
-  row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:12px 14px;border:1px solid var(--line,#22323a);border-radius:14px;background:var(--card,#101c22)';
-  row.innerHTML='<div style="flex:1"><div style="font-weight:800;font-size:14.5px;color:var(--ink,#EAF2F5)">خلفية كلمات متحركة</div>'+
-    '<div style="font-size:12.5px;color:var(--muted,#7C8B90);margin-top:2px">كلمات من مستواك بتتحرك بهدوء في الخلفية</div></div>'+
-    '<button id="hkWbgSw" role="switch" aria-checked="false" style="width:52px;height:30px;border-radius:99px;border:1px solid #2b4149;background:#1b2c33;position:relative;cursor:pointer;flex:0 0 auto">'+
-    '<i style="position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:99px;background:#7C8B90;transition:all .18s"></i></button>';
-  wrap.appendChild(row);
-  var sw=document.getElementById('hkWbgSw');
-  var paint=function(){
-    var on=wbgOn();
-    sw.classList.toggle('on',on);
-    sw.setAttribute('aria-checked',on?'true':'false');
-    sw.style.background=on?'#3FD4C0':'#1b2c33';
-    var knob=sw.querySelector('i');
-    knob.style.background=on?'#07201D':'#7C8B90';
-    knob.style.insetInlineStart=on?'27px':'3px';
-  };
-  paint();
-  sw.onclick=function(){
-    if(wbgOn()){ wbgSet(false); paint(); return; }
-    if(wbgConsent()){ wbgSet(true); paint(); return; }
-    wbgConsentDialog();
-    var t=setInterval(function(){
-      if(!document.getElementById('hkWbgAsk')){ clearInterval(t); paint(); }
-    },300);
-  };
-}
 /* زرار «سجّل دخول» في «عن التطبيق» كان مخفي ومقاسه 0×0 */
 function hkShowAboutAcct(){
   var b=document.querySelector('#s-about .hk-aboutacct')||document.getElementById('hkFab');
@@ -247,7 +215,7 @@ function go(id){
   if(id==="s-path") renderPath();
   try{ hkDecorate(id); }catch(e){}
   try{ if(id==='s-mine') hkVocabEntry(); }catch(e){}
-  try{ if(id==='s-about'){ hkWbgSettings(); hkShowAboutAcct(); } }catch(e){}
+  try{ if(id==='s-about'){ hkShowAboutAcct(); } }catch(e){}
   /* الخلفية مش في القارئ ولا التمارين — تركيز */
   try{ if(id==='s-read'||id==='s-quiz'||id==='s-ex'||id==='s-cards'||id==='s-celebrate'||id==='s-result') wbgStop(); else if(wbgOn()) wbgStart(); }catch(e){}
   /* زرار «تدريب» العايم كان بيغطي محتوى الكروت في شاشات الدرس */
@@ -465,7 +433,7 @@ function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return
   var st=document.createElement("style");
   st.id="hkFabPadCSS";
   st.textContent="#s-levels .wrap,#s-talk .wrap,#s-mine .wrap,#s-lib .wrap,#s-about .wrap,#s-vocab .wrap{padding-bottom:132px!important}" +
-    "body:has(#s-talk.on) #hkpFab,body:has(#s-levels.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-words.on) #hkpFab,body:has(#s-cards.on) #hkpFab,body:has(#s-intro.on) #hkpFab{display:none!important}";
+    "body:has(#s-talk.on) #hkpFab,body:has(#s-levels.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-words.on) #hkpFab,body:has(#s-cards.on) #hkpFab,body:has(#s-intro.on) #hkpFab,body:has(#s-azkar.on) #hkpFab{display:none!important}";
   try{ (document.head||document.documentElement).appendChild(st); }catch(e){}
 })();
 function toastMsg(msg){

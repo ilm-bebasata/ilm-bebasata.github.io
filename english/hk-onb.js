@@ -20,6 +20,25 @@
   var ST = {step: 0, why: null, level: null, mins: 20, storyId: null, base: null, res: null, root: null};
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  /* زر «عندي حساب» / «اعمل حساب» كان بيعمل ولا حاجة لو auth.js لسه ما اتحمّلش
+     (hk-defer بيحمّله بعد load). بنحمّله هنا ونستنى لحد ما يبقى جاهز. */
+  function openAccountWhenReady() {
+    if (window.HKAuth && window.HKAuth.open) { window.HKAuth.open(); return; }
+    if (!window.__hkAuthLoading) {
+      window.__hkAuthLoading = document.createElement('script');
+      window.__hkAuthLoading.src = 'auth.js?v=7';
+      window.__hkAuthLoading.async = true;
+      document.head.appendChild(window.__hkAuthLoading);
+    }
+    var n = 0;
+    (function poll() {
+      if (window.HKAuth && window.HKAuth.open) { window.HKAuth.open(); return; }
+      if (n++ < 60) { setTimeout(poll, 150); return; }
+      try { alert('الحساب مش جاهز دلوقتي — اقفل الصفحة وافتحها تاني.'); } catch (e) {}
+    })();
+  }
+
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function done() {
     try { var o = JSON.parse(ls(K_ONB) || 'null'); if (o && o.done) { return true; } } catch (e) {}
@@ -191,7 +210,7 @@
       finish(false);
     };
     document.getElementById('obHave').onclick = function () {
-      try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
+      openAccountWhenReady();
     };
   }
 
@@ -417,7 +436,7 @@
       7, 6);
     document.getElementById('obAcct').onclick = function () {
       finish(true);
-      try { if (window.HKAuth && HKAuth.open) { HKAuth.open(); } } catch (e) {}
+      openAccountWhenReady();
     };
     document.getElementById('obNo').onclick = function () { finish(false); };
   }

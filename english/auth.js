@@ -17,6 +17,9 @@
 (function () {
   "use strict";
 
+  /* لو الملف اتحمّل مرتين (hk-defer + طلب من الأونبوردنج) منعملش نسختين من الزرار واللوحة */
+  if (window.HKAuth) { return; }
+
   /* ---------- الإعدادات ---------- */
   var CFG = {
     url: "https://ejsupkzkhelutmaumpqr.supabase.co",
@@ -137,13 +140,14 @@
       headers: { apikey: CFG.key, "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: ST.session.refresh_token })
     }).then(function (r) {
-      if (!r.ok) throw new Error("refresh failed");
+      /* 401 عشان loadAll يمسح الجلسة الميتة ويرجّع شاشة الدخول بدل ما يفضل معلّق */
+      if (!r.ok) { var rf = new Error("refresh failed"); rf.status = 401; throw rf; }
       return r.json();
     }).then(function (j) { saveSession(makeSession(j)); return ST.session; });
   }
 
   function ensureToken() {
-    if (!ST.session) return Promise.reject(new Error("not signed in"));
+    if (!ST.session) { var noSess = new Error("not signed in"); noSess.status = 401; return Promise.reject(noSess); }
     if (ST.session.expires_at && ST.session.expires_at > Date.now()) return Promise.resolve(ST.session);
     return refreshSession();
   }
@@ -456,9 +460,24 @@
   function render() {
     if (!UI.body) return;
     if (!isSignedIn()) {
+      if (ST.view === "forgot") {
+        UI.title.textContent = T("نسيت كلمة السر", "Forgot password");
+        UI.body.innerHTML = viewForgot();
+        bindForgot();
+        syncAcct();
+        return;
+      }
       UI.title.textContent = ST.view === "signup" ? T("حساب جديد", "New account") : T("دخول", "Sign in");
       UI.body.innerHTML = viewAuth();
       bindAuth();
+      syncAcct();
+      return;
+    }
+    /* رجوع من لينك استرجاع كلمة السر: الجلسة موجودة، بس محتاجين كلمة سر جديدة */
+    if (ST.view === "newpass") {
+      UI.title.textContent = T("كلمة سر جديدة", "New password");
+      UI.body.innerHTML = viewNewPass();
+      bindNewPass();
       syncAcct();
       return;
     }
@@ -517,11 +536,109 @@
           '<input id="hkAge" class="hk-input" type="number" inputmode="numeric" min="1" max="99" dir="ltr" placeholder="14" required>' : '') +
         '<button class="hk-btn" type="submit" id="hkGo">' + (isSignup ? T("اعمل حساب", "Create account") : T("دخول", "Sign in")) + '</button>' +
       '</form>' +
+      (isSignup ? '' : '<button class="hk-link" type="button" data-act="forgot" style="margin-top:6px">' + T("نسيت كلمة السر؟", "Forgot your password?") + '</button>') +
       '<button class="hk-btn hk-ghost hk-skip" type="button" data-act="skip" style="margin-top:10px">' + T("كمّل من غير حساب", "Continue without an account") + '</button>' +
       '<button class="hk-link" type="button" data-act="' + (isSignup ? "toLogin" : "toSignup") + '">' +
         (isSignup ? T("عندك حساب؟ ادخل", "Already have an account? Sign in") : T("معندكش حساب؟ اعمل واحد", "No account? Create one")) + '</button>' +
       '<p class="hk-note">' + T("القصص والكروت والقواميس شغالة من غير حساب خالص. الحساب بس لو عايز غرفة مستواك. بنحفظ الإيميل (للدخول) + اسم مستعار تختاره + رسايلك في الغرف — مفيش اسم حقيقي ولا رقم تليفون ولا صورة.",
         "Stories, cards and the word lists work with no account at all. The account is only for the room at your level. We store your email (sign-in only), a nickname you choose, and your room messages - no real name, no phone number, no photo.") + '</p>';
+  }
+
+  /* ---- نسيت كلمة السر ---- */
+  function backUrl() {
+    return location.origin + location.pathname;
+  }
+
+  function viewForgot() {
+    return '' +
+      '<div class="hk-hero hk-hero-sm">' +
+        '<h3>' + T("نسيت كلمة السر؟", "Forgot your password?") + '</h3>' +
+        '<p>' + T("اكتب إيميلك وهنبعتلك لينك تكتب بيه كلمة سر جديدة.", "Type your email and we will send you a link to set a new password.") + '</p>' +
+      '</div>' +
+      '<form id="hkForgotForm" class="hk-form">' +
+        '<label class="hk-lbl" for="hkForgotEmail">' + T("الإيميل", "Email") + '</label>' +
+        '<input id="hkForgotEmail" class="hk-input" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="you@example.com" value="' + esc(ST.email) + '" required>' +
+        '<button class="hk-btn" type="submit" id="hkForgotGo">' + T("ابعت اللينك", "Send the link") + '</button>' +
+      '</form>' +
+      '<button class="hk-link" type="button" data-act="toLogin">' + T("رجعت أفتكرها — ادخل", "I remember it - sign in") + '</button>' +
+      '<p class="hk-note">' + T("اللينك بيوصل من noreply@mail.app.supabase.io. لو ملقيتوش، بص في السبام.", "The link comes from noreply@mail.app.supabase.io. If you cannot find it, check spam.") + '</p>';
+  }
+
+  function bindForgot() {
+    var f = $("#hkForgotForm");
+    if (f) f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = ($("#hkForgotEmail").value || "").trim().toLowerCase();
+      var b = $("#hkForgotGo");
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) { toast("اكتب إيميل صح"); return; }
+      b.disabled = true; b.textContent = T("بنبعت…", "Sending…");
+      ST.email = email;
+      authCall("/auth/v1/recover", { email: email, redirect_to: backUrl() }).then(function () {
+        b.disabled = false; b.textContent = T("ابعت اللينك", "Send the link");
+        toast("لو الإيميل ده معمول بيه حساب، اللينك في السكة");
+        ST.view = "login"; render();
+      }).catch(function (err) {
+        b.disabled = false; b.textContent = T("ابعت اللينك", "Send the link");
+        toast(/rate|too many/i.test(err.message || "") ? "طلبات كتير، استنى شوية وجرب تاني" : ("مش قادر أبعت: " + (err.message || "خطأ")));
+      });
+    });
+    UI.body.querySelectorAll("[data-act]").forEach(function (btn) {
+      if (btn.getAttribute("data-act") === "toLogin") btn.addEventListener("click", function () { ST.view = "login"; render(); });
+    });
+  }
+
+  /* ---- كلمة سر جديدة (بعد الرجوع من لينك الاسترجاع) ---- */
+  function viewNewPass() {
+    return '' +
+      '<div class="hk-hero hk-hero-sm">' +
+        '<h3>' + T("كلمة سر جديدة", "New password") + '</h3>' +
+        '<p>' + T("اكتب كلمة السر الجديدة مرتين.", "Type the new password twice.") + '</p>' +
+      '</div>' +
+      '<form id="hkNewPassForm" class="hk-form">' +
+        '<label class="hk-lbl" for="hkNewPass1">' + T("كلمة السر الجديدة", "New password") + '</label>' +
+        '<input id="hkNewPass1" class="hk-input" type="password" autocomplete="new-password" dir="ltr" minlength="8" placeholder="' + T("8 حروف على الأقل", "8 characters or more") + '" required>' +
+        '<label class="hk-lbl" for="hkNewPass2">' + T("تاني مرة", "Again") + '</label>' +
+        '<input id="hkNewPass2" class="hk-input" type="password" autocomplete="new-password" dir="ltr" minlength="8" required>' +
+        '<button class="hk-btn" type="submit" id="hkNewPassGo">' + T("احفظ", "Save") + '</button>' +
+      '</form>';
+  }
+
+  function bindNewPass() {
+    var f = $("#hkNewPassForm");
+    if (!f) return;
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p1 = $("#hkNewPass1").value || "";
+      var p2 = $("#hkNewPass2").value || "";
+      var b = $("#hkNewPassGo");
+      if (p1.length < 8) { toast("كلمة السر 8 حروف على الأقل"); return; }
+      if (p1 !== p2) { toast("الكلمتين مش زي بعض"); return; }
+      b.disabled = true; b.textContent = T("بنحفظ…", "Saving…");
+      ensureToken().then(function (s) {
+        return fetch(CFG.url + "/auth/v1/user", {
+          method: "PUT",
+          headers: { apikey: CFG.key, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ password: p1 })
+        }).then(function (r) {
+          if (!r.ok) {
+            return r.text().then(function (t) {
+              var j = null; try { j = JSON.parse(t); } catch (x) {}
+              var err = new Error((j && (j.msg || j.message || j.error_description)) || ("HTTP " + r.status));
+              err.status = r.status; throw err;
+            });
+          }
+          return r.json();
+        });
+      }).then(function () {
+        b.disabled = false; b.textContent = T("احفظ", "Save");
+        toast("كلمة السر اتغيرت ✅");
+        return loadAll().then(function () { ST.view = "account"; render(); })
+          .catch(function () { ST.view = "account"; render(); });
+      }).catch(function (err) {
+        b.disabled = false; b.textContent = T("احفظ", "Save");
+        toast(/rate|too many/i.test(err.message || "") ? "محاولات كتير، استنى شوية" : ("مش قادر أحفظ: " + (err.message || "خطأ")));
+      });
+    });
   }
 
   /* ---- خطوة السن (لحساب جاي من جوجل، مفيش معاه سن) ---- */
@@ -653,6 +770,7 @@
         var act = btn.getAttribute("data-act");
         if (act === "google") oauth("google");
         else if (act === "facebook") oauth("facebook");
+        else if (act === "forgot") { ST.view = "forgot"; render(); }
         else if (act === "skip") { closePanel(); }
         else if (act === "toSignup") { ST.view = "signup"; render(); }
         else if (act === "toLogin") { ST.view = "login"; render(); }
@@ -1064,17 +1182,45 @@
   function stopPoll() { if (ST.timer) { clearInterval(ST.timer); ST.timer = null; } }
 
   /* ---------- رجوع من جوجل ---------- */
+  function oauthErrorText(p) {
+    var c = ((p.error || "") + " " + (p.error_code || "") + " " + (p.error_description || "")).toLowerCase();
+    if (/access_denied/.test(c)) return "انت لغيت الدخول — جرّب تاني";
+    if (/provider is not enabled|provider_not_enabled/.test(c)) return "الدخول ده مش متفعّل دلوقتي";
+    if (/redirect/.test(c)) return "الرجوع من المزوّد مش مضبوط";
+    if (/server_error|temporarily|timeout/.test(c)) return "المزوّد مش متاح دلوقتي، جرّب بعد شوية";
+    return "الدخول مش تمام: " + (p.error_description || p.error || "جرّب تاني");
+  }
+
   function handleOAuthReturn() {
-    if (!location.hash || location.hash.indexOf("access_token=") < 0) return false;
+    var raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return false;
+    /* مهم: Supabase بيرجّع الأخطاء في الـhash كـ error=… من غير access_token،
+       وكان الكود القديم بيتجاهلها فالمستخدم بيرجع للشاشة الأولى ومفيش أي رسالة. */
+    var isOauth = raw.indexOf("access_token=") > -1 || raw.indexOf("error_description=") > -1 ||
+                  /^error(_code)?=/.test(raw);
+    if (!isOauth) return false;
     var p = {};
-    location.hash.substring(1).split("&").forEach(function (kv) {
+    raw.split("&").forEach(function (kv) {
       var i = kv.indexOf("="); if (i < 0) return;
-      p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+      try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {}
     });
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-    if (p.error) { toast("الدخول مش تمام: " + (p.error_description || p.error)); return true; }
+    var clean = location.pathname + location.search;
+    if (p.error || p.error_code) {
+      try { history.replaceState(null, "", clean); } catch (e) {}
+      toast(oauthErrorText(p));
+      return true;
+    }
     if (!p.access_token) return false;
+    try { history.replaceState(null, "", clean); } catch (e) {}
     saveSession(makeSession({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: p.expires_in }));
+    /* رجوع من لينك استرجاع كلمة السر */
+    if (p.type === "recovery") {
+      ST.view = "newpass";
+      openPanel();
+      render();
+      syncAcct();
+      return true;
+    }
     ST.view = "account";
     openPanel();
     loadAll().then(function () { render(); syncAcct(); }).catch(function () { syncAcct(); });

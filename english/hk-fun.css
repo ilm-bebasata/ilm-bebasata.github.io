@@ -78,3 +78,11 @@ body.hkf-lock #hkpFab,body.hkf-lock #hkFab{display:none!important}
 
 /* عدّاد XP/Nقاط اتشال من الهيدر (قرار محمد) */
 .hkf-xp,.hkf-xp-home{display:none!important}
+
+.hkf-seg{display:inline-flex;border:1px solid var(--ds-border);border-radius:12px;overflow:hidden;background:var(--ds-raised);flex:0 0 auto}
+.hkf-segb{min-height:38px;padding:0 14px;border:0;background:transparent;color:var(--ds-ink);font:800 13px/1 Cairo,system-ui,sans-serif;cursor:pointer}
+.hkf-segb.on{background:var(--ds-accent);color:#0B161A}
+
+body.hk-en .hkf-set .hkf-card,body.hk-en .hkf-about{direction:ltr;text-align:left}
+body.hk-en .hkf-set .hkf-lbl,body.hk-en .hkf-set .hkf-note,body.hk-en .hkf-about .hkf-lbl,body.hk-en .hkf-about .hkf-note{text-align:left}
+body.hk-en .hkf-set .hkf-seg{direction:ltr}

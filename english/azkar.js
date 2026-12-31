@@ -149,6 +149,48 @@
           en: "I seek Allah's forgiveness and turn to Him in repentance.",
           sa: "رواه البخاري ٦٣٠٧، ومسلم ٢٧٠٢",
           sn: "Bukhari 6307 · Muslim 2702"
+        },
+        {
+          id: "m16", n: 4,
+          ar: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+          en: "O Allah, I call You to witness, and I call the bearers of Your Throne, Your angels and all Your creation to witness that You are Allah, there is no god but You alone, with no partner, and that Muhammad is Your servant and messenger. (Four times.)",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "m17", n: 1,
+          ar: "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+          en: "O Allah, whatever blessing I or any of Your creation have this morning comes from You alone, with no partner. To You belongs all praise and all thanks.",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "m18", n: 7,
+          ar: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          en: "Allah is enough for me; there is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne. (Seven times.)",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "m19", n: 1,
+          ar: "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+          en: "O Ever-Living, O Sustainer, by Your mercy I seek help. Set all my affairs right and do not leave me to myself for even a blink.",
+          sa: "رواه النسائي والحاكم",
+          sn: "Nasa'i · Hakim"
+        },
+        {
+          id: "m20", n: 1,
+          ar: "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+          en: "We have entered the morning upon the natural faith of Islam, upon the word of sincere devotion, upon the religion of our prophet Muhammad ﷺ, and upon the way of our father Ibrahim, a monotheist who submitted, and he was not of those who associate others with Allah.",
+          sa: "رواه أحمد",
+          sn: "Ahmad"
+        },
+        {
+          id: "m21", n: 10,
+          ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+          en: "O Allah, send blessings and peace upon our prophet Muhammad. (Ten times.)",
+          sa: "رواه الطبراني وحسّنه الألباني",
+          sn: "Tabarani (hasan by al-Albani)"
         }
       ]
     },
@@ -245,6 +287,55 @@
           en: "I seek Allah's forgiveness and turn to Him in repentance.",
           sa: "رواه البخاري ٦٣٠٧، ومسلم ٢٧٠٢",
           sn: "Bukhari 6307 · Muslim 2702"
+        },
+        {
+          id: "e14", n: 4,
+          ar: "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+          en: "O Allah, I call You to witness, and I call the bearers of Your Throne, Your angels and all Your creation to witness that You are Allah, there is no god but You alone, with no partner, and that Muhammad is Your servant and messenger. (Four times.)",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "e15", n: 1,
+          ar: "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+          en: "O Allah, whatever blessing I or any of Your creation have this evening comes from You alone, with no partner. To You belongs all praise and all thanks.",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "e16", n: 7,
+          ar: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          en: "Allah is enough for me; there is no god but Him. In Him I put my trust, and He is the Lord of the mighty Throne. (Seven times.)",
+          sa: "رواه أبو داود",
+          sn: "Abu Dawud"
+        },
+        {
+          id: "e17", n: 1,
+          ar: "يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ",
+          en: "O Ever-Living, O Sustainer, by Your mercy I seek help. Set all my affairs right and do not leave me to myself for even a blink.",
+          sa: "رواه النسائي والحاكم",
+          sn: "Nasa'i · Hakim"
+        },
+        {
+          id: "e18", n: 1,
+          ar: "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+          en: "We have entered the evening upon the natural faith of Islam, upon the word of sincere devotion, upon the religion of our prophet Muhammad ﷺ, and upon the way of our father Ibrahim, a monotheist who submitted, and he was not of those who associate others with Allah.",
+          sa: "رواه أحمد",
+          sn: "Ahmad"
+        },
+        {
+          id: "e19", n: 3,
+          ar: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          en: "I seek refuge in the perfect words of Allah from the evil of what He has created. (Three times.)",
+          sa: "رواه مسلم والترمذي",
+          sn: "Muslim · Tirmidhi"
+        },
+        {
+          id: "e20", n: 10,
+          ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+          en: "O Allah, send blessings and peace upon our prophet Muhammad. (Ten times.)",
+          sa: "رواه الطبراني وحسّنه الألباني",
+          sn: "Tabarani (hasan by al-Albani)"
         }
       ]
     },
@@ -299,6 +390,20 @@
           en: "There is no god but Allah alone, with no partner; His is the dominion and His is the praise; He gives life and causes death, and He is able to do all things. (Ten times after sunset and dawn prayers.)",
           sa: "رواه الترمذي ٣٤٧٤، وحسّنه",
           sn: "Tirmidhi 3474 (hasan)"
+        },
+        {
+          id: "p08", n: 1,
+          ar: "آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+          en: "Ayat al-Kursi: Allah, there is no god but He, the Ever-Living, the Sustainer; neither drowsiness nor sleep overtakes Him. To Him belongs all that is in the heavens and the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Most Great.",
+          sa: "رواه النسائي وصححه الألباني",
+          sn: "Nasa'i (sahih by al-Albani)"
+        },
+        {
+          id: "p09", n: 1,
+          ar: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
+          en: "O Allah, help me to remember You, to thank You, and to worship You well.",
+          sa: "رواه أبو داود والنسائي",
+          sn: "Abu Dawud · Nasa'i"
         }
       ]
     },
@@ -360,6 +465,46 @@
           en: "Glory to Allah (thirty-three), praise to Allah (thirty-three), Allah is the Greatest (thirty-four).",
           sa: "رواه البخاري ٣٧٠٥، ومسلم ٢٧٢٧",
           sn: "Bukhari 3705 · Muslim 2727"
+        },
+        {
+          id: "s09", n: 1,
+          ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ",
+          en: "All praise is for Allah who fed us, gave us drink, provided for us and gave us shelter. How many have no provider and no shelter.",
+          sa: "رواه مسلم",
+          sn: "Muslim"
+        },
+        {
+          id: "s10", n: 1,
+          ar: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ © 2026 أذكار المسلم · athkar-almuslim.org",
+          en: "O Allah, I submit myself to You, I turn my face to You, I entrust my affairs to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except to You. I believe in Your book which You sent down, and in Your prophet whom You sent.",
+          sa: "رواه البخاري ومسلم",
+          sn: "Bukhari · Muslim"
+        }
+      ]
+    },
+    {
+      id: "waking", t: "أذكار الاستيقاظ", e: "When you wake up",
+      items: [
+        {
+          id: "w01", n: 1,
+          ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          en: "All praise is for Allah who gave us life after death, and to Him is the return.",
+          sa: "رواه البخاري",
+          sn: "Bukhari"
+        },
+        {
+          id: "w02", n: 1,
+          ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الْحَمْدُ لِلَّهِ، وَسُبْحَانَ اللَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، اللَّهُمَّ اغْفِرْ لِي",
+          en: "There is no god but Allah alone, with no partner; His is the dominion and His is the praise, and He is able to do all things. Praise be to Allah, glory be to Allah, there is no god but Allah, Allah is the Greatest, and there is no might and no power except with Allah. O Allah, forgive me.",
+          sa: "رواه البخاري",
+          sn: "Bukhari"
+        },
+        {
+          id: "w03", n: 1,
+          ar: "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ © 2026 أذكار المسلم · athkar-almuslim.org",
+          en: "All praise is for Allah who gave my body health, returned my soul to me, and allowed me to remember Him.",
+          sa: "رواه الترمذي",
+          sn: "Tirmidhi"
         }
       ]
     },
@@ -567,7 +712,7 @@
     root.setAttribute("dir", L === "en" ? "ltr" : "rtl");
     var sal = salawat();
     salNum.textContent = num(sal);
-    root.querySelector("[data-saltxt]").textContent = "\u0635\u0644\u0651 \u0639\u0644\u0649 \u0627\u0644\u0646\u0628\u064a";
+    root.querySelector("[data-saltxt]").textContent = L === "en" ? "Blessings on the Prophet \uFDFA" : "\u0635\u0644\u0651 \u0639\u0644\u0649 \u0627\u0644\u0646\u0628\u064a \uFDFA";
     var ssrc = root.querySelector("[data-salsrc]");
     if (ssrc) ssrc.textContent = L === "en" ? "Quran 33:56 · Muslim 408" : "قرآن ٣٣:٥٦ · مسلم ٤٠٨";
     titleEl.textContent = L === "en" ? "Azkar" : "أذكار";
@@ -618,7 +763,7 @@
     if (!it) return;
     var rem = remaining(it);
     if (it.n === 0) state.c[id] = rem + 1;
-    else state.c[id] = (rem <= 0 ? it.n : rem - 1);
+    else { if (rem <= 0) { return; } state.c[id] = rem - 1; }   /* خلص خلاص: دوسة زيادة ما ترجّعوش للصفر */
     saveState();
     refreshCard(id);
   }
@@ -676,6 +821,8 @@
     root.classList.add("on");
     var nb = document.querySelector(".nav");
     if (nb) nb.style.display = "none";
+    /* زرار «تدريب» العايم كان بيغطي نص الذكر — بنخبّيه مع الشاشة */
+    hideFabs(true);
     document.body.style.paddingBottom = "0px";
     renderAll();
     window.scrollTo(0, 0);
@@ -683,11 +830,31 @@
 
   function close() {
     if (root) root.classList.remove("on");
+    hideFabs(false);
     if (typeof window.go === "function") { window.go(prevScreen || "s-path"); return; }
     var p = document.getElementById(prevScreen || "s-path");
     if (p) p.classList.add("on");
     var nb = document.querySelector(".nav");
     if (nb) nb.style.display = "flex";
+    hideFabs(false);
+  }
+
+  /* الأزرار العايمة (تدريب/المزيد) بتتقفل جوه الأذكار وترجع بعدها */
+  var fabHidden = null;
+  function hideFabs(on) {
+    var ids = ["hkpFab", "hkFab", "hkpPathBtn"], i, el;
+    if (on) {
+      if (fabHidden) { return; }
+      fabHidden = [];
+      for (i = 0; i < ids.length; i++) {
+        el = document.getElementById(ids[i]);
+        if (el) { fabHidden.push([el, el.style.display]); el.style.display = "none"; }
+      }
+      return;
+    }
+    if (!fabHidden) { return; }
+    for (i = 0; i < fabHidden.length; i++) { fabHidden[i][0].style.display = fabHidden[i][1]; }
+    fabHidden = null;
   }
 
   /* ------------------------------------------------------------ home button */

@@ -1085,6 +1085,28 @@ body.hk-en .aboutp{text-align:left}
 
   /* ---------------- القاموس ---------------- */
   var DICT = {
+"الإعدادات": "Settings",
+"الصوت والمؤثرات": "Sound & effects",
+"لغة الواجهة": "Interface language",
+"عربي": "Arabic",
+"خلفية كلمات متحركة": "Moving word background",
+"إجمالي XP": "Total XP",
+"مستوى النقاط": "Points level",
+"إجابات صح": "Correct answers",
+"إحصائياتك": "Your stats",
+"قصة فاضلة": "Stories left",
+"كلمة في مكتبتك": "Words in your library",
+"كلمة مستنية المراجعة": "Words due for review",
+"اختبار تدريب خلصته": "Practice quizzes finished",
+"أصوات صح وغلط وإنجاز ونقرة الزراير — مفتاح واحد في كل التطبيق.": "Right, wrong and finish sounds plus the button tap — one switch for the whole app.",
+"كلمات من مستواك بتتحرك بهدوء في الخلفية — من غير نت ومن غير أي بيانات.": "Words from your level drift quietly in the background — no network, no data.",
+"لسه بدأت — أول درس وهتبدأ الأرقام تظهر هنا.": "You've just started — the numbers show up after your first lesson.",
+"نشاط آخر ٧ أيام": "Activity in the last 7 days",
+"كلمة اتلمست الأسبوع ده": "Words touched this week",
+"درس خلصته الأسبوع ده": "Lessons finished this week",
+"الإجابات": "Answers",
+"لسه مفيش إجابات": "No answers yet",
+"لسه مفيش نشاط الأسبوع ده — أول درس وهتبدأ تظهر هنا.": "No activity this week yet — it appears after your first lesson.",
 "15 سؤال من A1 لـ B1 يقولك تبدأ منين": "15 questions from A1 to B1 show you where to start",
 "15 سؤال من A1 لـ B1 — مش محتاج تجيب كل حاجة صح": "15 questions from A1 to B1 — you don't need every one right",
 "5 أسئلة من كلمات الدرس نفسه": "5 questions from the lesson's own words",
@@ -1228,7 +1250,7 @@ body.hk-en .aboutp{text-align:left}
 "فوق المتوسط": "Upper intermediate",
 "قبل القصة": "before the story",
 "قصة أطول وجمل مركبة": "A longer story and compound sentences",
-"قصة خلصتها": "stories finished",
+"قصة خلصتها": "Stories finished",
 "قصص أطول بلغة طبيعية": "Longer stories in natural language",
 "قصص قصيرة، كل جملة مترجمة، وكل كلمة لها معنى. من أول دقيقة هتقرأ مش بس تحفظ.": "Short stories, every sentence translated, a meaning for every word. You start reading from the first minute, not just memorising.",
 "قصص مبتدئ": "Beginner stories",
@@ -1712,38 +1734,22 @@ body.hk-en .aboutp{text-align:left}
 </script>
 <script defer src="stories.js?v=12"></script>
 <script defer src="stories-meta.js?v=3"></script>
-<script defer src="hk-story-loader.js?v=34"></script>
-<script defer src="chapter-art.js?v=2"></script>
+<script defer src="hk-story-loader.js?v=35"></script>
 <script defer src="celebrate.js?v=3"></script>
 <script defer src="hk-goal-fix.js?v=4"></script>
 <script defer src="grammar.js?v=2"></script>
-<script defer src="voa-stories.js?v=12"></script>
 <script defer src="vocab.js?v=11"></script>
 <script defer src="art.js?v=22"></script>
-<script defer src="hk-vocab-cefr.js?v=2"></script>
-<script src="hk-vocab-forms.js?v=2" defer></script>
-<script defer src="street.js?v=5"></script>
-<script defer src="hk-dialogue-levels.js?v=2"></script>
-<script defer src="hk-dialogues.js?v=4"></script>
-<script defer src="book-a1.js?v=2"></script>
-<script defer src="book-a2.js?v=2"></script>
-<script defer src="book-b1.js?v=2"></script>
 <script defer src="stories-voa-batch1-7224f484.js?v=3"></script>
 <script defer src="stories-original-batch1-f8861317.js?v=3"></script>
 <script defer src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script defer src="app.v5.js?v=145"></script>
+<script defer src="app.v5.js?v=146"></script>
 <script defer src="progress.js?v=99"></script>
 <script defer src="lesson.js?v=38"></script>
-<script defer src="hk-dialogue-lesson.js?v=2"></script>
 <script defer src="hk-rule-color.js?v=4"></script>
-<script defer src="hk-stats.js?v=4"></script>
-<script defer src="hk-word-context.js?v=5"></script>
-<script defer src="hk-ex-types.js?v=99"></script>
 <script defer src="hk-word-pos.js?v=2"></script>
 <script defer src="hk-word-pos-extra.js?v=2"></script>
 <script defer src="extra.js?v=31"></script>
-<script defer src="knowlearn.js?v=6"></script>
-<script defer src="guide.js?v=4"></script>
 <link rel="stylesheet" href="practice.css?v=5">
 <link rel="stylesheet" href="hk-cardbg.css?v=1">
 <script defer src="bidi.js"></script>
@@ -2271,8 +2277,9 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   // quick row -> hidden FABs
   function wireQuick(){
     var c=document.getElementById('goChat'), p=document.getElementById('goPractice');
-    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ var f=document.getElementById('hkFab'); if(f) f.click(); }; }
-    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ var f=document.getElementById('hkpFab'); if(f) f.click(); }; }
+    function hkClickWhenReady(id){ var n=0; (function g(){ var f=document.getElementById(id); if(f){ f.click(); return; } if(n++<40) setTimeout(g,150); })(); }
+    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ hkClickWhenReady('hkFab'); }; }
+    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ hkClickWhenReady('hkpFab'); }; }
   }
   /* الموسيقى اتشالت من التطبيق (طلب محمد): مفيش ambience ولا زرار موسيقى.
      الأصوات التانية (صح/غلط/XP/ترقية) شغالة زي ما هي من celebrate.js. */
@@ -2330,8 +2337,9 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
   // quick row -> hidden FABs
   function wireQuick(){
     var c=document.getElementById('goChat'), p=document.getElementById('goPractice');
-    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ var f=document.getElementById('hkFab'); if(f) f.click(); }; }
-    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ var f=document.getElementById('hkpFab'); if(f) f.click(); }; }
+    function hkClickWhenReady(id){ var n=0; (function g(){ var f=document.getElementById(id); if(f){ f.click(); return; } if(n++<40) setTimeout(g,150); })(); }
+    if(c && !c.dataset.w){ c.dataset.w='1'; c.onclick=function(){ hkClickWhenReady('hkFab'); }; }
+    if(p && !p.dataset.w){ p.dataset.w='1'; p.onclick=function(){ hkClickWhenReady('hkpFab'); }; }
   }
   /* الموسيقى اتشالت من التطبيق (طلب محمد): مفيش ambience ولا زرار موسيقى.
      الأصوات التانية (صح/غلط/XP/ترقية) شغالة زي ما هي من celebrate.js. */
@@ -2558,10 +2566,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 })();
 }
 </script>
-<script defer src="hk-books-shelf.js?v=4"></script>
 <script defer src="cleanup.js?v=27"></script>
-<script defer src="hk-chapter-session.js?v=3"></script>
-<script defer src="hk-ngsl-stories.js?v=3"></script>
 <!-- azkar -->
 <script src="hk-errors-fix.js" defer></script>
 <script src="hk-text-fix.js?v=2" defer></script>
@@ -2577,19 +2582,15 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-levels-lock.js?v=22"></script>
 <script defer src="hk-copy-fix.js?v=15"></script>
 <script defer src="hk-plan.js?v=6"></script>
-<script defer src="hk-fun.js?v=5"></script>
+<script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=96"></script>
-<script defer src="leveltest.js?v=7"></script>
+<script src="hk-build.js?v=97"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
 <script defer src="hk-ui-fixes.js?v=3"></script>
 <script defer src="hk-analytics.js?v=2"></script>
-<script defer src="hk-listen.js?v=99"></script>
-<script defer src="hk-dialogue-fill.js?v=18"></script>
-<script defer src="hk-read-aloud.js?v=21"></script>
 
 <script id="hk-v108-boot">
 /* v108: بوابة عرض — شاشة المسار تظهر بعد ما الكروت المحقونة (hkplPath · hkd-card ·
@@ -2687,37 +2688,28 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
   },true);
 }catch(e){}})();
 </script>
-<script defer src="hk-onb.js?v=17"></script>
+<script defer src="hk-onb.js?v=18"></script>
 <script src="hk-update.js?v=5" defer></script>
 <script src="hk-pages.js?v=101" defer></script>
-<script defer src="hk-lib-order.js?v=7"></script>
-<script defer src="hk-quiz-fill.js?v=4"></script>
-<script defer src="hk-msa-gloss.js?v=4"></script>
-<script defer src="hk-gloss-fix.js?v=2"></script>
-<script src="hk-story-vocab.js?v=21" defer></script>
 <script src="hk-level-goal.js?v=12" defer></script>
 <script src="hk-home-clean.js?v=3" defer></script>
 <script src="hk-no-streak.js?v=2" defer></script>
 <script src="hk-tr-bg.js?v=2" defer></script>
 <script src="hk-nav-more.js?v=13" defer></script>
 <script src="hk-reader-sheet.js?v=2" defer></script>
-<script src="hk-dialogue-view.js?v=2" defer></script>
 <noscript><div style="padding:18px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#EAF2F3;background:#0B161A"><p>صفحات المستويات في حكايات: <a href="/english/levels/a1/">A1</a> · <a href="/english/levels/a2/">A2</a> · <a href="/english/levels/b1/">B1</a> · <a href="/english/levels/b2/">B2</a> · <a href="/english/levels/c1/">C1</a> · <a href="/english/levels/c2/">C2</a></p><p><a href="/english/">افتح التطبيق</a> · <a href="/get/">حمّل التطبيق على الموبايل</a></p></div></noscript>
 <link rel="stylesheet" href="hk-app-feel.css?v=2">
 <script defer src="hk-word-base-ar.js?v=2"></script>
 <script defer src="hk-word-ar-extra.js?v=2"></script>
 <script defer src="hk-app-feel.js?v=4"></script>
-<script src="hk-defer.js?v=15"></script>
-<script defer src="hk-lib-v2.js?v=23"></script>
+<script src="hk-defer.js?v=16"></script>
 <script defer src="hk-covers.js?v=5"></script>
 <script defer src="hk-audio-ids.js?v=6"></script>
-<script defer src="hk-audio.js?v=15"></script>
+<script defer src="hk-audio.js?v=16"></script>
 <script defer src="hk-next.js?v=4"></script>
-<script defer src="hk-sounds.js?v=6"></script>
+<script defer src="hk-sounds.js?v=8"></script>
 <script defer src="hk-onb-legacy.js?v=2"></script>
-<script src="hk-dcards-data.js?v=4"></script>
-<script src="hk-dcard.js?v=2"></script>
-<script defer src="app/loader.js?v=1"></script>
+<script defer src="app/loader.js?v=2"></script>
 <!-- hk-textdir v1: اتجاه ونص — سطر إنجليزي لوحده، أرقام عربية، رموز آمنة -->
 <style id="hk-textdir-css">
 /* الوردمارك: ممنوع ينضغط أو يتقطع (كان بيفقد حرف «ح» على 390) */
@@ -2822,6 +2814,32 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot,false); } else { boot(); }
   window.hkTextDir={refresh:function(){ pass(document.body); }};
+})();
+</script>
+<script>
+/* hk-tail: موديولات شاشات تانية (كتب، حوارات، فلاش كاردز، مكتبة، تحديد المستوى،
+   حوارات، استماع، اقرأ بصوت عالي...) مابقتش على المسار الحرج. بتتحمّل بعد أول
+   رسم وبعد load، بنفس ترتيب index.html، وبتنفّذ بالترتيب (async=false).
+   كل واحد فيهم بيسجّل شغلُه عند الحاجة، فلما الشاشة تفتح بيلاقي نفسه محمّل. */
+(function(){
+  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "2"], ["hk-stats.js", "5"], ["hk-word-context.js", "5"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-books-shelf.js", "4"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "7"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "2"], ["hk-story-vocab.js", "21"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "4"], ["hk-dcard.js", "2"]];
+  function load(){
+    for(var i=0;i<TAIL.length;i++){
+      var s=document.createElement("script");
+      s.src=TAIL[i][0]+"?v="+TAIL[i][1];
+      s.async=false;
+      document.head.appendChild(s);
+    }
+  }
+  function start(){
+    if(window.requestIdleCallback){requestIdleCallback(load,{timeout:1200});}
+    else{setTimeout(load,400);}
+  }
+  function after(){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(start,60);});});
+  }
+  if(document.readyState==="complete"){after();}
+  else{window.addEventListener("load",after);}
 })();
 </script>
 </body>

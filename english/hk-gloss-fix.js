@@ -9,7 +9,7 @@
    ============================================================ */
 (function () {
   "use strict";
-  if (window.HKGlossFix && window.HKGlossFix.v >= 1) { return; }
+  if (window.HKGlossFix && window.HKGlossFix.v >= 2) { return; }
 
   /* قصة → كلمة → معنى. الكلمة بتتحط بس لو القصة فيها الكلمة فعلاً
      ومكانش لها معنى قبل كده. */
@@ -66,28 +66,205 @@
     "bk-b1-envelope-from-alexandria": {"travelling": "مسافر/يسافر", "disobeyed": "عصى", "dropped": "أسقط", "orderly": "منظّم", "quieter": "أهدأ", "wider": "أوسع", "nodded": "أومأ برأسه", "cried": "بكى"},
   };
 
+  /* ============================================================
+     دفعة ٣١/١٢ · تصحيح معاني غلط في «كلمات الدرس»
+     كل سطر هنا اتأكد من جملة القصة نفسها: المعنى القديم كان بيقول حاجة
+     تانية خالص (data = إنترنت · spade = مر · boundary = حد يساوم).
+     القاعدة: بنكتب فوق المعنى القديم، والكلمة بتتغير بس لو القصة فيها الكلمة.
+     ============================================================ */
+  var WRONG = {
+    "uniform": "زي رسمي",
+    "carries": "يحمل",
+    "neighbours": "الجيران",
+    "neighbour": "جار",
+    "wheel": "عجلة",
+    "popular": "محبوب",
+    "data": "بيانات",
+    "no rush": "لا استعجال",
+    "trainers": "مدربون",
+    "different": "مختلف",
+    "already": "بالفعل",
+    "another": "آخر",
+    "strong": "قوي",
+    "tore": "مزّق",
+    "tinder": "مادة سريعة الاشتعال",
+    "boundary": "حد فاصل",
+    "sandbanks": "ضفاف رملية",
+    "pier": "دعامة",
+    "spade": "مجرفة",
+    "wagon": "عربة",
+    "receipt": "إيصال",
+    "set aside": "يُستثنى",
+    "plate": "طبق",
+    "plates": "أطباق",
+    "swam": "سبح",
+    "hundred": "مئة",
+    "water": "ماء",
+    "tampered with": "عُبث به",
+    "impenetrable": "لا يمكن اختراقه",
+    "unlit": "غير مضاء",
+    "crudest": "أخشن",
+    "directories": "أدلة",
+    "policemen": "رجال الشرطة",
+    "policeman": "شرطي",
+    "porters": "حمالون",
+    "shopkeepers": "أصحاب المتاجر",
+    "stockings": "جوارب",
+    "scarf": "وشاح",
+    "duty doctor": "طبيب المناوبة",
+    "secondary school": "مدرسة ثانوية",
+    "headland": "رأس",
+    "harbour wall": "جدار الميناء",
+    "the usual table": "الطاولة المعتادة",
+    "pretended": "تظاهر",
+    "pretends": "يتظاهر",
+    "crying": "يبكي",
+    "damaged": "تالف",
+    "frightened": "خائف",
+    "jammed": "انحشر",
+    "twisted": "التوى",
+    "slid": "انزلق",
+    "recognised": "تعرّف على",
+    "describes": "يصف",
+    "shone": "لمع",
+    "sandbanks": "ضفاف رملية",
+    "strips": "شرائح أرض",
+    "taxpayer": "دافع ضرائب",
+    "foreman": "مشرف عمال",
+    "grandmother": "جدة",
+    "eighth": "ثامن",
+    "eighty": "ثمانون",
+    "sixteen": "ستة عشر",
+    "third": "ثالث",
+    "half": "نصف",
+    "minutes": "دقائق",
+    "medicine": "دواء",
+    "money": "مال",
+    "prize": "جائزة",
+    "screw": "برغي",
+    "brick": "لبنة",
+    "soil": "تربة",
+    "mirror": "مرآة",
+    "mistake": "خطأ",
+    "lamp": "مصباح",
+    "list": "قائمة",
+    "folder": "ملف",
+    "email": "بريد إلكتروني",
+    "phone": "هاتف",
+    "telephone": "هاتف",
+    "doctor": "طبيب",
+    "driver": "سائق",
+    "bus": "حافلة",
+    "car": "سيارة",
+    "van": "شاحنة صغيرة",
+    "box": "صندوق",
+    "job": "عمل",
+    "man": "رجل",
+    "woman": "امرأة",
+    "sick": "مريض",
+    "tired": "متعب",
+    "heavy": "ثقيل",
+    "dinner": "عشاء",
+    "lunch": "غداء",
+    "orange": "برتقال",
+    "pot": "قدر",
+    "fridge": "ثلاجة",
+    "fresh": "طازج",
+    "full": "ممتلئ",
+    "dirty": "قذر",
+    "hole": "ثقب",
+    "wall": "جدار",
+    "window": "نافذة",
+    "room": "غرفة",
+    "garden": "حديقة",
+    "grass": "عشب",
+    "birds": "طيور",
+    "teeth": "أسنان",
+    "hands": "يدان",
+    "feet": "قدمان",
+    "stick": "عصا",
+    "button": "زر",
+    "rice": "أرز",
+    "cake": "كعكة",
+    "mango": "مانجو",
+    "smell": "رائحة",
+    "weather": "طقس",
+    "winter": "شتاء",
+    "yesterday": "أمس",
+    "today": "اليوم",
+    "evening": "مساء",
+    "morning": "صباح",
+    "told": "أخبر",
+    "framed": "مؤطّرة",
+    "beating": "خفقان",
+    "looks": "ينظر",
+    "shake": "يرتجف",
+    "shaking": "ترتجف",
+    "online": "عبر الإنترنت",
+    "package": "طرد",
+    "slightly": "قليلاً",
+    "set": "يضبط",
+    "freezing": "شديد البرودة",
+    "felt": "شعر",
+    "found": "وجد",
+    "guard's van": "عربة المراقب",
+    "carrying": "يحمل",
+    "carries": "يحمل",
+    "breathed": "تنفّس",
+    "such": "مثل هذا",
+    "nods": "يومئ برأسه",
+    "nodded": "أومأ برأسه",
+    "open window": "النافذة المفتوحة"
+  };
+  /* معنى خاص بقصة واحدة (نفس الكلمة معناها مختلف في قصة تانية) */
+  var BYSTORY = {
+    "hk-new-neighbour": {"next": "بجانب"},
+    "cat": {"plate": "طبق"},
+    "rice": {"plates": "أطباق"},
+    "c2n-blue-carbuncle": {"conviction": "إدانة"},
+    "shopnextdoor": {"cover": "غطاء"},
+    "c1-the-ferry": {"pier": "دعامة"},
+    "c1-the-night-ferry": {"pier": "رصيف الميناء"}
+  };
+
+
+
   function apply() {
+    /* لكل قصة لوحدها، ومرة واحدة بس: القصص بتتحمّل على دفعات (اللودر بيجيب
+       ملفات بعد DOMContentLoaded)، والنسخة القديمة كانت بتشتغل مرة واحدة
+       فكانت بتفوّت كل قصة اتحمّلت بعدها. hk-story-vocab بينده apply() قبل
+       ما يختار كلمات أي قصة، فالترتيب بقى مضمون. */
     var S = window.STORIES || [], added = 0, stories = 0;
     for (var k = 0; k < S.length; k++) {
       var st = S[k];
-      if (!st || !st.id || !G[st.id]) { continue; }
+      if (!st || !st.id || st.__hkGlossFixV === 2) { continue; }
       var text = "";
       (st.chapters || []).forEach(function (c) {
         (c.sentences || []).forEach(function (x) { text += " " + (x.en || ""); });
       });
       if (!text) { continue; }
-      var map = G[st.id], n = 0;
       st.gloss = st.gloss || {};
-      Object.keys(map).forEach(function (w) {
-        if (st.gloss[w]) { return; }
-        if (!new RegExp("\\b" + w.replace(/[^A-Za-z]/g, "") + "\\b", "i").test(text)) { return; }
-        st.gloss[w] = map[w]; n++;
+      var n = 0;
+      var map = G[st.id];
+      if (map) {
+        Object.keys(map).forEach(function (w) {
+          if (st.gloss[w]) { return; }
+          if (!new RegExp("\\b" + w.replace(/[^A-Za-z]/g, "") + "\\b", "i").test(text)) { return; }
+          st.gloss[w] = map[w]; n++;
+        });
+      }
+      Object.keys(WRONG).forEach(function (w) {
+        if (!new RegExp("\\b" + w.replace(/[^A-Za-z' ]/g, "") + "\\b", "i").test(text)) { return; }
+        st.gloss[w] = WRONG[w];
       });
+      var m2 = BYSTORY[st.id];
+      if (m2) { Object.keys(m2).forEach(function (w) { st.gloss[w] = m2[w]; }); }
+      st.__hkGlossFixV = 2;
       if (n) { added += n; stories++; }
     }
     try { window.__hkGlossFix = { words: added, stories: stories, table: Object.keys(G).length }; } catch (e) {}
   }
 
-  window.HKGlossFix = { v: 1, apply: apply, count: Object.keys(G).length };
+  window.HKGlossFix = { v: 2, apply: apply, count: Object.keys(G).length };
   apply();
 })();

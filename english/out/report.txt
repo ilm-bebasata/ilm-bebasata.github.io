@@ -1,0 +1,137 @@
+stories	235
+cards	102
+skipped	133
+
+A1	coffee	جُمل القاعدة 0 + مفيش تمارين: can / cannot
+A1	fish	جُمل القاعدة 0 + مفيش تمارين: المضارع المستمر (am / is / are + ing)
+A1	library	مفيش قالب للقاعدة
+A1	haircut	جُمل القاعدة 0 + مفيش تمارين: want to + الفعل
+A1	boat	جُمل القاعدة 0 + مفيش تمارين: ظروف التكرار (always / often / sometimes / never)
+A1	icecream	مفيش تمارين كفاية: please
+A1	lamp	جُمل القاعدة 0 + مفيش تمارين: but
+A1	hk-new-neighbour	جُمل القاعدة 0 + مفيش تمارين: so (عشان كده)
+A1	hk-market-day	جُمل القاعدة 0 + مفيش تمارين: السؤال بـ How much
+A1	hk-first-day	مفيش قالب للقاعدة
+A1	seat	جُمل القاعدة 0 + مفيش تمارين: there is / there are
+A1	neighbor	جُمل القاعدة 0 + مفيش تمارين: المضارع التام (has/have + التصريف التالت) مع for
+A1	lastbus	جُمل القاعدة 0 + مفيش تمارين: enough for + اسم
+A1	rain	جُمل القاعدة 0 + مفيش تمارين: was / were (الماضي البسيط لفعل be)
+A1	shop	جُمل القاعدة 0 + مفيش تمارين: المقارنة القصيرة (er + than)
+A1	letter	جُمل القاعدة 0 + مفيش تمارين: there is / there is no
+A1	market	جُمل القاعدة 0 + مفيش تمارين: less than (مقارنة بالعكس)
+A1	sea	جُمل القاعدة 0 + مفيش تمارين: will للمستقبل
+A1	garden	جُمل القاعدة 0 + مفيش تمارين: الجملة الوصلية بـ that
+A1	lesson	جُمل القاعدة 0 + مفيش تمارين: المضارع المستمر (am/is/are + ing)
+A1	cold	جُمل القاعدة 0 + مفيش تمارين: so (السبب والنتيجة)
+A1	street-s1-a1-coffee	مفيش قواعد
+A1	street-a1-kiosk	مفيش قواعد
+A1	street-a1-bus	مفيش قواعد
+A1	street-a1-metro	مفيش قواعد
+A2	course	جُمل القاعدة 0 + مفيش تمارين: so = عشان كده
+A2	shopnextdoor	جُمل القاعدة 0 + مفيش تمارين: النفي بـ does
+A2	letterfar	جُمل القاعدة 0 + مفيش تمارين: about = عن
+A2	newjob	جُمل القاعدة 0 + مفيش تمارين: about = عن / حوالي
+A2	oldbook	جُمل القاعدة 0 + مفيش تمارين: less / the least
+A2	cakegift	جُمل القاعدة 0 + مفيش تمارين: whether
+A2	winterjourney	جُمل القاعدة 0 + مفيش تمارين: against
+A2	librarycard	جُمل القاعدة 0 + مفيش تمارين: المقارنة (comparatives)
+A2	dinnerforsix	جُمل القاعدة 0 + مفيش تمارين: الأعداد والكميات
+A2	examweek	جُمل القاعدة 0 + مفيش تمارين: before / after
+A2	printernight	جُمل القاعدة 0 + مفيش تمارين: need + اسم أو to + فعل
+A2	waterbill	جُمل القاعدة 0 + مفيش تمارين: المضارع المستمر (is + -ing) للحاجة المستمرة
+A2	cl-after-twenty-years-a2	جُمل القاعدة 0 + مفيش تمارين: المستقبل بـ will
+A2	cl-jumping-frog-a2	جُمل القاعدة 0 + مفيش تمارين: المقارنة
+A2	hk-restaurant-change	جُمل القاعدة 0 + مفيش تمارين: المقارنة: more / less / than
+A2	hk-late-letter	جُمل القاعدة 0 + مفيش تمارين: الكلام المنقول بـ wrote that / said that
+A2	clinic	جُمل القاعدة 0 + مفيش تمارين: المضارع المستمر (am/is/are + ing)
+A2	airport	جُمل القاعدة 0 + مفيش تمارين: there is / there are للوصف
+A2	bicycle	مفيش تمارين كفاية: was / were + وصف في الماضي
+A2	museum	جُمل القاعدة 0 + مفيش تمارين: النفي في الماضي (did not + الفعل المجرد)
+A2	dog	مفيش تمارين كفاية: its / it's
+A2	voa-whales-eat	جُمل القاعدة 0 + مفيش تمارين: how much / how many
+A2	street-s2-a2-taxi	مفيش قواعد
+A2	street-a2-restaurant	مفيش قواعد
+A2	street-a2-shop-return	مفيش قواعد
+A2	street-a2-sim	مفيش قواعد
+B1	marathon	جُمل القاعدة 0 + مفيش تمارين: by the time / until
+B1	cl-tell-tale-heart-b1	جُمل القاعدة 0 + مفيش تمارين: الماضي البسيط + الماضي التام
+B1	cl-after-twenty-years-b1	جُمل القاعدة 0 + مفيش تمارين: الضمائر الوصلية who / that
+B1	cl-jumping-frog-b1	جُمل القاعدة 0 + مفيش تمارين: أسماء التفضيل
+B1	hk-hard-exam	جُمل القاعدة 0 + مفيش تمارين: if + المضارع في الكلام المنقول
+B1	hk-strange-gift	جُمل القاعدة 0 + مفيش تمارين: الماضي التام مع before / when
+B1	train	جُمل القاعدة 0 + مفيش تمارين: المضارع التام مع since و for
+B1	wallet	جُمل القاعدة 0 + مفيش تمارين: الماضي المستمر (was/were + ing)
+B1	shopkeeper	جُمل القاعدة 0 + مفيش تمارين: promise + to + الفعل
+B1	power	جُمل القاعدة 0 + مفيش تمارين: الماضي المستمر للوصف في الخلفية
+B1	offer	جُمل القاعدة 0 + مفيش تمارين: الماضي التام (had + التصريف التالت)
+B1	voa-ransom-red-chief	جُمل القاعدة 0 + مفيش تمارين: because / so (السبب والنتيجة)
+B1	street-s3-b1-landlord	مفيش قواعد
+B1	street-a2-pharmacy	مفيش قواعد
+B1	street-b1-neighbour	مفيش قواعد
+B1	street-b1-gym	مفيش قواعد
+B1	street-b1-hotel	مفيش قواعد
+B1	street-b1-market	مفيش قواعد
+B1	street-b1-delivery	مفيش قواعد
+B2	b2-silkstockings	جُمل القاعدة 0 + مفيش تمارين: الماضي التام المستمر (had been + -ing)
+B2	b2-the-shelter	جُمل القاعدة 0 + مفيش تمارين: الماضي التام (had + التصريف الثالث)
+B2	b2-broken-window	جُمل القاعدة 0 + مفيش تمارين: if you want — الجملة الشرطية المختصرة
+B2	b2-the-cable	جُمل القاعدة 0 + مفيش تمارين: though + جملة معاكسة
+B2	b2-spare-key	جُمل القاعدة 0 + مفيش تمارين: had kept — الماضي التام الممتد
+B2	b2-returned-letter	جُمل القاعدة 0 + مفيش تمارين: who / which — جملة واصلة
+B2	b2-quiet-student	جُمل القاعدة 0 + مفيش تمارين: was washing / was working — الماضي المستمر
+B2	b2-old-radio	جُمل القاعدة 0 + مفيش تمارين: as if + ماضٍ
+B2	b2-the-coach	جُمل القاعدة 0 + مفيش تمارين: what if — سؤال افتراضي
+B2	diary8	مفيش تمارين كفاية: المضارع التام (Present Perfect) مع never / just / already
+B2	street-s4-b2-interview	مفيش قواعد
+B2	street-b2-airport	مفيش قواعد
+B2	street-b2-bank	مفيش قواعد
+B2	street-b2-restaurant-complaint	مفيش قواعد
+B2	street-b2-doctor	مفيش قواعد
+C1	c1-monkeyspaw	جُمل القاعدة 0 + مفيش تمارين: المبني للمجهول مع الماضي التام
+C1	c1-lottery	جُمل القاعدة 0 + مفيش تمارين: المبني للمجهول في الحكي
+C1	c1-gooseberries	جُمل القاعدة 0 + مفيش تمارين: as if في الوصف
+C1	c1-clockmaker	جُمل القاعدة 0 + مفيش تمارين: which — جملة واصلة غير محددة
+C1	c1-translator	جُمل القاعدة 0 + مفيش تمارين: whether
+C1	c1-the-well	جُمل القاعدة 0 + مفيش تمارين: unless + المضارع التام
+C1	c1-the-late-shift	جُمل القاعدة 0 + مفيش تمارين: which he accepted — جملة وصفية غير محددة
+C1	c1-the-ferry	جُمل القاعدة 0 + مفيش تمارين: الماضي التام المستمر في السبب
+C1	c1-the-proof	جُمل القاعدة 0 + مفيش تمارين: the step he had been missing
+C1	c1-the-night-class	جُمل القاعدة 0 + مفيش تمارين: would have refused
+C1	c1-the-keymaker	جُمل القاعدة 0 + مفيش تمارين: would not + مصدر
+C1	c1-the-salt	جُمل القاعدة 0 + مفيش تمارين: which the buyer had graded
+C1	c1-the-two-ledgers	جُمل القاعدة 0 + مفيش تمارين: he had been instructed to do
+C1	c1-the-night-ferry	مفيش قالب للقاعدة
+C1	c1-the-quiet-room	جُمل القاعدة 0 + مفيش تمارين: the space where it had stood
+C1	c1-the-second-harvest	جُمل القاعدة 0 + مفيش تمارين: must be applied in the evening
+C1	c1-the-lost-minute	جُمل القاعدة 0 + مفيش تمارين: he never read a time
+C1	street-s5-c1-meeting	مفيش قواعد
+C1	street-c1-videocall	مفيش قواعد
+C1	street-c1-raise	مفيش قواعد
+C2	c2-bet	جُمل القاعدة 0 + مفيش تمارين: الكلام المنقول في الخطاب (reported speech)
+C2	c2-owlcreek	جُمل القاعدة 0 + مفيش تمارين: المبني للمجهول في الحكي
+C2	c2n-witches-loaves	مفيش قالب للقاعدة
+C2	c2n-open-boat	مفيش قالب للقاعدة
+C2	c2n-signal-man	جُمل القاعدة 0 + مفيش تمارين: البناء للمجهول في السرد الغامض
+C2	c2n-strange-bed	جُمل القاعدة 0 + مفيش تمارين: الجملة الاستفهامية المضمنة بعد أفعال المعرفة
+C2	c2n-beast-jungle	مفيش قالب للقاعدة
+C2	c2n-fisherman-wife	جُمل القاعدة 0 + مفيش تمارين: الجملة الاعتراضية التي تعلّق على الحكاية
+C2	c2-the-second-winter	مفيش قالب للقاعدة
+C2	c2-the-interpreter	مفيش قواعد
+C2	c2-the-surveyor	مفيش قواعد
+C2	c2-the-silence	جُمل القاعدة 0 + مفيش تمارين: Understood by whom
+C2	c2-the-second-language	مفيش قالب للقاعدة
+C2	c2-the-quiet-client	مفيش قواعد
+C2	c2-the-variation	مفيش قواعد
+C2	c2-the-gazetteer	مفيش قالب للقاعدة
+C2	c2-the-night-audit	مفيش قواعد
+C2	c2-the-second-witness	مفيش قواعد
+C2	c2-the-old-machine	مفيش قواعد
+C2	c2-the-harbour-master	جُمل القاعدة 0 + مفيش تمارين: whenever the swell passed two metres
+C2	c2-the-tax-notice	مفيش قواعد
+C2	c2-the-night-water	مفيش قواعد
+C2	c2-the-bell-that-was-not-rung	مفيش قواعد
+C2	c2-a-debt-in-kind	مفيش قالب للقاعدة
+C2	c2-the-second-opinion	مفيش قالب للقاعدة
+C2	street-s6-c2-football	مفيش قواعد
+C2	street-c2-handover	مفيش قواعد
+C2	street-c2-mechanic	مفيش قواعد

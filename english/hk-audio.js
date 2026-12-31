@@ -67,14 +67,14 @@
     return out;
   }
 
-  async function getBlob(name) {
+  async function getBlob(name, ms) {
     var list = candidates(name), last = null;
     for (var i = 0; i < list.length; i++) {
       try {
         var c = await caches.open(CACHE);
         var hit = await c.match(list[i]);
         if (hit) return await hit.blob();
-        var res = await fetch(list[i], { mode: "cors", signal: timeoutSignal(NET_TIMEOUT) });
+        var res = await fetch(list[i], { mode: "cors", signal: timeoutSignal(ms || NET_TIMEOUT) });
         if (!res.ok) throw new Error("HTTP " + res.status);
         var b = await res.blob();
         try {
@@ -124,6 +124,61 @@
       } catch (e) {}
     })();
     pending["w:" + id].catch(function () { delete pending["w:" + id]; });
+  }
+
+  /* ===== مسار سريع للصوت =====
+     قبل كده: أول ضغطة على «اسمع القصة» كانت بتستنى الملف كله (1.7 ميجا) ينزل
+     في الكاش وبعدها بس نشغّل — يعني ثواني سكوت والزرار مكتوب عليه «بنجهّز الصوت…».
+     دلوقتي: متخزّن على الجهاز؟ نشغّله منه على طول. مش متخزّن؟ نشغّله stream من
+     الشبكة فوراً، والملف كامل ينزل في الكاش في الخلفية للمرة الجاية (الأوفلاين زي ما هو). */
+  function streamBase() {
+    try {
+      var h = location.hostname;
+      if (location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || !h) { return BASES[1]; }
+    } catch (e) {}
+    return BASES[0];
+  }
+
+  async function cachedUrl(id) {
+    try {
+      var c = await caches.open(CACHE);
+      for (var i = 0; i < BASES.length; i++) {
+        var hit = await c.match(BASES[i] + id + ".mp3");
+        if (hit) { return URL.createObjectURL(await hit.blob()); }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  async function prepare(id) {
+    if (mem[id]) { return mem[id]; }
+    var url = await cachedUrl(id);
+    var map = [], total = 0;
+    try {
+      var jb = await getBlob(id + ".json", 5000);
+      var j = JSON.parse(await jb.text());
+      map = j.sentences || [];
+      total = j.total || 0;
+    } catch (e) {}
+    if (!url) {
+      mem[id] = { url: streamBase() + id + ".mp3", map: map, total: total, words: null, stream: 1 };
+      /* الكاش بيتملى بعد 20 ثانية: ساعتها الملف يكون خلص نزول في كاش المتصفح،
+         فالتحميل التاني بيبقى من الكاش المحلي (من غير ما نستهلك باقة مرتين). */
+      try { setTimeout(function () { warm(id); }, 20000); } catch (e) {}
+    } else {
+      mem[id] = { url: url, map: map, total: total, words: null };
+    }
+    loadWords(id);
+    return mem[id];
+  }
+
+  /* الملف كامل في الكاش في الخلفية — عشان المرة الجاية تشتغل أوفلاين زي الأول */
+  function warm(id) {
+    if (pending["warm:" + id] || (mem[id] && !mem[id].stream)) { return; }
+    pending["warm:" + id] = (async function () {
+      try { await getBlob(id + ".mp3", 60000); } catch (e) {}
+    })();
+    pending["warm:" + id].catch(function () { delete pending["warm:" + id]; });
   }
 
   var lastWordSi = -1;
@@ -279,7 +334,7 @@
     var d;
     if (!mem[aid]) {
       busy(btn, true);
-      try { d = await load(aid); } catch (e) { busy(btn, false); audioFailed(st, btn); return false; }
+      try { d = await prepare(aid); } catch (e) { busy(btn, false); audioFailed(st, btn); return false; }
       busy(btn, false);
     } else {
       d = mem[aid];
@@ -306,6 +361,10 @@
     chOpenTs = Date.now();
     chStartAt = r.start;
     try { a.currentTime = r.start; } catch (e) {}
+    /* stream: الميتاداتا لسه ما وصلتش، فالـseek بيضيع — نعيده أول ما توصل */
+    if (a.readyState < 1) {
+      a.addEventListener("loadedmetadata", function () { try { a.currentTime = r.start; } catch (e) {} }, { once: true });
+    }
     var p = a.play();
     if (p && p.catch) p.catch(function () { playing = false; paint(); });
     playing = true;
@@ -318,7 +377,7 @@
     if (!st || !has(st.id)) return false;
     var aid = aidFor(st.id, ch);
     if (!aid) return false;
-    if (!mem[aid]) { try { await load(aid); } catch (e) { return false; } }
+    if (!mem[aid]) { try { await prepare(aid); } catch (e) { return false; } }
     var d = mem[aid], s = null;
     for (var i = 0; i < d.map.length; i++) {
       if (d.map[i].ch === ch && d.map[i].si === si) { s = d.map[i]; break; }
@@ -333,6 +392,9 @@
     chOpenTs = Date.now();
     chStartAt = s.start;
     try { a.currentTime = s.start; } catch (e) {}
+    if (a.readyState < 1) {
+      a.addEventListener("loadedmetadata", function () { try { a.currentTime = s.start; } catch (e) {} }, { once: true });
+    }
     stopAt = s.end + 0.15;
     var p = a.play();
     if (p && p.catch) p.catch(function () {});

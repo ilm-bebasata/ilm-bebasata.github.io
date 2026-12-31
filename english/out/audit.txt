@@ -1,0 +1,6 @@
+cards	102
+bad_cards	0
+bad_items	0
+all_items	435
+ex_cards	5
+

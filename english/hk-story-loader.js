@@ -119,7 +119,10 @@
     applyLevels(S());
     hookOpen();
     refresh();
-    loadLevel(currentLevel(), start);
+    /* مستوى المستخدم الحالي بس. قبل كده كنا بننزّل نصوص الستة مستويات (2.5 ميجا)
+     في الخلفية مع أول فتحة — على نت الموبايل ده استهلاك باقة كبير من غير طلب.
+     أي مستوى تاني بينزل عند أول قصة منه (hookOpen بيستنى التحميل). */
+  loadLevel(currentLevel());
   }
 
   window.HKStoryLoader = {

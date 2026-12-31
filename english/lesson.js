@@ -57,22 +57,50 @@ function hkEscT(x){
   return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 function hkSegText(x){
-  /* العربي كله في سطر واحد نضيف، وكل مقطع إنجليزي في سطر LTR لوحده تحته.
-     ممنوع أي سطر يحتوي الاتنين، وممنوع العربي يتقطع حتت حوالين كلمة إنجليزية. */
+  /* العربي يفضل جملة واحدة زي ما اتكتبت، والمصطلح الإنجليزي القصير
+     (s · he/she/it · every morning) يفضل جوّه الجملة بـisolate.
+     الجملة الإنجليزية الكاملة (أو اللي بين علامتي تنصيص) تنزل سطر لوحدها تحت. */
   var t=String(x==null?"":x);
   var re=/[A-Za-z0-9][A-Za-z0-9'\u2019.\-\/, ]*[A-Za-z0-9.]|[A-Za-z0-9]/g;
-  var ar=[], en=[], last=0, m;
-  while((m=re.exec(t))!==null){
-    var before=t.slice(last,m.index);
-    if(before.trim()){ ar.push(before.trim()); }
-    en.push(m[0].trim());
-    last=m.index+m[0].length;
+  var parts=[], blocks=[], last=0, m;
+  function isQuoted(s,i,len){
+    var a=s.slice(Math.max(0,i-2),i), b=s.slice(i+len,i+len+2);
+    return /[\u00ab"]\s*$/.test(a) || /^\s*[\u00bb"]/.test(b);
   }
-  var tail=t.slice(last);
-  if(tail.trim()){ ar.push(tail.trim()); }
-  var out="";
-  if(ar.length){ out+='<div class="hkg-line hkg-ar">'+hkEscT(ar.join(" "))+'</div>'; }
-  en.forEach(function(e){ out+='<div class="hkg-line hkg-en" dir="ltr">'+hkEscT(e)+'</div>'; });
+  while((m=re.exec(t))!==null){
+    var run=m[0].trim();
+    var before=t.slice(last,m.index);
+    var words=(run.match(/[A-Za-z]{2,}/g)||[]).length;
+    var block = isQuoted(t,m.index,m[0].length) || words>=5;
+    if(block){
+      before=before.replace(/[\u00ab"]\s*$/,'');
+      parts.push(before);
+      blocks.push(run);
+      last=m.index+m[0].length;
+      var after=t.slice(last);
+      var mm=/^\s*[\u00bb"]?\s*\.?/.exec(after);
+      if(mm && mm[0]){ last+=mm[0].length; }
+    }else{
+      parts.push(before);
+      parts.push('\u0001'+run+'\u0001');
+      last=m.index+m[0].length;
+    }
+  }
+  parts.push(t.slice(last));
+  var body='';
+  parts.forEach(function(p){
+    if(p.indexOf('\u0001')>=0){
+      p.split('\u0001').forEach(function(q,i){
+        body += (i%2===1) ? '<span class="hkg-en" dir="ltr">'+hkEscT(q)+'</span>' : hkEscT(q);
+      });
+    }else{ body+=hkEscT(p); }
+  });
+  body=body.replace(/\s{2,}/g,' ').replace(/\s+([\u060c.:;\u061b])/g,'$1').trim();
+  var out='';
+  if(body){ out+='<div class="hkg-line hkg-ar">'+body+'</div>'; }
+  blocks.forEach(function(e){
+    out+='<div class="hkg-line hkg-en hkg-en-block" dir="ltr">'+hkEscT(e)+'</div>';
+  });
   return out;
 }
 function renderIntro(les){
