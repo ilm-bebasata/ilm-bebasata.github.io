@@ -1,121 +1,114 @@
 {
  "story": "shop",
  "title": "The Shop on the Corner",
- "titleAr": "الدكان اللي على الناصية",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 12,
+ "count": 13,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Abu Khaled has a small shop on the corner of the street.",
-   "file": "shop-c1-s1.png",
+   "id": "shop-c1-s1",
+   "sentence": "Abu Khaled has a small shop on the corner of the street, and he sells bread, water, and a few tins.",
    "svg": "shop-c1-s1.svg",
    "web": "shop-c1-s1_web.png",
-   "web_bytes": 8129
+   "web_bytes": 5909,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "He sells bread, water, and a few tins.",
-   "file": "shop-c1-s2.png",
+   "id": "shop-c1-s2",
+   "sentence": "One morning a big new shop opens across the road, with bright lights and cold air.",
    "svg": "shop-c1-s2.svg",
    "web": "shop-c1-s2_web.png",
-   "web_bytes": 5064
+   "web_bytes": 6435,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "One morning, a big new shop opens across the road.",
-   "file": "shop-c1-s3.png",
+   "id": "shop-c1-s3",
+   "sentence": "For two weeks nobody comes to Abu Khaled's shop.",
    "svg": "shop-c1-s3.svg",
    "web": "shop-c1-s3_web.png",
-   "web_bytes": 9303
+   "web_bytes": 6273,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "For two weeks, nobody comes to Abu Khaled's shop.",
-   "file": "shop-c2-s1.png",
+   "id": "shop-c2-s1",
+   "sentence": "\"Maybe I should close,\" he says to his wife.",
    "svg": "shop-c2-s1.svg",
    "web": "shop-c2-s1_web.png",
-   "web_bytes": 4542
+   "web_bytes": 10039,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "He sits alone and counts the tins again and again.",
-   "file": "shop-c2-s2.png",
+   "id": "shop-c2-s2",
+   "sentence": "\"Wait a little,\" she says. \"People know your name.\"",
    "svg": "shop-c2-s2.svg",
    "web": "shop-c2-s2_web.png",
-   "web_bytes": 4665
+   "web_bytes": 9645,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "\"Maybe I should close,\" he says to his wife.",
-   "file": "shop-c2-s3.png",
+   "id": "shop-c2-s3",
+   "sentence": "Then one morning Abu Khaled is sick and cannot open the shop.",
    "svg": "shop-c2-s3.svg",
    "web": "shop-c2-s3_web.png",
-   "web_bytes": 7783
-  },
-  {
-   "n": 7,
-   "id": "c2s4",
-   "en": "\"Wait a little,\" she says. \"People know your name.\"",
-   "file": "shop-c2-s4.png",
-   "svg": "shop-c2-s4.svg",
-   "web": "shop-c2-s4_web.png",
-   "web_bytes": 8052
-  },
-  {
-   "n": 8,
-   "id": "c3s1",
-   "en": "That evening, the old teacher comes in and buys two loaves.",
-   "file": "shop-c3-s1.png",
-   "svg": "shop-c3-s1.svg",
-   "web": "shop-c3-s1_web.png",
-   "web_bytes": 7974
-  },
-  {
-   "n": 9,
-   "id": "c3s2",
-   "en": "\"His bread is better,\" he tells the neighbours. \"And he is one of us.\"",
-   "file": "shop-c3-s2.png",
-   "svg": "shop-c3-s2.svg",
-   "web": "shop-c3-s2_web.png",
-   "web_bytes": 11879
-  },
-  {
-   "n": 10,
-   "id": "c3s3",
-   "en": "Slowly, the people come back, and Abu Khaled keeps his shop.",
-   "file": "shop-c3-s3.png",
-   "svg": "shop-c3-s3.svg",
-   "web": "shop-c3-s3_web.png",
-   "web_bytes": 17990
+   "web_bytes": 5595,
+   "slot": "c2-s3"
   },
   {
    "id": "shop-c2-s4",
-   "en": "At nine the shop is still closed, and five people stand outside and wait.",
+   "sentence": "At nine the shop is still closed, and five people stand outside and wait.",
    "svg": "shop-c2-s4.svg",
    "web": "shop-c2-s4_web.png",
-   "web_bytes": 7933,
-   "slot": "c2-s4",
-   "file": "shop-c2-s4.png"
+   "web_bytes": 8976,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "shop-c3-s1",
+   "sentence": "The old teacher knocks on Abu Khaled's door and takes the key.",
+   "svg": "shop-c3-s1.svg",
+   "web": "shop-c3-s1_web.png",
+   "web_bytes": 5868,
+   "slot": "c3-s1"
   },
   {
    "id": "shop-c3-s2",
-   "en": "He opens the shop and sells bread to the five people, and he writes every price on a paper.",
+   "sentence": "He opens the shop and sells bread to the five people, and he writes every price on a paper.",
    "svg": "shop-c3-s2.svg",
    "web": "shop-c3-s2_web.png",
-   "web_bytes": 10511,
-   "slot": "c3-s2",
-   "file": "shop-c3-s2.png"
+   "web_bytes": 10176,
+   "slot": "c3-s2"
+  },
+  {
+   "id": "shop-c3-s3",
+   "sentence": "\"His bread is better,\" he tells the neighbours. \"And he is one of us.\"",
+   "svg": "shop-c3-s3.svg",
+   "web": "shop-c3-s3_web.png",
+   "web_bytes": 12194,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "shop-c4-s1",
+   "sentence": "Abu Khaled comes back after three days, and the shop is full.",
+   "svg": "shop-c4-s1.svg",
+   "web": "shop-c4-s1_web.png",
+   "web_bytes": 10829,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "shop-c4-s2",
+   "sentence": "The big shop across the road has cheaper tins, but nobody knows its name.",
+   "svg": "shop-c4-s2.svg",
+   "web": "shop-c4-s2_web.png",
+   "web_bytes": 2707,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "shop-c4-s3",
+   "sentence": "He puts the key in the teacher's hand and says: \"Open it any morning I am sick.\"",
+   "svg": "shop-c4-s3.svg",
+   "web": "shop-c4-s3_web.png",
+   "web_bytes": 9847,
+   "slot": "c4-s3"
   }
  ]
 }
