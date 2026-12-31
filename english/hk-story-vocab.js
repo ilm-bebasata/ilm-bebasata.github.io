@@ -141,8 +141,12 @@
 
   function arabicOf(w, gloss) {
     var bank = (window.HK_MSA || {});
+    /* معنى القصة نفسها أولاً: لو الكاتب كتب معنى مختلف للسياق ده، هو الصح هنا
+       (مثال: plate = بلاطة معدن في قصة الكلب، وطبق في أي قصة تانية).
+       بعد كده القاموس المرجعي، والقاموس العام آخر حل. */
+    if (gloss && gloss[w]) return msa(gloss[w]);
     try { if (!bank[w] && window.HK_AR_BASE && HK_AR_BASE[w]) { return HK_AR_BASE[w]; } } catch (e) {}
-    if (bank[w]) return bank[w];                     /* قاموس الفصحى أولاً */
+    if (bank[w]) return bank[w];                     /* قاموس الفصحى */
     var base = [w];
     if (/ies$/.test(w)) base.push(w.slice(0, -3) + "y");
     if (/es$/.test(w)) base.push(w.slice(0, -2));
