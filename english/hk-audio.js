@@ -227,7 +227,18 @@
     wordClear();
     try { if (window.R) R.playing = false; } catch (e) {}
     paint();
+    var st = (window.R && R.story) || null;
+    var wasCh = (window.R && typeof R.ch === 'number') ? R.ch : 0;
     if (typeof onChapterFinished === "function") { try { onChapterFinished(); } catch (e) {} }
+    /* قصة متقسّمة فصول: خلص الفصل؟ نكمّل على ملف الفصل اللي بعده تلقائي.
+       قبل كده الصوت كان بيقف عند آخر الفصل الأول ومحدش بيطلب -ch2.mp3 خالص. */
+    try {
+      if (st && window.R && R.ch === wasCh + 1 && aidFor(st.id, R.ch)) {
+        setTimeout(function () {
+          try { playChapter(st, R.ch, document.getElementById('hkAudBtn')); } catch (e) {}
+        }, 500);
+      }
+    } catch (e) {}
   }
 
   function stop() {
