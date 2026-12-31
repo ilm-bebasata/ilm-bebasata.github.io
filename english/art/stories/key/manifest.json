@@ -1,139 +1,114 @@
 {
  "story": "key",
  "title": "The Missing Key",
- "titleAr": "المفتاح الضايع",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 14,
+ "count": 13,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Layla lives with her grandmother in a small flat in Cairo.",
-   "file": "key-c1-s1.png",
+   "id": "key-c1-s1",
+   "sentence": "The key is not in Layla's pocket, and the door of the flat is two streets away.",
    "svg": "key-c1-s1.svg",
    "web": "key-c1-s1_web.png",
-   "web_bytes": 8813
+   "web_bytes": 4613,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "Every Friday they buy bread and cheese from the shop on the corner.",
-   "file": "key-c1-s2.png",
+   "id": "key-c1-s2",
+   "sentence": "Every Friday she and her grandmother buy bread and cheese from the shop on the corner.",
    "svg": "key-c1-s2.svg",
    "web": "key-c1-s2_web.png",
-   "web_bytes": 9858
+   "web_bytes": 10339,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "Today Layla carries the key in her coat pocket.",
-   "file": "key-c1-s3.png",
+   "id": "key-c1-s3",
+   "sentence": "Today Layla carries the key, because her grandmother feels the cold.",
    "svg": "key-c1-s3.svg",
    "web": "key-c1-s3_web.png",
-   "web_bytes": 6513
+   "web_bytes": 7890,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "At the shop, she puts her hand in her pocket. The key is not there.",
-   "file": "key-c2-s1.png",
+   "id": "key-c2-s1",
+   "sentence": "At the shop she puts her hand in her pocket, and her face is white.",
    "svg": "key-c2-s1.svg",
    "web": "key-c2-s1_web.png",
-   "web_bytes": 6933
+   "web_bytes": 5592,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "\"What is wrong?\" her grandmother asks.",
-   "file": "key-c2-s2.png",
+   "id": "key-c2-s2",
+   "sentence": "\"What is wrong?\" her grandmother asks.",
    "svg": "key-c2-s2.svg",
    "web": "key-c2-s2_web.png",
-   "web_bytes": 10769
+   "web_bytes": 10751,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "\"I lost the key,\" Layla says. Her face is white.",
-   "file": "key-c2-s3.png",
+   "id": "key-c2-s3",
+   "sentence": "\"I lost the key,\" Layla says.",
    "svg": "key-c2-s3.svg",
    "web": "key-c2-s3_web.png",
-   "web_bytes": 8808
+   "web_bytes": 10591,
+   "slot": "c2-s3"
   },
   {
-   "n": 7,
-   "id": "c3s1",
-   "en": "They walk back home and look at the ground.",
-   "file": "key-c3-s1.png",
+   "id": "key-c3-s1",
+   "sentence": "They walk back and look down at the street, and the doorman looks under the stairs.",
    "svg": "key-c3-s1.svg",
    "web": "key-c3-s1_web.png",
-   "web_bytes": 8030
+   "web_bytes": 10355,
+   "slot": "c3-s1"
   },
   {
-   "n": 8,
-   "id": "c3s2",
-   "en": "They ask the doorman, and he looks under the stairs.",
-   "file": "key-c3-s2.png",
+   "id": "key-c3-s2",
+   "sentence": "The woman in the first flat has no key, and the man in the shop has no key.",
    "svg": "key-c3-s2.svg",
    "web": "key-c3-s2_web.png",
-   "web_bytes": 12964
+   "web_bytes": 8288,
+   "slot": "c3-s2"
   },
   {
-   "n": 9,
-   "id": "c3s3",
-   "en": "They ask the woman in the first flat, but she has no key.",
-   "file": "key-c3-s3.png",
+   "id": "key-c3-s3",
+   "sentence": "Her grandmother sits down on the floor, tired, and says nothing.",
    "svg": "key-c3-s3.svg",
    "web": "key-c3-s3_web.png",
-   "web_bytes": 12605
+   "web_bytes": 7872,
+   "slot": "c3-s3"
   },
   {
-   "n": 10,
-   "id": "c4s1",
-   "en": "\"Look in your bag,\" her grandmother says quietly.",
-   "file": "key-c4-s1.png",
+   "id": "key-c4-s1",
+   "sentence": "\"Look in your bag,\" her grandmother says quietly.",
    "svg": "key-c4-s1.svg",
    "web": "key-c4-s1_web.png",
-   "web_bytes": 9324
+   "web_bytes": 8749,
+   "slot": "c4-s1"
   },
   {
-   "n": 11,
-   "id": "c4s2",
-   "en": "Layla opens the small bag and finds the key inside.",
-   "file": "key-c4-s2.png",
+   "id": "key-c4-s2",
+   "sentence": "Layla opens the bag and finds the key inside.",
    "svg": "key-c4-s2.svg",
    "web": "key-c4-s2_web.png",
-   "web_bytes": 5892
+   "web_bytes": 8297,
+   "slot": "c4-s2"
   },
   {
-   "n": 12,
-   "id": "c4s3",
-   "en": "\"I am sorry,\" she says, and her grandmother laughs.",
-   "file": "key-c4-s3.png",
+   "id": "key-c4-s3",
+   "sentence": "\"You knew,\" Layla says. \"You knew, and you walked with me.\"",
    "svg": "key-c4-s3.svg",
    "web": "key-c4-s3_web.png",
-   "web_bytes": 9108
-  },
-  {
-   "n": 13,
-   "id": "c4s4",
-   "en": "They make tea, and the key sits on the table between them.",
-   "file": "key-c4-s4.png",
-   "svg": "key-c4-s4.svg",
-   "web": "key-c4-s4_web.png",
-   "web_bytes": 10179
+   "web_bytes": 8653,
+   "slot": "c4-s3"
   },
   {
    "id": "key-c4-s4",
-   "en": "Her grandmother laughs. \"I am old, and my eyes are good. And you walk slowly when you are afraid.\"",
+   "sentence": "Her grandmother laughs. \"I am old, and my eyes are good. And you walk slowly when you are afraid.\"",
    "svg": "key-c4-s4.svg",
    "web": "key-c4-s4_web.png",
-   "web_bytes": 8985,
-   "slot": "c4-s4",
-   "file": "key-c4-s4.png"
+   "web_bytes": 8801,
+   "slot": "c4-s4"
   }
  ]
 }
