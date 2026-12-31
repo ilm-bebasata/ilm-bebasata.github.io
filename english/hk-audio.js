@@ -219,8 +219,21 @@
     wordOn(s.si, t);
   }
 
+  /* علامة «الفصل الحالي اتقفل» + وقت فتح الفصل.
+     ليه: نداء finish() زيادة (أو نداءين ورا بعض) كان بيعدّي الفصل اللي بعده
+     ويسيب الشاشة على فصل تالت والصوت واقف. finish لازم تكون idempotent. */
+  var finishedFor = null, chOpenTs = 0, chStartAt = 0;
+
   function finish() {
+    var st0 = (window.R && R.story) || null;
+    var chNow = (window.R && typeof R.ch === 'number') ? R.ch : 0;
+    var key = (curId || '') + ':' + chNow;
+    /* نفس الفصل اتقفل قبل كده: أي نداء تاني يتجاهل */
+    if (finishedFor === key) return;
     if (!playing) return;
+    /* الفصل لسه فاتح من لحظة ومتقدّمناش فيه: نداء زيادة، مش نهاية حقيقية */
+    if (el && !el.ended && (Date.now() - chOpenTs) < 1500 && (el.currentTime - chStartAt) < 0.8) return;
+    finishedFor = key;
     playing = false;
     stopAt = 0;
     hlClear();
@@ -289,6 +302,9 @@
     a.onended = function () { playing = true; finish(); };
     a.ontimeupdate = onTime;
     stopAt = 0;
+    finishedFor = null;          /* فصل جديد: الفلاج بيتصفّر علشان الإعادة تشتغل */
+    chOpenTs = Date.now();
+    chStartAt = r.start;
     try { a.currentTime = r.start; } catch (e) {}
     var p = a.play();
     if (p && p.catch) p.catch(function () { playing = false; paint(); });
@@ -313,6 +329,9 @@
     a.src = d.url;
     a.onended = null;
     a.ontimeupdate = onTime;
+    finishedFor = null;
+    chOpenTs = Date.now();
+    chStartAt = s.start;
     try { a.currentTime = s.start; } catch (e) {}
     stopAt = s.end + 0.15;
     var p = a.play();
