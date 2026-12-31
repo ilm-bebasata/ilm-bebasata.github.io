@@ -415,7 +415,7 @@
     box.innerHTML = '<div style="display:flex;gap:10px;align-items:center">' +
       '<div style="flex:1;min-width:0">' +
       '<div class="t">' + T("كارت النهاردة · ١٥ دقيقة", "Today\u2019s card · 15 min") + "</div>" +
-      '<div class="r">' + mix(c.rule.t) + " · " + esc(c.title) + "</div>" +
+      '<div class="r">' + mix(c.rule.t) + '<div class="hkg-line hkg-ar">' + esc(c.title) + "</div></div>" +
       '<div class="dots"><span class="dot ' + (p1 ? "on" : "") + '"></span><span class="dot ' + (p2 ? "on" : "") + '"></span><span class="dot ' + (st.s3.done ? "on" : "") + '"></span>' +
       (done ? '<span style="font:700 12px/1 inherit;color:#58CC02;margin-inline-start:8px">✓ ' + T("خلصت النهاردة", "Done today") + "</span>" : "") + "</div></div>" +
       '<button class="go">' + (done ? T("افتح", "Open") : (p1 || p2 ? T("كمّل", "Continue") : T("ابدأ", "Start"))) + "</button></div>";

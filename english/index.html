@@ -806,7 +806,7 @@ body.hk-en .aboutp{text-align:left}
 #s-ex #exArea{flex:1;display:flex;flex-direction:column;min-height:0;padding-bottom:8px}
 #s-ex #exArea .match{flex:1;align-content:center}
 /* شريط المسار: اسم الوحدة جنب زرار المزيد */
-.ptop #hkUnitLabel{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:800;color:#9BB0BA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.ptop #hkUnitLabel{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:800;color:#9BB0BA;overflow:hidden;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0 6px}
 </style>
 <script src="hk-safe-actions.js?v=3"></script>
 </head>
@@ -1555,10 +1555,10 @@ body.hk-en .aboutp{text-align:left}
           '<div class="hk-bubble">عربي ولا <bdi dir="ltr">English</bdi>؟</div>' +
           '<img src="mascot/fox-happy.svg" alt="">' +
         '</div>' +
-        '<div class="hk-sub">اختار لغة الواجهة · Choose your language</div>' +
+        '<div class="hk-sub"><bdi dir="ltr" style="display:block;margin-bottom:4px">Choose your language</bdi><span style="display:block">اختار لغة الواجهة</span></div>' +
         '<button class="hk-btn hk-ar" data-lang="ar">عربي</button>' +
         '<button class="hk-btn hk-en" data-lang="en"><bdi dir="ltr">English</bdi></button>' +
-        '<div class="hk-note">تقدر تغيّرها في أي وقت من «عن التطبيق» · You can change it anytime in About</div>' +
+        '<div class="hk-note"><bdi dir="ltr" style="display:block">You can change it anytime in About</bdi><span style="display:block">تقدر تغيّرها في أي وقت من «عن التطبيق»</span></div>' +
       '</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
@@ -1602,7 +1602,7 @@ body.hk-en .aboutp{text-align:left}
     var card = document.createElement('div');
     card.className = 'card hk-langcard';
     card.innerHTML =
-      '<div class="hk-langttl" data-hk-keep>لغة الواجهة · <bdi dir="ltr">Interface language</bdi></div>' +
+      '<div class="hk-langttl" data-hk-keep><bdi dir="ltr" style="display:block">Interface language</bdi><span style="display:block">لغة الواجهة</span></div>' +
       '<div class="hk-langrow">' +
         '<button data-hklang="ar" data-hk-keep>عربي</button>' +
         '<button data-hklang="en"><bdi dir="ltr">English</bdi></button>' +
@@ -1722,7 +1722,7 @@ body.hk-en .aboutp{text-align:left}
 <script defer src="art.js?v=22"></script>
 <script defer src="hk-vocab-cefr.js?v=2"></script>
 <script src="hk-vocab-forms.js?v=2" defer></script>
-<script defer src="street.js?v=6"></script>
+<script defer src="street.js?v=5"></script>
 <script defer src="hk-dialogue-levels.js?v=2"></script>
 <script defer src="hk-dialogues.js?v=4"></script>
 <script defer src="book-a1.js?v=2"></script>
@@ -2588,7 +2588,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-ui-fixes.js?v=3"></script>
 <script defer src="hk-analytics.js?v=2"></script>
 <script defer src="hk-listen.js?v=99"></script>
-<script defer src="hk-dialogue-fill.js?v=19"></script>
+<script defer src="hk-dialogue-fill.js?v=18"></script>
 <script defer src="hk-read-aloud.js?v=21"></script>
 
 <script id="hk-v108-boot">
@@ -2701,7 +2701,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-tr-bg.js?v=2" defer></script>
 <script src="hk-nav-more.js?v=13" defer></script>
 <script src="hk-reader-sheet.js?v=2" defer></script>
-<script src="hk-dialogue-view.js?v=3" defer></script>
+<script src="hk-dialogue-view.js?v=2" defer></script>
 <noscript><div style="padding:18px;text-align:center;font-family:Cairo,system-ui,sans-serif;color:#EAF2F3;background:#0B161A"><p>صفحات المستويات في حكايات: <a href="/english/levels/a1/">A1</a> · <a href="/english/levels/a2/">A2</a> · <a href="/english/levels/b1/">B1</a> · <a href="/english/levels/b2/">B2</a> · <a href="/english/levels/c1/">C1</a> · <a href="/english/levels/c2/">C2</a></p><p><a href="/english/">افتح التطبيق</a> · <a href="/get/">حمّل التطبيق على الموبايل</a></p></div></noscript>
 <link rel="stylesheet" href="hk-app-feel.css?v=2">
 <script defer src="hk-word-base-ar.js?v=2"></script>
@@ -2718,5 +2718,111 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-dcards-data.js?v=4"></script>
 <script src="hk-dcard.js?v=2"></script>
 <script defer src="app/loader.js?v=1"></script>
+<!-- hk-textdir v1: اتجاه ونص — سطر إنجليزي لوحده، أرقام عربية، رموز آمنة -->
+<style id="hk-textdir-css">
+/* الوردمارك: ممنوع ينضغط أو يتقطع (كان بيفقد حرف «ح» على 390) */
+.ptop>#hkBrand{flex:0 0 auto!important;min-width:max-content!important}
+#hkBrand>span{flex:0 0 auto!important;min-width:max-content!important;max-width:none!important;overflow:visible!important}
+/* جملة المكتبة: سطرين بدل قص بـ«…» */
+.hl2-h{white-space:normal!important;display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important;max-height:none!important;height:auto!important}
+/* هيدر القارئ: ممنوع قص ذيل الحروف (كان sh 24 / ch 19) */
+#rTitle,#rChap,#hkSrc{line-height:1.45!important;overflow:visible!important;max-height:none!important}
+.hk-ic{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hk-flag{display:inline-block;font:800 10.5px/1 inherit;letter-spacing:.4px;padding:2px 4px;border-radius:4px;background:rgba(255,255,255,.14);vertical-align:1px}
+</style>
+<script id="hk-textdir-js">
+/* أرقام عربية في الواجهة العربية، ورموز مش ممكن تطلع مربع (🔒 والأعلام) */
+(function(){
+  if(window.__hkTextDir){return;} window.__hkTextDir=1;
+  var AR=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,CODE:1,PRE:1,SVG:1,CANVAS:1};
+  var LOCK='<svg class="hk-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path></svg>';
+  var GL=/[\uD83D\uDD12\uD83C\uDDFA\uD83C\uDDF8\uD83C\uDDEC\uD83C\uDDE7]/;
+  function englishMode(){
+    try{ if(localStorage.getItem('hk_lang_v1')==='en'){return true;} }catch(e){}
+    var h=document.documentElement;
+    return !!(h&&(h.getAttribute('lang')==='en'||h.getAttribute('dir')==='ltr'));
+  }
+  function arDigits(s){ return s.replace(/[0-9]/g,function(d){ return String.fromCharCode(0x0660+(d.charCodeAt(0)-48)); }); }
+  function sibText(n,dir){
+    var x=n[dir];
+    while(x){
+      if(x.nodeType===3&&AR.test(x.nodeValue)){ return x.nodeValue; }
+      if(x.nodeType===1&&AR.test(x.textContent||'')){ return x.textContent; }
+      x=x[dir];
+    }
+    return '';
+  }
+  function ctxText(n){
+    var cur=n;
+    for(var d=0; d<4 && cur; d++){
+      var p=sibText(cur,'previousSibling'), q=sibText(cur,'nextSibling');
+      if(p||q){ return p+' '+q; }
+      cur=cur.parentNode;
+    }
+    return '';
+  }
+  function lastWord(s){ var m=s.match(/([^\s\u00ab\u00bb\u060c.,:;()\[\]]+)\s*$/); return m?m[1]:''; }
+  function firstWord(s){ var m=s.match(/^\s*([^\s\u00ab\u00bb\u060c.,:;()\[\]]+)/); return m?m[1]:''; }
+  function isLatinWord(w){ return /^[A-Za-z][A-Za-z0-9'\u2019.\-_]*$/.test(w); }
+  function fixDigits(t,node){
+    return t.replace(/[0-9]+(?:[.,:\/][0-9]+)*/g,function(m,off,s){
+      var rawBefore=s.slice(0,off), rawAfter=s.slice(off+m.length);
+      if(isLatinWord(lastWord(rawBefore))||isLatinWord(firstWord(rawAfter))){ return m; }
+      var before=rawBefore.replace(/\s+$/,''), after=rawAfter.replace(/^\s+/,'');
+      if(AR.test(before.slice(-1))||AR.test(after.slice(0,1))){ return arDigits(m); }
+      var ctx=ctxText(node);
+      if(!ctx&&node&&node.parentNode){ ctx=node.parentNode.textContent||''; }
+      if(AR.test(ctx)){ return arDigits(m); }
+      return m;
+    });
+  }
+  function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function fixGlyphs(n){
+    var t=n.nodeValue||'';
+    if(!GL.test(t)){ return false; }
+    var html=esc(t)
+      .replace(/\uD83D\uDD12/g,'<span class="hk-lock">'+LOCK+'</span>')
+      .replace(/\uD83C\uDDFA\uD83C\uDDF8/g,'<span class="hk-flag">US</span>')
+      .replace(/\uD83C\uDDEC\uD83C\uDDE7/g,'<span class="hk-flag">UK</span>');
+    var d=document.createElement('span'); d.innerHTML=html;
+    var p=n.parentNode; if(!p){ return false; }
+    while(d.firstChild){ p.insertBefore(d.firstChild,n); }
+    p.removeChild(n);
+    return true;
+  }
+  function pass(root){
+    if(!root||englishMode()){ return; }
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,batch=[];
+    while((n=w.nextNode())){ batch.push(n); }
+    for(var i=0;i<batch.length;i++){
+      var nd=batch[i],p=nd.parentNode;
+      if(!p||p.nodeType!==1||SKIP[p.nodeName]){ continue; }
+      if(p.closest&&p.closest('[data-hk-td-skip]')){ continue; }
+      try{ fixGlyphs(nd); }catch(e){}
+      if(nd.parentNode&&nd.nodeValue&&/[0-9]/.test(nd.nodeValue)){
+        var nt=fixDigits(nd.nodeValue,nd);
+        if(nt!==nd.nodeValue){ nd.nodeValue=nt; }
+      }
+    }
+  }
+  var t=null;
+  function soon(root){ if(t){return;} t=setTimeout(function(){ t=null; try{ pass(root||document.body); }catch(e){} },60); }
+  function boot(){
+    pass(document.body);
+    if(window.MutationObserver){
+      new MutationObserver(function(muts){
+        for(var i=0;i<muts.length;i++){
+          if(muts[i].type==='childList'&&muts[i].addedNodes.length){ soon(); return; }
+          if(muts[i].type==='characterData'){ soon(); return; }
+        }
+      }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    }
+    setInterval(function(){ soon(); },1500);
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',boot,false); } else { boot(); }
+  window.hkTextDir={refresh:function(){ pass(document.body); }};
+})();
+</script>
 </body>
 </html>

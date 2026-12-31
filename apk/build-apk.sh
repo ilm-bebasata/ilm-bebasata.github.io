@@ -33,7 +33,7 @@ rm -rf "$WORK/www"; mkdir -p "$WORK/www"
 # نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
 # ملاحظة: ممنوع تستثني بنمط عام زي app.v[0-9]*.* — ده شال app.v5.js وapp.v7.css
 # اللي التطبيق بيعتمد عليهم فعلاً وكسر 1.0.8. الاستثناءات هنا بأسماء صريحة بس.
-EXCLUDES=(--exclude "audio/" --exclude "app (2).*" --exclude "app (3).*" \
+EXCLUDES=(--exclude "audio/" --exclude "out/" --exclude "app (2).*" --exclude "app (3).*" \
   --exclude "app.v3.*" --exclude "app.v4.*" --exclude "app.v6.*" --exclude "app.v7.js" \
   --exclude "app.v8.*" --exclude "app.v9.*" --exclude "app.v10*" --exclude "app.v11.*" \
   --exclude "app.css" --exclude "app.js" --exclude "app.v5.css" \
