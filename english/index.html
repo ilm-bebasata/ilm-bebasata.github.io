@@ -2627,7 +2627,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=126"></script>
+<script src="hk-build.js?v=127"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2834,6 +2834,9 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
       if(!p||p.nodeType!==1||SKIP[p.nodeName]){ continue; }
       if(p.closest&&p.closest('[data-hk-td-skip]')){ continue; }
       try{ fixGlyphs(nd); }catch(e){}
+      /* رقم لوحده (عدّاد/إحصائية) بيفضل لاتيني: ٠ في الحجم الكبير بتتقرا نقطة أو رصاصة،
+         مش صفر. ده بيمنع تحويل كل الأرقام المستقلة في التطبيق مرة واحدة. */
+      if(/^\s*[0-9]{1,7}\s*$/.test(nd.nodeValue||'')){ continue; }
       if(nd.parentNode&&nd.nodeValue&&/[0-9]/.test(nd.nodeValue)){
         var nt=fixDigits(nd.nodeValue,nd);
         if(nt!==nd.nodeValue){ nd.nodeValue=nt; }
@@ -2864,7 +2867,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
    رسم وبعد load، بنفس ترتيب index.html، وبتنفّذ بالترتيب (async=false).
    كل واحد فيهم بيسجّل شغلُه عند الحاجة، فلما الشاشة تفتح بيلاقي نفسه محمّل. */
 (function(){
-  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "2"], ["hk-stats.js", "5"], ["hk-word-context.js", "5"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-books-shelf.js", "4"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "12"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "3"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "9"], ["hk-dcard.js", "3"]];
+  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "2"], ["hk-stats.js", "6"], ["hk-word-context.js", "5"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-books-shelf.js", "4"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "12"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "3"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "9"], ["hk-dcard.js", "3"]];
   function load(){
     for(var i=0;i<TAIL.length;i++){
       var s=document.createElement("script");

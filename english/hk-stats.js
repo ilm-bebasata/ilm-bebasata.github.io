@@ -32,7 +32,9 @@
     var S = window.S || {};
     var words = S.words ? Object.keys(S.words).length : 0;
     var read = S.read ? Object.keys(S.read).filter(function (k) { return S.read[k]; }).length : 0;
-    var all = (window.STORIES || []).length;
+    /* الدروس = أيديهات مختلفة: STORIES فيها نسخ مكررة، والعدّ القديم كان بيزوّد ٢٦ */
+    var all = 0, seen = {};
+    (window.STORIES || []).forEach(function (x) { if (x && x.id && !seen[x.id]) { seen[x.id] = 1; all++; } });
     var ps = (window.HKPractice && window.HKPractice.state) || null;
     var srs = (ps && ps.srs) || {};
     var due = 0, box = 0;
