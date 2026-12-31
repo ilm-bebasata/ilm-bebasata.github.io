@@ -6,29 +6,11 @@
   var KEY = "hk_snd_v1";
   var buf = null, ctx = null, last = 0;
 
-  /* مفتاح الصوت واحد في التطبيق كله: hk_snd_v1 (النقرة) + hk_fun_v1.mute
-     (أصوات صح/غلط/إنجاز في الإعدادات). أي واحد منهم مقفول = مفيش صوت. */
-  function funMute() {
-    try {
-      var f = JSON.parse(localStorage.getItem("hk_fun_v1") || "{}");
-      return !!(f && f.mute);
-    } catch (e) { return false; }
-  }
   function on() {
-    try {
-      if (funMute()) { return false; }
-      var v = localStorage.getItem(KEY);
-      if (v !== null) { return v !== "0"; }
-    } catch (e) {}
-    return true;
+    try { return localStorage.getItem(KEY) !== "0"; } catch (e) { return true; }
   }
   function set(v) {
     try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {}
-    try {
-      var f = JSON.parse(localStorage.getItem("hk_fun_v1") || "{}") || {};
-      f.mute = !v;
-      localStorage.setItem("hk_fun_v1", JSON.stringify(f));
-    } catch (e) {}
   }
 
   function ensureCtx() {
@@ -83,7 +65,46 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(prefetch, 1200); });
   else setTimeout(prefetch, 1200);
 
-  /* مفتاح الصوت بقى في «الإعدادات» بس — شيلنا النسخة اللي كانت في شيت «المزيد» */
-  function refresh() {}
-  window.HKSnd = { play: play, on: on, set: set, refresh: refresh, state: function () { return ctx ? ctx.state : null; }, decoded: function () { return !!buf; } };
+  /* زرار الإطفاء جوه «المزيد» */
+  function paintToggle(el) {
+    if (!el) return;
+    var isOn = on();
+    /* التسمية كانت «الأصوات» فالناس تفتكرها اختيار صوت الراوي — هي مفتاح كتم بس */
+    /* أيقونة SVG بدل 🔔/🔕: الإيموجي مش مضمون على كل الأجهزة (كان بيطلع مربع فاضي) */
+    var sv = 'viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    var bell = isOn
+      ? '<svg ' + sv + '><path d="M18 15V10a6 6 0 10-12 0v5l-1.6 2.2h15.2L18 15z"/><path d="M10 19.5a2.2 2.2 0 004 0"/></svg>'
+      : '<svg ' + sv + '><path d="M18 15V10a6 6 0 10-12 0v5l-1.6 2.2h15.2L18 15z"/><path d="M10 19.5a2.2 2.2 0 004 0"/><path d="M3.5 3.5l17 17"/></svg>';
+    el.innerHTML = '<i aria-hidden="true">' + bell + "</i><span>الصوت والمؤثرات</span><small>" +
+      (isOn ? "مفتوح — دوس تكتمه" : "مكتوم — دوس تفتحه") + "</small>";
+  }
+
+  function inject() {
+    var sheet = document.getElementById("hkMoreSheet");
+    if (!sheet) return;
+    var grid = sheet.querySelector(".grid");
+    if (!grid || grid.querySelector("#hkSndToggle")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "it";
+    b.id = "hkSndToggle";
+    b.onclick = function () {
+      set(!on());
+      paintToggle(b);
+      if (on()) { last = 0; play(); }
+    };
+    paintToggle(b);
+    /* مكانه جنب «الإعدادات» عشان يبان من غير ما المستخدم ينزل لآخر الشيت */
+    var items = Array.from(grid.querySelectorAll("button.it"));
+    var setBtn = items.filter(function (x) { return /الإعدادات/.test(x.textContent || ""); })[0];
+    if (setBtn && setBtn.parentNode) { setBtn.parentNode.insertBefore(b, setBtn.nextSibling); }
+    else { grid.appendChild(b); }
+  }
+
+  var mo = new MutationObserver(function () { inject(); });
+  try { mo.observe(document.body, { childList: true, subtree: false }); } catch (e) {}
+  if (document.readyState !== "loading") inject();
+  else document.addEventListener("DOMContentLoaded", inject);
+
+  window.HKSnd = { play: play, on: on, set: set, state: function () { return ctx ? ctx.state : null; }, decoded: function () { return !!buf; } };
 })();

@@ -448,3 +448,11 @@ html.hk-theming *{transition:none!important;animation-duration:0s!important}
 :root[data-theme="forest"]{--banner-bg:#1B3327;--banner-line:#F0873F;--banner-ink:#D4CDBC}
 :root[data-theme="cream"]{--banner-bg:#F7EADC;--banner-line:#B85B2B;--banner-ink:#1E2927}
 :root[data-theme="daylight"]{--banner-bg:#F8ECE4;--banner-line:#D24428;--banner-ink:#161F2F}
+
+/* ---------- 9) أيقونات شيت «المزيد» ---------------------------------------
+   الأيقونات بقت SVG (في hk-nav-more.js) عشان مايبقاش فيه إيموجي بيعتمد على
+   خط الجهاز. القواعد دي بتضبط مقاسها ولونها مع الثيم.
+   -------------------------------------------------------------------------- */
+#hkMoreSheet .it i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--brand)}
+#hkMoreSheet .it i svg{width:22px;height:22px;display:block}
+#hkMoreSheet .it span{line-height:1.25}

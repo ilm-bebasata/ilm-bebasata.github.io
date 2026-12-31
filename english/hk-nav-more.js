@@ -13,6 +13,23 @@
   if (window.__hknav) { return; }
   window.__hknav = 1;
 
+
+  /* أيقونات SVG بدل الإيموجي: بعض الأجهزة (زي جهاز محمد) خط الإيموجي فيها ناقص،
+     فـ💬 و🎯 كانوا بيطلعوا مربعات فاضية. الـSVG بيرسم في كل الأجهزة بنفس الشكل. */
+  var SV = 'viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  var ICON = {
+    upload: '<svg ' + SV + '><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>',
+    moon: '<svg ' + SV + '><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>',
+    chat: '<svg ' + SV + '><path d="M20 12a7 7 0 01-7 7H8l-4 3v-4.6A7 7 0 0113 5a7 7 0 017 7z"/><circle cx="9.5" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="13" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="16.5" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>',
+    review: '<svg ' + SV + '><path d="M20 11a8 8 0 10-2.6 5.9"/><path d="M20 5v6h-6"/></svg>',
+    chart: '<svg ' + SV + '><path d="M4 20h16"/><rect x="6" y="12" width="3.4" height="6" rx="1"/><rect x="12" y="8" width="3.4" height="10" rx="1"/><rect x="18" y="4" width="3.4" height="14" rx="1" transform="translate(-1.7 0)"/></svg>',
+    gear: '<svg ' + SV + '><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.4" stroke-dasharray="2.6 2.6"/></svg>',
+    info: '<svg ' + SV + '><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>',
+    sliders: '<svg ' + SV + '><path d="M5 8h14M5 16h14"/><circle cx="9" cy="8" r="2.2" fill="var(--surface)"/><circle cx="15" cy="16" r="2.2" fill="var(--surface)"/></svg>',
+    target: '<svg ' + SV + '><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>',
+    pencil: '<svg ' + SV + '><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M14.5 5.5L18.5 9.5"/></svg>'
+  };
+
   var SHEET_ID = 'hkMoreSheet';
 
   function css() {
@@ -132,21 +149,21 @@
     document.body.appendChild(w);
     var grid = w.querySelector('.grid');
 
-    grid.appendChild(item('⬆️', 'ارفع كتاب', 'حوّل PDF لدرس كامل', function () {
+    grid.appendChild(item(ICON.upload, 'ارفع كتاب', 'حوّل PDF لدرس كامل', function () {
       if (window.HKImport) { HKImport.open(); }
     }));
-    grid.appendChild(item('☾', 'الأذكار', 'صباح ومساء وبعد الصلاة', function () {
+    grid.appendChild(item(ICON.moon, 'الأذكار', 'صباح ومساء وبعد الصلاة', function () {
       if (window.HKAzkar) { HKAzkar.open(); }
     }));
-    grid.appendChild(item('💬', 'المحادثات', '26 موقف من الحياة اليومية', function () {
+    grid.appendChild(item(ICON.chat, 'المحادثات', '26 موقف من الحياة اليومية', function () {
       var b = document.querySelector('.nav [data-nav="s-talk"]');
       if (b) { b.click(); return; }
       if (typeof window.go === 'function') { go('s-talk'); }
     }));
-    grid.appendChild(item('🔁', 'المراجعة', 'الكلمات المستحقة', function () {
+    grid.appendChild(item(ICON.review, 'المراجعة', 'الكلمات المستحقة', function () {
       if (typeof window.go === 'function') { go('s-cards'); }
     }));
-    grid.appendChild(item('📊', 'إحصائياتك', 'تقدمك وكلماتك', function () {
+    grid.appendChild(item(ICON.chart, 'إحصائياتك', 'تقدمك وكلماتك', function () {
       closeSheet();                                   /* اقفل شيت المزيد الأول */
       /* كان بيدوس على زرار «المزيد» نفسه، فالشيت يقفل ويفتح تاني ومفيش شاشة إحصائيات */
       setTimeout(function () {
@@ -155,20 +172,20 @@
         failed('إحصائياتك');
       }, 120);
     }));
-    grid.appendChild(item('⚙️', 'الإعدادات', 'الصوت والتنبيهات', function () {
+    grid.appendChild(item(ICON.gear, 'الإعدادات', 'الصوت والتنبيهات', function () {
       clearStale('.hkf-set');
       var e1 = null;
       if (window.HKFUN && HKFUN.settings) { try { HKFUN.settings(); } catch (e) { e1 = e; } }
       if (!visibleNow('.hkf-set')) { failed('الإعدادات', e1); }
     }));
-    grid.appendChild(item('ℹ️', 'عن التطبيق', 'مجاني بالكامل', function () {
+    grid.appendChild(item(ICON.info, 'عن التطبيق', 'مجاني بالكامل', function () {
       if (typeof window.go === 'function') { go('s-about'); }
     }));
-    grid.appendChild(item('🎚️', 'المستويات', 'A1 → C2 · اختار مستواك', function () {
+    grid.appendChild(item(ICON.sliders, 'المستويات', 'A1 → C2 · اختار مستواك', function () {
       if (typeof window.go === 'function') { go('s-levels'); }
     }));
     /* «غيّر مستواي»: اختبار المستوى كان مدفون — مكانه الطبيعي هنا وفي «التقدم» */
-    grid.appendChild(item('🎯', 'غيّر مستواي', 'اختبار 20 سؤال يحدد مستواك', function () {
+    grid.appendChild(item(ICON.target, 'غيّر مستواي', 'اختبار 20 سؤال يحدد مستواك', function () {
       closeSheet();
       setTimeout(function () {
         var err = null;
@@ -178,7 +195,7 @@
         if (!visibleNow('#s-levels.on')) { failed('غيّر مستواي', err); }
       }, 140);
     }));
-    grid.appendChild(item('✎', 'تدريب', 'اختبار كلمات ومراجعة', function () {
+    grid.appendChild(item(ICON.pencil, 'تدريب', 'اختبار كلمات ومراجعة', function () {
       if (window.HKPractice && typeof HKPractice.open === 'function') {
         try { HKPractice.open(); } catch (e) {}
         if (visibleNow('#hkpSheet.on') || visibleNow('#hkpBg.on')) { return; }
