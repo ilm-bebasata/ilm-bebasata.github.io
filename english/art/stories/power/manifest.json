@@ -1,0 +1,188 @@
+{
+ "story": "power",
+ "title": "The Night the Power Went Out",
+ "titleAr": "الليلة اللي قطعت فيها الكهربا",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 25,
+ "sentences": [
+  {
+   "id": "power-c1-s1",
+   "sentence": "The electricity goes off at nine o'clock, and the whole building becomes a box of dark.",
+   "svg": "power-c1-s1.svg",
+   "web": "power-c1-s1_web.png",
+   "web_bytes": 3967
+  },
+  {
+   "id": "power-c1-s2",
+   "sentence": "Nadia is on the fifth floor with her two children and her mother.",
+   "svg": "power-c1-s2.svg",
+   "web": "power-c1-s2_web.png",
+   "web_bytes": 14255
+  },
+  {
+   "id": "power-c1-s3",
+   "sentence": "Her phone has ten percent, and the torch on the stairs is broken.",
+   "svg": "power-c1-s3.svg",
+   "web": "power-c1-s3_web.png",
+   "web_bytes": 8044
+  },
+  {
+   "id": "power-c1-s4",
+   "sentence": "The children are afraid, so she lights two candles and puts them on the table.",
+   "svg": "power-c1-s4.svg",
+   "web": "power-c1-s4_web.png",
+   "web_bytes": 12029
+  },
+  {
+   "id": "power-c2-s1",
+   "sentence": "From the window she hears voices in the street.",
+   "svg": "power-c2-s1.svg",
+   "web": "power-c2-s1_web.png",
+   "web_bytes": 6833
+  },
+  {
+   "id": "power-c2-s2",
+   "sentence": "The old man from the first floor is standing outside with his stick.",
+   "svg": "power-c2-s2.svg",
+   "web": "power-c2-s2_web.png",
+   "web_bytes": 6617
+  },
+  {
+   "id": "power-c2-s3",
+   "sentence": "His wife is ill, and their medicine must stay cold.",
+   "svg": "power-c2-s3.svg",
+   "web": "power-c2-s3_web.png",
+   "web_bytes": 6176
+  },
+  {
+   "id": "power-c2-s4",
+   "sentence": "Nadia goes down with her torch and asks what he needs.",
+   "svg": "power-c2-s4.svg",
+   "web": "power-c2-s4_web.png",
+   "web_bytes": 9392
+  },
+  {
+   "id": "power-c2-s5",
+   "sentence": "\"Ice,\" he says. \"Only ice. I have nothing in the fridge.\"",
+   "svg": "power-c2-s5.svg",
+   "web": "power-c2-s5_web.png",
+   "web_bytes": 6746
+  },
+  {
+   "id": "power-c3-s1",
+   "sentence": "The shops are closed, and the street is very quiet.",
+   "svg": "power-c3-s1.svg",
+   "web": "power-c3-s1_web.png",
+   "web_bytes": 6710
+  },
+  {
+   "id": "power-c3-s2",
+   "sentence": "Then Nadia remembers the fish shop at the corner. It has a big freezer.",
+   "svg": "power-c3-s2.svg",
+   "web": "power-c3-s2_web.png",
+   "web_bytes": 7969
+  },
+  {
+   "id": "power-c3-s3",
+   "sentence": "The owner is inside with a candle, counting his money.",
+   "svg": "power-c3-s3.svg",
+   "web": "power-c3-s3_web.png",
+   "web_bytes": 5850
+  },
+  {
+   "id": "power-c3-s4",
+   "sentence": "She knocks and explains the problem quickly.",
+   "svg": "power-c3-s4.svg",
+   "web": "power-c3-s4_web.png",
+   "web_bytes": 8299
+  },
+  {
+   "id": "power-c3-s5",
+   "sentence": "\"Take what you need,\" he says. \"This night is not a night for business.\"",
+   "svg": "power-c3-s5.svg",
+   "web": "power-c3-s5_web.png",
+   "web_bytes": 8329
+  },
+  {
+   "id": "power-c4-s1",
+   "sentence": "Nadia carries a bag of ice up the stairs and puts the medicine inside it.",
+   "svg": "power-c4-s1.svg",
+   "web": "power-c4-s1_web.png",
+   "web_bytes": 6447
+  },
+  {
+   "id": "power-c4-s2",
+   "sentence": "The old man's wife smiles and holds her hand.",
+   "svg": "power-c4-s2.svg",
+   "web": "power-c4-s2_web.png",
+   "web_bytes": 8570
+  },
+  {
+   "id": "power-c4-s3",
+   "sentence": "Then Nadia sits on the stairs with her children and tells them a story about a city without lamps.",
+   "svg": "power-c4-s3.svg",
+   "web": "power-c4-s3_web.png",
+   "web_bytes": 11204
+  },
+  {
+   "id": "power-c4-s4",
+   "sentence": "At eleven, the light comes back, and the building shouts with happiness.",
+   "svg": "power-c4-s4.svg",
+   "web": "power-c4-s4_web.png",
+   "web_bytes": 4415
+  },
+  {
+   "id": "power-c5-s1",
+   "sentence": "In the morning, the old man knocks on her door with a small cake.",
+   "svg": "power-c5-s1.svg",
+   "web": "power-c5-s1_web.png",
+   "web_bytes": 5813
+  },
+  {
+   "id": "power-c5-s2",
+   "sentence": "\"My wife made it before the power went off,\" he says.",
+   "svg": "power-c5-s2.svg",
+   "web": "power-c5-s2_web.png",
+   "web_bytes": 5658
+  },
+  {
+   "id": "power-c5-s3",
+   "sentence": "Nadia laughs and cuts it into five pieces.",
+   "svg": "power-c5-s3.svg",
+   "web": "power-c5-s3_web.png",
+   "web_bytes": 6139
+  },
+  {
+   "id": "power-c5-s4",
+   "sentence": "That night taught her something simple: a building is only a building until people help each other.",
+   "svg": "power-c5-s4.svg",
+   "web": "power-c5-s4_web.png",
+   "web_bytes": 9999
+  },
+  {
+   "id": "power-c5-s5",
+   "sentence": "The children ask her to tell the story again, and she does.",
+   "svg": "power-c5-s5.svg",
+   "web": "power-c5-s5_web.png",
+   "web_bytes": 10249
+  },
+  {
+   "id": "power-c5-s6",
+   "sentence": "The next winter, she buys a small torch and puts it near the door.",
+   "svg": "power-c5-s6.svg",
+   "web": "power-c5-s6_web.png",
+   "web_bytes": 6264
+  },
+  {
+   "id": "power-c5-s7",
+   "sentence": "And she writes the fish shop owner's number on the wall.",
+   "svg": "power-c5-s7.svg",
+   "web": "power-c5-s7_web.png",
+   "web_bytes": 5771
+  }
+ ]
+}
