@@ -1,0 +1,83 @@
+{
+ "story": "cold",
+ "title": "A Cold Morning",
+ "titleAr": "صبح بارد",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 10,
+ "sentences": [
+  {
+   "id": "cold-c1-s1",
+   "sentence": "The winter is very cold this year, and the flat has no heater.",
+   "svg": "cold-c1-s1.svg",
+   "web": "cold-c1-s1_web.png",
+   "web_bytes": 6458
+  },
+  {
+   "id": "cold-c1-s2",
+   "sentence": "Dina puts on two jackets and makes tea for her son.",
+   "svg": "cold-c1-s2.svg",
+   "web": "cold-c1-s2_web.png",
+   "web_bytes": 8343
+  },
+  {
+   "id": "cold-c1-s3",
+   "sentence": "He cannot sleep, so she gives him her blanket.",
+   "svg": "cold-c1-s3.svg",
+   "web": "cold-c1-s3_web.png",
+   "web_bytes": 8647
+  },
+  {
+   "id": "cold-c1-s4",
+   "sentence": "In the morning, she counts her money on the table.",
+   "svg": "cold-c1-s4.svg",
+   "web": "cold-c1-s4_web.png",
+   "web_bytes": 6082
+  },
+  {
+   "id": "cold-c2-s1",
+   "sentence": "There is enough for food, but not for a heater.",
+   "svg": "cold-c2-s1.svg",
+   "web": "cold-c2-s1_web.png",
+   "web_bytes": 6953
+  },
+  {
+   "id": "cold-c2-s2",
+   "sentence": "She knocks on her neighbour's door and asks a question.",
+   "svg": "cold-c2-s2.svg",
+   "web": "cold-c2-s2_web.png",
+   "web_bytes": 6946
+  },
+  {
+   "id": "cold-c2-s3",
+   "sentence": "\"Can I clean your house this week?\" she asks.",
+   "svg": "cold-c2-s3.svg",
+   "web": "cold-c2-s3_web.png",
+   "web_bytes": 9102
+  },
+  {
+   "id": "cold-c2-s4",
+   "sentence": "Her neighbour says yes, and Dina works for three days.",
+   "svg": "cold-c2-s4.svg",
+   "web": "cold-c2-s4_web.png",
+   "web_bytes": 10013
+  },
+  {
+   "id": "cold-c3-s1",
+   "sentence": "She buys a small heater and puts it in her son's room.",
+   "svg": "cold-c3-s1.svg",
+   "web": "cold-c3-s1_web.png",
+   "web_bytes": 6609
+  },
+  {
+   "id": "cold-c3-s2",
+   "sentence": "That night, he sleeps, and she sits beside him and smiles.",
+   "svg": "cold-c3-s2.svg",
+   "web": "cold-c3-s2_web.png",
+   "web_bytes": 7286
+  }
+ ]
+}

@@ -27,7 +27,7 @@
       '#rText .sent.hkdv-r{margin-right:0;margin-left:auto;background:var(--line-2)}' +
       '#rText .sent.hkdv-l{margin-left:0;margin-right:auto;background:var(--line-2)}' +
       '#rText .hkdv-spk{display:inline-block;font:800 11.5px/1 Cairo,system-ui,sans-serif;color:var(--on-brand);' +
-        'background:var(--ok);border-radius:999px;padding:3px 9px;margin:0 0 6px;vertical-align:middle}' +
+        'background:var(--ok);border-radius:999px;padding:3px 9px;margin:0 0 6px;margin-inline-end:8px;vertical-align:middle}' +
       '#rText .sent.hkdv-l .hkdv-spk{background:var(--blue)}' +
       '#rText .sent.hkdv .ar{display:block;margin-top:6px;opacity:.9;font-size:.95em}' +
       '#rText .sent.hkdv .hkdv-spk-ar{display:block;font:800 10.5px/1 Cairo,system-ui,sans-serif;' +
@@ -36,6 +36,15 @@
   }
 
   function speakerOf(sent) {
+    /* الاسم بقى في بيانات السطر (sp) مش مكتوب جوّه النص —
+       بنقراه من هناك الأول، ولو مش موجود نرجع لقراءة «اسم:» من النص. */
+    try {
+      var story = (window.R && R.story) ? R.story : null;
+      var ch = (story && story.chapters && typeof R.ch === 'number') ? story.chapters[R.ch] : null;
+      var si = parseInt(sent.getAttribute('data-s'), 10);
+      var sen = (ch && ch.sentences && si >= 0) ? ch.sentences[si] : null;
+      if (sen && sen.sp) { return { name: String(sen.sp), cut: 0 }; }
+    } catch (e) {}
     /* بنقرا أول نص في السطر — لو فيه «اسم:» نطلّعه */
     var first = sent.firstChild;
     var txt = '';

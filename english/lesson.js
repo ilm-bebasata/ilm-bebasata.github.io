@@ -35,7 +35,16 @@ function openStory(id){
   else { if(les) LES.story=st; startStory(id); }
 }
 function startStory(id){
-  R.story=STORIES.filter(function(s){return s.id===id;})[0];
+  /* نفس الـid ممكن يتكرر: نسخة ميتا من غير فصول ونسخة فيها الفصول.
+     نختار اللي فيها فصول فعلًا، ولو مفيش نخرج بهدوء بدل ما نكسر الشاشة. */
+  var _cand=STORIES.filter(function(s){return s && s.id===id;});
+  var _pick=null, _i;
+  for(_i=0;_i<_cand.length;_i++){
+    if(_cand[_i].chapters && _cand[_i].chapters.length){ _pick=_cand[_i]; break; }
+  }
+  if(!_pick){ _pick=_cand[0]; }
+  R.story=_pick;
+  if(!R.story || !R.story.chapters || !R.story.chapters.length){ return; }
   R.ch=Math.min(S.pos[id]||0,R.story.chapters.length-1);
   R.showAr=false; R.rate=1; R.playing=false;
   renderChapter(); go("s-read");
