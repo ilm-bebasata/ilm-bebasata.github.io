@@ -271,7 +271,7 @@
       { a: "اسأل سؤال واحد بالقالب ده.", b: "Ask one question with the pattern." }
     ];
     var html = '<div class="dc-card"><div class="dc-h">' + T("٣ · اتكلم", "3 · Speak") + "</div>" +
-      '<div class="dc-s">' + T("اتكلم بصوت عالي، وبعدين افتح مدرب الكلام وهصححلك جوّه الأب.", "Say it out loud, then open the speaking coach for corrections.") + "</div>";
+      '<div class="dc-s">' + T("اتكلم بصوت عالي، وبعدين افتح مدرب الكلام وهصححلك جوّه المدرب.", "Say it out loud, then open the speaking coach for corrections.") + "</div>";
     if (c.pattern) { html += '<div class="dc-pat">' + esc(c.pattern) + "</div>"; }
     for (var i = 0; i < prompts.length; i++) {
       html += '<div class="dc-prompt"><div class="a">' + esc(T(prompts[i].a, prompts[i].b)) + "</div></div>";
