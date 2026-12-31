@@ -7,9 +7,9 @@
  */
 (function(){
 "use strict";
-if (window.HKLevelTest && window.HKLevelTest.__v >= 4) return;
+if (window.HKLevelTest && window.HKLevelTest.__v >= 5) return;
 
-var VERSION = 4;
+var VERSION = 5;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
 var TOTAL = 20; /* ٢٠ سؤال، بلوكات لكل مستوى (BLUEPRINT تحت) */
 var START = 0; /* A1: الاختبار بيبدأ من الأسهل */
@@ -740,9 +740,12 @@ function injectCSS(){
 }
 /* ستايل إضافي منفصل عن CSS الأساسي (عشان تمرير الثيمات ميتعارضش معاه) */
 var CSS2 = [
-"#hklRoot .hkl-list li.ok .ic{color:var(--ok);}",
-"#hklRoot .hkl-list li.no .ic{color:var(--bad);}",
-"#hklRoot .hkl-list li.ok span bdi{color:var(--ok);}"
+"#hklRoot .hkl-list li.hkl-bok .ic{color:var(--ok);}",
+"#hklRoot .hkl-list li.hkl-bno .ic{color:var(--bad);}",
+"#hklRoot .hkl-list li.hkl-bok span bdi{color:var(--ok);}",
+"#hklRoot .hkl-btn.ghost{background:var(--card2) !important;color:var(--ink) !important;border:1px solid var(--line) !important;}",
+"#hklRoot .hkl-btn.danger{background:transparent !important;color:var(--bad) !important;border:1px solid #5C333C !important;}",
+"#hklRoot .hkl-btn.ok{background:var(--ok) !important;color:#04241a !important;}"
 ].join("");
 function injectCSS2(){
   if (document.getElementById("hklCSS2")) return;
@@ -1000,7 +1003,7 @@ function viewResult(){
   var bl = "", bi, bs;
   for (bi = 0; bi < (res.blocks || []).length; bi++) {
     bs = res.blocks[bi];
-    bl += '<li class="' + (bs.pass ? "ok" : "no") + '"><span class="ic">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr">' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr">' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
+    bl += '<li class="' + (bs.pass ? "hkl-bok" : "hkl-bno") + '"><span class="ic" style="color:' + (bs.pass ? "var(--ok)" : "var(--bad)") + '">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr">' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr">' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
   }
   if (bl) h += '<div class="hkl-card"><p class="hkl-kicker">' + esc(ad("blocks")) + '</p><ul class="hkl-list">' + bl + '</ul></div>';
   h += '<p class="hkl-note">' + esc(ad("why")) + '</p>';
