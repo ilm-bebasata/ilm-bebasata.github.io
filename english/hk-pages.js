@@ -44,7 +44,8 @@
       '#s-read.hk-paged #rChap{flex:0 0 auto;white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.5!important}',
       /* العنوان والفصل بيكبروا مع الخط الكبير بدل ما يتقصّوا (كان ٢٤ مقابل ١٩) */
       '#s-read.hk-paged .rhead{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important}',
-      '#s-read.hk-paged .rhead .ttl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;height:auto!important;line-height:1.35!important}',
+      '#s-read.hk-paged .rhead .ttl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:none!important;-webkit-box-orient:initial!important;-webkit-box-pack:initial!important;max-height:none!important;height:auto!important;min-height:0!important;line-height:1.4!important;padding-bottom:2px!important}',
+      '#s-read.hk-paged .rhead{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:2px!important}',
       '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
       '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
       '#s-read.hk-paged .controls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px;padding:6px 10px calc(28px + env(safe-area-inset-bottom,0px))!important;flex:0 0 auto!important;height:auto!important;min-height:56px!important;overflow:visible!important}',
