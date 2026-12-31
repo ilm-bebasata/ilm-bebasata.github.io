@@ -492,7 +492,8 @@
     "#hkAudProg{display:block;height:100%;width:0;background:#1FBFA0;border-radius:4px;transition:width .25s linear}" +
     "#rText .sent.on{background:rgba(31,191,160,.16);border-radius:7px;box-shadow:0 0 0 3px rgba(31,191,160,.08)}" +
     "#rText .sent.on .ar{opacity:.95}" +
-    "#rText .sent.hk-noaudio{opacity:.55;box-shadow:0 0 0 2px rgba(255,120,120,.35);border-radius:8px}";
+    "#rText .sent.hk-noaudio{opacity:.55;box-shadow:0 0 0 2px rgba(255,120,120,.35);border-radius:8px}" +
+    "#rText .sent.hk-line-say{background:rgba(31,191,160,.16);border-radius:7px;box-shadow:0 0 0 3px rgba(31,191,160,.08)}";
   document.head.appendChild(style);
 
   /* اعتراض زرار «اتكلم» قبل هاندلر app.js */
@@ -522,7 +523,9 @@
             /* السطر مالوش تسجيل: يتظلل هو نفسه ويتقرا بـTTS — ممنوع التظليل يروح لسطر تاني */
             try { stop(); } catch (x) {}
             try { hlClear(); } catch (x) {}
-            try { sen.classList.add("on"); } catch (x) {}
+            /* كلاس خاص بينا: hlClear/onTime بتشيل .on مع أي صوت شغال، فالتظليل كان بيختفي
+               في نفس اللحظة. hk-line-say مش بيتلمس. */
+            try { sen.classList.add("hk-line-say"); } catch (x) {}
             var txt = "";
             try {
               var ch0 = R.story.chapters[R.ch];
@@ -534,14 +537,17 @@
             if (hasTts && txt) {
               try {
                 window.speak(txt, "en-US", (window.R && R.rate) || 1, function () {
-                  try { sen.classList.remove("on"); } catch (x) {}
+                  try { sen.classList.remove("hk-line-say"); } catch (x) {}
                 });
+                /* لو المتصفح مابعتش onend: نشيلها بعد مدة معقولة */
+                setTimeout(function () { try { sen.classList.remove("hk-line-say"); } catch (x) {} },
+                  Math.min(12000, 1200 + String(txt).length * 90));
               } catch (x) {
-                try { sen.classList.remove("on"); } catch (x) {}
+                try { sen.classList.remove("hk-line-say"); } catch (x) {}
                 try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
               }
             } else {
-              try { sen.classList.remove("on"); } catch (x) {}
+              try { sen.classList.remove("hk-line-say"); } catch (x) {}
               try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
             }
           });
