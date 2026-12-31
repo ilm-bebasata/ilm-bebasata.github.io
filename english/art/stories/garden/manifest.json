@@ -1,98 +1,138 @@
 {
  "story": "garden",
  "title": "The Neighbor's Garden",
- "titleAr": "جنينة الجار",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 12,
+ "count": 16,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "garden-c1-s1",
    "sentence": "Behind the building there is a small garden, full of green.",
    "svg": "garden-c1-s1.svg",
    "web": "garden-c1-s1_web.png",
-   "web_bytes": 8849
+   "web_bytes": 11125,
+   "slot": "c1-s1"
   },
   {
    "id": "garden-c1-s2",
-   "sentence": "An old man takes care of it every morning.",
+   "sentence": "An old neighbor waters it every morning before the sun.",
    "svg": "garden-c1-s2.svg",
    "web": "garden-c1-s2_web.png",
-   "web_bytes": 12244
+   "web_bytes": 8905,
+   "slot": "c1-s2"
   },
   {
    "id": "garden-c1-s3",
    "sentence": "Hana watches him from her window and wants to help.",
    "svg": "garden-c1-s3.svg",
    "web": "garden-c1-s3_web.png",
-   "web_bytes": 12858
+   "web_bytes": 11332,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "garden-c1-s4",
+   "sentence": "One day she goes down and asks him for work.",
+   "svg": "garden-c1-s4.svg",
+   "web": "garden-c1-s4_web.png",
+   "web_bytes": 9959,
+   "slot": "c1-s4"
   },
   {
    "id": "garden-c2-s1",
-   "sentence": "One day she goes down and asks him for work.",
+   "sentence": "\"Can you cut the dry leaves?\" he asks, and gives her a small knife.",
    "svg": "garden-c2-s1.svg",
    "web": "garden-c2-s1_web.png",
-   "web_bytes": 14314
+   "web_bytes": 11937,
+   "slot": "c2-s1"
   },
   {
    "id": "garden-c2-s2",
-   "sentence": "\"Can you cut the dry leaves?\" he asks.",
+   "sentence": "Hana cuts and cuts, and she cuts too much.",
    "svg": "garden-c2-s2.svg",
    "web": "garden-c2-s2_web.png",
-   "web_bytes": 14856
+   "web_bytes": 8793,
+   "slot": "c2-s2"
   },
   {
    "id": "garden-c2-s3",
-   "sentence": "She cuts too much, and a small plant falls down.",
+   "sentence": "A small plant falls down, and the green leaves are on the ground.",
    "svg": "garden-c2-s3.svg",
    "web": "garden-c2-s3_web.png",
-   "web_bytes": 13625
+   "web_bytes": 6869,
+   "slot": "c2-s3"
   },
   {
    "id": "garden-c2-s4",
-   "sentence": "\"I am sorry,\" she says. Her eyes are wet.",
+   "sentence": "\"I am sorry,\" she says, and her eyes are wet.",
    "svg": "garden-c2-s4.svg",
    "web": "garden-c2-s4_web.png",
-   "web_bytes": 14192
+   "web_bytes": 6934,
+   "slot": "c2-s4"
   },
   {
    "id": "garden-c3-s1",
    "sentence": "\"Do not worry,\" the old man says. \"We plant it again.\"",
    "svg": "garden-c3-s1.svg",
    "web": "garden-c3-s1_web.png",
-   "web_bytes": 14176
+   "web_bytes": 10344,
+   "slot": "c3-s1"
   },
   {
    "id": "garden-c3-s2",
-   "sentence": "They plant it together, and it grows all summer.",
+   "sentence": "They plant it together near the wall, and he shows her how much water it needs.",
    "svg": "garden-c3-s2.svg",
    "web": "garden-c3-s2_web.png",
-   "web_bytes": 14584
+   "web_bytes": 10057,
+   "slot": "c3-s2"
   },
   {
    "id": "garden-c3-s3",
-   "sentence": "Every morning Hana brings water before school.",
+   "sentence": "The plant grows all summer, and it is the tallest one in the garden.",
    "svg": "garden-c3-s3.svg",
    "web": "garden-c3-s3_web.png",
-   "web_bytes": 10840
+   "web_bytes": 8109,
+   "slot": "c3-s3"
   },
   {
    "id": "garden-c3-s4",
-   "sentence": "In autumn, Hana brings her friends to see the garden.",
+   "sentence": "Every morning Hana brings water before school.",
    "svg": "garden-c3-s4.svg",
    "web": "garden-c3-s4_web.png",
-   "web_bytes": 16926
+   "web_bytes": 8754,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "garden-c4-s1",
+   "sentence": "In autumn she brings her friends to see the garden.",
+   "svg": "garden-c4-s1.svg",
+   "web": "garden-c4-s1_web.png",
+   "web_bytes": 10313,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "garden-c4-s2",
+   "sentence": "The old man gives each of them a small plant in a tin.",
+   "svg": "garden-c4-s2.svg",
+   "web": "garden-c4-s2_web.png",
+   "web_bytes": 10405,
+   "slot": "c4-s2"
   },
   {
    "id": "garden-c4-s3",
-   "sentence": "\"The plant that fell is the strongest,\" he says. \"That is normal.",
+   "sentence": "\"The plant that fell is the strongest,\" he says. \"That is normal.\"",
    "svg": "garden-c4-s3.svg",
    "web": "garden-c4-s3_web.png",
-   "web_bytes": 9722,
+   "web_bytes": 11367,
    "slot": "c4-s3"
+  },
+  {
+   "id": "garden-c4-s4",
+   "sentence": "Hana waters her own plant at home now, and it grows by her window.",
+   "svg": "garden-c4-s4.svg",
+   "web": "garden-c4-s4_web.png",
+   "web_bytes": 7094,
+   "slot": "c4-s4"
   }
  ]
 }
