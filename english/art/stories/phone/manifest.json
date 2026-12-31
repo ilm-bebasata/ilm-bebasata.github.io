@@ -1,0 +1,195 @@
+{
+ "story": "phone",
+ "title": "A Phone Call at Midnight",
+ "titleAr": "مكالمة نص الليل",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 26,
+ "sentences": [
+  {
+   "id": "phone-c1-s1",
+   "sentence": "The phone rang at midnight, and Salma woke up immediately.",
+   "svg": "phone-c1-s1.svg",
+   "web": "phone-c1-s1_web.png",
+   "web_bytes": 9048
+  },
+  {
+   "id": "phone-c1-s2",
+   "sentence": "Her brother was calling from the hospital.",
+   "svg": "phone-c1-s2.svg",
+   "web": "phone-c1-s2_web.png",
+   "web_bytes": 7993
+  },
+  {
+   "id": "phone-c1-s3",
+   "sentence": "Their father had fallen in the street, but he was not in danger.",
+   "svg": "phone-c1-s3.svg",
+   "web": "phone-c1-s3_web.png",
+   "web_bytes": 11104
+  },
+  {
+   "id": "phone-c1-s4",
+   "sentence": "She listened carefully and wrote the room number on her hand.",
+   "svg": "phone-c1-s4.svg",
+   "web": "phone-c1-s4_web.png",
+   "web_bytes": 7950
+  },
+  {
+   "id": "phone-c2-s1",
+   "sentence": "She put on a coat over her pyjamas and ran outside.",
+   "svg": "phone-c2-s1.svg",
+   "web": "phone-c2-s1_web.png",
+   "web_bytes": 7008
+  },
+  {
+   "id": "phone-c2-s2",
+   "sentence": "The street was empty, and the air was very cold.",
+   "svg": "phone-c2-s2.svg",
+   "web": "phone-c2-s2_web.png",
+   "web_bytes": 6503
+  },
+  {
+   "id": "phone-c2-s3",
+   "sentence": "There was no taxi, so she walked to the main road.",
+   "svg": "phone-c2-s3.svg",
+   "web": "phone-c2-s3_web.png",
+   "web_bytes": 7192
+  },
+  {
+   "id": "phone-c2-s4",
+   "sentence": "A man with a small van stopped and asked if she needed help.",
+   "svg": "phone-c2-s4.svg",
+   "web": "phone-c2-s4_web.png",
+   "web_bytes": 10778
+  },
+  {
+   "id": "phone-c2-s5",
+   "sentence": "She told him the name of the hospital, and he opened the door.",
+   "svg": "phone-c2-s5.svg",
+   "web": "phone-c2-s5_web.png",
+   "web_bytes": 10645
+  },
+  {
+   "id": "phone-c3-s1",
+   "sentence": "At the hospital, a nurse showed her the way to room 214.",
+   "svg": "phone-c3-s1.svg",
+   "web": "phone-c3-s1_web.png",
+   "web_bytes": 9596
+  },
+  {
+   "id": "phone-c3-s2",
+   "sentence": "Her father was lying with a bandage on his head and a smile on his face.",
+   "svg": "phone-c3-s2.svg",
+   "web": "phone-c3-s2_web.png",
+   "web_bytes": 7460
+  },
+  {
+   "id": "phone-c3-s3",
+   "sentence": "\"Why are you here?\" he asked. \"It is only a small fall.\"",
+   "svg": "phone-c3-s3.svg",
+   "web": "phone-c3-s3_web.png",
+   "web_bytes": 10003
+  },
+  {
+   "id": "phone-c3-s4",
+   "sentence": "Salma sat next to him and held his hand without speaking.",
+   "svg": "phone-c3-s4.svg",
+   "web": "phone-c3-s4_web.png",
+   "web_bytes": 9509
+  },
+  {
+   "id": "phone-c4-s1",
+   "sentence": "In the morning, her brother came with tea in a paper cup.",
+   "svg": "phone-c4-s1.svg",
+   "web": "phone-c4-s1_web.png",
+   "web_bytes": 9873
+  },
+  {
+   "id": "phone-c4-s2",
+   "sentence": "The doctor said their father could go home in two days.",
+   "svg": "phone-c4-s2.svg",
+   "web": "phone-c4-s2_web.png",
+   "web_bytes": 10908
+  },
+  {
+   "id": "phone-c4-s3",
+   "sentence": "Salma slept on two chairs for an hour, then she called her work.",
+   "svg": "phone-c4-s3.svg",
+   "web": "phone-c4-s3_web.png",
+   "web_bytes": 6624
+  },
+  {
+   "id": "phone-c5-s1",
+   "sentence": "A week later, her father came to her flat for lunch.",
+   "svg": "phone-c5-s1.svg",
+   "web": "phone-c5-s1_web.png",
+   "web_bytes": 10771
+  },
+  {
+   "id": "phone-c5-s2",
+   "sentence": "He walked slowly and laughed about the night.",
+   "svg": "phone-c5-s2.svg",
+   "web": "phone-c5-s2_web.png",
+   "web_bytes": 8540
+  },
+  {
+   "id": "phone-c5-s3",
+   "sentence": "\"You ran in the street at midnight,\" he said. \"You are crazy.\"",
+   "svg": "phone-c5-s3.svg",
+   "web": "phone-c5-s3_web.png",
+   "web_bytes": 9767
+  },
+  {
+   "id": "phone-c5-s4",
+   "sentence": "Salma put more food on his plate and said nothing.",
+   "svg": "phone-c5-s4.svg",
+   "web": "phone-c5-s4_web.png",
+   "web_bytes": 7362
+  },
+  {
+   "id": "phone-c5-s5",
+   "sentence": "Later, she put a small lamp near his bed and a paper with her number on the wall.",
+   "svg": "phone-c5-s5.svg",
+   "web": "phone-c5-s5_web.png",
+   "web_bytes": 8271
+  },
+  {
+   "id": "phone-c5-s6",
+   "sentence": "\"Call me first,\" she said. \"Not my brother.\"",
+   "svg": "phone-c5-s6.svg",
+   "web": "phone-c5-s6_web.png",
+   "web_bytes": 10547
+  },
+  {
+   "id": "phone-c5-s7",
+   "sentence": "Her father laughed and promised to be more careful on the stairs.",
+   "svg": "phone-c5-s7.svg",
+   "web": "phone-c5-s7_web.png",
+   "web_bytes": 6312
+  },
+  {
+   "id": "phone-c5-s8",
+   "sentence": "At night, Salma put her phone next to her bed for the first time in months.",
+   "svg": "phone-c5-s8.svg",
+   "web": "phone-c5-s8_web.png",
+   "web_bytes": 8702
+  },
+  {
+   "id": "phone-c5-s9",
+   "sentence": "She did not turn it off, and she slept deeply.",
+   "svg": "phone-c5-s9.svg",
+   "web": "phone-c5-s9_web.png",
+   "web_bytes": 8067
+  },
+  {
+   "id": "phone-c5-s10",
+   "sentence": "In the morning, the first message on the screen was from her father: \"Thank you.\"",
+   "svg": "phone-c5-s10.svg",
+   "web": "phone-c5-s10_web.png",
+   "web_bytes": 6988
+  }
+ ]
+}
