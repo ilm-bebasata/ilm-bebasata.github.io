@@ -205,7 +205,7 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Are you free?",
-      "ar": "هل أنت متفرّغ؟",
+      "ar": "هل أنت متاح؟",
       "note": ""
      },
      {
@@ -568,7 +568,7 @@ var STREET=[
       "sp": "Salem",
       "en": "I've taken it about as far as I can there. I need a bigger challenge.",
       "ar": "بلغت أقصى ما يمكنني هناك. أحتاج تحدياً أكبر.",
-      "note": "‏gone as far as I can = بلغت أقصى مدى ممكن."
+      "note": "‏taken it as far as I can = بلغت أقصى ما يمكنني هناك."
      }
     ]
    },
@@ -702,9 +702,9 @@ var STREET=[
     "sentences": [
      {
       "sp": "Sherif",
-      "en": "Salem, before we move on, I'd flag the timeline if I were you.",
-      "ar": "سالم، قبل أن نكمل، كنت سأنبّهك إلى الجدول الزمني.",
-      "note": "‏I'd flag it = كنت سأنبّه، نقد ملطَّف غير مباشر."
+      "en": "Salem, before we move on, I'd like to flag the timeline.",
+      "ar": "سالم، قبل أن نكمل، أريد أن أنبّه إلى الجدول الزمني.",
+      "note": "‏flag it = أنبّه إليه، نقد ملطَّف غير مباشر."
      },
      {
       "sp": "Salem",
@@ -782,8 +782,8 @@ var STREET=[
   ],
   "key": [
    {
-    "w": "I'd flag the timeline",
-    "ar": "كنت سأنبّه إلى الجدول الزمني"
+    "w": "flag the timeline",
+    "ar": "أنبّه إلى الجدول الزمني"
    },
    {
     "w": "with the greatest respect",
@@ -881,7 +881,7 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "He was clipped. You can't blame him for making the most of it.",
-      "ar": "لقد لُمِس. لا تلُمه على استغلالها.",
+      "ar": "كانت لمسة خفيفة. لا تلُمه على استغلالها.",
       "note": "‏clipped = لُمِس لمساً خفيفاً. وmaking the most of it = استغلها."
      },
      {
@@ -898,13 +898,13 @@ var STREET=[
      {
       "sp": "Salem",
       "en": "Soft? You're just bitter because you lost.",
-      "ar": "ليّنة؟ أنت فقط سيّئ المزاج لأنك خسرت.",
+      "ar": "ليّنة؟ أنت مُرّ لأنك خسرت فحسب.",
       "note": "‏bitter = سيّئ المزاج من الخسارة."
      },
      {
       "sp": "Hassan",
       "en": "I'm not bitter, I'm realistic. We were robbed.",
-      "ar": "لست سيّئ المزاج، أنا واقعي. لقد سُرِقنا.",
+      "ar": "لست مُرًّا، أنا واقعي. لقد سُرِقنا.",
       "note": "‏We were robbed = سُرِق منا المباراة، تعبير شائع."
      },
      {
@@ -987,7 +987,7 @@ var STREET=[
    },
    {
     "w": "bitter",
-    "ar": "سيّئ المزاج"
+    "ar": "مُرّ من الخسارة"
    }
   ],
   "gloss": {
@@ -1002,7 +1002,7 @@ var STREET=[
    "rolling about": "يتقلّب على الأرض",
    "penalty": "ركلة جزاء",
    "ref": "الحكم",
-   "bitter": "سيّئ المزاج"
+   "bitter": "مُرّ من الخسارة"
   },
   "section": "series",
   "sectionAr": "حكايات من الشارع",
@@ -1196,9 +1196,9 @@ var STREET=[
      },
      {
       "sp": "Tarek",
-      "en": "Sorry, I don't have small money.",
-      "ar": "عذراً، ليس معي نقود صغيرة.",
-      "note": "‏small money = نقود صغيرة أو فكّة."
+      "en": "Sorry, I've only got a twenty.",
+      "ar": "عذراً، معي ورقة عشرين فقط.",
+      "note": "‏I've only got a twenty = معي ورقة عشرين فقط، لا فكّة معي."
      }
     ]
    },
@@ -1207,8 +1207,8 @@ var STREET=[
     "sentences": [
      {
       "sp": "Driver",
-      "en": "That's okay. I can change a twenty.",
-      "ar": "لا بأس. أستطيع تفكيك ورقة عشرين.",
+      "en": "That's okay. I can change that.",
+      "ar": "لا بأس. أستطيع تفكيكها.",
       "note": "‏change = أفكّ وأعطي الباقي."
      },
      {
@@ -1240,8 +1240,8 @@ var STREET=[
   ],
   "key": [
    {
-    "w": "small money",
-    "ar": "نقود صغيرة"
+    "w": "I've only got a twenty",
+    "ar": "معي ورقة عشرين فقط"
    },
    {
     "w": "Where to?",
@@ -1289,7 +1289,6 @@ var STREET=[
    }
   ],
   "gloss": {
-   "small money": "نقود صغيرة",
    "Where to?": "إلى أين؟",
    "How many stops": "كم محطة",
    "excuse me": "عن إذنك",
@@ -1300,7 +1299,8 @@ var STREET=[
    "sorry": "عذراً",
    "university": "الجامعة",
    "tell": "يخبر",
-   "great": "عظيم"
+   "great": "عظيم",
+   "i've only got a twenty": "معي ورقة عشرين فقط"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -2159,8 +2159,8 @@ var STREET=[
      {
       "sp": "Adel",
       "en": "Fingers crossed. Anyway, how's the new job going?",
-      "ar": "لنرجُ ذلك. على أي حال، كيف يسير العمل الجديد؟",
-      "note": "‏Fingers crossed = لنرجُ ذلك، تُقال حين نتمنى شيئاً."
+      "ar": "نتمنى ذلك. على أي حال، كيف يسير العمل الجديد؟",
+      "note": "‏Fingers crossed = نتمنى ذلك، تُقال حين نتمنى شيئاً."
      },
      {
       "sp": "Nabil",
@@ -2219,7 +2219,7 @@ var STREET=[
    },
    {
     "w": "fingers crossed",
-    "ar": "لنرجُ ذلك"
+    "ar": "نتمنى ذلك"
    },
    {
     "w": "can't complain",
@@ -2264,7 +2264,6 @@ var STREET=[
   ],
   "gloss": {
    "tell me about it": "لا تسأل، أعرف",
-   "fingers crossed": "لنرجُ ذلك",
    "can't complain": "لا شكوى",
    "settling in": "يتأقلم",
    "give me a shout": "نادِني",
@@ -2274,7 +2273,8 @@ var STREET=[
    "i'd better get going": "من الأفضل أن أذهب",
    "hours": "ساعات العمل",
    "pay": "الأجر",
-   "job": "عمل"
+   "job": "عمل",
+   "fingers crossed": "نتمنى ذلك"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -2331,7 +2331,7 @@ var STREET=[
      {
       "sp": "Fady",
       "en": "Everyone starts somewhere. Warm up first.",
-      "ar": "كلنا بدأنا من مكان. سخّن أولاً.",
+      "ar": "كل أحد يبدأ من نقطة ما. سخّن أولاً.",
       "note": "‏Everyone starts somewhere = كلنا بدأنا من الصفر، تُقال للتشجيع."
      }
     ]
@@ -2965,7 +2965,7 @@ var STREET=[
      {
       "sp": "Nader",
       "en": "Hi, I'm checking in for the six-forty to Rome.",
-      "ar": "مرحباً، أسجّل الوصول لرحلة السادسة وأربعين إلى روما.",
+      "ar": "مرحباً، أسجّل الوصول لرحلة السادسة وأربعين دقيقة إلى روما.",
       "note": ""
      },
      {
@@ -3350,7 +3350,7 @@ var STREET=[
      {
       "sp": "Wael",
       "en": "A soup would go down well.",
-      "ar": "حساء سيكون لطيفاً.",
+      "ar": "حساء سيكون مستساغاً.",
       "note": "‏go down well = تكون مستساغة، تعبير بريطاني."
      },
      {
@@ -3665,7 +3665,7 @@ var STREET=[
      {
       "sp": "Ziad",
       "en": "Go on, spill. What's the catch?",
-      "ar": "هيا، احكِ. ما الخفاء؟",
+      "ar": "هيا، احكِ. وما المشكلة المخفية؟",
       "note": "‏spill = احكِ وتكلّم. وWhat's the catch? = ما المشكلة الخفية؟"
      },
      {
@@ -3683,7 +3683,7 @@ var STREET=[
      {
       "sp": "Tamer",
       "en": "In the summer, God willing. I've got it pencilled in.",
-      "ar": "في الصيف إن شاء الله. وضعتها في الحساب.",
+      "ar": "في الصيف إن شاء الله. ومحدّدها مبدئياً.",
       "note": "‏pencilled in = محدَّدة مبدئياً، قد تتغير."
      },
      {
@@ -3704,7 +3704,7 @@ var STREET=[
   "key": [
    {
     "w": "a sight for sore eyes",
-    "ar": "لقد اشتقت إليك"
+    "ar": "منظر يفرّح القلب"
    },
    {
     "w": "gone native",
@@ -3731,8 +3731,8 @@ var STREET=[
     "ar": "على حسابي"
    },
    {
-    "w": "change a bit",
-    "ar": "يتغيّر كثيراً"
+    "w": "haven't changed a bit",
+    "ar": "لم تتغيّر قيد أنملة"
    },
    {
     "w": "pencilled in",
@@ -3752,7 +3752,6 @@ var STREET=[
    }
   ],
   "gloss": {
-   "a sight for sore eyes": "لقد اشتقت إليك",
    "gone native": "صار كأنه منهم",
    "rosy": "وردي",
    "cracked up to be": "كما يُقال عنه",
@@ -3763,7 +3762,8 @@ var STREET=[
    "pencilled in": "محدّد مبدئياً",
    "don't let me down": "لا تخيّب أملي",
    "accent": "لكنة",
-   "miss": "يشتاق"
+   "miss": "يشتاق",
+   "a sight for sore eyes": "منظر يفرّح القلب"
   },
   "section": "situations",
   "sectionAr": "مواقف",
@@ -3956,7 +3956,7 @@ var STREET=[
      {
       "sp": "Emad",
       "en": "So what am I actually walking into?",
-      "ar": "إذن إلى ماذا أدخل فعلاً؟",
+      "ar": "إذن إلى ماذا أنا داخل فعلاً؟",
       "note": "‏walking into = داخل على، ما سأستلمه."
      },
      {
@@ -4263,7 +4263,6 @@ var STREET=[
   "order": 20
  }
 ]
-
 /* ---- دمج الباكدج في التطبيق الحالي (لو STORIES موجود) ---- */
 ;(function () {
   var i;
