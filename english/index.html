@@ -2627,7 +2627,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=128"></script>
+<script src="hk-build.js?v=129"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2744,7 +2744,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script defer src="hk-word-base-ar.js?v=2"></script>
 <script defer src="hk-word-ar-extra.js?v=2"></script>
 <script defer src="hk-app-feel.js?v=4"></script>
-<script src="hk-defer.js?v=17"></script>
+<script src="hk-defer.js?v=18"></script>
 <script defer src="hk-covers.js?v=5"></script>
 <script defer src="hk-audio-ids.js?v=6"></script>
 <script defer src="hk-audio.js?v=19"></script>
@@ -2804,10 +2804,10 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
       var rawBefore=s.slice(0,off), rawAfter=s.slice(off+m.length);
       if(isLatinWord(lastWord(rawBefore))||isLatinWord(firstWord(rawAfter))){ return m; }
       var before=rawBefore.replace(/\s+$/,''), after=rawAfter.replace(/^\s+/,'');
-      if(AR.test(before.slice(-1))||AR.test(after.slice(0,1))){ return arDigits(m); }
+      if(AR.test(before.slice(-1))||AR.test(after.slice(0,1))){ return m; /* كل الأرقام لاتينية: مفيش تحويل لعربي-هندي */ }
       var ctx=ctxText(node);
       if(!ctx&&node&&node.parentNode){ ctx=node.parentNode.textContent||''; }
-      if(AR.test(ctx)){ return arDigits(m); }
+      if(AR.test(ctx)){ return m; /* كل الأرقام لاتينية: مفيش تحويل لعربي-هندي */ }
       return m;
     });
   }

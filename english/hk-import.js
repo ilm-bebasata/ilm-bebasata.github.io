@@ -235,13 +235,26 @@
     title("بنقرا الملف…");
     prog(4, "بنفتح الملف…");
     var fr = new FileReader();
-    fr.onload = function () { S._data = new Uint8Array(fr.result); readPdf(S._data.slice()); };
+    fr.onload = function () {
+      var d = new Uint8Array(fr.result);
+      /* ملف مش PDF (نص أو صورة اتغيّر امتدادها): بنقوله بالاسم بدل ما البانل يقفل
+         من غير أي رسالة. أول ٥ بايت لازم تكون %PDF-. */
+      var head = "";
+      try { head = String.fromCharCode.apply(null, d.slice(0, 5)); } catch (e) { head = ""; }
+      if (head.indexOf("%PDF-") !== 0) {
+        S.busy = false;
+        fail("الملف ده مش PDF", "الملف اللي اخترته اسمه .pdf بس محتواه مش PDF. اختار ملف PDF حقيقي، أو حوّله PDF الأول.");
+        return;
+      }
+      S._data = d; readPdf(d.slice());
+    };
     fr.onerror = function () { S.busy = false; fail("الملف ما اتقراش من الجهاز"); };
     fr.readAsArrayBuffer(file);
   }
 
   function fail(msg, extra) {
     S.busy = false;
+    try { var bx = $("hkimp"); if (bx) { bx.classList.add("on"); } } catch (e) {}
     body('<div class="card warn"><h3>مشكلة</h3><p>' + esc(msg) + "</p>" + (extra ? '<p class="stat">' + esc(extra) + "</p>" : "") +
       '</div><button class="ghost" id="hkimpBack">رجوع</button>');
     var b = $("hkimpBack"); if (b) b.onclick = stepPick;
