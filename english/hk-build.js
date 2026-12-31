@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var BUILD = '1.0.14 · build 94 · 2026-12-31';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
+  var BUILD = '1.0.15 · build 95 · 2026-12-31';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
   var KEY = 'hk_build';
   window.HK_BUILD = BUILD;
 
@@ -17,7 +17,12 @@
     try {
       if (window.caches && caches.keys) {
         jobs.push(caches.keys().then(function (keys) {
-          return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+          return Promise.all(keys.map(function (k) {
+            /* كاش الصوت بيتحفظ بين البيلدات: كان بيتشال مع كل نسخة، فالمستخدم
+               بيعيد تحميل كل حاجة سمعها. الملفات نفسها بتتحكم في نسختها. */
+            if (k.indexOf('hk-audio-') === 0) { return Promise.resolve(); }
+            return caches.delete(k);
+          }));
         }).catch(function () {}));
       }
     } catch (e) {}
