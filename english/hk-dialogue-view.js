@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-dialogue-view.js · v1
+   حكايات · hk-dialogue-view.js · v2
    شاشة المحادثة تبقى محادثة (شكوى محمد، ٢٣ ديسمبر): «الجمل ورا بعضها
    متعرفش مين اللي بيتكلم».
    - كل سطر يبدأ ببادج اسم المتكلم (أو A / B لو مش معروف).
@@ -11,8 +11,8 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.__hkdv) { return; }
-  window.__hkdv = 1;
+  if (window.__hkdv >= 2) { return; }
+  window.__hkdv = 2;
 
   var COLORS = ['#2f6f4f', '#2b4f74', '#6b3f6e', '#7a4a20'];
   var NAMES = ['A', 'B', 'C', 'D'];
@@ -33,6 +33,20 @@
       '#rText .sent.hkdv .hkdv-spk-ar{display:block;font:800 10.5px/1 Cairo,system-ui,sans-serif;' +
         'opacity:.75;margin-top:2px}';
     (document.head || document.documentElement).appendChild(st);
+  }
+
+  /* اسم المتكلم من بيانات السطر نفسه (sentences[i].sp).
+     القارئ بيرسم الجملة الإنجليزية بس، فالنص مفيهوش «اسم:» — القصّ على
+     النص كان بيرجع دايمًا فاضي والبادج يبقى A/B بالتبادل حتى لو المتكلم
+     واحد في سطرين ورا بعض. */
+  function speakerName(story, i) {
+    try {
+      var ch = (window.R && R.story === story) ? story.chapters[R.ch] : null;
+      if (!ch) { ch = story.chapters[0]; }
+      var sen = ch && ch.sentences ? ch.sentences[i] : null;
+      if (sen && sen.sp) { return String(sen.sp).replace(/\s+/g, ' ').trim(); }
+    } catch (e) {}
+    return '';
   }
 
   function speakerOf(sent) {
@@ -82,9 +96,11 @@
     for (var i = 0; i < sents.length; i++) {
       var s = sents[i];
       if (s.classList.contains('hkdv')) { continue; }
+      var idx = parseInt(s.getAttribute('data-s'), 10);
+      var name = speakerName(story, isNaN(idx) ? i : idx);
       var sp = speakerOf(s);
-      var name = sp.name;
       if (sp.cut) { cutChars(s, sp.cut); }
+      if (!name) { name = sp.name; }
       if (!name) { name = NAMES[order.length % 2]; }
       if (byName[name] == null) { byName[name] = order.length; order.push(name); }
       var side = byName[name] % 2 === 0 ? 'hkdv-r' : 'hkdv-l';
@@ -126,7 +142,7 @@
   }
 
   function boot() { css(); hook(); setInterval(hook, 1500); }
-  window.HKDialogueView = { paint: paint, speakerOf: speakerOf };
+  window.HKDialogueView = { paint: paint, speakerOf: speakerOf, speakerName: speakerName };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
   else { boot(); }
 })();
