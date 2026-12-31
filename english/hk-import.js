@@ -115,7 +115,7 @@
       "#hkimp .bar i{display:block;height:100%;width:0;background:#22d3b8;transition:width .25s}",
       "#hkimp .warn{background:#3a2410;border-color:#7a4a12;color:#ffd7a1}",
       "#hkimp .stat{font-size:13px;color:#8fa3b8;display:block;line-height:1.7}",
-      "#hkimp .stat bdi,#hkimp .stat span{display:inline!important;unicode-bidi:isolate}",
+      "#hkimp .stat bdi,#hkimp .stat span,#hkimp .stat b{display:inline!important;unicode-bidi:isolate}",
       "#hkimp .lvl{display:flex;gap:6px;flex-wrap:wrap}",
       "#hkimp .lvl button{padding:9px 13px;border-radius:10px;border:1px solid #24344a;background:#152130;color:#e8eef5;font-size:14px}",
       "#hkimp .lvl button.on{background:#22d3b8;color:#04211d;border-color:#22d3b8;font-weight:700}"
@@ -671,13 +671,13 @@
       '<span class="pill">' + S.pages + ' صفحة</span>' +
       (S.pdfTotal && S.pdfTotal > S.pages ? '<span class="pill" style="background:rgba(255,138,60,.18);border-color:rgba(255,138,60,.5);color:#FFC48A">الملف ' + S.pdfTotal + ' صفحة — بنقرا أول ' + S.pages + ' بس</span>' : '') +
       '<span class="pill">' + words + ' كلمة إنجليزي</span>' +
-      (S.ocr && S.conf != null ? '<span class="pill">دقة الـOCR ≈ ' + S.conf + '%</span>' : '') +
+      (S.ocr && S.conf != null ? '<span class="pill" data-hk-td-skip>دقة الـOCR ≈ <b lang="en" dir="ltr">' + S.conf + '</b>%</span>' : '') +
       '</div>' +
       (S.ocr ? '<p class="stat">نص الـOCR بيطلع فيه غلطات، خصوصًا في العربي. صحّح اللي تشوفه غلط قبل ما يتحوّل درس.</p>' : '') +
       (S.hand && S.hand.hand ? '<div class="card warn" style="margin:8px 0;border-color:rgba(255,138,60,.6)">' +
         '<h3 style="margin:0 0 6px">يبدو إن الكتاب مكتوب بخط إيد ✍️</h3>' +
-        '<p class="stat" style="margin:0">التعرف على الحروف هنا بيتلخبط — <b>' + S.hand.known +
-        '%</b> بس من الكلمات معروفة' + (S.hand.ocrConf != null ? '، ودقة الـOCR <b>' + S.hand.ocrConf + '%</b>' : '') +
+        '<p class="stat" style="margin:0">التعرف على الحروف هنا بيتلخبط — <b data-hk-td-skip>' + S.hand.known +
+        '%</b> بس من الكلمات معروفة' + (S.hand.ocrConf != null ? '، ودقة الـOCR <b data-hk-td-skip lang="en" dir="ltr">' + S.hand.ocrConf + '%</b>' : '') +
         ' (المطبوع النضيف بيعدّي ٧٥٪ ودقته فوق ٨٥٪). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.n ? '<p class="stat" style="color:#9BE3A8">صحّحنا <b>' + S.ocrFix.n + '</b> كلمة OCR مش متأكدين منها: ' +
         S.ocrFix.fixes.slice(0, 8).map(function (f) { return '<bdi dir="ltr">' + esc(f[0]) + '→' + esc(f[1]) + '</bdi>'; }).join(" · ") + '</p>' : '') +
@@ -686,8 +686,10 @@
         try {
           var st = vocabStats(S.text);
           if (!st.total) return '';
-          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + latNum(st.total) + '</b> كلمة مختلفة في الملف · <b>' +
-            latNum(st.known) + '</b> معروفة عندنا · <b>' + latNum(st.need) + '</b> محتاجة ترجمة</p>';
+          return '<p class="stat" id="hkimpVocabStat" data-hk-td-skip style="margin-top:6px">' +
+            '<b lang="en" dir="ltr">' + latNum(st.total) + '</b> كلمة مختلفة · ' +
+            '<b lang="en" dir="ltr">' + latNum(st.known) + '</b> معروفة · ' +
+            '<b lang="en" dir="ltr">' + latNum(st.need) + '</b> محتاجة ترجمة</p>';
         } catch (e) { return ''; }
       })() +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
