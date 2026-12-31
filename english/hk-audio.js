@@ -14,7 +14,7 @@
   ];
   var NET_TIMEOUT = 7000;   /* مهلة قصيرة: مفيش انتظار للأبد ورا «بنجهّز الصوت…» */
   /* v3: تسجيلات الحوارات اتولدت من جديد (الأسطر الرقمية اللي كانت من غير توقيت) */
-  var CACHE = "hk-audio-v4";
+  var CACHE = "hk-audio-v5";
   var ids = window.HK_AUDIO_IDS || [];
   var mem = {};       // id -> {url, map, total, words}
   var wmap = {};      // id -> { "ch:si" -> [{w,start,end}] }  (توقيت الكلمات، بيتحمّل مرة واحدة)
@@ -41,7 +41,7 @@
     if (window.caches && caches.keys) {
       caches.keys().then(function (ks) {
         for (var i = 0; i < ks.length; i++) {
-          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v2" || ks[i] === "hk-audio-v3") { caches.delete(ks[i]); }
+          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v2" || ks[i] === "hk-audio-v3" || ks[i] === "hk-audio-v4") { caches.delete(ks[i]); }
         }
       }).catch(function () {});
     }
