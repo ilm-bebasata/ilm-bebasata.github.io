@@ -222,7 +222,7 @@
   /* علامة «الفصل الحالي اتقفل» + وقت فتح الفصل.
      ليه: نداء finish() زيادة (أو نداءين ورا بعض) كان بيعدّي الفصل اللي بعده
      ويسيب الشاشة على فصل تالت والصوت واقف. finish لازم تكون idempotent. */
-  var finishedFor = null, chOpenTs = 0, chStartAt = 0;
+  var finishedFor = null, chOpenTs = 0, chStartAt = 0, endedNow = false;
 
   function finish() {
     var st0 = (window.R && R.story) || null;
@@ -231,8 +231,8 @@
     /* نفس الفصل اتقفل قبل كده: أي نداء تاني يتجاهل */
     if (finishedFor === key) return;
     if (!playing) return;
-    /* الفصل لسه فاتح من لحظة ومتقدّمناش فيه: نداء زيادة، مش نهاية حقيقية */
-    if (el && !el.ended && (Date.now() - chOpenTs) < 1500 && (el.currentTime - chStartAt) < 0.8) return;
+    /* نداء جاي مش من نهاية حقيقية، والفصل لسه فاتح ومتقدّمناش فيه: نداء زيادة */
+    if (!endedNow && el && !el.ended && (Date.now() - chOpenTs) < 1500 && (el.currentTime - chStartAt) < 0.8) return;
     finishedFor = key;
     playing = false;
     stopAt = 0;
@@ -299,7 +299,7 @@
     a.src = d.url;
     /* ended معناها الفصل خلص فعلاً: بنتأكد إن الحالة «شغّال» قبل finish،
        لأن play() ممكن تترفض لثانية (autoplay) وتسيب العلم false والصوت شغال. */
-    a.onended = function () { playing = true; finish(); };
+    a.onended = function () { endedNow = true; playing = true; finish(); endedNow = false; };
     a.ontimeupdate = onTime;
     stopAt = 0;
     finishedFor = null;          /* فصل جديد: الفلاج بيتصفّر علشان الإعادة تشتغل */
