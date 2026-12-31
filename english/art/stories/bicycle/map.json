@@ -1,0 +1,1 @@
+{"v": 1, "story": "bicycle", "frames": 19, "map": {"1:2": "bicycle-c1-s2_web.png", "1:3": "bicycle-c2-s1_web.png", "2:1": "bicycle-c2-s2_web.png", "2:2": "bicycle-c2-s3_web.png", "2:5": "bicycle-c2-s5_web.png", "3:1": "bicycle-c3-s1_web.png", "4:1": "bicycle-c4-s5_web.png"}, "missing": ["1:1", "2:3", "2:4", "3:2", "3:3", "3:4", "4:2", "4:3", "4:4"]}
