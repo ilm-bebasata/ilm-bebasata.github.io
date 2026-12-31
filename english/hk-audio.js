@@ -518,13 +518,31 @@
         if (pr && pr.then) {
           pr.then(function (ok) {
             if (ok) { return; }
+            /* السطر مالوش تسجيل: يتظلل هو نفسه ويتقرا بـTTS — ممنوع التظليل يروح لسطر تاني */
             try { stop(); } catch (x) {}
             try { hlClear(); } catch (x) {}
+            try { sen.classList.add("on"); } catch (x) {}
+            var txt = "";
             try {
-              sen.classList.add("hk-noaudio");
-              setTimeout(function () { sen.classList.remove("hk-noaudio"); }, 1600);
-            } catch (x) {}
-            try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
+              var ch0 = R.story.chapters[R.ch];
+              var sn = ch0 && ch0.sentences && ch0.sentences[si];
+              txt = (sn && sn.en) || sen.textContent || "";
+            } catch (x) { txt = sen.textContent || ""; }
+            var hasTts = false;
+            try { hasTts = !!(window.speechSynthesis); } catch (x) {}
+            if (hasTts && txt) {
+              try {
+                window.speak(txt, "en-US", (window.R && R.rate) || 1, function () {
+                  try { sen.classList.remove("on"); } catch (x) {}
+                });
+              } catch (x) {
+                try { sen.classList.remove("on"); } catch (x) {}
+                try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
+              }
+            } else {
+              try { sen.classList.remove("on"); } catch (x) {}
+              try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
+            }
           });
         }
       }
