@@ -23,7 +23,17 @@
   var playing = false;
   var stopAt = 0;
 
-  function has(id) { return ids.indexOf(id) >= 0; }
+  /* قصة طويلة متقسّمة فصول: ملف صوت لكل فصل اسمه <id>-chN */
+  function has(id) {
+    if (ids.indexOf(id) >= 0) { return true; }
+    for (var i = 0; i < ids.length; i++) { if (ids[i].indexOf(id + '-ch') === 0) { return true; } }
+    return false;
+  }
+  function aidFor(id, ch) {
+    if (ids.indexOf(id) >= 0) { return id; }
+    var alt = id + '-ch' + (((ch | 0) + 1));
+    return ids.indexOf(alt) >= 0 ? alt : null;
+  }
 
   /* كاش النسخة القديمة (نفس الأسماء بمحتوى مختلف) بيتشال بالكامل */
   try {
@@ -232,15 +242,17 @@
 
   async function playChapter(st, ch, btn) {
     if (!st || !has(st.id)) return false;
+    var aid = aidFor(st.id, ch);
+    if (!aid) return false;
     var d;
-    if (!mem[st.id]) {
+    if (!mem[aid]) {
       busy(btn, true);
-      try { d = await load(st.id); } catch (e) { busy(btn, false); audioFailed(st, btn); return false; }
+      try { d = await load(aid); } catch (e) { busy(btn, false); audioFailed(st, btn); return false; }
       busy(btn, false);
     } else {
-      d = mem[st.id];
+      d = mem[aid];
     }
-    curId = st.id;
+    curId = aid;
     var r = rangeOf(d, ch);
     if (!r) return false;
     var a = audio();
@@ -259,13 +271,15 @@
 
   async function playSentence(st, ch, si) {
     if (!st || !has(st.id)) return false;
-    if (!mem[st.id]) { try { await load(st.id); } catch (e) { return false; } }
-    var d = mem[st.id], s = null;
+    var aid = aidFor(st.id, ch);
+    if (!aid) return false;
+    if (!mem[aid]) { try { await load(aid); } catch (e) { return false; } }
+    var d = mem[aid], s = null;
     for (var i = 0; i < d.map.length; i++) {
       if (d.map[i].ch === ch && d.map[i].si === si) { s = d.map[i]; break; }
     }
     if (!s) return false;
-    curId = st.id;
+    curId = aid;
     var a = audio();
     a.src = d.url;
     a.onended = null;
