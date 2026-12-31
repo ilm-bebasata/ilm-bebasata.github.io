@@ -55,10 +55,15 @@
     try { document.dispatchEvent(new CustomEvent("hk-stories-loaded")); } catch (e) {}
   }
 
-  function levelDone(L) {
-    state[L] = "done"; mergeLevel(L); refresh();
+  function levelDone(L, failed) {
+    /* مستوى بيفشل أو entry وحش ما يوقفش السلسلة: الكولباكات بتشتغل في كل
+       الحالات، وأي مستوى يخلص بنضمن إن الـprefetch ماشي. */
+    state[L] = failed ? "error" : "done";
+    try { if (!failed) { mergeLevel(L); } } catch (e) { state[L] = "error"; }
+    try { refresh(); } catch (e) {}
     var q = waiting[L] || []; waiting[L] = [];
     for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+    try { if (!started) { start(); } } catch (e) {}
   }
 
   function loadLevel(L, cb) {
@@ -70,7 +75,8 @@
     var s = document.createElement("script");
     s.src = "stories-text-" + L + ".js" + VER;
     s.async = true;
-    s.onload = s.onerror = function () { levelDone(L); };
+    s.onload = function () { levelDone(L, false); };
+    s.onerror = function () { setTimeout(function () { levelDone(L, true); }, 0); };
     document.head.appendChild(s);
   }
 
