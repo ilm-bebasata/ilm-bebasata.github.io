@@ -1,0 +1,83 @@
+{
+ "story": "market",
+ "title": "At the Market",
+ "titleAr": "في السوق",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 10,
+ "sentences": [
+  {
+   "id": "market-c1-s1",
+   "sentence": "Every Saturday, Nour goes with her mother to the old market.",
+   "svg": "market-c1-s1.svg",
+   "web": "market-c1-s1_web.png",
+   "web_bytes": 10191
+  },
+  {
+   "id": "market-c1-s2",
+   "sentence": "The market is loud: people call, and cars wait at the corner.",
+   "svg": "market-c1-s2.svg",
+   "web": "market-c1-s2_web.png",
+   "web_bytes": 10864
+  },
+  {
+   "id": "market-c1-s3",
+   "sentence": "Her mother buys tomatoes, onions, and fresh bread.",
+   "svg": "market-c1-s3.svg",
+   "web": "market-c1-s3_web.png",
+   "web_bytes": 10306
+  },
+  {
+   "id": "market-c2-s1",
+   "sentence": "Nour stops to look at a yellow bird in a cage.",
+   "svg": "market-c2-s1.svg",
+   "web": "market-c2-s1_web.png",
+   "web_bytes": 6904
+  },
+  {
+   "id": "market-c2-s2",
+   "sentence": "When she turns, her mother is not there.",
+   "svg": "market-c2-s2.svg",
+   "web": "market-c2-s2_web.png",
+   "web_bytes": 4648
+  },
+  {
+   "id": "market-c2-s3",
+   "sentence": "Her heart beats fast. She wants to cry.",
+   "svg": "market-c2-s3.svg",
+   "web": "market-c2-s3_web.png",
+   "web_bytes": 5219
+  },
+  {
+   "id": "market-c2-s4",
+   "sentence": "Then she remembers: \"If we get lost, wait by the bread shop.\"",
+   "svg": "market-c2-s4.svg",
+   "web": "market-c2-s4_web.png",
+   "web_bytes": 7392
+  },
+  {
+   "id": "market-c3-s1",
+   "sentence": "She walks to the bread shop and stands still.",
+   "svg": "market-c3-s1.svg",
+   "web": "market-c3-s1_web.png",
+   "web_bytes": 5882
+  },
+  {
+   "id": "market-c3-s2",
+   "sentence": "Five minutes later, her mother runs to her and holds her.",
+   "svg": "market-c3-s2.svg",
+   "web": "market-c3-s2_web.png",
+   "web_bytes": 8518
+  },
+  {
+   "id": "market-c3-s3",
+   "sentence": "\"You remembered,\" her mother says. \"I am proud of you.\"",
+   "svg": "market-c3-s3.svg",
+   "web": "market-c3-s3_web.png",
+   "web_bytes": 9033
+  }
+ ]
+}
