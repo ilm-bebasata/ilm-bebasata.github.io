@@ -742,6 +742,20 @@ body:has(#s-ex.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-quiz.on) #hk
 /* المشغّل المسجّل بقى هو الواجهة: بنخفي بس المشغّل القديم بتاع VOA جوه .audwrap */
 #rAudio .audwrap{display:none!important}
 
+/* ===== موبايل بالعرض (landscape): الصورة ممنوع تاخد الشاشة كلها =====
+   على 844×390 كانت صورة القارئ بتدفن النص، وزرار «ابدأ» في المكتبة ينزل تحت الحافة. */
+@media (orientation:landscape) and (max-height:520px){
+  #s-read .reader-art{max-height:26vh!important;height:auto!important;overflow:hidden!important;margin:0 auto 4px!important}
+  #s-read .reader-art svg{max-height:26vh!important;height:auto!important;width:100%!important}
+  #s-read.hk-paged .reader-art{max-height:24vh!important}
+  #s-lib .hl2-head{margin-bottom:4px!important}
+  #s-lib .hl2-cont{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 10px!important}
+  #s-lib .hl2-contcv{flex:0 0 auto!important;width:30vw!important;max-height:30vh!important;overflow:hidden!important}
+  #s-lib .hl2-contcv svg,#s-lib .hl2-contcv img{max-height:30vh!important;height:auto!important}
+  #s-lib .hl2-contbd{padding:6px 8px!important;min-width:0!important}
+  #s-lib .hl2-go{margin-top:4px!important}
+}
+
 /* v36: contrast fixes measured on the live page */
 #pGems{color:#7FD8F5}
 #pHearts{color:#FF9A9A}
@@ -2627,7 +2641,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=135"></script>
+<script src="hk-build.js?v=136"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
