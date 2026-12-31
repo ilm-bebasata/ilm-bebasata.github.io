@@ -357,20 +357,29 @@
     var list = all.filter(function (s) { return LV === "all" || s.level === LV; });
     h += '<div class="hkp-sub">' + list.length + " درس متاح</div>";
     list.forEach(function (s) {
-      var n = Math.min(5, Math.max(keyWords(s).length, 5));
+      var kk = keyWords(s).length, ww = (typeof wordsOf === 'function' ? wordsOf(s).length : 0);
+      var n = Math.min(5, Math.max(kk, ww, 4));
       h += '<button type="button" class="hkp-card hkp-tile" style="margin-bottom:9px" data-story="' + esc(s.id) + '">' +
         '<span class="hkp-tile-t"><b>' + lat(s.title) + "</b>" +
         '<span>' + esc(s.titleAr || "") + "</span></span>" +
         '<span class="hkp-chip">' + esc(s.level || "") + "</span>" +
-        '<span class="hkp-due">' + n + " أسئلة</span></button>";
+        '<span class="hkp-due">' + (s.hasText === 0 ? "بينزل…" : n + " أسئلة") + "</span></button>";
     });
     body(h);
   }
 
   /* ---------- تشغيل الاختبار ---------- */
-  function startQuiz(storyId) {
+  function startQuiz(storyId, tries) {
     var st = stories().filter(function (s) { return s.id === storyId; })[0];
     if (!st) { toast("الدرس مش موجود"); return; }
+    /* النص ممكن يكون لسه ما نزلش (كان بينزل A1 بس). بنجيب مستوى الدرس
+       ونحاول تاني بدل ما نقول «مفيش كلمات» وهو موجود. */
+    tries = tries || 0;
+    if (st.hasText === 0 && tries < 2 && window.HKStoryLoader && HKStoryLoader.load) {
+      toast("بنجهّز الدرس…");
+      HKStoryLoader.load(st.level, function () { startQuiz(storyId, tries + 1); });
+      return;
+    }
     var q = buildQuiz(st);
     if (!q) { toast("الدرس ده مفيهوش كلمات كفاية للاختبار"); return; }
     Q = q;
