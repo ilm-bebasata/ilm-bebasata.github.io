@@ -13,7 +13,7 @@
  */
 (function () {
   'use strict';
-  var BUILD = '1.0.43 · build 124 · 2026-12-31';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
+  var BUILD = '1.0.44 · build 125 · 2026-12-31';           /* بيتغير مع كل بيلد: <versionName>-<versionCode> */
   var KEY = 'hk_build';
   var WARM_KEY = 'hk_warm_build';
   window.HK_BUILD = BUILD;
@@ -65,12 +65,13 @@
     b.setAttribute('dir', 'rtl');
     b.setAttribute('role', 'status');
     b.textContent = 'مفيش نت · التطبيق شغال من النسخة المحفوظة';
-    b.style.cssText = 'position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));'
-      + 'z-index:2147483000;padding:10px 14px;border-radius:14px;background:#233A40;color:#BFE9E1;'
+    /* الشريط بقى في مسار الصفحة مش فوقها: كان position:fixed بيغطي هيدر التطبيق */
+    b.style.cssText = 'position:relative;margin:8px 10px 0;'
+      + 'padding:10px 14px;border-radius:14px;background:#233A40;color:#BFE9E1;'
       + 'border:1px solid rgba(63,212,192,.35);font:700 13px/1.45 Cairo,"Segoe UI",sans-serif;'
-      + 'text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;cursor:pointer';
+      + 'text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35);direction:rtl;cursor:pointer;flex:0 0 auto';
     b.addEventListener('click', function () { if (b.parentNode) { b.parentNode.removeChild(b); } });
-    document.body.appendChild(b);
+    document.body.insertBefore(b, document.body.firstChild);
     setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } }, 8000);
   }
   function netWatch() {

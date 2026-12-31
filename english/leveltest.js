@@ -179,6 +179,7 @@ var AD = {
     blocks: "المستويات",
     passed: "عدّيته",
     notPassed: "متعدّاش",
+    untested: "مش متسأل",
     left: "إجابات صح"
   },
   en: {
@@ -188,6 +189,7 @@ var AD = {
     blocks: "Blocks",
     passed: "passed",
     notPassed: "not passed",
+    untested: "not tested",
     left: "correct"
   }
 };
@@ -912,7 +914,7 @@ function viewHome(){
   h += '<button class="hkl-btn" id="hklStart">' + esc(st && !st.done && st.picks.length ? t("resume") : t("start")) + '</button>';
   h += '<button class="hkl-btn ghost" id="hklChange">' + esc(t("change")) + '</button>';
   h += '<button class="hkl-btn danger" id="hklReset">' + esc(t("reset")) + '</button>';
-  h += '<p class="hkl-note">' + esc(keepLine()) + '</p>';
+  h += '<p class="hkl-note"><span data-hk-td-skip>' + esc(keepLine()) + '</span></p>';
   UI.body.innerHTML = h;
   document.getElementById("hklStart").onclick = function(){ startTest(); };
   document.getElementById("hklChange").onclick = function(){ UI.chosen = currentLevel(); UI.view = "change"; render(); };
@@ -1003,7 +1005,13 @@ function viewResult(){
   var bl = "", bi, bs;
   for (bi = 0; bi < (res.blocks || []).length; bi++) {
     bs = res.blocks[bi];
-    bl += '<li class="' + (bs.pass ? "hkl-bok" : "hkl-bno") + '"><span class="ic" style="color:' + (bs.pass ? "var(--ok)" : "var(--bad)") + '">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr" data-hk-td-skip>' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr" data-hk-td-skip>' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
+    var untested = !bs.n;
+    if (untested) {
+      /* بلوك مش متسأل: 0/0 مع علامة صح بتتقرا كأن النتيجة غلط، فبنسميه بالاسم */
+      bl += '<li class="hkl-bna"><span class="ic" style="color:var(--ink-2)">\u2013</span><span><bdi dir="ltr" data-hk-td-skip>' + esc(bs.l) + '</bdi> \u2014 ' + esc(ad("untested")) + '</span></li>';
+    } else {
+      bl += '<li class="' + (bs.pass ? "hkl-bok" : "hkl-bno") + '"><span class="ic" style="color:' + (bs.pass ? "var(--ok)" : "var(--bad)") + '">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr" data-hk-td-skip>' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr" data-hk-td-skip>' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
+    }
   }
   if (bl) h += '<div class="hkl-card"><p class="hkl-kicker">' + esc(ad("blocks")) + '</p><ul class="hkl-list">' + bl + '</ul></div>';
   h += '<p class="hkl-note">' + esc(ad("why")) + '</p>';
@@ -1012,7 +1020,7 @@ function viewResult(){
   if (goOk) {
     h += '<button class="hkl-btn" id="hklGo">' + esc(t("resultBtn") + res.level) + '</button>';
   } else {
-    h += '<p class="hkl-note" id="hklLockNote">' + esc(t("lockNoteResult").replace("{X}", res.level).replace("{Y}", cur)) + '</p>';
+    h += '<p class="hkl-note" id="hklLockNote"><span data-hk-td-skip>' + esc(t("lockNoteResult").replace("{X}", res.level).replace("{Y}", cur)) + '</span></p>';
     h += '<button class="hkl-btn" id="hklGo">' + esc(t("done")) + '</button>';
   }
   h += '<button class="hkl-btn ghost" id="hklAgain">' + esc(t("again")) + '</button>';
