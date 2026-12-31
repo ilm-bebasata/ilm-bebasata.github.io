@@ -15,7 +15,21 @@
   function curStory() {
     try { return (window.LES && LES.story) || (window.R && R.story) || null; } catch (e) { return null; }
   }
-  function norm(x) { return String(x || '').toLowerCase().replace(/[^a-z']/g, ''); }
+  /* مطابقة التهجي: الهمزة/الأبستروف والفرق البريطاني-الأمريكي مش غلطة إملاء.
+     «dont» = «don't» و«color» = «colour». أي حاجة غير كده لسه بتتحسب غلط. */
+  var SPELL_VAR = { colour: 'color', colours: 'colors', centre: 'center', centres: 'centers',
+    theatre: 'theater', metre: 'meter', litre: 'liter', favourite: 'favorite', neighbours: 'neighbors',
+    neighbour: 'neighbor', behaviour: 'behavior', flavour: 'flavor', humour: 'humor', labour: 'labor',
+    honour: 'honor', jewellery: 'jewelry', defence: 'defense', offence: 'offense', licence: 'license',
+    practise: 'practice', programme: 'program', catalogue: 'catalog', dialogue: 'dialog',
+    judgement: 'judgment', fulfil: 'fulfill', enrol: 'enroll', travelled: 'traveled',
+    travelling: 'traveling', cancelled: 'canceled', cancelled: 'canceled', realise: 'realize',
+    realise: 'realize', organise: 'organize', apologise: 'apologize', recognise: 'recognize',
+    analyse: 'analyze', grey: 'gray', towards: 'toward', learnt: 'learned', spelt: 'spelled' };
+  function norm(x) {
+    var s = String(x || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z]/g, '');
+    return SPELL_VAR[s] || s;
+  }
   function shuffle(a) {
     var i, j, t;
     for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }

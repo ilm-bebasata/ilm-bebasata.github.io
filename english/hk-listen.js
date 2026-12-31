@@ -24,8 +24,18 @@
       return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
     });
   }
+  /* مطابقة التهجي: الأبستروف والفرق البريطاني-الأمريكي مش غلطة (نفس قاعدة hk-ex-types) */
+  var SPELL_VAR = { colour: "color", centre: "center", theatre: "theater", metre: "meter", litre: "liter",
+    favourite: "favorite", neighbour: "neighbor", behaviour: "behavior", flavour: "flavor", humour: "humor",
+    labour: "labor", honour: "honor", jewellery: "jewelry", defence: "defense", offence: "offense",
+    licence: "license", practise: "practice", programme: "program", catalogue: "catalog", dialogue: "dialog",
+    judgement: "judgment", fulfil: "fulfill", enrol: "enroll", travelled: "traveled", travelling: "traveling",
+    cancelled: "canceled", realise: "realize", organise: "organize", apologise: "apologize",
+    recognise: "recognize", analyse: "analyze", grey: "gray", towards: "toward", learnt: "learned" };
   function norm(s) {
-    return String(s == null ? "" : s).toLowerCase().replace(/[^a-z' ]/g, " ").replace(/\s+/g, " ").trim();
+    var out = String(s == null ? "" : s).toLowerCase().replace(/[\u2018\u2019']/g, "")
+      .replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+    return out.split(" ").map(function (w) { return SPELL_VAR[w] || w; }).join(" ");
   }
   function storyById(id) {
     var S = window.STORIES || [];
