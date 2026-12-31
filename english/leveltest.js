@@ -997,13 +997,13 @@ function viewResult(){
   h += '<div class="hkl-card" style="text-align:center">';
   h += '<p class="hkl-kicker">' + esc(t("resultTitle")) + '</p>';
   h += '<div class="hkl-big">' + esc(res.level) + '</div>';
-  h += '<p class="hkl-mut"><bdi dir="ltr">' + res.ok + " / " + res.total + '</bdi> · ' + esc(t("score")) + '</p>';
+  h += '<p class="hkl-mut"><bdi dir="ltr" data-hk-td-skip>' + res.ok + " / " + res.total + '</bdi> · ' + esc(t("score")) + '</p>';
   h += '</div>';
   h += '<div class="hkl-card"><p style="margin:0;font-size:15px">' + esc(resultText(res.level)) + '</p></div>';
   var bl = "", bi, bs;
   for (bi = 0; bi < (res.blocks || []).length; bi++) {
     bs = res.blocks[bi];
-    bl += '<li class="' + (bs.pass ? "hkl-bok" : "hkl-bno") + '"><span class="ic" style="color:' + (bs.pass ? "var(--ok)" : "var(--bad)") + '">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr">' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr">' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
+    bl += '<li class="' + (bs.pass ? "hkl-bok" : "hkl-bno") + '"><span class="ic" style="color:' + (bs.pass ? "var(--ok)" : "var(--bad)") + '">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr" data-hk-td-skip>' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr" data-hk-td-skip>' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
   }
   if (bl) h += '<div class="hkl-card"><p class="hkl-kicker">' + esc(ad("blocks")) + '</p><ul class="hkl-list">' + bl + '</ul></div>';
   h += '<p class="hkl-note">' + esc(ad("why")) + '</p>';
