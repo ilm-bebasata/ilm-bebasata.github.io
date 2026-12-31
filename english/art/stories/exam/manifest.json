@@ -1,0 +1,195 @@
+{
+ "story": "exam",
+ "title": "The Exam She Failed",
+ "titleAr": "الامتحان اللي سقطت فيه",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 26,
+ "sentences": [
+  {
+   "id": "exam-c1-s1",
+   "sentence": "Layla checked the results online and saw that she had failed.",
+   "svg": "exam-c1-s1.svg",
+   "web": "exam-c1-s1_web.png",
+   "web_bytes": 5698
+  },
+  {
+   "id": "exam-c1-s2",
+   "sentence": "She had studied for months, and she felt terrible.",
+   "svg": "exam-c1-s2.svg",
+   "web": "exam-c1-s2_web.png",
+   "web_bytes": 5273
+  },
+  {
+   "id": "exam-c1-s3",
+   "sentence": "For two days, she did not want to talk to anyone.",
+   "svg": "exam-c1-s3.svg",
+   "web": "exam-c1-s3_web.png",
+   "web_bytes": 6182
+  },
+  {
+   "id": "exam-c1-s4",
+   "sentence": "Her friend told her: one exam does not decide your life.",
+   "svg": "exam-c1-s4.svg",
+   "web": "exam-c1-s4_web.png",
+   "web_bytes": 9226
+  },
+  {
+   "id": "exam-c2-s1",
+   "sentence": "On the third day, Layla opened her old notebook and read her own notes.",
+   "svg": "exam-c2-s1.svg",
+   "web": "exam-c2-s1_web.png",
+   "web_bytes": 5826
+  },
+  {
+   "id": "exam-c2-s2",
+   "sentence": "She found the same mistake in three places: she had memorised the rules but never used them.",
+   "svg": "exam-c2-s2.svg",
+   "web": "exam-c2-s2_web.png",
+   "web_bytes": 6519
+  },
+  {
+   "id": "exam-c2-s3",
+   "sentence": "She decided to change the way she studied.",
+   "svg": "exam-c2-s3.svg",
+   "web": "exam-c2-s3_web.png",
+   "web_bytes": 6555
+  },
+  {
+   "id": "exam-c2-s4",
+   "sentence": "Instead of reading, she started to write short stories with the new words.",
+   "svg": "exam-c2-s4.svg",
+   "web": "exam-c2-s4_web.png",
+   "web_bytes": 5962
+  },
+  {
+   "id": "exam-c3-s1",
+   "sentence": "For six months, she wrote one page every night before sleeping.",
+   "svg": "exam-c3-s1.svg",
+   "web": "exam-c3-s1_web.png",
+   "web_bytes": 7688
+  },
+  {
+   "id": "exam-c3-s2",
+   "sentence": "Her teacher read the pages and corrected them without laughing.",
+   "svg": "exam-c3-s2.svg",
+   "web": "exam-c3-s2_web.png",
+   "web_bytes": 8943
+  },
+  {
+   "id": "exam-c3-s3",
+   "sentence": "Layla also began to listen to short news stories in English on the bus.",
+   "svg": "exam-c3-s3.svg",
+   "web": "exam-c3-s3_web.png",
+   "web_bytes": 7047
+  },
+  {
+   "id": "exam-c3-s4",
+   "sentence": "At first, she understood only three words in every sentence.",
+   "svg": "exam-c3-s4.svg",
+   "web": "exam-c3-s4_web.png",
+   "web_bytes": 6082
+  },
+  {
+   "id": "exam-c3-s5",
+   "sentence": "By the fifth month, she understood almost everything.",
+   "svg": "exam-c3-s5.svg",
+   "web": "exam-c3-s5_web.png",
+   "web_bytes": 5671
+  },
+  {
+   "id": "exam-c4-s1",
+   "sentence": "She took the exam again in June, in the same hall with the same clock.",
+   "svg": "exam-c4-s1.svg",
+   "web": "exam-c4-s1_web.png",
+   "web_bytes": 9293
+  },
+  {
+   "id": "exam-c4-s2",
+   "sentence": "This time she was not afraid of the questions.",
+   "svg": "exam-c4-s2.svg",
+   "web": "exam-c4-s2_web.png",
+   "web_bytes": 7710
+  },
+  {
+   "id": "exam-c4-s3",
+   "sentence": "She wrote for two hours and left the hall before the others.",
+   "svg": "exam-c4-s3.svg",
+   "web": "exam-c4-s3_web.png",
+   "web_bytes": 10042
+  },
+  {
+   "id": "exam-c5-s1",
+   "sentence": "Six weeks later, a small envelope arrived with her name on it.",
+   "svg": "exam-c5-s1.svg",
+   "web": "exam-c5-s1_web.png",
+   "web_bytes": 5790
+  },
+  {
+   "id": "exam-c5-s2",
+   "sentence": "She opened it in the kitchen and read the result twice.",
+   "svg": "exam-c5-s2.svg",
+   "web": "exam-c5-s2_web.png",
+   "web_bytes": 7109
+  },
+  {
+   "id": "exam-c5-s3",
+   "sentence": "She had passed with a high mark.",
+   "svg": "exam-c5-s3.svg",
+   "web": "exam-c5-s3_web.png",
+   "web_bytes": 6858
+  },
+  {
+   "id": "exam-c5-s4",
+   "sentence": "Her mother cried in the kitchen, and her father called all the family.",
+   "svg": "exam-c5-s4.svg",
+   "web": "exam-c5-s4_web.png",
+   "web_bytes": 8653
+  },
+  {
+   "id": "exam-c5-s5",
+   "sentence": "She called her friend first, then her teacher.",
+   "svg": "exam-c5-s5.svg",
+   "web": "exam-c5-s5_web.png",
+   "web_bytes": 7682
+  },
+  {
+   "id": "exam-c5-s6",
+   "sentence": "That night she wrote one line in the notebook: failing is a lesson, not a door.",
+   "svg": "exam-c5-s6.svg",
+   "web": "exam-c5-s6_web.png",
+   "web_bytes": 7880
+  },
+  {
+   "id": "exam-c5-s7",
+   "sentence": "A year later, she helped her younger cousin with the same exam.",
+   "svg": "exam-c5-s7.svg",
+   "web": "exam-c5-s7_web.png",
+   "web_bytes": 8052
+  },
+  {
+   "id": "exam-c5-s8",
+   "sentence": "She gave her the old notebook and said, \"Read the mistakes first.\"",
+   "svg": "exam-c5-s8.svg",
+   "web": "exam-c5-s8_web.png",
+   "web_bytes": 8524
+  },
+  {
+   "id": "exam-c5-s9",
+   "sentence": "\"And write one page every night,\" she added. \"Even when you are tired.\"",
+   "svg": "exam-c5-s9.svg",
+   "web": "exam-c5-s9_web.png",
+   "web_bytes": 10274
+  },
+  {
+   "id": "exam-c5-s10",
+   "sentence": "The cousin read the notebook for a week and then started her own.",
+   "svg": "exam-c5-s10.svg",
+   "web": "exam-c5-s10_web.png",
+   "web_bytes": 5908
+  }
+ ]
+}
