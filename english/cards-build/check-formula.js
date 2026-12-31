@@ -5,7 +5,8 @@ const file = process.argv[2] || path.join(__dirname, '..', 'hk-dcards-data.js');
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
 const cards = ctx.window.HK_DCARDS || {};
-const STOP = new Set(['the','and','for','with','that','this','من','في','على','مع','اللي','الى','إلى','او','أو','هو','هي']);
+/* ممنوع نحط كلمات ممكن تكون هي نفسها قاعدة الكارت (for / with / that) — كانت بتعمل إنذار كاذب على كارت library */
+const STOP = new Set(['the','and','this','من','في','على','مع','اللي','الى','إلى','او','أو','هو','هي']);
 function toks(s) {
   return (String(s || '').toLowerCase().match(/[a-z']{2,}|[\u0600-\u06FF]{3,}/g) || []).filter(x => !STOP.has(x));
 }
