@@ -1015,7 +1015,7 @@ function viewResult(){
   }
   if (bl) h += '<div class="hkl-card"><p class="hkl-kicker">' + esc(ad("blocks")) + '</p><ul class="hkl-list">' + bl + '</ul></div>';
   h += '<p class="hkl-note">' + esc(ad("why")) + '</p>';
-  h += '<p class="hkl-note">' + esc(keepLine()) + '</p>';
+  h += '<p class="hkl-note"><span data-hk-td-skip>' + esc(keepLine()) + '</span></p>';
   var goOk = canGo(res.level);
   if (goOk) {
     h += '<button class="hkl-btn" id="hklGo">' + esc(t("resultBtn") + res.level) + '</button>';
@@ -1057,7 +1057,7 @@ function viewChange(){
     h += (c === UI.chosen ? '<span class="tick">✓</span>' : '');
     h += '</button>';
   }
-  h += '<div class="hkl-keep">' + esc(keepLine()) + '</div>';
+  h += '<div class="hkl-keep"><span data-hk-td-skip>' + esc(keepLine()) + '</span></div>';
   if (maxI < ORDER.length - 1) { h += '<p class="hkl-note" id="hklLockNote">' + esc(t("lockNote")) + '</p>'; }
   h += '<button class="hkl-btn" id="hklConfirm"' + (UI.chosen === cur ? " disabled" : "") + '>' + esc(t("confirmChange") + UI.chosen) + '</button>';
   h += '<button class="hkl-btn ghost" id="hklCancel">' + esc(t("cancel")) + '</button>';
