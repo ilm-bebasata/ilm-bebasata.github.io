@@ -49,6 +49,7 @@ function sForm(b) {
   return b + 's';
 }
 function ingForm(b) {
+  if (b === 'be') return 'being';
   if (/ie$/.test(b)) return b.slice(0, -2) + 'ying';
   if (/e$/.test(b) && !/ee$/.test(b)) return b.slice(0, -1) + 'ing';
   if (/[^aeiou][aeiou][bdgklmnprt]$/.test(b) && b.length <= 5) return b + b.slice(-1) + 'ing';
