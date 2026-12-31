@@ -1,0 +1,146 @@
+{
+ "story": "bicycle",
+ "title": "The Old Bicycle",
+ "titleAr": "العجلة القديمة",
+ "level": "A2",
+ "size": [
+  800,
+  450
+ ],
+ "count": 19,
+ "sentences": [
+  {
+   "id": "bicycle-c1-s1",
+   "sentence": "In the corner of the garage, there is an old blue bicycle.",
+   "svg": "bicycle-c1-s1.svg",
+   "web": "bicycle-c1-s1_web.png",
+   "web_bytes": 6024
+  },
+  {
+   "id": "bicycle-c1-s2",
+   "sentence": "It was Hassan's bicycle when he was a boy, and now it is dirty and flat.",
+   "svg": "bicycle-c1-s2.svg",
+   "web": "bicycle-c1-s2_web.png",
+   "web_bytes": 8660
+  },
+  {
+   "id": "bicycle-c1-s3",
+   "sentence": "His son, Adam, is ten, and he asks about it every day.",
+   "svg": "bicycle-c1-s3.svg",
+   "web": "bicycle-c1-s3_web.png",
+   "web_bytes": 10428
+  },
+  {
+   "id": "bicycle-c2-s1",
+   "sentence": "\"Can we fix it?\" Adam asks. Hassan laughs and says, \"Maybe.\"",
+   "svg": "bicycle-c2-s1.svg",
+   "web": "bicycle-c2-s1_web.png",
+   "web_bytes": 10328
+  },
+  {
+   "id": "bicycle-c2-s2",
+   "sentence": "On Friday they take the bicycle to the street and open the toolbox.",
+   "svg": "bicycle-c2-s2.svg",
+   "web": "bicycle-c2-s2_web.png",
+   "web_bytes": 9721
+  },
+  {
+   "id": "bicycle-c2-s3",
+   "sentence": "The chain is broken, and the front tyre has a hole.",
+   "svg": "bicycle-c2-s3.svg",
+   "web": "bicycle-c2-s3_web.png",
+   "web_bytes": 7331
+  },
+  {
+   "id": "bicycle-c2-s4",
+   "sentence": "Adam holds the tools and watches his father's hands.",
+   "svg": "bicycle-c2-s4.svg",
+   "web": "bicycle-c2-s4_web.png",
+   "web_bytes": 9668
+  },
+  {
+   "id": "bicycle-c2-s5",
+   "sentence": "It takes three hours, and they get very dirty.",
+   "svg": "bicycle-c2-s5.svg",
+   "web": "bicycle-c2-s5_web.png",
+   "web_bytes": 9578
+  },
+  {
+   "id": "bicycle-c2-s6",
+   "sentence": "Adam asks a hundred questions, and his father answers all of them.",
+   "svg": "bicycle-c2-s6.svg",
+   "web": "bicycle-c2-s6_web.png",
+   "web_bytes": 10387
+  },
+  {
+   "id": "bicycle-c3-s1",
+   "sentence": "When the bicycle is ready, Hassan puts his hand on the seat.",
+   "svg": "bicycle-c3-s1.svg",
+   "web": "bicycle-c3-s1_web.png",
+   "web_bytes": 9796
+  },
+  {
+   "id": "bicycle-c3-s2",
+   "sentence": "\"I will run behind you,\" he says. \"Do not look down.\"",
+   "svg": "bicycle-c3-s2.svg",
+   "web": "bicycle-c3-s2_web.png",
+   "web_bytes": 10287
+  },
+  {
+   "id": "bicycle-c3-s3",
+   "sentence": "Adam starts slowly, then he goes faster and faster.",
+   "svg": "bicycle-c3-s3.svg",
+   "web": "bicycle-c3-s3_web.png",
+   "web_bytes": 5898
+  },
+  {
+   "id": "bicycle-c3-s4",
+   "sentence": "He turns the corner and stops next to the bakery, laughing loudly.",
+   "svg": "bicycle-c3-s4.svg",
+   "web": "bicycle-c3-s4_web.png",
+   "web_bytes": 5952
+  },
+  {
+   "id": "bicycle-c3-s5",
+   "sentence": "Hassan runs after him, out of breath and very happy.",
+   "svg": "bicycle-c3-s5.svg",
+   "web": "bicycle-c3-s5_web.png",
+   "web_bytes": 7582
+  },
+  {
+   "id": "bicycle-c4-s1",
+   "sentence": "At night, Adam asks, \"Can I ride it to school tomorrow?\"",
+   "svg": "bicycle-c4-s1.svg",
+   "web": "bicycle-c4-s1_web.png",
+   "web_bytes": 6747
+  },
+  {
+   "id": "bicycle-c4-s2",
+   "sentence": "Hassan looks at the bicycle and remembers his own school road.",
+   "svg": "bicycle-c4-s2.svg",
+   "web": "bicycle-c4-s2_web.png",
+   "web_bytes": 8887
+  },
+  {
+   "id": "bicycle-c4-s3",
+   "sentence": "\"Yes,\" he says. \"But come back before dark.\"",
+   "svg": "bicycle-c4-s3.svg",
+   "web": "bicycle-c4-s3_web.png",
+   "web_bytes": 9850
+  },
+  {
+   "id": "bicycle-c4-s4",
+   "sentence": "Adam sleeps with his shoes next to the door.",
+   "svg": "bicycle-c4-s4.svg",
+   "web": "bicycle-c4-s4_web.png",
+   "web_bytes": 5777
+  },
+  {
+   "id": "bicycle-c4-s5",
+   "sentence": "In the morning, Hassan finds a small note on the bicycle seat.",
+   "svg": "bicycle-c4-s5.svg",
+   "web": "bicycle-c4-s5_web.png",
+   "web_bytes": 7364
+  }
+ ]
+}

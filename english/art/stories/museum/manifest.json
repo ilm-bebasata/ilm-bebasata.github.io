@@ -1,0 +1,139 @@
+{
+ "story": "museum",
+ "title": "A Day at the Museum",
+ "titleAr": "يوم في المتحف",
+ "level": "A2",
+ "size": [
+  800,
+  450
+ ],
+ "count": 18,
+ "sentences": [
+  {
+   "id": "museum-c1-s1",
+   "sentence": "On Tuesday, Rami's class goes to the museum of old things.",
+   "svg": "museum-c1-s1.svg",
+   "web": "museum-c1-s1_web.png",
+   "web_bytes": 7157
+  },
+  {
+   "id": "museum-c1-s2",
+   "sentence": "Rami does not like museums. He wants to stay at school and play football.",
+   "svg": "museum-c1-s2.svg",
+   "web": "museum-c1-s2_web.png",
+   "web_bytes": 5197
+  },
+  {
+   "id": "museum-c1-s3",
+   "sentence": "The teacher gives every child a small paper with five questions.",
+   "svg": "museum-c1-s3.svg",
+   "web": "museum-c1-s3_web.png",
+   "web_bytes": 10843
+  },
+  {
+   "id": "museum-c2-s1",
+   "sentence": "Inside, the rooms are cold and quiet.",
+   "svg": "museum-c2-s1.svg",
+   "web": "museum-c2-s1_web.png",
+   "web_bytes": 5963
+  },
+  {
+   "id": "museum-c2-s2",
+   "sentence": "Rami walks slowly until he sees a small wooden radio.",
+   "svg": "museum-c2-s2.svg",
+   "web": "museum-c2-s2_web.png",
+   "web_bytes": 5689
+  },
+  {
+   "id": "museum-c2-s3",
+   "sentence": "Next to it there is a black telephone and an old school bag.",
+   "svg": "museum-c2-s3.svg",
+   "web": "museum-c2-s3_web.png",
+   "web_bytes": 6113
+  },
+  {
+   "id": "museum-c2-s4",
+   "sentence": "He reads every card in the room, then he reads them again.",
+   "svg": "museum-c2-s4.svg",
+   "web": "museum-c2-s4_web.png",
+   "web_bytes": 5563
+  },
+  {
+   "id": "museum-c2-s5",
+   "sentence": "The card says: \"This radio belonged to a family in 1945.\"",
+   "svg": "museum-c2-s5.svg",
+   "web": "museum-c2-s5_web.png",
+   "web_bytes": 6154
+  },
+  {
+   "id": "museum-c2-s6",
+   "sentence": "He thinks about people sitting around it to hear the news.",
+   "svg": "museum-c2-s6.svg",
+   "web": "museum-c2-s6_web.png",
+   "web_bytes": 11070
+  },
+  {
+   "id": "museum-c3-s1",
+   "sentence": "An old guard sees him looking and comes near.",
+   "svg": "museum-c3-s1.svg",
+   "web": "museum-c3-s1_web.png",
+   "web_bytes": 8529
+  },
+  {
+   "id": "museum-c3-s2",
+   "sentence": "\"My father had one like this,\" the man says. \"We listened to the football.\"",
+   "svg": "museum-c3-s2.svg",
+   "web": "museum-c3-s2_web.png",
+   "web_bytes": 9184
+  },
+  {
+   "id": "museum-c3-s3",
+   "sentence": "Rami asks question number five: \"What was the most important thing in this museum?\"",
+   "svg": "museum-c3-s3.svg",
+   "web": "museum-c3-s3_web.png",
+   "web_bytes": 9059
+  },
+  {
+   "id": "museum-c3-s4",
+   "sentence": "The guard points at the radio and smiles.",
+   "svg": "museum-c3-s4.svg",
+   "web": "museum-c3-s4_web.png",
+   "web_bytes": 8724
+  },
+  {
+   "id": "museum-c3-s5",
+   "sentence": "Rami writes the answer slowly, and for the first time he likes a museum.",
+   "svg": "museum-c3-s5.svg",
+   "web": "museum-c3-s5_web.png",
+   "web_bytes": 5518
+  },
+  {
+   "id": "museum-c4-s1",
+   "sentence": "On the bus home, Rami writes a long answer on his paper.",
+   "svg": "museum-c4-s1.svg",
+   "web": "museum-c4-s1_web.png",
+   "web_bytes": 7427
+  },
+  {
+   "id": "museum-c4-s2",
+   "sentence": "His friend asks, \"Did you like the museum?\"",
+   "svg": "museum-c4-s2.svg",
+   "web": "museum-c4-s2_web.png",
+   "web_bytes": 6956
+  },
+  {
+   "id": "museum-c4-s3",
+   "sentence": "\"I want to go again with my father,\" Rami says quietly.",
+   "svg": "museum-c4-s3.svg",
+   "web": "museum-c4-s3_web.png",
+   "web_bytes": 9584
+  },
+  {
+   "id": "museum-c4-s4",
+   "sentence": "\"I liked one small room,\" Rami says. \"And one old man.\"",
+   "svg": "museum-c4-s4.svg",
+   "web": "museum-c4-s4_web.png",
+   "web_bytes": 8474
+  }
+ ]
+}
