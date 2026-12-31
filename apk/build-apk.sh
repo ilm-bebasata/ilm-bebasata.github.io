@@ -44,6 +44,10 @@ EXCLUDES=(--exclude "audio/" --exclude "out/" --exclude "app (2).*" --exclude "a
 if command -v rsync >/dev/null 2>&1; then rsync -a "${EXCLUDES[@]}" "$SRC/english/" "$WORK/www/"; else cp -r "$SRC/english/." "$WORK/www/"; rm -rf "$WORK/www/audio"; fi
 cd "$WORK"
 [ -d node_modules/@capacitor ] || npm i --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+# @capacitor/app + @capacitor/browser: محتاجينهم لتسجيل الدخول بجوجل جوه الـAPK
+# (متصفح النظام + deep link رجوع). الباكدجين بيتثبتوا من غير ما يغيّروا نسخة core.
+[ -d node_modules/@capacitor/app ] || npm i --no-audit --no-fund @capacitor/app@6
+[ -d node_modules/@capacitor/browser ] || npm i --no-audit --no-fund @capacitor/browser@6
 printf '{"appId":"%s","appName":"Hekayat","webDir":"www","server":{"androidScheme":"https"}}\n' "$APPID" > capacitor.config.json
 [ -d android ] || npx cap add android
 npx cap sync android
