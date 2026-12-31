@@ -304,12 +304,12 @@ function stepIntro(){
     '<div id="statbar" class="statbar"></div>' +
     '<div class="mascot"><div class="mascotart"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="15" fill="#16265a"/><path d="M11 15 9 4l9 6h12l9-6-2 11" fill="#16265a"/><circle cx="18.5" cy="25" r="2.6" fill="#ffc94d"/><circle cx="29.5" cy="25" r="2.6" fill="#ffc94d"/><path d="M21 32h6l-3 3z" fill="#ff8a3c"/></svg></div><div class="mascotmsg" id="mascotMsg">أهلاً بيك!</div></div>' +
     '<div id="goalbar" class="goalbox"></div>' +
-    '<div class="quickrow"><button class="qbtn" onclick="G.board()">لوحة الترتيب</button><button class="qbtn" onclick="G.badges()">الشارات</button><button class="qbtn" onclick="G.setGoal(5)">هدف ٥ د</button><button class="qbtn" onclick="G.setGoal(10)">١٠ د</button><button class="qbtn" onclick="G.setGoal(20)">٢٠ د</button></div>' +
+    '<div class="quickrow"><button class="qbtn" onclick="G.board()">لوحة الترتيب</button><button class="qbtn" onclick="G.badges()">الشارات</button><button class="qbtn" onclick="G.setGoal(5)">هدف 5 د</button><button class="qbtn" onclick="G.setGoal(10)">10 د</button><button class="qbtn" onclick="G.setGoal(20)">20 د</button></div>' +
     '<div class="foot">' + LES.keywords.length + ' كلمة · ' + LES.ex.length + ' تمرين · قصة في فصلين · ' + LES.quiz.length + ' سؤال كويز</div>';
   setBar('<button class="primary org" onclick="next()">يلا نبدأ ›</button>');
   if(window.G){ G.renderStats(); G.mascotMsg(); }
 }
-/* ---- شاشة كلمات (٣ كلمات + سوايب) ---- */
+/* ---- شاشة كلمات (3 كلمات + سوايب) ---- */
 function stepWords(st){
   var items = LES.keywords.slice(st.from, st.to), html = "";
   items.forEach(function(k){
@@ -647,11 +647,11 @@ var G = (function(){
   /* شارات */
   var BADGES = [
     { id:"first",  name:"أول خطوة",   ic:"★", test:function(){ return d.lessons >= 1; } },
-    { id:"words10",name:"١٠ كلمات",   ic:"📚", test:function(){ return Object.keys(S.words).length >= 10; } },
-    { id:"streak3",name:"٣ أيام",     ic:"🔥", test:function(){ return d.streak >= 3; } },
-    { id:"streak7",name:"٧ أيام",     ic:"🏆", test:function(){ return d.streak >= 7; } },
+    { id:"words10",name:"10 كلمات",   ic:"📚", test:function(){ return Object.keys(S.words).length >= 10; } },
+    { id:"streak3",name:"3 أيام",     ic:"🔥", test:function(){ return d.streak >= 3; } },
+    { id:"streak7",name:"7 أيام",     ic:"🏆", test:function(){ return d.streak >= 7; } },
     { id:"perfect",name:"كويز كامل",  ic:"✓", test:function(){ return (d.perfect||0) >= 1; } },
-    { id:"xp500",  name:"٥٠٠ XP",     ic:"⚡", test:function(){ return d.xp >= 500; } }
+    { id:"xp500",  name:"500 XP",     ic:"⚡", test:function(){ return d.xp >= 500; } }
   ];
   function checkBadges(){
     var got = [];
@@ -761,7 +761,7 @@ var G = (function(){
     celebrate(xpGain, got);
     return xpGain;
   }
-  /* هدف يومي: دقيقة كل ٦٠ ثانية على شاشة الدرس */
+  /* هدف يومي: دقيقة كل 60 ثانية على شاشة الدرس */
   var tick = null;
   function trackTime(){
     if(tick) return;

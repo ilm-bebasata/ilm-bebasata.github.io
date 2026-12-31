@@ -79,13 +79,13 @@
       if (!DICT[k]) DICT[k] = [];
       if (DICT[k].indexOf(s) < 0) DICT[k].push(s);
     }
-    /* ١) كلمات المستخدم المحفوظة (لو معناها سليم) */
+    /* 1) كلمات المستخدم المحفوظة (لو معناها سليم) */
     try {
       var st = JSON.parse(rawGet(K_APP) || "{}");
       var ws = (st && st.words) || {};
       for (var k in ws) { if (ws[k]) put(k, ws[k].ar); }
     } catch (e) {}
-    /* ٢) حصيلة المستويات */
+    /* 2) حصيلة المستويات */
     var V = window.VOCAB;
     if (V) {
       for (var L in V) {
@@ -93,13 +93,13 @@
         arrOf(V[L]).forEach(function (p) { if (p) put(p[0], p[1]); });
       }
     }
-    /* ٣) كتب القراءة المتدرجة */
+    /* 3) كتب القراءة المتدرجة */
     ["BOOKS_A1", "BOOKS_A2", "BOOKS_B1"].forEach(function (name) {
       arrOf(window[name]).forEach(function (b) {
         arrOf(b && b.key).forEach(function (x) { if (x && x.w) put(x.w, x.ar); });
       });
     });
-    /* ٤) قصص حكايات: gloss + key */
+    /* 4) قصص حكايات: gloss + key */
     arrOf(window.STORIES).forEach(function (s) {
       if (!s) return;
       var g = s.gloss;

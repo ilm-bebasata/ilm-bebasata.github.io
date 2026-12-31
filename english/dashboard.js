@@ -306,14 +306,14 @@ var DASHBOARD = (function () {
   /* ---------------- الشارات (10) ---------------- */
   var BADGES = [
     { id: 'first_story', title: 'أول قصة', desc: 'خلصت أول قصة كاملة', test: function (x) { return x.stories >= 1; } },
-    { id: 'streak_3', title: '٣ أيام', desc: 'ستريك ٣ أيام', test: function (x) { return x.streak >= 3; } },
-    { id: 'streak_7', title: '٧ أيام', desc: 'ستريك ٧ أيام', test: function (x) { return x.streak >= 7; } },
-    { id: 'words_50', title: '٥٠ كلمة', desc: '٥٠ كلمة في مكتبتك', test: function (x) { return x.words >= 50; } },
-    { id: 'words_100', title: '١٠٠ كلمة', desc: '١٠٠ كلمة في مكتبتك', test: function (x) { return x.words >= 100; } },
+    { id: 'streak_3', title: '3 أيام', desc: 'ستريك 3 أيام', test: function (x) { return x.streak >= 3; } },
+    { id: 'streak_7', title: '7 أيام', desc: 'ستريك 7 أيام', test: function (x) { return x.streak >= 7; } },
+    { id: 'words_50', title: '50 كلمة', desc: '50 كلمة في مكتبتك', test: function (x) { return x.words >= 50; } },
+    { id: 'words_100', title: '100 كلمة', desc: '100 كلمة في مكتبتك', test: function (x) { return x.words >= 100; } },
     { id: 'level_first', title: 'مستوى كامل', desc: 'خلصت كل قصص مستوى', test: function (x) { return x.levels >= 1; } },
-    { id: 'quiz_10', title: '١٠ كويزات', desc: 'خلصت ١٠ اختبارات', test: function (x) { return x.quizzes >= 10; } },
-    { id: 'chapters_10', title: '١٠ فصول', desc: 'قرأت ١٠ فصول', test: function (x) { return x.chapters >= 10; } },
-    { id: 'min_60', title: 'ساعة قراءة', desc: '٦٠ دقيقة قراءة', test: function (x) { return x.minutes >= 60; } },
+    { id: 'quiz_10', title: '10 كويزات', desc: 'خلصت 10 اختبارات', test: function (x) { return x.quizzes >= 10; } },
+    { id: 'chapters_10', title: '10 فصول', desc: 'قرأت 10 فصول', test: function (x) { return x.chapters >= 10; } },
+    { id: 'min_60', title: 'ساعة قراءة', desc: '60 دقيقة قراءة', test: function (x) { return x.minutes >= 60; } },
     { id: 'level_b1', title: 'B1 كامل', desc: 'كل قصص B1 اتقرت', test: function (x) { return x.b1; } }
   ];
   function flameIcon(sz) {
@@ -794,7 +794,7 @@ var DASHBOARD = (function () {
     var h = '';
     if (chk.canRestore) {
       h += '<div class="hkd-alert"><b>الستريك بتاعك اتكسر امبارح</b>' +
-        '<p>فاتك يوم واحد (' + esc(prettyDay(chk.missed)) + ') وعدّى أقل من ٤٨ ساعة. تقدر ترجّعه مرة واحدة مجانًا وترجع لـ ' +
+        '<p>فاتك يوم واحد (' + esc(prettyDay(chk.missed)) + ') وعدّى أقل من 48 ساعة. تقدر ترجّعه مرة واحدة مجانًا وترجع لـ ' +
         chk.restoreN + ' يوم.</p>' +
         '<button class="hkd-btn gold" id="hkdRestore" type="button">رجّع الستريك (' + chk.restoreN + ' يوم)</button></div>';
     }
@@ -823,7 +823,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-bar ' + cls + '" style="height:' + hh + 'px"></div>' +
         '<small>' + AR_LETTER[weekIndex(k)] + '</small></div>';
     }
-    h += '<div class="hkd-sec"><h3>آخر ٧ أيام <span>' + (g.type === 'chapters' ? 'فصول في اليوم' : 'دقايق في اليوم') + '</span></h3>' +
+    h += '<div class="hkd-sec"><h3>آخر 7 أيام <span>' + (g.type === 'chapters' ? 'فصول في اليوم' : 'دقايق في اليوم') + '</span></h3>' +
       '<div class="hkd-week">' + bars + '</div></div>';
     /* الهدف */
     var mins = [5, 10, 15, 20, 30], chs = [1, 2, 3], chips = '', j;
@@ -871,7 +871,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-bigring" style="--p:' + w.pct + '"><div class="hkd-bin"><b>' + w.pct + '%</b><span>إنجاز الأسبوع</span></div></div>' +
         '<div class="hkd-left' + (w.pct >= 100 ? ' done' : '') + '">' +
           (w.met ? w.met + ' يوم هدف مكتمل' : 'لسه مفيش يوم هدف مكتمل') + '</div>' +
-        '<div class="hkd-sub">' + w.elapsed + ' من ٧ أيام · الهدف ' + esc(goalLabel(g)) + '</div>' +
+        '<div class="hkd-sub">' + w.elapsed + ' من 7 أيام · الهدف ' + esc(goalLabel(g)) + '</div>' +
       '</div>' +
       '<div class="hkd-chips">' +
         '<div class="hkd-chip"><b>' + w.met + '/' + w.elapsed + '</b><span>أيام حققت الهدف</span></div>' +
@@ -915,7 +915,7 @@ var DASHBOARD = (function () {
         '<div class="hkd-chip"><b>ستريك</b><span>' + dayWord(streakRaw().n) + '</span></div>' +
         '<div class="hkd-chip"><b>' + (ST.restored || 0) + '</b><span>مرات الاسترجاع</span></div>' +
       '</div>' +
-      '<div class="hkd-note">الستريك بيحميه يوم الراحة اللي بتحجزه، أو استرجاع مرة واحدة مجانًا لو فات يوم واحد خلال ٤٨ ساعة.</div>' +
+      '<div class="hkd-note">الستريك بيحميه يوم الراحة اللي بتحجزه، أو استرجاع مرة واحدة مجانًا لو فات يوم واحد خلال 48 ساعة.</div>' +
     '</div>';
     UI.tab.innerHTML = h;
     var pv = document.getElementById('hkdPrev'), nx = document.getElementById('hkdNext');

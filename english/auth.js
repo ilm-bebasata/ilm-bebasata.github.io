@@ -234,7 +234,7 @@
 
   /* ---------- فلاتر الإشراف (قبل الإرسال) ---------- */
   var LINK_RE = /(https?:\/\/|www\.|\b[a-z0-9-]{2,}\.(com|net|org|io|me|ly|co|info|xyz|link|app|dev|edu|gov|tv|shop|site|online|store|blog|eg|sa|uk)\b)/i;
-  var PHONE_RE = /(\+?\d[\d\s\-().]{7,}\d)|([٠-٩][\s\-().]{0,3}){8,}/;
+  var PHONE_RE = /(\+?\d[\d\s\-().]{7,}\d)|([0-9][\s\-().]{0,3}){8,}/;
   var CONTACT_RE = /(whats\s*app|whatsapp|واتس|تلجرام|تيليجرام|telegram|t\.me|instagram|انستجرام|سناب|snapchat|@[a-z0-9_.]{3,})/i;
   var BAD_RE = /(كلب|حمار|غبي|تافه|خر[اي]|شرموط|قحب|كس|طيز|زبي|nigg|fuck|shit|bitch|asshole|porn)/i;
 

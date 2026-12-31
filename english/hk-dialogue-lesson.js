@@ -33,7 +33,7 @@
     var ss = sents(st);
     var ex = [], quiz = [], i;
 
-    /* 1) معنى الكلمة — ٣ أسئلة */
+    /* 1) معنى الكلمة — 3 أسئلة */
     key.slice(0, 3).forEach(function (k) {
       var pool = key.filter(function (x) { return x.ar !== k.ar; });
       var opts = [k.ar];

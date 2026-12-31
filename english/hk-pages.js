@@ -42,7 +42,7 @@
          touch-action:pan-y عشان السحب الرأسي يسكرول، والسحب الأفقي يفضل لتقليب الصفحة. */
       '#s-read.hk-paged #rText{flex:0 0 auto!important;min-height:0;height:auto!important;max-height:none!important;overflow:visible!important;touch-action:auto;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
       '#s-read.hk-paged #rChap{flex:0 0 auto;white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.5!important}',
-      /* العنوان والفصل بيكبروا مع الخط الكبير بدل ما يتقصّوا (كان ٢٤ مقابل ١٩) */
+      /* العنوان والفصل بيكبروا مع الخط الكبير بدل ما يتقصّوا (كان 24 مقابل 19) */
       '#s-read.hk-paged .rhead{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important}',
       '#s-read.hk-paged .rhead .ttl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:none!important;-webkit-box-orient:initial!important;-webkit-box-pack:initial!important;max-height:none!important;height:auto!important;min-height:0!important;line-height:1.4!important;padding-bottom:2px!important}',
       '#s-read.hk-paged .rhead{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding-bottom:2px!important}',

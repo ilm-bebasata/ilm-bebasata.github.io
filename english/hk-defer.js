@@ -19,14 +19,14 @@
     ["platform.js", 6],
     /* leveltest.js بقى محمّل مرة واحدة من index.html — شيلناه من هنا عشان مايتحمّلش مرتين */
     ["streakfreeze.js", 3],
-    ["dashboard.js", 9],
+    ["dashboard.js", 10],
     ["talker.js", 5],
-    ["azkar.js", 3],
+    ["azkar.js", 4],
     ["listenbook.js", 4],
     ["srs.js", 2],
     ["hk-level-exam.js", 10],
     ["hk-lv-explain.js", 2],
-    ["hk-import.js", 52],
+    ["hk-import.js", 53],
     ["hk-reminder.js", 2]
   ];
 

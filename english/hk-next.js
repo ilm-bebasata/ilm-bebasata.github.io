@@ -86,7 +86,7 @@
       try { wrap.style.transition = "opacity .25s ease"; wrap.style.opacity = "1"; } catch (e) {}
     }, 2000);
 
-    /* انتقال تلقائي بعد ٧ ثواني لو المستخدم سابه (بس لو في قصة بعدها) */
+    /* انتقال تلقائي بعد 7 ثواني لو المستخدم سابه (بس لو في قصة بعدها) */
     if (n.next) {
       var left = 7;
       var tick = function () {

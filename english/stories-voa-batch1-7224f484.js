@@ -1,7 +1,7 @@
 /* ============================================================
    حكايات — قصص VOA Learning English (ملك عام)
    المصدر: learningenglish.voanews.com
-   الترخيص: كل نص من إنتاج VOA ملك عام (VOA Terms of Use، بند ١).
+   الترخيص: كل نص من إنتاج VOA ملك عام (VOA Terms of Use، بند 1).
    الصور في صفحات VOA الأصلية (AP/Reuters/NASA) مش ملك عام ومش مستخدمة هنا.
    النصوص اتقصّرت وبسّطت على مستوى كل قصة، والترجمة عربي مصري.
    ============================================================ */
@@ -160,7 +160,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "SwagBot started working on Australian farms in 2016.",
-     "ar": "سواچ بوت بدأ يشتغل في مزارع أستراليا سنة ٢٠١٦."
+     "ar": "سواچ بوت بدأ يشتغل في مزارع أستراليا سنة 2016."
     },
     {
      "en": "At first, it could only drive around.",
@@ -543,7 +543,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "The spacecraft landed on March second.",
-     "ar": "المركبة هبطت في ٢ مارس."
+     "ar": "المركبة هبطت في 2 مارس."
     },
     {
      "en": "It landed on the near side of the moon.",
@@ -771,7 +771,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "The game ended two to one.",
-     "ar": "الماتش خلص ٢–١."
+     "ar": "الماتش خلص 2–1."
     },
     {
      "en": "It was a big surprise for everybody.",
@@ -784,7 +784,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "Argentina did not lose for 36 games.",
-     "ar": "الأرجنتين مخسرتش في ٣٦ ماتش."
+     "ar": "الأرجنتين مخسرتش في 36 ماتش."
     },
     {
      "en": "Saudi Arabia won its first opening game.",
@@ -1195,7 +1195,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "The scientists found that a blue whale eats about 14.5 tons of krill a day.",
-     "ar": "العلماء لقوا إن الحوت الأزرق بياكل حوالي ١٤.٥ طن كريل في اليوم."
+     "ar": "العلماء لقوا إن الحوت الأزرق بياكل حوالي 14.5 طن كريل في اليوم."
     },
     {
      "en": "Krill are very small animals that look like tiny shrimp.",
@@ -1449,7 +1449,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "The robot is very expensive, and it costs about 200,000 dollars.",
-     "ar": "الروبوت غالي جدًا، وتكلفته حوالي ٢٠٠ ألف دولار."
+     "ar": "الروبوت غالي جدًا، وتكلفته حوالي 200 ألف دولار."
     },
     {
      "en": "It costs the same as a sports car.",
@@ -1470,7 +1470,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "There are 45 robots like Theo in the fields now.",
-     "ar": "فيه ٤٥ روبوت زي ثيو في الحقول دلوقتي."
+     "ar": "فيه 45 روبوت زي ثيو في الحقول دلوقتي."
     },
     {
      "en": "Tourists come from many countries to see the flowers.",
@@ -1639,7 +1639,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "Researchers found about 300 older people with memory problems.",
-     "ar": "الباحثين لقوا حوالي ٣٠٠ شخص كبير عنده مشاكل في الذاكرة."
+     "ar": "الباحثين لقوا حوالي 300 شخص كبير عنده مشاكل في الذاكرة."
     },
     {
      "en": "All of them were not active, and they did not exercise much.",
@@ -1664,7 +1664,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "When COVID-19 closed the gyms, the trainers called them by video.",
-     "ar": "لما كوفيد-١٩ قفل الجيمات، المدربين اتصلوا بيهم بالفيديو."
+     "ar": "لما كوفيد-19 قفل الجيمات، المدربين اتصلوا بيهم بالفيديو."
     },
     {
      "en": "After one year, the memory tests showed something important.",
@@ -1860,7 +1860,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "He expected to reach his friends at the camp by six o'clock that evening.",
-     "ar": "كان متوقع يوصل لصحابه في المخيّم الساعة ٦ بالليل."
+     "ar": "كان متوقع يوصل لصحابه في المخيّم الساعة 6 بالليل."
     }
    ]
   },
@@ -2312,7 +2312,7 @@ var STORIES_VOA_BATCH1=[
    "sentences": [
     {
      "en": "The cop walked along the street at about ten o'clock on a cold, damp night.",
-     "ar": "الشرطي كان ماشي في الشارع حوالي الساعة ١٠ في ليلة باردة ومبللة."
+     "ar": "الشرطي كان ماشي في الشارع حوالي الساعة 10 في ليلة باردة ومبللة."
     },
     {
      "en": "He stopped at every door and checked that it was securely closed for the night.",
@@ -2550,7 +2550,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "We needed the money for a land deal in Illinois, and we had only six hundred.",
-     "ar": "كنا محتاجين الفلوس لصفقة أرض في إلينوي، وكان معانا ٦٠٠ بس."
+     "ar": "كنا محتاجين الفلوس لصفقة أرض في إلينوي، وكان معانا 600 بس."
     },
     {
      "en": "So we decided to take the only child of a rich man named Ebenezer Dorset.",
@@ -2609,7 +2609,7 @@ var STORIES_VOA_BATCH1=[
     },
     {
      "en": "He asked for two hundred and fifty dollars, and he said the boy was too much.",
-     "ar": "طلب ٢٥٠ دولار، وقال إن الولد تعب أكتر من كده."
+     "ar": "طلب 250 دولار، وقال إن الولد تعب أكتر من كده."
     },
     {
      "en": "Bill and I looked at each other, and then we paid the money that night.",

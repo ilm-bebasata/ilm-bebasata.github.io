@@ -273,7 +273,7 @@ button{transition:transform .08s ease,box-shadow .08s ease}
 .ic-target{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="12" cy="12" r="8"/%3E%3Ccircle cx="12" cy="12" r="3.2"/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="12" cy="12" r="8"/%3E%3Ccircle cx="12" cy="12" r="3.2"/%3E%3C/svg%3E")}
 .ic-search{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="11" cy="11" r="6.5"/%3E%3Cpath d="M16 16l4.5 4.5"/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="11" cy="11" r="6.5"/%3E%3Cpath d="M16 16l4.5 4.5"/%3E%3C/svg%3E")}
 
-/* ===== لوحة دولينجو (٢١ ديسمبر) ===== */
+/* ===== لوحة دولينجو (21 ديسمبر) ===== */
 :root{
  --org:#58CC02;--org2:#58A700;
  --ok:#58CC02;--gold:#FFC800;

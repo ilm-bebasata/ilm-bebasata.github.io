@@ -2,9 +2,9 @@
    حكايات — مدرب الكلام (talker.js)  v1
    محادثة إنجليزي حقيقية على مقاس المستوى: سؤال + تلميح عربي + مثال،
    وتصحيح سطر واحد للأخطاء الواضحة، ومتابعة أسهل لو الرد قصير،
-   وتنبيه بعد ٩٠ ثانية سكوت، وكارت ملخص في آخر الجلسة.
+   وتنبيه بعد 90 ثانية سكوت، وكارت ملخص في آخر الجلسة.
    ملف واحد · ES5 · بدون مكتبات · بدون نت · localStorage بمفاتيح hk_
-   التخزين: hk_talk_v1 (آخر ٢٠ رسالة) · اللغة: hk_lang_v1
+   التخزين: hk_talk_v1 (آخر 20 رسالة) · اللغة: hk_lang_v1
    ===================================================================== */
 (function () {
   "use strict";
@@ -18,8 +18,8 @@
   var LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
   var LEVEL_AR = { A1: "مبتدئ", A2: "أساسي", B1: "متوسط", B2: "متوسط عالي", C1: "متقدم", C2: "إتقان" };
   var TURNS = 7;                 /* عدد أسئلة الجلسة */
-  var MAX_MSGS = 20;             /* آخر ٢٠ رسالة */
-  var NUDGE_MS = 90000;          /* ٩٠ ثانية سكوت */
+  var MAX_MSGS = 20;             /* آخر 20 رسالة */
+  var NUDGE_MS = 90000;          /* 90 ثانية سكوت */
   var STRUCT = { A1: "present", A2: "past", B1: "comp", B2: "perfect", C1: "cond", C2: "mix" };
 
   /* ---------------- نصوص الواجهة ---------------- */
@@ -30,7 +30,7 @@
       pick: "اختار طريقة الأسئلة",
       pickSub: "أسئلة فهم من قصص مستواك — بتقرا السؤال وتكتب ردك بالإنجليزي، والمدرب يكمّل معاك.",
       session: "جلسة فهم",
-      sessionSub: "٧ أسئلة · ملخص في الآخر",
+      sessionSub: "7 أسئلة · ملخص في الآخر",
       chat: "شات مفتوح",
       chatSub: "كلام مستمر من غير نهاية",
       resume: "كمّل الجلسة",
@@ -46,7 +46,7 @@
       bot: "المدرب",
       note: "الفحص هنا بالقواعد: كلمات المستوى، التركيب، وطول الجملة — مش تصحيح نحو كامل.",
       fix: "تصحيح",
-      greeting: "يلا نتكلم شوية إنجليزي. هسألك ٧ أسئلة على حاجات من قصص مستواك — اكتب ردك بإنجليزي، ولو مش عارف افتح «شوف مثال».",
+      greeting: "يلا نتكلم شوية إنجليزي. هسألك 7 أسئلة على حاجات من قصص مستواك — اكتب ردك بإنجليزي، ولو مش عارف افتح «شوف مثال».",
       greetOpen: "إحنا في شات مفتوح — اتكلم براحتك، وأنا هسأل وأكمّل معاك.",
       done: "خلصنا الجلسة",
       doneSub: "ده اللي حصل في كلامك",
@@ -236,7 +236,7 @@
 
   BANK.C1 = [
     { q: "If you borrowed something expensive and lost it, what would you do?", h: "لو استلفت حاجة غالية وضيّعتها، هتعمل إيه؟", m: "If I borrowed a necklace and lost it, I would tell the truth and pay the debt.", w: ["borrowed", "necklace", "truth"], e: "Would you tell the owner at once?", eh: "هتقول لصاحبها على طول؟", em: "I would tell the owner at once and offer to pay." },
-    { q: "If you had three wishes, what would you wish for?", h: "لو عندك ٣ أمنيات، هتتمنى إيه؟", m: "If I had three wishes, I would wish for health and enough money for my family.", w: ["wish", "money", "work"], e: "Would you wish for money first?", eh: "هتتمنى فلوس الأول؟", em: "No, I would wish for health first." },
+    { q: "If you had three wishes, what would you wish for?", h: "لو عندك 3 أمنيات، هتتمنى إيه؟", m: "If I had three wishes, I would wish for health and enough money for my family.", w: ["wish", "money", "work"], e: "Would you wish for money first?", eh: "هتتمنى فلوس الأول؟", em: "No, I would wish for health first." },
     { q: "If a promise you made caused a problem at work, who would be responsible?", h: "لو وعد وعدته سبّب مشكلة في الشغل، مين المسؤول؟", m: "If my promise caused the problem, I would be responsible, and I would say so first.", w: ["promise", "responsibility", "work"], e: "Would you tell your manager?", eh: "هتقول لمديرك؟", em: "I would tell him before he hears it from someone else." },
     { q: "If you could change one decision from last year, what would it be?", h: "لو تغيّر قرار واحد من السنة اللي فاتت، يكون إيه؟", m: "If I could change one decision, I would not regret it; I would just start earlier.", w: ["decision", "regret", "year"], e: "Why that one?", eh: "ليه ده؟", em: "Because I lost a year waiting for the perfect time." },
     { q: "If your neighbour's cows walked into your yard, what would you do?", h: "لو بقر جارك دخلت فنائك، هتعمل إيه؟", m: "If my neighbour's cows walked into my yard, I would close the gate and call him politely.", w: ["neighbour", "yard", "cows"], e: "Would you be angry?", eh: "هتزعل؟", em: "I would be angry, but I would still speak to him politely." },

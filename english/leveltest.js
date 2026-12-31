@@ -11,7 +11,7 @@ if (window.HKLevelTest && window.HKLevelTest.__v >= 5) return;
 
 var VERSION = 5;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
-var TOTAL = 20; /* ٢٠ سؤال، بلوكات لكل مستوى (BLUEPRINT تحت) */
+var TOTAL = 20; /* 20 سؤال، بلوكات لكل مستوى (BLUEPRINT تحت) */
 var START = 0; /* A1: الاختبار بيبدأ من الأسهل */
 
 var K_TEST  = "hk_leveltest_v1";
@@ -175,7 +175,7 @@ var AD = {
   ar: {
     homeSub: TOTAL + " سؤال \u00b7 دقيقتين \u00b7 النتيجة A1\u2013C2",
     note: "الأسئلة بتصعب لما تجاوب صح وبتسهل لما تغلط، ومستواك هو أعلى مستوى تعدّيه.",
-    why: "مستواك = أعلى مستوى عدّيت فيه ٧٠٪ من أسئلته، والاختبار بيقف عند أول مستوى متعديتوش.",
+    why: "مستواك = أعلى مستوى عدّيت فيه 70٪ من أسئلته، والاختبار بيقف عند أول مستوى متعديتوش.",
     blocks: "المستويات",
     passed: "عدّيته",
     notPassed: "متعدّاش",
@@ -197,7 +197,7 @@ function ad(k){
   var L = AD[langKey()] || AD.ar;
   return (L[k] !== undefined) ? L[k] : (AD.ar[k] !== undefined ? AD.ar[k] : k);
 }
-/* النص الإنجليزي القديم كان مكتوب فيه ١٢ سؤال */
+/* النص الإنجليزي القديم كان مكتوب فيه 12 سؤال */
 try { T.en.entrySub = TOTAL + " questions \u00b7 2 minutes \u00b7 A1\u2013C2"; } catch (e) {}
 
 /* ---------- تخزين آمن ---------- */
@@ -347,7 +347,7 @@ var BANK = [
   {id:"C2-9", l:"C2", k:"v", q:"The two theories are mutually ___ ; only one of them can be right.", o:["exclusive","exclusion","excluded","excluding"], a:0},
   {id:"C2-10", l:"C2", k:"g", q:"Were it not ___ your help, we would have failed.", o:["for","of","to","with"], a:0},
 
-  /* دفعة إضافية: ٤ أسئلة لكل مستوى — بتدّي البلوك مساحة كافية للأسئلة الإضافية
+  /* دفعة إضافية: 4 أسئلة لكل مستوى — بتدّي البلوك مساحة كافية للأسئلة الإضافية
      اللي بتتسأل بعد أول بلوك يتعدّى، من غير ما يتكرر سؤال في نفس الاختبار. */
   {id:"A1-11", l:"A1", k:"v", q:"There ___ a cat under the table.", o:["is","are","have","has"], a:0},
   {id:"A1-12", l:"A1", k:"v", q:"I ___ TV in the evening.", o:["watch","watches","watching","watched"], a:0},
@@ -423,13 +423,13 @@ function levelRec(p, code){
 }
 
 /* ---------- المحرك: بلوك لكل مستوى + تكيّف جوه البلوك ----------
-   الاختبار ٢٠ سؤال مقسومين بلوكات: A1 ثم A2 ثم B1 ... (BLUEPRINT تحت).
+   الاختبار 20 سؤال مقسومين بلوكات: A1 ثم A2 ثم B1 ... (BLUEPRINT تحت).
    جوه البلوك الواحد صعوبة السؤال بتتحرك مع الإجابة: صح = أصعب، غلط = أسهل.
-   البلوك بيتحسب عدّى لو الطالب جاب ٧٠٪ أو أكتر من أسئلته.
-   أول بلوك يتعدّى بيوقف الصعود، وباقي الأسئلة بتفضل في نفس البلوك (فالاختبار ٢٠ سؤال برضه).
+   البلوك بيتحسب عدّى لو الطالب جاب 70٪ أو أكتر من أسئلته.
+   أول بلوك يتعدّى بيوقف الصعود، وباقي الأسئلة بتفضل في نفس البلوك (فالاختبار 20 سؤال برضه).
    النتيجة = أعلى بلوك عدّيته، مش مجموع الإجابات الصح. */
-var BLUEPRINT = [["A1",4],["A2",5],["B1",5],["B2",2],["C1",2],["C2",2]]; /* ٤+٥+٥+٢+٢+٢ = ٢٠ */
-var PASS_RATE = 0.7; /* نسبة عدّي البلوك: ٧٠٪ (بتطلع ٧٥–٨٠٪ على أحجام البلوكات دي) */
+var BLUEPRINT = [["A1",4],["A2",5],["B1",5],["B2",2],["C1",2],["C2",2]]; /* 4+5+5+2+2+2 = 20 */
+var PASS_RATE = 0.7; /* نسبة عدّي البلوك: 70٪ (بتطلع 75–80٪ على أحجام البلوكات دي) */
 
 function newTest(){
   return {v:2, startedAt:Date.now(), picks:[], answers:[], done:false, result:null,
@@ -542,7 +542,7 @@ function nextQuestion(st){
       var rest = poolFor(null, null, used);
       if (rest.length) q = rest[Math.floor(Math.random() * rest.length)];
       else {
-        /* البنك كله اتسأل (مش بيحصل في ٢٠ سؤال): بنعيد سؤال بترتيب خيارات جديد */
+        /* البنك كله اتسأل (مش بيحصل في 20 سؤال): بنعيد سؤال بترتيب خيارات جديد */
         var lastId = st.picks.length ? st.picks[st.picks.length - 1].id : "", alt = [], j;
         for (j = 0; j < pool.length; j++) if (pool[j].id !== lastId) alt.push(pool[j]);
         if (!alt.length) alt = pool;

@@ -11348,7 +11348,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The register showed that they had been borrowed in 1998 and never returned.",
-      "ar": "وأظهر السجل أنها استُعيرت عام ١٩٩٨ ولم تُرَد قط."
+      "ar": "وأظهر السجل أنها استُعيرت عام 1998 ولم تُرَد قط."
      },
      {
       "en": "The name in the register belonged to a man who had been the mayor for one year.",

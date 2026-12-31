@@ -42,7 +42,7 @@ function posByContext(codes,word,ctx){
   if(next&&/^(of|in|on|at|for|with|from|by|into|about|under|over|behind)$/.test(next)&&has("v")) return "verb";
   if(/ly$/.test(w)&&has("d")) return "adverb";
   /* كلمة ليها أكتر من نوع ومفيش إشارة من السياق: نوع غلط أوحش من مفيش نوع
-     (قرار محمد، ٣٠ ديسمبر) — «rose» كانت بتطلع «اسم» وهي فعل. */
+     (قرار محمد، 30 ديسمبر) — «rose» كانت بتطلع «اسم» وهي فعل. */
   if(c.length>1) return "";
   return POSCODE[c[0]]||"";
 }
@@ -250,7 +250,7 @@ function renderMine(){
   });
   box.innerHTML=html;
 }
-/* حذف بتراجع ٥ ثواني: الكلمة تختفي فورًا مع «تراجع» — مفيش حذف نهائي بدوسة واحدة */
+/* حذف بتراجع 5 ثواني: الكلمة تختفي فورًا مع «تراجع» — مفيش حذف نهائي بدوسة واحدة */
 function hkUndoBar(msg, undo){
   var old=document.getElementById("hkUndoBar"); if(old&&old.parentNode) old.parentNode.removeChild(old);
   var bar=document.createElement("div"); bar.id="hkUndoBar";

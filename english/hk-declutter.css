@@ -251,7 +251,7 @@ html.hkdc-on #vocabLevels{display:none!important}
 #s-read .controls button,#s-read .ctl button,#s-read .morebtn{min-height:44px!important}
 /* خانة البحث */
 #s-mine .search input,#s-vocab .search input,#s-mine input[type=search],#s-vocab input[type=search]{min-height:44px!important}
-/* على ٣٦٠px الإنبوت كان بيطلع بره الصندوق بـ24px (RTL): min-width:0 بيمنع الفليكس من التمدد */
+/* على 360px الإنبوت كان بيطلع بره الصندوق بـ24px (RTL): min-width:0 بيمنع الفليكس من التمدد */
 #s-mine .search input,#s-vocab .search input,#s-mine input[type=search],#s-vocab input[type=search]{min-width:0!important;flex:1 1 auto!important;width:100%!important;max-width:100%!important}
 /* نقاط الكاروسيل */
 #s-cards .dot{min-width:44px!important;min-height:44px!important}

@@ -1,7 +1,7 @@
 /* ============================================================================
    حكايات · hk-stats.js · v1
-   شاشة «إحصائياتك» الحقيقية (قرار محمد، ٣٠ ديسمبر): السلسلة، الكلمات، الدروس،
-   نشاط الأسبوع ٧ أعمدة، ودقة الاختبارات — كلها من التخزين المحلي.
+   شاشة «إحصائياتك» الحقيقية (قرار محمد، 30 ديسمبر): السلسلة، الكلمات، الدروس،
+   نشاط الأسبوع 7 أعمدة، ودقة الاختبارات — كلها من التخزين المحلي.
    - مفيش رقم مخترع: أي حاجة مش متخزنة بترجع صفر.
    - بنبدأ نسجّل نشاط يومي في hk_act_v1 من دلوقتي (مفيش باك-فيل).
    ES5 · ملف مستقل · من غير مكتبات ولا شبكة.
@@ -32,7 +32,7 @@
     var S = window.S || {};
     var words = S.words ? Object.keys(S.words).length : 0;
     var read = S.read ? Object.keys(S.read).filter(function (k) { return S.read[k]; }).length : 0;
-    /* الدروس = أيديهات مختلفة: STORIES فيها نسخ مكررة، والعدّ القديم كان بيزوّد ٢٦ */
+    /* الدروس = أيديهات مختلفة: STORIES فيها نسخ مكررة، والعدّ القديم كان بيزوّد 26 */
     var all = 0, seen = {};
     (window.STORIES || []).forEach(function (x) { if (x && x.id && !seen[x.id]) { seen[x.id] = 1; all++; } });
     var ps = (window.HKPractice && window.HKPractice.state) || null;
@@ -102,7 +102,7 @@
           '<div class="hks-card"><b>' + ar(d.read) + '</b><span>درس خلصته</span></div>' +
           '<div class="hks-card"><b>' + ar(d.left) + '</b><span>درس فاضل</span></div>' +
         '</div>' +
-        '<div class="hks-sec">نشاط آخر ٧ أيام</div>' +
+        '<div class="hks-sec">نشاط آخر 7 أيام</div>' +
         ((d.weekWords + d.weekLessons) ? ('<div class="hks-bars">' + bars + '</div>')
           : '<div class="hks-empty" style="padding:18px 14px">لسه مفيش نشاط الأسبوع ده — أول درس وهتبدأ تظهر هنا.</div>') +
         '<div class="hks-grid" style="margin-top:10px">' +

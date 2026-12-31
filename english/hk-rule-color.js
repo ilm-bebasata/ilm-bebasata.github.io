@@ -1,6 +1,6 @@
 /* ============================================================================
    حكايات · hk-rule-color.js · v1
-   لون مميز للقاعدة (طلب محمد، ٣٠ ديسمبر): صندوق «القاعدة» في مقدمة الدرس
+   لون مميز للقاعدة (طلب محمد، 30 ديسمبر): صندوق «القاعدة» في مقدمة الدرس
    وكمان الشرح اللي بيطلع بعد الإجابة في التمارين والكويز — بنفس اللون
    الذهبي/الآمبر، عشان الطالب يربط الشرح بالقاعدة. مفيش أي لون تاني بيتغير.
    ES5 · ستايل بس · من غير مكتبات ولا شبكة.
@@ -9,7 +9,7 @@
   "use strict";
   if (document.getElementById("hkRuleCSS")) { return; }
   var CSS = [
-    /* ١) صندوق القاعدة في المقدمة */
+    /* 1) صندوق القاعدة في المقدمة */
     '#introBody .card.gram{background:linear-gradient(180deg,rgba(255,183,77,.14),rgba(255,183,77,.05))!important;' +
       'border:1px solid rgba(255,183,77,.45)!important;border-radius:16px!important;padding:14px!important;margin:0 0 10px!important}',
     '#introBody .card.gram::before{content:"📐 القاعدة";display:inline-block;' +
@@ -24,7 +24,7 @@
     '#introBody .card.gram .hkg-en{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;' +
       'font:800 12.5px/1.45 Nunito,Cairo,system-ui,sans-serif;color:#FFE3B0;background:rgba(255,183,77,.12);' +
       'border:1px solid rgba(255,183,77,.35);border-radius:8px;padding:1px 7px;margin:0 2px;vertical-align:middle}',
-    /* ٢) الشرح بعد الإجابة في التمارين والكويز — نفس اللون */
+    /* 2) الشرح بعد الإجابة في التمارين والكويز — نفس اللون */
     '#fb.on{background:rgba(255,183,77,.13)!important;border:1px solid rgba(255,183,77,.45)!important;' +
       'border-inline-start:4px solid #FFB74D!important;color:#FFE9C9!important;border-radius:14px!important}',
     '#fb.on.good,#fb.on.bad{color:#FFE9C9!important}'

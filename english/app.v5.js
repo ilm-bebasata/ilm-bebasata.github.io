@@ -659,7 +659,7 @@ function syncAudio(au,st){
 var LF={timer:null};
 function listenFirst(au,st,btn){
   /* جوه القارئ: «اسمع الأول» لازم يشغّل القراءة بالتظليل،
-     مش كليب ١٠ ثواني من غير أي تظليل. */
+     مش كليب 10 ثواني من غير أي تظليل. */
   if(btn && btn.id==='rListen' && window.R && R.story){
     R.playing=true;
     speakSentence(0);
@@ -671,10 +671,10 @@ function listenFirst(au,st,btn){
     try{ au.pause(); }catch(e){}
     au.currentTime=0;
     au.play().catch(function(){});
-    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… ١٠ ثواني";
+    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… 10 ثواني";
     LF.timer=setTimeout(function(){
       try{ au.pause(); }catch(e){}
-      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني";
+      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول 10 ثواني";
       LF.timer=null;
     },10000);
     return;
@@ -682,10 +682,10 @@ function listenFirst(au,st,btn){
   // مفيش صوت أصلي: نسمّع أول جملتين بالـTTS
   var ch=st.chapters[R.ch], txt=ch.sentences.slice(0,2).map(function(s){return s.en;}).join(" ");
   if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك…";
-  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني"; });
+  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول 10 ثواني"; });
 }
 /* زرار «اسمع الأول» جوه القارئ: نشغّل القراءة بالتظليل.
-   index.html بيربطه على #listenFirst اللي بيشغّل كليب ١٠ ثواني من غير أي تظليل. */
+   index.html بيربطه على #listenFirst اللي بيشغّل كليب 10 ثواني من غير أي تظليل. */
 /* شريط أدوات القارئ: 7 أزرار في 472px على شاشة 390. بنحط الستايل inline
    بـimportant عشان يغلب أي قاعدة تانية (كانت .ctl بتفضل flex من ملف تاني). */
 function hkFixToolbar(){
@@ -801,7 +801,7 @@ function renderChapter(){
         au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
         au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
       }
-      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني</button>';
+      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول 10 ثواني</button>';
       var lb=document.getElementById("listenFirst");
       if(lb) lb.onclick=function(){ listenFirst(au,st,lb); };
     } else {

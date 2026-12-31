@@ -2,9 +2,9 @@
    حكايات · كارت الدرس اليومي (hk-dcard.js) v1
    ----------------------------------------------------------------------------
    الكارت بيتبني من قاعدة الدرس نفسها (lesson.grammar) والجُمل من نص القصة:
-     ١) اسمع وكرر — ٥ جُمل من الدرس (بصوت الأب)
-     ٢) القالب — جُمل الدرس بنفس القاعدة والفعل متشال (٣ اختيارات)
-     ٣) اتكلم — القالب + ٣ أسئلة، والتصحيح في مدرب الكلام
+     1) اسمع وكرر — 5 جُمل من الدرس (بصوت الأب)
+     2) القالب — جُمل الدرس بنفس القاعدة والفعل متشال (3 اختيارات)
+     3) اتكلم — القالب + 3 أسئلة، والتصحيح في مدرب الكلام
    شاشة واحدة، مفيش تاب جديد. الحالة في localStorage بمفتاح hk_dcard_v1.
    ES5 · بدون مكتبات · بدون شبكة · بيشتغل جوّه أي هيكل (React أو غيره)
    لأن كل اللي بيعمله إنه بيرسم في عنصر واحد وبيقرأ من window.HK_DCARDS.
@@ -103,7 +103,7 @@
       ".dc-opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}",
       ".dc-opt{text-align:left;direction:ltr;padding:12px;border-radius:12px;border:1px solid #223C45;background:#1B3138;color:#EAF2F5;font:600 15px/1.3 inherit;cursor:pointer}",
       ".dc-q{direction:ltr;text-align:left;font:700 17px/1.6 inherit;color:#EAF2F5;overflow-wrap:anywhere}",
-      /* زرار «تدريب» العايم بيغطي نص الكارت على ٣٦٠ — بيتشال وهو جوه الكارت */
+      /* زرار «تدريب» العايم بيغطي نص الكارت على 360 — بيتشال وهو جوه الكارت */
       "body:has(#s-dcard.on) #hkpFab{display:none!important}",
       ".dc-q u{color:#3FD4C0;text-decoration:none;border-bottom:2px solid #3FD4C0;padding:0 10px}",
       ".dc-fb{margin-top:10px;font:600 13px/1.7 inherit;border-radius:12px;padding:10px}",
@@ -195,10 +195,10 @@
   }
   function esc(x) { return String(x == null ? "" : x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-  /* ---------- ١) اسمع وكرر ---------- */
+  /* ---------- 1) اسمع وكرر ---------- */
   function step1(st, c) {
     var need = Math.min(3, c.listen.length);
-    var html = '<div class="dc-card"><div class="dc-h">' + T("١ · اسمع وكرر", "1 · Listen and repeat") + "</div>" +
+    var html = '<div class="dc-card"><div class="dc-h">' + T("1 · اسمع وكرر", "1 · Listen and repeat") + "</div>" +
       '<div class="dc-s">' + T("دوس على الجملة تسمعها، ودوس على العربي لو احتجت. علّم على كل واحدة قلتها.", "Tap to hear it, tap for Arabic. Tick each one you said.") + "</div>";
     for (var i = 0; i < c.listen.length; i++) {
       var l = c.listen[i];
@@ -213,12 +213,12 @@
     return html;
   }
 
-  /* ---------- ٢) القالب ---------- */
+  /* ---------- 2) القالب ---------- */
   function step2(st, c) {
     var i = D.item;
     if (i >= c.drill.length) { return drillDone(st, c); }
     var d = c.drill[i];
-    var html = '<div class="dc-card"><div class="dc-h">' + T("٢ · القالب", "2 · The pattern") + "</div>" +
+    var html = '<div class="dc-card"><div class="dc-h">' + T("2 · القالب", "2 · The pattern") + "</div>" +
       '<div class="dc-s">' + T("كمّل الجملة بالشكل الصح", "Complete the sentence") + ' · <span dir="ltr">' + (i + 1) + " / " + c.drill.length + "</span></div>";
     if (d.t === "build") {
       html += '<div class="dc-line" id="dcLine">' + D.build.map(function (w) { return esc(w); }).join(" ") + "</div>" +
@@ -263,14 +263,14 @@
       '<button class="dc-btn pri" data-next="3" style="width:100%">' + T("التالي · اتكلم", "Next · speak") + "</button></div>";
   }
 
-  /* ---------- ٣) اتكلم ---------- */
+  /* ---------- 3) اتكلم ---------- */
   function step3(st, c) {
     var prompts = [
-      { a: "قول ٣ جُمل عن يومك بالقالب ده.", b: "Use the pattern about your own day." },
+      { a: "قول 3 جُمل عن يومك بالقالب ده.", b: "Use the pattern about your own day." },
       { a: "استخدم كلمة من كلمات الدرس في كل جملة.", b: "Use one lesson word in each sentence." },
       { a: "اسأل سؤال واحد بالقالب ده.", b: "Ask one question with the pattern." }
     ];
-    var html = '<div class="dc-card"><div class="dc-h">' + T("٣ · اتكلم", "3 · Speak") + "</div>" +
+    var html = '<div class="dc-card"><div class="dc-h">' + T("3 · اتكلم", "3 · Speak") + "</div>" +
       '<div class="dc-s">' + T("اتكلم بصوت عالي، وبعدين افتح مدرب الكلام وهصححلك جوّه المدرب.", "Say it out loud, then open the speaking coach for corrections.") + "</div>";
     if (c.pattern) { html += '<div class="dc-pat">' + esc(c.pattern) + "</div>"; }
     for (var i = 0; i < prompts.length; i++) {
@@ -416,7 +416,7 @@
     var p2 = st.s2.done >= c.drill.length;
     box.innerHTML = '<div style="display:flex;gap:10px;align-items:center">' +
       '<div style="flex:1;min-width:0">' +
-      '<div class="t">' + T("كارت النهاردة · ١٥ دقيقة", "Today\u2019s card · 15 min") + "</div>" +
+      '<div class="t">' + T("كارت النهاردة · 15 دقيقة", "Today\u2019s card · 15 min") + "</div>" +
       '<div class="r">' + mix(c.rule.t) + " · " + esc(c.title) + "</div>" +
       '<div class="dots"><span class="dot ' + (p1 ? "on" : "") + '"></span><span class="dot ' + (p2 ? "on" : "") + '"></span><span class="dot ' + (st.s3.done ? "on" : "") + '"></span>' +
       (done ? '<span style="font:700 12px/1 inherit;color:#58CC02;margin-inline-start:8px">✓ ' + T("خلصت النهاردة", "Done today") + "</span>" : "") + "</div></div>" +
@@ -438,7 +438,7 @@
     var b = document.createElement("button");
     b.id = "hkdcIntroBtn";
     b.className = "dc-introbtn";
-    b.textContent = T("كارت الدرس · ١٥ دقيقة على قاعدة الدرس", "Lesson card · 15 min on this rule");
+    b.textContent = T("كارت الدرس · 15 دقيقة على قاعدة الدرس", "Lesson card · 15 min on this rule");
     b.onclick = function () { open(sid); };
     var nav = body.querySelector(".chapnav");
     if (nav && nav.parentNode) { nav.parentNode.insertBefore(b, nav); } else { body.appendChild(b); }

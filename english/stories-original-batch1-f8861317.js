@@ -317,7 +317,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "Thursday. Someone knocked on my door at eight.",
-     "ar": "الخميس. حد خبط على بابي الساعة ٨."
+     "ar": "الخميس. حد خبط على بابي الساعة 8."
     },
     {
      "en": "It was Karim, with two cups of tea.",
@@ -528,7 +528,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "That is sixteen pounds in total, sir.",
-     "ar": "ده ١٦ جنيه بالإجمالي يا باشا."
+     "ar": "ده 16 جنيه بالإجمالي يا باشا."
     },
     {
      "en": "Here is twenty. Do you have change?",
@@ -544,7 +544,7 @@ var STORIES_ORIGINAL_BATCH1=[
     },
     {
      "en": "Every day except Friday. I start at six.",
-     "ar": "كل يوم ما عدا الجمعة. ببدأ الساعة ٦."
+     "ar": "كل يوم ما عدا الجمعة. ببدأ الساعة 6."
     }
    ]
   },
@@ -694,7 +694,7 @@ var STORIES_ORIGINAL_BATCH1=[
     },
     {
      "en": "I woke up at five and could not eat.",
-     "ar": "صحيت الساعة ٥ ومقدرتش آكل."
+     "ar": "صحيت الساعة 5 ومقدرتش آكل."
     },
     {
      "en": "My brother drove me to the office.",
@@ -757,7 +757,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "At four, I finished all my work.",
-     "ar": "الساعة ٤ خلصت كل شغلي."
+     "ar": "الساعة 4 خلصت كل شغلي."
     },
     {
      "en": "My manager said: good job, see you tomorrow.",
@@ -896,7 +896,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "I had an important meeting in Alexandria, and my train left at seven.",
-     "ar": "كان عندي اجتماع مهم في إسكندرية، وقطاري كان بيقوم ٧."
+     "ar": "كان عندي اجتماع مهم في إسكندرية، وقطاري كان بيقوم 7."
     },
     {
      "en": "I woke up late because my phone was dead all night.",
@@ -908,7 +908,7 @@ var STORIES_ORIGINAL_BATCH1=[
     },
     {
      "en": "The clock above the gate said seven fifteen.",
-     "ar": "الساعة اللي فوق البوابة كانت ٧ وربع."
+     "ar": "الساعة اللي فوق البوابة كانت 7 وربع."
     }
    ]
   },
@@ -929,7 +929,7 @@ var STORIES_ORIGINAL_BATCH1=[
     },
     {
      "en": "He said: the next one is at nine, but it is slower.",
-     "ar": "قال: اللي بعده الساعة ٩، بس أبطأ."
+     "ar": "قال: اللي بعده الساعة 9، بس أبطأ."
     }
    ]
   },
@@ -959,7 +959,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "The slow train arrived at eleven, and I got to the meeting late.",
-     "ar": "القطار البطيء وصل الساعة ١١، ووصلت الاجتماع متأخر."
+     "ar": "القطار البطيء وصل الساعة 11، ووصلت الاجتماع متأخر."
     },
     {
      "en": "Nobody was angry, because the meeting started late too.",
@@ -1808,7 +1808,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "Then I remembered something my teacher said when I was twelve years old.",
-     "ar": "بعدها افتكرت حاجة قالها المدرس بتاعي وأنا عندي ١٢ سنة."
+     "ar": "بعدها افتكرت حاجة قالها المدرس بتاعي وأنا عندي 12 سنة."
     },
     {
      "en": "He said: if you do not know the answer, start with what you do know.",
@@ -1982,7 +1982,7 @@ var STORIES_ORIGINAL_BATCH1=[
    "sentences": [
     {
      "en": "On my eighteenth birthday, my uncle gave me a small wooden box, carved by hand, and said nothing.",
-     "ar": "في عيد ميلادي الـ١٨، عمي إداني صندوق خشب صغير منقوش بالإيد ومقالش حاجة."
+     "ar": "في عيد ميلادي الـ18، عمي إداني صندوق خشب صغير منقوش بالإيد ومقالش حاجة."
     },
     {
      "en": "I opened it in front of everyone and found an old key inside.",

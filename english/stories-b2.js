@@ -225,7 +225,7 @@ var STORIES_B2 = [
    "painter": "رسام",
    "called": "كلمت",
    "behrman": "بيرمان (اسم)",
-   "sixty": "٦٠",
+   "sixty": "60",
    "drank": "شرب",
    "much": "كثير (لغير المعدود)",
    "painted": "رسم / دهن",

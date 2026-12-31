@@ -256,10 +256,10 @@ function listenFirst(au,st,btn){
     try{ au.pause(); }catch(e){}
     au.currentTime=0;
     au.play().catch(function(){});
-    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… ١٠ ثواني";
+    if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك… 10 ثواني";
     LF.timer=setTimeout(function(){
       try{ au.pause(); }catch(e){}
-      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني";
+      if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول 10 ثواني";
       LF.timer=null;
     },10000);
     return;
@@ -267,7 +267,7 @@ function listenFirst(au,st,btn){
   // مفيش صوت أصلي: نسمّع أول جملتين بالـTTS
   var ch=st.chapters[R.ch], txt=ch.sentences.slice(0,2).map(function(s){return s.en;}).join(" ");
   if(btn) btn.textContent="<i class=ic-hp></i> بسمّعك…";
-  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني"; });
+  speak(txt,"en-US",0.85,function(){ if(btn) btn.textContent="<i class=ic-hp></i> اسمع الأول · أول 10 ثواني"; });
 }
 function renderChapter(){
   var st=R.story,ch=st.chapters[R.ch];
@@ -287,7 +287,7 @@ function renderChapter(){
         au.addEventListener("timeupdate",function(){ syncAudio(au,st); });
         au.addEventListener("play",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
       }
-      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول ١٠ ثواني</button>';
+      ab.innerHTML=ab.innerHTML+'<button class="listenb" id="listenFirst"><i class=ic-hp></i> اسمع الأول · أول 10 ثواني</button>';
       var lb=document.getElementById("listenFirst");
       if(lb) lb.onclick=function(){ listenFirst(au,st,lb); };
     } else {

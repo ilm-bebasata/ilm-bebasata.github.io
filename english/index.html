@@ -372,7 +372,7 @@ button{transition:transform .08s ease,box-shadow .08s ease}
 .ic-target{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="12" cy="12" r="8"/%3E%3Ccircle cx="12" cy="12" r="3.2"/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="12" cy="12" r="8"/%3E%3Ccircle cx="12" cy="12" r="3.2"/%3E%3C/svg%3E")}
 .ic-search{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="11" cy="11" r="6.5"/%3E%3Cpath d=%22M16 16l4.5 4.5%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx="11" cy="11" r="6.5"/%3E%3Cpath d=%22M16 16l4.5 4.5%22/%3E%3C/svg%3E")}
 
-/* ===== لوحة دولينجو (٢١ ديسمبر) ===== */
+/* ===== لوحة دولينجو (21 ديسمبر) ===== */
 :root{
  --org:#58CC02;--org2:#58A700;
  --ok:#58CC02;--gold:#FFC800;
@@ -1142,7 +1142,7 @@ body.hk-en .aboutp{text-align:left}
 "أصوات صح وغلط وإنجاز ونقرة الزراير — مفتاح واحد في كل التطبيق.": "Right, wrong and finish sounds plus the button tap — one switch for the whole app.",
 "كلمات من مستواك بتتحرك بهدوء في الخلفية — من غير نت ومن غير أي بيانات.": "Words from your level drift quietly in the background — no network, no data.",
 "لسه بدأت — أول درس وهتبدأ الأرقام تظهر هنا.": "You've just started — the numbers show up after your first lesson.",
-"نشاط آخر ٧ أيام": "Activity in the last 7 days",
+"نشاط آخر 7 أيام": "Activity in the last 7 days",
 "كلمة اتلمست الأسبوع ده": "Words touched this week",
 "درس خلصته الأسبوع ده": "Lessons finished this week",
 "الإجابات": "Answers",
@@ -1174,7 +1174,7 @@ body.hk-en .aboutp{text-align:left}
 "اختبر كلمات الدرس، وحدّد مستواك، وراجع اللي غلطت فيه": "Test lesson words, find your level, and review what you got wrong",
 "اسمع الأول": "Listen first",
 "اسمع الأول · أول جملتين": "Listen first · first two sentences",
-"اسمع الأول · أول ١٠ ثواني": "Listen first · first 10 seconds",
+"اسمع الأول · أول 10 ثواني": "Listen first · first 10 seconds",
 "اسمع قبل ما تقرا، وبعدها اقرا وإنت فاهم.": "Listen before you read, then read with understanding.",
 "اضغط الكارت تشوف المعنى": "Tap the card to see the meaning",
 "اقرأ قصة": "Read a story",
@@ -1785,7 +1785,7 @@ body.hk-en .aboutp{text-align:left}
 <script defer src="stories-voa-batch1-7224f484.js?v=3"></script>
 <script defer src="stories-original-batch1-f8861317.js?v=3"></script>
 <script defer src="stories-classics-batch1-2ad3c165.js?v=2"></script>
-<script defer src="app.v5.js?v=146"></script>
+<script defer src="app.v5.js?v=147"></script>
 <script defer src="progress.js?v=99"></script>
 <script defer src="lesson.js?v=38"></script>
 <script defer src="hk-rule-color.js?v=4"></script>
@@ -2056,7 +2056,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     document.querySelectorAll('#rText .w[data-gloss]').forEach(function(e){ e.removeAttribute('data-gloss'); });
     document.querySelectorAll('#rText .sent[dir]').forEach(function(e){ e.removeAttribute('dir'); });
     /* مفيش معاني اتشالت = مفيش حاجة محتاجة إعادة رسم. من غير السطر ده الفصل بيتعاد
-       رسمه كل ١.٢ ثانية، وصوت القصة وحالة التشغيل بيضيعوا مع كل رسمة. */
+       رسمه كل 1.2 ثانية، وصوت القصة وحالة التشغيل بيضيعوا مع كل رسمة. */
     if(!glossed) return;
     try{ if(document.getElementById('s-read').classList.contains('on')) renderChapter(); }catch(e){}
   }
@@ -2157,7 +2157,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     document.querySelectorAll('#rText .w[data-gloss]').forEach(function(e){ e.removeAttribute('data-gloss'); });
     document.querySelectorAll('#rText .sent[dir]').forEach(function(e){ e.removeAttribute('dir'); });
     /* مفيش معاني اتشالت = مفيش حاجة محتاجة إعادة رسم. من غير السطر ده الفصل بيتعاد
-       رسمه كل ١.٢ ثانية، وصوت القصة وحالة التشغيل بيضيعوا مع كل رسمة. */
+       رسمه كل 1.2 ثانية، وصوت القصة وحالة التشغيل بيضيعوا مع كل رسمة. */
     if(!glossed) return;
     try{ if(document.getElementById('s-read').classList.contains('on')) renderChapter(); }catch(e){}
   }
@@ -2368,7 +2368,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     }catch(err){}
   }, true);
   // streak + daily
-  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد ٢٣/١٢) */ }
+  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد 23/12) */ }
   setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
   setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
 })();
@@ -2428,7 +2428,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
     }catch(err){}
   }, true);
   // streak + daily
-  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد ٢٣/١٢) */ }
+  function paintStreak(){ /* الستريك اتشال نهائيًا (قرار محمد 23/12) */ }
   setInterval(function(){ wireQuick(); wireAmb(); }, 1500);
   setTimeout(function(){ wireQuick(); paintStreak(); }, 900);
 })();
@@ -2608,7 +2608,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 })();
 }
 </script>
-<script defer src="cleanup.js?v=27"></script>
+<script defer src="cleanup.js?v=28"></script>
 <!-- azkar -->
 <script src="hk-errors-fix.js" defer></script>
 <script src="hk-text-fix.js?v=2" defer></script>
@@ -2627,7 +2627,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=129"></script>
+<script src="hk-build.js?v=130"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2744,7 +2744,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script defer src="hk-word-base-ar.js?v=2"></script>
 <script defer src="hk-word-ar-extra.js?v=2"></script>
 <script defer src="hk-app-feel.js?v=4"></script>
-<script src="hk-defer.js?v=18"></script>
+<script src="hk-defer.js?v=19"></script>
 <script defer src="hk-covers.js?v=5"></script>
 <script defer src="hk-audio-ids.js?v=6"></script>
 <script defer src="hk-audio.js?v=19"></script>
@@ -2834,7 +2834,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
       if(!p||p.nodeType!==1||SKIP[p.nodeName]){ continue; }
       if(p.closest&&p.closest('[data-hk-td-skip]')){ continue; }
       try{ fixGlyphs(nd); }catch(e){}
-      /* رقم لوحده (عدّاد/إحصائية) بيفضل لاتيني: ٠ في الحجم الكبير بتتقرا نقطة أو رصاصة،
+      /* رقم لوحده (عدّاد/إحصائية) بيفضل لاتيني: 0 في الحجم الكبير بتتقرا نقطة أو رصاصة،
          مش صفر. ده بيمنع تحويل كل الأرقام المستقلة في التطبيق مرة واحدة. */
       if(/^\s*[0-9]{1,7}\s*$/.test(nd.nodeValue||'')){ continue; }
       if(nd.parentNode&&nd.nodeValue&&/[0-9]/.test(nd.nodeValue)){
@@ -2867,7 +2867,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
    رسم وبعد load، بنفس ترتيب index.html، وبتنفّذ بالترتيب (async=false).
    كل واحد فيهم بيسجّل شغلُه عند الحاجة، فلما الشاشة تفتح بيلاقي نفسه محمّل. */
 (function(){
-  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "2"], ["hk-stats.js", "6"], ["hk-word-context.js", "5"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-books-shelf.js", "4"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "12"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "3"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "9"], ["hk-dcard.js", "3"]];
+  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "2"], ["hk-stats.js", "6"], ["hk-word-context.js", "5"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-books-shelf.js", "4"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "13"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "3"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "9"], ["hk-dcard.js", "4"]];
   function load(){
     for(var i=0;i<TAIL.length;i++){
       var s=document.createElement("script");

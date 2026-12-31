@@ -238,7 +238,7 @@
     fr.onload = function () {
       var d = new Uint8Array(fr.result);
       /* ملف مش PDF (نص أو صورة اتغيّر امتدادها): بنقوله بالاسم بدل ما البانل يقفل
-         من غير أي رسالة. أول ٥ بايت لازم تكون %PDF-. */
+         من غير أي رسالة. أول 5 بايت لازم تكون %PDF-. */
       var head = "";
       try { head = String.fromCharCode.apply(null, d.slice(0, 5)); } catch (e) { head = ""; }
       if (head.indexOf("%PDF-") !== 0) {
@@ -584,7 +584,7 @@
     var map = {};
     Object.keys(freq).forEach(function (w) {
       if (freq[w] > 1 || vocab[w] || KEEP[w] || w.length < 3) return;
-      /* مسافة ١ الأول. لو مفيش ولا مرشح وكلمة طويلة، جرّب مسافة ٢ —
+      /* مسافة 1 الأول. لو مفيش ولا مرشح وكلمة طويلة، جرّب مسافة 2 —
          (ic→is · worct→worst · citer→sister · Sehool→School).
          بنصلح بس لو المرشح واحد؛ أكتر من واحد = بنعلّمها للمستخدم. */
       var c1 = vlist.filter(function (v) { return v !== w && vocab[v] >= 2 && dist(w, v, 1) === 1; });
@@ -691,7 +691,7 @@
         '<h3 style="margin:0 0 6px">يبدو إن الكتاب مكتوب بخط إيد ✍️</h3>' +
         '<p class="stat" style="margin:0">التعرف على الحروف هنا بيتلخبط — <b data-hk-td-skip>' + S.hand.known +
         '%</b> بس من الكلمات معروفة' + (S.hand.ocrConf != null ? '، ودقة الـOCR <b data-hk-td-skip lang="en" dir="ltr">' + S.hand.ocrConf + '%</b>' : '') +
-        ' (المطبوع النضيف بيعدّي ٧٥٪ ودقته فوق ٨٥٪). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
+        ' (المطبوع النضيف بيعدّي 75٪ ودقته فوق 85٪). راجع النص كويس قبل التحويل، والترجمة ممكن تطلع مكسورة في الأجزاء اللي اتقرأت غلط.</p></div>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.n ? '<p class="stat" style="color:#9BE3A8">صحّحنا <b>' + S.ocrFix.n + '</b> كلمة OCR مش متأكدين منها: ' +
         S.ocrFix.fixes.slice(0, 8).map(function (f) { return '<bdi dir="ltr">' + esc(f[0]) + '→' + esc(f[1]) + '</bdi>'; }).join(" · ") + '</p>' : '') +
       (S.ocr && S.ocrFix && S.ocrFix.unsure && S.ocrFix.unsure.length ? '<p class="stat" style="color:#FFC48A">كلمات مش متأكدين منها (راجعها): <bdi dir="ltr">' + esc(S.ocrFix.unsure.slice(0, 12).join(" · ")) + '</bdi></p>' : '') +
@@ -758,7 +758,7 @@
         /* رسالة جوه الشيت نفسها — toast كان بيطلع ورا الشيت فالمستخدم شايف «مفيش حاجة بتحصل» */
         var msgEl = document.getElementById("hkimpMsg");
         if (msgEl) {
-          msgEl.textContent = "الملف مفيهوش نص إنجليزي كفاية — محتاج ٤٠ كلمة إنجليزي على الأقل عشان نبني درس. لو الكتاب عربي، ارفع نسخة إنجليزية.";
+          msgEl.textContent = "الملف مفيهوش نص إنجليزي كفاية — محتاج 40 كلمة إنجليزي على الأقل عشان نبني درس. لو الكتاب عربي، ارفع نسخة إنجليزية.";
           msgEl.style.display = "block";
           try { msgEl.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
         }
@@ -777,7 +777,7 @@
 
   /* كل نداء شبكة بمهلة. قبل كده طلب ترجمة واحد كان يقدر يعلّق الشيت
      للأبد (شاشة «ترجمة الجزء 3 من 3» واقفة دقيقتين من غير إيرور). */
-  /* أرقام لاتينية لسطر إحصاء الملف فقط: ١١ و ٠ بيتقروا كعلامات ترقيم في 13px */
+  /* أرقام لاتينية لسطر إحصاء الملف فقط: 11 و 0 بيتقروا كعلامات ترقيم في 13px */
   function latNum(n) {
     return String(n == null ? 0 : n).replace(/[\u0660-\u0669]/g, function (d) {
       return String(d.charCodeAt(0) - 0x0660);
@@ -883,7 +883,7 @@
   function cleanText(t) {
     var raw = String(t || "").replace(/\r/g, "\n");
     /* فقرة فقرة: الفواصل بين الفقرات لازم تفضل، وإلا كل النص بيتحول فقرة واحدة
-       والفصول بتتقطع ٨ جمل عشوائية بدل حدود الفقرات. */
+       والفصول بتتقطع 8 جمل عشوائية بدل حدود الفقرات. */
     var paras = raw.split(/\n\s*\n/);
     if (paras.length > 1) {
       var kept = [];
@@ -996,13 +996,13 @@
       l = lines[i];
       if (!l) { if (buf) { logical.push(buf); buf = ""; bufLen = 0; } continue; }
       if (!buf) { buf = l; bufLen = l.length; continue; }
-      /* (٢) كلمة مقطوعة في نصها → تتلزق بدون مسافة */
+      /* (2) كلمة مقطوعة في نصها → تتلزق بدون مسافة */
       if (cutMidWord(buf, l)) { buf = buf + l; bufLen = Math.max(bufLen, l.length); continue; }
       var closed = /[.!?:;]["'\u201d\u2019)]?$/.test(buf);
       var startsCap = /^["\u201c'(]?[A-Z]/.test(l);
       if (closed) { logical.push(buf); buf = l; bufLen = l.length; continue; }
-      /* (١) السطر الجديد بيبدأ بحرف كبير واللي فات مفيهوش ترقيم = جملة جديدة.
-         لو الجملة اللي فاتت مقطوعة (مفيش ترقيم) هتتشال في الفلتر (٣) بدل ما تتلزق غلط. */
+      /* (1) السطر الجديد بيبدأ بحرف كبير واللي فات مفيهوش ترقيم = جملة جديدة.
+         لو الجملة اللي فاتت مقطوعة (مفيش ترقيم) هتتشال في الفلتر (3) بدل ما تتلزق غلط. */
       if (startsCap) { logical.push(buf); buf = l; bufLen = l.length; continue; }
       buf = buf + " " + l; bufLen = bufLen + 1 + l.length;   /* سطر مكسور في نص الجملة */
     }
@@ -1016,7 +1016,7 @@
         if (p.length < 12) { return; }
         var w = (p.match(/[A-Za-z']+/g) || []).length;
         if (w < 3) { return; }
-        /* (٣) ارفض أي جملة مش مكتملة: تبدأ بحرف كبير وتنتهي بعلامة ترقيم */
+        /* (3) ارفض أي جملة مش مكتملة: تبدأ بحرف كبير وتنتهي بعلامة ترقيم */
         if (!/^["\u201c'(]?[A-Z]/.test(p)) { return; }
         var last = (p === parts[parts.length - 1]);
         if (!/[.!?"'\u201d\u2019)]$/.test(p)) {
@@ -1072,7 +1072,7 @@
              القاعدة القديمة كانت أي حرف كبير في النص — فكانت بتعلّم كل قصة فيها علم
              («Ministry of Health») كنص مكسور. */
           if (!bad && /[a-z,;]\s+(Every|The|She|He|It|They|We|There|This|That|Nobody|Someone|People|Tomorrow|After|Before|When|Then|My|His|Her|Their|Our|Your)\b/.test(txt)) { bad = true; }
-          /* جملة أقل من ٥ كلمات = مقطوعة */
+          /* جملة أقل من 5 كلمات = مقطوعة */
           if (!bad && (txt.match(/[A-Za-z']+/g) || []).length < 5) { bad = true; }
           if (!bad && !/[.!?"'\u201d\u2019)\]]$/.test(txt.trim())) { bad = true; }
         });
@@ -1320,7 +1320,7 @@ function buildLesson() {
     var watchdog = setTimeout(function () {
       if (!S.busy) return;
       S.busy = false;
-      fail("البناء خد وقت أطول من المتوقع (أكتر من ٣ دقايق). النص محفوظ عندك — اضغط «كمّل آخر كتاب» وهتلاقيه جاهز للمراجعة.",
+      fail("البناء خد وقت أطول من المتوقع (أكتر من 3 دقايق). النص محفوظ عندك — اضغط «كمّل آخر كتاب» وهتلاقيه جاهز للمراجعة.",
         "حاول تقسّم الكتاب لأجزاء أصغر لو حصل تاني");
     }, 180000);
     var text = cleanText(S.text);
@@ -1328,9 +1328,9 @@ function buildLesson() {
     var sents = sentencesOf(text);
     if (sents.length < 4) { S.busy = false; fail("النص مش كفاية لبناء درس (لازم 4 جمل على الأقل)"); return; }
 
-    /* فصول على حدود الفقرات — مش ٩ جمل عشوائية.
-       بنمشي فقرة فقرة: نقفل الجزء عند نهاية فقرة لو فيه ٤ جمل على الأقل،
-       وبالكتير ٨ جمل في الجزء عشان القراءة تفضل مريحة. */
+    /* فصول على حدود الفقرات — مش 9 جمل عشوائية.
+       بنمشي فقرة فقرة: نقفل الجزء عند نهاية فقرة لو فيه 4 جمل على الأقل،
+       وبالكتير 8 جمل في الجزء عشان القراءة تفضل مريحة. */
     prog(10, "بنقسّم " + sents.length + " جملة على فصول…");
     var chapters = [];
     (function () {
@@ -1372,8 +1372,8 @@ function buildLesson() {
     });
     /* المكتبة المحلية الأول — مفيش نداء شبكة للكلمة اللي عندنا معناها */
     var known = localGloss();
-    /* اختيار المفردات: أصعب كلمات القصة اللي المستخدم مش عارفها (٨–١٢ للقصة
-       القصيرة، ١٥–٢٠ للدرس المستورد) — مش الأكثر تكرارًا. */
+    /* اختيار المفردات: أصعب كلمات القصة اللي المستخدم مش عارفها (8–12 للقصة
+       القصيرة، 15–20 للدرس المستورد) — مش الأكثر تكرارًا. */
     var userKnown = {};
     try { Object.keys(S.words || {}).forEach(function (k) { userKnown[k] = 1; }); } catch (e) {}
     Object.keys(known).forEach(function (k) { userKnown[k] = userKnown[k] || 0; });
@@ -1534,7 +1534,7 @@ function buildLesson() {
 
       /* كويز الفهم: جُمل من النص فيها فراغ */
       var quiz = [];
-      /* حرس: الجملة الناقصة (مفيش علامة ترقيم في آخرها أو أقل من ٥ كلمات) متدخلش الكويز */
+      /* حرس: الجملة الناقصة (مفيش علامة ترقيم في آخرها أو أقل من 5 كلمات) متدخلش الكويز */
       function completeSent(x) {
         if (!x) return false;
         if (!/[.!?]["'\u201d\u2019)\]]?$/.test(x)) return false;
