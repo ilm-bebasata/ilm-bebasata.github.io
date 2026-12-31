@@ -19,7 +19,7 @@
    "sentence": "She puts on her white coat and stands at the door for a minute.",
    "svg": "clinic-c1-s2.svg",
    "web": "clinic-c1-s2_web.png",
-   "web_bytes": 5392,
+   "web_bytes": 5483,
    "slot": "c1-s2"
   },
   {
@@ -139,7 +139,7 @@
    "sentence": "Salma takes the boy and puts him on the bed. She does not look at the list.",
    "svg": "clinic-c4-s3.svg",
    "web": "clinic-c4-s3_web.png",
-   "web_bytes": 6827,
+   "web_bytes": 7821,
    "slot": "c4-s3"
   },
   {
