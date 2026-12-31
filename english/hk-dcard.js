@@ -74,7 +74,12 @@
     var s = document.createElement("style");
     s.id = "hkdcCSS";
     s.textContent = [
-      "#s-dcard .dc-wrap{padding:0 16px 120px}",
+      "#s-dcard{position:relative;z-index:2;background:#0E1B20;min-height:100dvh}",
+      "#s-dcard .dc-wrap{padding:0 16px 120px;position:relative;z-index:2}",
+      /* خلفية كلمات الأب (hkWbg) ز-index:0 وبتترسم فوق أي عنصر مش متحدد موضعه —
+         فالكارت لازم يبقى فوقها بخلفية صلبة عشان مفيش كلمة تبان من وراه */
+      ".dc-card,.dc-home{position:relative;z-index:3;background-color:#17292F;background-image:none;isolation:isolate}",
+      ".dc-home{background-image:linear-gradient(135deg,#123037,#17292F)}",
       ".dc-card{background:#17292F;border:1px solid #223C45;border-radius:18px;padding:14px;margin:0 0 12px}",
       ".dc-rule{font:800 17px/1.5 inherit;color:#EAF2F5}",
       ".dc-ruleAr{font:400 14px/1.8 inherit;color:#A9BDC4;margin-top:6px}",
