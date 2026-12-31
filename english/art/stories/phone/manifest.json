@@ -1,195 +1,226 @@
 {
  "story": "phone",
  "title": "A Phone Call at Midnight",
- "titleAr": "مكالمة نص الليل",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 26,
+ "count": 27,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "phone-c1-s1",
-   "sentence": "The phone rang at midnight, and Salma woke up immediately.",
+   "sentence": "The phone rings at midnight, and Khaled is awake before his eyes are open.",
    "svg": "phone-c1-s1.svg",
    "web": "phone-c1-s1_web.png",
-   "web_bytes": 9048
+   "web_bytes": 6567,
+   "slot": "c1-s1"
   },
   {
    "id": "phone-c1-s2",
-   "sentence": "Her brother was calling from the hospital.",
+   "sentence": "It is his younger brother, and his voice is too fast: their father was hurt in the street and a car took him to the hospital.",
    "svg": "phone-c1-s2.svg",
    "web": "phone-c1-s2_web.png",
-   "web_bytes": 7993
+   "web_bytes": 5679,
+   "slot": "c1-s2"
   },
   {
    "id": "phone-c1-s3",
-   "sentence": "Their father had fallen in the street, but he was not in danger.",
+   "sentence": "\"Come now,\" his brother says. \"He is asking for you.\"",
    "svg": "phone-c1-s3.svg",
    "web": "phone-c1-s3_web.png",
-   "web_bytes": 11104
+   "web_bytes": 5651,
+   "slot": "c1-s3"
   },
   {
    "id": "phone-c1-s4",
-   "sentence": "She listened carefully and wrote the room number on her hand.",
+   "sentence": "Khaled writes the room number on his hand with a pen, puts on a coat, and runs down four floors.",
    "svg": "phone-c1-s4.svg",
    "web": "phone-c1-s4_web.png",
-   "web_bytes": 7950
+   "web_bytes": 5307,
+   "slot": "c1-s4"
   },
   {
    "id": "phone-c2-s1",
-   "sentence": "She put on a coat over her pyjamas and ran outside.",
+   "sentence": "The street is empty, the air is cold, and there is no taxi at this hour.",
    "svg": "phone-c2-s1.svg",
    "web": "phone-c2-s1_web.png",
-   "web_bytes": 7008
+   "web_bytes": 5027,
+   "slot": "c2-s1"
   },
   {
    "id": "phone-c2-s2",
-   "sentence": "The street was empty, and the air was very cold.",
+   "sentence": "He walks to the main road and waits, and after ten minutes a small van stops.",
    "svg": "phone-c2-s2.svg",
    "web": "phone-c2-s2_web.png",
-   "web_bytes": 6503
+   "web_bytes": 6042,
+   "slot": "c2-s2"
   },
   {
    "id": "phone-c2-s3",
-   "sentence": "There was no taxi, so she walked to the main road.",
+   "sentence": "The driver is a man of fifty with a radio playing, and he asks for money before he opens the door.",
    "svg": "phone-c2-s3.svg",
    "web": "phone-c2-s3_web.png",
-   "web_bytes": 7192
+   "web_bytes": 5936,
+   "slot": "c2-s3"
   },
   {
    "id": "phone-c2-s4",
-   "sentence": "A man with a small van stopped and asked if she needed help.",
+   "sentence": "Khaled has twenty pounds and a phone, and the hospital is nine kilometres away.",
    "svg": "phone-c2-s4.svg",
    "web": "phone-c2-s4_web.png",
-   "web_bytes": 10778
+   "web_bytes": 5256,
+   "slot": "c2-s4"
   },
   {
    "id": "phone-c2-s5",
-   "sentence": "She told him the name of the hospital, and he opened the door.",
+   "sentence": "\"Twenty now,\" the man says, \"and the rest when we arrive.\"",
    "svg": "phone-c2-s5.svg",
    "web": "phone-c2-s5_web.png",
-   "web_bytes": 10645
+   "web_bytes": 5860,
+   "slot": "c2-s5"
+  },
+  {
+   "id": "phone-c2-s6",
+   "sentence": "Khaled gets in, the van moves, and the radio plays a song his father used to sing.",
+   "svg": "phone-c2-s6.svg",
+   "web": "phone-c2-s6_web.png",
+   "web_bytes": 5604,
+   "slot": "c2-s6"
   },
   {
    "id": "phone-c3-s1",
-   "sentence": "At the hospital, a nurse showed her the way to room 214.",
+   "sentence": "At the hospital a man at the desk sends him to the second floor, and he runs up the stairs.",
    "svg": "phone-c3-s1.svg",
    "web": "phone-c3-s1_web.png",
-   "web_bytes": 9596
+   "web_bytes": 7709,
+   "slot": "c3-s1"
   },
   {
    "id": "phone-c3-s2",
-   "sentence": "Her father was lying with a bandage on his head and a smile on his face.",
+   "sentence": "Room 214 is dark, and the bed by the window is empty.",
    "svg": "phone-c3-s2.svg",
    "web": "phone-c3-s2_web.png",
-   "web_bytes": 7460
+   "web_bytes": 5806,
+   "slot": "c3-s2"
   },
   {
    "id": "phone-c3-s3",
-   "sentence": "\"Why are you here?\" he asked. \"It is only a small fall.\"",
+   "sentence": "There is an old man in the other bed, and he is asleep, and he is not his father.",
    "svg": "phone-c3-s3.svg",
    "web": "phone-c3-s3_web.png",
-   "web_bytes": 10003
+   "web_bytes": 6810,
+   "slot": "c3-s3"
   },
   {
    "id": "phone-c3-s4",
-   "sentence": "Salma sat next to him and held his hand without speaking.",
+   "sentence": "Khaled goes back to the desk, and the man looks at his papers again.",
    "svg": "phone-c3-s4.svg",
    "web": "phone-c3-s4_web.png",
-   "web_bytes": 9509
+   "web_bytes": 7352,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "phone-c3-s5",
+   "sentence": "\"Hassan? He is in the next building,\" he says. \"That was a different family.\"",
+   "svg": "phone-c3-s5.svg",
+   "web": "phone-c3-s5_web.png",
+   "web_bytes": 7409,
+   "slot": "c3-s5"
   },
   {
    "id": "phone-c4-s1",
-   "sentence": "In the morning, her brother came with tea in a paper cup.",
+   "sentence": "In the next building his father is sitting up in bed with a bandage on his head and a glass of tea in his hand.",
    "svg": "phone-c4-s1.svg",
    "web": "phone-c4-s1_web.png",
-   "web_bytes": 9873
+   "web_bytes": 7668,
+   "slot": "c4-s1"
   },
   {
    "id": "phone-c4-s2",
-   "sentence": "The doctor said their father could go home in two days.",
+   "sentence": "\"You came,\" he says. \"Your brother told me not to call you. He said you were busy.\"",
    "svg": "phone-c4-s2.svg",
    "web": "phone-c4-s2_web.png",
-   "web_bytes": 10908
+   "web_bytes": 9320,
+   "slot": "c4-s2"
   },
   {
    "id": "phone-c4-s3",
-   "sentence": "Salma slept on two chairs for an hour, then she called her work.",
+   "sentence": "Khaled sits down, and his hands are still shaking.",
    "svg": "phone-c4-s3.svg",
    "web": "phone-c4-s3_web.png",
-   "web_bytes": 6624
+   "web_bytes": 7514,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "phone-c4-s4",
+   "sentence": "\"He said you were hurt,\" he says. \"He said you were asking for me.\"",
+   "svg": "phone-c4-s4.svg",
+   "web": "phone-c4-s4_web.png",
+   "web_bytes": 7211,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "phone-c4-s5",
+   "sentence": "His father puts the glass on the table and looks at the door.",
+   "svg": "phone-c4-s5.svg",
+   "web": "phone-c4-s5_web.png",
+   "web_bytes": 7310,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "phone-c4-s6",
+   "sentence": "\"I did not ask him to say that,\" he says. \"I asked him why you never come.\"",
+   "svg": "phone-c4-s6.svg",
+   "web": "phone-c4-s6_web.png",
+   "web_bytes": 7253,
+   "slot": "c4-s6"
   },
   {
    "id": "phone-c5-s1",
-   "sentence": "A week later, her father came to her flat for lunch.",
+   "sentence": "At four in the morning Khaled goes down to the street and finds the van waiting.",
    "svg": "phone-c5-s1.svg",
    "web": "phone-c5-s1_web.png",
-   "web_bytes": 10771
+   "web_bytes": 6694,
+   "slot": "c5-s1"
   },
   {
    "id": "phone-c5-s2",
-   "sentence": "He walked slowly and laughed about the night.",
+   "sentence": "\"You did not pay me,\" the driver says, and he is not angry.",
    "svg": "phone-c5-s2.svg",
    "web": "phone-c5-s2_web.png",
-   "web_bytes": 8540
+   "web_bytes": 5614,
+   "slot": "c5-s2"
   },
   {
    "id": "phone-c5-s3",
-   "sentence": "\"You ran in the street at midnight,\" he said. \"You are crazy.\"",
+   "sentence": "Khaled gives him the twenty pounds and says he has no more.",
    "svg": "phone-c5-s3.svg",
    "web": "phone-c5-s3_web.png",
-   "web_bytes": 9767
+   "web_bytes": 7671,
+   "slot": "c5-s3"
   },
   {
    "id": "phone-c5-s4",
-   "sentence": "Salma put more food on his plate and said nothing.",
+   "sentence": "The man looks at the hospital door and then at him, and he puts the money back in Khaled's hand.",
    "svg": "phone-c5-s4.svg",
    "web": "phone-c5-s4_web.png",
-   "web_bytes": 7362
+   "web_bytes": 7862,
+   "slot": "c5-s4"
   },
   {
    "id": "phone-c5-s5",
-   "sentence": "Later, she put a small lamp near his bed and a paper with her number on the wall.",
+   "sentence": "\"My son lives in another city,\" he says. \"He calls on Fridays. I would like him to come at midnight.\"",
    "svg": "phone-c5-s5.svg",
    "web": "phone-c5-s5_web.png",
-   "web_bytes": 8271
+   "web_bytes": 5458,
+   "slot": "c5-s5"
   },
   {
    "id": "phone-c5-s6",
-   "sentence": "\"Call me first,\" she said. \"Not my brother.\"",
+   "sentence": "Khaled walks home, and the sun comes up, and his phone rings once: his brother. He does not answer it.",
    "svg": "phone-c5-s6.svg",
    "web": "phone-c5-s6_web.png",
-   "web_bytes": 10547
-  },
-  {
-   "id": "phone-c5-s7",
-   "sentence": "Her father laughed and promised to be more careful on the stairs.",
-   "svg": "phone-c5-s7.svg",
-   "web": "phone-c5-s7_web.png",
-   "web_bytes": 6312
-  },
-  {
-   "id": "phone-c5-s8",
-   "sentence": "At night, Salma put her phone next to her bed for the first time in months.",
-   "svg": "phone-c5-s8.svg",
-   "web": "phone-c5-s8_web.png",
-   "web_bytes": 8702
-  },
-  {
-   "id": "phone-c5-s9",
-   "sentence": "She did not turn it off, and she slept deeply.",
-   "svg": "phone-c5-s9.svg",
-   "web": "phone-c5-s9_web.png",
-   "web_bytes": 8067
-  },
-  {
-   "id": "phone-c5-s10",
-   "sentence": "In the morning, the first message on the screen was from her father: \"Thank you.\"",
-   "svg": "phone-c5-s10.svg",
-   "web": "phone-c5-s10_web.png",
-   "web_bytes": 6988
+   "web_bytes": 5397,
+   "slot": "c5-s6"
   }
  ]
 }
