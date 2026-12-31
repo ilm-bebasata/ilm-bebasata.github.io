@@ -1,120 +1,129 @@
 {
  "story": "rain",
  "title": "Rain on the Window",
- "titleAr": "مطر على الشباك",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 12,
+ "count": 15,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "It rains all night, and Salma cannot sleep.",
-   "file": "rain-c1-s1.png",
+   "id": "rain-c1-s1",
+   "sentence": "It rains all night, and the water is already at the door of the house.",
    "svg": "rain-c1-s1.svg",
    "web": "rain-c1-s1_web.png",
-   "web_bytes": 8679
+   "web_bytes": 3156,
+   "slot": "c1-s1"
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "She sits by the window and listens to the water.",
-   "file": "rain-c1-s2.png",
+   "id": "rain-c1-s2",
+   "sentence": "Salma sits by the window and listens to the water.",
    "svg": "rain-c1-s2.svg",
    "web": "rain-c1-s2_web.png",
-   "web_bytes": 9453
+   "web_bytes": 6296,
+   "slot": "c1-s2"
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "Her little brother comes in and sits next to her.",
-   "file": "rain-c1-s3.png",
+   "id": "rain-c1-s3",
+   "sentence": "Her little brother comes in and sits next to her.",
    "svg": "rain-c1-s3.svg",
    "web": "rain-c1-s3_web.png",
-   "web_bytes": 11756
+   "web_bytes": 8398,
+   "slot": "c1-s3"
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "\"Are we going to be safe?\" he asks.",
-   "file": "rain-c2-s1.png",
+   "id": "rain-c2-s1",
+   "sentence": "\"Are we going to be safe?\" he asks.",
    "svg": "rain-c2-s1.svg",
    "web": "rain-c2-s1_web.png",
-   "web_bytes": 13050
+   "web_bytes": 8831,
+   "slot": "c2-s1"
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "Salma looks at the street. The water is high, but the house is dry.",
-   "file": "rain-c2-s2.png",
+   "id": "rain-c2-s2",
+   "sentence": "Salma looks at the street. The water is high, but the house is dry.",
    "svg": "rain-c2-s2.svg",
    "web": "rain-c2-s2_web.png",
-   "web_bytes": 8003
+   "web_bytes": 6126,
+   "slot": "c2-s2"
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "\"Yes,\" she says. \"Our house is strong. Look at the walls.\"",
-   "file": "rain-c2-s3.png",
+   "id": "rain-c2-s3",
+   "sentence": "\"Yes,\" she says. \"Our house is strong. Look at the walls.\"",
    "svg": "rain-c2-s3.svg",
    "web": "rain-c2-s3_web.png",
-   "web_bytes": 9094
+   "web_bytes": 7387,
+   "slot": "c2-s3"
   },
   {
-   "n": 7,
-   "id": "c2s4",
-   "en": "She makes him a warm drink and tells him a funny story.",
-   "file": "rain-c2-s4.png",
-   "svg": "rain-c2-s4.svg",
-   "web": "rain-c2-s4_web.png",
-   "web_bytes": 7950
-  },
-  {
-   "n": 8,
-   "id": "c3s1",
-   "en": "In the morning, the rain stops and the sun comes out.",
-   "file": "rain-c3-s1.png",
+   "id": "rain-c3-s1",
+   "sentence": "At two in the morning the water comes under the door of the first floor.",
    "svg": "rain-c3-s1.svg",
    "web": "rain-c3-s1_web.png",
-   "web_bytes": 7714
+   "web_bytes": 2891,
+   "slot": "c3-s1"
   },
   {
-   "n": 9,
-   "id": "c3s2",
-   "en": "The street is full of water, and the neighbours clean it together.",
-   "file": "rain-c3-s2.png",
+   "id": "rain-c3-s2",
+   "sentence": "The neighbours carry the chairs and the bags up the stairs.",
    "svg": "rain-c3-s2.svg",
    "web": "rain-c3-s2_web.png",
-   "web_bytes": 9069
+   "web_bytes": 8067,
+   "slot": "c3-s2"
   },
   {
-   "n": 10,
-   "id": "c3s3",
-   "en": "Salma's brother laughs and jumps in a small pool.",
-   "file": "rain-c3-s3.png",
+   "id": "rain-c3-s3",
+   "sentence": "Salma carries her brother's bag, and he carries the lamp.",
    "svg": "rain-c3-s3.svg",
    "web": "rain-c3-s3_web.png",
-   "web_bytes": 9009
+   "web_bytes": 8131,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "rain-c3-s4",
+   "sentence": "They sit together in the quiet and wait for the morning. The air is cold and clean.",
+   "svg": "rain-c3-s4.svg",
+   "web": "rain-c3-s4_web.png",
+   "web_bytes": 7218,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "rain-c4-s1",
+   "sentence": "In the morning the rain stops, and the sun comes out.",
+   "svg": "rain-c4-s1.svg",
+   "web": "rain-c4-s1_web.png",
+   "web_bytes": 2555,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "rain-c4-s2",
+   "sentence": "The street is full of water, and the neighbours clean it together.",
+   "svg": "rain-c4-s2.svg",
+   "web": "rain-c4-s2_web.png",
+   "web_bytes": 6916,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "rain-c4-s3",
+   "sentence": "Her brother laughs and jumps in a small pool.",
+   "svg": "rain-c4-s3.svg",
+   "web": "rain-c4-s3_web.png",
+   "web_bytes": 7792,
+   "slot": "c4-s3"
   },
   {
    "id": "rain-c4-s4",
-   "en": "\"You were afraid,\" Salma says.",
+   "sentence": "\"You were afraid,\" Salma says.",
    "svg": "rain-c4-s4.svg",
    "web": "rain-c4-s4_web.png",
-   "web_bytes": 8438,
-   "file": "rain-c4-s4.png",
+   "web_bytes": 7731,
    "slot": "c4-s4"
   },
   {
    "id": "rain-c4-s5",
-   "en": "\"I was cold,\" he says. \"That is different.\"",
+   "sentence": "\"I was cold,\" he says. \"That is different.\"",
    "svg": "rain-c4-s5.svg",
    "web": "rain-c4-s5_web.png",
-   "web_bytes": 8167,
-   "file": "rain-c4-s5.png",
+   "web_bytes": 7653,
    "slot": "c4-s5"
   }
  ]
