@@ -528,6 +528,12 @@
          بيحرّك التظليل لسطر تاني والتظليل الصح مبيظهرش. */
       var timed0 = true;
       try { timed0 = hasTiming(R.story, R.ch, si0); } catch (x) { timed0 = true; }
+      /* سويتش فحص: window.__hkForceUntimed = true (كل السطور) أو "ch:si" لسطر واحد.
+         بيخلّي الدوسة تمشي على فرع «مفيش تسجيل» من غير ما نلمس ملفات الصوت. */
+      try {
+        var fu = window.__hkForceUntimed;
+        if (fu === true || (typeof fu === "string" && fu === (R.ch + ":" + si0))) { timed0 = false; }
+      } catch (x) {}
       if (!onWord || isDlg || !timed0) {
         e.preventDefault(); e.stopPropagation();
         var si = si0;
