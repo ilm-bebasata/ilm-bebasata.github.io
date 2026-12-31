@@ -234,6 +234,14 @@
        قبل كده الصوت كان بيقف عند آخر الفصل الأول ومحدش بيطلب -ch2.mp3 خالص. */
     try {
       if (st && window.R && R.ch === wasCh + 1 && aidFor(st.id, R.ch)) {
+        var next = aidFor(st.id, R.ch);
+        if (!mem[next]) {
+          /* الفصل الجديد لسه بينزل: سطر واضح بدل شاشة ساكتة */
+          var hb = document.getElementById('hkAudBtn');
+          if (hb) { hb.innerHTML = 'بنجهّز الفصل اللي بعده…'; }
+          var rp = document.getElementById('rPlay');
+          if (rp) { rp.textContent = 'بنجهّز الفصل اللي بعده…'; }
+        }
         setTimeout(function () {
           try { playChapter(st, R.ch, document.getElementById('hkAudBtn')); } catch (e) {}
         }, 500);
@@ -264,6 +272,14 @@
       d = mem[aid];
     }
     curId = aid;
+    /* تنزيل الفصل اللي بعده في الخلفية من أول ما الفصل الحالي يبدأ —
+       قبل كده كان المستخدم يستنى ٥–١٠ ثواني على شاشة ساكتة بين الفصلين. */
+    try {
+      var nx = aidFor(st.id, ch + 1);
+      if (nx && !mem[nx]) {
+        setTimeout(function () { try { load(nx).catch(function () {}); } catch (e) {} }, 1200);
+      }
+    } catch (e) {}
     var r = rangeOf(d, ch);
     if (!r) return false;
     var a = audio();
