@@ -21,28 +21,28 @@
    "sentence": "Nadia is on the fifth floor with her two children and her mother.",
    "svg": "power-c1-s2.svg",
    "web": "power-c1-s2_web.png",
-   "web_bytes": 14255
+   "web_bytes": 14371
   },
   {
    "id": "power-c1-s3",
    "sentence": "Her phone has ten percent, and the torch on the stairs is broken.",
    "svg": "power-c1-s3.svg",
    "web": "power-c1-s3_web.png",
-   "web_bytes": 8044
+   "web_bytes": 8192
   },
   {
    "id": "power-c1-s4",
    "sentence": "The children are afraid, so she lights two candles and puts them on the table.",
    "svg": "power-c1-s4.svg",
    "web": "power-c1-s4_web.png",
-   "web_bytes": 12029
+   "web_bytes": 12151
   },
   {
    "id": "power-c2-s1",
    "sentence": "From the window she hears voices in the street.",
    "svg": "power-c2-s1.svg",
    "web": "power-c2-s1_web.png",
-   "web_bytes": 6833
+   "web_bytes": 6979
   },
   {
    "id": "power-c2-s2",
@@ -63,7 +63,7 @@
    "sentence": "Nadia goes down with her torch and asks what he needs.",
    "svg": "power-c2-s4.svg",
    "web": "power-c2-s4_web.png",
-   "web_bytes": 9392
+   "web_bytes": 9529
   },
   {
    "id": "power-c2-s5",
@@ -77,14 +77,14 @@
    "sentence": "The shops are closed, and the street is very quiet.",
    "svg": "power-c3-s1.svg",
    "web": "power-c3-s1_web.png",
-   "web_bytes": 6710
+   "web_bytes": 7038
   },
   {
    "id": "power-c3-s2",
    "sentence": "Then Nadia remembers the fish shop at the corner. It has a big freezer.",
    "svg": "power-c3-s2.svg",
    "web": "power-c3-s2_web.png",
-   "web_bytes": 7969
+   "web_bytes": 8164
   },
   {
    "id": "power-c3-s3",
@@ -98,7 +98,7 @@
    "sentence": "She knocks and explains the problem quickly.",
    "svg": "power-c3-s4.svg",
    "web": "power-c3-s4_web.png",
-   "web_bytes": 8299
+   "web_bytes": 8380
   },
   {
    "id": "power-c3-s5",
@@ -112,21 +112,21 @@
    "sentence": "Nadia carries a bag of ice up the stairs and puts the medicine inside it.",
    "svg": "power-c4-s1.svg",
    "web": "power-c4-s1_web.png",
-   "web_bytes": 6447
+   "web_bytes": 6541
   },
   {
    "id": "power-c4-s2",
    "sentence": "The old man's wife smiles and holds her hand.",
    "svg": "power-c4-s2.svg",
    "web": "power-c4-s2_web.png",
-   "web_bytes": 8570
+   "web_bytes": 8633
   },
   {
    "id": "power-c4-s3",
    "sentence": "Then Nadia sits on the stairs with her children and tells them a story about a city without lamps.",
    "svg": "power-c4-s3.svg",
    "web": "power-c4-s3_web.png",
-   "web_bytes": 11204
+   "web_bytes": 11445
   },
   {
    "id": "power-c4-s4",
@@ -154,35 +154,35 @@
    "sentence": "Nadia laughs and cuts it into five pieces.",
    "svg": "power-c5-s3.svg",
    "web": "power-c5-s3_web.png",
-   "web_bytes": 6139
+   "web_bytes": 6272
   },
   {
    "id": "power-c5-s4",
    "sentence": "That night taught her something simple: a building is only a building until people help each other.",
    "svg": "power-c5-s4.svg",
    "web": "power-c5-s4_web.png",
-   "web_bytes": 9999
+   "web_bytes": 9995
   },
   {
    "id": "power-c5-s5",
    "sentence": "The children ask her to tell the story again, and she does.",
    "svg": "power-c5-s5.svg",
    "web": "power-c5-s5_web.png",
-   "web_bytes": 10249
+   "web_bytes": 10399
   },
   {
    "id": "power-c5-s6",
    "sentence": "The next winter, she buys a small torch and puts it near the door.",
    "svg": "power-c5-s6.svg",
    "web": "power-c5-s6_web.png",
-   "web_bytes": 6264
+   "web_bytes": 6425
   },
   {
    "id": "power-c5-s7",
    "sentence": "And she writes the fish shop owner's number on the wall.",
    "svg": "power-c5-s7.svg",
    "web": "power-c5-s7_web.png",
-   "web_bytes": 5771
+   "web_bytes": 5890
   }
  ]
 }
