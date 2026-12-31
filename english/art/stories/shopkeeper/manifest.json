@@ -1,181 +1,218 @@
 {
  "story": "shopkeeper",
  "title": "The Shopkeeper's Promise",
- "titleAr": "وعد صاحب المحل",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 24,
+ "count": 26,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "shopkeeper-c1-s1",
-   "sentence": "The shopkeeper promised to keep a book for Yara until Friday.",
+   "sentence": "The book was on the shelf on Thursday night, and Yara walked past the window twice just to look at it.",
    "svg": "shopkeeper-c1-s1.svg",
    "web": "shopkeeper-c1-s1_web.png",
-   "web_bytes": 10351
+   "web_bytes": 6612,
+   "slot": "c1-s1"
   },
   {
    "id": "shopkeeper-c1-s2",
-   "sentence": "It was a heavy book about the sea, and it cost more than her pocket money.",
+   "sentence": "It was a heavy book about the sea, and her father's name was written inside the cover in blue ink.",
    "svg": "shopkeeper-c1-s2.svg",
    "web": "shopkeeper-c1-s2_web.png",
-   "web_bytes": 7097
+   "web_bytes": 4594,
+   "slot": "c1-s2"
   },
   {
    "id": "shopkeeper-c1-s3",
-   "sentence": "She saved for three months to buy it.",
+   "sentence": "Her father learned to read English from that book, and he read it to her every summer until the year he died.",
    "svg": "shopkeeper-c1-s3.svg",
    "web": "shopkeeper-c1-s3_web.png",
-   "web_bytes": 6705
+   "web_bytes": 7692,
+   "slot": "c1-s3"
   },
   {
    "id": "shopkeeper-c1-s4",
-   "sentence": "On Friday she came after school, but the book was already sold.",
+   "sentence": "The shopkeeper promised to keep it for her until Friday, because she needed three more days to finish paying.",
    "svg": "shopkeeper-c1-s4.svg",
    "web": "shopkeeper-c1-s4_web.png",
-   "web_bytes": 10312
+   "web_bytes": 8179,
+   "slot": "c1-s4"
+  },
+  {
+   "id": "shopkeeper-c1-s5",
+   "sentence": "On Friday morning the book was gone, and the shopkeeper did not come out from behind his desk.",
+   "svg": "shopkeeper-c1-s5.svg",
+   "web": "shopkeeper-c1-s5_web.png",
+   "web_bytes": 4930,
+   "slot": "c1-s5"
   },
   {
    "id": "shopkeeper-c2-s1",
-   "sentence": "Yara was disappointed, but she did not complain.",
+   "sentence": "Yara stood in front of him with the money in her hand and waited for an explanation.",
    "svg": "shopkeeper-c2-s1.svg",
    "web": "shopkeeper-c2-s1_web.png",
-   "web_bytes": 9881
+   "web_bytes": 7187,
+   "slot": "c2-s1"
   },
   {
    "id": "shopkeeper-c2-s2",
-   "sentence": "The shopkeeper felt bad. He had written the order on a small paper and lost it.",
+   "sentence": "He said a man came late on Thursday and paid double the price, and he could not say no to him.",
    "svg": "shopkeeper-c2-s2.svg",
    "web": "shopkeeper-c2-s2_web.png",
-   "web_bytes": 9916
+   "web_bytes": 7111,
+   "slot": "c2-s2"
   },
   {
    "id": "shopkeeper-c2-s3",
-   "sentence": "\"I am sorry,\" he said. \"I will order another copy. It will come in ten days.\"",
+   "sentence": "She was disappointed, but she did not complain. She put the money back in her pocket and said thank you.",
    "svg": "shopkeeper-c2-s3.svg",
    "web": "shopkeeper-c2-s3_web.png",
-   "web_bytes": 10190
+   "web_bytes": 6801,
+   "slot": "c2-s3"
   },
   {
    "id": "shopkeeper-c2-s4",
-   "sentence": "Yara said thank you and left, but she did not believe him.",
+   "sentence": "\"I will order another copy,\" he said. \"It will come in ten days.\"",
    "svg": "shopkeeper-c2-s4.svg",
    "web": "shopkeeper-c2-s4_web.png",
-   "web_bytes": 10570
+   "web_bytes": 4869,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "shopkeeper-c2-s5",
+   "sentence": "She said thank you again and left, but she did not trust the promise.",
+   "svg": "shopkeeper-c2-s5.svg",
+   "web": "shopkeeper-c2-s5_web.png",
+   "web_bytes": 6676,
+   "slot": "c2-s5"
   },
   {
    "id": "shopkeeper-c3-s1",
-   "sentence": "Every afternoon, she passed the shop and looked through the window.",
+   "sentence": "Every afternoon after school she passed the shop and looked through the window, and every afternoon the shelf was empty.",
    "svg": "shopkeeper-c3-s1.svg",
    "web": "shopkeeper-c3-s1_web.png",
-   "web_bytes": 5789
+   "web_bytes": 4704,
+   "slot": "c3-s1"
   },
   {
    "id": "shopkeeper-c3-s2",
-   "sentence": "On the tenth day, the shopkeeper saw her and came outside.",
+   "sentence": "The shopkeeper wrote the delivery date on a small paper and put it next to the phone.",
    "svg": "shopkeeper-c3-s2.svg",
    "web": "shopkeeper-c3-s2_web.png",
-   "web_bytes": 9863
+   "web_bytes": 5013,
+   "slot": "c3-s2"
   },
   {
    "id": "shopkeeper-c3-s3",
-   "sentence": "\"It is here,\" he said, \"but there is a problem. The cover is damaged.\"",
+   "sentence": "On the tenth day she came early, and he was standing at the door with a box in his hands.",
    "svg": "shopkeeper-c3-s3.svg",
    "web": "shopkeeper-c3-s3_web.png",
-   "web_bytes": 10012
+   "web_bytes": 7000,
+   "slot": "c3-s3"
   },
   {
    "id": "shopkeeper-c3-s4",
-   "sentence": "He opened the box. One corner of the book was wet and soft.",
+   "sentence": "The delivery had arrived, but the corner of the cover was wet and soft, and the pages under it were brown.",
    "svg": "shopkeeper-c3-s4.svg",
    "web": "shopkeeper-c3-s4_web.png",
-   "web_bytes": 6264
+   "web_bytes": 5478,
+   "slot": "c3-s4"
   },
   {
    "id": "shopkeeper-c3-s5",
-   "sentence": "\"I will not take your money for this,\" he said.",
+   "sentence": "\"I will not take your money for this,\" he said, and his voice sounded tired.",
    "svg": "shopkeeper-c3-s5.svg",
    "web": "shopkeeper-c3-s5_web.png",
-   "web_bytes": 10202
+   "web_bytes": 5371,
+   "slot": "c3-s5"
   },
   {
    "id": "shopkeeper-c4-s1",
-   "sentence": "That evening, he dried the pages with a warm iron, page by page.",
+   "sentence": "In the morning she went back to give him the book, and the man from Thursday was inside the shop.",
    "svg": "shopkeeper-c4-s1.svg",
    "web": "shopkeeper-c4-s1_web.png",
-   "web_bytes": 6204
+   "web_bytes": 7576,
+   "slot": "c4-s1"
   },
   {
    "id": "shopkeeper-c4-s2",
-   "sentence": "It took two hours, and the corner was still not perfect.",
+   "sentence": "The man was a teacher from another school, and he was putting money on the counter.",
    "svg": "shopkeeper-c4-s2.svg",
    "web": "shopkeeper-c4-s2_web.png",
-   "web_bytes": 6823
+   "web_bytes": 7142,
+   "slot": "c4-s2"
   },
   {
    "id": "shopkeeper-c4-s3",
-   "sentence": "In the morning, he put a clean cover on the book and wrote Yara's name inside.",
+   "sentence": "The shopkeeper took the money, opened his drawer, and gave him the old book back.",
    "svg": "shopkeeper-c4-s3.svg",
    "web": "shopkeeper-c4-s3_web.png",
-   "web_bytes": 5608
+   "web_bytes": 8145,
+   "slot": "c4-s3"
   },
   {
    "id": "shopkeeper-c4-s4",
-   "sentence": "When she came, he gave it to her and said, \"Half price. It is not new.\"",
+   "sentence": "Yara understood then: there was no second copy in the city, and he had bought the book back for double the price.",
    "svg": "shopkeeper-c4-s4.svg",
    "web": "shopkeeper-c4-s4_web.png",
-   "web_bytes": 10697
+   "web_bytes": 4502,
+   "slot": "c4-s4"
   },
   {
    "id": "shopkeeper-c4-s5",
-   "sentence": "Yara held it for a long time, then she paid and ran home.",
+   "sentence": "\"I promised,\" he said quietly. \"And a promise is not a delivery.\"",
    "svg": "shopkeeper-c4-s5.svg",
    "web": "shopkeeper-c4-s5_web.png",
-   "web_bytes": 9557
+   "web_bytes": 6547,
+   "slot": "c4-s5"
   },
   {
    "id": "shopkeeper-c5-s1",
-   "sentence": "Eight years later, Yara finished school and looked for a job.",
+   "sentence": "Eight years later Yara finished school and looked for a job, and the old shop was still there, bigger and busier.",
    "svg": "shopkeeper-c5-s1.svg",
    "web": "shopkeeper-c5-s1_web.png",
-   "web_bytes": 6715
+   "web_bytes": 5510,
+   "slot": "c5-s1"
   },
   {
    "id": "shopkeeper-c5-s2",
-   "sentence": "The old shop was still there, but it was bigger now, with a small coffee corner.",
+   "sentence": "The shopkeeper was grey and slow, and he did not remember her face.",
    "svg": "shopkeeper-c5-s2.svg",
    "web": "shopkeeper-c5-s2_web.png",
-   "web_bytes": 3061
+   "web_bytes": 8100,
+   "slot": "c5-s2"
   },
   {
    "id": "shopkeeper-c5-s3",
-   "sentence": "The shopkeeper was grey and slow, and he did not remember her face.",
+   "sentence": "\"I am the girl of the sea book,\" she said.",
    "svg": "shopkeeper-c5-s3.svg",
    "web": "shopkeeper-c5-s3_web.png",
-   "web_bytes": 9586
+   "web_bytes": 7850,
+   "slot": "c5-s3"
   },
   {
    "id": "shopkeeper-c5-s4",
-   "sentence": "\"I am the girl of the sea book,\" she said.",
+   "sentence": "He looked at her, then he laughed and gave her a chair and a small notebook.",
    "svg": "shopkeeper-c5-s4.svg",
    "web": "shopkeeper-c5-s4_web.png",
-   "web_bytes": 10299
+   "web_bytes": 7882,
+   "slot": "c5-s4"
   },
   {
    "id": "shopkeeper-c5-s5",
-   "sentence": "He looked at her, then he laughed and gave her a chair.",
+   "sentence": "She works there now, and every order is written in the notebook on the same day, and nothing is written on a small paper.",
    "svg": "shopkeeper-c5-s5.svg",
    "web": "shopkeeper-c5-s5_web.png",
-   "web_bytes": 9741
+   "web_bytes": 4914,
+   "slot": "c5-s5"
   },
   {
    "id": "shopkeeper-c5-s6",
-   "sentence": "She works there now, and she writes every order in a notebook, not on a small paper.",
+   "sentence": "The book is still on the shelf behind the counter, and under her father's blue name the shopkeeper has written hers.",
    "svg": "shopkeeper-c5-s6.svg",
    "web": "shopkeeper-c5-s6_web.png",
-   "web_bytes": 6691
+   "web_bytes": 5820,
+   "slot": "c5-s6"
   }
  ]
 }
