@@ -1,98 +1,138 @@
 {
  "story": "sea",
  "title": "The Train to the Sea",
- "titleAr": "القطر للبحر",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 12,
+ "count": 16,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "sea-c1-s1",
-   "sentence": "Tarek is twelve, and today he takes the train to the sea.",
+   "sentence": "Tarek is twelve, and today he takes the train to the sea for the first time.",
    "svg": "sea-c1-s1.svg",
    "web": "sea-c1-s1_web.png",
-   "web_bytes": 6839
+   "web_bytes": 6986,
+   "slot": "c1-s1"
   },
   {
    "id": "sea-c1-s2",
-   "sentence": "His father sits next to him and reads a newspaper.",
+   "sentence": "The journey is three hours, and his father reads a newspaper next to him.",
    "svg": "sea-c1-s2.svg",
    "web": "sea-c1-s2_web.png",
-   "web_bytes": 8866
+   "web_bytes": 10029,
+   "slot": "c1-s2"
   },
   {
    "id": "sea-c1-s3",
    "sentence": "Tarek opens the window and smells salt and fish.",
    "svg": "sea-c1-s3.svg",
    "web": "sea-c1-s3_web.png",
-   "web_bytes": 6929
+   "web_bytes": 6080,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "sea-c1-s4",
+   "sentence": "The weather is grey, and the clouds are low.",
+   "svg": "sea-c1-s4.svg",
+   "web": "sea-c1-s4_web.png",
+   "web_bytes": 3314,
+   "slot": "c1-s4"
   },
   {
    "id": "sea-c2-s1",
-   "sentence": "When they arrive, the sea is grey and very wide.",
+   "sentence": "When they arrive, the sea is not blue. It is grey and very wide.",
    "svg": "sea-c2-s1.svg",
    "web": "sea-c2-s1_web.png",
-   "web_bytes": 4574
+   "web_bytes": 8198,
+   "slot": "c2-s1"
   },
   {
    "id": "sea-c2-s2",
    "sentence": "Tarek runs to the water, then stops and looks back.",
    "svg": "sea-c2-s2.svg",
    "web": "sea-c2-s2_web.png",
-   "web_bytes": 6042
+   "web_bytes": 8866,
+   "slot": "c2-s2"
   },
   {
    "id": "sea-c2-s3",
-   "sentence": "\"It is cold!\" he shouts, and his father laughs.",
+   "sentence": "\"It is cold!\" he shouts, and his father laughs from the sand.",
    "svg": "sea-c2-s3.svg",
    "web": "sea-c2-s3_web.png",
-   "web_bytes": 8567
+   "web_bytes": 9670,
+   "slot": "c2-s3"
   },
   {
    "id": "sea-c2-s4",
-   "sentence": "They swim for an hour and eat bread with cheese.",
+   "sentence": "Tarek swam for an hour, and his father sat on the beach.",
    "svg": "sea-c2-s4.svg",
    "web": "sea-c2-s4_web.png",
-   "web_bytes": 6418
-  },
-  {
-   "id": "sea-c2-s5",
-   "sentence": "Tarek finds a small shell and puts it in his pocket.",
-   "svg": "sea-c2-s5.svg",
-   "web": "sea-c2-s5_web.png",
-   "web_bytes": 5963
+   "web_bytes": 8968,
+   "slot": "c2-s4"
   },
   {
    "id": "sea-c3-s1",
-   "sentence": "On the train home, Tarek sleeps on his father's shoulder.",
+   "sentence": "\"Why do you not come in?\" Tarek asks.",
    "svg": "sea-c3-s1.svg",
    "web": "sea-c3-s1_web.png",
-   "web_bytes": 7617
+   "web_bytes": 9067,
+   "slot": "c3-s1"
   },
   {
    "id": "sea-c3-s2",
-   "sentence": "His father looks at him and smiles quietly.",
+   "sentence": "\"I never learned,\" his father says. \"I was too busy being afraid.\"",
    "svg": "sea-c3-s2.svg",
    "web": "sea-c3-s2_web.png",
-   "web_bytes": 7657
+   "web_bytes": 7259,
+   "slot": "c3-s2"
   },
   {
    "id": "sea-c3-s3",
-   "sentence": "\"Next summer we come again,\" he says.",
+   "sentence": "So Tarek takes his hand and walks into the water with him.",
    "svg": "sea-c3-s3.svg",
    "web": "sea-c3-s3_web.png",
-   "web_bytes": 8330
+   "web_bytes": 9364,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "sea-c3-s4",
+   "sentence": "They eat bread and cheese on the sand, and his father laughs like a boy.",
+   "svg": "sea-c3-s4.svg",
+   "web": "sea-c3-s4_web.png",
+   "web_bytes": 9813,
+   "slot": "c3-s4"
   },
   {
    "id": "sea-c4-s1",
    "sentence": "In the evening they eat fish in a small restaurant.",
    "svg": "sea-c4-s1.svg",
    "web": "sea-c4-s1_web.png",
-   "web_bytes": 9080,
+   "web_bytes": 9978,
    "slot": "c4-s1"
+  },
+  {
+   "id": "sea-c4-s2",
+   "sentence": "Tarek finds a small shell and puts it in his pocket for his mother.",
+   "svg": "sea-c4-s2.svg",
+   "web": "sea-c4-s2_web.png",
+   "web_bytes": 5624,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "sea-c4-s3",
+   "sentence": "On the train home he sleeps on his father's shoulder.",
+   "svg": "sea-c4-s3.svg",
+   "web": "sea-c4-s3_web.png",
+   "web_bytes": 10214,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "sea-c4-s4",
+   "sentence": "\"Next summer we come again,\" his father says, \"and I will swim.\"",
+   "svg": "sea-c4-s4.svg",
+   "web": "sea-c4-s4_web.png",
+   "web_bytes": 9376,
+   "slot": "c4-s4"
   }
  ]
 }
