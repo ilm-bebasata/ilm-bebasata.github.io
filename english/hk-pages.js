@@ -27,7 +27,9 @@
     s.id = 'hkPagesCSS';
     s.textContent = [
       /* القارئ بقى شاشة واحدة مقفولة: مفيش سكرول */
-      '#s-read.hk-paged.on{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-bottom:0}',
+      /* القارئ المقسّم بقى بيسكرول كصفحة واحدة: النص بيعيد الترتيب بدل ما يتقطع،
+         والأزرار بتيجي بعده في نفس السكرول. */
+      '#s-read.hk-paged.on{display:flex;flex-direction:column;height:100dvh;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:0}',
       '#s-read.hk-paged .reader-art{display:block!important;flex:0 0 auto;width:100%;height:auto!important;aspect-ratio:360/200;max-height:32vh;margin:0 auto 6px;overflow:hidden;border-radius:14px}',
       '#s-read.hk-paged .reader-art svg{width:100%!important;height:100%!important;display:block}',
       '#s-read.hk-paged .reader-art svg{width:100%!important;height:auto!important;max-height:32vh;display:block;margin:0 auto}',
@@ -38,8 +40,11 @@
       '#s-read.hk-paged #rAudio audio,#s-read.hk-paged #rAudio #listenFirst{display:none}',
       /* النص ممنوع يتقطع: مساحة النص بتسكرول لوحدها لو الخط كبير (1.3x / 1.6x).
          touch-action:pan-y عشان السحب الرأسي يسكرول، والسحب الأفقي يفضل لتقليب الصفحة. */
-      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
+      '#s-read.hk-paged #rText{flex:0 0 auto!important;min-height:0;height:auto!important;max-height:none!important;overflow:visible!important;touch-action:auto;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
       '#s-read.hk-paged #rChap{flex:0 0 auto;white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.5!important}',
+      /* العنوان والفصل بيكبروا مع الخط الكبير بدل ما يتقصّوا (كان ٢٤ مقابل ١٩) */
+      '#s-read.hk-paged .rhead{flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important}',
+      '#s-read.hk-paged .rhead .ttl{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;-webkit-line-clamp:unset!important;max-height:none!important;height:auto!important;line-height:1.35!important}',
       '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
       '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
       '#s-read.hk-paged .controls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px;padding:6px 10px calc(28px + env(safe-area-inset-bottom,0px))!important;flex:0 0 auto!important;height:auto!important;min-height:56px!important;overflow:visible!important}',
