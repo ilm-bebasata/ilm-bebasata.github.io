@@ -556,7 +556,8 @@
     '.gb bdi,.gt bdi{unicode-bidi:isolate}',
     '.gb bdi.hk-nw{white-space:nowrap}',
     '.gram .gb,.gram .gt{font-size:15px!important;line-height:1.65!important}',
-    '.hkg-en{margin-top:9px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:3px solid #3dd6c4;border-radius:9px;direction:ltr;text-align:left}',
+    '.hkg-line{display:block}.hkg-line.hkg-en{direction:ltr;text-align:left;unicode-bidi:isolate;margin:4px 0}.hkg-line.hkg-ar{margin:4px 0}.hkg-en{display:inline;margin:0;padding:0;background:none;border:0;border-radius:0;direction:ltr;unicode-bidi:isolate}',
+    '.hkg-en-block{margin-top:9px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:3px solid #3dd6c4;border-radius:9px;direction:ltr;text-align:left}',
     '.hkg-en .hkg-line{font-size:15px;line-height:1.5;color:#e9f2f5}',
     '.hkg-en .hkg-line+.hkg-line{margin-top:5px}',
     '@media (max-width:430px){ .ptop .pchip{white-space:nowrap!important} }',
@@ -597,7 +598,7 @@
     if(en.length){
       var lines=[],k;
       for(k=0;k<en.length;k++) lines.push('<div class="hkg-line">'+esc(en[k])+'</div>');
-      out+='<div class="hkg-en">'+lines.join('')+'</div>';
+      out+='<div class="hkg-en hkg-en-block">'+lines.join('')+'</div>';
     }
     el.innerHTML=out;
   }

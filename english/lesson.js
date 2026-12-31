@@ -57,17 +57,19 @@ function hkEscT(x){
   return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 function hkSegText(x){
+  /* كل مقطع بيطلع في سطر لوحده باتجاهه: الإنجليزي سطر LTR كامل، والعربي سطر RTL.
+     ممنوع أي سطر يحتوي الاتنين — ده كان بيخلّي الجملة الإنجليزية تتقطع حتت. */
   var t=String(x==null?"":x);
-  var re=/[A-Za-z0-9][A-Za-z0-9'\u2019.\-\/ ]*[A-Za-z0-9]|[A-Za-z0-9]/g;
+  var re=/[A-Za-z0-9][A-Za-z0-9'\u2019.\-\/, ]*[A-Za-z0-9.]|[A-Za-z0-9]/g;
   var out="", last=0, m;
   while((m=re.exec(t))!==null){
     var before=t.slice(last,m.index);
-    if(before){ out+='<span class="hkg-ar">'+hkEscT(before)+'</span>'; }
-    out+='<span class="hkg-en" dir="ltr">'+hkEscT(m[0])+'</span>';
+    if(before.trim()){ out+='<div class="hkg-line hkg-ar">'+hkEscT(before.trim())+'</div>'; }
+    out+='<div class="hkg-line hkg-en" dir="ltr">'+hkEscT(m[0].trim())+'</div>';
     last=m.index+m[0].length;
   }
   var tail=t.slice(last);
-  if(tail){ out+='<span class="hkg-ar">'+hkEscT(tail)+'</span>'; }
+  if(tail.trim()){ out+='<div class="hkg-line hkg-ar">'+hkEscT(tail.trim())+'</div>'; }
   return out;
 }
 function renderIntro(les){
