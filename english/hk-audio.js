@@ -41,7 +41,7 @@
     if (window.caches && caches.keys) {
       caches.keys().then(function (ks) {
         for (var i = 0; i < ks.length; i++) {
-          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v2" || ks[i] === "hk-audio-v3" || ks[i] === "hk-audio-v4") { caches.delete(ks[i]); }
+          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v3" || ks[i] === "hk-audio-v3" || ks[i] === "hk-audio-v4") { caches.delete(ks[i]); }
         }
       }).catch(function () {});
     }
