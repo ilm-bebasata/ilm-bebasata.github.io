@@ -1,188 +1,202 @@
 {
  "story": "power",
  "title": "The Night the Power Went Out",
- "titleAr": "الليلة اللي قطعت فيها الكهربا",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 25,
+ "count": 24,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "power-c1-s1",
-   "sentence": "The electricity goes off at nine o'clock, and the whole building becomes a box of dark.",
+   "sentence": "The power went off at nine o'clock, and the whole building made a sound like a held breath.",
    "svg": "power-c1-s1.svg",
    "web": "power-c1-s1_web.png",
-   "web_bytes": 3967
+   "web_bytes": 4062,
+   "slot": "c1-s1"
   },
   {
    "id": "power-c1-s2",
-   "sentence": "Nadia is on the fifth floor with her two children and her mother.",
+   "sentence": "Nadia was on the fifth floor with her two children, her mother, and a phone with ten percent left.",
    "svg": "power-c1-s2.svg",
    "web": "power-c1-s2_web.png",
-   "web_bytes": 14371
+   "web_bytes": 9759,
+   "slot": "c1-s2"
   },
   {
    "id": "power-c1-s3",
-   "sentence": "Her phone has ten percent, and the torch on the stairs is broken.",
+   "sentence": "The lamp on the stairs was broken, so she lit two candles and put them on the table where the children could see them.",
    "svg": "power-c1-s3.svg",
    "web": "power-c1-s3_web.png",
-   "web_bytes": 8192
+   "web_bytes": 8049,
+   "slot": "c1-s3"
   },
   {
    "id": "power-c1-s4",
-   "sentence": "The children are afraid, so she lights two candles and puts them on the table.",
+   "sentence": "Then she heard a voice from the street, and it was not a happy voice.",
    "svg": "power-c1-s4.svg",
    "web": "power-c1-s4_web.png",
-   "web_bytes": 12151
+   "web_bytes": 5496,
+   "slot": "c1-s4"
   },
   {
    "id": "power-c2-s1",
-   "sentence": "From the window she hears voices in the street.",
+   "sentence": "The old man from the first floor was standing outside with his stick and a small bag.",
    "svg": "power-c2-s1.svg",
    "web": "power-c2-s1_web.png",
-   "web_bytes": 6979
+   "web_bytes": 5973,
+   "slot": "c2-s1"
   },
   {
    "id": "power-c2-s2",
-   "sentence": "The old man from the first floor is standing outside with his stick.",
+   "sentence": "His wife was ill, and her medicine had to stay cold, and the fridge had been off for an hour.",
    "svg": "power-c2-s2.svg",
    "web": "power-c2-s2_web.png",
-   "web_bytes": 6617
+   "web_bytes": 6185,
+   "slot": "c2-s2"
   },
   {
    "id": "power-c2-s3",
-   "sentence": "His wife is ill, and their medicine must stay cold.",
+   "sentence": "Nadia went down with her candle and asked what he needed.",
    "svg": "power-c2-s3.svg",
    "web": "power-c2-s3_web.png",
-   "web_bytes": 6176
+   "web_bytes": 7913,
+   "slot": "c2-s3"
   },
   {
    "id": "power-c2-s4",
-   "sentence": "Nadia goes down with her torch and asks what he needs.",
+   "sentence": "\"Ice,\" he said. \"Only ice. The pharmacy is closed, and the doctor said it must stay cold until morning.\"",
    "svg": "power-c2-s4.svg",
    "web": "power-c2-s4_web.png",
-   "web_bytes": 9529
-  },
-  {
-   "id": "power-c2-s5",
-   "sentence": "\"Ice,\" he says. \"Only ice. I have nothing in the fridge.\"",
-   "svg": "power-c2-s5.svg",
-   "web": "power-c2-s5_web.png",
-   "web_bytes": 6746
+   "web_bytes": 5054,
+   "slot": "c2-s4"
   },
   {
    "id": "power-c3-s1",
-   "sentence": "The shops are closed, and the street is very quiet.",
+   "sentence": "The shops were closed, the street was quiet, and every window was dark.",
    "svg": "power-c3-s1.svg",
    "web": "power-c3-s1_web.png",
-   "web_bytes": 7038
+   "web_bytes": 5600,
+   "slot": "c3-s1"
   },
   {
    "id": "power-c3-s2",
-   "sentence": "Then Nadia remembers the fish shop at the corner. It has a big freezer.",
+   "sentence": "She remembered the fish shop at the corner, which had two big freezers and a small machine that kept them cold.",
    "svg": "power-c3-s2.svg",
    "web": "power-c3-s2_web.png",
-   "web_bytes": 8164
+   "web_bytes": 6186,
+   "slot": "c3-s2"
   },
   {
    "id": "power-c3-s3",
-   "sentence": "The owner is inside with a candle, counting his money.",
+   "sentence": "The owner was inside with a candle, counting his money, and he did not want to open the door.",
    "svg": "power-c3-s3.svg",
    "web": "power-c3-s3_web.png",
-   "web_bytes": 5850
+   "web_bytes": 5815,
+   "slot": "c3-s3"
   },
   {
    "id": "power-c3-s4",
-   "sentence": "She knocks and explains the problem quickly.",
+   "sentence": "\"The machine is for the fish,\" he said. \"If I open the freezer, I lose everything in it.\"",
    "svg": "power-c3-s4.svg",
    "web": "power-c3-s4_web.png",
-   "web_bytes": 8380
-  },
-  {
-   "id": "power-c3-s5",
-   "sentence": "\"Take what you need,\" he says. \"This night is not a night for business.\"",
-   "svg": "power-c3-s5.svg",
-   "web": "power-c3-s5_web.png",
-   "web_bytes": 8329
+   "web_bytes": 5374,
+   "slot": "c3-s4"
   },
   {
    "id": "power-c4-s1",
-   "sentence": "Nadia carries a bag of ice up the stairs and puts the medicine inside it.",
+   "sentence": "Nadia went back and knocked on every door in the building.",
    "svg": "power-c4-s1.svg",
    "web": "power-c4-s1_web.png",
-   "web_bytes": 6541
+   "web_bytes": 6089,
+   "slot": "c4-s1"
   },
   {
    "id": "power-c4-s2",
-   "sentence": "The old man's wife smiles and holds her hand.",
+   "sentence": "Nobody had ice, but the man from the ground floor opened his door, and he was the one who never spoke to anyone.",
    "svg": "power-c4-s2.svg",
    "web": "power-c4-s2_web.png",
-   "web_bytes": 8633
+   "web_bytes": 8609,
+   "slot": "c4-s2"
   },
   {
    "id": "power-c4-s3",
-   "sentence": "Then Nadia sits on the stairs with her children and tells them a story about a city without lamps.",
+   "sentence": "He had a cold box for his own medicine, and he had been listening to the street from behind his door for an hour.",
    "svg": "power-c4-s3.svg",
    "web": "power-c4-s3_web.png",
-   "web_bytes": 11445
+   "web_bytes": 5959,
+   "slot": "c4-s3"
   },
   {
    "id": "power-c4-s4",
-   "sentence": "At eleven, the light comes back, and the building shouts with happiness.",
+   "sentence": "He was not angry. Silence was normal for him, and that night he spoke.",
    "svg": "power-c4-s4.svg",
    "web": "power-c4-s4_web.png",
-   "web_bytes": 4415
+   "web_bytes": 4656,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "power-c4-s5",
+   "sentence": "\"Bring her down,\" he said. \"The box has room for two.\"",
+   "svg": "power-c4-s5.svg",
+   "web": "power-c4-s5_web.png",
+   "web_bytes": 4870,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "power-c4-s6",
+   "sentence": "So the neighbours carried the old man's wife down the stairs in a chair, slowly, with a candle on every floor.",
+   "svg": "power-c4-s6.svg",
+   "web": "power-c4-s6_web.png",
+   "web_bytes": 10219,
+   "slot": "c4-s6"
+  },
+  {
+   "id": "power-c4-s7",
+   "sentence": "They did it together, and nobody asked who should go first.",
+   "svg": "power-c4-s7.svg",
+   "web": "power-c4-s7_web.png",
+   "web_bytes": 11825,
+   "slot": "c4-s7"
   },
   {
    "id": "power-c5-s1",
-   "sentence": "In the morning, the old man knocks on her door with a small cake.",
+   "sentence": "At eleven the power came back, and the whole building shouted with happiness.",
    "svg": "power-c5-s1.svg",
    "web": "power-c5-s1_web.png",
-   "web_bytes": 5813
+   "web_bytes": 9098,
+   "slot": "c5-s1"
   },
   {
    "id": "power-c5-s2",
-   "sentence": "\"My wife made it before the power went off,\" he says.",
+   "sentence": "In the morning the old man knocked on Nadia's door with a small cake.",
    "svg": "power-c5-s2.svg",
    "web": "power-c5-s2_web.png",
-   "web_bytes": 5658
+   "web_bytes": 8871,
+   "slot": "c5-s2"
   },
   {
    "id": "power-c5-s3",
-   "sentence": "Nadia laughs and cuts it into five pieces.",
+   "sentence": "The man from the ground floor came up later with a chair, and now he sits with them on Fridays.",
    "svg": "power-c5-s3.svg",
    "web": "power-c5-s3_web.png",
-   "web_bytes": 6272
+   "web_bytes": 9241,
+   "slot": "c5-s3"
   },
   {
    "id": "power-c5-s4",
-   "sentence": "That night taught her something simple: a building is only a building until people help each other.",
+   "sentence": "Nadia bought a small lamp the next week and put it near the door, and she wrote the fish shop owner's number on the wall.",
    "svg": "power-c5-s4.svg",
    "web": "power-c5-s4_web.png",
-   "web_bytes": 9995
+   "web_bytes": 5602,
+   "slot": "c5-s4"
   },
   {
    "id": "power-c5-s5",
-   "sentence": "The children ask her to tell the story again, and she does.",
+   "sentence": "The children still ask for the story of the city without lamps, and now the story has a cold box in it.",
    "svg": "power-c5-s5.svg",
    "web": "power-c5-s5_web.png",
-   "web_bytes": 10399
-  },
-  {
-   "id": "power-c5-s6",
-   "sentence": "The next winter, she buys a small torch and puts it near the door.",
-   "svg": "power-c5-s6.svg",
-   "web": "power-c5-s6_web.png",
-   "web_bytes": 6425
-  },
-  {
-   "id": "power-c5-s7",
-   "sentence": "And she writes the fish shop owner's number on the wall.",
-   "svg": "power-c5-s7.svg",
-   "web": "power-c5-s7_web.png",
-   "web_bytes": 5890
+   "web_bytes": 4295,
+   "slot": "c5-s5"
   }
  ]
 }
