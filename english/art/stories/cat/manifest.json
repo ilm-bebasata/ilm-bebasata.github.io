@@ -1,6 +1,7 @@
 {
  "story": "cat",
  "title": "The Cat on the Balcony",
+ "titleAr": "قطة على البلكونة",
  "level": "A1",
  "size": [
   800,
@@ -9,123 +10,123 @@
  "count": 17,
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "Every morning, Sara sits on her balcony with a cup of tea.",
-   "file": "cat-c1-s1.png",
-   "svg": "cat-c1-s1.svg"
+   "id": "cat-c1-s1",
+   "sentence": "Every morning, Sara sits on her balcony with a cup of tea.",
+   "svg": "cat-c1-s1.svg",
+   "web": "cat-c1-s1_web.png",
+   "web_bytes": 7102
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "One cold day, a small cat jumps onto the wall.",
-   "file": "cat-c1-s2.png",
-   "svg": "cat-c1-s2.svg"
+   "id": "cat-c1-s2",
+   "sentence": "One cold day, a small cat jumps onto the wall.",
+   "svg": "cat-c1-s2.svg",
+   "web": "cat-c1-s2_web.png",
+   "web_bytes": 7486
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "The cat is thin and wet from the rain.",
-   "file": "cat-c1-s3.png",
-   "svg": "cat-c1-s3.svg"
+   "id": "cat-c1-s3",
+   "sentence": "The cat is thin and wet from the rain.",
+   "svg": "cat-c1-s3.svg",
+   "web": "cat-c1-s3_web.png",
+   "web_bytes": 6956
   },
   {
-   "n": 4,
-   "id": "c1s4",
-   "en": "\"Are you hungry?\" Sara asks.",
-   "file": "cat-c1-s4.png",
-   "svg": "cat-c1-s4.svg"
+   "id": "cat-c1-s4",
+   "sentence": "\"Are you hungry?\" Sara asks.",
+   "svg": "cat-c1-s4.svg",
+   "web": "cat-c1-s4_web.png",
+   "web_bytes": 8535
   },
   {
-   "n": 5,
-   "id": "c1s5",
-   "en": "She gives the cat some milk, and it drinks quickly.",
-   "file": "cat-c1-s5.png",
-   "svg": "cat-c1-s5.svg"
+   "id": "cat-c1-s5",
+   "sentence": "She gives the cat some milk, and it drinks quickly.",
+   "svg": "cat-c1-s5.svg",
+   "web": "cat-c1-s5_web.png",
+   "web_bytes": 8435
   },
   {
-   "n": 6,
-   "id": "c2s1",
-   "en": "The cat comes every day, and Sara calls her Nour.",
-   "file": "cat-c2-s1.png",
-   "svg": "cat-c2-s1.svg"
+   "id": "cat-c2-s1",
+   "sentence": "The cat comes every day, and Sara calls her Nour.",
+   "svg": "cat-c2-s1.svg",
+   "web": "cat-c2-s1_web.png",
+   "web_bytes": 8839
   },
   {
-   "n": 7,
-   "id": "c2s2",
-   "en": "Then one morning, Nour does not come.",
-   "file": "cat-c2-s2.png",
-   "svg": "cat-c2-s2.svg"
+   "id": "cat-c2-s2",
+   "sentence": "Then one morning, Nour does not come.",
+   "svg": "cat-c2-s2.svg",
+   "web": "cat-c2-s2_web.png",
+   "web_bytes": 7267
   },
   {
-   "n": 8,
-   "id": "c2s3",
-   "en": "Sara waits, but the wall is empty.",
-   "file": "cat-c2-s3.png",
-   "svg": "cat-c2-s3.svg"
+   "id": "cat-c2-s3",
+   "sentence": "Sara waits, but the wall is empty.",
+   "svg": "cat-c2-s3.svg",
+   "web": "cat-c2-s3_web.png",
+   "web_bytes": 6993
   },
   {
-   "n": 9,
-   "id": "c2s4",
-   "en": "\"Maybe she found a new home,\" her mother says.",
-   "file": "cat-c2-s4.png",
-   "svg": "cat-c2-s4.svg"
+   "id": "cat-c2-s4",
+   "sentence": "\"Maybe she found a new home,\" her mother says.",
+   "svg": "cat-c2-s4.svg",
+   "web": "cat-c2-s4_web.png",
+   "web_bytes": 9924
   },
   {
-   "n": 10,
-   "id": "c3s1",
-   "en": "Sara looks under the stairs and behind the wall.",
-   "file": "cat-c3-s1.png",
-   "svg": "cat-c3-s1.svg"
+   "id": "cat-c3-s1",
+   "sentence": "Sara looks under the stairs and behind the wall.",
+   "svg": "cat-c3-s1.svg",
+   "web": "cat-c3-s1_web.png",
+   "web_bytes": 6320
   },
   {
-   "n": 11,
-   "id": "c3s2",
-   "en": "She puts milk on the balcony and waits in the rain.",
-   "file": "cat-c3-s2.png",
-   "svg": "cat-c3-s2.svg"
+   "id": "cat-c3-s2",
+   "sentence": "She puts milk on the balcony and waits in the rain.",
+   "svg": "cat-c3-s2.svg",
+   "web": "cat-c3-s2_web.png",
+   "web_bytes": 9470
   },
   {
-   "n": 12,
-   "id": "c3s3",
-   "en": "After ten minutes, she hears a small sound.",
-   "file": "cat-c3-s3.png",
-   "svg": "cat-c3-s3.svg"
+   "id": "cat-c3-s3",
+   "sentence": "After ten minutes, she hears a small sound.",
+   "svg": "cat-c3-s3.svg",
+   "web": "cat-c3-s3_web.png",
+   "web_bytes": 9546
   },
   {
-   "n": 13,
-   "id": "c3s4",
-   "en": "Nour is under the chair, and two baby cats are with her.",
-   "file": "cat-c3-s4.png",
-   "svg": "cat-c3-s4.svg"
+   "id": "cat-c3-s4",
+   "sentence": "Nour is under the chair, and two baby cats are with her.",
+   "svg": "cat-c3-s4.svg",
+   "web": "cat-c3-s4_web.png",
+   "web_bytes": 7637
   },
   {
-   "n": 14,
-   "id": "c4s1",
-   "en": "Sara brings a box and a warm cloth.",
-   "file": "cat-c4-s1.png",
-   "svg": "cat-c4-s1.svg"
+   "id": "cat-c4-s1",
+   "sentence": "Sara brings a box and a warm cloth.",
+   "svg": "cat-c4-s1.svg",
+   "web": "cat-c4-s1_web.png",
+   "web_bytes": 6034
   },
   {
-   "n": 15,
-   "id": "c4s2",
-   "en": "\"Can they stay, Mother?\" she asks.",
-   "file": "cat-c4-s2.png",
-   "svg": "cat-c4-s2.svg"
+   "id": "cat-c4-s2",
+   "sentence": "\"Can they stay, Mother?\" she asks.",
+   "svg": "cat-c4-s2.svg",
+   "web": "cat-c4-s2_web.png",
+   "web_bytes": 10513
   },
   {
-   "n": 16,
-   "id": "c4s3",
-   "en": "\"Yes. Our balcony is big,\" her mother says.",
-   "file": "cat-c4-s3.png",
-   "svg": "cat-c4-s3.svg"
+   "id": "cat-c4-s3",
+   "sentence": "\"Yes. Our balcony is big,\" her mother says.",
+   "svg": "cat-c4-s3.svg",
+   "web": "cat-c4-s3_web.png",
+   "web_bytes": 10656
   },
   {
-   "n": 17,
-   "id": "c4s4",
-   "en": "Nour is not a guest anymore. She is family.",
-   "file": "cat-c4-s4.png",
-   "svg": "cat-c4-s4.svg"
+   "id": "cat-c4-s4",
+   "sentence": "Nour is not a guest anymore. She is family.",
+   "svg": "cat-c4-s4.svg",
+   "web": "cat-c4-s4_web.png",
+   "web_bytes": 10029
   }
  ]
 }

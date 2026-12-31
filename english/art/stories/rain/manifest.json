@@ -14,70 +14,90 @@
    "id": "c1s1",
    "en": "It rains all night, and Salma cannot sleep.",
    "file": "rain-c1-s1.png",
-   "svg": "rain-c1-s1.svg"
+   "svg": "rain-c1-s1.svg",
+   "web": "rain-c1-s1_web.png",
+   "web_bytes": 8679
   },
   {
    "n": 2,
    "id": "c1s2",
    "en": "She sits by the window and listens to the water.",
    "file": "rain-c1-s2.png",
-   "svg": "rain-c1-s2.svg"
+   "svg": "rain-c1-s2.svg",
+   "web": "rain-c1-s2_web.png",
+   "web_bytes": 9453
   },
   {
    "n": 3,
    "id": "c1s3",
    "en": "Her little brother comes in and sits next to her.",
    "file": "rain-c1-s3.png",
-   "svg": "rain-c1-s3.svg"
+   "svg": "rain-c1-s3.svg",
+   "web": "rain-c1-s3_web.png",
+   "web_bytes": 11756
   },
   {
    "n": 4,
    "id": "c2s1",
    "en": "\"Are we going to be safe?\" he asks.",
    "file": "rain-c2-s1.png",
-   "svg": "rain-c2-s1.svg"
+   "svg": "rain-c2-s1.svg",
+   "web": "rain-c2-s1_web.png",
+   "web_bytes": 13050
   },
   {
    "n": 5,
    "id": "c2s2",
    "en": "Salma looks at the street. The water is high, but the house is dry.",
    "file": "rain-c2-s2.png",
-   "svg": "rain-c2-s2.svg"
+   "svg": "rain-c2-s2.svg",
+   "web": "rain-c2-s2_web.png",
+   "web_bytes": 8003
   },
   {
    "n": 6,
    "id": "c2s3",
    "en": "\"Yes,\" she says. \"Our house is strong. Look at the walls.\"",
    "file": "rain-c2-s3.png",
-   "svg": "rain-c2-s3.svg"
+   "svg": "rain-c2-s3.svg",
+   "web": "rain-c2-s3_web.png",
+   "web_bytes": 9094
   },
   {
    "n": 7,
    "id": "c2s4",
    "en": "She makes him a warm drink and tells him a funny story.",
    "file": "rain-c2-s4.png",
-   "svg": "rain-c2-s4.svg"
+   "svg": "rain-c2-s4.svg",
+   "web": "rain-c2-s4_web.png",
+   "web_bytes": 7950
   },
   {
    "n": 8,
    "id": "c3s1",
    "en": "In the morning, the rain stops and the sun comes out.",
    "file": "rain-c3-s1.png",
-   "svg": "rain-c3-s1.svg"
+   "svg": "rain-c3-s1.svg",
+   "web": "rain-c3-s1_web.png",
+   "web_bytes": 7714
   },
   {
    "n": 9,
    "id": "c3s2",
    "en": "The street is full of water, and the neighbours clean it together.",
    "file": "rain-c3-s2.png",
-   "svg": "rain-c3-s2.svg"
+   "svg": "rain-c3-s2.svg",
+   "web": "rain-c3-s2_web.png",
+   "web_bytes": 9069
   },
   {
    "n": 10,
    "id": "c3s3",
    "en": "Salma's brother laughs and jumps in a small pool.",
    "file": "rain-c3-s3.png",
-   "svg": "rain-c3-s3.svg"
+   "svg": "rain-c3-s3.svg",
+   "web": "rain-c3-s3_web.png",
+   "web_bytes": 9009
   }
  ]
 }

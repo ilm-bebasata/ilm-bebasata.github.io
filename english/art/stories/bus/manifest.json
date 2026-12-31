@@ -14,7 +14,9 @@
    "en": "Omar is a nurse, and today is his first day at a new hospital.",
    "file": "bus-c1-s1.png",
    "svg": "bus-c1-s1.svg",
-   "bytes": 7291
+   "bytes": 7291,
+   "web": "bus-c1-s1_web.png",
+   "web_bytes": 6622
   },
   {
    "n": 2,
@@ -22,7 +24,9 @@
    "en": "He wakes up at five and puts on his white shirt.",
    "file": "bus-c1-s2.png",
    "svg": "bus-c1-s2.svg",
-   "bytes": 9085
+   "bytes": 9085,
+   "web": "bus-c1-s2_web.png",
+   "web_bytes": 8193
   },
   {
    "n": 3,
@@ -30,7 +34,9 @@
    "en": "\"Do not be late,\" his mother says at the door.",
    "file": "bus-c1-s3.png",
    "svg": "bus-c1-s3.svg",
-   "bytes": 10607
+   "bytes": 10607,
+   "web": "bus-c1-s3_web.png",
+   "web_bytes": 9780
   },
   {
    "n": 4,
@@ -38,7 +44,9 @@
    "en": "Ten minutes pass, and the bus does not come.",
    "file": "bus-c2-s1.png",
    "svg": "bus-c2-s1.svg",
-   "bytes": 8401
+   "bytes": 8401,
+   "web": "bus-c2-s1_web.png",
+   "web_bytes": 7825
   },
   {
    "n": 5,
@@ -46,7 +54,9 @@
    "en": "\"Is the bus late today?\" he asks an old man.",
    "file": "bus-c2-s2.png",
    "svg": "bus-c2-s2.svg",
-   "bytes": 12503
+   "bytes": 12503,
+   "web": "bus-c2-s2_web.png",
+   "web_bytes": 11291
   },
   {
    "n": 6,
@@ -54,7 +64,9 @@
    "en": "\"It is always late on Monday,\" the man says.",
    "file": "bus-c2-s3.png",
    "svg": "bus-c2-s3.svg",
-   "bytes": 12503
+   "bytes": 12503,
+   "web": "bus-c2-s3_web.png",
+   "web_bytes": 11467
   },
   {
    "n": 7,
@@ -62,7 +74,9 @@
    "en": "Omar starts to walk, then he runs down the street.",
    "file": "bus-c2-s4.png",
    "svg": "bus-c2-s4.svg",
-   "bytes": 7584
+   "bytes": 7584,
+   "web": "bus-c2-s4_web.png",
+   "web_bytes": 6985
   },
   {
    "n": 8,
@@ -70,7 +84,9 @@
    "en": "A yellow taxi stops next to him.",
    "file": "bus-c3-s1.png",
    "svg": "bus-c3-s1.svg",
-   "bytes": 8612
+   "bytes": 8612,
+   "web": "bus-c3-s1_web.png",
+   "web_bytes": 7875
   },
   {
    "n": 9,
@@ -78,7 +94,9 @@
    "en": "\"I have no money,\" Omar says.",
    "file": "bus-c3-s2.png",
    "svg": "bus-c3-s2.svg",
-   "bytes": 9597
+   "bytes": 9597,
+   "web": "bus-c3-s2_web.png",
+   "web_bytes": 8960
   },
   {
    "n": 10,
@@ -86,7 +104,9 @@
    "en": "\"Get in,\" the driver says. \"I know that hospital.\"",
    "file": "bus-c3-s3.png",
    "svg": "bus-c3-s3.svg",
-   "bytes": 10558
+   "bytes": 10558,
+   "web": "bus-c3-s3_web.png",
+   "web_bytes": 9712
   },
   {
    "n": 11,
@@ -94,7 +114,9 @@
    "en": "Omar arrives late, and his face is red.",
    "file": "bus-c4-s1.png",
    "svg": "bus-c4-s1.svg",
-   "bytes": 8521
+   "bytes": 8521,
+   "web": "bus-c4-s1_web.png",
+   "web_bytes": 7591
   },
   {
    "n": 12,
@@ -102,7 +124,9 @@
    "en": "The head nurse, Nadia, looks at him and smiles.",
    "file": "bus-c4-s2.png",
    "svg": "bus-c4-s2.svg",
-   "bytes": 9351
+   "bytes": 9351,
+   "web": "bus-c4-s2_web.png",
+   "web_bytes": 8487
   },
   {
    "n": 13,
@@ -110,7 +134,9 @@
    "en": "\"It is your first day,\" she says. \"Go and help the man in room two.\"",
    "file": "bus-c4-s3.png",
    "svg": "bus-c4-s3.svg",
-   "bytes": 9662
+   "bytes": 9662,
+   "web": "bus-c4-s3_web.png",
+   "web_bytes": 8940
   },
   {
    "n": 14,
@@ -118,7 +144,9 @@
    "en": "At night he calls his mother. \"The bus was late, but the day was good.\"",
    "file": "bus-c4-s4.png",
    "svg": "bus-c4-s4.svg",
-   "bytes": 7071
+   "bytes": 7071,
+   "web": "bus-c4-s4_web.png",
+   "web_bytes": 6265
   }
  ]
 }

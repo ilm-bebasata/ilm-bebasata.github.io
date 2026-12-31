@@ -1,7 +1,7 @@
 {
  "story": "neighbor",
- "title": "Tea with the Neighbor",
- "titleAr": "شاي مع الجارة",
+ "title": "The New Neighbour",
+ "titleAr": "جار جديد",
  "level": "A1",
  "size": [
   800,
@@ -10,74 +10,74 @@
  "count": 10,
  "sentences": [
   {
-   "n": 1,
-   "id": "c1s1",
-   "en": "A new family moves into the flat next to Hassan.",
-   "file": "neighbor-c1-s1.png",
-   "svg": "neighbor-c1-s1.svg"
+   "id": "neighbor-c1-s1",
+   "sentence": "A new family moves into the flat next to Hassan.",
+   "svg": "neighbor-c1-s1.svg",
+   "web": "neighbor-c1-s1_web.png",
+   "web_bytes": 8718
   },
   {
-   "n": 2,
-   "id": "c1s2",
-   "en": "He hears boxes and children all day, and he cannot sleep.",
-   "file": "neighbor-c1-s2.png",
-   "svg": "neighbor-c1-s2.svg"
+   "id": "neighbor-c1-s2",
+   "sentence": "He hears boxes and children all day, and he cannot sleep.",
+   "svg": "neighbor-c1-s2.svg",
+   "web": "neighbor-c1-s2_web.png",
+   "web_bytes": 7119
   },
   {
-   "n": 3,
-   "id": "c1s3",
-   "en": "At night he knocks on their door and asks them to be quiet.",
-   "file": "neighbor-c1-s3.png",
-   "svg": "neighbor-c1-s3.svg"
+   "id": "neighbor-c1-s3",
+   "sentence": "At night he knocks on their door and asks them to be quiet.",
+   "svg": "neighbor-c1-s3.svg",
+   "web": "neighbor-c1-s3_web.png",
+   "web_bytes": 7400
   },
   {
-   "n": 4,
-   "id": "c2s1",
-   "en": "The mother opens the door. Her face is tired.",
-   "file": "neighbor-c2-s1.png",
-   "svg": "neighbor-c2-s1.svg"
+   "id": "neighbor-c2-s1",
+   "sentence": "The mother opens the door. Her face is tired.",
+   "svg": "neighbor-c2-s1.svg",
+   "web": "neighbor-c2-s1_web.png",
+   "web_bytes": 9848
   },
   {
-   "n": 5,
-   "id": "c2s2",
-   "en": "\"I am sorry,\" she says. \"The children are afraid of the dark.\"",
-   "file": "neighbor-c2-s2.png",
-   "svg": "neighbor-c2-s2.svg"
+   "id": "neighbor-c2-s2",
+   "sentence": "\"I am sorry,\" she says. \"The children are afraid of the dark.\"",
+   "svg": "neighbor-c2-s2.svg",
+   "web": "neighbor-c2-s2_web.png",
+   "web_bytes": 14053
   },
   {
-   "n": 6,
-   "id": "c2s3",
-   "en": "Hassan looks at the empty room behind her and says nothing.",
-   "file": "neighbor-c2-s3.png",
-   "svg": "neighbor-c2-s3.svg"
+   "id": "neighbor-c2-s3",
+   "sentence": "Hassan looks at the empty room behind her and says nothing.",
+   "svg": "neighbor-c2-s3.svg",
+   "web": "neighbor-c2-s3_web.png",
+   "web_bytes": 9592
   },
   {
-   "n": 7,
-   "id": "c2s4",
-   "en": "He goes home, finds a small lamp, and takes it to them.",
-   "file": "neighbor-c2-s4.png",
-   "svg": "neighbor-c2-s4.svg"
+   "id": "neighbor-c2-s4",
+   "sentence": "He goes home, finds a small lamp, and takes it to them.",
+   "svg": "neighbor-c2-s4.svg",
+   "web": "neighbor-c2-s4_web.png",
+   "web_bytes": 7752
   },
   {
-   "n": 8,
-   "id": "c3s1",
-   "en": "The next evening, the mother brings him a cup of tea.",
-   "file": "neighbor-c3-s1.png",
-   "svg": "neighbor-c3-s1.svg"
+   "id": "neighbor-c3-s1",
+   "sentence": "The next evening, the mother brings him a cup of tea.",
+   "svg": "neighbor-c3-s1.svg",
+   "web": "neighbor-c3-s1_web.png",
+   "web_bytes": 10664
   },
   {
-   "n": 9,
-   "id": "c3s2",
-   "en": "\"The children sleep now,\" she says. \"Thank you.\"",
-   "file": "neighbor-c3-s2.png",
-   "svg": "neighbor-c3-s2.svg"
+   "id": "neighbor-c3-s2",
+   "sentence": "\"The children sleep now,\" she says. \"Thank you.\"",
+   "svg": "neighbor-c3-s2.svg",
+   "web": "neighbor-c3-s2_web.png",
+   "web_bytes": 10368
   },
   {
-   "n": 10,
-   "id": "c3s3",
-   "en": "Hassan drinks the tea, and the building feels quiet and warm.",
-   "file": "neighbor-c3-s3.png",
-   "svg": "neighbor-c3-s3.svg"
+   "id": "neighbor-c3-s3",
+   "sentence": "Hassan drinks the tea, and the building feels quiet and warm.",
+   "svg": "neighbor-c3-s3.svg",
+   "web": "neighbor-c3-s3_web.png",
+   "web_bytes": 6860
   }
  ]
 }

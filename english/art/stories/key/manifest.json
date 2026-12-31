@@ -14,91 +14,117 @@
    "id": "c1s1",
    "en": "Layla lives with her grandmother in a small flat in Cairo.",
    "file": "key-c1-s1.png",
-   "svg": "key-c1-s1.svg"
+   "svg": "key-c1-s1.svg",
+   "web": "key-c1-s1_web.png",
+   "web_bytes": 8813
   },
   {
    "n": 2,
    "id": "c1s2",
    "en": "Every Friday they buy bread and cheese from the shop on the corner.",
    "file": "key-c1-s2.png",
-   "svg": "key-c1-s2.svg"
+   "svg": "key-c1-s2.svg",
+   "web": "key-c1-s2_web.png",
+   "web_bytes": 9858
   },
   {
    "n": 3,
    "id": "c1s3",
    "en": "Today Layla carries the key in her coat pocket.",
    "file": "key-c1-s3.png",
-   "svg": "key-c1-s3.svg"
+   "svg": "key-c1-s3.svg",
+   "web": "key-c1-s3_web.png",
+   "web_bytes": 6513
   },
   {
    "n": 4,
    "id": "c2s1",
    "en": "At the shop, she puts her hand in her pocket. The key is not there.",
    "file": "key-c2-s1.png",
-   "svg": "key-c2-s1.svg"
+   "svg": "key-c2-s1.svg",
+   "web": "key-c2-s1_web.png",
+   "web_bytes": 6933
   },
   {
    "n": 5,
    "id": "c2s2",
    "en": "\"What is wrong?\" her grandmother asks.",
    "file": "key-c2-s2.png",
-   "svg": "key-c2-s2.svg"
+   "svg": "key-c2-s2.svg",
+   "web": "key-c2-s2_web.png",
+   "web_bytes": 10769
   },
   {
    "n": 6,
    "id": "c2s3",
    "en": "\"I lost the key,\" Layla says. Her face is white.",
    "file": "key-c2-s3.png",
-   "svg": "key-c2-s3.svg"
+   "svg": "key-c2-s3.svg",
+   "web": "key-c2-s3_web.png",
+   "web_bytes": 8808
   },
   {
    "n": 7,
    "id": "c3s1",
    "en": "They walk back home and look at the ground.",
    "file": "key-c3-s1.png",
-   "svg": "key-c3-s1.svg"
+   "svg": "key-c3-s1.svg",
+   "web": "key-c3-s1_web.png",
+   "web_bytes": 8030
   },
   {
    "n": 8,
    "id": "c3s2",
    "en": "They ask the doorman, and he looks under the stairs.",
    "file": "key-c3-s2.png",
-   "svg": "key-c3-s2.svg"
+   "svg": "key-c3-s2.svg",
+   "web": "key-c3-s2_web.png",
+   "web_bytes": 12964
   },
   {
    "n": 9,
    "id": "c3s3",
    "en": "They ask the woman in the first flat, but she has no key.",
    "file": "key-c3-s3.png",
-   "svg": "key-c3-s3.svg"
+   "svg": "key-c3-s3.svg",
+   "web": "key-c3-s3_web.png",
+   "web_bytes": 12605
   },
   {
    "n": 10,
    "id": "c4s1",
    "en": "\"Look in your bag,\" her grandmother says quietly.",
    "file": "key-c4-s1.png",
-   "svg": "key-c4-s1.svg"
+   "svg": "key-c4-s1.svg",
+   "web": "key-c4-s1_web.png",
+   "web_bytes": 9324
   },
   {
    "n": 11,
    "id": "c4s2",
    "en": "Layla opens the small bag and finds the key inside.",
    "file": "key-c4-s2.png",
-   "svg": "key-c4-s2.svg"
+   "svg": "key-c4-s2.svg",
+   "web": "key-c4-s2_web.png",
+   "web_bytes": 5892
   },
   {
    "n": 12,
    "id": "c4s3",
    "en": "\"I am sorry,\" she says, and her grandmother laughs.",
    "file": "key-c4-s3.png",
-   "svg": "key-c4-s3.svg"
+   "svg": "key-c4-s3.svg",
+   "web": "key-c4-s3_web.png",
+   "web_bytes": 9108
   },
   {
    "n": 13,
    "id": "c4s4",
    "en": "They make tea, and the key sits on the table between them.",
    "file": "key-c4-s4.png",
-   "svg": "key-c4-s4.svg"
+   "svg": "key-c4-s4.svg",
+   "web": "key-c4-s4_web.png",
+   "web_bytes": 10179
   }
  ]
 }
