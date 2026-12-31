@@ -28,7 +28,7 @@
    "sentence": "He reads the letter twice, then he puts it in his pocket and says nothing to his wife.",
    "svg": "offer-c1-s3.svg",
    "web": "offer-c1-s3_web.png",
-   "web_bytes": 9609
+   "web_bytes": 9696
   },
   {
    "id": "offer-c2-s1",
@@ -63,28 +63,28 @@
    "sentence": "At night he tells his wife, Rania, about the letter.",
    "svg": "offer-c3-s1.svg",
    "web": "offer-c3-s1_web.png",
-   "web_bytes": 10658
+   "web_bytes": 10899
   },
   {
    "id": "offer-c3-s2",
    "sentence": "She is quiet for a long time. Then she asks, \"What do you want?\"",
    "svg": "offer-c3-s2.svg",
    "web": "offer-c3-s2_web.png",
-   "web_bytes": 10413
+   "web_bytes": 10359
   },
   {
    "id": "offer-c3-s3",
    "sentence": "\"I want the money,\" he says. \"But I do not want to be a stranger in my own life.\"",
    "svg": "offer-c3-s3.svg",
    "web": "offer-c3-s3_web.png",
-   "web_bytes": 10571
+   "web_bytes": 10745
   },
   {
    "id": "offer-c3-s4",
    "sentence": "His daughter, who is fifteen, listens from the kitchen door.",
    "svg": "offer-c3-s4.svg",
    "web": "offer-c3-s4_web.png",
-   "web_bytes": 13304
+   "web_bytes": 13379
   },
   {
    "id": "offer-c4-s1",
@@ -133,14 +133,14 @@
    "sentence": "His wife helps him, and his daughter draws a new sign with her own hands.",
    "svg": "offer-c5-s3.svg",
    "web": "offer-c5-s3_web.png",
-   "web_bytes": 9677
+   "web_bytes": 9622
   },
   {
    "id": "offer-c5-s4",
    "sentence": "\"We are not rich,\" he tells Rania one night. \"But this street is ours.\"",
    "svg": "offer-c5-s4.svg",
    "web": "offer-c5-s4_web.png",
-   "web_bytes": 10811
+   "web_bytes": 10875
   },
   {
    "id": "offer-c5-s5",
