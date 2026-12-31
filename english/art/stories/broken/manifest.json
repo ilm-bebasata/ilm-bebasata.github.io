@@ -1,0 +1,195 @@
+{
+ "story": "broken",
+ "title": "The Broken Window",
+ "titleAr": "الشباك المكسور",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 26,
+ "sentences": [
+  {
+   "id": "broken-c1-s1",
+   "sentence": "Someone broke a window in the old school during the night.",
+   "svg": "broken-c1-s1.svg",
+   "web": "broken-c1-s1_web.png",
+   "web_bytes": 3672
+  },
+  {
+   "id": "broken-c1-s2",
+   "sentence": "In the morning, the head teacher called the police.",
+   "svg": "broken-c1-s2.svg",
+   "web": "broken-c1-s2_web.png",
+   "web_bytes": 10119
+  },
+  {
+   "id": "broken-c1-s3",
+   "sentence": "Nobody had seen anything, and nobody wanted to speak.",
+   "svg": "broken-c1-s3.svg",
+   "web": "broken-c1-s3_web.png",
+   "web_bytes": 8350
+  },
+  {
+   "id": "broken-c1-s4",
+   "sentence": "A boy from the last class finally admitted it.",
+   "svg": "broken-c1-s4.svg",
+   "web": "broken-c1-s4_web.png",
+   "web_bytes": 12143
+  },
+  {
+   "id": "broken-c2-s1",
+   "sentence": "His name was Adam, and he was fourteen.",
+   "svg": "broken-c2-s1.svg",
+   "web": "broken-c2-s1_web.png",
+   "web_bytes": 8892
+  },
+  {
+   "id": "broken-c2-s2",
+   "sentence": "The head teacher asked him why, and he looked at the floor.",
+   "svg": "broken-c2-s2.svg",
+   "web": "broken-c2-s2_web.png",
+   "web_bytes": 8859
+  },
+  {
+   "id": "broken-c2-s3",
+   "sentence": "\"My ball went through the window,\" he said. \"I was afraid, so I ran.\"",
+   "svg": "broken-c2-s3.svg",
+   "web": "broken-c2-s3_web.png",
+   "web_bytes": 6301
+  },
+  {
+   "id": "broken-c2-s4",
+   "sentence": "He had not slept for two nights.",
+   "svg": "broken-c2-s4.svg",
+   "web": "broken-c2-s4_web.png",
+   "web_bytes": 7590
+  },
+  {
+   "id": "broken-c3-s1",
+   "sentence": "The new window cost more money than Adam's family had.",
+   "svg": "broken-c3-s1.svg",
+   "web": "broken-c3-s1_web.png",
+   "web_bytes": 6458
+  },
+  {
+   "id": "broken-c3-s2",
+   "sentence": "His mother came to the school with a small bag of money and a red face.",
+   "svg": "broken-c3-s2.svg",
+   "web": "broken-c3-s2_web.png",
+   "web_bytes": 9155
+  },
+  {
+   "id": "broken-c3-s3",
+   "sentence": "The head teacher looked at the bag and did not take it.",
+   "svg": "broken-c3-s3.svg",
+   "web": "broken-c3-s3_web.png",
+   "web_bytes": 9213
+  },
+  {
+   "id": "broken-c3-s4",
+   "sentence": "\"He will work here for two months after school,\" he said. \"Then we are equal.\"",
+   "svg": "broken-c3-s4.svg",
+   "web": "broken-c3-s4_web.png",
+   "web_bytes": 9356
+  },
+  {
+   "id": "broken-c4-s1",
+   "sentence": "Adam cleaned the yard, carried boxes, and fixed the small desks.",
+   "svg": "broken-c4-s1.svg",
+   "web": "broken-c4-s1_web.png",
+   "web_bytes": 6490
+  },
+  {
+   "id": "broken-c4-s2",
+   "sentence": "The old guard taught him how to hold a hammer and how to cut wood.",
+   "svg": "broken-c4-s2.svg",
+   "web": "broken-c4-s2_web.png",
+   "web_bytes": 8876
+  },
+  {
+   "id": "broken-c4-s3",
+   "sentence": "At the end of the second month, the head teacher gave him a small certificate.",
+   "svg": "broken-c4-s3.svg",
+   "web": "broken-c4-s3_web.png",
+   "web_bytes": 9337
+  },
+  {
+   "id": "broken-c5-s1",
+   "sentence": "Three years later, Adam finished school and started to work with a carpenter.",
+   "svg": "broken-c5-s1.svg",
+   "web": "broken-c5-s1_web.png",
+   "web_bytes": 9708
+  },
+  {
+   "id": "broken-c5-s2",
+   "sentence": "One morning he came back to the old school and fixed a broken door for free.",
+   "svg": "broken-c5-s2.svg",
+   "web": "broken-c5-s2_web.png",
+   "web_bytes": 6712
+  },
+  {
+   "id": "broken-c5-s3",
+   "sentence": "The head teacher saw him and smiled.",
+   "svg": "broken-c5-s3.svg",
+   "web": "broken-c5-s3_web.png",
+   "web_bytes": 9465
+  },
+  {
+   "id": "broken-c5-s4",
+   "sentence": "\"You learned more than wood,\" he said.",
+   "svg": "broken-c5-s4.svg",
+   "web": "broken-c5-s4_web.png",
+   "web_bytes": 10012
+  },
+  {
+   "id": "broken-c5-s5",
+   "sentence": "Adam laughed and looked at the new window.",
+   "svg": "broken-c5-s5.svg",
+   "web": "broken-c5-s5_web.png",
+   "web_bytes": 6792
+  },
+  {
+   "id": "broken-c5-s6",
+   "sentence": "It was clean and bright, and nobody could see the old one.",
+   "svg": "broken-c5-s6.svg",
+   "web": "broken-c5-s6_web.png",
+   "web_bytes": 7459
+  },
+  {
+   "id": "broken-c5-s7",
+   "sentence": "Every time he passes the school now, he looks at that window and remembers two months of work.",
+   "svg": "broken-c5-s7.svg",
+   "web": "broken-c5-s7_web.png",
+   "web_bytes": 7234
+  },
+  {
+   "id": "broken-c5-s8",
+   "sentence": "His mother keeps the certificate in a small frame above the door.",
+   "svg": "broken-c5-s8.svg",
+   "web": "broken-c5-s8_web.png",
+   "web_bytes": 5739
+  },
+  {
+   "id": "broken-c5-s9",
+   "sentence": "\"It is not a prize,\" she says. \"It is a receipt.\"",
+   "svg": "broken-c5-s9.svg",
+   "web": "broken-c5-s9_web.png",
+   "web_bytes": 5156
+  },
+  {
+   "id": "broken-c5-s10",
+   "sentence": "Adam agrees with her now, and he tells the story to the young boys of the street.",
+   "svg": "broken-c5-s10.svg",
+   "web": "broken-c5-s10_web.png",
+   "web_bytes": 10213
+  },
+  {
+   "id": "broken-c5-s11",
+   "sentence": "\"If you break something,\" he says, \"do not run. Work for it.\"",
+   "svg": "broken-c5-s11.svg",
+   "web": "broken-c5-s11_web.png",
+   "web_bytes": 8770
+  }
+ ]
+}
