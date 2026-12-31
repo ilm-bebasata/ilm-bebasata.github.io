@@ -1,125 +1,194 @@
 {
  "story": "lostphone",
  "title": "The Lost Phone",
- "titleAr": "التليفون الضايع",
  "level": "A2",
- "size": [
-  800,
-  450
- ],
- "count": 16,
+ "count": 23,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A2.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "lostphone-c1-s1",
    "sentence": "Hala works in a bank in the city, and she goes home by bus every evening.",
    "svg": "lostphone-c1-s1.svg",
    "web": "lostphone-c1-s1_web.png",
-   "web_bytes": 6975
+   "web_bytes": 5285,
+   "slot": "c1-s1"
   },
   {
    "id": "lostphone-c1-s2",
-   "sentence": "On Thursday she is tired, so she sits near the window and closes her eyes.",
+   "sentence": "On Thursday she is very tired, so she sits near the window and closes her eyes.",
    "svg": "lostphone-c1-s2.svg",
    "web": "lostphone-c1-s2_web.png",
-   "web_bytes": 6498
+   "web_bytes": 5447,
+   "slot": "c1-s2"
   },
   {
    "id": "lostphone-c1-s3",
-   "sentence": "When the bus reaches her street, she stands up quickly and runs out.",
+   "sentence": "At eight in the morning the manager needs one number, and the number is only in her phone.",
    "svg": "lostphone-c1-s3.svg",
    "web": "lostphone-c1-s3_web.png",
-   "web_bytes": 6949
+   "web_bytes": 9552,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "lostphone-c1-s4",
+   "sentence": "When the bus gets to her street, she stands up quickly and runs out.",
+   "svg": "lostphone-c1-s4.svg",
+   "web": "lostphone-c1-s4_web.png",
+   "web_bytes": 6328,
+   "slot": "c1-s4"
   },
   {
    "id": "lostphone-c2-s1",
-   "sentence": "At home, she puts her hand in her coat pocket. The phone is not there.",
+   "sentence": "At home she puts her hand in her coat pocket. The phone is not there.",
    "svg": "lostphone-c2-s1.svg",
    "web": "lostphone-c2-s1_web.png",
-   "web_bytes": 5430
+   "web_bytes": 5125,
+   "slot": "c2-s1"
   },
   {
    "id": "lostphone-c2-s2",
-   "sentence": "She looks in her bag, on the table, under the sofa, but she finds nothing.",
+   "sentence": "She looks in her bag, on the table, and under the sofa, but she finds nothing.",
    "svg": "lostphone-c2-s2.svg",
    "web": "lostphone-c2-s2_web.png",
-   "web_bytes": 6246
+   "web_bytes": 6042,
+   "slot": "c2-s2"
   },
   {
    "id": "lostphone-c2-s3",
-   "sentence": "Her face goes white. The phone has her bank numbers, her photos, and her mother's address.",
+   "sentence": "She calls the number from her old phone. A man answers.",
    "svg": "lostphone-c2-s3.svg",
    "web": "lostphone-c2-s3_web.png",
-   "web_bytes": 6013
+   "web_bytes": 9370,
+   "slot": "c2-s3"
   },
   {
    "id": "lostphone-c2-s4",
-   "sentence": "She calls the number from her old phone, but nobody answers.",
+   "sentence": "\"Who is this?\" he says, and then he closes the phone.",
    "svg": "lostphone-c2-s4.svg",
    "web": "lostphone-c2-s4_web.png",
-   "web_bytes": 6130
+   "web_bytes": 5039,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "lostphone-c2-s5",
+   "sentence": "She calls again five times, and nobody answers.",
+   "svg": "lostphone-c2-s5.svg",
+   "web": "lostphone-c2-s5_web.png",
+   "web_bytes": 4978,
+   "slot": "c2-s5"
+  },
+  {
+   "id": "lostphone-c2-s6",
+   "sentence": "That night she does not sleep. She sits on the floor with the old phone in her hand.",
+   "svg": "lostphone-c2-s6.svg",
+   "web": "lostphone-c2-s6_web.png",
+   "web_bytes": 10358,
+   "slot": "c2-s6"
   },
   {
    "id": "lostphone-c3-s1",
-   "sentence": "In the morning she goes to the bus station and asks about the driver of the number nine bus.",
+   "sentence": "At six in the morning she is at the bus station.",
    "svg": "lostphone-c3-s1.svg",
    "web": "lostphone-c3-s1_web.png",
-   "web_bytes": 7933
+   "web_bytes": 7047,
+   "slot": "c3-s1"
   },
   {
    "id": "lostphone-c3-s2",
-   "sentence": "The man at the desk looks at her and smiles. \"Ahmed has your phone,\" he says.",
+   "sentence": "The man at the desk looks at her and says: \"Ahmed has a phone. He found one on the seat.\"",
    "svg": "lostphone-c3-s2.svg",
    "web": "lostphone-c3-s2_web.png",
-   "web_bytes": 8149
+   "web_bytes": 9420,
+   "slot": "c3-s2"
   },
   {
    "id": "lostphone-c3-s3",
-   "sentence": "Ahmed comes with a small box. \"I found it on the seat,\" he says. \"I was afraid to leave it.\"",
+   "sentence": "Ahmed comes with a phone in a plastic bag. The screen is broken, but the light is on.",
    "svg": "lostphone-c3-s3.svg",
    "web": "lostphone-c3-s3_web.png",
-   "web_bytes": 8231
+   "web_bytes": 6143,
+   "slot": "c3-s3"
   },
   {
    "id": "lostphone-c3-s4",
-   "sentence": "Hala opens the box. The phone is there, and the screen is dark and clean.",
+   "sentence": "\"A boy gave it to me at the last stop,\" he says. \"He said he found it. Then he ran.\"",
    "svg": "lostphone-c3-s4.svg",
    "web": "lostphone-c3-s4_web.png",
-   "web_bytes": 5835
+   "web_bytes": 7578,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "lostphone-c3-s5",
+   "sentence": "\"Was he tall?\" Hala asks. \"No,\" Ahmed says. \"Small. And he was afraid.\"",
+   "svg": "lostphone-c3-s5.svg",
+   "web": "lostphone-c3-s5_web.png",
+   "web_bytes": 8306,
+   "slot": "c3-s5"
   },
   {
    "id": "lostphone-c4-s1",
-   "sentence": "She wants to give him money, but he puts his hands behind his back.",
+   "sentence": "At ten to eight Hala stands in front of the manager with the broken phone in her hand.",
    "svg": "lostphone-c4-s1.svg",
    "web": "lostphone-c4-s1_web.png",
-   "web_bytes": 7550
+   "web_bytes": 9349,
+   "slot": "c4-s1"
   },
   {
    "id": "lostphone-c4-s2",
-   "sentence": "\"It is my job to keep things safe,\" he says quietly.",
+   "sentence": "The screen is dark, and the number is inside it.",
    "svg": "lostphone-c4-s2.svg",
    "web": "lostphone-c4-s2_web.png",
-   "web_bytes": 8418
+   "web_bytes": 5053,
+   "slot": "c4-s2"
   },
   {
    "id": "lostphone-c4-s3",
-   "sentence": "So she buys him a box of dates and writes her number on the box.",
+   "sentence": "Then Ahmed comes into the bank. He is carrying a red bag.",
    "svg": "lostphone-c4-s3.svg",
    "web": "lostphone-c4-s3_web.png",
-   "web_bytes": 5547
+   "web_bytes": 5254,
+   "slot": "c4-s3"
   },
   {
    "id": "lostphone-c4-s4",
-   "sentence": "Two weeks later, he calls her because his daughter needs help with English homework.",
+   "sentence": "\"The boy works at the bus wash,\" he says. \"This is his bag. Your phone is inside, and the screen is new.\"",
    "svg": "lostphone-c4-s4.svg",
    "web": "lostphone-c4-s4_web.png",
-   "web_bytes": 7626
+   "web_bytes": 5404,
+   "slot": "c4-s4"
   },
   {
    "id": "lostphone-c4-s5",
-   "sentence": "Hala laughs and says yes.",
+   "sentence": "The manager looks at the bag, then at Hala. \"Call the number,\" he says.",
    "svg": "lostphone-c4-s5.svg",
    "web": "lostphone-c4-s5_web.png",
-   "web_bytes": 4965
+   "web_bytes": 8701,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "lostphone-c4-s6",
+   "sentence": "The number works. The bank keeps its customer.",
+   "svg": "lostphone-c4-s6.svg",
+   "web": "lostphone-c4-s6_web.png",
+   "web_bytes": 10755,
+   "slot": "c4-s6"
+  },
+  {
+   "id": "lostphone-c4-s7",
+   "sentence": "That evening Hala buys a box of dates and gives it to Ahmed. \"It is my job,\" he says.",
+   "svg": "lostphone-c4-s7.svg",
+   "web": "lostphone-c4-s7_web.png",
+   "web_bytes": 8479,
+   "slot": "c4-s7"
+  },
+  {
+   "id": "lostphone-c4-s8",
+   "sentence": "So she writes her number on the box with a pen, and he laughs.",
+   "svg": "lostphone-c4-s8.svg",
+   "web": "lostphone-c4-s8_web.png",
+   "web_bytes": 8084,
+   "slot": "c4-s8"
   }
  ]
 }
