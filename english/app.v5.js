@@ -292,7 +292,7 @@ function speak(text,accent,rate,cb){
 /* ============ الرئيسية ============ */
 function dayIndex(){var n=new Date();var start=new Date(n.getFullYear(),0,0);return Math.floor((n-start)/86400000);}
 function renderHome(){
-  document.getElementById("streakN").textContent=S.streak.n||0;
+  var _sn=document.getElementById("streakN"); if(_sn)_sn.textContent=(S.streak&&S.streak.n)||0;
   var nw=Object.keys(S.words).length, nr=Object.keys(S.read).length;
   document.getElementById("stWords").textContent=nw;
   document.getElementById("stStories").textContent=nr;

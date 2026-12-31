@@ -378,6 +378,28 @@
         out.push({ w: fb[fi].w, ar: fb[fi].ar }); have[fb[fi].w] = 1;
       }
     }
+    /* (٦) سلة أخيرة قبل ما نفضّي القايمة: أندر كلمات النص اللي ليها معنى عربي،
+       بمستوى القصة ناقص درجة واحدة، ومن غير فلتر الشائع.
+       سببها: 16 قصة كانت بتخرج بقايمة فاضية وقت التشغيل (exam = 0 كلمة)،
+       وقايمة فاضية أسوأ من كلمة على مستوى أقل بدرجة. */
+    if (out.length < 3) {
+      var last = [];
+      var stLv3 = (LV[st.level] || LV[uLv] || 3);
+      Object.keys(freq).forEach(function (w) {
+        if (!lowerSeen[w] || mine[w] || have[w]) return;
+        if (STOP[w]) return;
+        if (impliedLevel(w) < stLv3 - 1) return;
+        var ar4 = arabicOf(w, gloss);
+        if (!ar4) return;
+        var rk4 = rankOf(w);
+        last.push({ w: w, ar: ar4, s: rk4 ? rk4 : 5000 });
+      });
+      last.sort(function (a, b) { return b.s - a.s; });
+      for (var li = 0; li < last.length && out.length < 3; li++) {
+        if (have[last[li].w]) continue;
+        out.push({ w: last[li].w, ar: last[li].ar }); have[last[li].w] = 1;
+      }
+    }
     /* قرار محمد: ممنوع التكميل بكلمة أسهل من مستوى القصة.
        لو القصة مفيهاش غير ٣-٤ كلمات فوق الأرضية، نعرضهم — أربعة صعبة أنفع من عشرة نصهم سهل. */
     if (!out.length) return null;               /* نص مفيهوش ولا كلمة قابلة للعرض */
@@ -394,8 +416,11 @@
         /* مفيش كلمة عدّت القواعد (مفيش كلمة فوق مستوى القصة ومش من الشائع) —
            القايمة القديمة كانت بتفضل فيها كلمات زي man/good/day. بنفضّيها
            والقصة بتاخد شارة «مفردات ناقصة» وتدخل قايمة إعادة الكتابة. */
-        st.key = [];
-        if (st.lesson && st.lesson.key) st.lesson.key = [];
+        /* لو مفيش ولا كلمة عدّت، منسيبش القايمة فاضية: نحتفظ بالقايمة المكتوبة
+           بإيد إنسان (لو موجودة) ونعلّم القصة «مفردات ناقصة» لحد ما تتعاد كتابتها. */
+        var keepOld = (st.key || []).filter(function (k) { return k && k.w && k.ar; }).slice(0, 5);
+        if (keepOld.length) { st.key = keepOld; if (st.lesson && st.lesson.key) st.lesson.key = keepOld.slice(); }
+        else { st.key = []; if (st.lesson && st.lesson.key) st.lesson.key = []; }
         return;
       }
       var old = (st.key || []).map(function (k) { return k && k.w; }).join("|");
