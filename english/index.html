@@ -739,7 +739,8 @@ body:has(#s-ex.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-quiz.on) #hk
 #s-read .controls button{font-size:12.5px}
 
 /* v34: reader = read. listening card moves to a compact control */
-#rAudio{display:none!important}
+/* المشغّل المسجّل بقى هو الواجهة: بنخفي بس المشغّل القديم بتاع VOA جوه .audwrap */
+#rAudio .audwrap{display:none!important}
 
 /* v36: contrast fixes measured on the live page */
 #pGems{color:#7FD8F5}
@@ -2626,7 +2627,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=119"></script>
+<script src="hk-build.js?v=120"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2731,7 +2732,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 </script>
 <script defer src="hk-onb.js?v=18"></script>
 <script src="hk-update.js?v=5" defer></script>
-<script src="hk-pages.js?v=102" defer></script>
+<script src="hk-pages.js?v=103" defer></script>
 <script src="hk-level-goal.js?v=12" defer></script>
 <script src="hk-home-clean.js?v=3" defer></script>
 <script src="hk-no-streak.js?v=2" defer></script>
@@ -2746,7 +2747,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-defer.js?v=17"></script>
 <script defer src="hk-covers.js?v=5"></script>
 <script defer src="hk-audio-ids.js?v=6"></script>
-<script defer src="hk-audio.js?v=17"></script>
+<script defer src="hk-audio.js?v=18"></script>
 <script defer src="hk-next.js?v=4"></script>
 <script defer src="hk-sounds.js?v=8"></script>
 <script defer src="hk-onb-legacy.js?v=2"></script>

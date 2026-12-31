@@ -36,7 +36,10 @@
          بنخفي بس المشغّل الأصلي القديم وزرار «اسمع الأول» بتاع app.v5. */
       '#s-read.hk-paged #rAudio{display:block}',
       '#s-read.hk-paged #rAudio audio,#s-read.hk-paged #rAudio #listenFirst{display:none}',
-      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
+      /* النص ممنوع يتقطع: مساحة النص بتسكرول لوحدها لو الخط كبير (1.3x / 1.6x).
+         touch-action:pan-y عشان السحب الرأسي يسكرول، والسحب الأفقي يفضل لتقليب الصفحة. */
+      '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',
+      '#s-read.hk-paged #rChap{flex:0 0 auto;white-space:normal!important;overflow:visible!important;height:auto!important;max-height:none!important;line-height:1.5!important}',
       '#s-read.hk-paged #rText .sent{margin:0 0 10px}',
       '#s-read.hk-paged #rText .sent .ar{font-size:15px!important;line-height:1.6!important;margin-top:4px}',
       '#s-read.hk-paged .controls{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px;padding:6px 10px calc(28px + env(safe-area-inset-bottom,0px))!important;flex:0 0 auto!important;height:auto!important;min-height:56px!important;overflow:visible!important}',

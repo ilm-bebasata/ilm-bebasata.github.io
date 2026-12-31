@@ -478,7 +478,8 @@
     ".hkaudbar{height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 6px}" +
     "#hkAudProg{display:block;height:100%;width:0;background:#1FBFA0;border-radius:4px;transition:width .25s linear}" +
     "#rText .sent.on{background:rgba(31,191,160,.16);border-radius:7px;box-shadow:0 0 0 3px rgba(31,191,160,.08)}" +
-    "#rText .sent.on .ar{opacity:.95}";
+    "#rText .sent.on .ar{opacity:.95}" +
+    "#rText .sent.hk-noaudio{opacity:.55;box-shadow:0 0 0 2px rgba(255,120,120,.35);border-radius:8px}";
   document.head.appendChild(style);
 
   /* اعتراض زرار «اتكلم» قبل هاندلر app.js */
@@ -499,7 +500,21 @@
       var isDlg = !!(sen.classList && sen.classList.contains("hkdv"));
       if (!onWord || isDlg) {
         e.preventDefault(); e.stopPropagation();
-        playSentence(R.story, R.ch, +sen.dataset.s);
+        var si = +sen.dataset.s;
+        var pr = playSentence(R.story, R.ch, si);
+        /* سطر من غير تسجيل: منسيبش التظليل يتحرك مع صوت شغال من قبل، وبنقولها بهدوء */
+        if (pr && pr.then) {
+          pr.then(function (ok) {
+            if (ok) { return; }
+            try { stop(); } catch (x) {}
+            try { hlClear(); } catch (x) {}
+            try {
+              sen.classList.add("hk-noaudio");
+              setTimeout(function () { sen.classList.remove("hk-noaudio"); }, 1600);
+            } catch (x) {}
+            try { toast("السطر ده مالوش تسجيل — جرّب سطر تاني"); } catch (x) {}
+          });
+        }
       }
     }
   }, true);
