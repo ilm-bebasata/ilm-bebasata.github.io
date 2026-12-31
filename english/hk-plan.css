@@ -165,6 +165,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-height: 1.4em;
+  padding-bottom: 1px;
 }
 #hkplHome .hkpl-b .hkpl-p {
   font-size: 9px;
@@ -296,8 +298,9 @@
     white-space: normal;
     overflow: hidden;
     text-overflow: clip;
-    line-height: 1.2;
-    min-height: 21px;
+    line-height: 1.25;
+    min-height: 2.6em;
+    padding-bottom: 0;
     display: flex;
     align-items: center;
     justify-content: center;

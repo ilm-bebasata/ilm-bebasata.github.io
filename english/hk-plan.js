@@ -15,7 +15,7 @@
   var K = 'hk_plan_v1';
   var DAY = 86400000;
   var CSS_ID = 'hkpl-css';
-  var CSS_HREF = 'hk-plan.css?v=1';
+  var CSS_HREF = 'hk-plan.css?v=2';
 
   /* ---------------- أدوات ---------------- */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
