@@ -1,141 +1,178 @@
 {
  "story": "village",
  "title": "A Weekend in the Village",
- "titleAr": "ويكند في القرية",
  "level": "A2",
- "size": [
-  800,
-  450
- ],
- "count": 18,
+ "count": 21,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A2.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "village-c1-s1",
    "sentence": "Karim lives in Cairo, and he thinks the village is boring.",
    "svg": "village-c1-s1.svg",
    "web": "village-c1-s1_web.png",
-   "web_bytes": 5919
+   "web_bytes": 6078,
+   "slot": "c1-s1"
   },
   {
    "id": "village-c1-s2",
    "sentence": "Every summer his father sends him to his grandmother for one week.",
    "svg": "village-c1-s2.svg",
    "web": "village-c1-s2_web.png",
-   "web_bytes": 9480
+   "web_bytes": 8942,
+   "slot": "c1-s2"
   },
   {
    "id": "village-c1-s3",
-   "sentence": "This year Karim takes his phone, his games, and a bad mood.",
+   "sentence": "This year he takes his phone, his games, and he is not happy.",
    "svg": "village-c1-s3.svg",
    "web": "village-c1-s3_web.png",
-   "web_bytes": 6563
+   "web_bytes": 5875,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "village-c1-s4",
+   "sentence": "At the station his father says: \"One week. Then school.\"",
+   "svg": "village-c1-s4.svg",
+   "web": "village-c1-s4_web.png",
+   "web_bytes": 7933,
+   "slot": "c1-s4"
   },
   {
    "id": "village-c2-s1",
-   "sentence": "On the first day, there is no signal in the house.",
+   "sentence": "On the first day his phone does not work in the house.",
    "svg": "village-c2-s1.svg",
    "web": "village-c2-s1_web.png",
-   "web_bytes": 7295
+   "web_bytes": 5597,
+   "slot": "c2-s1"
   },
   {
    "id": "village-c2-s2",
-   "sentence": "He sits on the wall and looks at the fields. He counts the chickens twice.",
+   "sentence": "He sits on the wall and watches the chickens two times.",
    "svg": "village-c2-s2.svg",
    "web": "village-c2-s2_web.png",
-   "web_bytes": 6594
+   "web_bytes": 7128,
+   "slot": "c2-s2"
   },
   {
    "id": "village-c2-s3",
-   "sentence": "His grandmother gives him a basket and says, \"Come. We need eggs.\"",
+   "sentence": "His grandmother gives him a bag and says: \"Come. We need eggs.\"",
    "svg": "village-c2-s3.svg",
    "web": "village-c2-s3_web.png",
-   "web_bytes": 10216
+   "web_bytes": 7589,
+   "slot": "c2-s3"
   },
   {
    "id": "village-c2-s4",
-   "sentence": "In the chicken house, he is afraid at first, then he laughs.",
+   "sentence": "At night he hears water. It is not the rain. It is under the house.",
    "svg": "village-c2-s4.svg",
    "web": "village-c2-s4_web.png",
-   "web_bytes": 6873
-  },
-  {
-   "id": "village-c2-s5",
-   "sentence": "His grandmother shows him how to put the eggs in the basket slowly.",
-   "svg": "village-c2-s5.svg",
-   "web": "village-c2-s5_web.png",
-   "web_bytes": 9806
-  },
-  {
-   "id": "village-c2-s6",
-   "sentence": "By the end of the day, his hands are dirty and his face is happy.",
-   "svg": "village-c2-s6.svg",
-   "web": "village-c2-s6_web.png",
-   "web_bytes": 6573
+   "web_bytes": 5722,
+   "slot": "c2-s4"
   },
   {
    "id": "village-c3-s1",
-   "sentence": "On the third day, the water pipe breaks near the field.",
+   "sentence": "The pipe near the field is broken, and the water is going into the neighbour's field.",
    "svg": "village-c3-s1.svg",
    "web": "village-c3-s1_web.png",
-   "web_bytes": 6771
+   "web_bytes": 2305,
+   "slot": "c3-s1"
   },
   {
    "id": "village-c3-s2",
-   "sentence": "The men are far away, and his grandmother does not know what to do.",
+   "sentence": "The men are at a party in the next village, and his grandmother does not know what to do.",
    "svg": "village-c3-s2.svg",
    "web": "village-c3-s2_web.png",
-   "web_bytes": 7102
+   "web_bytes": 5306,
+   "slot": "c3-s2"
   },
   {
    "id": "village-c3-s3",
-   "sentence": "Karim remembers a video about pipes. He finds the tap and closes it.",
+   "sentence": "Karim remembers a video about water and taps.",
    "svg": "village-c3-s3.svg",
    "web": "village-c3-s3_web.png",
-   "web_bytes": 7971
+   "web_bytes": 4601,
+   "slot": "c3-s3"
   },
   {
    "id": "village-c3-s4",
-   "sentence": "Then he calls the water office and waits with the neighbours.",
+   "sentence": "He takes a light and goes out. The field is dark, and the water is cold on his feet.",
    "svg": "village-c3-s4.svg",
    "web": "village-c3-s4_web.png",
-   "web_bytes": 11733
+   "web_bytes": 6143,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "village-c3-s5",
+   "sentence": "He finds the first tap and closes it, but the water does not stop.",
+   "svg": "village-c3-s5.svg",
+   "web": "village-c3-s5_web.png",
+   "web_bytes": 5614,
+   "slot": "c3-s5"
+  },
+  {
+   "id": "village-c3-s6",
+   "sentence": "\"There is a second tap,\" his grandmother says from the door. \"Behind the wall.\"",
+   "svg": "village-c3-s6.svg",
+   "web": "village-c3-s6_web.png",
+   "web_bytes": 8828,
+   "slot": "c3-s6"
   },
   {
    "id": "village-c4-s1",
-   "sentence": "At the end of the week, his father comes to take him home.",
+   "sentence": "He finds the second tap behind the wall and closes it. The water stops.",
    "svg": "village-c4-s1.svg",
    "web": "village-c4-s1_web.png",
-   "web_bytes": 10303
+   "web_bytes": 5844,
+   "slot": "c4-s1"
   },
   {
    "id": "village-c4-s2",
    "sentence": "In the morning the neighbour comes with bread and cheese and says thank you three times.",
    "svg": "village-c4-s2.svg",
    "web": "village-c4-s2_web.png",
-   "web_bytes": 8622,
-   "redrawn": "current-text"
+   "web_bytes": 5861,
+   "slot": "c4-s2"
   },
   {
    "id": "village-c4-s3",
-   "sentence": "\"Can I stay one more week?\" he asks.",
+   "sentence": "His father arrives at noon to take him home.",
    "svg": "village-c4-s3.svg",
    "web": "village-c4-s3_web.png",
-   "web_bytes": 10827
+   "web_bytes": 9211,
+   "slot": "c4-s3"
   },
   {
    "id": "village-c4-s4",
-   "sentence": "His father looks at his dirty hands and laughs.",
+   "sentence": "\"Can I stay one more week?\" Karim asks.",
    "svg": "village-c4-s4.svg",
    "web": "village-c4-s4_web.png",
-   "web_bytes": 9343
+   "web_bytes": 10543,
+   "slot": "c4-s4"
   },
   {
    "id": "village-c4-s5",
    "sentence": "\"School starts on Monday,\" his father says.",
    "svg": "village-c4-s5.svg",
    "web": "village-c4-s5_web.png",
-   "web_bytes": 7551,
+   "web_bytes": 9257,
    "slot": "c4-s5"
+  },
+  {
+   "id": "village-c4-s6",
+   "sentence": "\"I know,\" Karim says. \"But the wall is broken, and I can repair it next summer.\"",
+   "svg": "village-c4-s6.svg",
+   "web": "village-c4-s6_web.png",
+   "web_bytes": 10807,
+   "slot": "c4-s6"
+  },
+  {
+   "id": "village-c4-s7",
+   "sentence": "He leaves his phone on the table for his grandmother, and he takes her old radio home.",
+   "svg": "village-c4-s7.svg",
+   "web": "village-c4-s7_web.png",
+   "web_bytes": 8482,
+   "slot": "c4-s7"
   }
  ]
 }
