@@ -1,188 +1,202 @@
 {
  "story": "plans",
  "title": "A Change of Plans",
- "titleAr": "تغيير في الخطة",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 25,
+ "count": 24,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "plans-c1-s1",
-   "sentence": "Nour had planned to travel on Friday morning to a meeting in another city.",
+   "sentence": "Sameh has a plan for Friday, and it is exact: the first train at seven, the meeting at ten, the contract in his bag, and home before dark.",
    "svg": "plans-c1-s1.svg",
    "web": "plans-c1-s1_web.png",
-   "web_bytes": 6386
+   "web_bytes": 7675,
+   "slot": "c1-s1"
   },
   {
    "id": "plans-c1-s2",
-   "sentence": "She woke up at five, made coffee, and put her papers in a blue folder.",
+   "sentence": "His company is small, and this contract is the difference between a good year and a closed office.",
    "svg": "plans-c1-s2.svg",
    "web": "plans-c1-s2_web.png",
-   "web_bytes": 7550
+   "web_bytes": 6485,
+   "slot": "c1-s2"
   },
   {
    "id": "plans-c1-s3",
-   "sentence": "At the station, the screen showed one word: cancelled.",
+   "sentence": "At the station the screen shows a line of red letters under the name of the train, and the letters say that the train will not leave today.",
    "svg": "plans-c1-s3.svg",
    "web": "plans-c1-s3_web.png",
-   "web_bytes": 6216
+   "web_bytes": 5629,
+   "slot": "c1-s3"
   },
   {
    "id": "plans-c1-s4",
-   "sentence": "She stood in front of the screen and read it three times.",
+   "sentence": "He stands in front of it and reads it three times, and then he runs to the bus office.",
    "svg": "plans-c1-s4.svg",
    "web": "plans-c1-s4_web.png",
-   "web_bytes": 6949
+   "web_bytes": 6146,
+   "slot": "c1-s4"
   },
   {
    "id": "plans-c2-s1",
-   "sentence": "The woman behind the glass said there was no other train before noon.",
+   "sentence": "The bus leaves at nine, and it is old and full.",
    "svg": "plans-c2-s1.svg",
    "web": "plans-c2-s1_web.png",
-   "web_bytes": 9598
+   "web_bytes": 5569,
+   "slot": "c2-s1"
   },
   {
    "id": "plans-c2-s2",
-   "sentence": "\"But my meeting is at two,\" Nour said. Her voice was higher than usual.",
+   "sentence": "Next to Sameh sits a quiet man with a bag between his feet, and after an hour the man asks what is in the folder.",
    "svg": "plans-c2-s2.svg",
    "web": "plans-c2-s2_web.png",
-   "web_bytes": 10838
+   "web_bytes": 7494,
+   "slot": "c2-s2"
   },
   {
    "id": "plans-c2-s3",
-   "sentence": "\"There is a bus at nine,\" the woman said. \"It is slower, but it arrives at one.\"",
+   "sentence": "Sameh tells him: drawings, numbers, and a plan for a small factory that needs new machines.",
    "svg": "plans-c2-s3.svg",
    "web": "plans-c2-s3_web.png",
-   "web_bytes": 9809
+   "web_bytes": 6156,
+   "slot": "c2-s3"
   },
   {
    "id": "plans-c2-s4",
-   "sentence": "Nour bought the ticket and ran to the bus stop outside the station.",
+   "sentence": "The man asks three questions about the numbers, and Sameh answers them without thinking.",
    "svg": "plans-c2-s4.svg",
    "web": "plans-c2-s4_web.png",
-   "web_bytes": 6762
+   "web_bytes": 7243,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "plans-c2-s5",
+   "sentence": "\"You know your work,\" the man says, and then he closes his eyes and sleeps.",
+   "svg": "plans-c2-s5.svg",
+   "web": "plans-c2-s5_web.png",
+   "web_bytes": 7663,
+   "slot": "c2-s5"
   },
   {
    "id": "plans-c3-s1",
-   "sentence": "The bus was old, and the seats were narrow, but it left on time.",
+   "sentence": "At eleven the bus stops between two villages, and the driver opens the front and looks at the engine.",
    "svg": "plans-c3-s1.svg",
    "web": "plans-c3-s1_web.png",
-   "web_bytes": 6857
+   "web_bytes": 5909,
+   "slot": "c3-s1"
   },
   {
    "id": "plans-c3-s2",
-   "sentence": "Next to her sat a man with a box of tomatoes on his knees.",
+   "sentence": "\"One hour,\" he says, and the passengers get out and stand in the sun.",
    "svg": "plans-c3-s2.svg",
    "web": "plans-c3-s2_web.png",
-   "web_bytes": 6937
+   "web_bytes": 8977,
+   "slot": "c3-s2"
   },
   {
    "id": "plans-c3-s3",
-   "sentence": "He asked her where she was going, and she told him about the meeting.",
+   "sentence": "Sameh calls the office, and the office says the meeting starts at half past one.",
    "svg": "plans-c3-s3.svg",
    "web": "plans-c3-s3_web.png",
-   "web_bytes": 7512
+   "web_bytes": 6379,
+   "slot": "c3-s3"
   },
   {
    "id": "plans-c3-s4",
-   "sentence": "\"You will be there,\" he said. \"The road is long, but the driver is fast.\"",
+   "sentence": "The quiet man opens his bag, goes to the front of the bus, and works with the driver for twenty minutes.",
    "svg": "plans-c3-s4.svg",
    "web": "plans-c3-s4_web.png",
-   "web_bytes": 7702
+   "web_bytes": 7611,
+   "slot": "c3-s4"
   },
   {
    "id": "plans-c3-s5",
-   "sentence": "She laughed for the first time that morning.",
+   "sentence": "The engine starts, the passengers clap, and Sameh looks at his watch and stops breathing.",
    "svg": "plans-c3-s5.svg",
    "web": "plans-c3-s5_web.png",
-   "web_bytes": 7077
+   "web_bytes": 11247,
+   "slot": "c3-s5"
   },
   {
    "id": "plans-c4-s1",
-   "sentence": "The bus arrived at one o'clock, and Nour walked quickly to the office building.",
+   "sentence": "The bus reaches the city at twenty past one, and Sameh runs the last kilometre with the folder under his arm.",
    "svg": "plans-c4-s1.svg",
    "web": "plans-c4-s1_web.png",
-   "web_bytes": 7783
+   "web_bytes": 6277,
+   "slot": "c4-s1"
   },
   {
    "id": "plans-c4-s2",
-   "sentence": "She found the room at ten past one, and the meeting had just started.",
+   "sentence": "The meeting room is on the fourth floor, and when he opens the door, eight men turn their heads.",
    "svg": "plans-c4-s2.svg",
    "web": "plans-c4-s2_web.png",
-   "web_bytes": 10877
+   "web_bytes": 7932,
+   "slot": "c4-s2"
   },
   {
    "id": "plans-c4-s3",
-   "sentence": "The manager looked at her and said, \"You came. Good.\"",
+   "sentence": "\"You are late,\" the manager says, and the room is silent.",
    "svg": "plans-c4-s3.svg",
    "web": "plans-c4-s3_web.png",
-   "web_bytes": 11323
+   "web_bytes": 5005,
+   "slot": "c4-s3"
   },
   {
    "id": "plans-c4-s4",
-   "sentence": "She opened the blue folder and spoke for twenty minutes.",
+   "sentence": "Sameh puts the folder on the table and says the only true thing he has: \"The train will not leave today. I came by bus. Give me ten minutes.\"",
    "svg": "plans-c4-s4.svg",
    "web": "plans-c4-s4_web.png",
-   "web_bytes": 10682
+   "web_bytes": 5358,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "plans-c4-s5",
+   "sentence": "The manager looks at him for a moment, then he smiles and says: \"Sit down. We started with the price.\"",
+   "svg": "plans-c4-s5.svg",
+   "web": "plans-c4-s5_web.png",
+   "web_bytes": 4912,
+   "slot": "c4-s5"
   },
   {
    "id": "plans-c5-s1",
-   "sentence": "On the way home, she wrote three lines in her notebook.",
+   "sentence": "The contract is not signed on Friday, and the manager asks him to come back on Monday with two changes.",
    "svg": "plans-c5-s1.svg",
    "web": "plans-c5-s1_web.png",
-   "web_bytes": 5624
+   "web_bytes": 6389,
+   "slot": "c5-s1"
   },
   {
    "id": "plans-c5-s2",
-   "sentence": "The first line was: always check the train before you sleep.",
+   "sentence": "On the stairs a man stops him: it is the quiet man from the bus, and he is wearing a different shirt now.",
    "svg": "plans-c5-s2.svg",
    "web": "plans-c5-s2_web.png",
-   "web_bytes": 18627
+   "web_bytes": 7918,
+   "slot": "c5-s2"
   },
   {
    "id": "plans-c5-s3",
-   "sentence": "The second was: a slow bus is better than no bus.",
+   "sentence": "\"The engineer,\" he says. \"That is me. I check every machine before we buy. I told them what you answered on the road.\"",
    "svg": "plans-c5-s3.svg",
    "web": "plans-c5-s3_web.png",
-   "web_bytes": 11690
+   "web_bytes": 5527,
+   "slot": "c5-s3"
   },
   {
    "id": "plans-c5-s4",
-   "sentence": "The third was: people help you if you tell them your problem.",
+   "sentence": "Sameh walks to the station, and the screen shows a time and no other word.",
    "svg": "plans-c5-s4.svg",
    "web": "plans-c5-s4_web.png",
-   "web_bytes": 12148
+   "web_bytes": 5457,
+   "slot": "c5-s4"
   },
   {
    "id": "plans-c5-s5",
-   "sentence": "She smiled and closed the notebook.",
+   "sentence": "He buys a ticket, and on the train he writes the two changes before the lights of the city are gone.",
    "svg": "plans-c5-s5.svg",
    "web": "plans-c5-s5_web.png",
-   "web_bytes": 4601
-  },
-  {
-   "id": "plans-c5-s6",
-   "sentence": "The next morning she arrived at work early and told the manager what happened.",
-   "svg": "plans-c5-s6.svg",
-   "web": "plans-c5-s6_web.png",
-   "web_bytes": 10316
-  },
-  {
-   "id": "plans-c5-s7",
-   "sentence": "He laughed and said, \"Next time, take the bus from the start.\"",
-   "svg": "plans-c5-s7.svg",
-   "web": "plans-c5-s7_web.png",
-   "web_bytes": 9824
-  },
-  {
-   "id": "plans-c5-s8",
-   "sentence": "She wrote that sentence in the notebook too, under the three lines.",
-   "svg": "plans-c5-s8.svg",
-   "web": "plans-c5-s8_web.png",
-   "web_bytes": 5550
+   "web_bytes": 6162,
+   "slot": "c5-s5"
   }
  ]
 }
