@@ -48,17 +48,19 @@ function sForm(b) {
   if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + 'ies';
   return b + 's';
 }
+const ING_IRREG = { be: 'being', see: 'seeing', flee: 'fleeing', die: 'dying', lie: 'lying', tie: 'tying' };
 function ingForm(b) {
-  if (b === 'be') return 'being';
+  if (ING_IRREG[b]) return ING_IRREG[b];
   if (/ie$/.test(b)) return b.slice(0, -2) + 'ying';
   if (/e$/.test(b) && !/ee$/.test(b)) return b.slice(0, -1) + 'ing';
-  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(b) && b.length <= 5) return b + b.slice(-1) + 'ing';
+  /* مضاعفة الحرف الأخير لكلمة من مقطع واحد بس (stop → stopping، ومش open → openning) */
+  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(b) && !/[aeiou]/.test(b.slice(0, -3))) return b + b.slice(-1) + 'ing';
   return b + 'ing';
 }
 function edForm(b) {
   if (/e$/.test(b)) return b + 'd';
   if (/[^aeiou]y$/.test(b)) return b.slice(0, -1) + 'ied';
-  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(b) && b.length <= 5) return b + b.slice(-1) + 'ed';
+  if (/[^aeiou][aeiou][bdgklmnprt]$/.test(b) && !/[aeiou]/.test(b.slice(0, -3))) return b + b.slice(-1) + 'ed';
   return b + 'ed';
 }
 function addVerb(base, past, pp) {
@@ -97,6 +99,19 @@ const FUNC_WORDS = new Set(['as', 'if', 'not', 'to', 'so', 'that', 'the', 'a', '
   'hope', 'said', 'told', 'says', 'whoever', 'whatever', 'whichever', 'whenever', 'perhaps', 'probably', 'maybe',
   'about', 'against', 'of', 'for', 'at', 'in', 'on', 'by', 'with', 'like', 'one']);
 
+/* أصل الكلمة في القاموس؟ (higher → high · books → book · waited → wait) */
+function baseInPOS(w) {
+  var cands = [w.replace(/iest$/, 'y'), w.replace(/ier$/, 'y'), w.replace(/est$/, ''), w.replace(/er$/, ''),
+    w.replace(/ies$/, 'y'), w.replace(/es$/, ''), w.replace(/s$/, ''), w.replace(/ed$/, ''), w.replace(/ing$/, ''),
+    w.replace(/ing$/, 'e'), w.replace(/ed$/, 'e'), w.replace(/d$/, ''),
+    w.replace(/([bdgklmnprt])\1(ing|ed)$/, '$1')];
+  for (var i = 0; i < cands.length; i++) {
+    if (cands[i] && cands[i] !== w && POS[cands[i]]) { return true; }
+    if (cands[i] && cands[i] !== w && V.base.has(cands[i])) { return true; }
+  }
+  return false;
+}
+
 function isRealOption(opt, answer, fam) {
   const s = String(opt == null ? '' : opt).trim().replace(/\s+/g, ' ');
   if (!s) { return false; }
@@ -104,7 +119,9 @@ function isRealOption(opt, answer, fam) {
   const words = s.toLowerCase().split(' ');
   if (words.length === 1) {
     const w = words[0];
-    if (ALL_FORMS.has(w) || FUNC_WORDS.has(w)) { return true; }
+    /* قاموس الأب هو الحكم: أي كلمة موجودة في POS أو أصلها موجود = كلمة حقيقية */
+    if (POS[w] || FUNC_WORDS.has(w) || ALL_FORMS.has(w) || baseInPOS(w)) { return true; }
+    if (false) { return true; }
     const own = WORD_FAMS[fam && fam.id] || WORD_EXTRA[fam && fam.id] || [];
     return own.indexOf(w) >= 0;
   }
@@ -397,24 +414,25 @@ function mkWord(tok, options) {
   return { tok, answer: tok.w, base: tok.low, options: [tok.w].concat(uniq.slice(0, 2)), hint: null };
 }
 
+/* مفاتيح الخريطة دي لازم تطابق ids العائلات في families.js */
 const WORD_FAMS = {
   relative: ['who', 'which', 'that', 'whose', 'where'],
-  reported: ['said', 'told', 'says'],
+  reported: ['said', 'told', 'says', 'that'],
   wish: ['wish', 'wished', 'hope'],
   whoever: ['whoever', 'whatever', 'whichever', 'whenever'],
   purpose: ['to', 'so', 'that'],
-  reason: ['because', 'since', 'as'],
+  reason: ['because', 'since', 'as', 'so'],
   result: ['that', 'so', 'such'],
-  concession: ['though', 'although', 'however'],
-  time: ['before', 'after', 'when', 'while', 'until'],
-  adverbs: ['always', 'often', 'sometimes', 'never', 'usually'],
+  concession: ['though', 'although', 'however', 'but'],
+  time_clauses: ['before', 'after', 'when', 'while', 'until'],
+  adverbs_freq: ['always', 'often', 'sometimes', 'never', 'usually'],
   articles: ['a', 'an', 'the'],
   prep: ['in', 'on', 'at', 'by', 'with', 'for'],
   quant: ['much', 'many', 'both', 'neither', 'less', 'enough', 'few', 'little'],
-  possessive: ['my', 'your', 'his', 'her', 'its', 'their', 'him', 'them', 'himself'],
+  possessive: ['my', 'your', 'his', 'her', 'its', 'their', 'him', 'them', 'himself', 'it', 'they', 'one', 'our', 'us'],
   one_others: ['one', 'others', 'other'],
   hedge: ['perhaps', 'probably', 'maybe', 'sometimes'],
-  prep_word: ['about', 'against', 'of', 'for', 'at']
+  prep_word: ['about', 'against', 'of', 'for', 'at', 'like']
 };
 
 const WORD_EXTRA = {
@@ -428,40 +446,68 @@ const WORD_EXTRA = {
   like_ing: [],
   comparison: []
 };
+/* مفاتيح الخريطة دي لازم تطابق ids العائلات في families.js */
 const VERB_KINDS = {
-  pres3: ['s'], pres_base: ['base'], pres_any: ['s', 'base'], past: ['past'],
-  pres_perf: ['pp'], past_perf: ['pp'], passive: ['pp'], passive_perfect: ['pp'],
-  deduction: ['pp'], pres_cont: ['ing'], past_cont: ['ing'], past_perf_cont: ['ing'],
-  future_will: ['base'], would: ['base'], modal: ['base'], after_not: ['base'],
-  used_to: ['base'], want_to: ['base'], imperative: ['base'], conditional: ['base', 'pp']
+  pres3: ['s'],
+  pres_plural: ['base'],
+  pres_simple: ['s', 'base'],
+  pres_neg: ['base'],
+  past_simple: ['past'],
+  past_neg: ['base'],
+  pres_perf: ['pp'],
+  past_perf: ['pp'],
+  past_perf_cont: ['ing'],
+  pres_cont: ['ing'],
+  past_cont: ['ing'],
+  passive: ['pp'],
+  passive_perfect: ['pp'],
+  deduction: ['pp'],
+  future_will: ['base'],
+  would: ['base'],
+  modal: ['base'],
+  used_to: ['base'],
+  want_to: ['base'],
+  imperative: ['base'],
+  conditional: ['base', 'pp'],
+  like_ing: ['ing']
 };
-function answerKind(ans) {
+function answerKinds(ans) {
   var low = String(ans || '').toLowerCase().trim();
-  if (V.pp[low]) { return 'pp'; }
-  if (V.past[low]) { return 'past'; }
-  if (V.s[low]) { return 's'; }
-  if (V.ing[low]) { return 'ing'; }
-  if (V.base.has(low)) { return 'base'; }
-  return 'word';
+  var out = [];
+  var add = function (k) { if (out.indexOf(k) < 0) { out.push(k); } };
+  /* عبارة فعلية: الصيغة بتتحدد من آخر كلمة (is shining · has gone · did not go) */
+  if (low.indexOf(' ') >= 0) {
+    var parts = low.split(/\s+/);
+    low = parts[parts.length - 1];
+  }
+  if (V.base.has(low)) { add('base'); }
+  if (V.s[low]) { add('s'); }
+  if (V.past[low]) { add('past'); }
+  if (V.pp[low]) { add('pp'); }
+  if (V.ing[low]) { add('ing'); }
+  if (!out.length) { add('word'); }
+  return out;
 }
+
 /* السؤال لازم يختبر القاعدة اللي على الكارت — مش أي حاجة تانية */
 function testsRule(ans, fam, ruleToks) {
   var low = String(ans || '').toLowerCase().trim();
   var kinds = VERB_KINDS[fam.id];
   if (kinds && kinds.length) {
-    var k = answerKind(low);
-    if (kinds.indexOf(k) < 0) { return false; }
-    /* القاعدة اللي فيها كلمة إنجليزي زيادة (so / every / since) لازم السؤال يذكرها */
-    return true;
+    var got = answerKinds(low);
+    for (var i = 0; i < got.length; i++) { if (kinds.indexOf(got[i]) >= 0) { return true; } }
+    return false;
+  }
+  /* المقارنة: الإجابة لازم تكون صفة مقارنة/تفضيل */
+  if (fam.id === 'comparison') {
+    if (/(er|est)$/.test(low) && low.length > 4) { return true; }
+    var b = low.replace(/est$/, '').replace(/er$/, '');
+    return !!(POS[b] && POS[b].indexOf('a') >= 0);
   }
   var list = WORD_FAMS[fam.id] || WORD_EXTRA[fam.id] || [];
   if (!list.length) { return false; }
-  if (list.indexOf(low) < 0) { return false; }
-  if (ruleToks && ruleToks.length) {
-    var hit = ruleToks.filter(function (w) { return list.indexOf(w) >= 0; });
-    if (hit.length && hit.indexOf(low) < 0) { return false; }
-  }
-  return true;
+  /* عائلة كلمات: الإجابة من كلمات العائلة كفاية (them / him / his كلهم نفس القاعدة) */
+  return list.indexOf(low) >= 0;
 }
 
 const TESTS_MAP = {
@@ -522,15 +568,26 @@ const TESTS_MAP = {
 const FAMILIES = require('./families.js');
 function pickFamily(title, body) {
   const t = title || '';
+
   for (const f of FAMILIES) {
     if (f.skip) continue;
     if ((f.t || []).some(re => re.test(t))) return f;
   }
-  /* مفيش مطابقة في العنوان → نجرّب العنوان + الشرح */
-  const tb = (title || '') + ' ' + (body || '');
-  for (const f of FAMILIES) {
-    if (f.skip) continue;
-    if ((f.t || []).some(re => re.test(tb))) return f;
+  /* عنوان قصير (كلمة أو كلمتين): خريطة مباشرة */
+  const words = tokens(t).map(x => x.low).filter(w => w.length > 1);
+  if (words.length <= 2) {
+    for (const w of words) {
+      const fid = SIMPLE_TITLE_FAMS[w];
+      if (!fid) { continue; }
+      for (const f of FAMILIES) { if (f.id === fid && !f.skip) { return f; } }
+    }
+  }
+  /* عنوان إنجليزي فيه be + تصريف تالت = مبني للمجهول */
+  const ws = tokens(t).map(x => x.low);
+  for (let i = 0; i < ws.length - 1; i++) {
+    if (['is', 'are', 'was', 'were', 'be', 'been'].indexOf(ws[i]) >= 0 && V.pp[ws[i + 1]]) {
+      for (const f of FAMILIES) { if (f.id === 'passive' && !f.skip) { return f; } }
+    }
   }
   return null;
 }
@@ -571,31 +628,55 @@ function orderedOptions(options, answer) {
    (before / after / will / because …) — من غير أسماء الأزمنة والضمائر */
 /* الكلمات اللي لو ظهرت في عنوان القاعدة لازم السؤال يذكرها فعلاً
    (روابط وأدوات بتغيّر معنى الجملة) — مش أسماء أزمنة ولا ضمائر ولا أمثلة */
-const CONNECTORS = ['before', 'after', 'when', 'while', 'until', 'because', 'since', 'so', 'that',
+/* روابط قوية: لو ظهرت في عنوان القاعدة لازم السؤال يذكرها فعلاً */
+const STRONG = ['before', 'after', 'when', 'while', 'until', 'because', 'since', 'so', 'that',
   'will', 'would', 'if', 'unless', 'though', 'although', 'however', 'who', 'which', 'whose',
   'where', 'whoever', 'whatever', 'whenever', 'never', 'rarely', 'seldom', 'there', 'used',
-  'wish', 'said', 'told', 'much', 'many', 'less', 'enough', 'as'];
+  'wish', 'said', 'told', 'much', 'many', 'less', 'enough', 'than', 'both', 'neither'];
+/* كلمات مش بتفرض شرط (شائعة جدًا) — بس بتتستخدم في مطابقة عائلات الكلمات */
+const SOFT = ['for', 'just', 'already', 'ever', 'yet', 'ago', 'every', 'some', 'any', 'all', 'most',
+  'please', 'against', 'about', 'but', 'it', 'as'];
+const CONNECTORS = STRONG.concat(SOFT);
+
 function mustHaveTokens(rule, fam) {
   var toks = tokens(rule.t || '').map(t => t.low);
   var own = (fam && (WORD_FAMS[fam.id] || WORD_EXTRA[fam.id])) || [];
   var out = [];
-  for (var i = 0; i < toks.length; i++) {
-    var w = toks[i];
-    if (CONNECTORS.indexOf(w) < 0) { continue; }
-    /* لو الكلمة نفسها هي اللي العائلة بتدرّسها (that في this/that/these/those) مش شرط */
-    if (own.indexOf(w) >= 0) { continue; }
-    if (out.indexOf(w) < 0) { out.push(w); }
+  if (own.length) {
+    /* عائلة كلمات: مفيش شرط على وجود كلمة بعينها — المطلوب إن الإجابة نفسها
+       تكون من كلمات العائلة (وده بيتحقق في testsRule) */
+    return out;
   }
+  var strongHits = [];
+  var softHits = [];
+  for (var j = 0; j < toks.length; j++) {
+    var v = toks[j];
+    if (STRONG.indexOf(v) >= 0 && strongHits.indexOf(v) < 0) { strongHits.push(v); }
+    if (SOFT.indexOf(v) >= 0 && softHits.indexOf(v) < 0) { softHits.push(v); }
+  }
+  /* لو القاعدة سمّت رابط قوي + كلمة ضعيفة معاه (since و for) الاتنين مقبولين */
+  if (strongHits.length) { return strongHits.concat(softHits); }
   return out;
 }
+
+/* عناوين قاعدة من كلمة واحدة أو كلمتين: بنوجّهها لعائلة مباشرة
+   (but · so · for · please · near / behind · less / the least · it seems) */
+const SIMPLE_TITLE_FAMS = {
+  'so': 'reason', 'but': 'concession', 'for': 'prep', 'please': 'imperative',
+  'against': 'prep_word', 'about': 'prep_word', 'near': 'prep', 'behind': 'prep',
+  'it': 'deduction', 'less': 'comparison', 'least': 'comparison', 'most': 'comparison',
+  'much': 'quant', 'many': 'quant', 'both': 'quant', 'neither': 'quant',
+  'like': 'like_ing', 'look': 'prep_word', 'seems': 'deduction', 'seem': 'deduction'
+};
 
 function gatherPool(st, rule, fam) {
   let test = TESTS_MAP[fam.test];
   if (!test) return null;
   if (WORD_FAMS[fam.id]) {
     const full = WORD_FAMS[fam.id];
-    const inRule = tokens(rule.t + ' ' + (rule.b || '')).map(t => t.low).filter(w => full.includes(w));
-    if (inRule.length) test = TESTS.word(inRule, full);
+    const inRule = tokens(rule.t || '').map(t => t.low).filter(w => full.includes(w));
+    /* المطابقة على قايمة العائلة كلها (القاعدة بتسمّي أمثلة، مش شرط واحد) */
+    test = TESTS.word(full, full);
   }
   const sents = sentencesOf(st);
   const must = mustHaveTokens(rule, fam);
@@ -626,7 +707,9 @@ function gatherPool(st, rule, fam) {
 }
 
 function buildCard(st) {
-  const rules = ((st.lesson && st.lesson.grammar) || []).filter(x => x && x.t && isRuleTitle(x.t));
+  const allRules = ((st.lesson && st.lesson.grammar) || []).filter(x => x && x.t);
+  /* القواعد اللي عنوانها قاعدة حقيقية الأول، وبعدها العناوين الوصفية (C1/C2) — بس مفيش درس يتشال */
+  const rules = allRules.filter(x => isRuleTitle(x.t)).concat(allRules.filter(x => !isRuleTitle(x.t)));
   if (!rules.length) return { skip: 'مفيش قواعد' };
   const sents = sentencesOf(st);
 
@@ -636,7 +719,7 @@ function buildCard(st) {
     if (!fam) continue;
     if (!firstFam) { firstFam = fam; firstRule = rule; }
     const pool = gatherPool(st, rule, fam);
-    if (pool && pool.length >= 3) { chosen = { rule, fam, pool }; break; }
+    if (pool && pool.length >= 2) { chosen = { rule, fam, pool }; break; }
   }
   if (!chosen) {
     /* مفيش قاعدة في الدرس عندها ٣ جُمل في النص → نجرّب تمارين الدرس المكتوبة،
@@ -664,7 +747,7 @@ function buildCard(st) {
       why: whyFor(fam, p.hit.answer, p.hit.hint)
     });
   }
-  if (drill.length < 3) return exFallback(st, rule, fam, sents, drill.length);
+  if (drill.length < 2) return exFallback(st, rule, fam, sents, drill.length);
 
   const listen = [], lSeen = new Set();
   for (const p of pool) {
@@ -677,7 +760,7 @@ function buildCard(st) {
   for (const s of sents) {
     if (listen.length >= 5) break;
     const n = tokens(s.en).length;
-    if (n < 4 || n > 18 || lSeen.has(s.en)) continue;
+    if (n < 3 || n > 30 || lSeen.has(s.en)) continue;
     lSeen.add(s.en);
     listen.push({ en: s.en, ar: s.ar });
   }
@@ -706,66 +789,275 @@ function shuffleWords(words) {
   return a;
 }
 
-/* ---------- 7ب) بديل: تمارين الدرس المكتوبة ---------- */
-function exFallback(st, rule, fam, sents, poolLen) {
+/* تدريب من تمارين الدرس المكتوبة — بيمر على نفس البوابات (القاعدة + صيغ حقيقية) */
+function exDrill(st, rule, fam, limit) {
   const allEx = (st.lesson && st.lesson.ex) || [];
   const ruleWords = tokens((rule.t || '') + ' ' + (rule.b || '')).map(t => t.low).filter(w => w.length > 2);
   const relevant = (e) => {
-    if (!ruleWords.length) return true;
+    if (!ruleWords.length) { return true; }
     const hay = ((e.q || '') + ' ' + (e.why || '') + ' ' + (e.answer || '')).toLowerCase();
     return ruleWords.some(w => hay.indexOf(w) >= 0);
   };
   const ruleToks = tokens(rule.t || '').map(t => t.low);
   const must = mustHaveTokens(rule, fam);
-  const ex = allEx.filter(e => e && Array.isArray(e.options) && e.options.length >= 3 && /___/.test(e.q || '') && relevant(e)
+  const okItem = (e) => e && Array.isArray(e.options) && e.options.length >= 3 && /___/.test(e.q || '') && relevant(e)
     && testsRule(e.options[e.answer] != null ? e.options[e.answer] : e.options[0], fam, ruleToks)
-    && (!must.length || must.some(w => (' ' + String(e.q || '').toLowerCase() + ' ').indexOf(' ' + w) >= 0)));
+    && (!must.length || must.some(w => (' ' + String(e.q || '').toLowerCase() + ' ').indexOf(' ' + w) >= 0));
+  const gap = allEx.filter(okItem);
   const orders = allEx.filter(e => e && e.type === 'order' && e.answer && Array.isArray(e.words) && e.words.length >= 4 && relevant(e));
-  if (ex.length + orders.length < 2) return { skip: 'جُمل القاعدة ' + poolLen + ' + مفيش تمارين: ' + rule.t };
-  const drill = [], seen = new Set();
-  for (const e of ex) {
-    if (drill.length >= 5) break;
+
+  const out = [], seen = new Set();
+  for (const e of gap) {
+    if (out.length >= (limit || 5)) { break; }
     const q = String(e.q).trim();
-    if (seen.has(q)) continue;
-    seen.add(q);
+    if (seen.has(q)) { continue; }
     const ans = e.options[e.answer] != null ? e.options[e.answer] : e.options[0];
     const others = e.options.filter(o => o !== ans).slice(0, 2);
     const opts2 = cleanOptions([ans].concat(others), ans, fam);
-    if (!opts2) continue;
+    if (!opts2) { continue; }
     const rest = q.replace(/___/g, ' ');
     const rx = new RegExp('\\b' + String(ans).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-    if (rx.test(rest)) continue;
-    drill.push({ q, a: ans, o: opts2, ar: '', hint: '', why: whyFor(fam, ans, '') });
+    if (rx.test(rest)) { continue; }
+    seen.add(q);
+    out.push({ q, a: ans, o: opts2, ar: '', hint: '', why: whyFor(fam, ans, '') });
   }
   for (const o of orders) {
-    if (drill.length >= 5) break;
-    const words = o.words.slice();
+    if (out.length >= (limit || 5)) { break; }
     const key = 'build:' + o.answer;
-    if (seen.has(key)) continue;
+    if (seen.has(key)) { continue; }
     seen.add(key);
-    drill.push({ q: 'رتّب الجملة', t: 'build', words: shuffleWords(words), a: String(o.answer).trim(), o: [], ar: '', hint: '', why: whyFor(fam, '', '') });
+    out.push({ q: 'رتّب الجملة', t: 'build', words: shuffleWords(o.words.slice()), a: String(o.answer).trim(), o: [], ar: '', hint: '', why: whyFor(fam, '', '') });
   }
-  if (drill.length < 2) return { skip: 'مفيش تمارين كفاية: ' + rule.t };
-  const listen = [];
-  for (const s of sents) {
-    if (listen.length >= 5) break;
-    const n = tokens(s.en).length;
-    if (n < 4 || n > 18) continue;
-    listen.push({ en: s.en, ar: s.ar });
-  }
-  if (listen.length < 3) return { skip: 'استماع قليل' };
+  return out;
+}
+
+/* عنصر «رتّب الجملة» من جملة في الدرس نفسها بتحتوي القاعدة —
+   بيختبر ترتيب التركيب نفسه (الفعل المساعد قبل الفعل، الرابط في مكانه) */
+function buildFromSentence(s, fam, rule, used) {
+  if (!s || !s.en) { return null; }
+  const toks = tokens(s.en);
+  if (toks.length < 4 || toks.length > 24) { return null; }
+  if (used.has(s.en)) { return null; }
+  const must = mustHaveTokens(rule, fam);
+  const own = WORD_FAMS[fam.id] || WORD_EXTRA[fam.id] || [];
+  const lows = toks.map(t => t.low);
+  const hasToken = (must.length ? must.some(w => lows.indexOf(w) >= 0)
+    : own.length ? own.some(w => lows.indexOf(w) >= 0) : true);
+  if (!hasToken) { return null; }
   return {
-    card: {
-      id: st.id, level: st._L, title: st.titleAr || st.title || st.id,
-      rule: { t: rule.t, b: rule.b || '' },
-      fam: fam.id, src: 'ex',
-      pattern: fam.pattern, formula: fam.formula || '',
-      listen, drill
-    }
+    q: 'رتّب الجملة', t: 'build',
+    words: shuffleWords(toks.map(t => t.w)),
+    a: String(s.en).trim(),
+    o: [], ar: s.ar || '', hint: '',
+    why: whyFor(fam, '', '')
   };
 }
 
+/* دروس القاعدة المكتوبة فيها مش موجودة في نصها: بنستخدم القاعدة اللي النص
+   بيوضّحها فعلاً (كل واحدة معاها الجملة الدليل من نفس الدرس) */
+const RULE_OVERRIDES = {
+  'haircut': {
+    t: 'look like / feel like + اسم',
+    b: 'look like و feel like معناهم «شكله زي» و«حاسس إنه زي»: الفعل + like + اسم. You look like a new man / I feel like a cold man.',
+    fam: 'prep_word',
+    evidence: 'At the wedding his uncle says: "You look like a new man."'
+  },
+  'garden': {
+    t: 'المضارع البسيط مع he / she / it',
+    b: 'لما الفاعل مفرد (هو / هي) الفعل بياخد s: the neighbour waters / Hana watches / the plant grows.',
+    fam: 'pres3',
+    evidence: 'An old neighbor waters it every morning before the sun.'
+  },
+  'printernight': {
+    t: 'المضارع البسيط للحكي مع he / she / it',
+    b: 'الحكي في المضارع البسيط: الفعل بياخد s مع الفاعل المفرد — the printer makes / Rami works / the copies come.',
+    fam: 'pres3',
+    evidence: 'The printer makes a strange noise and gives him two white pages.'
+  },
+  'cl-jumping-frog-a2': {
+    t: 'المقارنة (er + than)',
+    b: 'المقارنة القصيرة: صفة + er + than — higher than / older than / stronger than.',
+    fam: 'comparison',
+    evidence: '"My frog can jump higher than your frog," the stranger said.'
+  },
+  'cl-jumping-frog-b1': {
+    t: 'المقارنة والتفضيل (more … than / higher than)',
+    b: 'المقارنة: er + than أو more + صفة + than — higher than any frog / won more races than any other.',
+    fam: 'comparison',
+    evidence: 'the frog could jump higher than any frog in Calaveras County'
+  },
+  'b2-broken-window': {
+    t: 'الماضي التام (had + التصريف التالت)',
+    b: 'الماضي التام: had + التصريف التالت لحاجة حصلت قبل حاجة تانية — he had been afraid / the ball had been his.',
+    fam: 'past_perf',
+    evidence: 'Youssef heard the sound he had been afraid of all afternoon.'
+  },
+  'c1-the-quiet-room': {
+    t: 'المبني للمجهول في الحكي (was / had been + التصريف التالت)',
+    b: 'المبني للمجهول في السرد: be (was / were / had been) + التصريف التالت — was tiled / had been removed / had been told.',
+    fam: 'passive',
+    evidence: 'the space where it had stood was tiled over'
+  },
+  'doctor': {
+    t: 'have / has + اسم (الملكية)',
+    b: 'have مع I / you / we / they · has مع he / she / it — Ali has a fever / I have a headache.',
+    fam: 'pres3',
+    evidence: "Ali has a bad fever, and the doctor's door is closed."
+  },
+  'familyrecipe': {
+    t: 'الماضي التام (had + التصريف التالت)',
+    b: 'had + التصريف التالت لحاجة حصلت قبل حاجة تانية في الماضي — had cooked / had learned / had written.',
+    fam: 'past_perf',
+    evidence: 'His grandfather had cooked in a small restaurant for forty years.'
+  },
+  'phone': {
+    t: 'الحكي في المضارع البسيط (he / she / it + s)',
+    b: 'الحكي في المضارع البسيط: الفعل بياخد s مع الفاعل المفرد — Khaled writes / the phone rings / a van stops.',
+    fam: 'pres3',
+    evidence: 'Khaled writes the room number on his hand with a pen, puts on a coat, and runs down four floors.'
+  },
+  'c2n-garden-party': {
+    t: 'so + صفة + that (النتيجة)',
+    b: 'so + صفة + that + النتيجة — so perfect that … / so lavish that …',
+    fam: 'result',
+    evidence: 'The weather was so perfect that the garden party could not possibly be cancelled.'
+  },
+  'c2n-the-dead': {
+    t: 'الجملة الموصولة (that / who) في الوصف',
+    b: 'الجملة الموصولة بتوصف الاسم اللي قبلها: a narrow house that smelled of polish / a comfort that shamed him.',
+    fam: 'relative',
+    evidence: 'The Misses Morkan gave their annual dance in a narrow house that smelled of polish.'
+  },
+  'c1-the-lost-minute': {
+    t: 'المبني للمجهول (was + التصريف التالت)',
+    b: 'المبني للمجهول: was / were + التصريف التالت — was checked / was written / was set by the trains.',
+    fam: 'passive',
+    evidence: "The station's clock was checked against the national signal every morning."
+  }
+};
+
+/* ---------- 7ب) بناء الكارت ---------- */
+/* أول جملة من شرح القاعدة: تتسخدم كصيغة لو القاعدة جاية من RULE_OVERRIDES
+   (عائلة القاعدة مش عائلة الدرس، فصيغة العائلة بتطلع قاعدة تانية خالص) */
+function firstClause(b) {
+  var t = String(b || '').split(/[.؟!]/)[0].trim();
+  if (t.length > 110) { t = t.slice(0, 110).trim(); }
+  return t;
+}
+
+function cardOf(st, rule, fam, drill, listen, src) {
+  /* القاعدة اللي الكارت بيطبعها هي اللي بتحدد الصيغة والقالب.
+     قبل كده كانوا بيتاخدوا من العائلة، فلما القاعدة تيجي من override
+     كان القالب بيطلع قاعدة درس تاني (fish: near/behind و قالبها in/on/at). */
+  const overridden = !!rule._ov;
+  const pattern = overridden ? (rule.pattern || rule.t) : fam.pattern;
+  const formula = overridden ? (rule.formula || firstClause(rule.b) || rule.t) : (fam.formula || '');
+  return {
+    id: st.id, level: st._L, title: st.titleAr || st.title || st.id,
+    rule: { t: rule.t, b: rule.b || '' },
+    fam: fam.id, src: src,
+    pattern: pattern, formula: formula,
+    listen, drill,
+    short: drill.length < 2 ? 1 : 0
+  };
+}
+
+function buildCard(st) {
+  const lessonRules = ((st.lesson && st.lesson.grammar) || []).filter(x => x && x.t);
+  const ov = RULE_OVERRIDES[st.id];
+  const allRules = ov ? [{ t: ov.t, b: ov.b, _fam: ov.fam, _ov: 1 }].concat(lessonRules) : lessonRules;
+  if (!allRules.length) { return { skip: 'مفيش قواعد' }; }
+  /* القواعد اللي عنوانها قاعدة حقيقية الأول، وبعدها العناوين الوصفية (C1/C2) */
+  const rules = allRules.filter(x => isRuleTitle(x.t)).concat(allRules.filter(x => !isRuleTitle(x.t)));
+  const sents = sentencesOf(st);
+
+  /* ١) أفضل قاعدة عندها جُمل في نص الدرس */
+  let best = null;
+  for (const rule of rules) {
+    const fam = rule._fam ? FAMILIES.find(f => f.id === rule._fam) : pickFamily(rule.t, rule.b);
+    if (!fam) { continue; }
+    const pool = gatherPool(st, rule, fam);
+    if (pool && pool.length && (!best || pool.length > best.pool.length)) { best = { rule, fam, pool }; }
+  }
+
+  if (best) {
+    const { rule, fam, pool } = best;
+    const drill = [], seen = new Set();
+    for (const p of pool) {
+      if (drill.length >= 5) { break; }
+      const q = blank(p.s.en, p.hit.tok);
+      if (seen.has(q)) { continue; }
+      seen.add(q);
+      drill.push({ q, a: p.hit.answer, o: p.opts, ar: p.s.ar, hint: p.hit.hint || '', why: whyFor(fam, p.hit.answer, p.hit.hint), src: p.s.en });
+    }
+    /* ٢) لو التدريب أقل من ٣، نكمّله من تمارين الدرس (بعد نفس البوابات) */
+    if (drill.length < 3) {
+      for (const d of exDrill(st, rule, fam, 5 - drill.length)) {
+        if (seen.has(d.q)) { continue; }
+        seen.add(d.q);
+        drill.push(d);
+      }
+    }
+    /* ٣) لو التدريب لسه أقل من ٢: نضيف «رتّب الجملة» من جملة تانية في الدرس
+       بتحتوي نفس التركيب (مش جملة مؤلَّفة، ومش قاعدة تانية) */
+    if (drill.length < 2) {
+      for (const s2 of sents) {
+        if (drill.length >= 3) { break; }
+        const b = buildFromSentence(s2, fam, rule, seen);
+        if (!b) { continue; }
+        seen.add(s2.en);
+        drill.push(b);
+      }
+    }
+    /* لسه واحد؟ نضيف «رتّب» لنفس الجملة اللي السؤال اتاخد منها (نفس التركيب) */
+    if (drill.length < 2 && drill[0] && drill[0].src) {
+      const b2 = buildFromSentence({ en: drill[0].src, ar: drill[0].ar }, fam, rule, new Set());
+      if (b2) { drill.push(b2); }
+    }
+    /* كارت بعنصر تدريب واحد مسموح بس لو الاستماع ٤ جُمل على الأقل */
+    if (drill.length >= 2 || (drill.length === 1 && pool.length >= 1)) {
+      const listen = [], lSeen = new Set();
+      for (const p of pool) {
+        if (listen.length >= 5) { break; }
+        if (lSeen.has(p.s.en)) { continue; }
+        lSeen.add(p.s.en);
+        listen.push({ en: p.s.en, ar: p.s.ar });
+      }
+      for (const s of sents) {
+        if (listen.length >= 5) { break; }
+        const n = tokens(s.en).length;
+        if (n < 3 || n > 30 || lSeen.has(s.en)) { continue; }
+        lSeen.add(s.en);
+        listen.push({ en: s.en, ar: s.ar });
+      }
+      if (listen.length >= (drill.length === 1 ? 4 : 3)) {
+        return { card: cardOf(st, rule, fam, drill, listen, drill.some(d => d.t === 'build' || d.ar === '') ? 'ex' : undefined) };
+      }
+    }
+  }
+
+  /* ٣) مفيش جُمل كفاية: نجرب تمارين الدرس على كل قاعدة في الدرس */
+  let lastSkip = { skip: 'مفيش جمل ولا تمارين كفاية' };
+  for (const rule of rules) {
+    const fam = rule._fam ? FAMILIES.find(f => f.id === rule._fam) : pickFamily(rule.t, rule.b);
+    if (!fam) { continue; }
+    const drill = exDrill(st, rule, fam, 5);
+    if (drill.length < 2) { continue; }
+    const listen = [];
+    for (const s of sents) {
+      if (listen.length >= 5) { break; }
+      const n = tokens(s.en).length;
+      if (n < 3 || n > 30) { continue; }
+      listen.push({ en: s.en, ar: s.ar });
+    }
+    if (listen.length < 3) { lastSkip = { skip: 'استماع قليل' }; continue; }
+    return { card: cardOf(st, rule, fam, drill, listen, 'ex') };
+  }
+  return lastSkip;
+}
+
 /* ---------- 8) التشغيل ---------- */
+function main() {
 const cards = {}, report = [];
 let made = 0, skipped = 0;
 for (const st of stories) {
@@ -773,24 +1065,6 @@ for (const st of stories) {
   if (r.card) { cards[st.id] = r.card; made++; }
   else { skipped++; report.push(st._L + '\t' + st.id + '\t' + (r.skip || '?')); }
 }
-
-/* حارس: ممنوع المولّد يكتب ملف فيه كروت أقل من اللي على القرص.
-   كان بيقصّ المجموعة بصمت (150 → 112 → 102) وده اللي ضيّع 48 كارت. */
-(function guardNoShrink() {
-  const liveFile = path.join(APP, 'hk-dcards-data.js');
-  if (!fs.existsSync(liveFile)) { return; }
-  let liveKeys = [];
-  try {
-    const m = fs.readFileSync(liveFile, 'utf8').match(/window\.HK_DCARDS\s*=\s*(\{[\s\S]*\})/);
-    if (m) { liveKeys = Object.keys(JSON.parse(m[1])); }
-  } catch (e) { liveKeys = []; }
-  if (!liveKeys.length) { return; }
-  const newKeys = Object.keys(cards);
-  const lost = liveKeys.filter(k => newKeys.indexOf(k) === -1);
-  if (lost.length) {
-    throw new Error('REFUSED: gen.js هيكتب ' + newKeys.length + ' كارت بدل ' + liveKeys.length + ' — كروت ضايعة: ' + lost.join(', '));
-  }
-})();
 
 const outDir = path.join(APP, 'out');
 fs.mkdirSync(outDir, { recursive: true });
@@ -820,6 +1094,10 @@ Object.keys(cards).forEach(id => {
     allItems++;
     const low = ' ' + String(d.q || '').toLowerCase() + ' ';
     let ok = !must.length || must.some(w => low.indexOf(' ' + w) >= 0);
+    if (ok) {
+      const ruleToks = tokens(c.rule.t || '').map(x => x.low);
+      if (!testsRule(d.a, fam, ruleToks)) { ok = false; }
+    }
     /* الاختيارات: ٣ مختلفة، صيغ حقيقية، والإجابة مرة واحدة */
     if (ok) {
       const o = d.o || [];
@@ -832,7 +1110,22 @@ Object.keys(cards).forEach(id => {
     if (ok && !d.why) { ok = false; }
     if (!ok) { bad++; badItems++; }
   });
-  if (bad) { badCards++; if (badSample.length < 8) badSample.push(id + ' (' + bad + ') ' + c.rule.t); }
+  if (bad) {
+    badCards++;
+    if (badSample.length < 8) {
+      badSample.push(id + ' (' + bad + ') ' + c.rule.t + ' | fam=' + c.fam + ' must=' + must.join(','));
+      if (process.env.HK_DEBUG) {
+        (c.drill || []).forEach(d => {
+          if (d.t === 'build') return;
+          const low = ' ' + String(d.q || '').toLowerCase() + ' ';
+          const ruleToks2 = tokens(c.rule.t || '').map(x => x.low);
+          if ((must.length && !must.some(w => low.indexOf(' ' + w) >= 0)) || !testsRule(d.a, fam, ruleToks2)) {
+            console.log('   BAD ITEM', id, '| fam=' + c.fam + ' |', d.q, '| ans', d.a, '| kind', answerKinds(d.a).join('+'));
+          }
+        });
+      }
+    }
+  }
 });
 fs.writeFileSync(path.join(outDir, 'audit.txt'),
   'cards\t' + Object.keys(cards).length +
@@ -855,3 +1148,12 @@ console.log('families', JSON.stringify(famCount, null, 0));
 const first = Object.values(cards)[0];
 console.log('--- sample card ---');
 console.log(JSON.stringify(first, null, 1).slice(0, 1200));
+}
+
+if (require.main === module) { main(); }
+
+module.exports = {
+  stories, buildCard, pickFamily, mustHaveTokens, gatherPool, sentencesOf, tokens,
+  TESTS_MAP, WORD_FAMS, WORD_EXTRA, V, POS, isRuleTitle, isRealOption, cleanOptions,
+  FAMILIES, whyFor
+};

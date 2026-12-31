@@ -34,6 +34,11 @@ if ! node "$SRC/english/cards-build/check-keys.js" "$SRC/english/hk-dcards-data.
   echo "BUILD REFUSED: HK_DCARDS فقد كروت — شوف الأسماء فوق"; exit 5
 fi
 
+# حارس القالب: كلمات القالب لازم تكون من قاعدة الكارت نفسه (28 كارت كانوا بيعرضوا قاعدة درس تاني)
+if ! node "$SRC/english/cards-build/check-formula.js" "$SRC/english/hk-dcards-data.js"; then
+  echo "BUILD REFUSED: قالب كارت مش من قاعدته — شوف الأسماء فوق"; exit 6
+fi
+
 mkdir -p "$WORK/www"
 rm -rf "$WORK/www"; mkdir -p "$WORK/www"
 # نسخ الملفات المستخدمة بس: بنستثني نسخ قديمة/مكررة بتضخم الحزمة وبتلخبط أي مقارنة
