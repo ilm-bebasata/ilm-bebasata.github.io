@@ -255,6 +255,8 @@
   function fail(msg, extra) {
     S.busy = false;
     try { var bx = $("hkimp"); if (bx) { bx.classList.add("on"); } } catch (e) {}
+    /* العنوان مينفعش يفضل «بنقرا الملف…» وفيه كارت مشكلة معروض */
+    try { title("مشكلة"); } catch (e) {}
     body('<div class="card warn"><h3>مشكلة</h3><p>' + esc(msg) + "</p>" + (extra ? '<p class="stat">' + esc(extra) + "</p>" : "") +
       '</div><button class="ghost" id="hkimpBack">رجوع</button>');
     var b = $("hkimpBack"); if (b) b.onclick = stepPick;
