@@ -1,160 +1,178 @@
 {
  "story": "offer",
  "title": "A Difficult Decision",
- "titleAr": "قرار صعب",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
  "count": 21,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "offer-c1-s1",
-   "sentence": "On a hot Tuesday in July, Tamer receives a letter from a company in Dubai.",
+   "sentence": "The letter said three times his salary, and one line at the bottom that Tamer read four times: \"We need your answer before Sunday.\"",
    "svg": "offer-c1-s1.svg",
    "web": "offer-c1-s1_web.png",
-   "web_bytes": 7888
+   "web_bytes": 5728,
+   "slot": "c1-s1"
   },
   {
    "id": "offer-c1-s2",
-   "sentence": "They offer him a job with three times his salary and a flat near the sea.",
+   "sentence": "The position was in Dubai, in a bookshop bigger than his whole street.",
    "svg": "offer-c1-s2.svg",
    "web": "offer-c1-s2_web.png",
-   "web_bytes": 7317
+   "web_bytes": 6360,
+   "slot": "c1-s2"
   },
   {
    "id": "offer-c1-s3",
-   "sentence": "He reads the letter twice, then he puts it in his pocket and says nothing to his wife.",
+   "sentence": "Tamer put the letter in his pocket and said nothing to his wife that night.",
    "svg": "offer-c1-s3.svg",
    "web": "offer-c1-s3_web.png",
-   "web_bytes": 9696
+   "web_bytes": 8251,
+   "slot": "c1-s3"
   },
   {
    "id": "offer-c2-s1",
-   "sentence": "Tamer has a small bookshop in the old street. His father opened it forty years ago.",
+   "sentence": "His shop was forty years old, and his father had opened it with two shelves and a loan.",
    "svg": "offer-c2-s1.svg",
    "web": "offer-c2-s1_web.png",
-   "web_bytes": 7371
+   "web_bytes": 6255,
+   "slot": "c2-s1"
   },
   {
    "id": "offer-c2-s2",
-   "sentence": "The shop does not make much money, but the people of the street know him.",
+   "sentence": "The shop did not make much money, but the street knew him, and the students came every afternoon.",
    "svg": "offer-c2-s2.svg",
    "web": "offer-c2-s2_web.png",
-   "web_bytes": 10001
+   "web_bytes": 6859,
+   "slot": "c2-s2"
   },
   {
    "id": "offer-c2-s3",
-   "sentence": "Every afternoon, students come to read and to ask him about books.",
+   "sentence": "That week the bank sent a second letter, and this one was about the loan.",
    "svg": "offer-c2-s3.svg",
    "web": "offer-c2-s3_web.png",
-   "web_bytes": 10026
+   "web_bytes": 6354,
+   "slot": "c2-s3"
   },
   {
    "id": "offer-c2-s4",
-   "sentence": "He knows every corner, every broken shelf, and the smell of the old paper.",
+   "sentence": "His brother read both letters and said the answer was easy: take the position, sell the shop, and pay everybody.",
    "svg": "offer-c2-s4.svg",
    "web": "offer-c2-s4_web.png",
-   "web_bytes": 7741
+   "web_bytes": 9176,
+   "slot": "c2-s4"
   },
   {
    "id": "offer-c3-s1",
-   "sentence": "At night he tells his wife, Rania, about the letter.",
+   "sentence": "Tamer asked for one week to consider, and the company said yes.",
    "svg": "offer-c3-s1.svg",
    "web": "offer-c3-s1_web.png",
-   "web_bytes": 10899
+   "web_bytes": 5534,
+   "slot": "c3-s1"
   },
   {
    "id": "offer-c3-s2",
-   "sentence": "She is quiet for a long time. Then she asks, \"What do you want?\"",
+   "sentence": "At night he walked around the shop and touched the shelves, and he counted the money in the drawer twice.",
    "svg": "offer-c3-s2.svg",
    "web": "offer-c3-s2_web.png",
-   "web_bytes": 10359
+   "web_bytes": 5754,
+   "slot": "c3-s2"
   },
   {
    "id": "offer-c3-s3",
-   "sentence": "\"I want the money,\" he says. \"But I do not want to be a stranger in my own life.\"",
+   "sentence": "On Thursday an old teacher came in and asked for a book for his grandson, and Tamer found it in two minutes.",
    "svg": "offer-c3-s3.svg",
    "web": "offer-c3-s3_web.png",
-   "web_bytes": 10745
+   "web_bytes": 8072,
+   "slot": "c3-s3"
   },
   {
    "id": "offer-c3-s4",
-   "sentence": "His daughter, who is fifteen, listens from the kitchen door.",
+   "sentence": "\"Nobody else could do that,\" the teacher said, and Tamer smiled and felt worse.",
    "svg": "offer-c3-s4.svg",
    "web": "offer-c3-s4_web.png",
-   "web_bytes": 13379
+   "web_bytes": 7643,
+   "slot": "c3-s4"
   },
   {
    "id": "offer-c4-s1",
-   "sentence": "For three days he cannot sleep. He walks around the shop and touches the shelves.",
+   "sentence": "On Saturday he took the contract to a friend who worked in a bank, and the friend read it slowly.",
    "svg": "offer-c4-s1.svg",
    "web": "offer-c4-s1_web.png",
-   "web_bytes": 6783
+   "web_bytes": 8051,
+   "slot": "c4-s1"
   },
   {
    "id": "offer-c4-s2",
-   "sentence": "On the fourth day, an old teacher comes in and asks for a book for his grandson.",
+   "sentence": "\"Look at page four,\" the friend said. \"For two years you cannot work in a bookshop.\"",
    "svg": "offer-c4-s2.svg",
    "web": "offer-c4-s2_web.png",
-   "web_bytes": 12182
+   "web_bytes": 5673,
+   "slot": "c4-s2"
   },
   {
    "id": "offer-c4-s3",
-   "sentence": "Tamer finds it in two minutes, and the teacher says, \"Nobody else could do that.\"",
+   "sentence": "Tamer read it again and understood: the position was not a job. It was the end of the shop.",
    "svg": "offer-c4-s3.svg",
    "web": "offer-c4-s3_web.png",
-   "web_bytes": 11706
+   "web_bytes": 6047,
+   "slot": "c4-s3"
   },
   {
    "id": "offer-c4-s4",
-   "sentence": "Tamer smiles and decides. He writes a short letter, thanks the company, and says no.",
+   "sentence": "So he wrote a short letter and refused it, and then he wrote a second letter with a different idea.",
    "svg": "offer-c4-s4.svg",
    "web": "offer-c4-s4_web.png",
-   "web_bytes": 8027
+   "web_bytes": 6713,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "offer-c4-s5",
+   "sentence": "The company's shop in Dubai needed Arabic books for its customers, and Tamer knew every book shop in Cairo.",
+   "svg": "offer-c4-s5.svg",
+   "web": "offer-c4-s5_web.png",
+   "web_bytes": 5557,
+   "slot": "c4-s5"
   },
   {
    "id": "offer-c5-s1",
-   "sentence": "But he does not stay the same. He opens a small corner for coffee and puts four chairs outside.",
+   "sentence": "Three weeks later a man from the company came to the shop with a small contract and a long list.",
    "svg": "offer-c5-s1.svg",
    "web": "offer-c5-s1_web.png",
-   "web_bytes": 8186
+   "web_bytes": 6524,
+   "slot": "c5-s1"
   },
   {
    "id": "offer-c5-s2",
-   "sentence": "Young people start to come in the evening, and the shop becomes louder and busier.",
+   "sentence": "It was not three times his salary, but it was honest money for honest work, and the shop stayed open.",
    "svg": "offer-c5-s2.svg",
    "web": "offer-c5-s2_web.png",
-   "web_bytes": 12264
+   "web_bytes": 8601,
+   "slot": "c5-s2"
   },
   {
    "id": "offer-c5-s3",
-   "sentence": "His wife helps him, and his daughter draws a new sign with her own hands.",
+   "sentence": "He opened a corner for coffee, and his daughter drew a new sign with her own hands.",
    "svg": "offer-c5-s3.svg",
    "web": "offer-c5-s3_web.png",
-   "web_bytes": 9622
+   "web_bytes": 7291,
+   "slot": "c5-s3"
   },
   {
    "id": "offer-c5-s4",
-   "sentence": "\"We are not rich,\" he tells Rania one night. \"But this street is ours.\"",
+   "sentence": "In December the shop had its best month in ten years, and the Dubai letter stayed in the drawer.",
    "svg": "offer-c5-s4.svg",
    "web": "offer-c5-s4_web.png",
-   "web_bytes": 10875
+   "web_bytes": 5314,
+   "slot": "c5-s4"
   },
   {
    "id": "offer-c5-s5",
-   "sentence": "In December, the shop has its best month in ten years.",
+   "sentence": "\"We are not rich,\" he told his wife. \"But nobody can close us on page four.\"",
    "svg": "offer-c5-s5.svg",
    "web": "offer-c5-s5_web.png",
-   "web_bytes": 8048
-  },
-  {
-   "id": "offer-c5-s6",
-   "sentence": "Tamer keeps the Dubai letter in a drawer, as a reminder of the road he did not take.",
-   "svg": "offer-c5-s6.svg",
-   "web": "offer-c5-s6_web.png",
-   "web_bytes": 6543
+   "web_bytes": 9151,
+   "slot": "c5-s5"
   }
  ]
 }
