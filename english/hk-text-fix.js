@@ -335,6 +335,8 @@
   var CSS = [
     /* الترقيم: مفيش مسافة قبل العلامة، ومفيش كسر سطر بينها وبين الكلمة */
     '#rText .sent .punct{margin-left:0!important;margin-right:0!important;display:inline!important}',
+    '#rText .sent .w{margin:0 1px!important}',
+    'html #s-read.hk-paged #rText{line-height:1.55!important}',
     '#rText .sent .w.punct{margin:0!important}',
     '#rText .sent .w.hktf-tight{margin-right:0!important}',
     /* زرار الترجمة */

@@ -28,7 +28,8 @@
     s.textContent = [
       /* القارئ بقى شاشة واحدة مقفولة: مفيش سكرول */
       '#s-read.hk-paged.on{display:flex;flex-direction:column;height:100dvh;max-height:100dvh;overflow:hidden;padding-bottom:0}',
-      '#s-read.hk-paged .reader-art{display:none}',
+      '#s-read.hk-paged .reader-art{display:block!important;flex:0 0 auto;width:100%;max-height:32vh;margin:0 auto 6px;overflow:hidden;border-radius:14px}',
+      '#s-read.hk-paged .reader-art svg{width:100%!important;height:auto!important;max-height:32vh;display:block;margin:0 auto}',
       '#s-read.hk-paged #rAudio .audsync,#s-read.hk-paged #rAudio .audcred,#s-read.hk-paged #rAudio .audttl{display:none}',
       '#s-read.hk-paged #rAudio{display:none}',
       '#s-read.hk-paged #rText{flex:1 1 auto;min-height:0;overflow:hidden;margin:0!important;padding:10px 16px!important;font-size:21px!important;line-height:1.9!important}',

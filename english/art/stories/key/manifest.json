@@ -1,0 +1,104 @@
+{
+ "story": "key",
+ "title": "The Missing Key",
+ "titleAr": "المفتاح الضايع",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 13,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "Layla lives with her grandmother in a small flat in Cairo.",
+   "file": "key-c1-s1.png",
+   "svg": "key-c1-s1.svg"
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "Every Friday they buy bread and cheese from the shop on the corner.",
+   "file": "key-c1-s2.png",
+   "svg": "key-c1-s2.svg"
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "Today Layla carries the key in her coat pocket.",
+   "file": "key-c1-s3.png",
+   "svg": "key-c1-s3.svg"
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "At the shop, she puts her hand in her pocket. The key is not there.",
+   "file": "key-c2-s1.png",
+   "svg": "key-c2-s1.svg"
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "\"What is wrong?\" her grandmother asks.",
+   "file": "key-c2-s2.png",
+   "svg": "key-c2-s2.svg"
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "\"I lost the key,\" Layla says. Her face is white.",
+   "file": "key-c2-s3.png",
+   "svg": "key-c2-s3.svg"
+  },
+  {
+   "n": 7,
+   "id": "c3s1",
+   "en": "They walk back home and look at the ground.",
+   "file": "key-c3-s1.png",
+   "svg": "key-c3-s1.svg"
+  },
+  {
+   "n": 8,
+   "id": "c3s2",
+   "en": "They ask the doorman, and he looks under the stairs.",
+   "file": "key-c3-s2.png",
+   "svg": "key-c3-s2.svg"
+  },
+  {
+   "n": 9,
+   "id": "c3s3",
+   "en": "They ask the woman in the first flat, but she has no key.",
+   "file": "key-c3-s3.png",
+   "svg": "key-c3-s3.svg"
+  },
+  {
+   "n": 10,
+   "id": "c4s1",
+   "en": "\"Look in your bag,\" her grandmother says quietly.",
+   "file": "key-c4-s1.png",
+   "svg": "key-c4-s1.svg"
+  },
+  {
+   "n": 11,
+   "id": "c4s2",
+   "en": "Layla opens the small bag and finds the key inside.",
+   "file": "key-c4-s2.png",
+   "svg": "key-c4-s2.svg"
+  },
+  {
+   "n": 12,
+   "id": "c4s3",
+   "en": "\"I am sorry,\" she says, and her grandmother laughs.",
+   "file": "key-c4-s3.png",
+   "svg": "key-c4-s3.svg"
+  },
+  {
+   "n": 13,
+   "id": "c4s4",
+   "en": "They make tea, and the key sits on the table between them.",
+   "file": "key-c4-s4.png",
+   "svg": "key-c4-s4.svg"
+  }
+ ]
+}

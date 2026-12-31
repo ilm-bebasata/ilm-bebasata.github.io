@@ -1,0 +1,90 @@
+{
+ "story": "seat",
+ "title": "A Small Kindness",
+ "titleAr": "لطف صغير",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 11,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "Mariam takes the bus to work every morning at seven.",
+   "file": "seat-c1-s1.png",
+   "svg": "seat-c1-s1.svg"
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "The bus is full, and she stands near the door with her bag.",
+   "file": "seat-c1-s2.png",
+   "svg": "seat-c1-s2.svg"
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "An old woman gets on and looks for a seat.",
+   "file": "seat-c1-s3.png",
+   "svg": "seat-c1-s3.svg"
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "Mariam gives her seat to the woman, and the woman smiles.",
+   "file": "seat-c2-s1.png",
+   "svg": "seat-c2-s1.svg"
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "\"Thank you, my daughter,\" the woman says.",
+   "file": "seat-c2-s2.png",
+   "svg": "seat-c2-s2.svg"
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "Mariam holds the metal bar and stands for twenty minutes.",
+   "file": "seat-c2-s3.png",
+   "svg": "seat-c2-s3.svg"
+  },
+  {
+   "n": 7,
+   "id": "c2s4",
+   "en": "Her feet hurt, but she does not say anything.",
+   "file": "seat-c2-s4.png",
+   "svg": "seat-c2-s4.svg"
+  },
+  {
+   "n": 8,
+   "id": "c3s1",
+   "en": "The next morning, the same woman is at the bus stop.",
+   "file": "seat-c3-s1.png",
+   "svg": "seat-c3-s1.svg"
+  },
+  {
+   "n": 9,
+   "id": "c3s2",
+   "en": "She has a small bag of bread and gives it to Mariam.",
+   "file": "seat-c3-s2.png",
+   "svg": "seat-c3-s2.svg"
+  },
+  {
+   "n": 10,
+   "id": "c3s3",
+   "en": "\"You gave me your seat yesterday,\" she says. \"Take this.\"",
+   "file": "seat-c3-s3.png",
+   "svg": "seat-c3-s3.svg"
+  },
+  {
+   "n": 11,
+   "id": "c3s4",
+   "en": "Mariam laughs, and they sit together all the way to work.",
+   "file": "seat-c3-s4.png",
+   "svg": "seat-c3-s4.svg"
+  }
+ ]
+}

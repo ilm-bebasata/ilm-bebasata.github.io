@@ -1,0 +1,101 @@
+{
+ "story": "letter",
+ "title": "A Letter for Sara",
+ "titleAr": "جواب لسارة",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 11,
+ "sentences": [
+  {
+   "id": "letter-c1-s1",
+   "sentence": "Sara finds a white envelope under the door of her flat.",
+   "svg": "letter-c1-s1.svg",
+   "png": "letter-c1-s1.png",
+   "web": "letter-c1-s1_web.png",
+   "web_bytes": 6652
+  },
+  {
+   "id": "letter-c1-s2",
+   "sentence": "Her name is on it, but there is no stamp.",
+   "svg": "letter-c1-s2.svg",
+   "png": "letter-c1-s2.png",
+   "web": "letter-c1-s2_web.png",
+   "web_bytes": 3546
+  },
+  {
+   "id": "letter-c1-s3",
+   "sentence": "She opens it slowly. Inside is one line in old handwriting.",
+   "svg": "letter-c1-s3.svg",
+   "png": "letter-c1-s3.png",
+   "web": "letter-c1-s3_web.png",
+   "web_bytes": 2786
+  },
+  {
+   "id": "letter-c2-s1",
+   "sentence": "I am sorry for the words I said in the summer.",
+   "svg": "letter-c2-s1.svg",
+   "png": "letter-c2-s1.png",
+   "web": "letter-c2-s1_web.png",
+   "web_bytes": 4588
+  },
+  {
+   "id": "letter-c2-s2",
+   "sentence": "Sara sits on the floor and reads it again.",
+   "svg": "letter-c2-s2.svg",
+   "png": "letter-c2-s2.png",
+   "web": "letter-c2-s2_web.png",
+   "web_bytes": 7229
+  },
+  {
+   "id": "letter-c2-s3",
+   "sentence": "She knows the handwriting. It is her uncle's.",
+   "svg": "letter-c2-s3.svg",
+   "png": "letter-c2-s3.png",
+   "web": "letter-c2-s3_web.png",
+   "web_bytes": 10444
+  },
+  {
+   "id": "letter-c2-s4",
+   "sentence": "They did not speak for two years after that day.",
+   "svg": "letter-c2-s4.svg",
+   "png": "letter-c2-s4.png",
+   "web": "letter-c2-s4_web.png",
+   "web_bytes": 7463
+  },
+  {
+   "id": "letter-c3-s1",
+   "sentence": "She takes a pen and writes three short lines.",
+   "svg": "letter-c3-s1.svg",
+   "png": "letter-c3-s1.png",
+   "web": "letter-c3-s1_web.png",
+   "web_bytes": 7053
+  },
+  {
+   "id": "letter-c3-s2",
+   "sentence": "I am sorry too. Come for lunch on Friday.",
+   "svg": "letter-c3-s2.svg",
+   "png": "letter-c3-s2.png",
+   "web": "letter-c3-s2_web.png",
+   "web_bytes": 7825
+  },
+  {
+   "id": "letter-c3-s3",
+   "sentence": "On Friday, her uncle stands at the door with flowers.",
+   "svg": "letter-c3-s3.svg",
+   "png": "letter-c3-s3.png",
+   "web": "letter-c3-s3_web.png",
+   "web_bytes": 8920
+  },
+  {
+   "id": "letter-c3-s4",
+   "sentence": "They say nothing at first, then they laugh.",
+   "svg": "letter-c3-s4.svg",
+   "png": "letter-c3-s4.png",
+   "web": "letter-c3-s4_web.png",
+   "web_bytes": 8232
+  }
+ ]
+}

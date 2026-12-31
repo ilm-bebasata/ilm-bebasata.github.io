@@ -1,0 +1,83 @@
+{
+ "story": "rain",
+ "title": "Rain on the Window",
+ "titleAr": "مطر على الشباك",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 10,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "It rains all night, and Salma cannot sleep.",
+   "file": "rain-c1-s1.png",
+   "svg": "rain-c1-s1.svg"
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "She sits by the window and listens to the water.",
+   "file": "rain-c1-s2.png",
+   "svg": "rain-c1-s2.svg"
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "Her little brother comes in and sits next to her.",
+   "file": "rain-c1-s3.png",
+   "svg": "rain-c1-s3.svg"
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "\"Are we going to be safe?\" he asks.",
+   "file": "rain-c2-s1.png",
+   "svg": "rain-c2-s1.svg"
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "Salma looks at the street. The water is high, but the house is dry.",
+   "file": "rain-c2-s2.png",
+   "svg": "rain-c2-s2.svg"
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "\"Yes,\" she says. \"Our house is strong. Look at the walls.\"",
+   "file": "rain-c2-s3.png",
+   "svg": "rain-c2-s3.svg"
+  },
+  {
+   "n": 7,
+   "id": "c2s4",
+   "en": "She makes him a warm drink and tells him a funny story.",
+   "file": "rain-c2-s4.png",
+   "svg": "rain-c2-s4.svg"
+  },
+  {
+   "n": 8,
+   "id": "c3s1",
+   "en": "In the morning, the rain stops and the sun comes out.",
+   "file": "rain-c3-s1.png",
+   "svg": "rain-c3-s1.svg"
+  },
+  {
+   "n": 9,
+   "id": "c3s2",
+   "en": "The street is full of water, and the neighbours clean it together.",
+   "file": "rain-c3-s2.png",
+   "svg": "rain-c3-s2.svg"
+  },
+  {
+   "n": 10,
+   "id": "c3s3",
+   "en": "Salma's brother laughs and jumps in a small pool.",
+   "file": "rain-c3-s3.png",
+   "svg": "rain-c3-s3.svg"
+  }
+ ]
+}

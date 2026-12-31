@@ -1,0 +1,83 @@
+{
+ "story": "shop",
+ "title": "The Shop on the Corner",
+ "titleAr": "الدكان اللي على الناصية",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 10,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "Abu Khaled has a small shop on the corner of the street.",
+   "file": "shop-c1-s1.png",
+   "svg": "shop-c1-s1.svg"
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "He sells bread, water, and a few tins.",
+   "file": "shop-c1-s2.png",
+   "svg": "shop-c1-s2.svg"
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "One morning, a big new shop opens across the road.",
+   "file": "shop-c1-s3.png",
+   "svg": "shop-c1-s3.svg"
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "For two weeks, nobody comes to Abu Khaled's shop.",
+   "file": "shop-c2-s1.png",
+   "svg": "shop-c2-s1.svg"
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "He sits alone and counts the tins again and again.",
+   "file": "shop-c2-s2.png",
+   "svg": "shop-c2-s2.svg"
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "\"Maybe I should close,\" he says to his wife.",
+   "file": "shop-c2-s3.png",
+   "svg": "shop-c2-s3.svg"
+  },
+  {
+   "n": 7,
+   "id": "c2s4",
+   "en": "\"Wait a little,\" she says. \"People know your name.\"",
+   "file": "shop-c2-s4.png",
+   "svg": "shop-c2-s4.svg"
+  },
+  {
+   "n": 8,
+   "id": "c3s1",
+   "en": "That evening, the old teacher comes in and buys two loaves.",
+   "file": "shop-c3-s1.png",
+   "svg": "shop-c3-s1.svg"
+  },
+  {
+   "n": 9,
+   "id": "c3s2",
+   "en": "\"His bread is better,\" he tells the neighbours. \"And he is one of us.\"",
+   "file": "shop-c3-s2.png",
+   "svg": "shop-c3-s2.svg"
+  },
+  {
+   "n": 10,
+   "id": "c3s3",
+   "en": "Slowly, the people come back, and Abu Khaled keeps his shop.",
+   "file": "shop-c3-s3.png",
+   "svg": "shop-c3-s3.svg"
+  }
+ ]
+}

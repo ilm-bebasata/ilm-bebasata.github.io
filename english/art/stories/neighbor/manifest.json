@@ -1,0 +1,83 @@
+{
+ "story": "neighbor",
+ "title": "Tea with the Neighbor",
+ "titleAr": "شاي مع الجارة",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 10,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "A new family moves into the flat next to Hassan.",
+   "file": "neighbor-c1-s1.png",
+   "svg": "neighbor-c1-s1.svg"
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "He hears boxes and children all day, and he cannot sleep.",
+   "file": "neighbor-c1-s2.png",
+   "svg": "neighbor-c1-s2.svg"
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "At night he knocks on their door and asks them to be quiet.",
+   "file": "neighbor-c1-s3.png",
+   "svg": "neighbor-c1-s3.svg"
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "The mother opens the door. Her face is tired.",
+   "file": "neighbor-c2-s1.png",
+   "svg": "neighbor-c2-s1.svg"
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "\"I am sorry,\" she says. \"The children are afraid of the dark.\"",
+   "file": "neighbor-c2-s2.png",
+   "svg": "neighbor-c2-s2.svg"
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "Hassan looks at the empty room behind her and says nothing.",
+   "file": "neighbor-c2-s3.png",
+   "svg": "neighbor-c2-s3.svg"
+  },
+  {
+   "n": 7,
+   "id": "c2s4",
+   "en": "He goes home, finds a small lamp, and takes it to them.",
+   "file": "neighbor-c2-s4.png",
+   "svg": "neighbor-c2-s4.svg"
+  },
+  {
+   "n": 8,
+   "id": "c3s1",
+   "en": "The next evening, the mother brings him a cup of tea.",
+   "file": "neighbor-c3-s1.png",
+   "svg": "neighbor-c3-s1.svg"
+  },
+  {
+   "n": 9,
+   "id": "c3s2",
+   "en": "\"The children sleep now,\" she says. \"Thank you.\"",
+   "file": "neighbor-c3-s2.png",
+   "svg": "neighbor-c3-s2.svg"
+  },
+  {
+   "n": 10,
+   "id": "c3s3",
+   "en": "Hassan drinks the tea, and the building feels quiet and warm.",
+   "file": "neighbor-c3-s3.png",
+   "svg": "neighbor-c3-s3.svg"
+  }
+ ]
+}

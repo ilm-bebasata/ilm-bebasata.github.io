@@ -1,0 +1,124 @@
+{
+ "story": "bus",
+ "title": "The Bus Was Late",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 14,
+ "sentences": [
+  {
+   "n": 1,
+   "id": "c1s1",
+   "en": "Omar is a nurse, and today is his first day at a new hospital.",
+   "file": "bus-c1-s1.png",
+   "svg": "bus-c1-s1.svg",
+   "bytes": 7291
+  },
+  {
+   "n": 2,
+   "id": "c1s2",
+   "en": "He wakes up at five and puts on his white shirt.",
+   "file": "bus-c1-s2.png",
+   "svg": "bus-c1-s2.svg",
+   "bytes": 9085
+  },
+  {
+   "n": 3,
+   "id": "c1s3",
+   "en": "\"Do not be late,\" his mother says at the door.",
+   "file": "bus-c1-s3.png",
+   "svg": "bus-c1-s3.svg",
+   "bytes": 10607
+  },
+  {
+   "n": 4,
+   "id": "c2s1",
+   "en": "Ten minutes pass, and the bus does not come.",
+   "file": "bus-c2-s1.png",
+   "svg": "bus-c2-s1.svg",
+   "bytes": 8401
+  },
+  {
+   "n": 5,
+   "id": "c2s2",
+   "en": "\"Is the bus late today?\" he asks an old man.",
+   "file": "bus-c2-s2.png",
+   "svg": "bus-c2-s2.svg",
+   "bytes": 12503
+  },
+  {
+   "n": 6,
+   "id": "c2s3",
+   "en": "\"It is always late on Monday,\" the man says.",
+   "file": "bus-c2-s3.png",
+   "svg": "bus-c2-s3.svg",
+   "bytes": 12503
+  },
+  {
+   "n": 7,
+   "id": "c2s4",
+   "en": "Omar starts to walk, then he runs down the street.",
+   "file": "bus-c2-s4.png",
+   "svg": "bus-c2-s4.svg",
+   "bytes": 7584
+  },
+  {
+   "n": 8,
+   "id": "c3s1",
+   "en": "A yellow taxi stops next to him.",
+   "file": "bus-c3-s1.png",
+   "svg": "bus-c3-s1.svg",
+   "bytes": 8612
+  },
+  {
+   "n": 9,
+   "id": "c3s2",
+   "en": "\"I have no money,\" Omar says.",
+   "file": "bus-c3-s2.png",
+   "svg": "bus-c3-s2.svg",
+   "bytes": 9597
+  },
+  {
+   "n": 10,
+   "id": "c3s3",
+   "en": "\"Get in,\" the driver says. \"I know that hospital.\"",
+   "file": "bus-c3-s3.png",
+   "svg": "bus-c3-s3.svg",
+   "bytes": 10558
+  },
+  {
+   "n": 11,
+   "id": "c4s1",
+   "en": "Omar arrives late, and his face is red.",
+   "file": "bus-c4-s1.png",
+   "svg": "bus-c4-s1.svg",
+   "bytes": 8521
+  },
+  {
+   "n": 12,
+   "id": "c4s2",
+   "en": "The head nurse, Nadia, looks at him and smiles.",
+   "file": "bus-c4-s2.png",
+   "svg": "bus-c4-s2.svg",
+   "bytes": 9351
+  },
+  {
+   "n": 13,
+   "id": "c4s3",
+   "en": "\"It is your first day,\" she says. \"Go and help the man in room two.\"",
+   "file": "bus-c4-s3.png",
+   "svg": "bus-c4-s3.svg",
+   "bytes": 9662
+  },
+  {
+   "n": 14,
+   "id": "c4s4",
+   "en": "At night he calls his mother. \"The bus was late, but the day was good.\"",
+   "file": "bus-c4-s4.png",
+   "svg": "bus-c4-s4.svg",
+   "bytes": 7071
+  }
+ ]
+}
