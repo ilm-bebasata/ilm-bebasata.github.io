@@ -237,7 +237,13 @@ function renderMine(){
   var q=(document.getElementById("mineSearch").value||"").trim().toLowerCase();
   var list=keys.filter(function(k){return !q||k.indexOf(q)>-1||(S.words[k].ar||"").indexOf(q)>-1;});
   var box=document.getElementById("mineList");
-  if(!keys.length){box.innerHTML='<div class="card empty"><span class="big">📚</span>مكتبتك فاضية. افتح قصة، اضغط أي كلمة صعبة، واضغط «أضف الكلمة».</div>';return;}
+  if(!keys.length){
+    /* مكتبة فاضية + بحث: لازم يبان إن البحث هو اللي مالقاش، مش إن المكتبة فاضية */
+    box.innerHTML = q
+      ? '<div class="card empty">مفيش كلمة بالاسم ده</div>'
+      : '<div class="card empty"><span class="big">📚</span>مكتبتك فاضية. افتح قصة، اضغط أي كلمة صعبة، واضغط «أضف الكلمة».</div>';
+    return;
+  }
   if(!list.length){box.innerHTML='<div class="card empty">مفيش كلمة بالبحث ده</div>';return;}
   var html="";
   list.sort().forEach(function(k){
