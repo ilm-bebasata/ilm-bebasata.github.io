@@ -748,6 +748,11 @@ body:has(#s-ex.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-quiz.on) #hk
   #s-read .reader-art{max-height:26vh!important;height:auto!important;overflow:hidden!important;margin:0 auto 4px!important}
   #s-read .reader-art svg{max-height:26vh!important;height:auto!important;width:100%!important}
   #s-read.hk-paged .reader-art{max-height:24vh!important}
+  /* إطارات الصور بين الجمل (.hkra-frame) كانت 416px لكل جملة، فالنص بينزل شاشتين.
+     في العرض بنشيلها خالص بدل ما نسيب فراغ: النص نفسه لازم يبان على أول شاشة. */
+  #s-read .hkra-frame{display:none!important}
+  #s-read .hkra-wrap{display:none!important}
+  #s-read .sent .hkra-frame,#s-read .sent .hkra-wrap{display:none!important}
   #s-lib .hl2-head{margin-bottom:4px!important}
   #s-lib .hl2-cont{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 10px!important}
   #s-lib .hl2-contcv{flex:0 0 auto!important;width:30vw!important;max-height:30vh!important;overflow:hidden!important}
@@ -2641,7 +2646,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=138"></script>
+<script src="hk-build.js?v=139"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
