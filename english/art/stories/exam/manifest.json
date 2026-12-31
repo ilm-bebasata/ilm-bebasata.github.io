@@ -1,195 +1,226 @@
 {
  "story": "exam",
- "title": "The Exam She Failed",
- "titleAr": "الامتحان اللي سقطت فيه",
+ "title": "The Second Attempt",
  "level": "B1",
- "size": [
-  800,
-  450
- ],
- "count": 26,
+ "count": 27,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-B1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "exam-c1-s1",
-   "sentence": "Layla checked the results online and saw that she had failed.",
+   "sentence": "The results went online at midnight, and Bassem did not open the page until morning.",
    "svg": "exam-c1-s1.svg",
    "web": "exam-c1-s1_web.png",
-   "web_bytes": 5698
+   "web_bytes": 6051,
+   "slot": "c1-s1"
   },
   {
    "id": "exam-c1-s2",
-   "sentence": "She had studied for months, and she felt terrible.",
+   "sentence": "He failed English by six marks, and the college he wants needs a pass.",
    "svg": "exam-c1-s2.svg",
    "web": "exam-c1-s2_web.png",
-   "web_bytes": 5273
+   "web_bytes": 6835,
+   "slot": "c1-s2"
   },
   {
    "id": "exam-c1-s3",
-   "sentence": "For two days, she did not want to talk to anyone.",
+   "sentence": "His father pays for a course every month from another country, and Bassem went to nine lessons out of thirty.",
    "svg": "exam-c1-s3.svg",
    "web": "exam-c1-s3_web.png",
-   "web_bytes": 6182
+   "web_bytes": 6426,
+   "slot": "c1-s3"
   },
   {
    "id": "exam-c1-s4",
-   "sentence": "Her friend told her: one exam does not decide your life.",
+   "sentence": "At breakfast his younger brother asks him how it went, and Bassem says: \"Fine. I passed.\"",
    "svg": "exam-c1-s4.svg",
    "web": "exam-c1-s4_web.png",
-   "web_bytes": 9226
+   "web_bytes": 6916,
+   "slot": "c1-s4"
+  },
+  {
+   "id": "exam-c1-s5",
+   "sentence": "The lie is out of his mouth before he decides to tell it.",
+   "svg": "exam-c1-s5.svg",
+   "web": "exam-c1-s5_web.png",
+   "web_bytes": 4944,
+   "slot": "c1-s5"
   },
   {
    "id": "exam-c2-s1",
-   "sentence": "On the third day, Layla opened her old notebook and read her own notes.",
+   "sentence": "For three weeks nothing happens, and he thinks about it less every day.",
    "svg": "exam-c2-s1.svg",
    "web": "exam-c2-s1_web.png",
-   "web_bytes": 5826
+   "web_bytes": 5154,
+   "slot": "c2-s1"
   },
   {
    "id": "exam-c2-s2",
-   "sentence": "She found the same mistake in three places: she had memorised the rules but never used them.",
+   "sentence": "Then his father calls from the airport: he is coming home for a week in August.",
    "svg": "exam-c2-s2.svg",
    "web": "exam-c2-s2_web.png",
-   "web_bytes": 6519
+   "web_bytes": 5535,
+   "slot": "c2-s2"
   },
   {
    "id": "exam-c2-s3",
-   "sentence": "She decided to change the way she studied.",
+   "sentence": "Bassem takes the old exam papers out of his bag and studies them at night, and he tells his brother the truth so that there will be two of them in it.",
    "svg": "exam-c2-s3.svg",
    "web": "exam-c2-s3_web.png",
-   "web_bytes": 6555
+   "web_bytes": 9299,
+   "slot": "c2-s3"
   },
   {
    "id": "exam-c2-s4",
-   "sentence": "Instead of reading, she started to write short stories with the new words.",
+   "sentence": "\"He will ask for the result paper,\" his brother says.",
    "svg": "exam-c2-s4.svg",
    "web": "exam-c2-s4_web.png",
-   "web_bytes": 5962
+   "web_bytes": 7235,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "exam-c2-s5",
+   "sentence": "\"Then I will have one,\" Bassem says, and he does not know yet how.",
+   "svg": "exam-c2-s5.svg",
+   "web": "exam-c2-s5_web.png",
+   "web_bytes": 6371,
+   "slot": "c2-s5"
   },
   {
    "id": "exam-c3-s1",
-   "sentence": "For six months, she wrote one page every night before sleeping.",
+   "sentence": "His father arrives on a Thursday with two bags and a new watch for each of them.",
    "svg": "exam-c3-s1.svg",
    "web": "exam-c3-s1_web.png",
-   "web_bytes": 7688
+   "web_bytes": 9507,
+   "slot": "c3-s1"
   },
   {
    "id": "exam-c3-s2",
-   "sentence": "Her teacher read the pages and corrected them without laughing.",
+   "sentence": "On Friday he asks about the exam, and Bassem says the result is not out yet.",
    "svg": "exam-c3-s2.svg",
    "web": "exam-c3-s2_web.png",
-   "web_bytes": 8943
+   "web_bytes": 7423,
+   "slot": "c3-s2"
   },
   {
    "id": "exam-c3-s3",
-   "sentence": "Layla also began to listen to short news stories in English on the bus.",
+   "sentence": "On Saturday he asks again, and on Sunday Bassem says the website is slow.",
    "svg": "exam-c3-s3.svg",
    "web": "exam-c3-s3_web.png",
-   "web_bytes": 7047
+   "web_bytes": 7857,
+   "slot": "c3-s3"
   },
   {
    "id": "exam-c3-s4",
-   "sentence": "At first, she understood only three words in every sentence.",
+   "sentence": "On Monday his father goes to the school alone and comes back in the afternoon with a printed page in his hand.",
    "svg": "exam-c3-s4.svg",
    "web": "exam-c3-s4_web.png",
-   "web_bytes": 6082
+   "web_bytes": 7299,
+   "slot": "c3-s4"
   },
   {
    "id": "exam-c3-s5",
-   "sentence": "By the fifth month, she understood almost everything.",
+   "sentence": "He puts it on the table without a word, and it is the same paper Bassem has looked at every night for a month.",
    "svg": "exam-c3-s5.svg",
    "web": "exam-c3-s5_web.png",
-   "web_bytes": 5671
+   "web_bytes": 9041,
+   "slot": "c3-s5"
   },
   {
    "id": "exam-c4-s1",
-   "sentence": "She took the exam again in June, in the same hall with the same clock.",
+   "sentence": "\"I knew in June,\" his father says. \"The school sends the result to my phone. I have had it since the first day.\"",
    "svg": "exam-c4-s1.svg",
    "web": "exam-c4-s1_web.png",
-   "web_bytes": 9293
+   "web_bytes": 4980,
+   "slot": "c4-s1"
   },
   {
    "id": "exam-c4-s2",
-   "sentence": "This time she was not afraid of the questions.",
+   "sentence": "Bassem cannot speak, and the room is very quiet.",
    "svg": "exam-c4-s2.svg",
    "web": "exam-c4-s2_web.png",
-   "web_bytes": 7710
+   "web_bytes": 7601,
+   "slot": "c4-s2"
   },
   {
    "id": "exam-c4-s3",
-   "sentence": "She wrote for two hours and left the hall before the others.",
+   "sentence": "\"I did not come home for the result,\" his father says. \"I came to see what you would do with the summer.\"",
    "svg": "exam-c4-s3.svg",
    "web": "exam-c4-s3_web.png",
-   "web_bytes": 10042
+   "web_bytes": 7228,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "exam-c4-s4",
+   "sentence": "He asks one question: \"What will you do with the year?\"",
+   "svg": "exam-c4-s4.svg",
+   "web": "exam-c4-s4_web.png",
+   "web_bytes": 7398,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "exam-c4-s5",
+   "sentence": "Bassem gives the only answer he has prepared for nobody: \"I will take the course again, and I will go to every lesson.\"",
+   "svg": "exam-c4-s5.svg",
+   "web": "exam-c4-s5_web.png",
+   "web_bytes": 7301,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "exam-c4-s6",
+   "sentence": "His father says nothing and carries the paper to the kitchen, and Bassem does not know if this is the end of it.",
+   "svg": "exam-c4-s6.svg",
+   "web": "exam-c4-s6_web.png",
+   "web_bytes": 7883,
+   "slot": "c4-s6"
   },
   {
    "id": "exam-c5-s1",
-   "sentence": "Six weeks later, a small envelope arrived with her name on it.",
+   "sentence": "In September Bassem sits in the same hall with the same clock for a second attempt, and this time he knows every question on the first page.",
    "svg": "exam-c5-s1.svg",
    "web": "exam-c5-s1_web.png",
-   "web_bytes": 5790
+   "web_bytes": 7183,
+   "slot": "c5-s1"
   },
   {
    "id": "exam-c5-s2",
-   "sentence": "She opened it in the kitchen and read the result twice.",
+   "sentence": "He answers the first three and stops, and for a moment he is sure he has forgotten everything.",
    "svg": "exam-c5-s2.svg",
    "web": "exam-c5-s2_web.png",
-   "web_bytes": 7109
+   "web_bytes": 4778,
+   "slot": "c5-s2"
   },
   {
    "id": "exam-c5-s3",
-   "sentence": "She had passed with a high mark.",
+   "sentence": "Then he writes the fourth answer slowly, and the rest comes after it.",
    "svg": "exam-c5-s3.svg",
    "web": "exam-c5-s3_web.png",
-   "web_bytes": 6858
+   "web_bytes": 5771,
+   "slot": "c5-s3"
   },
   {
    "id": "exam-c5-s4",
-   "sentence": "Her mother cried in the kitchen, and her father called all the family.",
+   "sentence": "The second result arrives in a small envelope in January: sixty two marks, and the pass is sixty.",
    "svg": "exam-c5-s4.svg",
    "web": "exam-c5-s4_web.png",
-   "web_bytes": 8653
+   "web_bytes": 5798,
+   "slot": "c5-s4"
   },
   {
    "id": "exam-c5-s5",
-   "sentence": "She called her friend first, then her teacher.",
+   "sentence": "He shows it to his father, who reads it and says one word: \"Enough.\"",
    "svg": "exam-c5-s5.svg",
    "web": "exam-c5-s5_web.png",
-   "web_bytes": 7682
+   "web_bytes": 8095,
+   "slot": "c5-s5"
   },
   {
    "id": "exam-c5-s6",
-   "sentence": "That night she wrote one line in the notebook: failing is a lesson, not a door.",
+   "sentence": "In the shop, above the desk, there is a framed paper with six red marks on it, and it is the first result, not the second.",
    "svg": "exam-c5-s6.svg",
    "web": "exam-c5-s6_web.png",
-   "web_bytes": 7880
-  },
-  {
-   "id": "exam-c5-s7",
-   "sentence": "A year later, she helped her younger cousin with the same exam.",
-   "svg": "exam-c5-s7.svg",
-   "web": "exam-c5-s7_web.png",
-   "web_bytes": 8052
-  },
-  {
-   "id": "exam-c5-s8",
-   "sentence": "She gave her the old notebook and said, \"Read the mistakes first.\"",
-   "svg": "exam-c5-s8.svg",
-   "web": "exam-c5-s8_web.png",
-   "web_bytes": 8524
-  },
-  {
-   "id": "exam-c5-s9",
-   "sentence": "\"And write one page every night,\" she added. \"Even when you are tired.\"",
-   "svg": "exam-c5-s9.svg",
-   "web": "exam-c5-s9_web.png",
-   "web_bytes": 10274
-  },
-  {
-   "id": "exam-c5-s10",
-   "sentence": "The cousin read the notebook for a week and then started her own.",
-   "svg": "exam-c5-s10.svg",
-   "web": "exam-c5-s10_web.png",
-   "web_bytes": 5908
+   "web_bytes": 5685,
+   "slot": "c5-s6"
   }
  ]
 }
