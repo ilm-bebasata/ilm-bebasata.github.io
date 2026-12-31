@@ -419,6 +419,7 @@
 
   window.HKAudio = {
     has: has,
+    finish: finish,
     load: load,
     playChapter: playChapter,
     playSentence: playSentence,
