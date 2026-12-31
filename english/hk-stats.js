@@ -37,7 +37,6 @@
     var srs = (ps && ps.srs) || {};
     var due = 0, box = 0;
     Object.keys(srs).forEach(function (k) { var w = srs[k]; if (!w) { return; } if (w.box < 4) { box++; } if (w.due <= Date.now() && w.box < 4) { due++; } });
-    var st = window.HKSTREAK ? { n: HKSTREAK.n(), best: HKSTREAK.longest() } : { n: 0, best: 0 };
     var stats = (ps && ps.stats) || { quizzes: 0, answered: 0, correct: 0 };
     var a = act(), week = [], wW = 0, wL = 0, i, d;
     for (i = 6; i >= 0; i--) {
@@ -46,7 +45,7 @@
       week.push({ off: i, w: d.w || 0, l: d.l || 0 });
     }
     return { words: words, read: read, all: all, left: Math.max(0, all - read), due: due, box: box,
-      streak: st.n, best: st.best, week: week, weekWords: wW, weekLessons: wL,
+      week: week, weekWords: wW, weekLessons: wL,
       quizzes: stats.quizzes || 0, answered: stats.answered || 0, correct: stats.correct || 0 };
   }
 
@@ -96,8 +95,6 @@
       '<div class="hks-body">' +
         (empty ? '<div class="hks-empty">لسه بدأت — أول درس وهتبدأ الأرقام تظهر هنا.</div>' : '') +
         '<div class="hks-grid">' +
-          '<div class="hks-card"><b>' + ar(d.streak) + '</b><span>يوم متواصل</span></div>' +
-          '<div class="hks-card"><b>' + ar(d.best) + '</b><span>أطول سلسلة</span></div>' +
           '<div class="hks-card"><b>' + ar(d.words) + '</b><span>كلمة في مكتبتك</span></div>' +
           '<div class="hks-card"><b>' + ar(d.due) + '</b><span>كلمة مستنية المراجعة</span></div>' +
           '<div class="hks-card"><b>' + ar(d.read) + '</b><span>درس خلصته</span></div>' +
