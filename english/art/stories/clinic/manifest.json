@@ -1,0 +1,132 @@
+{
+ "story": "clinic",
+ "title": "The New Job",
+ "titleAr": "الشغل الجديد",
+ "level": "A2",
+ "size": [
+  800,
+  450
+ ],
+ "count": 17,
+ "sentences": [
+  {
+   "id": "clinic-c1-s1",
+   "sentence": "Salma is a nurse, and today she starts a new job in a small clinic.",
+   "svg": "clinic-c1-s1.svg",
+   "web": "clinic-c1-s1_web.png",
+   "web_bytes": 6296
+  },
+  {
+   "id": "clinic-c1-s2",
+   "sentence": "She puts on her white coat and stands at the door for a minute.",
+   "svg": "clinic-c1-s2.svg",
+   "web": "clinic-c1-s2_web.png",
+   "web_bytes": 6124
+  },
+  {
+   "id": "clinic-c1-s3",
+   "sentence": "The clinic is hot, and there are twenty people in the waiting room.",
+   "svg": "clinic-c1-s3.svg",
+   "web": "clinic-c1-s3_web.png",
+   "web_bytes": 12270
+  },
+  {
+   "id": "clinic-c2-s1",
+   "sentence": "By ten o'clock, Salma is writing names and taking temperatures alone.",
+   "svg": "clinic-c2-s1.svg",
+   "web": "clinic-c2-s1_web.png",
+   "web_bytes": 7446
+  },
+  {
+   "id": "clinic-c2-s2",
+   "sentence": "An old man cannot breathe well, and his wife is crying.",
+   "svg": "clinic-c2-s2.svg",
+   "web": "clinic-c2-s2_web.png",
+   "web_bytes": 8864
+  },
+  {
+   "id": "clinic-c2-s3",
+   "sentence": "Salma stops writing. She takes the man first, and the other people are angry.",
+   "svg": "clinic-c2-s3.svg",
+   "web": "clinic-c2-s3_web.png",
+   "web_bytes": 11278
+  },
+  {
+   "id": "clinic-c2-s4",
+   "sentence": "\"He cannot wait,\" she says loudly. \"Please sit down.\"",
+   "svg": "clinic-c2-s4.svg",
+   "web": "clinic-c2-s4_web.png",
+   "web_bytes": 11412
+  },
+  {
+   "id": "clinic-c3-s1",
+   "sentence": "The doctor arrives at eleven and sees the old man at once.",
+   "svg": "clinic-c3-s1.svg",
+   "web": "clinic-c3-s1_web.png",
+   "web_bytes": 9763
+  },
+  {
+   "id": "clinic-c3-s2",
+   "sentence": "\"You were right,\" he tells Salma. \"Ten more minutes and he would be in danger.\"",
+   "svg": "clinic-c3-s2.svg",
+   "web": "clinic-c3-s2_web.png",
+   "web_bytes": 9243
+  },
+  {
+   "id": "clinic-c3-s3",
+   "sentence": "The angry woman comes back and says sorry.",
+   "svg": "clinic-c3-s3.svg",
+   "web": "clinic-c3-s3_web.png",
+   "web_bytes": 10012
+  },
+  {
+   "id": "clinic-c3-s4",
+   "sentence": "At noon, the waiting room is quiet, and Salma writes all the names again.",
+   "svg": "clinic-c3-s4.svg",
+   "web": "clinic-c3-s4_web.png",
+   "web_bytes": 7310
+  },
+  {
+   "id": "clinic-c3-s5",
+   "sentence": "She drinks water and looks at the long list with a small smile.",
+   "svg": "clinic-c3-s5.svg",
+   "web": "clinic-c3-s5_web.png",
+   "web_bytes": 7120
+  },
+  {
+   "id": "clinic-c3-s6",
+   "sentence": "The doctor brings her a chair and says, \"Sit. You worked all morning.\"",
+   "svg": "clinic-c3-s6.svg",
+   "web": "clinic-c3-s6_web.png",
+   "web_bytes": 9509
+  },
+  {
+   "id": "clinic-c4-s1",
+   "sentence": "At night, Salma sits in the empty clinic and drinks cold tea.",
+   "svg": "clinic-c4-s1.svg",
+   "web": "clinic-c4-s1_web.png",
+   "web_bytes": 6391
+  },
+  {
+   "id": "clinic-c4-s2",
+   "sentence": "Her feet hurt, and her head is full of names.",
+   "svg": "clinic-c4-s2.svg",
+   "web": "clinic-c4-s2_web.png",
+   "web_bytes": 6975
+  },
+  {
+   "id": "clinic-c4-s3",
+   "sentence": "But she thinks about the old man and his wife, and she smiles.",
+   "svg": "clinic-c4-s3.svg",
+   "web": "clinic-c4-s3_web.png",
+   "web_bytes": 10551
+  },
+  {
+   "id": "clinic-c4-s4",
+   "sentence": "Tomorrow she will come early and write the names before the door opens.",
+   "svg": "clinic-c4-s4.svg",
+   "web": "clinic-c4-s4_web.png",
+   "web_bytes": 7216
+  }
+ ]
+}
