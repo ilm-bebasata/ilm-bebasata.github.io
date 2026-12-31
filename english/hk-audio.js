@@ -366,7 +366,14 @@
       a.addEventListener("loadedmetadata", function () { try { a.currentTime = r.start; } catch (e) {} }, { once: true });
     }
     var p = a.play();
-    if (p && p.catch) p.catch(function () { playing = false; paint(); });
+    if (p && p.catch) p.catch(function () {
+      /* play() بترفض متأخر (ملف 500 / نت وقع): لازم تنتهي بنفس زرار «حاول تاني»
+         والرسالة، مش بعلم صامت. وبنمسح النسخة الفاسدة من الكاش علشان المحاولة التانية تنزّل من جديد. */
+      playing = false;
+      try { delete mem[curId]; } catch (e) {}
+      try { paint(); } catch (e) {}
+      audioFailed(st, btn);
+    });
     playing = true;
     try { if (window.R) R.playing = true; } catch (e) {}
     paint();
@@ -397,7 +404,12 @@
     }
     stopAt = s.end + 0.15;
     var p = a.play();
-    if (p && p.catch) p.catch(function () {});
+    if (p && p.catch) p.catch(function () {
+      playing = false;
+      try { delete mem[curId]; } catch (e) {}
+      try { paint(); } catch (e) {}
+      audioFailed(st, null);
+    });
     playing = true;
     hl(si);
     paint();
