@@ -1,132 +1,170 @@
 {
  "story": "clinic",
  "title": "The New Job",
- "titleAr": "الشغل الجديد",
  "level": "A2",
- "size": [
-  800,
-  450
- ],
- "count": 17,
+ "count": 20,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A2.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "clinic-c1-s1",
    "sentence": "Salma is a nurse, and today she starts a new job in a small clinic.",
    "svg": "clinic-c1-s1.svg",
    "web": "clinic-c1-s1_web.png",
-   "web_bytes": 6296
+   "web_bytes": 5452,
+   "slot": "c1-s1"
   },
   {
    "id": "clinic-c1-s2",
    "sentence": "She puts on her white coat and stands at the door for a minute.",
    "svg": "clinic-c1-s2.svg",
    "web": "clinic-c1-s2_web.png",
-   "web_bytes": 6124
+   "web_bytes": 5392,
+   "slot": "c1-s2"
   },
   {
    "id": "clinic-c1-s3",
    "sentence": "The clinic is hot, and there are twenty people in the waiting room.",
    "svg": "clinic-c1-s3.svg",
    "web": "clinic-c1-s3_web.png",
-   "web_bytes": 12270
+   "web_bytes": 8408,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "clinic-c1-s4",
+   "sentence": "The doctor is late, and the phone on the desk does not stop.",
+   "svg": "clinic-c1-s4.svg",
+   "web": "clinic-c1-s4_web.png",
+   "web_bytes": 3969,
+   "slot": "c1-s4"
   },
   {
    "id": "clinic-c2-s1",
-   "sentence": "By ten o'clock, Salma is writing names and taking temperatures alone.",
+   "sentence": "By ten she is writing names and taking temperatures alone.",
    "svg": "clinic-c2-s1.svg",
    "web": "clinic-c2-s1_web.png",
-   "web_bytes": 7446
+   "web_bytes": 5981,
+   "slot": "c2-s1"
   },
   {
    "id": "clinic-c2-s2",
-   "sentence": "An old man cannot breathe well, and his wife is crying.",
+   "sentence": "An old man cannot breathe well, and his hand is on the wall.",
    "svg": "clinic-c2-s2.svg",
    "web": "clinic-c2-s2_web.png",
-   "web_bytes": 8864
+   "web_bytes": 5567,
+   "slot": "c2-s2"
   },
   {
    "id": "clinic-c2-s3",
-   "sentence": "Salma stops writing. She takes the man first, and the other people are angry.",
+   "sentence": "Salma stops writing. She takes the old man first.",
    "svg": "clinic-c2-s3.svg",
    "web": "clinic-c2-s3_web.png",
-   "web_bytes": 11278
+   "web_bytes": 8034,
+   "slot": "c2-s3"
   },
   {
    "id": "clinic-c2-s4",
-   "sentence": "\"He cannot wait,\" she says loudly. \"Please sit down.\"",
+   "sentence": "The room is angry. A woman shouts: \"We were here before him!\"",
    "svg": "clinic-c2-s4.svg",
    "web": "clinic-c2-s4_web.png",
-   "web_bytes": 11412
+   "web_bytes": 6904,
+   "slot": "c2-s4"
+  },
+  {
+   "id": "clinic-c2-s5",
+   "sentence": "\"He cannot wait,\" Salma says loudly. \"Please sit down.\"",
+   "svg": "clinic-c2-s5.svg",
+   "web": "clinic-c2-s5_web.png",
+   "web_bytes": 8394,
+   "slot": "c2-s5"
   },
   {
    "id": "clinic-c3-s1",
    "sentence": "The doctor arrives at eleven and sees the old man at once.",
    "svg": "clinic-c3-s1.svg",
    "web": "clinic-c3-s1_web.png",
-   "web_bytes": 9763
+   "web_bytes": 8822,
+   "slot": "c3-s1"
   },
   {
    "id": "clinic-c3-s2",
-   "sentence": "\"You were right,\" he tells Salma. \"Ten more minutes and he would be in danger.\"",
+   "sentence": "\"Ten more minutes and he would be in danger,\" he tells her.",
    "svg": "clinic-c3-s2.svg",
    "web": "clinic-c3-s2_web.png",
-   "web_bytes": 9243
+   "web_bytes": 7898,
+   "slot": "c3-s2"
   },
   {
    "id": "clinic-c3-s3",
-   "sentence": "The angry woman comes back and says sorry.",
+   "sentence": "But the woman does not stop. She goes to the manager and tells him about Salma.",
    "svg": "clinic-c3-s3.svg",
    "web": "clinic-c3-s3_web.png",
-   "web_bytes": 10012
+   "web_bytes": 8264,
+   "slot": "c3-s3"
   },
   {
    "id": "clinic-c3-s4",
-   "sentence": "At noon, the waiting room is quiet, and Salma writes all the names again.",
+   "sentence": "The manager puts the paper on Salma's desk. \"There is a list,\" he says. \"You cannot choose.\"",
    "svg": "clinic-c3-s4.svg",
    "web": "clinic-c3-s4_web.png",
-   "web_bytes": 7310
+   "web_bytes": 9185,
+   "slot": "c3-s4"
   },
   {
    "id": "clinic-c3-s5",
-   "sentence": "She drinks water and looks at the long list with a small smile.",
+   "sentence": "Salma reads it and says nothing. At noon the waiting room is quiet, and her feet hurt.",
    "svg": "clinic-c3-s5.svg",
    "web": "clinic-c3-s5_web.png",
-   "web_bytes": 7120
-  },
-  {
-   "id": "clinic-c3-s6",
-   "sentence": "The doctor brings her a chair and says, \"Sit. You worked all morning.\"",
-   "svg": "clinic-c3-s6.svg",
-   "web": "clinic-c3-s6_web.png",
-   "web_bytes": 9509
+   "web_bytes": 6831,
+   "slot": "c3-s5"
   },
   {
    "id": "clinic-c4-s1",
-   "sentence": "At night, Salma sits in the empty clinic and drinks cold tea.",
+   "sentence": "At nine at night the clinic is closing, and Salma is wearing her coat.",
    "svg": "clinic-c4-s1.svg",
    "web": "clinic-c4-s1_web.png",
-   "web_bytes": 6391
+   "web_bytes": 6642,
+   "slot": "c4-s1"
   },
   {
    "id": "clinic-c4-s2",
-   "sentence": "Her feet hurt, and her head is full of names.",
+   "sentence": "The door opens. It is the same woman, and her son is with her. He cannot breathe.",
    "svg": "clinic-c4-s2.svg",
    "web": "clinic-c4-s2_web.png",
-   "web_bytes": 6975
+   "web_bytes": 7698,
+   "slot": "c4-s2"
   },
   {
    "id": "clinic-c4-s3",
-   "sentence": "But she thinks about the old man and his wife, and she smiles.",
+   "sentence": "Salma takes the boy and puts him on the bed. She does not look at the list.",
    "svg": "clinic-c4-s3.svg",
    "web": "clinic-c4-s3_web.png",
-   "web_bytes": 10551
+   "web_bytes": 6827,
+   "slot": "c4-s3"
   },
   {
    "id": "clinic-c4-s4",
-   "sentence": "Tomorrow she will come early and write the names before the door opens.",
+   "sentence": "The woman stands behind her and says quietly: \"Sorry.\"",
    "svg": "clinic-c4-s4.svg",
    "web": "clinic-c4-s4_web.png",
-   "web_bytes": 7216
+   "web_bytes": 8745,
+   "slot": "c4-s4"
+  },
+  {
+   "id": "clinic-c4-s5",
+   "sentence": "\"Sit down,\" Salma says. \"He is first.\"",
+   "svg": "clinic-c4-s5.svg",
+   "web": "clinic-c4-s5_web.png",
+   "web_bytes": 6748,
+   "slot": "c4-s5"
+  },
+  {
+   "id": "clinic-c4-s6",
+   "sentence": "In the morning the manager comes early and finds the paper on his desk. He reads it again, then he puts it in the drawer.",
+   "svg": "clinic-c4-s6.svg",
+   "web": "clinic-c4-s6_web.png",
+   "web_bytes": 7035,
+   "slot": "c4-s6"
   }
  ]
 }
