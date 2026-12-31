@@ -268,7 +268,9 @@
     if (!r) return false;
     var a = audio();
     a.src = d.url;
-    a.onended = function () { finish(); };
+    /* ended معناها الفصل خلص فعلاً: بنتأكد إن الحالة «شغّال» قبل finish،
+       لأن play() ممكن تترفض لثانية (autoplay) وتسيب العلم false والصوت شغال. */
+    a.onended = function () { playing = true; finish(); };
     a.ontimeupdate = onTime;
     stopAt = 0;
     try { a.currentTime = r.start; } catch (e) {}
