@@ -1,0 +1,188 @@
+{
+ "story": "plans",
+ "title": "A Change of Plans",
+ "titleAr": "تغيير في الخطة",
+ "level": "B1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 25,
+ "sentences": [
+  {
+   "id": "plans-c1-s1",
+   "sentence": "Nour had planned to travel on Friday morning to a meeting in another city.",
+   "svg": "plans-c1-s1.svg",
+   "web": "plans-c1-s1_web.png",
+   "web_bytes": 6386
+  },
+  {
+   "id": "plans-c1-s2",
+   "sentence": "She woke up at five, made coffee, and put her papers in a blue folder.",
+   "svg": "plans-c1-s2.svg",
+   "web": "plans-c1-s2_web.png",
+   "web_bytes": 7550
+  },
+  {
+   "id": "plans-c1-s3",
+   "sentence": "At the station, the screen showed one word: cancelled.",
+   "svg": "plans-c1-s3.svg",
+   "web": "plans-c1-s3_web.png",
+   "web_bytes": 6216
+  },
+  {
+   "id": "plans-c1-s4",
+   "sentence": "She stood in front of the screen and read it three times.",
+   "svg": "plans-c1-s4.svg",
+   "web": "plans-c1-s4_web.png",
+   "web_bytes": 6949
+  },
+  {
+   "id": "plans-c2-s1",
+   "sentence": "The woman behind the glass said there was no other train before noon.",
+   "svg": "plans-c2-s1.svg",
+   "web": "plans-c2-s1_web.png",
+   "web_bytes": 9598
+  },
+  {
+   "id": "plans-c2-s2",
+   "sentence": "\"But my meeting is at two,\" Nour said. Her voice was higher than usual.",
+   "svg": "plans-c2-s2.svg",
+   "web": "plans-c2-s2_web.png",
+   "web_bytes": 10838
+  },
+  {
+   "id": "plans-c2-s3",
+   "sentence": "\"There is a bus at nine,\" the woman said. \"It is slower, but it arrives at one.\"",
+   "svg": "plans-c2-s3.svg",
+   "web": "plans-c2-s3_web.png",
+   "web_bytes": 9809
+  },
+  {
+   "id": "plans-c2-s4",
+   "sentence": "Nour bought the ticket and ran to the bus stop outside the station.",
+   "svg": "plans-c2-s4.svg",
+   "web": "plans-c2-s4_web.png",
+   "web_bytes": 6762
+  },
+  {
+   "id": "plans-c3-s1",
+   "sentence": "The bus was old, and the seats were narrow, but it left on time.",
+   "svg": "plans-c3-s1.svg",
+   "web": "plans-c3-s1_web.png",
+   "web_bytes": 6857
+  },
+  {
+   "id": "plans-c3-s2",
+   "sentence": "Next to her sat a man with a box of tomatoes on his knees.",
+   "svg": "plans-c3-s2.svg",
+   "web": "plans-c3-s2_web.png",
+   "web_bytes": 6937
+  },
+  {
+   "id": "plans-c3-s3",
+   "sentence": "He asked her where she was going, and she told him about the meeting.",
+   "svg": "plans-c3-s3.svg",
+   "web": "plans-c3-s3_web.png",
+   "web_bytes": 7512
+  },
+  {
+   "id": "plans-c3-s4",
+   "sentence": "\"You will be there,\" he said. \"The road is long, but the driver is fast.\"",
+   "svg": "plans-c3-s4.svg",
+   "web": "plans-c3-s4_web.png",
+   "web_bytes": 7702
+  },
+  {
+   "id": "plans-c3-s5",
+   "sentence": "She laughed for the first time that morning.",
+   "svg": "plans-c3-s5.svg",
+   "web": "plans-c3-s5_web.png",
+   "web_bytes": 7077
+  },
+  {
+   "id": "plans-c4-s1",
+   "sentence": "The bus arrived at one o'clock, and Nour walked quickly to the office building.",
+   "svg": "plans-c4-s1.svg",
+   "web": "plans-c4-s1_web.png",
+   "web_bytes": 7783
+  },
+  {
+   "id": "plans-c4-s2",
+   "sentence": "She found the room at ten past one, and the meeting had just started.",
+   "svg": "plans-c4-s2.svg",
+   "web": "plans-c4-s2_web.png",
+   "web_bytes": 10877
+  },
+  {
+   "id": "plans-c4-s3",
+   "sentence": "The manager looked at her and said, \"You came. Good.\"",
+   "svg": "plans-c4-s3.svg",
+   "web": "plans-c4-s3_web.png",
+   "web_bytes": 11323
+  },
+  {
+   "id": "plans-c4-s4",
+   "sentence": "She opened the blue folder and spoke for twenty minutes.",
+   "svg": "plans-c4-s4.svg",
+   "web": "plans-c4-s4_web.png",
+   "web_bytes": 10682
+  },
+  {
+   "id": "plans-c5-s1",
+   "sentence": "On the way home, she wrote three lines in her notebook.",
+   "svg": "plans-c5-s1.svg",
+   "web": "plans-c5-s1_web.png",
+   "web_bytes": 5624
+  },
+  {
+   "id": "plans-c5-s2",
+   "sentence": "The first line was: always check the train before you sleep.",
+   "svg": "plans-c5-s2.svg",
+   "web": "plans-c5-s2_web.png",
+   "web_bytes": 18627
+  },
+  {
+   "id": "plans-c5-s3",
+   "sentence": "The second was: a slow bus is better than no bus.",
+   "svg": "plans-c5-s3.svg",
+   "web": "plans-c5-s3_web.png",
+   "web_bytes": 11690
+  },
+  {
+   "id": "plans-c5-s4",
+   "sentence": "The third was: people help you if you tell them your problem.",
+   "svg": "plans-c5-s4.svg",
+   "web": "plans-c5-s4_web.png",
+   "web_bytes": 12148
+  },
+  {
+   "id": "plans-c5-s5",
+   "sentence": "She smiled and closed the notebook.",
+   "svg": "plans-c5-s5.svg",
+   "web": "plans-c5-s5_web.png",
+   "web_bytes": 4601
+  },
+  {
+   "id": "plans-c5-s6",
+   "sentence": "The next morning she arrived at work early and told the manager what happened.",
+   "svg": "plans-c5-s6.svg",
+   "web": "plans-c5-s6_web.png",
+   "web_bytes": 10316
+  },
+  {
+   "id": "plans-c5-s7",
+   "sentence": "He laughed and said, \"Next time, take the bus from the start.\"",
+   "svg": "plans-c5-s7.svg",
+   "web": "plans-c5-s7_web.png",
+   "web_bytes": 9824
+  },
+  {
+   "id": "plans-c5-s8",
+   "sentence": "She wrote that sentence in the notebook too, under the three lines.",
+   "svg": "plans-c5-s8.svg",
+   "web": "plans-c5-s8_web.png",
+   "web_bytes": 5550
+  }
+ ]
+}
