@@ -1,91 +1,122 @@
 {
  "story": "market",
  "title": "At the Market",
- "titleAr": "في السوق",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 11,
+ "count": 14,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "market-c1-s1",
-   "sentence": "Every Saturday, Nour goes with her mother to the old market.",
+   "sentence": "Every Saturday Nour goes with her mother to the old market.",
    "svg": "market-c1-s1.svg",
    "web": "market-c1-s1_web.png",
-   "web_bytes": 10191
+   "web_bytes": 10512,
+   "slot": "c1-s1"
   },
   {
    "id": "market-c1-s2",
    "sentence": "The market is loud: people call, and cars wait at the corner.",
    "svg": "market-c1-s2.svg",
    "web": "market-c1-s2_web.png",
-   "web_bytes": 10864
+   "web_bytes": 17706,
+   "slot": "c1-s2"
   },
   {
    "id": "market-c1-s3",
-   "sentence": "Her mother buys tomatoes, onions, and fresh bread.",
+   "sentence": "Her mother buys tomatoes, onions, and fresh bread, and she pays less than in the big shop.",
    "svg": "market-c1-s3.svg",
    "web": "market-c1-s3_web.png",
-   "web_bytes": 10306
+   "web_bytes": 13138,
+   "slot": "c1-s3"
+  },
+  {
+   "id": "market-c1-s4",
+   "sentence": "The food here is cheap, and the bags are heavy.",
+   "svg": "market-c1-s4.svg",
+   "web": "market-c1-s4_web.png",
+   "web_bytes": 10334,
+   "slot": "c1-s4"
   },
   {
    "id": "market-c2-s1",
-   "sentence": "Nour stops to look at a yellow bird in a cage.",
+   "sentence": "Nour stops to look at a yellow bird in a cage, and she asks the man its price.",
    "svg": "market-c2-s1.svg",
    "web": "market-c2-s1_web.png",
-   "web_bytes": 6904
+   "web_bytes": 10700,
+   "slot": "c2-s1"
   },
   {
    "id": "market-c2-s2",
    "sentence": "When she turns, her mother is not there.",
    "svg": "market-c2-s2.svg",
    "web": "market-c2-s2_web.png",
-   "web_bytes": 4648
+   "web_bytes": 13130,
+   "slot": "c2-s2"
   },
   {
    "id": "market-c2-s3",
-   "sentence": "Her heart beats fast. She wants to cry.",
+   "sentence": "Her heart beats fast, and the bag in her hand feels heavier.",
    "svg": "market-c2-s3.svg",
    "web": "market-c2-s3_web.png",
-   "web_bytes": 5219
+   "web_bytes": 7515,
+   "slot": "c2-s3"
   },
   {
    "id": "market-c2-s4",
-   "sentence": "Then she remembers: \"If we get lost, wait by the bread shop.\"",
+   "sentence": "She wants to cry, and the people are too many.",
    "svg": "market-c2-s4.svg",
    "web": "market-c2-s4_web.png",
-   "web_bytes": 7392
+   "web_bytes": 16607,
+   "slot": "c2-s4"
   },
   {
    "id": "market-c3-s1",
-   "sentence": "She walks to the bread shop and stands still.",
+   "sentence": "Then she remembers the rule: \"If we get lost, wait by the bread shop.\"",
    "svg": "market-c3-s1.svg",
    "web": "market-c3-s1_web.png",
-   "web_bytes": 5882
+   "web_bytes": 9045,
+   "slot": "c3-s1"
   },
   {
    "id": "market-c3-s2",
-   "sentence": "Five minutes later, her mother runs to her and holds her.",
+   "sentence": "She walks to the bread shop and stands still, and she does not move.",
    "svg": "market-c3-s2.svg",
    "web": "market-c3-s2_web.png",
-   "web_bytes": 8518
+   "web_bytes": 6048,
+   "slot": "c3-s2"
   },
   {
    "id": "market-c3-s3",
-   "sentence": "\"You remembered,\" her mother says. \"I am proud of you.\"",
+   "sentence": "Five minutes later her mother runs to her and holds her.",
    "svg": "market-c3-s3.svg",
    "web": "market-c3-s3_web.png",
-   "web_bytes": 9033
+   "web_bytes": 10011,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "market-c4-s1",
+   "sentence": "\"You remembered,\" her mother says. \"I am proud of you.\"",
+   "svg": "market-c4-s1.svg",
+   "web": "market-c4-s1_web.png",
+   "web_bytes": 9169,
+   "slot": "c4-s1"
   },
   {
    "id": "market-c4-s2",
    "sentence": "Her mother buys her a small bread with cheese, and Nour laughs for the first time.",
    "svg": "market-c4-s2.svg",
    "web": "market-c4-s2_web.png",
-   "web_bytes": 8753,
+   "web_bytes": 11266,
    "slot": "c4-s2"
+  },
+  {
+   "id": "market-c4-s3",
+   "sentence": "Next Saturday they go again, and Nour holds her mother's coat the whole time.",
+   "svg": "market-c4-s3.svg",
+   "web": "market-c4-s3_web.png",
+   "web_bytes": 9565,
+   "slot": "c4-s3"
   }
  ]
 }
