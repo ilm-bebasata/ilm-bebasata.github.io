@@ -1,0 +1,90 @@
+{
+ "story": "sea",
+ "title": "The Train to the Sea",
+ "titleAr": "القطر للبحر",
+ "level": "A1",
+ "size": [
+  800,
+  450
+ ],
+ "count": 11,
+ "sentences": [
+  {
+   "id": "sea-c1-s1",
+   "sentence": "Tarek is twelve, and today he takes the train to the sea.",
+   "svg": "sea-c1-s1.svg",
+   "web": "sea-c1-s1_web.png",
+   "web_bytes": 6839
+  },
+  {
+   "id": "sea-c1-s2",
+   "sentence": "His father sits next to him and reads a newspaper.",
+   "svg": "sea-c1-s2.svg",
+   "web": "sea-c1-s2_web.png",
+   "web_bytes": 8866
+  },
+  {
+   "id": "sea-c1-s3",
+   "sentence": "Tarek opens the window and smells salt and fish.",
+   "svg": "sea-c1-s3.svg",
+   "web": "sea-c1-s3_web.png",
+   "web_bytes": 6929
+  },
+  {
+   "id": "sea-c2-s1",
+   "sentence": "When they arrive, the sea is grey and very wide.",
+   "svg": "sea-c2-s1.svg",
+   "web": "sea-c2-s1_web.png",
+   "web_bytes": 4574
+  },
+  {
+   "id": "sea-c2-s2",
+   "sentence": "Tarek runs to the water, then stops and looks back.",
+   "svg": "sea-c2-s2.svg",
+   "web": "sea-c2-s2_web.png",
+   "web_bytes": 6042
+  },
+  {
+   "id": "sea-c2-s3",
+   "sentence": "\"It is cold!\" he shouts, and his father laughs.",
+   "svg": "sea-c2-s3.svg",
+   "web": "sea-c2-s3_web.png",
+   "web_bytes": 8567
+  },
+  {
+   "id": "sea-c2-s4",
+   "sentence": "They swim for an hour and eat bread with cheese.",
+   "svg": "sea-c2-s4.svg",
+   "web": "sea-c2-s4_web.png",
+   "web_bytes": 6418
+  },
+  {
+   "id": "sea-c2-s5",
+   "sentence": "Tarek finds a small shell and puts it in his pocket.",
+   "svg": "sea-c2-s5.svg",
+   "web": "sea-c2-s5_web.png",
+   "web_bytes": 5963
+  },
+  {
+   "id": "sea-c3-s1",
+   "sentence": "On the train home, Tarek sleeps on his father's shoulder.",
+   "svg": "sea-c3-s1.svg",
+   "web": "sea-c3-s1_web.png",
+   "web_bytes": 7617
+  },
+  {
+   "id": "sea-c3-s2",
+   "sentence": "His father looks at him and smiles quietly.",
+   "svg": "sea-c3-s2.svg",
+   "web": "sea-c3-s2_web.png",
+   "web_bytes": 7657
+  },
+  {
+   "id": "sea-c3-s3",
+   "sentence": "\"Next summer we come again,\" he says.",
+   "svg": "sea-c3-s3.svg",
+   "web": "sea-c3-s3_web.png",
+   "web_bytes": 8330
+  }
+ ]
+}

@@ -61,7 +61,7 @@ function hkSegText(x){
      (s · he/she/it · every morning) يفضل جوّه الجملة بـisolate.
      الجملة الإنجليزية الكاملة (أو اللي بين علامتي تنصيص) تنزل سطر لوحدها تحت. */
   var t=String(x==null?"":x);
-  var re=/[A-Za-z0-9][A-Za-z0-9'\u2019.\-\/, ]*[A-Za-z0-9.]|[A-Za-z0-9]/g;
+  var re=/[A-Za-z0-9][A-Za-z0-9'\u2019\-\/, ]*[A-Za-z0-9.]|[A-Za-z0-9]/g;
   var parts=[], blocks=[], last=0, m;
   function isQuoted(s,i,len){
     var a=s.slice(Math.max(0,i-2),i), b=s.slice(i+len,i+len+2);
