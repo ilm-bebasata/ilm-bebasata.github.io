@@ -1,17 +1,18 @@
 /*!
- * حكايات — leveltest.js v1
- * وحدة مستقلة: اختبار تحديد المستوى (TOTAL سؤال بتوزيع ثابت) + تغيير المستوى من غير مسح أي تقدم + مسح صريح.
+ * حكايات — leveltest.js v2
+ * وحدة مستقلة: اختبار تحديد المستوى التكيّفي (بلوك لكل مستوى + صعوبة بتتحرك جوه البلوك)
+ * + تغيير المستوى من غير مسح أي تقدم + مسح صريح.
  * ES5 · ملف واحد · بدون مكتبات · بدون شبكة · localStorage بمفاتيح hk_
  * لا يعدّل index.html ولا يمسح مفاتيح التطبيق (ilm_hakayat_v1).
  */
 (function(){
 "use strict";
-if (window.HKLevelTest && window.HKLevelTest.__v >= 3) return;
+if (window.HKLevelTest && window.HKLevelTest.__v >= 4) return;
 
-var VERSION = 3;
+var VERSION = 4;
 var ORDER = ["A1","A2","B1","B2","C1","C2"];
-var TOTAL = 20; /* ٢٠ سؤال موزعين على الست مستويات */
-var START = 1; /* A2 */
+var TOTAL = 20; /* ٢٠ سؤال، بلوكات لكل مستوى (BLUEPRINT تحت) */
+var START = 0; /* A1: الاختبار بيبدأ من الأسهل */
 
 var K_TEST  = "hk_leveltest_v1";
 var K_PROG  = "hk_progress_v1";
@@ -169,6 +170,34 @@ function t(k){
   return (L[k] !== undefined) ? L[k] : (T.ar[k] !== undefined ? T.ar[k] : k);
 }
 
+/* نصوص الاختبار التكيّفي — برة جدول T عشان تفضل مستقلة */
+var AD = {
+  ar: {
+    homeSub: TOTAL + " سؤال \u00b7 دقيقتين \u00b7 النتيجة A1\u2013C2",
+    note: "الأسئلة بتصعب لما تجاوب صح وبتسهل لما تغلط، ومستواك هو أعلى مستوى تعدّيه.",
+    why: "مستواك = أعلى مستوى عدّيت فيه ٧٠٪ من أسئلته، والاختبار بيقف عند أول مستوى متعديتوش.",
+    blocks: "المستويات",
+    passed: "عدّيته",
+    notPassed: "متعدّاش",
+    left: "إجابات صح"
+  },
+  en: {
+    homeSub: TOTAL + " questions \u00b7 2 minutes \u00b7 A1\u2013C2",
+    note: "Questions get harder when you answer right and easier when you miss. Your level is the highest block you pass.",
+    why: "Your level = the highest block where you got 70% or more. The test stops climbing at the first block you miss.",
+    blocks: "Blocks",
+    passed: "passed",
+    notPassed: "not passed",
+    left: "correct"
+  }
+};
+function ad(k){
+  var L = AD[langKey()] || AD.ar;
+  return (L[k] !== undefined) ? L[k] : (AD.ar[k] !== undefined ? AD.ar[k] : k);
+}
+/* النص الإنجليزي القديم كان مكتوب فيه ١٢ سؤال */
+try { T.en.entrySub = TOTAL + " questions \u00b7 2 minutes \u00b7 A1\u2013C2"; } catch (e) {}
+
 /* ---------- تخزين آمن ---------- */
 function rd(k){
   try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch(e){ return null; }
@@ -315,6 +344,38 @@ var BANK = [
   {id:"C1-10", l:"C1", k:"g", q:"___ the criticism, the policy remained unchanged.", o:["Despite","Although","However","Whereas"], a:0},
   {id:"C2-9", l:"C2", k:"v", q:"The two theories are mutually ___ ; only one of them can be right.", o:["exclusive","exclusion","excluded","excluding"], a:0},
   {id:"C2-10", l:"C2", k:"g", q:"Were it not ___ your help, we would have failed.", o:["for","of","to","with"], a:0},
+
+  /* دفعة إضافية: ٤ أسئلة لكل مستوى — بتدّي البلوك مساحة كافية للأسئلة الإضافية
+     اللي بتتسأل بعد أول بلوك يتعدّى، من غير ما يتكرر سؤال في نفس الاختبار. */
+  {id:"A1-11", l:"A1", k:"v", q:"There ___ a cat under the table.", o:["is","are","have","has"], a:0},
+  {id:"A1-12", l:"A1", k:"v", q:"I ___ TV in the evening.", o:["watch","watches","watching","watched"], a:0},
+  {id:"A1-13", l:"A1", k:"g", q:"Ali gets up at seven. He ___ breakfast with his family.", o:["eat","eats","eating","ate"], a:1},
+  {id:"A1-14", l:"A1", k:"v", q:"How ___ are you? \u2014 I am twenty.", o:["old","big","much","many"], a:0},
+
+  {id:"A2-11", l:"A2", k:"v", q:"Would you like ___ tea?", o:["some","any","a","many"], a:0},
+  {id:"A2-12", l:"A2", k:"v", q:"I ___ my homework when the phone rang.", o:["did","was doing","do","have done"], a:1},
+  {id:"A2-13", l:"A2", k:"g", q:"My sister is much ___ than me.", o:["taller","tall","tallest","more tall"], a:0},
+  {id:"A2-14", l:"A2", k:"v", q:"Tom is interested ___ music.", o:["in","on","at","for"], a:0},
+
+  {id:"B1-11", l:"B1", k:"v", q:"If you ___ hard, you will pass the exam.", o:["study","studied","will study","studying"], a:0},
+  {id:"B1-12", l:"B1", k:"v", q:"She made me ___ the bill.", o:["pay","to pay","paying","paid"], a:0},
+  {id:"B1-13", l:"B1", k:"g", q:"It is the best film I have ever ___.", o:["seen","saw","see","seeing"], a:0},
+  {id:"B1-14", l:"B1", k:"v", q:"We arrived ___ the station at nine.", o:["at","in","on","to"], a:0},
+
+  {id:"B2-11", l:"B2", k:"v", q:"She denied ___ the file.", o:["taking","to take","take","took"], a:0},
+  {id:"B2-12", l:"B2", k:"v", q:"The company ___ a new policy last month.", o:["implemented","implementing","implementation","implement"], a:0},
+  {id:"B2-13", l:"B2", k:"g", q:"Had we known about the delay, we ___ differently.", o:["would have planned","would plan","will plan","had planned"], a:0},
+  {id:"B2-14", l:"B2", k:"v", q:"The results were ___ with the earlier study.", o:["consistent","consist","consistency","consisting"], a:0},
+
+  {id:"C1-11", l:"C1", k:"v", q:"The proposal was rejected on the ___ that it was too costly.", o:["grounds","ground","grounding","grounded"], a:0},
+  {id:"C1-12", l:"C1", k:"v", q:"The committee reached a ___ decision; nobody objected.", o:["unanimous","unanimity","unanimously","unanimousness"], a:0},
+  {id:"C1-13", l:"C1", k:"g", q:"So convincing ___ his argument that everyone agreed.", o:["was","it was","was it","did"], a:0},
+  {id:"C1-14", l:"C1", k:"v", q:"The evidence ___ a clear pattern.", o:["reveals","reveal","revealing","revelation"], a:0},
+
+  {id:"C2-11", l:"C2", k:"v", q:"The minister's statement was ___ with contradictions.", o:["riddled","riddle","riddling","riddles"], a:0},
+  {id:"C2-12", l:"C2", k:"v", q:"Her account was ___ by several witnesses.", o:["corroborated","corroborate","corroborating","corroboration"], a:0},
+  {id:"C2-13", l:"C2", k:"g", q:"Only after the hearing ___ the full extent of the fraud.", o:["did the public learn","the public learned","the public did learn","learned the public"], a:0},
+  {id:"C2-14", l:"C2", k:"v", q:"The paper offers a ___ critique of the methodology.", o:["trenchant","trenchantly","trenchancy","trench"], a:0},
 ];
 function byId(id){
   for (var i = 0; i < BANK.length; i++) if (BANK[i].id === id) return BANK[i];
@@ -359,36 +420,31 @@ function levelRec(p, code){
   return p.levels[code];
 }
 
-/* ---------- المحرك التكيّفي ---------- */
+/* ---------- المحرك: بلوك لكل مستوى + تكيّف جوه البلوك ----------
+   الاختبار ٢٠ سؤال مقسومين بلوكات: A1 ثم A2 ثم B1 ... (BLUEPRINT تحت).
+   جوه البلوك الواحد صعوبة السؤال بتتحرك مع الإجابة: صح = أصعب، غلط = أسهل.
+   البلوك بيتحسب عدّى لو الطالب جاب ٧٠٪ أو أكتر من أسئلته.
+   أول بلوك يتعدّى بيوقف الصعود، وباقي الأسئلة بتفضل في نفس البلوك (فالاختبار ٢٠ سؤال برضه).
+   النتيجة = أعلى بلوك عدّيته، مش مجموع الإجابات الصح. */
+var BLUEPRINT = [["A1",4],["A2",5],["B1",5],["B2",2],["C1",2],["C2",2]]; /* ٤+٥+٥+٢+٢+٢ = ٢٠ */
+var PASS_RATE = 0.7; /* نسبة عدّي البلوك: ٧٠٪ (بتطلع ٧٥–٨٠٪ على أحجام البلوكات دي) */
+
 function newTest(){
-  return {v:1, startedAt:Date.now(), picks:[], answers:[], done:false, result:null, plan:null, seed:(Math.floor(Math.random() * 90000) + (Date.now() % 997))};
+  return {v:2, startedAt:Date.now(), picks:[], answers:[], done:false, result:null,
+          pos:buildPositions(TOTAL), fail:-1, ptrB:-1, ptr:0,
+          seed:(Math.floor(Math.random() * 90000) + (Date.now() % 997))};
 }
 function loadTest(){
   var st = rd(K_TEST);
-  if (!st || st.v !== 1 || !st.picks || !st.plan) return null;
+  /* اختبار النسخة القديمة (توزيع ثابت) مبيتعاشرش — بيبدأ من جديد */
+  if (!st || st.v !== 2) return null;
+  if (!st.picks) st.picks = [];
+  if (!st.answers) st.answers = [];
+  if (typeof st.fail !== "number") st.fail = -1;
+  if (typeof st.ptrB !== "number") st.ptrB = -1;
+  if (typeof st.ptr !== "number") st.ptr = 0;
   if (st.done && !st.result) return null;
   return st;
-}
-function shuffle(n, seed){
-  var a = [], i, j, tmp;
-  for (i = 0; i < n; i++) a.push(i);
-  for (i = n - 1; i > 0; i--) {
-    j = (seed + i * 37 + (i * i * 11)) % (i + 1);
-    tmp = a[i]; a[i] = a[j]; a[j] = tmp;
-  }
-  return a;
-}
-/* ترتيب الخيارات: فيشر-ييتس حقيقي بـMath.random.
-   دالة shuffle القديمة كانت محددة (deterministic) وبتحط الإجابة الصح في المركز الأول
-   بنسبة عالية — اللي بيخمّن «أول اختيار» كان بيطلع A2 وهو مش عارف حاجة. */
-function shuffleOpts(n){
-  var a = [], i, j, t;
-  for (i = 0; i < n; i++) a.push(i);
-  for (i = n - 1; i > 0; i--) {
-    j = Math.floor(Math.random() * (i + 1));
-    t = a[i]; a[i] = a[j]; a[j] = t;
-  }
-  return a;
 }
 function poolFor(lv, kind, used){
   var out = [], i, q;
@@ -401,11 +457,7 @@ function poolFor(lv, kind, used){
   }
   return out;
 }
-/* توزيع ثابت للأسئلة: كل حد بياخد نفس المستويات بنفس العدد، فالدرجة بتتقارن بين الناس،
-   والترتيب من الأسهل للأصعب. الاختيار جوه المستوى بس هو اللي بيتغير بالـseed. */
-var BLUEPRINT = [["A1",5],["A2",4],["B1",4],["B2",3],["C1",2],["C2",2]];
-/* مواضع الإجابة الصح: ٥ لكل موضع من الأربعة (٢٥٪ بالظبط) ومخلوطة —
-   فمستحيل موضع واحد ياخد أكتر من ٣٠٪ في اختبار من ٢٠ سؤال. */
+/* مواضع الإجابة الصح: موزعة بالتساوي ومخلوطة — مفيش موضع بيكسب أكتر من التاني */
 function buildPositions(n){
   var pos = [], i, per = Math.ceil(n / 4);
   for (i = 0; i < 4; i++) { for (var k = 0; k < per && pos.length < n; k++) pos.push(i); }
@@ -419,25 +471,86 @@ function ordWith(q, target){
   for (i = 0; i < q.o.length; i++) { ord.push(i === target ? q.a : others[k++]); }
   return ord;
 }
-function buildPlan(seed){
-  var plan = [], i, j, lv, n, pool, ord;
-  for (i = 0; i < BLUEPRINT.length; i++) {
-    lv = BLUEPRINT[i][0]; n = BLUEPRINT[i][1];
-    pool = poolFor(lv, null, {});
-    ord = shuffle(pool.length, seed + i * 131);
-    for (j = 0; j < n && j < pool.length; j++) plan.push(pool[ord[j]].id);
+/* البلوك اللي بيخص رقم السؤال في الخطة الأصلية */
+function blockOfSlot(i){
+  var acc = 0, b;
+  for (b = 0; b < BLUEPRINT.length; b++) { acc += BLUEPRINT[b][1]; if (i < acc) return b; }
+  return BLUEPRINT.length - 1;
+}
+/* البلوك الحالي: أول بلوك فشل بيمسك باقي الأسئلة */
+function curBlock(st){
+  if (st.fail >= 0) return st.fail;
+  return blockOfSlot(st.answers.length);
+}
+/* الإجابة بتتحسب على البلوك اللي اتسألت فيه، مش على مستوى السؤال */
+function blockStat(st, b){
+  var lv = BLUEPRINT[b][0], n = 0, ok = 0, i, a, q, ab;
+  for (i = 0; i < st.answers.length; i++) {
+    a = st.answers[i];
+    ab = (typeof a.b === "number") ? a.b : -1;
+    if (ab < 0) { q = byId(a.id); ab = q ? ORDER.indexOf(q.l) : -1; }
+    if (ab === b) { n++; if (a.ok) ok++; }
   }
-  return plan;
+  return {l:lv, n:n, ok:ok, need:Math.ceil(PASS_RATE * n)};
+}
+/* بعد كل إجابة: لو البلوك خلص، بنشوف عدّى ولا لأ. أول فشل بيوقف الصعود. */
+function closeBlock(st){
+  if (st.fail >= 0) return;
+  var acc = 0, b, s;
+  for (b = 0; b < BLUEPRINT.length; b++) {
+    acc += BLUEPRINT[b][1];
+    if (st.answers.length === acc) {
+      s = blockStat(st, b);
+      if (s.ok < s.need) st.fail = b;
+      return;
+    }
+  }
+}
+/* جوه البلوك: أقرب سؤال لسه ما اتسألش، ونبدأ من نص المستوى تقريبًا */
+function nearestUnused(pool, ptr, used){
+  var i, d;
+  if (ptr < 0) ptr = 0;
+  if (ptr > pool.length - 1) ptr = pool.length - 1;
+  for (d = 0; d < pool.length; d++) {
+    i = ptr + d;
+    if (i >= 0 && i < pool.length && !used[pool[i].id]) return i;
+    i = ptr - d;
+    if (d && i >= 0 && i < pool.length && !used[pool[i].id]) return i;
+  }
+  return -1;
 }
 function nextQuestion(st){
-  if (!st.plan || !st.plan.length) st.plan = buildPlan(st.seed);
-  if (!st.pos || st.pos.length !== st.plan.length) st.pos = buildPositions(st.plan.length);
+  if (!st.pos || st.pos.length !== TOTAL) st.pos = buildPositions(TOTAL);
   var slot = st.picks.length;
-  if (slot >= st.plan.length) return null;
-  var q = byId(st.plan[slot]);
+  if (slot >= TOTAL) return null;
+  var b = curBlock(st), lv = BLUEPRINT[b][0];
+  var used = {}, i;
+  for (i = 0; i < st.picks.length; i++) used[st.picks[i].id] = 1;
+  /* ترتيب البنك جوه المستوى = من الأسهل للأصعب */
+  var pool = poolFor(lv, null, {});
+  if (st.ptrB !== b) { st.ptrB = b; st.ptr = Math.floor(pool.length * 0.4); }
+  var idx = nearestUnused(pool, st.ptr, used), q;
+  if (idx >= 0) { q = pool[idx]; st.ptr = idx; }
+  else {
+    /* البلوك طويل وخلّص أسئلة مستواه: بنكمّل من المستوى اللي فوقه (أصعب) —
+       عمرنا ما بنكمل بأسئلة أسهل عشان مانرفعش مستوى حد بأسئلة مش من مستواه. */
+    var up = (b + 1 < BLUEPRINT.length) ? poolFor(BLUEPRINT[b + 1][0], null, used) : [];
+    if (up.length) q = up[Math.floor(Math.random() * up.length)];
+    else {
+      var rest = poolFor(null, null, used);
+      if (rest.length) q = rest[Math.floor(Math.random() * rest.length)];
+      else {
+        /* البنك كله اتسأل (مش بيحصل في ٢٠ سؤال): بنعيد سؤال بترتيب خيارات جديد */
+        var lastId = st.picks.length ? st.picks[st.picks.length - 1].id : "", alt = [], j;
+        for (j = 0; j < pool.length; j++) if (pool[j].id !== lastId) alt.push(pool[j]);
+        if (!alt.length) alt = pool;
+        q = alt[Math.floor(Math.random() * alt.length)];
+      }
+    }
+  }
   if (!q) return null;
   var target = (st.pos[slot] || 0) % q.o.length;
-  var pick = {id:q.id, ord:ordWith(q, target)};
+  var pick = {id:q.id, ord:ordWith(q, target), b:b};
   st.picks.push(pick);
   wr(K_TEST, st);
   return pick;
@@ -452,7 +565,10 @@ function answer(st, ch){
   var pick = st.picks[st.answers.length];
   if (!pick) return false;
   var ci = correctIndex(pick), ok = (ch === ci);
-  st.answers.push({id:pick.id, ok:ok ? 1 : 0, ch:ch});
+  st.answers.push({id:pick.id, ok:ok ? 1 : 0, ch:ch, b:pick.b});
+  /* حركة الصعوبة جوه البلوك: صح = سؤال أصعب، غلط = أسهل */
+  st.ptr = st.ptr + (ok ? 1 : -1);
+  closeBlock(st);
   if (st.answers.length >= TOTAL) {
     st.done = true;
     st.result = grade(st);
@@ -461,30 +577,31 @@ function answer(st, ch){
   wr(K_TEST, st);
   return ok;
 }
-/* الدرجة → المستوى: تصاعدي بالتصميم.
-   الشرائح دي اتظبطت على التوزيع الثابت فوق (٥ A1 · ٤ A2 · ٤ B1 · ٣ B2 · ٢ C1 · ٢ C2 = ٢٠ سؤال)،
-   ومفيش أي حالة درجة أعلى فيها بتطلع مستوى أوطى: كل شريحة أعلى من اللي قبلها. */
-var SCORE_BANDS = [[9,"A1"],[12,"A2"],[15,"B1"],[17,"B2"],[18,"C1"],[20,"C2"]];
-function levelForScore(ok){
-  var i;
-  for (i = 0; i < SCORE_BANDS.length; i++) if (ok <= SCORE_BANDS[i][0]) return SCORE_BANDS[i][1];
-  return "C2";
-}
+/* النتيجة: أعلى بلوك عدّى. البلوكات اللي اتسألت كلها بتترجع في blocks للعرض. */
 function grade(st){
-  var per = {}, i, a, q, ok = 0;
+  var per = {}, blocks = [], i, a, q, ok = 0, b, s, last = -1, passed = -1, idx, rate = 0;
   for (i = 0; i < st.answers.length; i++) {
-    a = st.answers[i];
-    q = byId(a.id);
+    a = st.answers[i]; q = byId(a.id);
     if (!q) continue;
     if (!per[q.l]) per[q.l] = {n:0, ok:0};
     per[q.l].n++;
     if (a.ok) { per[q.l].ok++; ok++; }
   }
-  var level = levelForScore(ok), idx = ORDER.indexOf(level);
-  var lo = idx === 0 ? 0 : SCORE_BANDS[idx-1][0] + 1, hi = SCORE_BANDS[idx][0];
-  var frac = (ok - lo + 1) / (hi - lo + 1);
-  return {level:level, ok:ok, total:st.answers.length, per:per,
-          ability:Math.round((idx + Math.max(0, Math.min(1, frac))) * 100) / 100, at:Date.now()};
+  for (b = 0; b < BLUEPRINT.length; b++) {
+    s = blockStat(st, b);
+    if (s.n === 0) continue;
+    s.pass = (s.ok >= s.need) ? 1 : 0;
+    blocks.push(s);
+    last = b;
+  }
+  if (last >= 0 && blocks[blocks.length - 1].pass) passed = last;
+  else passed = last - 1;
+  if (passed < 0) passed = 0;
+  idx = passed;
+  if (per[BLUEPRINT[idx][0]]) rate = per[BLUEPRINT[idx][0]].ok / per[BLUEPRINT[idx][0]].n;
+  return {level:BLUEPRINT[idx][0], ok:ok, total:st.answers.length, per:per, blocks:blocks,
+          passed:idx, failed:(st.fail >= 0 ? st.fail : -1),
+          ability:Math.round((idx + rate) * 100) / 100, at:Date.now()};
 }
 function recordResult(res){
   /* نتيجة الاختبار دليل على المستوى: لازم تفتح المستوى اللي وصله،
@@ -545,7 +662,7 @@ function resetTestProgress(){
 
 /* ---------- ستايل (ثيم غامق، مفيش أسطح بيضاء) ---------- */
 var CSS = [
-"#hklRoot{--bg:var(--surface);--bg2:var(--surface-2);--card:var(--surface-2);--card2:var(--surface-2);--line:var(--surface-3);--ink:var(--ink);--mut:var(--ink-2);--org:var(--ok);--orgink:var(--on-brand);--ok:var(--ok-l);--bad:var(--bad);--gold:var(--warm);",
+"#hklRoot{--bg:#131F24;--bg2:#1B2A31;--card:#1B2A31;--card2:#22323A;--line:#37464F;--ink:#F1F7FB;--mut:#9BB0BA;--org:#58CC02;--orgink:#0B1A10;--ok:#6FDB8B;--bad:#FF8A8A;--gold:#FFC800;",
 "position:fixed;inset:0;z-index:100002;background:var(--bg);color:var(--ink);overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Cairo,'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.6;font-size:16px;}",
 "#hklRoot *{box-sizing:border-box;}",
 "#hklRoot .hkl-wrap{max-width:560px;margin:0 auto;padding:0 16px 40px;}",
@@ -562,8 +679,8 @@ var CSS = [
 "#hklRoot .hkl-btn{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--org);color:var(--orgink);font-size:16px;font-weight:800;border:none;padding:12px 16px;margin:10px 0 0;text-align:center;font-family:inherit;cursor:pointer;}",
 "#hklRoot .hkl-btn:active{opacity:.9;}",
 "#hklRoot .hkl-btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);}",
-"#hklRoot .hkl-btn.danger{background:transparent;color:var(--bad);border:1px solid var(--line);font-weight:700;}",
-"#hklRoot .hkl-btn.ok{background:var(--ok);color:var(--on-brand);}",
+"#hklRoot .hkl-btn.danger{background:transparent;color:var(--bad);border:1px solid #5C333C;font-weight:700;}",
+"#hklRoot .hkl-btn.ok{background:var(--ok);color:#04241a;}",
 "#hklRoot .hkl-btn[disabled]{opacity:.5;}",
 "#hklRoot .hkl-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:0 0 0 6px;}",
 "#hklRoot .hkl-chip b{color:var(--gold);}",
@@ -578,23 +695,23 @@ var CSS = [
 "#hklRoot .hkl-opt:active{border-color:var(--org);}",
 "#hklRoot .hkl-opt .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--card2);color:var(--mut);display:grid;place-items:center;font-size:13px;font-weight:800;}",
 "#hklRoot .hkl-opt .tx{flex:1;min-width:0;text-align:start;}",
-"#hklRoot .hkl-opt.good{border-color:var(--ok);background:var(--surface-2);}",
-"#hklRoot .hkl-opt.bad{border-color:var(--bad);background:var(--surface);}",
-"#hklRoot .hkl-opt.good .n{background:var(--ok);color:var(--on-brand);}",
-"#hklRoot .hkl-opt.bad .n{background:var(--bad);color:var(--on-bad);}",
+"#hklRoot .hkl-opt.good{border-color:var(--ok);background:#16301E;}",
+"#hklRoot .hkl-opt.bad{border-color:var(--bad);background:#2B1620;}",
+"#hklRoot .hkl-opt.good .n{background:var(--ok);color:#04241a;}",
+"#hklRoot .hkl-opt.bad .n{background:var(--bad);color:#2b0d0d;}",
 "#hklRoot .hkl-fb{font-size:14px;font-weight:700;min-height:22px;margin:6px 0 0;}",
 "#hklRoot .hkl-fb.good{color:var(--ok);}",
 "#hklRoot .hkl-fb.bad{color:var(--bad);}",
 "#hklRoot .hkl-lvl{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;color:var(--ink);font-family:inherit;text-align:start;cursor:pointer;}",
 "#hklRoot .hkl-lvl .code{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--gold);}",
-"#hklRoot .hkl-lvl.on{border-color:var(--org);background:var(--surface-2);}",
+"#hklRoot .hkl-lvl.on{border-color:var(--org);background:#16301E;}",
 "#hklRoot .hkl-lvl.on .code{background:var(--org);color:var(--orgink);}",
 "#hklRoot .hkl-lvl .tx{flex:1;min-width:0;}",
 "#hklRoot .hkl-lvl .tx b{display:block;font-size:15px;font-weight:800;}",
 "#hklRoot .hkl-lvl .tx span{display:block;font-size:12.5px;color:var(--mut);}",
 "#hklRoot .hkl-lvl .tick{color:var(--org);font-weight:800;font-size:18px;}",
 "#hklRoot .hkl-big{font-size:56px;font-weight:800;color:var(--gold);line-height:1;margin:6px 0 4px;letter-spacing:1px;}",
-"#hklRoot .hkl-keep{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ok-l);font-size:14px;font-weight:700;margin:12px 0 0;}",
+"#hklRoot .hkl-keep{background:#16301E;border:1px solid #3E7A2A;border-radius:14px;padding:12px 14px;color:#B8F397;font-size:14px;font-weight:700;margin:12px 0 0;}",
 "#hklRoot .hkl-list{list-style:none;margin:8px 0 0;padding:0;}",
 "#hklRoot .hkl-list li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;}",
 "#hklRoot .hkl-list li:last-child{border-bottom:0;}",
@@ -605,12 +722,12 @@ var CSS = [
 "#hklRoot .hkl-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;z-index:3;max-width:90%;text-align:center;}",
 "#hklRoot .hkl-row{display:flex;gap:10px;}",
 "#hklRoot .hkl-row>*{flex:1;}",
-".hkl-entry{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0 0;color:var(--ink);font-family:Cairo,'Segoe UI',Tahoma,sans-serif;box-shadow:0 8px 22px var(--line-2);}",
-".hkl-entry h3{margin:0 0 4px;font-size:16px;font-weight:800;color:var(--ink);}",
-".hkl-entry p{margin:0;font-size:12.5px;color:var(--ink-2);}",
-".hkl-entry .hkl-ebtn{display:block;width:100%;min-height:48px;margin-top:12px;border:none;border-radius:14px;background:var(--ok);color:var(--on-brand);font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--line);}",
-".hkl-entry .hkl-elink{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;background:none;border:none;color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer;}",
-".hkl-entry .hkl-elvl{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--warm);font-weight:700;}",
+".hkl-entry{background:#1B2A31;border:1px solid #37464F;border-radius:20px;padding:16px;margin:12px 0 0;color:#F1F7FB;font-family:Cairo,'Segoe UI',Tahoma,sans-serif;box-shadow:0 8px 22px rgba(11,26,16,.18);}",
+".hkl-entry h3{margin:0 0 4px;font-size:16px;font-weight:800;color:#F1F7FB;}",
+".hkl-entry p{margin:0;font-size:12.5px;color:#9BB0BA;}",
+".hkl-entry .hkl-ebtn{display:block;width:100%;min-height:48px;margin-top:12px;border:none;border-radius:14px;background:#58CC02;color:#0B1A10;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #58A700;}",
+".hkl-entry .hkl-elink{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;background:none;border:none;color:#9BB0BA;font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;padding:6px 0;cursor:pointer;}",
+".hkl-entry .hkl-elvl{display:inline-block;margin-top:10px;font-size:12.5px;color:#FFC800;font-weight:700;}",
 "@media (max-width:360px){#hklRoot{font-size:15px;}#hklRoot .hkl-q{font-size:17px;}}"
 ].join("");
 
@@ -619,6 +736,19 @@ function injectCSS(){
   var s = document.createElement("style");
   s.id = "hklCSS";
   s.appendChild(document.createTextNode(CSS));
+  (document.head || document.documentElement).appendChild(s);
+}
+/* ستايل إضافي منفصل عن CSS الأساسي (عشان تمرير الثيمات ميتعارضش معاه) */
+var CSS2 = [
+"#hklRoot .hkl-list li.ok .ic{color:var(--ok);}",
+"#hklRoot .hkl-list li.no .ic{color:var(--bad);}",
+"#hklRoot .hkl-list li.ok span bdi{color:var(--ok);}"
+].join("");
+function injectCSS2(){
+  if (document.getElementById("hklCSS2")) return;
+  var s = document.createElement("style");
+  s.id = "hklCSS2";
+  s.appendChild(document.createTextNode(CSS2));
   (document.head || document.documentElement).appendChild(s);
 }
 
@@ -770,11 +900,12 @@ function viewHome(){
   var st = loadTest();
   var h = "";
   h += '<h1 class="hkl-h1">' + esc(t("homeTitle")) + '</h1>';
-  h += '<p class="hkl-sub">' + esc(t("entrySub")) + '</p>';
+  h += '<p class="hkl-sub">' + esc(ad("homeSub")) + '</p>';
   h += '<div class="hkl-card">';
   h += '<span class="hkl-chip">' + esc(t("entryCur")) + '<b>' + esc(cur) + '</b></span>';
   h += '<p class="hkl-mut" style="margin:10px 0 0">' + (rec && rec.tests ? esc(t("homeBest")) + '<bdi dir="ltr">' + Math.max(rec.best, rec.last) + " / " + TOTAL + '</bdi>' : esc(t("homeNone"))) + '</p>';
   h += '</div>';
+  h += '<p class="hkl-note" style="margin:0 0 8px">' + esc(ad("note")) + '</p>';
   h += '<button class="hkl-btn" id="hklStart">' + esc(st && !st.done && st.picks.length ? t("resume") : t("start")) + '</button>';
   h += '<button class="hkl-btn ghost" id="hklChange">' + esc(t("change")) + '</button>';
   h += '<button class="hkl-btn danger" id="hklReset">' + esc(t("reset")) + '</button>';
@@ -808,7 +939,9 @@ function viewTest(){
   var pct = Math.round((st.answers.length / TOTAL) * 100);
   var h = "";
   h += '<div class="hkl-bar"><i style="width:' + pct + '%"></i></div>';
-  h += '<div class="hkl-count"><span>' + esc(t("q")) + " " + n + " " + esc(t("of")) + " " + TOTAL + '</span><span>' + esc(q.l) + '</span></div>';
+  var okSoFar = 0;
+  for (var ai = 0; ai < st.answers.length; ai++) if (st.answers[ai].ok) okSoFar++;
+  h += '<div class="hkl-count"><span>' + esc(t("q")) + " " + n + " " + esc(t("of")) + " " + TOTAL + '</span><span>' + (st.answers.length ? '<bdi dir="ltr">' + okSoFar + ' / ' + st.answers.length + '</bdi> ' + esc(ad("left")) : '') + '</span></div>';
   h += '<div class="hkl-card" style="margin-top:14px">';
   h += '<p class="hkl-kicker">' + esc(q.k === "g" ? t("reading") : t("vocab")) + '</p>';
   h += '<p class="hkl-q"><bdi dir="ltr">' + esc(q.q).replace(/_{3,}/g, '<span class="blk"></span>') + '</bdi></p>';
@@ -864,6 +997,13 @@ function viewResult(){
   h += '<p class="hkl-mut"><bdi dir="ltr">' + res.ok + " / " + res.total + '</bdi> · ' + esc(t("score")) + '</p>';
   h += '</div>';
   h += '<div class="hkl-card"><p style="margin:0;font-size:15px">' + esc(resultText(res.level)) + '</p></div>';
+  var bl = "", bi, bs;
+  for (bi = 0; bi < (res.blocks || []).length; bi++) {
+    bs = res.blocks[bi];
+    bl += '<li class="' + (bs.pass ? "ok" : "no") + '"><span class="ic">' + (bs.pass ? "\u2713" : "\u2717") + '</span><span><bdi dir="ltr">' + esc(bs.l) + '</bdi> \u2014 <bdi dir="ltr">' + bs.ok + "/" + bs.n + '</bdi> \u00b7 ' + esc(bs.pass ? ad("passed") : ad("notPassed")) + '</span></li>';
+  }
+  if (bl) h += '<div class="hkl-card"><p class="hkl-kicker">' + esc(ad("blocks")) + '</p><ul class="hkl-list">' + bl + '</ul></div>';
+  h += '<p class="hkl-note">' + esc(ad("why")) + '</p>';
   h += '<p class="hkl-note">' + esc(keepLine()) + '</p>';
   var goOk = canGo(res.level);
   if (goOk) {
@@ -1023,6 +1163,7 @@ function mountEntry(){
 /* ---------- تشغيل ---------- */
 function init(){
   injectCSS();
+  injectCSS2();
   var stored = null;
   try { stored = localStorage.getItem(K_LEVEL); } catch(e){}
   if (stored && ORDER.indexOf(stored) >= 0) {
@@ -1053,7 +1194,9 @@ window.HKLevelTest = {
   currentLevel: currentLevel,
   counts: appCounts,
   questions: function(){ return BANK.slice(0); },
-  grade: grade
+  grade: grade,
+  /* نقطة اختبار للمراجعة بس — مالهاش أي واجهة في التطبيق */
+  _engine: {newTest:newTest, next:nextQuestion, answer:answer, grade:grade, plan:function(){ return BLUEPRINT.slice(0); }}
 };
 
 if (document.readyState === "loading") {
