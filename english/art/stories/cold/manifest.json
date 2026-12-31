@@ -1,83 +1,138 @@
 {
  "story": "cold",
  "title": "A Cold Morning",
- "titleAr": "صبح بارد",
  "level": "A1",
- "size": [
-  800,
-  450
- ],
- "count": 10,
+ "count": 16,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A1.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "cold-c1-s1",
    "sentence": "The winter is very cold this year, and the flat has no heater.",
    "svg": "cold-c1-s1.svg",
    "web": "cold-c1-s1_web.png",
-   "web_bytes": 6458
+   "web_bytes": 7917,
+   "slot": "c1-s1"
   },
   {
    "id": "cold-c1-s2",
    "sentence": "Dina puts on two jackets and makes tea for her son.",
    "svg": "cold-c1-s2.svg",
    "web": "cold-c1-s2_web.png",
-   "web_bytes": 8343
+   "web_bytes": 8588,
+   "slot": "c1-s2"
   },
   {
    "id": "cold-c1-s3",
-   "sentence": "He cannot sleep, so she gives him her blanket.",
+   "sentence": "He cannot sleep, so she puts her coat on his bed.",
    "svg": "cold-c1-s3.svg",
    "web": "cold-c1-s3_web.png",
-   "web_bytes": 8647
+   "web_bytes": 8201,
+   "slot": "c1-s3"
   },
   {
    "id": "cold-c1-s4",
-   "sentence": "In the morning, she counts her money on the table.",
+   "sentence": "Outside, the clouds are low and grey over the street.",
    "svg": "cold-c1-s4.svg",
    "web": "cold-c1-s4_web.png",
-   "web_bytes": 6082
+   "web_bytes": 7191,
+   "slot": "c1-s4"
   },
   {
    "id": "cold-c2-s1",
-   "sentence": "There is enough for food, but not for a heater.",
+   "sentence": "In the morning she counts her money on the table.",
    "svg": "cold-c2-s1.svg",
    "web": "cold-c2-s1_web.png",
-   "web_bytes": 6953
+   "web_bytes": 6707,
+   "slot": "c2-s1"
   },
   {
    "id": "cold-c2-s2",
-   "sentence": "She knocks on her neighbour's door and asks a question.",
+   "sentence": "There is enough for food, but not for a heater.",
    "svg": "cold-c2-s2.svg",
    "web": "cold-c2-s2_web.png",
-   "web_bytes": 6946
+   "web_bytes": 7222,
+   "slot": "c2-s2"
   },
   {
    "id": "cold-c2-s3",
-   "sentence": "\"Can I clean your house this week?\" she asks.",
+   "sentence": "Her neighbour is busy that day and looks angry at the door.",
    "svg": "cold-c2-s3.svg",
    "web": "cold-c2-s3_web.png",
-   "web_bytes": 9102
+   "web_bytes": 9768,
+   "slot": "c2-s3"
   },
   {
    "id": "cold-c2-s4",
-   "sentence": "Her neighbour says yes, and Dina works for three days.",
+   "sentence": "But Dina asks anyway: \"Can I clean your house this week?\"",
    "svg": "cold-c2-s4.svg",
    "web": "cold-c2-s4_web.png",
-   "web_bytes": 10013
+   "web_bytes": 10065,
+   "slot": "c2-s4"
   },
   {
    "id": "cold-c3-s1",
-   "sentence": "She buys a small heater and puts it in her son's room.",
+   "sentence": "The neighbour says yes, and Dina works for three days.",
    "svg": "cold-c3-s1.svg",
    "web": "cold-c3-s1_web.png",
-   "web_bytes": 6609
+   "web_bytes": 10035,
+   "slot": "c3-s1"
   },
   {
    "id": "cold-c3-s2",
-   "sentence": "That night, he sleeps, and she sits beside him and smiles.",
+   "sentence": "On the last day the neighbour pays her and gives her an old blanket too.",
    "svg": "cold-c3-s2.svg",
    "web": "cold-c3-s2_web.png",
-   "web_bytes": 7286
+   "web_bytes": 8780,
+   "slot": "c3-s2"
+  },
+  {
+   "id": "cold-c3-s3",
+   "sentence": "Dina buys a small heater and puts it in her son's room.",
+   "svg": "cold-c3-s3.svg",
+   "web": "cold-c3-s3_web.png",
+   "web_bytes": 7076,
+   "slot": "c3-s3"
+  },
+  {
+   "id": "cold-c3-s4",
+   "sentence": "That night he sleeps, and the room is warm for the first time.",
+   "svg": "cold-c3-s4.svg",
+   "web": "cold-c3-s4_web.png",
+   "web_bytes": 5386,
+   "slot": "c3-s4"
+  },
+  {
+   "id": "cold-c4-s1",
+   "sentence": "At two in the morning she finds her coat on her own bed.",
+   "svg": "cold-c4-s1.svg",
+   "web": "cold-c4-s1_web.png",
+   "web_bytes": 7840,
+   "slot": "c4-s1"
+  },
+  {
+   "id": "cold-c4-s2",
+   "sentence": "Her son woke up, saw her cold, and gave it back to her.",
+   "svg": "cold-c4-s2.svg",
+   "web": "cold-c4-s2_web.png",
+   "web_bytes": 8785,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "cold-c4-s3",
+   "sentence": "She puts it on and sits next to the heater for a minute.",
+   "svg": "cold-c4-s3.svg",
+   "web": "cold-c4-s3_web.png",
+   "web_bytes": 6886,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "cold-c4-s4",
+   "sentence": "The winter is still cold, but the flat is not.",
+   "svg": "cold-c4-s4.svg",
+   "web": "cold-c4-s4_web.png",
+   "web_bytes": 8848,
+   "slot": "c4-s4"
   }
  ]
 }
