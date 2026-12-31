@@ -2,6 +2,16 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+/* لينك استرجاع كلمة السر من Supabase بيرجع على الدومين الرئيسي (Site URL)، مش على
+   تطبيق حكايات — فالتوكن كان بيضيع. بنحوّله للتطبيق بنفس الـhash قبل ما الصفحة ترسم. */
+(function () {
+  var h = location.hash || "";
+  if (h.indexOf("access_token=") > -1 || h.indexOf("error_description=") > -1 || /^#error(_code)?=/.test(h)) {
+    location.replace("/english/index.html" + h);
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>علم ببساطة | شرح علوم بالعربي، كيمياء وصحة، وألعاب تعليمية مجانية</title>
 <meta name="description" content="علم ببساطة: شرح مبسّط ودقيق للكيمياء والعلوم والصحة العامة بالعربي، فيديوهات وShorts، ألعاب وتطبيقات تعليمية مجانية، وكروت مذاكرة للتحميل.">

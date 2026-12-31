@@ -1215,8 +1215,11 @@
     saveSession(makeSession({ access_token: p.access_token, refresh_token: p.refresh_token, expires_in: p.expires_in }));
     /* رجوع من لينك استرجاع كلمة السر */
     if (p.type === "recovery") {
+      /* openPanel() بيحط ST.view = "chat"، فبنفتح اللوحة يدوي عشان شاشة
+         كلمة السر الجديدة تفضل ظاهرة */
+      UI.overlay.classList.remove("hk-hide");
+      document.documentElement.classList.add("hk-lock");
       ST.view = "newpass";
-      openPanel();
       render();
       syncAcct();
       return true;
