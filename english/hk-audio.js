@@ -14,7 +14,7 @@
   ];
   var NET_TIMEOUT = 7000;   /* مهلة قصيرة: مفيش انتظار للأبد ورا «بنجهّز الصوت…» */
   /* v3: تسجيلات الحوارات اتولدت من جديد (الأسطر الرقمية اللي كانت من غير توقيت) */
-  var CACHE = "hk-audio-v3";
+  var CACHE = "hk-audio-v4";
   var ids = window.HK_AUDIO_IDS || [];
   var mem = {};       // id -> {url, map, total, words}
   var wmap = {};      // id -> { "ch:si" -> [{w,start,end}] }  (توقيت الكلمات، بيتحمّل مرة واحدة)
@@ -41,7 +41,7 @@
     if (window.caches && caches.keys) {
       caches.keys().then(function (ks) {
         for (var i = 0; i < ks.length; i++) {
-          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v2") { caches.delete(ks[i]); }
+          if (ks[i] === "hk-audio-v1" || ks[i] === "hk-audio-v1-old" || ks[i] === "hk-audio-v2" || ks[i] === "hk-audio-v3") { caches.delete(ks[i]); }
         }
       }).catch(function () {});
     }
@@ -226,6 +226,16 @@
   function hlClear() {
     var n = document.querySelectorAll("#rText .sent.on");
     for (var i = 0; i < n.length; i++) n[i].classList.remove("on");
+  }
+
+  /* هل السطر ده (فصل/رقم) عنده توقيت في ملف التسجيل؟ */
+  function hasTiming(st, ch, si) {
+    if (!st) { return false; }
+    var aid = aidFor(st.id, ch);
+    if (!aid || !mem[aid]) { return false; }
+    var map = (mem[aid] && mem[aid].map) || [];
+    for (var i = 0; i < map.length; i++) { if (map[i].ch === ch && map[i].si === si) { return true; } }
+    return false;
   }
 
   function hl(si) {
@@ -512,9 +522,15 @@
          سطر التسجيل كمان. في القارئ العادي سيبنا الكلمة لزرارها زي ما هو. */
       var onWord = !!t.closest(".w");
       var isDlg = !!(sen.classList && sen.classList.contains("hkdv"));
-      if (!onWord || isDlg) {
+      var si0 = +sen.dataset.s;
+      /* سطر من غير توقيت بيتاخد هنا كمان (مش في القارئ بس): قبل كده الضغطة على كلمة
+         في قصة كانت بتروح لهاندلر app.v5 اللي بيشغّل الفصل كله، فـonTime كان
+         بيحرّك التظليل لسطر تاني والتظليل الصح مبيظهرش. */
+      var timed0 = true;
+      try { timed0 = hasTiming(R.story, R.ch, si0); } catch (x) { timed0 = true; }
+      if (!onWord || isDlg || !timed0) {
         e.preventDefault(); e.stopPropagation();
-        var si = +sen.dataset.s;
+        var si = si0;
         var pr = playSentence(R.story, R.ch, si);
         /* سطر من غير تسجيل: منسيبش التظليل يتحرك مع صوت شغال من قبل، وبنقولها بهدوء */
         if (pr && pr.then) {
@@ -532,6 +548,11 @@
               var sn = ch0 && ch0.sentences && ch0.sentences[si];
               txt = (sn && sn.en) || sen.textContent || "";
             } catch (x) { txt = sen.textContent || ""; }
+            /* ممنوع صوتين على نفس السطر: لو فيه توقيت للسطر ده يبقى التسجيل هو اللي يتشغّل،
+               ومفيش TTS خالص — حتى لو playSentence رجعت false لسبب تاني. */
+            var timed = false;
+            try { timed = hasTiming(R.story, R.ch, si); } catch (x) { timed = false; }
+            if (timed) { return; }
             var hasTts = false;
             try { hasTts = !!(window.speechSynthesis); } catch (x) {}
             if (hasTts && txt) {
@@ -576,6 +597,7 @@
 
   window.HKAudio = {
     has: has,
+    hasTiming: hasTiming,
     finish: finish,
     load: load,
     playChapter: playChapter,

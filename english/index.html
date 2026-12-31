@@ -751,6 +751,15 @@ body:has(#s-ex.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-quiz.on) #hk
   /* إطارات الصور بين الجمل (.hkra-frame) كانت 416px لكل جملة، فالنص بينزل شاشتين.
      في العرض بنشيلها خالص بدل ما نسيب فراغ: النص نفسه لازم يبان على أول شاشة. */
   #s-read .hkra-frame{display:none!important}
+  /* في العرض: هيدر أصغر وشريط الترجمة سطر واحد، عشان الجملة كاملة تدخل في 390 */
+  #s-read .rhead{padding:2px 8px!important;min-height:0!important}
+  #s-read .rhead .ttl{font-size:12px!important;line-height:1.2!important}
+  #s-read .rhead #rChap{font-size:10.5px!important;line-height:1.2!important}
+  #s-read .hktf-bar,#s-read [class*="hktf"]{margin:2px 6px!important;padding:3px 8px!important;min-height:0!important}
+  #s-read .hktf-bar h3,#s-read .hktf-bar .hktf-t,#s-read [class*="hktf"] h3{display:none!important}
+  #s-read .hktf-bar button,#s-read [class*="hktf"] button{padding:5px 10px!important;font-size:12px!important;min-height:0!important}
+  #s-read .reader-art{max-height:18vh!important}
+  #s-read.hk-paged .reader-art{max-height:16vh!important}
   #s-read .hkra-wrap{display:none!important}
   #s-read .sent .hkra-frame,#s-read .sent .hkra-wrap{display:none!important}
   #s-lib .hl2-head{margin-bottom:4px!important}
@@ -2646,7 +2655,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=7"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=140"></script>
+<script src="hk-build.js?v=141"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2766,7 +2775,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script src="hk-defer.js?v=20"></script>
 <script defer src="hk-covers.js?v=5"></script>
 <script defer src="hk-audio-ids.js?v=6"></script>
-<script defer src="hk-audio.js?v=22"></script>
+<script defer src="hk-audio.js?v=23"></script>
 <script defer src="hk-next.js?v=4"></script>
 <script defer src="hk-sounds.js?v=8"></script>
 <script defer src="hk-onb-legacy.js?v=2"></script>
