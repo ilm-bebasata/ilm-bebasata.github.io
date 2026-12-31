@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 11,
+ "count": 13,
  "sentences": [
   {
    "id": "lesson-c1-s1",
@@ -85,6 +85,22 @@
    "svg": "lesson-c3-s3.svg",
    "web": "lesson-c3-s3_web.png",
    "web_bytes": 8061
+  },
+  {
+   "id": "lesson-c4-s2",
+   "sentence": "Kareem stands up, and his hands are cold, and the class is quiet.",
+   "svg": "lesson-c4-s2.svg",
+   "web": "lesson-c4-s2_web.png",
+   "web_bytes": 9268,
+   "slot": "c4-s2"
+  },
+  {
+   "id": "lesson-c4-s4",
+   "sentence": "The class claps, and Rana laughs and says: \"It is possible.\"",
+   "svg": "lesson-c4-s4.svg",
+   "web": "lesson-c4-s4_web.png",
+   "web_bytes": 8791,
+   "slot": "c4-s4"
   }
  ]
 }

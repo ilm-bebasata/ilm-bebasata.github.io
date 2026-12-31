@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 10,
+ "count": 11,
  "sentences": [
   {
    "id": "neighbor-c1-s1",
@@ -78,6 +78,14 @@
    "svg": "neighbor-c3-s3.svg",
    "web": "neighbor-c3-s3_web.png",
    "web_bytes": 6860
+  },
+  {
+   "id": "neighbor-c4-s4",
+   "sentence": "So on Friday he visits them again, and now the noise does not wake him. One small lamp changed the whole building.",
+   "svg": "neighbor-c4-s4.svg",
+   "web": "neighbor-c4-s4_web.png",
+   "web_bytes": 8809,
+   "slot": "c4-s4"
   }
  ]
 }

@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 10,
+ "count": 12,
  "sentences": [
   {
    "n": 1,
@@ -98,6 +98,24 @@
    "svg": "rain-c3-s3.svg",
    "web": "rain-c3-s3_web.png",
    "web_bytes": 9009
+  },
+  {
+   "id": "rain-c4-s4",
+   "en": "\"You were afraid,\" Salma says.",
+   "svg": "rain-c4-s4.svg",
+   "web": "rain-c4-s4_web.png",
+   "web_bytes": 8438,
+   "file": "rain-c4-s4.png",
+   "slot": "c4-s4"
+  },
+  {
+   "id": "rain-c4-s5",
+   "en": "\"I was cold,\" he says. \"That is different.\"",
+   "svg": "rain-c4-s5.svg",
+   "web": "rain-c4-s5_web.png",
+   "web_bytes": 8167,
+   "file": "rain-c4-s5.png",
+   "slot": "c4-s5"
   }
  ]
 }

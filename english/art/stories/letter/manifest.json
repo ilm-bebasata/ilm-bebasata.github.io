@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 11,
+ "count": 13,
  "sentences": [
   {
    "id": "letter-c1-s1",
@@ -96,6 +96,22 @@
    "png": "letter-c3-s4.png",
    "web": "letter-c3-s4_web.png",
    "web_bytes": 8232
+  },
+  {
+   "id": "letter-c4-s3",
+   "sentence": "They eat lunch, and he tells her about the visit he wanted to make.",
+   "svg": "letter-c4-s3.svg",
+   "web": "letter-c4-s3_web.png",
+   "web_bytes": 9668,
+   "slot": "c4-s3"
+  },
+  {
+   "id": "letter-c4-s4",
+   "sentence": "Now he comes every Friday, and the letters are not needed any more.",
+   "svg": "letter-c4-s4.svg",
+   "web": "letter-c4-s4_web.png",
+   "web_bytes": 8843,
+   "slot": "c4-s4"
   }
  ]
 }

@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 11,
+ "count": 12,
  "sentences": [
   {
    "id": "sea-c1-s1",
@@ -85,6 +85,14 @@
    "svg": "sea-c3-s3.svg",
    "web": "sea-c3-s3_web.png",
    "web_bytes": 8330
+  },
+  {
+   "id": "sea-c4-s1",
+   "sentence": "In the evening they eat fish in a small restaurant.",
+   "svg": "sea-c4-s1.svg",
+   "web": "sea-c4-s1_web.png",
+   "web_bytes": 9080,
+   "slot": "c4-s1"
   }
  ]
 }

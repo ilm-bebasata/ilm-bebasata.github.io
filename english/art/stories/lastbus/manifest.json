@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 10,
+ "count": 11,
  "sentences": [
   {
    "n": 1,
@@ -98,6 +98,15 @@
    "svg": "lastbus-c3-s3.svg",
    "web": "lastbus-c3-s3_web.png",
    "web_bytes": 8702
+  },
+  {
+   "id": "lastbus-c4-s2",
+   "en": "\"But my ticket?\" Youssef says.",
+   "svg": "lastbus-c4-s2.svg",
+   "web": "lastbus-c4-s2_web.png",
+   "web_bytes": 9255,
+   "file": "lastbus-c4-s2.png",
+   "slot": "c4-s2"
   }
  ]
 }

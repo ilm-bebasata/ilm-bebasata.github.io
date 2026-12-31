@@ -7,7 +7,7 @@
   800,
   450
  ],
- "count": 10,
+ "count": 11,
  "sentences": [
   {
    "id": "market-c1-s1",
@@ -78,6 +78,14 @@
    "svg": "market-c3-s3.svg",
    "web": "market-c3-s3_web.png",
    "web_bytes": 9033
+  },
+  {
+   "id": "market-c4-s2",
+   "sentence": "Her mother buys her a small bread with cheese, and Nour laughs for the first time.",
+   "svg": "market-c4-s2.svg",
+   "web": "market-c4-s2_web.png",
+   "web_bytes": 8753,
+   "slot": "c4-s2"
   }
  ]
 }
