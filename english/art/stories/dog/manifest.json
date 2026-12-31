@@ -1,139 +1,138 @@
 {
  "story": "dog",
  "title": "The Lost Dog",
- "titleAr": "الكلب الضايع",
  "level": "A2",
- "size": [
-  800,
-  450
- ],
- "count": 18,
+ "count": 16,
+ "source": "https://ilm-bebasata.github.io/english/stories-text-A2.js",
+ "canvas": "800x450",
  "sentences": [
   {
    "id": "dog-c1-s1",
-   "sentence": "On Friday evening, Yara walks in the park with her little sister.",
+   "sentence": "The dog was under the tree, and it did not move when Yara touched it.",
    "svg": "dog-c1-s1.svg",
    "web": "dog-c1-s1_web.png",
-   "web_bytes": 9589
+   "web_bytes": 9468,
+   "slot": "c1-s1"
   },
   {
    "id": "dog-c1-s2",
-   "sentence": "Behind a tree, they find a small brown dog with a red collar.",
+   "sentence": "It was small and brown, and one of its legs was hurt, and it was very hungry.",
    "svg": "dog-c1-s2.svg",
    "web": "dog-c1-s2_web.png",
-   "web_bytes": 11159
+   "web_bytes": 5547,
+   "slot": "c1-s2"
   },
   {
    "id": "dog-c1-s3",
-   "sentence": "The dog is thin, and one of his legs is hurt.",
+   "sentence": "Yara and her little sister gave it water and bread, and it ate very fast.",
    "svg": "dog-c1-s3.svg",
    "web": "dog-c1-s3_web.png",
-   "web_bytes": 8498
+   "web_bytes": 10917,
+   "slot": "c1-s3"
   },
   {
    "id": "dog-c1-s4",
-   "sentence": "He looks at them with big eyes and moves his tail slowly.",
+   "sentence": "On the red band around its neck there was a small plate with a number, but half of the number was gone.",
    "svg": "dog-c1-s4.svg",
    "web": "dog-c1-s4_web.png",
-   "web_bytes": 5583
+   "web_bytes": 6398,
+   "slot": "c1-s4"
   },
   {
    "id": "dog-c2-s1",
-   "sentence": "\"Can we take him home?\" the sister asks.",
+   "sentence": "\"Can we keep him?\" the sister asked, and Yara said no.",
    "svg": "dog-c2-s1.svg",
    "web": "dog-c2-s1_web.png",
-   "web_bytes": 11289
+   "web_bytes": 10523,
+   "slot": "c2-s1"
   },
   {
    "id": "dog-c2-s2",
-   "sentence": "\"We cannot keep him,\" Yara says. \"Someone is looking for him.\"",
+   "sentence": "\"Somebody is looking for him,\" she said. \"He is not ours.\"",
    "svg": "dog-c2-s2.svg",
    "web": "dog-c2-s2_web.png",
-   "web_bytes": 11109
+   "web_bytes": 11134,
+   "slot": "c2-s2"
   },
   {
    "id": "dog-c2-s3",
-   "sentence": "They give him water and bread, and he eats very fast.",
+   "sentence": "That evening they made ten posters with a photo and the question: \"Do you know this dog?\"",
    "svg": "dog-c2-s3.svg",
    "web": "dog-c2-s3_web.png",
-   "web_bytes": 10928
+   "web_bytes": 5202,
+   "slot": "c2-s3"
   },
   {
    "id": "dog-c2-s4",
-   "sentence": "On the collar there is a small metal plate with a number.",
+   "sentence": "They put the posters on the trees and on the door of the shop, and the next day two of them were wet.",
    "svg": "dog-c2-s4.svg",
    "web": "dog-c2-s4_web.png",
-   "web_bytes": 8132
+   "web_bytes": 7233,
+   "slot": "c2-s4"
   },
   {
    "id": "dog-c3-s1",
-   "sentence": "Yara calls the number from her mother's phone.",
+   "sentence": "On the third day a neighbour stopped in front of the poster and called them.",
    "svg": "dog-c3-s1.svg",
    "web": "dog-c3-s1_web.png",
-   "web_bytes": 8292
+   "web_bytes": 8999,
+   "slot": "c3-s1"
   },
   {
    "id": "dog-c3-s2",
-   "sentence": "A woman answers and starts to cry. \"Is he alive?\" she asks.",
+   "sentence": "\"This is the dog of the old man from the third floor,\" he said. \"He has been looking for two days.\"",
    "svg": "dog-c3-s2.svg",
    "web": "dog-c3-s2_web.png",
-   "web_bytes": 8896
+   "web_bytes": 10356,
+   "slot": "c3-s2"
   },
   {
    "id": "dog-c3-s3",
-   "sentence": "Twenty minutes later, an old man comes running into the park.",
+   "sentence": "Ten minutes later the old man came running into the park, and the dog stood up and ran to him.",
    "svg": "dog-c3-s3.svg",
    "web": "dog-c3-s3_web.png",
-   "web_bytes": 8836
+   "web_bytes": 8222,
+   "slot": "c3-s3"
   },
   {
    "id": "dog-c3-s4",
-   "sentence": "The dog stands up and moves his tail very fast.",
+   "sentence": "He held the dog for a long time and did not speak.",
    "svg": "dog-c3-s4.svg",
    "web": "dog-c3-s4_web.png",
-   "web_bytes": 8362
+   "web_bytes": 6449,
+   "slot": "c3-s4"
   },
   {
    "id": "dog-c4-s1",
-   "sentence": "The man says the dog's name is Zaki, and he has been lost for two days.",
+   "sentence": "\"I have a reward for you,\" the man said, and he put his hand in his pocket.",
    "svg": "dog-c4-s1.svg",
    "web": "dog-c4-s1_web.png",
-   "web_bytes": 8786
+   "web_bytes": 8287,
+   "slot": "c4-s1"
   },
   {
    "id": "dog-c4-s2",
-   "sentence": "\"Thank you,\" he says. \"He is my only friend.\"",
+   "sentence": "Yara said no. \"He was hungry and hurt. That is all.\"",
    "svg": "dog-c4-s2.svg",
    "web": "dog-c4-s2_web.png",
-   "web_bytes": 8930
+   "web_bytes": 6847,
+   "slot": "c4-s2"
   },
   {
    "id": "dog-c4-s3",
-   "sentence": "On Saturday, the old man comes to the park with Zaki and a bag of sweets.",
+   "sentence": "So on Saturday the old man came to the park with the dog and a bag of sweets, and he sat with them on the seat.",
    "svg": "dog-c4-s3.svg",
    "web": "dog-c4-s3_web.png",
-   "web_bytes": 11807
+   "web_bytes": 12848,
+   "slot": "c4-s3"
   },
   {
    "id": "dog-c4-s4",
-   "sentence": "Yara and her sister play with the dog all evening.",
+   "sentence": "Now he is there every Friday, and the dog runs to them before the man does.",
    "svg": "dog-c4-s4.svg",
    "web": "dog-c4-s4_web.png",
-   "web_bytes": 10402
-  },
-  {
-   "id": "dog-c4-s5",
-   "sentence": "Before they go home, the old man writes their number on a small card.",
-   "svg": "dog-c4-s5.svg",
-   "web": "dog-c4-s5_web.png",
-   "web_bytes": 10831
-  },
-  {
-   "id": "dog-c4-s6",
-   "sentence": "\"If Zaki runs away again,\" he says, \"call me first.\"",
-   "svg": "dog-c4-s6.svg",
-   "web": "dog-c4-s6_web.png",
-   "web_bytes": 11536
+   "web_bytes": 12747,
+   "slot": "c4-s4"
   }
  ]
 }
