@@ -686,8 +686,8 @@
         try {
           var st = vocabStats(S.text);
           if (!st.total) return '';
-          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + st.total + '</b> كلمة مختلفة في الملف · <b>' +
-            st.known + '</b> معروفة عندنا · <b>' + st.need + '</b> محتاجة ترجمة</p>';
+          return '<p class="stat" id="hkimpVocabStat" style="margin-top:6px"><b>' + latNum(st.total) + '</b> كلمة مختلفة في الملف · <b>' +
+            latNum(st.known) + '</b> معروفة عندنا · <b>' + latNum(st.need) + '</b> محتاجة ترجمة</p>';
         } catch (e) { return ''; }
       })() +
       '<p class="stat">عدّل النص لو محتاج — أي سطر هيتحوّل جملة في القصة.</p>' +
@@ -762,6 +762,15 @@
 
   /* كل نداء شبكة بمهلة. قبل كده طلب ترجمة واحد كان يقدر يعلّق الشيت
      للأبد (شاشة «ترجمة الجزء 3 من 3» واقفة دقيقتين من غير إيرور). */
+  /* أرقام لاتينية لسطر إحصاء الملف فقط: ١١ و ٠ بيتقروا كعلامات ترقيم في 13px */
+  function latNum(n) {
+    return String(n == null ? 0 : n).replace(/[\u0660-\u0669]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x0660);
+    }).replace(/[\u06F0-\u06F9]/g, function (d) {
+      return String(d.charCodeAt(0) - 0x06F0);
+    });
+  }
+
   function fetchT(url, ms) {
     ms = ms || 9000;
     if (typeof AbortController === "undefined") return fetch(url);
@@ -1108,9 +1117,11 @@
         return r.json();
       }).catch(function () { return null; });
     }
+    /* مفيش باكجات مفردات متشحّنة، فمفيش طلبات شبكة: كانت بتضرب 404×3 كل جلسة.
+       لما تنزل باكجات في data/vocab/ نرجّع الطلبات هنا. */
+    if (!window.HK_VOCAB_PACKS) { extraGloss = {}; return Promise.resolve(extraGloss); }
     var reqs = [];
     EXTRA_FILES.forEach(function (f) {
-      reqs.push(one("vocab/" + f));
       reqs.push(one("data/vocab/" + f));
     });
     extraLoading = Promise.all(reqs).then(function (arr) {

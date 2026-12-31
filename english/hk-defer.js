@@ -26,7 +26,7 @@
     ["srs.js", 2],
     ["hk-level-exam.js", 10],
     ["hk-lv-explain.js", 2],
-    ["hk-import.js", 49],
+    ["hk-import.js", 50],
     ["hk-reminder.js", 2]
   ];
 
