@@ -492,9 +492,15 @@
       return;
     }
     var sen = t.closest("#rText .sent");
-    if (sen && !t.closest(".w") && window.R && R.story && has(R.story.id)) {
-      e.preventDefault(); e.stopPropagation();
-      playSentence(R.story, R.ch, +sen.dataset.s);
+    if (sen && window.R && R.story && has(R.story.id)) {
+      /* سطر محادثة (.hkdv) بيتلمس على كلمة في الأغلب، فلازم الضغطة على الكلمة تشغّل
+         سطر التسجيل كمان. في القارئ العادي سيبنا الكلمة لزرارها زي ما هو. */
+      var onWord = !!t.closest(".w");
+      var isDlg = !!(sen.classList && sen.classList.contains("hkdv"));
+      if (!onWord || isDlg) {
+        e.preventDefault(); e.stopPropagation();
+        playSentence(R.story, R.ch, +sen.dataset.s);
+      }
     }
   }, true);
 
