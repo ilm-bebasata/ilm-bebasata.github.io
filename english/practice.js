@@ -354,7 +354,9 @@
     lvls.forEach(function (c) { h += '<button type="button" class="hkp-lv' + (LV === c ? " on" : "") + '" data-lv="' + esc(c) + '">' + esc(c) + "</button>"; });
     h += "</div>";
 
-    var list = all.filter(function (s) { return LV === "all" || s.level === LV; });
+    var seen = {}, uniq = [];
+    all.forEach(function (s) { if (!s || !s.id) { return; } if (seen[s.id]) { return; } seen[s.id] = 1; uniq.push(pickStory(s.id)); });
+    var list = uniq.filter(function (s) { return s && (LV === "all" || s.level === LV); });
     h += '<div class="hkp-sub">' + list.length + " درس متاح</div>";
     list.forEach(function (s) {
       var kk = keyWords(s).length, ww = (typeof wordsOf === 'function' ? wordsOf(s).length : 0);
@@ -369,8 +371,15 @@
   }
 
   /* ---------- تشغيل الاختبار ---------- */
+  /* القصة ممكن تكون موجودة مرتين في STORIES: stub من غير chapters الأول
+     والنسخة الكاملة بعده. بنختار اللي فيها فصول، وإلا الاختبار بيتبني من stub. */
+  function pickStory(storyId) {
+    var list = stories().filter(function (s) { return s.id === storyId; });
+    for (var i = 0; i < list.length; i++) { if (list[i].chapters && list[i].chapters.length) { return list[i]; } }
+    return list[0] || null;
+  }
   function startQuiz(storyId, tries) {
-    var st = stories().filter(function (s) { return s.id === storyId; })[0];
+    var st = pickStory(storyId);
     if (!st) { toast("الدرس مش موجود"); return; }
     /* النص ممكن يكون لسه ما نزلش (كان بينزل A1 بس). بنجيب مستوى الدرس
        ونحاول تاني بدل ما نقول «مفيش كلمات» وهو موجود. */
