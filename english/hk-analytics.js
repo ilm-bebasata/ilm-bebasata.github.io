@@ -16,7 +16,7 @@
   "use strict";
   if (window.HKAnalytics && window.HKAnalytics.v >= 1) { return; }
 
-  var CFG = { site: "", path: "/english" };   /* site = كود GoatCounter */
+  var CFG = { site: "ilm-bebasata", path: "/english" };   /* site = كود GoatCounter */
 
   var buf = (window.__hkEvents = window.__hkEvents || []);
   var seen = {};
