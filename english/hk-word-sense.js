@@ -29,7 +29,8 @@
     light:  { n: "نور", a: "خفيف / فاتح", v: "يولّع" },
     right:  { a: "صح", n: "حق / يمين" },
     left:   { n: "شمال", v: "ساب / مشي" },
-    spring: { n: "ربيع / نابض", v: "ينط" },
+    spring: { n: "ربيع / نابض", v: "ينط", n2: "نبع" },
+    fair:   { a: "عدل / عادل", n: "معرض" },
     fall:   { v: "يقع", n: "الخريف" },
     fly:    { v: "يطير", n: "ذبابة" },
     park:   { n: "حديقة", v: "يركن" },
@@ -254,6 +255,14 @@
   var BE = { am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, "isn't": 1, "wasn't": 1, "aren't": 1, "weren't": 1 };
   var DEG = { very: 1, so: 1, too: 1, quite: 1, really: 1, more: 1, most: 1, less: 1, extremely: 1, pretty: 1, almost: 1, nearly: 1 };
 
+  function nextWord(w, sentence) {
+    var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+    var i = s.indexOf(" " + w + " ");
+    if (i < 0) { return ""; }
+    var after = s.slice(i + w.length + 2).trim().split(/\s+/);
+    return after[0] || "";
+  }
+
   function posInSentence(w, sentence) {
     var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
     var i = s.indexOf(" " + w + " ");
@@ -279,6 +288,17 @@
     var S = SENSES[w];
     if (!S) { return ""; }
     var p = posInSentence(w, sentence);
+    /* نبع ميه: spring = نبع لو الجملة فيها كلام عن ميه أو بئر */
+    if (w === "spring" && S.n2 && /(water|river|well|stream|drink|springs|flow)/i.test(String(sentence || ""))) { return S.n2; }
+    /* a kind teacher: أداة + الكلمة + اسم = صفة */
+    if (S.a && p === "n") {
+      var nx = nextWord(w, sentence);
+      if (nx) {
+        var nc = "";
+        try { nc = String((window.HK_POS || {})[nx] || ""); } catch (e) { nc = ""; }
+        if (nc.indexOf("n") >= 0) { p = "a"; }
+      }
+    }
     /* فعل شاذ (rose / fell / broke) بعد فاعل = فعل، مش اسم */
     if (!p && IRREG[w] && S.v) { p = "v"; }
     if (p === "be") { return (S.a || S.v || S.n || ""); }
