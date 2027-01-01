@@ -119,7 +119,7 @@
     show:   { v: "يوّرّي", n: "عرض" },
     sink:   { n: "حوض", v: "يغرق" },
     slip:   { v: "يتزحلق / يفلت", n: "ورقة صغيرة" },
-    sound:  { n: "صوت", v: "يبان / يسمع" },
+    sound:  { n: "صوت", v: "يبدو / يبان" },
     spot:   { n: "مكان / نقطة", v: "يلاحظ" },
     stage:  { n: "مسرح / مرحلة" },
     stand:  { v: "يقف", n: "كشك" },
@@ -176,7 +176,8 @@
     coach:  { n: "مدرب / عربية" },
     cold:   { a: "بارد", n: "برد / زكام" },
     deal:   { n: "صفقة", v: "يتعامل" },
-    figure: { n: "رقم / شكل", v: "يفهم" },
+    figure: { n: "شخص / هيئة", v: "يفهم" },
+    draw:   { v: "يرسم / يسحب", n: "تعادل" },
     fit:    { v: "يناسب", a: "لائق" },
     gift:   { n: "هدية / موهبة" },
     glass:  { n: "كوباية / إزاز" },
@@ -207,6 +208,36 @@
     wound2: { n: "جرح" },
     treat2: { v: "يعامل" },
     will:   { v: "هـ (مستقبل)", n: "إرادة / وصية" }
+  };
+
+
+  /* ---------- ١ب) كلمات القصص اللي مش في أي قاموس ---------- */
+  var EXTRA = {
+    "rung": "درجة السلم", "original": "أصلي / أصلي مش صورة", "signal": "إشارة",
+    "client": "عميل", "association": "جمعية", "passenger": "راكب", "bit": "قطعة / شوية",
+    "metre": "متر", "meter": "عداد / متر", "exchange": "تبادل / يستبدل", "tax": "ضريبة",
+    "text": "نص", "death": "موت", "storage": "مخزن / تخزين", "drawn": "مرسوم / مسحوب",
+    "twelfth": "الثاني عشر", "twenty-five": "خمسة وعشرين", "twenty-six": "ستة وعشرين",
+    "twenty-eighth": "الثامن والعشرين", "april": "أبريل", "july": "يوليو", "hi": "أهلاً",
+    "yeah": "أيوه", "okay": "تمام", "ok": "تمام", "boss": "رئيس العمل", "packet": "كيس صغير",
+    "packets": "أكياس صغيرة", "tissues": "مناديل", "tissue": "مناديل ورق", "flour": "دقيق",
+    "needle": "إبرة", "tailor": "خياط", "prince": "أمير", "librarian": "أمين المكتبة",
+    "headphones": "سماعات", "hop": "ينط / ينقز", "tahrir": "التحرير (ميدان)",
+    "eastern": "شرقي", "cafe": "مقهى", "driver": "سواق", "player": "لاعب",
+    "lifts": "يرفع / مصاعد", "parks": "حدائق / يركن", "locks": "أقفال / يقفل",
+    "i've": "أنا (اختصار I have)", "i'd": "كنت هـ (اختصار I would / I had)",
+    "i'm": "أنا (اختصار I am)", "it's": "هو/هي (اختصار it is)", "that's": "ده (اختصار that is)",
+    "don't": "لا (اختصار do not)", "doesn't": "لا (اختصار does not)", "didn't": "ما (اختصار did not)",
+    "can't": "مش قادر (اختصار cannot)", "won't": "مش هـ (اختصار will not)",
+    "you're": "إنت (اختصار you are)", "here's": "هنا (اختصار here is)", "where's": "فين (اختصار where is)",
+    "let's": "خلينا (اختصار let us)", "we're": "إحنا (اختصار we are)", "they're": "هم (اختصار they are)",
+    "spraying": "بيرشّ / يرش", "spray": "يرش / رشة", "population": "عدد السكان", "editor": "محرر",
+    "cheers": "في صحتك / هتاف", "cupboard": "دولاب", "app": "تطبيق", "thirty-one": "واحد وتلاتين",
+    "softened": "بقى أنعم / لطّف", "soften": "يلطّف / ينعّم", "camera": "كاميرا", "ear": "ودن",
+    "fishermen": "صيادين", "fisherman": "صياد", "hilal": "هلال", "grandfather": "جد",
+    "grandmother": "جدة", "neighbour": "جار", "neighbor": "جار", "whistle": "يصفر / صفارة",
+    "shelf": "رف", "shelves": "رفوف", "candle": "شمعة", "candles": "شمع", "rope": "حبل",
+    "basket": "سلة", "towel": "فوطة", "pillow": "مخدة", "blanket": "بطانية", "ladder": "سلم"
   };
 
   /* ---------- ٢) أفعال شاذة ---------- */
@@ -284,7 +315,9 @@
     if (DEG[prev] && !DET[prev2]) { return "a"; }
     if (AUX[prev] || SUBJ[prev] || (SUBJ[prev2] && AUX[prev])) { return "v"; }
     if (DET[prev]) { return "n"; }
-    if (DET[prev2] && !next) { return "n"; }      /* a red rose. — الكلمة آخر الجملة */
+    var pc2 = "";
+    try { pc2 = String((window.HK_POS || {})[prev] || ""); } catch (e) { pc2 = ""; }
+    if (DET[prev2] && !next && pc2.charAt(0) === "a") { return "n"; }   /* a red rose. (مش the water rose) */
     if (IRREG[w]) { return "v"; }                 /* the sun rose over … */
     if (/ed$|ing$/.test(w)) { return "v"; }
     if (/ly$/.test(prev)) { return "a"; }
@@ -296,6 +329,11 @@
     var S = SENSES[w];
     if (!S) { return ""; }
     var p = posInSentence(w, sentence);
+    /* What does this word mean? — بعد does / did / do = فعل */
+    if (S.v && /\b(does|did|do|doesn't|didn't|don't)\b/i.test(String(sentence || "").split(w)[0] || "")) {
+      var tail = String(sentence || "").split(new RegExp("\\b" + w + "\\b"))[0] || "";
+      if (/\b(does|did|do|doesn't|didn't|don't)\b\s*(this|that|the|your|his|her|these|those)?\s*(\w+\s*){0,3}$/i.test(tail)) { return S.v; }
+    }
     /* نبع ميه: spring = نبع لو الجملة فيها كلام عن ميه أو بئر */
     if (w === "spring" && S.n2 && /(water|river|well|stream|drink|springs|flow)/i.test(String(sentence || ""))) { return S.n2; }
     var pw = prevWord(w, sentence);
@@ -314,6 +352,17 @@
     if (w === "fine" && !pw) { return S.a; }
     /* kind: noun بس في «a kind of» */
     if (w === "kind" && nextWord(w, sentence) !== "of") { return S.a || S.n; }
+    /* أمر في أول الجملة: Draw the curtains / Sound the alarm = فعل */
+    if (!pw && S.v) { return S.v; }
+    /* بعد فاعل وقبل صفة: the plan sounds good = فعل */
+    if (!p && S.v) {
+      var na = nextWord(w, sentence);
+      var ac = "";
+      try { ac = String((window.HK_POS || {})[na] || ""); } catch (e) { ac = ""; }
+      if (na && ac.indexOf("a") >= 0 && ac.indexOf("n") < 0) { return S.v; }
+    }
+    /* a figure of 20 / per cent = رقم */
+    if (w === "figure" && /(percent|per cent|\d|figures|sales|price)/i.test(String(sentence || ""))) { return "رقم"; }
     /* match: a football match = اسم · the colours match = فعل */
     if (w === "match" && S.v) {
       var nm = nextWord(w, sentence);
@@ -335,11 +384,6 @@
       try { nc3 = String((window.HK_POS || {})[nx3] || ""); } catch (e) { nc3 = ""; }
       if (nx3 && nc3.indexOf("n") >= 0) { return S.a; }
       p = "";
-    }
-    /* What does this word mean? — بعد does / did / do = فعل */
-    if (S.v && /\b(does|did|do|doesn't|didn't|don't)\b/i.test(String(sentence || "").split(w)[0] || "")) {
-      var tail = String(sentence || "").split(new RegExp("\\b" + w + "\\b"))[0] || "";
-      if (/\b(does|did|do|doesn't|didn't|don't)\b\s*(this|that|the|your|his|her|these|those)?\s*(\w+\s*){0,3}$/i.test(tail)) { return S.v; }
     }
     /* kind eyes / kind teacher: الكلمة قبل اسم = صفة */
     if (!p && S.a) {
@@ -398,7 +442,7 @@
 
   /* ---------- ٦) المعنى الكامل ---------- */
   function resolve(word, sentence) {
-    var w = String(word || "").toLowerCase().replace(/[^a-z' ]/g, "").trim();
+    var w = String(word || "").toLowerCase().replace(/[^a-z' -]/g, "").trim();
     if (!w) { return ""; }
     var R = (window.R || {});
     var story = R.story || null;
@@ -409,6 +453,10 @@
     /* (أ) الكلمات المشتركة اللي ليها أكتر من معنى: الجملة هي اللي تحدد */
     var sen = senseOf(w, sentence);
     if (sen) { return sen; }
+    /* نفس الكلمة في صيغة تانية (sounds → sound · figures → figure) */
+    for (var si = 0; si < bs.length; si++) {
+      if (bs[si] !== w && SENSES[bs[si]]) { var sen2 = senseOf(bs[si], sentence); if (sen2) { return sen2; } }
+    }
 
     /* (ب) معنى القصة نفسها */
     if (gloss[w]) { return gloss[w]; }
@@ -422,6 +470,9 @@
       if (banks[b] && banks[b][w]) { return banks[b][w]; }
     }
 
+    if (EXTRA[w]) { return EXTRA[w]; }
+    try { if (window.HK_WORD_EXTRA2 && window.HK_WORD_EXTRA2[w]) { return window.HK_WORD_EXTRA2[w]; } } catch (e) {}
+
     /* (هـ) الجذر في كل الطبقات */
     for (var i = 0; i < bs.length; i++) {
       var k = bs[i];
@@ -431,6 +482,8 @@
       for (var b2 = 0; b2 < banks.length; b2++) {
         if (banks[b2] && banks[b2][k]) { return banks[b2][k]; }
       }
+      if (EXTRA[k]) { return EXTRA[k]; }
+      try { if (window.HK_WORD_EXTRA2 && window.HK_WORD_EXTRA2[k]) { return window.HK_WORD_EXTRA2[k]; } } catch (e) {}
     }
     return "";
   }
@@ -442,6 +495,7 @@
     var key = String(word || "").replace(/[\u2019]/g, "'").toLowerCase();
     SH.word = word; SH.key = key; SH.ctx = sentence || "";
     var ar = resolve(word, sentence);
+    if (!ar && /^[A-Z][a-z]/.test(String(word || ""))) { ar = "اسم علم (اسم شخص أو مكان)"; }
     SH.ar = ar;
     var S = window.S || {};
     if (S.words && S.words[key] && S.words[key].ar) { SH.ar = S.words[key].ar; }
