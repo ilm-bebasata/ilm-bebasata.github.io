@@ -135,7 +135,8 @@
     el.setAttribute("onclick", "openStory('" + st.id + "')");
     el.setAttribute("aria-label", L("كتاب " + (st.titleAr || st.title || "") + " — " + tot + " فصول",
       "Book: " + (st.title || st.titleAr || "") + ", " + tot + (tot === 1 ? " chapter" : " chapters")));
-    var art = (window.ART && ART[st.art]) || fbArt(st);
+    /* غلاف الكتاب: تصميمنا لو موجود، وإلا رسمة القصة، وإلا الغلاف الافتراضي */
+    var art = (window.HK_BOOK_COVERS && window.HK_BOOK_COVERS[st.id]) || (window.ART && ART[st.art]) || fbArt(st);
     var stt = pr.read ? L("خلصت الكتاب ✓", "Book finished ✓")
       : (pr.pos > 0 ? L("كمّل من الفصل " + (pr.pos + 1) + " ›", "Continue from chapter " + (pr.pos + 1) + " ›")
       : L("اقرا الكتاب ›", "Read the book ›"));
