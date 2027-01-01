@@ -180,6 +180,9 @@
     field:  { n: "مجال / حقل" },
     draw:   { v: "يرسم / يسحب", n: "تعادل" },
     serve:  { v: "يقدّم / يخدم", n: "يقدّم" },
+    tough:  { a: "صعب / قاسي" },
+    hardly: { a: "بالكاد" },
+    once:   { a: "مرة / في يوم من الأيام" },
     fit:    { v: "يناسب", a: "لائق" },
     gift:   { n: "هدية / موهبة" },
     glass:  { n: "كوباية / إزاز" },
@@ -264,8 +267,10 @@
   };
 
   /* ---------- ٣) جذور الكلمة ---------- */
+  var NO_LEMMA = { hardly: 1, once: 1, tough: 1, only: 1, early: 1, likely: 1, lonely: 1, lovely: 1, friendly: 1, silly: 1, ugly: 1, easy: 1, busy: 1 };
   function bases(w) {
     var out = [w];
+    if (NO_LEMMA[w]) { return out; }
     if (IRREG[w]) { out.push(IRREG[w]); }
     if (/[a-z]'s$/.test(w)) { out.push(w.replace(/'s$/, "")); }
     if (/ies$/.test(w)) { out.push(w.slice(0, -3) + "y"); }
