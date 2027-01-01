@@ -37,7 +37,6 @@ c1-rip
 c1-six-napoleons
 c1-string
 c1-the-bridge-master
-c1-the-ferry
 c1-the-keymaker
 c1-the-late-shift
 c1-the-lost-minute
@@ -60,7 +59,6 @@ c2-ladyortiger
 c2-owlcreek
 c2-the-bell-that-was-not-rung
 c2-the-cut-page
-c2-the-harbour-master
 c2-the-interpreter
 c2-the-night-audit
 c2-the-night-water
@@ -73,7 +71,6 @@ c2-the-second-witness
 c2-the-silence
 c2-the-tax-notice
 c2-the-variation
-c2n-beast-jungle
 c2n-blue-carbuncle
 c2n-bottle-imp
 c2n-door-in-wall
@@ -98,7 +95,6 @@ cl-tell-tale-heart-b1
 clinic
 clinicnight
 coffee
-cold
 course
 cupfinal
 diary1
@@ -142,7 +138,6 @@ library
 librarycard
 lostphone
 marathon
-market
 museum
 neighbor
 nevertwon
