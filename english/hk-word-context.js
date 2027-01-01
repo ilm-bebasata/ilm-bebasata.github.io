@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-word-context.js · v1
+   حكايات · hk-word-context.js · v2
    معنى الكلمة في سياق الجملة (طلب محمد، 30 ديسمبر): «rose» في «The sun rose
    over the quiet street» معناها ارتفعت مش وردة.
    - بنبعت **جملة واحدة** بس (اللي فيها الكلمة) لخدمة الترجمة المجانية نفسها
@@ -78,16 +78,22 @@
      يختلف عن أول نوع في القاموس (rose = وردة/ارتفع). غير كده مفيش لبس، ومفيش سطر.
      القياس (30 ديسمبر): 8 من 10 كلمات عادية كانت بتطلع السطر — ده كان واسع أوي. */
   var STOP = " am is are was were be been being do does did have has had will would can could may might must shall should not no".split(" ");
+  /* القرار: هل يستاهل نسأل عن معنى الجملة؟
+     قبل كده كانت الكلمات اللي مش في HK_POS (وكمان اللي لها نوع واحد) مابتدخلش
+     خالص، فكلمة زي "book" في جملة «We book the tickets» كانت تفضل «كتاب» لو
+     القاموس مصنّفها نوع واحد. دلوقتي بنسأل عن أي كلمة محتوى، والفصل النهائي
+     في show(): لو ترجمة الجملة فيها المعنى القاموسي مفيش سطر. */
   function ambiguous(word, ctx) {
     var w = String(word || "").toLowerCase();
     if (STOP.indexOf(w) >= 0) { return false; }      /* أفعال مساعدة: اللبس نحوي مش معنوي */
+    if (w.length < 3) { return false; }
     var P = window.HK_POS && window.HK_POS[w];
-    if (!P) { return false; }
+    if (!P) { return true; }                          /* مفيش تصنيف: نسأل الجملة */
     var tags = String(P).replace(/[^a-z]/g, "");
-    if (tags.length < 2) { return false; }
+    if (tags.length < 2) { return true; }             /* نوع واحد في القاموس — ممكن يكون غلط في السياق */
     var c = "";
     try { c = window.posByContext ? String(window.posByContext(P, word, ctx) || "") : ""; } catch (e) { c = ""; }
-    if (!c) { return false; }
+    if (!c) { return true; }
     return c.charAt(0) !== tags.charAt(0);
   }
 
