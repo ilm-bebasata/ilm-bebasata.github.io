@@ -200,6 +200,8 @@
     paper:  { n: "ورق / جورنال" },
     pool:   { n: "حمام سباحة / بركة", v: "يجمع (فلوس)" },
     bark:   { n: "نباح / لحاء الشجر", v: "ينبح" },
+    seal:   { n: "فقمة / ختم", v: "يختم / يقفل" },
+    sole:   { n: "نعل", a: "وحيد / الوحيد" },
     practice: { n: "تمرين", v: "يتمرن" },
     prize:  { n: "جايزة" },
     promise: { v: "يوعد", n: "وعد" },
@@ -371,6 +373,16 @@
     }
     /* a figure of 20 / per cent = رقم */
     if (w === "figure" && /(percent|per cent|\d|figures|sales|price)/i.test(String(sentence || ""))) { return "رقم"; }
+    /* seal: فقمة في سياق البحر · ختم غير كده */
+    if (w === "seal" && S.n) {
+      if (/\b(sea|swim|swam|swimming|boat|ocean|water|beach|fish|ice)\b/i.test(String(sentence || ""))) { return "فقمة"; }
+      return "ختم";
+    }
+    /* sole: نعل البوت · وحيد في غير كده */
+    if (w === "sole" && S.n) {
+      if (/\b(shoe|shoes|boot|boots|foot|feet|sandal|socks?)\b/i.test(String(sentence || ""))) { return "نعل"; }
+      return "وحيد / الوحيد";
+    }
     /* charge: شحن للموبايل · تهمة في المحكمة */
     if (w === "charge") {
       if (/(phone|battery|charger|power|electric)/i.test(String(sentence || ""))) { return "شحن"; }
