@@ -27,7 +27,7 @@
     ["hk-level-exam.js", 10],
     ["hk-lv-explain.js", 2],
     ["hk-import.js", 54],
-    ["hk-reminder.js", 2]
+    ["hk-reminder.js", 3]
   ];
 
   var started = false;

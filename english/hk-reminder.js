@@ -8,7 +8,15 @@
     try { if (typeof window.toastMsg === "function") { window.toastMsg(m); return; } } catch (e) {}
     try { if (typeof window.toast === "function") { window.toast(m); } } catch (e) {}
   }
-  function label(on, t) { return on ? ("هيفكرك تقرا كل يوم الساعة " + t) : "مقفول — فعّله وهيفكرك كل يوم"; }
+  function permState() {
+    try { return (window.Notification && window.Notification.permission) || "unsupported"; } catch (e) { return "unsupported"; }
+  }
+  function deniedHint() { return "مقفول — الإشعارات مرفوضة. افتحها من إعدادات الجهاز ← التطبيقات ← حكايات ← الإشعارات، وبعدها فعّل التذكير"; }
+  function label(on, t) {
+    if (on) { return "هيفكرك تقرا كل يوم الساعة " + t; }
+    if (permState() === "denied") { return deniedHint(); }
+    return "مقفول — فعّله وهيفكرك كل يوم";
+  }
 
   function build() {
     var st = get(), on = !!st.on, t = st.time || "20:00";
@@ -42,29 +50,22 @@
     }
 
     sw.onclick = function () {
-      /* الطلب لازم يتنادى جوه الضغطة نفسها (المتصفحات بترفض من غير gesture) */
-      var cur = get(), on2 = !cur.on;
-      if (on2) {
-        try {
-          if (window.Notification && Notification.requestPermission) {
-            Notification.requestPermission().then(function (p2) {
-              if (p2 === "denied") {
-                say("الإشعارات مرفوضة — لازم تسمح بيها من إعدادات المتصفح/الجهاز");
-              }
-            }).catch(function () {});
-          }
-        } catch (e) {}
-      }
-      var t2 = cur.time || "20:00";
-      if (on2) {
-        set({ on: true, time: t2 });
-        paint(true, t2);
-        say("التذكير اتفعّل — هيفكرك كل يوم الساعة " + t2);
-      } else {
-        set({ on: false, time: t2 });
-        paint(false, t2);
-        say("التذكير اتقفل");
-      }
+      var cur = get(), t2 = cur.time || "20:00";
+      function off() { set({ on: false, time: t2 }); paint(false, t2); say("التذكير اتقفل"); }
+      function on()  { set({ on: true, time: t2 });  paint(true, t2);  say("التذكير اتفعّل — هيفكرك كل يوم الساعة " + t2); }
+      /* ممنوع السويتش يتفتح والإشعارات مرفوضة: كان بيتفتح وبيتحفظ on:true
+         والتذكير مستحيل يوصل. دلوقتي بنستنى نتيجة الإذن الأول. */
+      function blocked() { set({ on: false, time: t2 }); paint(false, t2); say(deniedHint()); }
+      if (cur.on) { off(); return; }
+      var perm = permState();
+      if (perm === "granted") { on(); return; }
+      if (perm === "denied" || perm === "unsupported") { blocked(); return; }
+      try {
+        /* الطلب لازم يتنادى جوه الضغطة نفسها (المتصفحات بترفض من غير gesture) */
+        Notification.requestPermission().then(function (p2) {
+          if (p2 === "granted") { on(); } else { blocked(); }
+        }).catch(function () { blocked(); });
+      } catch (e) { blocked(); }
     };
 
     time.onchange = function () {
