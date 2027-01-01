@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-covers.js · v3
+   حكايات · hk-covers.js · v4
    صورة مصغّرة لكل قصة في المكتبة:
      · رسمة القصة نفسها (ART) — بتظهر كاملة جوه الإطار (meet) مش مقصوصة
      · خلفية متدرّجة من بالِت القصة تملا الفراغ حوالين الرسمة
@@ -11,7 +11,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.HKCOVERS && window.HKCOVERS.v >= 3) { return; }
+  if (window.HKCOVERS && window.HKCOVERS.v >= 4) { return; }
 
   var PAL = [
     ['#1F3A5F', '#3C6E9B'], ['#3B2450', '#7A4C9B'], ['#123A32', '#2E7F6B'],
@@ -70,7 +70,7 @@
   }
 
   var CSS = [
-    '#s-lib .hl2-row .hl2-cv{flex:0 0 84px!important;width:84px!important;height:112px!important;border-radius:10px;overflow:hidden;position:relative;background:#16323c;box-shadow:0 8px 18px rgba(0,0,0,.38)}',
+    '#s-lib .hl2-row .hl2-cv{flex:0 0 124px!important;width:124px!important;height:62px!important;border-radius:10px;overflow:hidden;position:relative;background:#16323c;box-shadow:0 6px 14px rgba(0,0,0,.34)}',
     '#s-lib .hl2-contcv{position:relative;overflow:hidden}',
     '#s-lib .hkcv{position:absolute;inset:0}',
     '#s-lib .hkcv-art{position:absolute;inset:0}',
@@ -126,6 +126,6 @@
       mo.observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}
   }
-  window.HKCOVERS = { v: 3, cover: cover, paint: paint };
+  window.HKCOVERS = { v: 4, cover: cover, paint: paint };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
