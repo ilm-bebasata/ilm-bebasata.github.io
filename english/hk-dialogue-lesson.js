@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-dialogue-lesson.js · v1
+   حكايات · hk-dialogue-lesson.js · v2
    المحادثات كانت بتخلص على «كلمات القصة» وزرارين — مفيش تمارين ولا كويز ولا
    احتفال (FAIL #5 في جرد build 23). الملف ده بيولّد لكل حوار درس زي القصص،
    كله من محتوى الحوار نفسه (مفيش نص مؤلَّف):
@@ -20,6 +20,22 @@
   /* الكلمة ممكن تكون جملة سؤال — لو دخلت زي ما هي يبقى عندنا «؟؟» في آخر السؤال */
   function bare(w) { return String(w == null ? "" : w).replace(/[\s?!.\u061F\u060C]+$/g, ""); }
   function isDlg(st) { return !!st && (st.kind === "dialogue" || /^street-/.test(String(st.id || ""))); }
+  /* STORIES فيها ميتاداتا الحوار بس (مفيش chapters ولا key) — النص الكامل في
+     HK_STORY_TEXT. قبل كده build() كانت بتشتغل على الميتاداتا فترجع null،
+     وكل الـ26 حوار كانوا من غير تمارين. */
+  function fullStory(st) {
+    if (!st) { return st; }
+    if (st.chapters && st.chapters.length) { return st; }
+    try {
+      var T = window.HK_STORY_TEXT || {};
+      for (var lv in T) {
+        if (!T.hasOwnProperty(lv)) { continue; }
+        var a = T[lv] || [];
+        for (var i = 0; i < a.length; i++) { if (a[i] && a[i].id === st.id) { return a[i]; } }
+      }
+    } catch (e) {}
+    return st;
+  }
   function sents(st) {
     var out = [];
     (st.chapters || []).forEach(function (ch) {
@@ -45,10 +61,18 @@
       ex.push({ type: "mcq", q: "إيه معنى " + bare(k.w) + "؟", options: opts, answer: k.ar, word: k.w, why: k.w + " = " + k.ar });
     });
 
-    /* 2) إملاء — كلمة واحدة مفردة */
-    key.filter(function (k) { return String(k.w).indexOf(" ") < 0; }).slice(0, 1).forEach(function (k) {
-      ex.push({ type: "spell", w: k.w, ar: k.ar, why: k.w + " = " + k.ar });
-    });
+    /* 2) اختيار الكلمة — النوع "spell" مفيش له رندر في lesson.js (كان بيطلع
+       تمرين فاضي)، فبنستخدم "choice" بنفس الفكرة: الكلمة العربية قدامك واختار
+       الإنجليزية الصح من كلمات الحوار. */
+    var single = key.filter(function (k) { return String(k.w).indexOf(" ") < 0; });
+    if (single[0]) {
+      var w0 = single[0], wopts = [w0.w];
+      key.forEach(function (x) { if (x.w !== w0.w && wopts.length < 3) { wopts.push(x.w); } });
+      if (wopts.length >= 2) {
+        sh(wopts);
+        ex.push({ type: "choice", q: "إيه الكلمة الإنجليزية اللي معناها «" + w0.ar + "»؟", options: wopts, answer: w0.w, word: w0.w, why: w0.w + " = " + w0.ar });
+      }
+    }
 
     /* 3) ترتيب جملة من الحوار */
     var ords = ss.filter(function (s) { var n = String(s.en).trim().split(/\s+/).length; return n >= 4 && n <= 8; });
@@ -84,7 +108,7 @@
       try {
         var st = (window.STORIES || []).filter(function (x) { return x.id === id; })[0];
         if (isDlg(st)) {
-          if (!st.lesson) { st.lesson = build(st); }
+          if (!st.lesson) { st.lesson = build(fullStory(st)); }
           return st.lesson || null;
         }
       } catch (e) {}
