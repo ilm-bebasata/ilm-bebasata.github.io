@@ -4387,9 +4387,19 @@ var STREET=[
 ]
 /* ---- دمج الباكدج في التطبيق الحالي (لو STORIES موجود) ---- */
 ;(function () {
-  var i;
+  var i, j, at;
   if (typeof STORIES !== "undefined") {
-    for (i = 0; i < STREET.length; i++) { STORIES.push(STREET[i]); }
+    /* القصص بتتحط في stories-meta.js كبيانات مختصرة قبل ما الملف ده يتحمّل.
+       زمان كنا بنعمل push على طول، فكل حوار من الـ26 كان بيبقى له مدخلين
+       بنفس الـid (262 مدخل لـ236 قصة) والأعداد في الهيدر تطلع غلط.
+       دلوقتي بنستبدل المدخل المختصر في مكانه، فالعدد الحقيقي = عدد الـids. */
+    for (i = 0; i < STREET.length; i++) {
+      at = -1;
+      for (j = 0; j < STORIES.length; j++) {
+        if (STORIES[j] && STORIES[j].id === STREET[i].id) { at = j; }
+      }
+      if (at > -1) { STORIES[at] = STREET[i]; } else { STORIES.push(STREET[i]); }
+    }
   }
   if (typeof LEVELS === "undefined") { return; }
   var extraLevels = [{code:"A1",name:"مبتدئ",desc:"جمل قصيرة وكلمات أساسية"},

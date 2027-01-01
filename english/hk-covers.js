@@ -1,16 +1,17 @@
 /* ============================================================================
-   حكايات · hk-covers.js · v2
-   غلاف كتاب لكل قصة في المكتبة، مش بادج بحرفين:
-     · رسمة القصة نفسها (ART) خلفية، مقصوصة تملأ الغلاف
-     · تدرّج غامق تحت عشان العنوان يبان
-     · عنوان القصة مطبوع على الغلاف (3 سطور كحد أقصى)
+   حكايات · hk-covers.js · v3
+   صورة مصغّرة لكل قصة في المكتبة:
+     · رسمة القصة نفسها (ART) — بتظهر كاملة جوه الإطار (meet) مش مقصوصة
+     · خلفية متدرّجة من بالِت القصة تملا الفراغ حوالين الرسمة
+     · مفيش أي عنوان مطبوع فوق الصورة: العنوان مكتوب في صف الكارت جنبها
+       (شكوى محمد 1 يناير: الاسم كان مطبوع فوق الصورة ومقطوع على 3 سطور)
      · كعب كتاب رفيع على الشمال + ظل، ونسبة 3:4 (أطول من عرضه)
      · قصة من غير رسمة: موتيف بسيط من موضوعها (مش حروف)
    ES5 · مستقل · من غير مكتبات ولا شبكة.
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.HKCOVERS && window.HKCOVERS.v >= 2) { return; }
+  if (window.HKCOVERS && window.HKCOVERS.v >= 3) { return; }
 
   var PAL = [
     ['#1F3A5F', '#3C6E9B'], ['#3B2450', '#7A4C9B'], ['#123A32', '#2E7F6B'],
@@ -43,7 +44,7 @@
     var h = hash(st.id || st.title);
     var kind = MOTIF_OF[st.art] || ['home', 'road', 'cup', 'book', 'leaf', 'circle'][h % 6];
     var gid = 'f' + (h % 99999);
-    return '<svg viewBox="0 0 128 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    return '<svg viewBox="0 0 128 168" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
       '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
       '<stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '"/></linearGradient></defs>' +
       '<rect width="128" height="168" fill="url(#' + gid + ')"/>' + motif(kind) + '</svg>';
@@ -53,8 +54,8 @@
   function artSvg(st, c) {
     var art = (window.ART && st.art) ? window.ART[st.art] : '';
     if (!art || typeof art !== 'string' || art.indexOf('<svg') < 0) { return fallback(st, c); }
-    if (/preserveAspectRatio/.test(art)) { return art; }
-    return art.replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"');
+    if (/preserveAspectRatio/.test(art)) { return art.replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidYMid meet"'); }
+    return art.replace('<svg', '<svg preserveAspectRatio="xMidYMid meet"');
   }
 
   function cover(st) {
@@ -62,10 +63,9 @@
     var c = PAL[h % PAL.length];
     var title = String(st.title || '');
     return '<div class="hkcv">' +
+      '<div class="hkcv-bg" style="background:linear-gradient(160deg,' + c[0] + ',' + c[1] + ')"></div>' +
       '<div class="hkcv-art">' + artSvg(st, c) + '</div>' +
-      '<div class="hkcv-grad"></div>' +
       '<div class="hkcv-spine"></div>' +
-      '<div class="hkcv-ttl" dir="ltr">' + esc(title) + '</div>' +
       '</div>';
   }
 
@@ -75,10 +75,8 @@
     '#s-lib .hkcv{position:absolute;inset:0}',
     '#s-lib .hkcv-art{position:absolute;inset:0}',
     '#s-lib .hkcv-art svg{width:100%;height:100%;display:block}',
-    '#s-lib .hkcv-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,12,18,0) 42%,rgba(6,12,18,.55) 70%,rgba(6,12,18,.93) 100%)}',
+    '#s-lib .hkcv-bg{position:absolute;inset:0}',
     '#s-lib .hkcv-spine{position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0))}',
-    '#s-lib .hkcv-ttl{position:absolute;left:7px;right:7px;bottom:7px;font:900 11px/1.16 Nunito,Cairo,system-ui,sans-serif;color:#fff;text-align:left;letter-spacing:.1px;text-shadow:0 1px 3px rgba(0,0,0,.75);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
-    '#s-lib .hl2-contcv .hkcv-ttl{font-size:13px;-webkit-line-clamp:4;left:10px;right:10px;bottom:10px}'
   ].join('\n');
 
   function styles() {
@@ -113,8 +111,8 @@
       var boxes = row.querySelectorAll('.hl2-cv, .hl2-contcv');
       for (var j = 0; j < boxes.length; j++) {
         var b = boxes[j];
-        if (b.getAttribute('data-hkcov') === 'v2-' + st.id) { continue; }
-        b.setAttribute('data-hkcov', 'v2-' + st.id);
+        if (b.getAttribute('data-hkcov') === 'v3-' + st.id) { continue; }
+        b.setAttribute('data-hkcov', 'v3-' + st.id);
         b.innerHTML = cover(st);
       }
     }
@@ -128,6 +126,6 @@
       mo.observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}
   }
-  window.HKCOVERS = { v: 2, cover: cover, paint: paint };
+  window.HKCOVERS = { v: 3, cover: cover, paint: paint };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
