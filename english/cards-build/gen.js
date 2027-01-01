@@ -855,7 +855,84 @@ function buildFromSentence(s, fam, rule, used) {
 
 /* دروس القاعدة المكتوبة فيها مش موجودة في نصها: بنستخدم القاعدة اللي النص
    بيوضّحها فعلاً (كل واحدة معاها الجملة الدليل من نفس الدرس) */
+/* كروت اتشالت من التوليد في build 217: قاعدتها مالهاش عائلة بتحقن تدريب
+   على نفس القاعدة، فأي كارت ليها كان هيسأل على حاجة تانية (قررنا نسيبها بره) */
+const DROP_CARDS = new Set(['cold', 'c1-the-ferry', 'c2n-beast-jungle', 'c2-the-harbour-master']);
+
 const RULE_OVERRIDES = {
+  /* ---- build 217: القالب والصيغة كانوا من عائلة الدرس مش من قاعدته ---- */
+  'fish': {
+    t: 'near / behind',
+    b: 'near معناها «جنب أو قريب»، و behind معناها «ورا»: near the rock / behind the river.',
+    pattern: 'The boy sits ___ the rock.',
+    formula: 'near / behind = جنب أو قريب / ورا',
+    fam: 'prep',
+    evidence: 'near the rock / behind the river'
+  },
+  'library': {
+    t: 'for',
+    b: 'for معناها «لـ» أو «عشان»: books for young boys / he reads for one hour.',
+    pattern: 'These books are ___ young boys.',
+    formula: 'for = لـ / عشان',
+    fam: 'prep_word',
+    evidence: 'books for young boys'
+  },
+  'market': {
+    t: 'less than (مقارنة بالعكس)',
+    b: 'less than معناها «أقل من»: she pays less than in the big shop. عكسها more than.',
+    pattern: 'She pays ___ than in the big shop.',
+    formula: 'less than / more than = أقل من / أكتر من',
+    fam: 'comparison',
+    evidence: 'she pays less than in the big shop'
+  },
+  'shopnextdoor': {
+    t: 'for + السعر',
+    b: 'بنستخدم for مع السعر أو المقابل: for half the price = بنص السعر، for ten pounds = بعشرة جنيه.',
+    pattern: 'He sold it ___ half the price.',
+    formula: 'for + السعر = مقابل كام',
+    fam: 'prep_word',
+    evidence: 'for half the price'
+  },
+  'letterfar': {
+    t: 'for + مدة',
+    b: 'for + المدة: for two more years = لمدة سنتين كمان. و since + بداية الوقت: since 2020.',
+    pattern: 'He stayed there ___ two more years.',
+    formula: 'for + المدة = لمدة · since + بداية الوقت',
+    fam: 'prep_word',
+    evidence: 'for two more years'
+  },
+  'dog': {
+    t: "its / it's",
+    b: "its معناها «بتاعه» لحاجة مش عاقل: one of its legs was hurt. أما it's فهي اختصار it is.",
+    pattern: 'The dog hurt one of ___ legs.',
+    formula: "its = بتاعه · it's = it is",
+    fam: 'possessive',
+    evidence: 'one of its legs was hurt'
+  },
+  'plans': {
+    t: 'المضارع البسيط للجدول والمواعيد',
+    b: 'لما نتكلم عن مواعيد ثابتة في جدول بنستخدم المضارع البسيط: The bus leaves at nine.',
+    pattern: 'The bus ___ at nine.',
+    formula: 'المضارع البسيط للجدول: the bus leaves at nine',
+    fam: 'pres_simple',
+    evidence: 'The bus leaves at nine'
+  },
+  'c1-veto': {
+    t: 'السبب والنتيجة بـ so / such',
+    b: 'she was so lonely that she stopped sleeping / it was such a marriage that he refused. so + صفة، و such + اسم، وبعدها that + النتيجة.',
+    pattern: 'She was ___ lonely that she stopped sleeping.',
+    formula: 'so + صفة + that · such + اسم + that = للنتيجة',
+    fam: 'result',
+    evidence: 'she was so lonely that she stopped sleeping'
+  },
+  'c2n-blue-carbuncle': {
+    t: 'الجملة الموصولة غير المحددة (non-defining relative clause)',
+    b: 'الاسم المعترض بين فاصلتين بيضيف معلومة مش لازمة لتحديد الاسم: Holmes, however, handled it with the reverence of a scholar.',
+    pattern: 'Holmes, ___ handled it, was calm.',
+    formula: 'who / which بين فاصلتين = معلومة زيادة مش لازمة',
+    fam: 'relative',
+    evidence: 'Holmes, however, handled it'
+  },
   'haircut': {
     t: 'look like / feel like + اسم',
     b: 'look like و feel like معناهم «شكله زي» و«حاسس إنه زي»: الفعل + like + اسم. You look like a new man / I feel like a cold man.',
@@ -963,9 +1040,10 @@ function cardOf(st, rule, fam, drill, listen, src) {
 }
 
 function buildCard(st) {
-  const lessonRules = ((st.lesson && st.lesson.grammar) || []).filter(x => x && x.t);
   const ov = RULE_OVERRIDES[st.id];
-  const allRules = ov ? [{ t: ov.t, b: ov.b, _fam: ov.fam, _ov: 1 }].concat(lessonRules) : lessonRules;
+  /* لو فيه override، قاعدته هي اللي تتاخد — مش قاعدة الدرس اللي بنفس العنوان */
+  const lessonRules = ((st.lesson && st.lesson.grammar) || []).filter(x => x && x.t && !(ov && x.t === ov.t));
+  const allRules = ov ? [{ t: ov.t, b: ov.b, _fam: ov.fam, _ov: 1, pattern: ov.pattern, formula: ov.formula }].concat(lessonRules) : lessonRules;
   if (!allRules.length) { return { skip: 'مفيش قواعد' }; }
   /* القواعد اللي عنوانها قاعدة حقيقية الأول، وبعدها العناوين الوصفية (C1/C2) */
   const rules = allRules.filter(x => isRuleTitle(x.t)).concat(allRules.filter(x => !isRuleTitle(x.t)));
@@ -1061,6 +1139,7 @@ function main() {
 const cards = {}, report = [];
 let made = 0, skipped = 0;
 for (const st of stories) {
+  if (DROP_CARDS.has(st.id)) { skipped++; report.push(st._L + '\t' + st.id + '\tcard dropped: rule has no matching family'); continue; }
   const r = buildCard(st);
   if (r.card) { cards[st.id] = r.card; made++; }
   else { skipped++; report.push(st._L + '\t' + st.id + '\t' + (r.skip || '?')); }
