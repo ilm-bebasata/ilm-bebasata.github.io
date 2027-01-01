@@ -310,6 +310,28 @@
     /* nothing left / no charge left: بعد اسم وآخر الجملة = صفة */
     if (!p && S.a && !nextWord(w, sentence) && !DET[pw]) { return S.a; }
     /* a kind teacher: أداة + الكلمة + اسم = صفة */
+    /* Fine. — الكلمة أول جملة بحرف كبير ومفيش بعدها اسم = صفة */
+    if (w === "fine" && !pw) { return S.a; }
+    /* kind: noun بس في «a kind of» */
+    if (w === "kind" && nextWord(w, sentence) !== "of") { return S.a || S.n; }
+    /* left بعد فعل حركة = اتجاه */
+    if (w === "left" && /^(go|goes|went|turn|turns|turned|look|looks|looked|walk|walks|walked|move|moves|moved)$/.test(pw)) { return S.n || S.a || ""; }
+    /* left في آخر جملة/قبل and بعد اسم = فاضل */
+    if (w === "left" && S.a) {
+      var nl = nextWord(w, sentence);
+      if ((!nl || nl === "and" || nl === "but" || nl === "or") && !DET[pw] && !/^(he|she|it|they|we|i|you)$/.test(pw)) { return S.a; }
+    }
+    /* the last minute: أداة + الكلمة ومفيش معنى اسمي = صفة */
+    if (p === "n" && !S.n && S.a) { return S.a; }
+    /* kind eyes / kind teacher: الكلمة قبل اسم = صفة */
+    if (!p && S.a) {
+      var nx2 = nextWord(w, sentence);
+      if (nx2) {
+        var nc2 = "";
+        try { nc2 = String((window.HK_POS || {})[nx2] || ""); } catch (e) { nc2 = ""; }
+        if (nc2.indexOf("n") >= 0 && nc2.indexOf("v") < 0) { return S.a; }
+      }
+    }
     if (S.a && p === "n") {
       var nx = nextWord(w, sentence);
       if (nx) {
