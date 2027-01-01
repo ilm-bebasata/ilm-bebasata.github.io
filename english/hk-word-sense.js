@@ -28,7 +28,7 @@
     watch:  { n: "ساعة يد", v: "يراقب / يتفرج" },
     light:  { n: "نور", a: "خفيف / فاتح", v: "يولّع" },
     right:  { a: "صح", n: "حق / يمين" },
-    left:   { n: "شمال", v: "ساب / مشي" },
+    left:   { n: "شمال", v: "ساب / مشي", a: "فاضل / متبقي" },
     spring: { n: "ربيع / نابض", v: "ينط", n2: "نبع" },
     fair:   { a: "عدل / عادل", n: "معرض" },
     fall:   { v: "يقع", n: "الخريف" },
@@ -255,6 +255,14 @@
   var BE = { am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, "isn't": 1, "wasn't": 1, "aren't": 1, "weren't": 1 };
   var DEG = { very: 1, so: 1, too: 1, quite: 1, really: 1, more: 1, most: 1, less: 1, extremely: 1, pretty: 1, almost: 1, nearly: 1 };
 
+  function prevWord(w, sentence) {
+    var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+    var i = s.indexOf(" " + w + " ");
+    if (i < 0) { return ""; }
+    var before = s.slice(0, i).trim().split(/\s+/);
+    return before[before.length - 1] || "";
+  }
+
   function nextWord(w, sentence) {
     var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
     var i = s.indexOf(" " + w + " ");
@@ -290,6 +298,17 @@
     var p = posInSentence(w, sentence);
     /* نبع ميه: spring = نبع لو الجملة فيها كلام عن ميه أو بئر */
     if (w === "spring" && S.n2 && /(water|river|well|stream|drink|springs|flow)/i.test(String(sentence || ""))) { return S.n2; }
+    var pw = prevWord(w, sentence);
+    var pv = "";
+    try { pv = String((window.HK_POS || {})[pw] || ""); } catch (e) { pv = ""; }
+    var prevIsVerb = pv.indexOf("v") >= 0 || !!IRREG[pw] || /ed$/.test(pw) ||
+      /^(is|was|are|were|be|been|look|looks|looked|seem|seems|seemed|feel|feels|felt|go|goes|went|sound|sounds|sounded|taste|tastes|tasted)$/.test(pw);
+    /* went fine · looked calm: بعد فعل = صفة (بس لما مفيش قرينة أوضح) */
+    if (!p && S.a && prevIsVerb) { return S.a; }
+    /* last year / last night: قبل اسم وقت = صفة */
+    if (!p && S.a && /^(year|years|month|week|day|night|summer|winter|spring|autumn|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(nextWord(w, sentence))) { return S.a; }
+    /* nothing left / no charge left: بعد اسم وآخر الجملة = صفة */
+    if (!p && S.a && !nextWord(w, sentence) && !DET[pw]) { return S.a; }
     /* a kind teacher: أداة + الكلمة + اسم = صفة */
     if (S.a && p === "n") {
       var nx = nextWord(w, sentence);
@@ -299,12 +318,12 @@
         if (nc.indexOf("n") >= 0) { p = "a"; }
       }
     }
-    /* فعل شاذ (rose / fell / broke) بعد فاعل = فعل، مش اسم */
-    if (!p && IRREG[w] && S.v) { p = "v"; }
     if (p === "be") { return (S.a || S.v || S.n || ""); }
     if (p === "v" && S.v) { return S.v; }
     if (p === "a" && S.a) { return S.a; }
     if (p === "n" && S.n) { return S.n; }
+    /* فعل شاذ (rose / fell / broke) بعد فاعل = فعل، مش اسم */
+    if (!p && IRREG[w] && S.v) { return S.v; }
     /* مفيش قرينة واضحة: الاسم لو موجود، وإلا الفعل */
     return S.n || S.v || S.a || "";
   }
