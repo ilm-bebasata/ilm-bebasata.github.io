@@ -58,7 +58,7 @@
       }
       if (opts.length < 2) { return; }
       sh(opts);
-      ex.push({ type: "mcq", q: "إيه معنى " + bare(k.w) + "؟", options: opts, answer: k.ar, word: k.w, why: k.w + " = " + k.ar });
+      ex.push({ type: "mcq", q: "إيه معنى «" + bare(k.w) + "»\u200F؟", options: opts, answer: k.ar, word: k.w, why: k.w + " = " + k.ar });
     });
 
     /* 2) اختيار الكلمة — النوع "spell" مفيش له رندر في lesson.js (كان بيطلع
@@ -90,7 +90,7 @@
         var opts2 = [who[0].sp];
         spk.forEach(function (p) { if (p !== who[0].sp && opts2.length < 3) { opts2.push(p); } });
         sh(opts2);
-        quiz.push({ type: "mcq", q: 'مين قال: "' + who[0].en + '"؟', options: opts2, answer: who[0].sp, word: "", why: "«" + who[0].en + "» = " + who[0].ar });
+        quiz.push({ type: "mcq", q: 'مين قال «' + who[0].en + '»\u200F؟', options: opts2, answer: who[0].sp, word: "", why: "«" + who[0].en + "» = " + who[0].ar });
       }
     }
 
