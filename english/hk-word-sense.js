@@ -31,7 +31,7 @@
     left:   { n: "شمال", v: "ساب / مشي", a: "فاضل / متبقي" },
     spring: { n: "ربيع / نابض", v: "ينط", n2: "نبع" },
     fair:   { a: "عدل / عادل", n: "معرض" },
-    fall:   { v: "يقع", n: "الخريف" },
+    fall:   { v: "يقع / ينخفض", n: "الخريف" },
     fly:    { v: "يطير", n: "ذبابة" },
     park:   { n: "حديقة", v: "يركن" },
     mean:   { v: "يعني", a: "وحش / بخيل" },
@@ -57,7 +57,7 @@
     bank:   { n: "بنك / ضفة" },
     break:  { v: "يكسر", n: "استراحة" },
     change: { v: "يغيّر", n: "تغيير / فكة" },
-    charge: { v: "يشحن / يحاسب", n: "تهمة" },
+    charge: { v: "يشحن / يحاسب", n: "شحن / تهمة" },
     check:  { v: "يتأكد / يراجع", n: "فاتورة" },
     close:  { v: "يقفل", a: "قريب" },
     cook:   { v: "يطبخ", n: "طباخ" },
@@ -177,7 +177,9 @@
     cold:   { a: "بارد", n: "برد / زكام" },
     deal:   { n: "صفقة", v: "يتعامل" },
     figure: { n: "شخص / هيئة", v: "يفهم" },
+    field:  { n: "مجال / حقل" },
     draw:   { v: "يرسم / يسحب", n: "تعادل" },
+    serve:  { v: "يقدّم / يخدم", n: "يقدّم" },
     fit:    { v: "يناسب", a: "لائق" },
     gift:   { n: "هدية / موهبة" },
     glass:  { n: "كوباية / إزاز" },
@@ -321,7 +323,7 @@
     if (IRREG[w]) { return "v"; }                 /* the sun rose over … */
     if (/ed$|ing$/.test(w)) { return "v"; }
     if (/ly$/.test(prev)) { return "a"; }
-    if (/^(of|in|on|at|for|with|from|about|to)$/.test(next)) { return "n"; }
+    /* حرف جر بعد الكلمة مش دليل اسم (Prices fall in winter) — الأداة قبلها هي الدليل */
     return "";
   }
 
@@ -363,6 +365,18 @@
     }
     /* a figure of 20 / per cent = رقم */
     if (w === "figure" && /(percent|per cent|\d|figures|sales|price)/i.test(String(sentence || ""))) { return "رقم"; }
+    /* charge: شحن للموبايل · تهمة في المحكمة */
+    if (w === "charge") {
+      if (/(phone|battery|charger|power|electric)/i.test(String(sentence || ""))) { return "شحن"; }
+      if (/(court|judge|police|crime|murder|accuse)/i.test(String(sentence || ""))) { return "تهمة"; }
+    }
+    /* field of medicine = مجال · field of wheat = حقل */
+    if (w === "field" && S.n) {
+      if (/(wheat|corn|rice|grass|crop|cows|sheep|flowers|trees|farm)/i.test(String(sentence || ""))) { return "حقل"; }
+      return "مجال";
+    }
+    /* بعد الكلمة حرف جر أو ظرف ومفيش اسم بعدها = فعل (Prices fall in winter) */
+    if (!p && S.v && /^(in|of|to|at|on|for|with|from|by|into|over|under|up|down|again|out|off|back|away)$/.test(nextWord(w, sentence))) { return S.v; }
     /* match: a football match = اسم · the colours match = فعل */
     if (w === "match" && S.v) {
       var nm = nextWord(w, sentence);
@@ -495,7 +509,13 @@
     var key = String(word || "").replace(/[\u2019]/g, "'").toLowerCase();
     SH.word = word; SH.key = key; SH.ctx = sentence || "";
     var ar = resolve(word, sentence);
-    if (!ar && /^[A-Z][a-z]/.test(String(word || ""))) { ar = "اسم علم (اسم شخص أو مكان)"; }
+    if (/^[A-Z][a-z]/.test(String(word || ""))) {
+      /* الاسم اللي جاي من القاموس التكميلي (ترجمة صوتية) = اسم علم */
+      var x2 = null;
+      try { x2 = window.HK_WORD_EXTRA2 || null; } catch (e) { x2 = null; }
+      if (!ar) { ar = "اسم علم (اسم شخص أو مكان)"; }
+      else if (x2 && (x2[key] === ar)) { ar = "اسم علم (" + ar + ")"; }
+    }
     SH.ar = ar;
     var S = window.S || {};
     if (S.words && S.words[key] && S.words[key].ar) { SH.ar = S.words[key].ar; }
