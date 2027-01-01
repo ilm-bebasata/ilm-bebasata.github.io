@@ -198,7 +198,8 @@
     pack:   { v: "يحزم", n: "علبة / مجموعة" },
     pain:   { n: "وجع" },
     paper:  { n: "ورق / جورنال" },
-    pool:   { n: "حمام سباحة / بركة" },
+    pool:   { n: "حمام سباحة / بركة", v: "يجمع (فلوس)" },
+    bark:   { n: "نباح / لحاء الشجر", v: "ينبح" },
     practice: { n: "تمرين", v: "يتمرن" },
     prize:  { n: "جايزة" },
     promise: { v: "يوعد", n: "وعد" },
@@ -530,7 +531,7 @@
     try { if (window.paintPos) { window.paintPos(word, key); } } catch (e) {}
     var cEl = document.getElementById("shCtx");
     if (cEl) { cEl.textContent = SH.ctx; }
-    if (mEl) { mEl.textContent = SH.ar || "بندوّر على المعنى…"; }
+    if (mEl) { mEl.textContent = SH.ar || "الكلمة مش في القاموس — بندوّر على معناها"; }
     var btn = document.getElementById("shAdd");
     if (btn) {
       if (S.words && S.words[key]) { btn.textContent = "✓ محفوظة في مكتبتك — اضغط للحذف"; btn.classList.add("saved"); }
@@ -545,7 +546,12 @@
     if (!SH.ar) {
       var base = bases(key).filter(function (x) { return x !== key; })[0] || key;
       fetchMeaning(base).then(function (def) {
-        if (!def) { return; }
+        if (!def) {
+          if (String((wEl && wEl.textContent) || "").toLowerCase() === String(word).toLowerCase() && mEl) {
+            mEl.textContent = "مفيش معنى مسجّل للكلمة دي في القاموس";
+          }
+          return;
+        }
         if (String((wEl && wEl.textContent) || "").toLowerCase() !== String(word).toLowerCase()) { return; }
         var line = "معنى الكلمة (من القاموس): " + def;
         SH.ar = line;
