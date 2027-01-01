@@ -208,7 +208,7 @@ function go(id){
   document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("on",b.dataset.nav===nav);});
   var hideNav=(id==="s-celebrate"||id==="s-read"||id==="s-words"||id==="s-intro"||id==="s-ex"||id==="s-quiz"||id==="s-result");
   /* زرار «تدريب» العايم مبيظهرش في «كلماتي» كمان (كان بيلزق جوه عنصر عايم بحجم 37×14) */
-  var hideFab=hideNav||id==="s-mine";
+  var hideFab=hideNav||id==="s-mine"||id==="s-vocab";
   var nb=document.querySelector(".nav");
   if(nb)nb.style.display=hideNav?"none":"flex";
   document.body.style.paddingBottom=hideNav?"0px":"86px";
@@ -433,7 +433,7 @@ function pathFirstOpen(L){for(var i=0;i<L.length;i++){if(!S.read[L[i].id])return
   var st=document.createElement("style");
   st.id="hkFabPadCSS";
   st.textContent="#s-levels .wrap,#s-talk .wrap,#s-mine .wrap,#s-lib .wrap,#s-about .wrap,#s-vocab .wrap{padding-bottom:132px!important}" +
-    "body:has(#s-talk.on) #hkpFab,body:has(#s-levels.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-words.on) #hkpFab,body:has(#s-cards.on) #hkpFab,body:has(#s-intro.on) #hkpFab,body:has(#s-azkar.on) #hkpFab{display:none!important}";
+    "body:has(#s-talk.on) #hkpFab,body:has(#s-levels.on) #hkpFab,body:has(#s-read.on) #hkpFab,body:has(#s-words.on) #hkpFab,body:has(#s-vocab.on) #hkpFab,body:has(#s-cards.on) #hkpFab,body:has(#s-intro.on) #hkpFab,body:has(#s-azkar.on) #hkpFab{display:none!important}";
   try{ (document.head||document.documentElement).appendChild(st); }catch(e){}
 })();
 function toastMsg(msg){
