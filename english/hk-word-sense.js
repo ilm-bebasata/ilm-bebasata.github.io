@@ -44,7 +44,7 @@
     turn:   { v: "يلف / يبقى", n: "دور" },
     rest:   { n: "الباقي / راحة", v: "يرتاح" },
     wave:   { n: "موجة", v: "يلوّح" },
-    match:  { n: "ماتش / عود كبريت", v: "يطابق" },
+    match:  { n: "ماتش / مباراة", v: "يتطابق" },
     sign:   { n: "علامة / لافتة", v: "يمضي / يشاور" },
     miss:   { v: "يفوّت / يوحشني", n: "آنسة" },
     case:   { n: "حالة / شنطة" },
@@ -314,6 +314,13 @@
     if (w === "fine" && !pw) { return S.a; }
     /* kind: noun بس في «a kind of» */
     if (w === "kind" && nextWord(w, sentence) !== "of") { return S.a || S.n; }
+    /* match: a football match = اسم · the colours match = فعل */
+    if (w === "match" && S.v) {
+      var nm = nextWord(w, sentence);
+      if (DET[pw] || /^(football|final|first|last|big|small|next|second|third|cup|boxing|tennis|return)$/.test(pw)) { return S.n; }
+      if (!nm || /^(the|a|an|with|to|in|at|for)$/.test(nm) === false || !nm) { return S.v; }
+      return S.v;
+    }
     /* left بعد فعل حركة = اتجاه */
     if (w === "left" && /^(go|goes|went|turn|turns|turned|look|looks|looked|walk|walks|walked|move|moves|moved)$/.test(pw)) { return S.n || S.a || ""; }
     /* left في آخر جملة/قبل and بعد اسم = فاضل */
@@ -321,8 +328,19 @@
       var nl = nextWord(w, sentence);
       if ((!nl || nl === "and" || nl === "but" || nl === "or") && !DET[pw] && !/^(he|she|it|they|we|i|you)$/.test(pw)) { return S.a; }
     }
-    /* the last minute: أداة + الكلمة ومفيش معنى اسمي = صفة */
-    if (p === "n" && !S.n && S.a) { return S.a; }
+    /* the last minute: أداة + الكلمة + اسم بعدها = صفة (مش لما الكلمة في آخر الجملة) */
+    if (p === "n" && !S.n && S.a) {
+      var nx3 = nextWord(w, sentence);
+      var nc3 = "";
+      try { nc3 = String((window.HK_POS || {})[nx3] || ""); } catch (e) { nc3 = ""; }
+      if (nx3 && nc3.indexOf("n") >= 0) { return S.a; }
+      p = "";
+    }
+    /* What does this word mean? — بعد does / did / do = فعل */
+    if (S.v && /\b(does|did|do|doesn't|didn't|don't)\b/i.test(String(sentence || "").split(w)[0] || "")) {
+      var tail = String(sentence || "").split(new RegExp("\\b" + w + "\\b"))[0] || "";
+      if (/\b(does|did|do|doesn't|didn't|don't)\b\s*(this|that|the|your|his|her|these|those)?\s*(\w+\s*){0,3}$/i.test(tail)) { return S.v; }
+    }
     /* kind eyes / kind teacher: الكلمة قبل اسم = صفة */
     if (!p && S.a) {
       var nx2 = nextWord(w, sentence);
