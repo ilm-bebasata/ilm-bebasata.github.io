@@ -173,7 +173,7 @@
     "full": "ممتلئ",
     "dirty": "قذر",
     "hole": "ثقب",
-    "wall": "جدار",
+    "wall": "حيطة",
     "window": "نافذة",
     "room": "غرفة",
     "garden": "حديقة",
@@ -239,7 +239,7 @@
       var st = S[k];
       if (!st || !st.id || st.__hkGlossFixV === 2) { continue; }
       var text = "";
-      (st.chapters || []).forEach(function (c) {
+      (Array.isArray(st.chapters) ? st.chapters : []).forEach(function (c) {
         (c.sentences || []).forEach(function (x) { text += " " + (x.en || ""); });
       });
       if (!text) { continue; }
