@@ -8,9 +8,21 @@ var NGSL={name:"NGSL 1.01",size:2000,source:"newgeneralservicelist.org",license:
 
 /* ============ الحالة والتخزين ============ */
 var LS="ilm_hakayat_v1";
-function loadState(){var d={words:{},read:{},pos:{},streak:{last:"",n:0}};try{var o=JSON.parse(localStorage.getItem(LS)||"{}");for(var k in d){if(!(k in o))o[k]=d[k];}return o;}catch(e){return d;}}
+function loadState(){var d={words:{},read:{},pos:{},streak:{last:"",n:0}};try{var o=JSON.parse(localStorage.getItem(LS)||"{}");
+/* Phase8 QA ترحيل: شكل قديم/تالف (مصفوفة فوق، words/read مصفوفات، قيم نصية)
+   كان بيعدي زي ما هو وبعدين يضيع في JSON أو يكسر العدّ — بنرحّل من غير فقد */
+if(!o||typeof o!=="object"||Array.isArray(o))return d;
+function mapOf(v,isWord){var m={};if(Array.isArray(v)){v.forEach(function(x){if(typeof x==="string"&&x)m[x]=isWord?{en:x,ar:"",story:"",ctx:"",ts:0}:true;else if(isWord&&x&&typeof x==="object"&&x.en)m[x.en]=x;});return m;}
+if(v&&typeof v==="object"){for(var k in v){if(v[k])m[k]=v[k];}return m;}return m;}
+o.words=mapOf(o.words,true);o.read=mapOf(o.read,false);
+var pos={};if(o.pos&&typeof o.pos==="object"&&!Array.isArray(o.pos)){for(var p in o.pos){var n=Math.floor(Number(o.pos[p]));pos[p]=isFinite(n)&&n>0?n:0;}}
+o.pos=pos;
+var st=(o.streak&&typeof o.streak==="object"&&!Array.isArray(o.streak))?o.streak:{};
+o.streak={last:typeof st.last==="string"?st.last:"",n:Math.max(0,Math.floor(Number(st.n))||0)};
+return o;}catch(e){return d;}}
 var S=loadState();
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+var __hkSaveWarned=false;
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){if(!__hkSaveWarned){__hkSaveWarned=true;try{toast("مساحة الجهاز مليانة — تقدمك مش بيتحفظ دلوقتي");}catch(e2){}}}}
 function pad(n){return n<10?"0"+n:""+n;}
 function dstr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
 function touchStreak(){ /* الستريك اتشال — مفيش عدّ أيام */ return 0; }
@@ -1093,8 +1105,18 @@ function nextChapter(){
   if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
-    /* وصل لآخر فصل ودوس «التالي» = القصة اتقرت. قبل كده S.read كان بيتكتب
-       من مسار الصوت بس، فاللي بيقرا وبيتمرّن من غير ما يسمع كان بيفضل صفر. */
+    /* «التالي» في آخر فصل مش إكمال لوحده: لو مفيش قراءة/استماع فعلي كفاية،
+       أول دوسة تنبيه لطيف، والتانية تأكيد صريح من المستخدم إنه خلّص. */
+    var genuine=(window.HKFUN&&HKFUN.genuineStory&&HKFUN.genuineStory(R.story))||window.__hkExplicitFinish===R.story.id;
+    if(!genuine){
+      if(window.__hkFinishArm===R.story.id && Date.now()-(window.__hkFinishArmAt||0)<8000){
+        window.__hkExplicitFinish=R.story.id; window.__hkFinishArm=null;
+      }else{
+        window.__hkFinishArm=R.story.id; window.__hkFinishArmAt=Date.now();
+        if(typeof toastMsg==='function')toastMsg('لسه مخلصتش القصة — كمّل قراءة أو استماع، أو دوس تاني لو خلصت فعلًا 🦊');
+        return;
+      }
+    }
     S.read[R.story.id]=true;
     S.pos[R.story.id]=Math.max(0,R.story.chapters.length-1); save();
     if(lessonOf(R.story.id)){
@@ -1114,11 +1136,15 @@ document.getElementById("rNext").addEventListener("click",nextChapter);
 document.addEventListener("click",function(e){
   var el=e.target && e.target.closest ? e.target.closest(".w") : null;
   if(!el || !el.closest("#rText")) return;
-  if(!R.story || !R.story.chapters || !R.story.chapters[R.ch]) return;
   var si=+el.getAttribute("data-s");
-  var senEl=R.story.chapters[R.ch].sentences[si];
-  if(!senEl) return;
-  openSheet(el.textContent,si,senEl.en);
+  var chs=(R.story && Array.isArray(R.story.chapters))?R.story.chapters:null;
+  var senEl=null;
+  if(chs && chs[R.ch] && chs[R.ch].sentences){ senEl=chs[R.ch].sentences[si]||null; }
+  /* القصة اللي chapters بتاعها رقم (ميتاداتا) أو مش مصفوفة: بنفتح الشيت برضه
+     وبنجيب الجملة من النص المعروض بدل ما الضغطة تتبلع. */
+  var ctx=senEl&&senEl.en?senEl.en:(el.closest("#rText")||{}).textContent||"";
+  if(!ctx) return;
+  openSheet(el.textContent,si,ctx);
 });
 
 /* ===== «بتفهم X% من الإنجليزي اليومي» ===== */
