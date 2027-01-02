@@ -1,0 +1,23 @@
+/* Layout rules + typography system.
+   Full-screen (100dvh, no page scroll): exercise, quiz, celebrate, result.
+   Scrollable: path/home, library, reader, guide, stats, writing, levels. */
+:root{--hk-font-ar:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;--hk-font-en:"Nunito","Segoe UI",system-ui,sans-serif;--hk-ink:#123332;--hk-ink2:#365653;--hk-cream:#fff8ec}
+body{font-family:var(--hk-font-ar)!important;font-size:16.5px;line-height:1.65;color:var(--hk-ink)}
+h1,.appname{font-family:var(--hk-font-ar)!important;font-weight:950}
+.sec-title{font-size:26px!important}.card h3,.lvl h3,.story h3{font-size:20px!important}
+small,.brand,.meta,.sub{font-size:14px!important;color:var(--hk-ink2)!important}
+#rText,.text,.sent{font-family:var(--hk-font-en)!important;line-height:1.75!important}
+html,body{overflow-x:hidden!important;max-width:100%}
+img,svg,video{max-width:100%}
+.screen.on{min-height:100dvh}
+#s-ex.on,#s-quiz.on,#s-celebrate.on,#s-result.on{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+#s-ex .wrap,#s-quiz .wrap{flex:1;overflow-y:auto;padding-bottom:96px!important}
+#s-celebrate .wrap,#s-result .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:96px!important}
+#s-path .wrap,#s-lib .wrap,#s-read,#s-levels .wrap,#s-about .wrap{overflow-y:auto}
+.top,.rhead{position:sticky;top:0;z-index:50}
+.nav{position:fixed!important;bottom:0;left:0;right:0;z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}
+.startbtn,.checkbtn{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55}
+@media(max-height:740px){.hkwow-hero{padding:16px}.hkwow-hero img{width:88px;height:88px}.hkwow-hero h2{font-size:24px}.top,.rhead{padding:14px 16px 16px!important}.appname{font-size:26px!important}}
+@media(max-height:640px){.hkwow-hero p{display:none}.mascotrow img,#pathFox{width:84px!important;height:84px!important}button{min-height:44px}}
+body.hk-night,body.dark{color:var(--hk-cream)!important}
