@@ -31,6 +31,9 @@
   var origOpen = null, pendingId = null;
   function showCover(st) {
     closeCover();
+    /* المكتبة/أي مسار بيفتح الغلاف مباشرة لازم يظبط pendingId،
+       وإلا «ابدأ الحكاية» بينادي startStory(null) ومفيش حاجة بتفتح. */
+    if (st && st.id) { pendingId = st.id; }
     var mins = Number(st.minutes) > 0 ? Math.round(Number(st.minutes))
       : Math.max(2, Math.round((Number(st.words) || 180) / 60));
     var keys = validKeys(st).slice(0, 6);
