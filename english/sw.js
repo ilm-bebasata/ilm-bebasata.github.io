@@ -1,4 +1,4 @@
-var CACHE='hakayat-v610';
+var CACHE='hakayat-v611';
 var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-snd-clap.mp3','./hk-snd-cheer.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js','./hk-theme.css','./hk-theme.js','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./mascot/mascot-happy.svg','./mascot/mascot-cheer.svg','./mascot/mascot-sad.svg','./mascot/mascot-think.svg','./hk-lockup-v-dark.png','./hk-lockup-h.png','./hk-lockup-v.png'];
 /* التحميل المسبق: 12 ملف أساسي + صور الماسكوت والشعار (27 ملف) بدل ~140: الباقي بيتخزن عند أول استخدام (netFetch).
    الـprecache القديم كان بينافس تحميل التطبيق نفسه في أول فتح (90 سكربت). */
