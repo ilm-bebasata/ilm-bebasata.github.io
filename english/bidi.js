@@ -52,7 +52,7 @@
 
   var CSS =
     'bdi.' + CLS + '{unicode-bidi:isolate;direction:ltr;}' +
-    'bdi.' + CLS_LONG + '{display:inline-block;max-width:100%;vertical-align:baseline;' +
+    'bdi.' + CLS_LONG + '{display:inline-block;max-width:100%;vertical-align:baseline;overflow-wrap:anywhere;' +
       'unicode-bidi:isolate;direction:ltr;text-align:left;}' +
     '.' + CLS_RTL + '{direction:rtl !important;}' +
     '.' + CLS_TAL + '{text-align:right !important;}';

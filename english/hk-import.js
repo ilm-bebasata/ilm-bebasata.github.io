@@ -157,7 +157,7 @@
     var ack = false;
     try { ack = localStorage.getItem("hk_import_privacy_ack") === "1"; } catch (e) {}
     if (ack) {
-      return '<p class="stat" style="margin-top:8px;font-size:12.5px">فاكرينك: الملف والدرس على جهازك، والترجمة/القاموس بيبعتوا كلمات وجمل لخدمات على النت. <a href="/privacy/" target="_blank" rel="noopener">التفاصيل</a></p>';
+      return '<p class="stat" style="margin-top:8px;font-size:12.5px">افتكر: الملف والدرس على جهازك، والترجمة/القاموس بيبعتوا كلمات وجمل لخدمات على النت. <a href="/privacy/" target="_blank" rel="noopener">التفاصيل</a></p>';
     }
     return '<div class="card" id="hkimpPriv" style="border-color:rgba(255,138,60,.45)">' +
       '<h3 style="margin:0 0 6px">قبل ما ترفع</h3>' +
@@ -243,7 +243,7 @@
       try { head = String.fromCharCode.apply(null, d.slice(0, 5)); } catch (e) { head = ""; }
       if (head.indexOf("%PDF-") !== 0) {
         S.busy = false;
-        fail("الملف ده مش PDF", "الملف اللي اخترته اسمه .pdf بس محتواه مش PDF. اختار ملف PDF حقيقي، أو حوّله PDF الأول.");
+        fail("الملف ده مش PDF", "الملف اللي اخترته اسمه .pdf بس محتواه مش PDF. جرّب ملف PDF تاني، أو حوّل الملف لـPDF الأول.");
         return;
       }
       S._data = d; readPdf(d.slice());
@@ -446,7 +446,7 @@
     }).catch(function (e) {
       var msg = String(e && e.message || e);
       if (/pdf\.js/.test(msg)) fail("مكتبة قراءة الـPDF ما اتحمّلتش من السيرفر — جرّب تاني بعد شوية", msg.slice(0, 120));
-      else fail("الملف مش PDF مقروء أو فيه حماية", msg.slice(0, 120));
+      else fail("الملف ده مش PDF مقروء، أو عليه حماية — جرّب نسخة تانية منه", msg.slice(0, 120));
     });
   }
 
@@ -517,7 +517,7 @@
     body(
       '<div class="card warn"><h3>الصفحات دي صور</h3>' +
       '<p>استخرجنا نص قليل جدًا (' + S.text.length + ' حرف من ' + S.pages + ' صفحة). ده معناه إن الملف صور صفحات — كتب مدرسية ممسوحة كتير بتبقى كده.</p>' +
-      '<p>نقدر نحوّل الصور لنص (OCR) جوه التطبيق. أول مرة هينزّل بيانات اللغة (~10 ميجا) وبتتخزن، والمرات الجاية تبقى أسرع وأشتغل أوفلاين.</p></div>' +
+      '<p>نقدر نحوّل الصور لنص (OCR) جوه التطبيق. أول مرة هينزّل بيانات اللغة (~10 ميجا) وبتتخزن، والمرات الجاية تبقى أسرع وتشتغل من غير نت.</p></div>' +
       '<button class="big" id="hkimpOcr">حوّل الصور لنص (OCR)</button>' +
       '<button class="ghost" id="hkimpBack2">رجوع</button>'
     );
@@ -670,7 +670,7 @@
       });
     }).catch(function (e) {
       S.busy = false;
-      fail("الـOCR مشي", String(e && e.message || e).slice(0, 140));
+      fail("التعرّف على النص وقف في النص — جرّب تاني", String(e && e.message || e).slice(0, 140));
     });
     var curPage = 0;
   }
@@ -1322,7 +1322,7 @@ function buildLesson() {
     var watchdog = setTimeout(function () {
       if (!S.busy) return;
       S.busy = false;
-      fail("البناء خد وقت أطول من المتوقع (أكتر من 3 دقايق). النص محفوظ عندك — اضغط «كمّل آخر كتاب» وهتلاقيه جاهز للمراجعة.",
+      fail("البناء خد وقت أطول من المتوقع (أكتر من 3 دقايق). النص محفوظ عندك — دوس «كمّل آخر كتاب» وهتلاقيه جاهز للمراجعة.",
         "حاول تقسّم الكتاب لأجزاء أصغر لو حصل تاني");
     }, 180000);
     var text = cleanText(S.text);
@@ -1582,7 +1582,7 @@ function buildLesson() {
       story.partial = missing.length > 0;
       var all = loadImported();
       all.unshift(story);
-      if (!saveImported(all)) { S.busy = false; fail("مساحة التخزين مش كفاية"); return; }
+      if (!saveImported(all)) { S.busy = false; fail("مساحة التخزين مش كفاية — فضّي شوية وجرّب تاني"); return; }
       clearDraft();
       injectStories();
       S.busy = false;
@@ -1598,7 +1598,7 @@ function buildLesson() {
       setTimeout(function () { try { openStory(id); } catch (e) { try { go("s-lib"); } catch (e2) {} } }, 350);
     }).catch(function (e) {
       S.busy = false;
-      fail("حصلت مشكلة وانت بتبني الدرس", String(e && e.message || e).slice(0, 140));
+      fail("حصلت مشكلة وإحنا بنبني الدرس — جرّب تاني، والنص محفوظ عندك", String(e && e.message || e).slice(0, 140));
     });
   }
 
@@ -1695,13 +1695,13 @@ function buildLesson() {
       c.innerHTML = '<div class="cover" style="background:#12202e;display:flex;align-items:center;justify-content:center;font-size:26px">📄</div>' +
         '<div style="flex:1;min-width:0"><div class="en">' + esc(s.title) + "</div>" +
         '<div class="ar">' + esc(s.level) + " · " + s.chapters.length + " أجزاء</div>" +
-        (s.needsReimport === true ? '<div class="ar" style="color:#ffb4a2">نص مكسور · ارفع الملف تاني</div>' : "") + "</div>";
+        (s.needsReimport === true ? '<div class="ar" style="color:#ffb4a2">النص ناقص · ارفع الملف تاني</div>' : "") + "</div>";
       c.onclick = function () {
         try { openStory(s.id); }
         catch (e) {
           /* لو المقدمة رمت استثناء، منسيبش الضغط من غير أثر: نفتح القارئ مباشرة */
           try { if (typeof startStory === "function") { startStory(s.id); return; } } catch (e2) {}
-          try { if (typeof toast === "function") { toast("الدرس ده محتاج إعادة رفع الملف"); } } catch (e3) {}
+          try { if (typeof toast === "function") { toast("الدرس ده محتاج ترفع ملفه تاني عشان يتصلح 🦊"); } } catch (e3) {}
         }
       };
       grid.appendChild(c);
@@ -1801,7 +1801,7 @@ function buildLesson() {
       refreshBanner();
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = "ترجم"; }
-      say("الترجمة مش راجعة دلوقتي — جرّب تاني");
+      say("الترجمة مش راجعة دلوقتي — اتأكد من النت وجرّب تاني");
     });
   }
   var bulkRunning = {};

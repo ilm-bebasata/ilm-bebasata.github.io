@@ -318,7 +318,7 @@
     play.onclick = function () { speak(ST.pron, 0.85); };
     row.appendChild(play);
     box.appendChild(row);
-    box.appendChild(el('div', 'hks-fb', 'مفيش تسجيل ومفيش تقييم صوتي — التطبيق مش بيستخدم المايك خالص.'));
+    box.appendChild(el('div', 'hks-fb', 'في الخطوة دي مفيش تسجيل ولا تقييم صوتي — بنقرا بصوت عالي بس.'));
     var self = el('button', 'hks-next', 'قريتها بصوت عالي ✓');
     self.onclick = function () {
       ST.total++; ST.score++;
@@ -355,7 +355,7 @@
     var pct = Math.round((s / t) * 100);
     head('خلصت الجلسة', '', 100).forEach(function (e) { box.appendChild(e); });
     box.appendChild(el('div', 'hks-big', s + ' / ' + t));
-    var msg = pct >= 90 ? 'ممتاز. الفصل ده اتحفظ.' : pct >= 60 ? 'كويس — راجع الجمل اللي غلطت فيها.' : 'اقرا الفصل تاني، وبعدها كرر الجلسة.';
+    var msg = pct >= 90 ? 'ممتاز يا بطل! 🦊 الفصل ده اتحفظ.' : pct >= 60 ? 'كويس — راجع الجمل اللي غلطت فيها.' : 'ولا يهمك 🦊 اقرا الفصل تاني على مهلك، وبعدها جرّب الجلسة تاني.';
     box.appendChild(el('div', 'hks-sum', msg));
     var nx = el('button', 'hks-next', 'الفصل اللي بعده ›');
     nx.onclick = function () {

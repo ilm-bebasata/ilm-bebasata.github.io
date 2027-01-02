@@ -11,7 +11,7 @@
   function permState() {
     try { return (window.Notification && window.Notification.permission) || "unsupported"; } catch (e) { return "unsupported"; }
   }
-  function deniedHint() { return "مقفول — الإشعارات مرفوضة. افتحها من إعدادات الجهاز ← التطبيقات ← حكايات ← الإشعارات، وبعدها فعّل التذكير"; }
+  function deniedHint() { return "مقفول — الإشعارات مرفوضة. افتحها من إعدادات الجهاز، ثم التطبيقات، ثم حكايات، ثم الإشعارات، وبعدها فعّل التذكير"; }
   function label(on, t) {
     if (on) { return "هيفكرك تقرا كل يوم الساعة " + t; }
     if (permState() === "denied") { return deniedHint(); }

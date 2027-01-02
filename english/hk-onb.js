@@ -35,7 +35,7 @@
     (function poll() {
       if (window.HKAuth && window.HKAuth.open) { window.HKAuth.open(); return; }
       if (n++ < 60) { setTimeout(poll, 150); return; }
-      try { alert('الحساب مش جاهز دلوقتي — اقفل الصفحة وافتحها تاني.'); } catch (e) {}
+      try { alert('الحساب لسه بيجهّز — كمّل من غير حساب دلوقتي، أو اقفل الصفحة وافتحها تاني 🦊'); } catch (e) {}
     })();
   }
 
@@ -68,7 +68,7 @@
   function T(ar, e) { return en() ? e : ar; }
   function appState() { try { return (window.S && typeof S === 'object') ? S : null; } catch (e) { return null; } }
 
-  var LEVELS = [['A1', 'مبتدئ خالص', 'Beginner'], ['A2', 'مبتدئ', 'Elementary'], ['B1', 'متوسط', 'Intermediate'],
+  var LEVELS = [['A1', 'مبتدئ', 'Beginner'], ['A2', 'ما قبل المتوسط', 'Elementary'], ['B1', 'متوسط', 'Intermediate'],
                 ['B2', 'فوق المتوسط', 'Upper intermediate'], ['C1', 'متقدم', 'Advanced'], ['C2', 'إتقان', 'Mastery']];
   var WHYS = [['travel', 'سفر', 'Travel'], ['work', 'شغل', 'Work'], ['study', 'دراسة', 'Study'], ['fun', 'أفلام ومسلسلات', 'Movies & shows']];
   var MINS = [10, 20, 30];
@@ -196,8 +196,8 @@
     ST.step = 1;
     show(
       '<img class="obfox" src="mascot/fox-happy.svg" alt="">' +
-      '<h1>' + T('تعلّم إنجليزي بالقراءة.', 'Learn English by reading.') + '<br>' + T('مجانًا للأبد.', 'Free forever.') + '</h1>' +
-      '<p class="sub">' + T('قصص على مستواك، صوت بيمشي مع الكلمة، واضغط أي كلمة تعرف معناها.', 'Stories at your level, audio that follows the words, and tap any word to see what it means.') + '</p>' +
+      '<h1>' + T('تعلّم إنجليزي بالقراءة.', 'Learn English by reading.') + '<br>' + T('مجاني بالكامل.', 'Completely free.') + '</h1>' +
+      '<p class="sub">' + T('قصص على مستواك، صوت بيمشي مع الكلمة، ودوس على أي كلمة تعرف معناها.', 'Stories at your level, audio that follows the words, and tap any word to see what it means.') + '</p>' +
       '<button class="obbtn" id="obGo">' + T('ابدأ', 'Start') + '</button>' +
       '<button class="obbtn ghost" id="obHave">' + T('عندي حساب', 'I have an account') + '</button>' +
       '<button class="obskip" id="obSkip" style="margin-top:6px;background:transparent;border:0;color:#8FA3AD;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:10px">' + T('تخطّي دلوقتي', 'Skip for now') + '</button>',
@@ -219,7 +219,7 @@
     ST.step = 2;
     show(
       '<img class="obfox" src="mascot/fox-happy.svg" alt="">' +
-      '<h1>' + T('أهلاً! أنا التعلب.', "Hi! I'm the fox.") + '</h1>' +
+      '<h1>' + T('أهلاً بيك! أنا حكّاوي 🦊', "Hi! I'm Hakkawi 🦊") + '</h1>' +
       '<p class="sub">' + T('هعلّمك إنجليزي من غير حفظ. كل حاجة بالقصص، وعلى قد مستواك بالظبط.', "I'll teach you English without memorising. Everything through stories, at exactly your level.") + '</p>' +
       '<p class="sub" style="opacity:.85;font-size:13.5px">' + T('مجاني بالكامل — مفيش اشتراك ولا إعلانات، ومن غير حساب.', "Completely free - no subscription, no ads, no account needed.") + '</p>' +
       '<button class="obbtn" id="obGo2">' + T('يلا بينا', "Let's go") + '</button>',
@@ -276,7 +276,7 @@
     ST.step = 4;
     show(
       '<h1>' + T('تعمل اختبار تحديد المستوى؟', 'Take the placement test?') + '</h1>' +
-      '<p class="sub">' + T('20 سؤال في حدود 5 دقايق، والأسئلة بتتغير كل مرة. النتيجة تحدد مستواك وتفتحه على طول — وتقدر تغيّره بعدين في أي وقت.',
+      '<p class="sub">' + T('حوالي 20 سؤال في حدود 5 دقايق، والأسئلة بتتغير كل مرة. النتيجة تحدد مستواك وتفتحه على طول — وتقدر تغيّره بعدين في أي وقت.',
                             '20 questions, about 5 minutes, different every time. The result sets and unlocks your level - you can change it later.') + '</p>' +
       '<button class="obbtn" id="obTest">' + T('🧪 ابدأ اختبار تحديد المستوى', '🧪 Start the placement test') + '</button>' +
       '<button class="obbtn ghost" id="obKnow">' + T('أنا عارف مستواي — اختار من القائمة', 'I know my level - pick it') + '</button>' +
@@ -347,7 +347,7 @@
   }
 
   function savePrefs() {
-    lset(K_LEVEL, JSON.stringify(ST.level || 'A1'));
+    lset(K_LEVEL, String(ST.level || 'A1')); /* raw level code — hk_level_v1 canonical format */
     lset(K_GOAL, String(ST.mins || 20));
     try { window.libLevel = ST.level || 'A1'; } catch (e) {}
     try {
@@ -416,11 +416,11 @@
     if (r.words > 0) { tiles += '<div><b>' + r.words + '</b><span>' + T('كلمة جديدة', 'new words') + '</span></div>'; }
     if (r.acc != null) { tiles += '<div><b>' + r.acc + '%</b><span>' + T('دقة التمرين', 'exercise accuracy') + '</span></div>'; }
     show(
-      '<h1>' + T('أنت متعلّم!', "You're a learner!") + '</h1>' +
+      '<h1>' + T('برافو عليك! 🦊', 'Well done! 🦊') + '</h1>' +
       '<p class="sub">' + T('خلصت أول قصة وتمرينها من غير ما تعمل حساب.', 'You finished your first story and its exercise without an account.') + '</p>' +
       '<div class="obstat">' + tiles + '</div>' +
-      '<p class="sub">' + T('هدفك اليومي: ', 'Your daily goal: ') + '<b>' + ST.mins + ' ' + T('دقيقة', 'min') + '</b>' + (streak ? ' · ' + T('ستريك ', 'streak ') + streak : '') + '</p>' +
-      '<button class="obbtn" id="obNext">' + T('ولّع الستريك وكمّل', 'Light the streak and continue') + '</button>',
+      '<p class="sub">' + T('هدفك اليومي: ', 'Your daily goal: ') + '<b>' + ST.mins + ' ' + T('دقيقة', 'min') + '</b>' + '</p>' +
+      '<button class="obbtn" id="obNext">' + T('كمّل الحكاية 🦊', 'Keep the story going 🦊') + '</button>',
       7, 6);
     document.getElementById('obNext').onclick = step7;
   }

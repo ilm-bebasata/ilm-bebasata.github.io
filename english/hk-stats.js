@@ -16,12 +16,14 @@
   function j(k, d) { try { var o = JSON.parse(ls(k) || "null"); return o == null ? d : o; } catch (e) { return d; } }
   function key(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function dayAt(off) { var d = new Date(); d.setDate(d.getDate() - off); return key(d); }
-  function act() { return j(ACT, {}); }
+  function act() { var a = j(ACT, {}); return (a && typeof a === "object" && !Array.isArray(a)) ? a : {}; }
   function add(kind) {
     var a = act(), t = dayAt(0);
-    a[t] = a[t] || { w: 0, l: 0 };
-    if (kind === "word") { a[t].w = (a[t].w || 0) + 1; }
-    else if (kind === "lesson") { a[t].l = (a[t].l || 0) + 1; }
+    /* Phase8 QA: يوم بشكل قديم (مصفوفة/نص/أرقام نصية) كان بيضيع أو يبقى "21" */
+    if (!a[t] || typeof a[t] !== "object" || Array.isArray(a[t])) { a[t] = { w: 0, l: 0 }; }
+    a[t].w = Math.max(0, Number(a[t].w) || 0); a[t].l = Math.max(0, Number(a[t].l) || 0);
+    if (kind === "word") { a[t].w += 1; }
+    else if (kind === "lesson") { a[t].l += 1; }
     var ks = Object.keys(a).sort();
     if (ks.length > 400) { var cut = {}; ks.slice(-400).forEach(function (k) { cut[k] = a[k]; }); a = cut; }
     try { localStorage.setItem(ACT, JSON.stringify(a)); } catch (e) {}
@@ -30,8 +32,9 @@
 
   function data() {
     var S = window.S || {};
-    var words = S.words ? Object.keys(S.words).length : 0;
-    var read = S.read ? Object.keys(S.read).filter(function (k) { return S.read[k]; }).length : 0;
+    var words = (S.words && typeof S.words === "object") ? Object.keys(S.words).length : 0;
+    var read = (S.read && typeof S.read === "object")
+      ? Object.keys(S.read).filter(function (k) { return S.read[k]; }).length : 0;
     /* الدروس = أيديهات مختلفة: STORIES فيها نسخ مكررة، والعدّ القديم كان بيزوّد 26 */
     var all = 0, seen = {};
     (window.STORIES || []).forEach(function (x) { if (x && x.id && !seen[x.id]) { seen[x.id] = 1; all++; } });
@@ -39,12 +42,18 @@
     var srs = (ps && ps.srs) || {};
     var due = 0, box = 0;
     Object.keys(srs).forEach(function (k) { var w = srs[k]; if (!w) { return; } if (w.box < 4) { box++; } if (w.due <= Date.now() && w.box < 4) { due++; } });
-    var stats = (ps && ps.stats) || { quizzes: 0, answered: 0, correct: 0 };
+    var stats = (ps && ps.stats && typeof ps.stats === "object") ? ps.stats : { quizzes: 0, answered: 0, correct: 0 };
+    stats = { quizzes: Math.max(0, Number(stats.quizzes) || 0),
+              answered: Math.max(0, Number(stats.answered) || 0),
+              correct: Math.max(0, Number(stats.correct) || 0) };
+    if (stats.correct > stats.answered) { stats.correct = stats.answered; }
     var a = act(), week = [], wW = 0, wL = 0, i, d;
     for (i = 6; i >= 0; i--) {
-      d = a[dayAt(i)] || { w: 0, l: 0 };
-      wW += d.w || 0; wL += d.l || 0;
-      week.push({ off: i, w: d.w || 0, l: d.l || 0 });
+      d = a[dayAt(i)];
+      if (!d || typeof d !== "object" || Array.isArray(d)) { d = { w: 0, l: 0 }; }
+      var dw = Math.max(0, Number(d.w) || 0), dl = Math.max(0, Number(d.l) || 0);
+      wW += dw; wL += dl;
+      week.push({ off: i, w: dw, l: dl });
     }
     return { words: words, read: read, all: all, left: Math.max(0, all - read), due: due, box: box,
       week: week, weekWords: wW, weekLessons: wL,
@@ -81,7 +90,7 @@
 
   function render() {
     var d = data();
-    var acc = d.answered ? Math.round(d.correct / d.answered * 100) : 0;
+    var acc = d.answered ? Math.min(100, Math.round(d.correct / d.answered * 100)) : 0;
     var max = 1;
     d.week.forEach(function (x) { if (x.w + x.l > max) { max = x.w + x.l; } });
     var bars = d.week.map(function (x) {
@@ -95,19 +104,19 @@
     return '' +
       '<div class="hks-top"><h2>إحصائياتك</h2><button class="hks-x" type="button" aria-label="إغلاق">✕</button></div>' +
       '<div class="hks-body">' +
-        (empty ? '<div class="hks-empty">لسه بدأت — أول درس وهتبدأ الأرقام تظهر هنا.</div>' : '') +
+        (empty ? '<div class="hks-empty">لسه بنبدأ 🦊 أول قصة تخلصها وهتبدأ الأرقام تظهر هنا.</div>' : '') +
         '<div class="hks-grid">' +
           '<div class="hks-card"><b>' + ar(d.words) + '</b><span>كلمة في مكتبتك</span></div>' +
           '<div class="hks-card"><b>' + ar(d.due) + '</b><span>كلمة مستنية المراجعة</span></div>' +
-          '<div class="hks-card"><b>' + ar(d.read) + '</b><span>درس خلصته</span></div>' +
-          '<div class="hks-card"><b>' + ar(d.left) + '</b><span>درس فاضل</span></div>' +
+          '<div class="hks-card"><b>' + ar(d.read) + '</b><span>قصة خلصتها</span></div>' +
+          '<div class="hks-card"><b>' + ar(d.left) + '</b><span>قصة فاضلة</span></div>' +
         '</div>' +
         '<div class="hks-sec">نشاط آخر 7 أيام</div>' +
         ((d.weekWords + d.weekLessons) ? ('<div class="hks-bars">' + bars + '</div>')
-          : '<div class="hks-empty" style="padding:18px 14px">لسه مفيش نشاط الأسبوع ده — أول درس وهتبدأ تظهر هنا.</div>') +
+          : '<div class="hks-empty" style="padding:18px 14px">لسه مفيش نشاط الأسبوع ده 🦊 أول قصة وهتبدأ الأعمدة تظهر هنا.</div>') +
         '<div class="hks-grid" style="margin-top:10px">' +
-          '<div class="hks-card"><b>' + ar(d.weekWords) + '</b><span>كلمة اتلمست الأسبوع ده</span></div>' +
-          '<div class="hks-card"><b>' + ar(d.weekLessons) + '</b><span>درس خلصته الأسبوع ده</span></div>' +
+          '<div class="hks-card"><b>' + ar(d.weekWords) + '</b><span>كلمة قابلتها الأسبوع ده</span></div>' +
+          '<div class="hks-card"><b>' + ar(d.weekLessons) + '</b><span>قصة خلصتها الأسبوع ده</span></div>' +
         '</div>' +
         '<div class="hks-sec">دقة الاختبارات</div>' +
         '<div class="hks-grid">' +

@@ -57,13 +57,13 @@
   function st() {
     var o = null;
     try { o = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { o = null; }
-    if (!o || typeof o !== 'object') { o = {}; }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) { o = {}; } /* Phase8 QA: مصفوفة كانت بتضيع في JSON */
     o.xp = Math.max(0, Number(o.xp) || 0);
     o.ok = Math.max(0, Number(o.ok) || 0);
     o.ans = Math.max(0, Number(o.ans) || 0);
     o.mute = !!o.mute;
-    o.ch = (o.ch && typeof o.ch === 'object') ? o.ch : {};
-    o.story = (o.story && typeof o.story === 'object') ? o.story : {};
+    o.ch = (o.ch && typeof o.ch === 'object' && !Array.isArray(o.ch)) ? o.ch : {};
+    o.story = (o.story && typeof o.story === 'object' && !Array.isArray(o.story)) ? o.story : {};
     o.wel = (typeof o.wel === 'string') ? o.wel : '';
     return o;
   }
@@ -298,7 +298,7 @@
         '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
         '<button class="hkf-sw" type="button" data-sw="1" aria-pressed="' + (st().mute ? 'false' : 'true') +
         '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
-        '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
+        '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهتاف تسجيل حقيقي.</p>' +
         '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + st().xp + '</span></div>';
       about.appendChild(card);
       var sw = card.querySelector('[data-sw]');
@@ -369,7 +369,7 @@
       '<div class="hkf-row"><span class="hkf-lbl">الصوت والمؤثرات</span>' +
       '<button class="hkf-sw" id="hkfSw" type="button" aria-pressed="' + (o.mute ? 'false' : 'true') +
       '" aria-label="تشغيل أو كتم الصوت"><i></i></button></div>' +
-      '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهَيِّيه تسجيل حقيقي.</p>' +
+      '<p class="hkf-note">أصوات صح وغلط وإنجاز نغمات قصيرة من المتصفح، والتصفيق والهتاف تسجيل حقيقي.</p>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجمالي XP</span><span class="hkf-val">' + o.xp + '</span></div>' +
       '<div class="hkf-row"><span class="hkf-lbl">المستوى</span><span class="hkf-val">' + Math.floor(o.xp / XP_LV + 1) + '</span></div>' +
       '<div class="hkf-row"><span class="hkf-lbl">إجابات صح</span><span class="hkf-val">' + o.ok + ' / ' + o.ans + '</span></div>' +
@@ -500,7 +500,7 @@
   };
   function sayList(k){ try { if (String(localStorage.getItem('hk_lang_v1')||'').toLowerCase()==='en') return SAY_EN[k]||SAY[k]; } catch(e){} return SAY[k]; }
   var SAY = {
-    wel: ['أهلاً بيك! أنا ثعلب حكايات، قصة صغيرة كل يوم وأنا مبسوط.',
+    wel: ['أهلاً بيك! أنا حكّاوي 🦊 قصة صغيرة كل يوم وأنا مبسوط.',
       'نوّرت! يلا نقرا حكاية النهاردة؟',
       'وحشتني! خمس دقايق قراية وتبقى أسد.',
       'أنا مستنيك، افتح أي قصة وأنا معاك.'],

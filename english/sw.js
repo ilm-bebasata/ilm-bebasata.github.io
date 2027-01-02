@@ -1,5 +1,5 @@
-var CACHE='hakayat-v613';
-var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-snd-clap.mp3','./hk-snd-cheer.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js','./hk-theme.css','./hk-theme.js','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./mascot/mascot-happy.svg','./mascot/mascot-cheer.svg','./mascot/mascot-sad.svg','./mascot/mascot-think.svg','./hk-lockup-v-dark.png','./hk-lockup-h.png','./hk-lockup-v.png'];
+var CACHE='hakayat-v620'; /* 1.0.67 build 231: قصص متصلة A1-C2 + تمارين + صوت حسب المستوى */
+var SHELL=['./','./index.html','./manifest.webmanifest','./app.v5.js','./app.v7.css','./hk-icon-192.png','./hk-icon-512.png','./hk-snd-tap.mp3','./hk-snd-clap.mp3','./hk-snd-cheer.mp3','./hk-audio.js','./hk-audio-ids.js','./hk-next.js','./hk-sounds.js','./hk-safe-actions.js','./hk-onb-legacy.js','./leveltest.js','./hk-build.js','./hk-theme.css','./hk-theme.js','./mascot/fox-happy.svg','./mascot/fox-cheer.svg','./mascot/fox-sad.svg','./mascot/fox-think.svg','./mascot/mascot-happy.svg','./mascot/mascot-cheer.svg','./mascot/mascot-sad.svg','./mascot/mascot-think.svg','./hk-roleplay.js','./hk-speaking.js','./hk-grammar-pro.js','./hk-writing-pro.js','./hk-story-form.js','./hk-story-form.css','./hk-voice.js','./hk-quests.js','./hk-placement-pro.js','./hk-pro.js','./hk-pro.css','./hk-exercise-pro.js','./hk-exercise-pro.css','./hk-guide-pro.js','./hk-flashcards-print.js','./hk-week-plan.js','./hk-exit-test.js','./bidi.js','./hk-a11y.js']; /* Phase8 a11y: اتضاف للـSHELL، رفع النسخة على الأب · Phase8 QA: شعارات hk-lockup (155KB gzip، شاشة «عن التطبيق» بس) خرجت من الـprecache وبتتخزن عند أول فتح */
 /* التحميل المسبق: 12 ملف أساسي + صور الماسكوت والشعار (27 ملف) بدل ~140: الباقي بيتخزن عند أول استخدام (netFetch).
    الـprecache القديم كان بينافس تحميل التطبيق نفسه في أول فتح (90 سكربت). */
 var NET=['index.html','app.v7.css','app.v5.js','stories.js','stories-b2.js','street.js','vocab.js','art.js','practice.js','practice.css','auth.js','streakfreeze.js','reading.js','platform.js','chat.css','manifest.webmanifest','voa-stories.js','stories-a1-core.js','stories-a1-new.js','stories-a2b1-new.js','stories-diary.js','book-b1.js','book-a2.js','book-a1.js','hk-vocab-cefr.js','hk-text-fix.js','hk-copy-fix.js','hk-levels-lock.js','hk-level-exam.js','hk-plan.js','hk-fun.js','hk-order-fix.js','hk-level-fix.js','hk-story-levels.js','stories-C2-new.js','stories-C1-new.js','hk-dialogues.js','hk-dialogue-levels.js','hk-books-shelf.js','hk-ngsl-stories.js','hk-goal-fix.js','hk-cardbg.js','hk-ui-en.js','hk-cardbg.css','hk-structure.css','hk-dcard.js','hk-dcards-data.js','hk-word-all-gloss.js','hk-word-sense.js','hk-word-extra2.js'];
@@ -75,8 +75,10 @@ self.addEventListener('fetch',function(e){
       if(resp && resp.status>=500){
         return shellFromCache(e.request).then(function(hit){ return hit || resp; });
       }
-      var copy=resp.clone();
-      caches.open(CACHE).then(function(c){c.put(e.request,copy).catch(function(){});}).catch(function(){});
+      if(resp && resp.ok){
+        var copy=resp.clone();
+        caches.open(CACHE).then(function(c){c.put(e.request,copy).catch(function(){});}).catch(function(){});
+      }
       return resp;
     }).catch(function(){
       return shellFromCache(e.request).then(function(hit){ return hit || offlinePage(); });
@@ -91,8 +93,11 @@ self.addEventListener('fetch',function(e){
   var net=same&&(asset||NET.some(function(f){return url.pathname.endsWith(f.split('?')[0]);}));
   if(net){
     e.respondWith(fetch(e.request,{cache:'no-cache'}).then(function(resp){
-      var copy=resp.clone();
-      caches.open(CACHE).then(function(c){c.put(e.request,copy).catch(function(){});}).catch(function(){});
+      /* Phase7 QA: رد خطأ (404/500) ميتخزنش كأنه سكربت — كان هيتخدم أوفلاين بعدين */
+      if(resp && resp.ok){
+        var copy=resp.clone();
+        caches.open(CACHE).then(function(c){c.put(e.request,copy).catch(function(){});}).catch(function(){});
+      }
       return resp;
     }).catch(function(){
       /* من غير نت: نقبل النسخة المحفوظة حتى لو المفتاح بـ?v= مختلف (الـprecache

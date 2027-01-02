@@ -161,7 +161,7 @@
       }
       var sb = q('#s-path .startbtn');
       if (sb) { sb.click(); return; }
-      try { if (typeof window.toastMsg === "function") { window.toastMsg("مفيش حاجة نكملها — اختار درس من المسار"); } } catch (e) {}
+      try { if (typeof window.toastMsg === "function") { window.toastMsg("لسه مفيش حاجة نكمّلها — اختار قصة من المسار وابدأ 🦊"); } } catch (e) {}
     };
     var banner = wrap.querySelector('.unitbanner');
     if (banner) { wrap.insertBefore(b, banner); }

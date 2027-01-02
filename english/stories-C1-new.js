@@ -5,7 +5,7 @@ var STORIES_C1_NEW = [
   "id": "c1-magi",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "candle",
   "title": "The Gift of the Magi",
   "titleAr": "هدية المجوس",
@@ -30,7 +30,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The money had come from months of careful shopping, of bargaining in the market and of refusing herself small pleasures.",
-      "ar": "الفلوس كانت جمعة من شهور من الشراء الحريص، ومن الفصال في السوق، ومن رفضها لُهَنا صغيرة لنفسها."
+      "ar": "الفلوس كانت جمعة من شهور من الشراء الحريص، ومن الفصال في السوق، ومن رفضها لمتع صغيرة لنفسها."
      },
      {
       "en": "Their flat was cheap and shabby, the neighbours were noisy, and every possession they owned had been repaired at least once.",
@@ -47,6 +47,10 @@ var STORIES_C1_NEW = [
      {
       "en": "What she had instead was a mirror in the hall, a head of long brown hair, and a growing sense of distress.",
       "ar": "اللي كان عندها بدل كده مراية في الطرقة، وشعر بني طويل، وإحساس متزايد بالضيق."
+     },
+     {
+      "en": "From her perspective, the significance of the gift was its sacrifice, not its price, a principle she acknowledged without hesitation.",
+      "ar": "من منظورها، أهمية الهدية كانت تضحيتها، مش تمنها، وهو مبدأ اعترفت بيه من غير تردد."
      }
     ]
    },
@@ -74,12 +78,24 @@ var STORIES_C1_NEW = [
       "ar": "الست اللي جوه لمست شعرها مرة، عرضت عشرين دولار، ورفض ديلا مكمّلش ثانية."
      },
      {
-      "en": "She felt the cold air on her neck all the way home, and she felt a strange thrill that she could not entirely justify.",
-      "ar": "حسّت بالهوا البارد على رقبتها طول السكة، وحسّت برعشة غريبة مكانتش قادرة تبررها بالكامل."
+      "en": "She felt the cold air on her neck all the way home.",
+      "ar": "حسّت بالهوا البارد على رقبتها طول السكة."
      },
      {
-      "en": "In the mirror she saw a different woman, and for a moment she could not decide whether that was a loss or an acceptance of something better.",
-      "ar": "في المراية شافت ست تانية، ولحظة مكانتش قادرة تقرر إذا كان ده خسارة ولا قبول لحاجة أحسن."
+      "en": "She felt a strange thrill that she could not entirely justify.",
+      "ar": "وحسّت برعشة غريبة مكانتش قادرة تبررها بالكامل."
+     },
+     {
+      "en": "In the mirror she saw a different woman.",
+      "ar": "في المراية شافت ست تانية."
+     },
+     {
+      "en": "For a moment she could not decide whether that was a loss or an acceptance of something better.",
+      "ar": "ولحظة مكانتش قادرة تقرر إذا كان ده خسارة ولا قبول لحاجة أحسن."
+     },
+     {
+      "en": "The uncertainty was brief; the outcome, she believed, would acknowledge the principle behind the sacrifice.",
+      "ar": "عدم اليقين كان قصير؛ النتيجة، كانت مصدقة، هتعترف بالمبدأ ورا التضحية."
      }
     ]
    },
@@ -88,11 +104,15 @@ var STORIES_C1_NEW = [
     "sentences": [
      {
       "en": "With twenty dollars and eighty-seven cents, she searched the city for a gift worthy of Jim's gold watch.",
-      "ar": "بالعشرين دولار والتمانين قرش، لفت المدينة تدور على هدية تستاهل ساعة جيم الدهب."
+      "ar": "بالعشرين دولار وسبعة وتمانين قرش، لفت المدينة تدور على هدية تستاهل ساعة جيم الدهب."
      },
      {
-      "en": "The watch had belonged to his father and his grandfather, and it was the only asset in the flat that had real value.",
-      "ar": "الساعة كانت لأبوه وجده، وكانت الحاجة الوحيدة اللي ليها قيمة حقيقية في الشقة."
+      "en": "The watch had belonged to his father and his grandfather.",
+      "ar": "الساعة كانت لأبوه وجده."
+     },
+     {
+      "en": "It was the only asset in the flat that had real value.",
+      "ar": "وكانت الأصل الوحيد في الشقة اللي ليه قيمة حقيقية."
      },
      {
       "en": "She found a platinum chain, plain and simple, made to hold a watch and nothing else, and it cost twenty-one dollars.",
@@ -104,15 +124,23 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "At home she curled what remained of her hair with hot irons, and she watched the clock with growing uncertainty.",
-      "ar": "في البيت كوت اللي فاضل من شعرها بمكواة سخنة، وراقبت الساعة بشك متزايد."
+      "ar": "في البيت كوت اللي فاضل من شعرها بمكواة سخنة، وراقبت الساعة بعدم يقين متزايد."
      },
      {
       "en": "She set the table, put the chain in her hand, and waited with the readiness of somebody who has rehearsed a difficult conversation.",
       "ar": "حطت السفرة، وحطت السلسلة في إيدها، واستنت باستعداد حد تمرّن على كلام صعب."
      },
      {
-      "en": "She heard his step on the stairs before she saw him, and her heart began to beat with a mixture of hope and fear.",
-      "ar": "سمعت خطوته على السلم قبل ما تشوفه، وقلبها بدأ يدق بخليط من الأمل والخوف."
+      "en": "She heard his step on the stairs before she saw him.",
+      "ar": "سمعت خطوته على السلم قبل ما تشوفه."
+     },
+     {
+      "en": "Her heart began to beat with a mixture of hope and fear.",
+      "ar": "وقلبها بدأ يدق بخليط من الأمل والخوف."
+     },
+     {
+      "en": "Her hesitation concerned his perspective, not the significance of what she had done.",
+      "ar": "ترددها كان يخص منظوره، مش أهمية اللي عملته."
      }
     ]
    },
@@ -132,8 +160,12 @@ var STORIES_C1_NEW = [
       "ar": "كان شكل راجل دماغه وقفت، وديلا حسّت بلمحة ذعر حادة ومفاجئة."
      },
      {
-      "en": "She went to him and explained everything at once: the hair was sold, it would grow again, and she had wanted to give him a splendid gift.",
-      "ar": "راحت له وشرحت كل حاجة مرة واحدة: الشعر اتباع، وهيرجع ينمو، وكانت عايزة تدّيه هدية فخمة."
+      "en": "She went to him and explained everything at once: the hair was sold, it would grow again.",
+      "ar": "راحت له وشرحت كل حاجة مرة واحدة: الشعر اتباع، وهيرجع ينمو."
+     },
+     {
+      "en": "She had wanted to give him a splendid gift.",
+      "ar": "وكانت عايزة تدّيه هدية فخمة."
      },
      {
       "en": "He held her for a long moment, and then he said quietly that nothing in the world could make him love her less.",
@@ -146,6 +178,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Inside were the combs she had admired for months: tortoise-shell, with jewelled edges, luxurious and far beyond anything they could afford.",
       "ar": "جوه كان المشط اللي كانت بتتمناه شهور: صدف، وحوافه مرصّعة، فخم وأغلى بكتير من أي حاجة يقدروا عليها."
+     },
+     {
+      "en": "Their significance, from his perspective, was that they acknowledged her sacrifice before he knew of it.",
+      "ar": "أهميتهم، من منظوره، إنهم اعترفوا بتضحيتها قبل ما يعرف عنها."
      }
     ]
    },
@@ -179,6 +215,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Neither of them made a fuss about it, and both were quietly thankful for the mutual silence that followed.",
       "ar": "ولا واحد فيهم عمل دوشة على الموضوع، والاتنين كانوا شاكرين في سرهم للسكوت المتبادل اللي جه بعدها."
+     },
+     {
+      "en": "The outcome was inadequate as exchange and complete as acknowledgement, a distinction both understood immediately.",
+      "ar": "النتيجة كانت غير كافية كتبادل وكاملة كاعتراف، وهو تمييز الاتنين فهموه على طول."
      }
     ]
    },
@@ -194,8 +234,12 @@ var STORIES_C1_NEW = [
       "ar": "كانوا حكماء، وهداياهم كانت غالية، وحتمًا حد بدّلهم بعدين بحاجة أنفع."
      },
      {
-      "en": "But the story does not say that, and it does not need to, because the point of a gift was never its practical value.",
-      "ar": "بس الحكاية مابتقولش كده، ومش محتاجة، لأن معنى الهدية عمره ما كان قيمتها العملية."
+      "en": "But the story does not say that.",
+      "ar": "بس الحكاية مابتقولش كده."
+     },
+     {
+      "en": "It does not need to, because the point of a gift was never its practical value.",
+      "ar": "ومش محتاجة، لأن معنى الهدية عمره ما كان قيمتها العملية."
      },
      {
       "en": "The two young people in the small flat were foolish in the way that only generous people can be foolish.",
@@ -203,7 +247,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Each of them had surrendered the one thing that supported their self-esteem, and neither of them counted it as a sacrifice.",
-      "ar": "كل واحد فيهم تنازل عن الحاجة الوحيدة اللي كانت بتسند كرامته قدام نفسه، وولا واحد فيهم حسبها تضحية."
+      "ar": "كل واحد فيهم تنازل عن الحاجة الوحيدة اللي كانت بتسند تقديره لنفسه، وولا واحد فيهم حسبها تضحية."
      },
      {
       "en": "What they gained instead was a sudden, complete view of each other, which is a triumph that no watch or comb can produce.",
@@ -216,12 +260,16 @@ var STORIES_C1_NEW = [
      {
       "en": "And that is why the story is still told: not because they were clever, but because they were not.",
       "ar": "وعشان كده الحكاية لسه بتتحكي: مش لأنهم كانوا أذكياء، لكن لأنهم مكانوش."
+     },
+     {
+      "en": "Its principle is that significance survives when usefulness fails, provided both perspectives acknowledge the sacrifice.",
+      "ar": "مبدأها إن الأهمية بتعيش لما النفع يفشل، بشرط إن المنظورين يعترفوا بالتضحية."
      }
     ]
    }
   ],
   "gloss": {
-   "della": "ديلا (اسم)",
+   "della": "ديلا (اسم علم)",
    "had": "كان عنده",
    "one": "واحد",
    "dollar": "دولار",
@@ -261,7 +309,7 @@ var STORIES_C1_NEW = [
    "months": "شهور",
    "careful": "حريص",
    "shopping": "تسويق",
-   "bargaining": "صفقة رخيصة / يفاصل",
+   "bargaining": "فصال",
    "in": "في / جوه",
    "market": "سوق",
    "refusing": "يرفض",
@@ -271,7 +319,7 @@ var STORIES_C1_NEW = [
    "their": "بتاعهم",
    "flat": "شقة",
    "cheap": "رخيص",
-   "shabby": "مهدود",
+   "shabby": "مهدودة",
    "neighbours": "جيران",
    "were": "كانوا",
    "noisy": "دوشة / صوته عالي",
@@ -301,7 +349,7 @@ var STORIES_C1_NEW = [
    "wanted": "كان عايز",
    "to": "لـ / إلى",
    "give": "يدي",
-   "jim": "جيم (اسم)",
+   "jim": "جيم (اسم علم)",
    "something": "حاجة",
    "splendid": "فخم",
    "rare": "نادر",
@@ -487,7 +535,7 @@ var STORIES_C1_NEW = [
    "move": "يتحرك / ينقل",
    "fast": "سريع",
    "enough": "كفاية",
-   "combs": "مشط",
+   "combs": "أمشاط",
    "admired": "يعجب بـ",
    "tortoise-shell": "صدف السلاحف",
    "jewelled": "مرصّع",
@@ -586,7 +634,23 @@ var STORIES_C1_NEW = [
    "actually": "في الحقيقة",
    "why": "ليه",
    "still": "لسه",
-   "clever": "ذكي"
+   "clever": "ذكي",
+   "tortoise": "صدف السلحفاة",
+   "esteem": "تقدير الذات",
+   "toss": "يرمي",
+   "grasp": "يمسك",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "principle": "مبدأ",
+   "hesitation": "تردد",
+   "outcome": "نتيجة",
+   "concerned": "قلق / اهتمام",
+   "shell": "صدفة",
+   "inadequate": "غير كافٍ",
+   "distinction": "تمييز / فرق",
+   "self": "النفس",
+   "survives": "يعيش / ينجو"
   },
   "key": [
    {
@@ -678,8 +742,8 @@ var STORIES_C1_NEW = [
     "ar": "دوشة / لخبطة"
    },
    {
-    "w": "self-esteem",
-    "ar": "تقدير الذات"
+    "w": "they",
+    "ar": "هم"
    },
    {
     "w": "acceptance",
@@ -696,6 +760,22 @@ var STORIES_C1_NEW = [
    {
     "w": "inevitably",
     "ar": "حتمًا"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
    }
   ],
   "lesson": {
@@ -758,14 +838,61 @@ var STORIES_C1_NEW = [
      "why": "make a fuss = يعمل دوشة/قصة على حاجة.",
      "word": "fuss"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"asset\" mean?",
+     "options": [
+      "أصل / حاجة ليها قيمة",
+      "رعشة / إثارة",
+      "حركة / إيماءة"
+     ],
+     "answer": 0,
+     "why": "asset = أصل / حاجة ليها قيمة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"sacrifice\" mean?",
+     "options": [
+      "دوشة / لخبطة",
+      "تضحية",
+      "هم"
+     ],
+     "answer": 1,
+     "why": "sacrifice = تضحية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"burden\" mean?",
+     "options": [
+      "يستاهل",
+      "مقدس",
+      "حمل"
+     ],
+     "answer": 2,
+     "why": "burden = حمل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"immense\" mean?",
+     "options": [
+      "ضخم",
+      "تضحية",
+      "هم"
+     ],
+     "answer": 0,
+     "why": "immense = ضخم، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1002
  },
  {
   "id": "c1-string",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "market",
   "title": "The Piece of String",
   "titleAr": "قطعة الخيط",
@@ -781,16 +908,24 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · حاجة صغيرة في الطين",
     "sentences": [
      {
-      "en": "The whole disaster began with a piece of string, and Maitre Hauchecorne picked it up because he had never in his life left anything useful in the mud.",
-      "ar": "المصيبة كلها بدأت بقطعة خيط، وماتر أوشكورن خدها لأنه عمره ما ساب حاجة تنفع في الطين."
+      "en": "The whole disaster began with a piece of string, and it ended with a man's death.",
+      "ar": "الكارثة كلها بدأت بقطعة خيط، وخلصت بموت راجل."
+     },
+     {
+      "en": "Its significance lay not in the object but in the assumption that gathered around it, unacknowledged and unstoppable.",
+      "ar": "أهميتها مكانتش في الحاجة نفسها لكن في الافتراض اللي اتجمع حواليها، من غير اعتراف ومن غير ما يقف."
      },
      {
       "en": "He was a thrifty peasant from Breaute, and his awareness of the value of small things was the joke of the whole market.",
       "ar": "كان فلاح مقتصد من برياتو، وإدراكه لقيمة الحاجات الصغيرة كان نكتة السوق كله."
      },
      {
+      "en": "He bent down because he saved everything, a principle so customary that nobody ordinarily noticed it.",
+      "ar": "نزل لأنه كان بيوفّر كل حاجة، مبدأ معتاد لدرجة إن محدش عادة بيلاحظه."
+     },
+     {
       "en": "As he straightened up, he perceived that Maitre Malandain, the harness-maker, was watching him from his doorway.",
-      "ar": "لما وقف عدل، لاحظ إن ماتر مالاندين، صانع السروج، بيراقبه من باب محله."
+      "ar": "لما وقف عدل، أدرك إن ماتر مالاندين، صانع السروج، بيراقبه من باب محله."
      },
      {
       "en": "The two men had quarrelled years earlier, and the notion that Malandain might think him ridiculous was suddenly unbearable.",
@@ -802,7 +937,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Nobody had seen anything, nobody had asked him a question, and yet the assumption that he had something to hide was already in the air.",
-      "ar": "محدش شاف حاجة، ومحدش سأله سؤال، ومع ذلك الفرضية إنه مخبي حاجة كانت في الهوا خلاص."
+      "ar": "محدش شاف حاجة، ومحدش سأله سؤال، ومع ذلك افتراض إنه مخبي حاجة كان في الهوا خلاص."
      },
      {
       "en": "He went into the market, greeted his friends, and sat down at the inn for his lunch without a single worry.",
@@ -826,20 +961,32 @@ var STORIES_C1_NEW = [
       "ar": "حد ذكر إن أوشكورن اتشاف بينزل قريب من نفس المكان، والاتهام انتشر أسرع من الطبل."
      },
      {
-      "en": "Malandain repeated the story, adding a detail here and a guess there, and by three o'clock the whole market had acknowledged it as a fact.",
-      "ar": "مالاندين كرر الحكاية، وزوّد تفصيلة هنا وفرضية هناك، والساعة تلاتة بقت حقيقة مؤكدة."
+      "en": "Malandain repeated the story, adding a detail here and a guess there.",
+      "ar": "مالاندين كرر الحكاية، وزوّد تفصيلة هنا وفرضية هناك."
+     },
+     {
+      "en": "By three o'clock the whole market had acknowledged it as a fact.",
+      "ar": "والساعة تلاتة السوق كله اعترف بيها كحقيقة."
+     },
+     {
+      "en": "From Malandain's perspective, hesitation would have weakened the story; from Hauchecorne's, certainty was the injustice itself.",
+      "ar": "من منظور مالاندين، التردد كان هيضعّف الحكاية؛ ومن منظور أوشكورن، اليقين كان هو الظلم نفسه."
      },
      {
       "en": "Two men came to the inn and told Hauchecorne, politely but firmly, that the mayor wished to see him at once.",
       "ar": "اتنين رجالة جم الخمارة وقالوا لأوشكورن، بأدب بس بحسم، إن الرئيس عايز يشوفه حالًا."
      },
      {
-      "en": "He crossed the square with the whole market watching him, and for the first time in his life he felt the isolation of being suspected.",
-      "ar": "قطع الميدان والسوق كله بيراقبه، ولأول مرة في حياته حس بعزلة إن حد يشك فيه."
+      "en": "He crossed the square with the whole market watching him.",
+      "ar": "قطع الميدان والسوق كله بيراقبه."
+     },
+     {
+      "en": "For the first time in his life he felt the isolation of being suspected.",
+      "ar": "ولأول مرة في حياته حس بعزلة إن حد يشك فيه."
      },
      {
       "en": "He told himself repeatedly that the truth was simple and would clarify everything within a minute.",
-      "ar": "كرر لنفسه إن الحقيقة بسيطة وهتوضح كل حاجة في دقيقة."
+      "ar": "كرر لنفسه مرارًا إن الحقيقة بسيطة وهتوضح كل حاجة في دقيقة."
      }
     ]
    },
@@ -847,32 +994,48 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · قدام الرئيس",
     "sentences": [
      {
-      "en": "The mayor sat behind his desk with his hands folded, and he asked his questions in the tone of a man who has already concluded.",
-      "ar": "الرئيس قعد ورا مكتبه وإيديه متشبكة، وسأل أسئلته بنبرة راجل وصل لنتيجة خلاص."
+      "en": "The mayor sat behind his desk with his hands folded.",
+      "ar": "الرئيس قعد ورا مكتبه وإيديه متشبكة."
      },
      {
-      "en": "Hauchecorne asserted that he had bent down for a piece of string, and he described the mud, the colour of the string and the exact spot.",
-      "ar": "أوشكورن أكد إنه نزل عشان قطعة خيط، ووصف الطين ولون الخيط والمكان بالظبط."
+      "en": "He asked his questions in the tone of a man who has already concluded.",
+      "ar": "وسأل أسئلته بنبرة راجل وصل لنتيجة خلاص."
+     },
+     {
+      "en": "Hauchecorne asserted that he had bent down for a piece of string.",
+      "ar": "أوشكورن أكد إنه نزل عشان قطعة خيط."
+     },
+     {
+      "en": "He described the mud, the colour of the string and the exact spot.",
+      "ar": "ووصف الطين ولون الخيط والمكان بالظبط."
      },
      {
       "en": "The mayor was not convinced, and he indicated indirectly that the story had been invented on the way to the office.",
-      "ar": "الرئيس ماقتنعش، وأشار، من غير ما يقولها صريح، إن الحكاية اتألفت في السكة وهو جاي المكتب."
+      "ar": "الرئيس ماقتنعش، وأشار بشكل غير مباشر إن الحكاية اتألفت في السكة وهو جاي المكتب."
      },
      {
-      "en": "Then he ordered him to empty his pockets, and the string appeared on the desk beside a piece of bread, a knife and a few coins.",
-      "ar": "بعدها أمره يفضّي جيوبه، فظهر الخيط على المكتب جنب قطعة عيش وسكينة وكام قرش."
+      "en": "Then he ordered him to empty his pockets.",
+      "ar": "بعدها أمره يفضّي جيوبه."
+     },
+     {
+      "en": "The string appeared on the desk beside a piece of bread, a knife and a few coins.",
+      "ar": "فظهر الخيط على المكتب جنب قطعة عيش وسكينة وكام قرش."
      },
      {
       "en": "There was no wallet, so he was allowed to go, but the dismissal was not the same thing as being cleared.",
-      "ar": "مكانش في محفظة، فاتسمح له يمشي، بس الصرف مامعناهوش البراءة."
+      "ar": "مكانش في محفظة، فاتسمح له يمشي، بس الصرف مكانش نفس حاجة البراءة."
      },
      {
       "en": "He walked out with the strange, restless feeling of a man who has been asked to verify his own innocence and has failed.",
-      "ar": "خرج بإحساس غريب ومضطرب زي راجل اتطلب منه يثبت براءته وفشل."
+      "ar": "خرج بإحساس غريب ومضطرب زي راجل اتطلب منه يتحقق من براءته وفشل."
      },
      {
       "en": "He decided to speak to Malandain directly, and that decision, which seemed sensible, made everything worse.",
       "ar": "قرر يكلم مالاندين على طول، والقرار ده، اللي كان شكله معقول، خلى كل حاجة أسوأ."
+     },
+     {
+      "en": "The outcome was a clarification nobody accepted, because acceptance would have required acknowledging the accusation was baseless.",
+      "ar": "النتيجة كانت توضيح محدش قبله، لأن القبول كان هيتطلب الاعتراف إن الاتهام مالوش أساس."
      }
     ]
    },
@@ -889,11 +1052,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Hauchecorne heard the news from a neighbour and went out at once to tell everybody he met, expecting recognition and a respectful word.",
-      "ar": "أوشكورن سمع الخبر من جار وخرج على طول يحكيه لكل واحد يقابله، ومستني اعتذار من كل ناحية."
+      "ar": "أوشكورن سمع الخبر من جار وخرج على طول يحكيه لكل واحد يقابله، ومستني تقدير وكلمة محترمة."
      },
      {
-      "en": "What he received was a nod here and a joke there, and the joke had a title that would follow him for the rest of his life.",
-      "ar": "اللي خده كان إيماءة هنا وتريقة هناك، والتريقة كان ليها عنوان هيفضل وراه لباقي عمره."
+      "en": "What he received was a nod here and a joke there.",
+      "ar": "اللي خده كان إيماءة هنا وتريقة هناك."
+     },
+     {
+      "en": "The joke had a title that would follow him for the rest of his life.",
+      "ar": "والتريقة كان ليها عنوان هيفضل وراه لباقي عمره."
      },
      {
       "en": "People repeated the story of the string with laughter, not because they believed the accusation, but because a man who defends himself too much becomes a comedy.",
@@ -906,6 +1073,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The implication was always the same, and it was never said out loud: a man who explains so often must have something to explain.",
       "ar": "المعنى الضمني كان دايمًا واحد، وعمره ما اتقال بصوت عالي: اللي بيشرح كتير لازم يكون عنده حاجة يشرحها."
+     },
+     {
+      "en": "That assumption, evaluated by any fair criteria, was inadequate, and nonetheless it governed every subsequent conversation.",
+      "ar": "الافتراض ده، بالتقييم بأي معايير عادلة، كان غير كافٍ، ورغم كده حكم كل كلام بعده."
      }
     ]
    },
@@ -917,12 +1088,20 @@ var STORIES_C1_NEW = [
       "ar": "في الأسابيع اللي بعدها، حكى الحكاية لكل واحد في المنطقة، وبعدين بدأ يحكيها مرتين."
      },
      {
-      "en": "He stopped working as much as he used to, and he spent whole mornings describing the exact position of the string to anybody who would listen.",
-      "ar": "بطّل يشتغل قد الأول، وكان بيصرف صباحات كاملة يوصف مكان الخيط بالظبط لأي حد يسمعه."
+      "en": "He stopped working as much as he used to.",
+      "ar": "بطّل يشتغل قد الأول."
      },
      {
-      "en": "His wife asked him to stop, his friends changed the subject when they saw him coming, and still he continued, continually, with the same words.",
-      "ar": "مراته طلبت منه يبطّل، وأصحابه كانوا بيغيروا الموضوع لما يشوفوه جاي، وهو مكمل، وبيكرر، بوسواس."
+      "en": "He spent whole mornings describing the exact position of the string to anybody who would listen.",
+      "ar": "وكان بيصرف صباحات كاملة يوصف مكان الخيط بالظبط لأي حد يسمعه."
+     },
+     {
+      "en": "His wife asked him to stop, his friends changed the subject when they saw him coming.",
+      "ar": "مراته طلبت منه يبطّل، وأصحابه كانوا بيغيروا الموضوع لما يشوفوه جاي."
+     },
+     {
+      "en": "Still he continued, continually, with the same words.",
+      "ar": "وهو مكمل، باستمرار، بنفس الكلمات."
      },
      {
       "en": "He drew the scene with a stick in the dust and measured the distance to the shop door as if a measurement could settle it.",
@@ -930,7 +1109,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "By autumn he was thin, restless and troubled, and the doctor could find nothing wrong with him except distress.",
-      "ar": "في الخريف بقى رفيع ومضطرب ومتضايق، والدكتور مكانش لاقي فيه حاجة غير الإنهاك."
+      "ar": "في الخريف بقى رفيع ومضطرب ومتضايق، والدكتور مكانش لاقي فيه حاجة غير الضيق."
      },
      {
       "en": "He began to suspect that people were discussing him when he entered a room, and he began to be right about it.",
@@ -939,6 +1118,10 @@ var STORIES_C1_NEW = [
      {
       "en": "In the evenings he would call his wife over and tell her the story again, from the beginning, in the smallest detail.",
       "ar": "في المسا كان بينادي مراته ويحكيلها الحكاية تاني، من الأول، بأصغر تفصيلة."
+     },
+     {
+      "en": "His principle had become an obsession: innocence, he believed, must be acknowledged before it could be lived.",
+      "ar": "مبدأه بقى وسواس: البراءة، كان مصدق، لازم يتم الاعتراف بيها قبل ما تتعاش."
      }
     ]
    },
@@ -971,7 +1154,11 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Nobody in Goderville ever understood that they had watched a man be destroyed by something utterly worthless.",
-      "ar": "محدش في جودفيل فهم في يوم إنهم شافوا راجل بيتدمر بحاجة مالهاش أي قيمة."
+      "ar": "محدش في جودفيل فهم في يوم إنهم شافوا راجل بيتدمر بحاجة مالهاش قيمة تمامًا."
+     },
+     {
+      "en": "The significance escaped them because acknowledging it would have implicated every perspective in the market.",
+      "ar": "الأهمية فاتتهم لأن الاعتراف بيها كان هيدين كل منظور في السوق."
      }
     ]
    }
@@ -987,8 +1174,8 @@ var STORIES_C1_NEW = [
    "of": "من / بتاع",
    "string": "خيط / وتر",
    "and": "و",
-   "maitre": "ماتر (لقب فرنسي)",
-   "hauchecorne": "أوشكورن (اسم)",
+   "maitre": "ماتر (لقب)",
+   "hauchecorne": "أوشكورن (اسم علم)",
    "picked": "يختار",
    "it": "هو / هي (لغير العاقل)",
    "up": "فوق",
@@ -1007,7 +1194,7 @@ var STORIES_C1_NEW = [
    "thrifty": "مقتصد",
    "peasant": "فلاح",
    "from": "من",
-   "breaute": "برياتو (اسم)",
+   "breaute": "برياتو (اسم علم)",
    "awareness": "إدراك",
    "value": "قيمة",
    "small": "صغير",
@@ -1015,10 +1202,10 @@ var STORIES_C1_NEW = [
    "joke": "نكتة",
    "market": "سوق",
    "as": "زي / بما إن",
-   "straightened": "عدّل وقفته",
+   "straightened": "وقف عدل",
    "perceived": "يدرك",
    "that": "إن / اللي",
-   "malandain": "مالاندين (اسم)",
+   "malandain": "مالاندين (اسم علم)",
    "harness-maker": "صانع سروج",
    "watching": "بيتفرج",
    "him": "هو (مفعول)",
@@ -1027,7 +1214,7 @@ var STORIES_C1_NEW = [
    "men": "رجالة",
    "quarrelled": "اتخانق",
    "years": "سنين",
-   "earlier": "أبكر",
+   "earlier": "قبل كده",
    "notion": "فكرة / تصور",
    "might": "ممكن",
    "think": "يفكر / يفتكر",
@@ -1060,7 +1247,7 @@ var STORIES_C1_NEW = [
    "sat": "قعد",
    "down": "تحت",
    "at": "في / عند",
-   "inn": "خمارة",
+   "inn": "خمارة / نزل",
    "for": "لـ / عشان",
    "lunch": "غدا",
    "without": "من غير",
@@ -1075,12 +1262,12 @@ var STORIES_C1_NEW = [
    "containing": "يحتوي",
    "five": "خمسة",
    "hundred": "مية",
-   "francs": "فرنك",
+   "francs": "فرنكات",
    "been": "كان (تصريف تالت)",
    "lost": "خسر / ضاع",
    "on": "على",
    "road": "طريق",
-   "beuzeville": "بوزفيل (اسم)",
+   "beuzeville": "بوزفيل (اسم علم)",
    "owner": "صاحبها",
    "offered": "عرض",
    "twenty": "عشرين",
@@ -1121,7 +1308,7 @@ var STORIES_C1_NEW = [
    "politely": "بأدب",
    "but": "بس / لكن",
    "firmly": "بثبات",
-   "mayor": "محافظ",
+   "mayor": "رئيس / عمدة",
    "wished": "تمنى",
    "see": "يشوف",
    "once": "مرة",
@@ -1150,7 +1337,7 @@ var STORIES_C1_NEW = [
    "has": "عنده",
    "concluded": "يستنتج / ينتهي",
    "asserted": "يؤكد",
-   "bent": "يلف",
+   "bent": "نزل / انحنى",
    "described": "وصف",
    "colour": "لون",
    "not": "مش",
@@ -1199,7 +1386,7 @@ var STORIES_C1_NEW = [
    "afternoon": "بعد الظهر",
    "farmhand": "عامل زراعي",
    "called": "كلم / اتسمى",
-   "bernard": "برنار (اسم)",
+   "bernard": "برنار (اسم علم)",
    "brought": "جاب",
    "mayor's": "بتاع الرئيس",
    "house": "بيت",
@@ -1335,13 +1522,40 @@ var STORIES_C1_NEW = [
    "buried": "دفن",
    "month": "شهر",
    "become": "يبقى",
-   "goderville": "جودفيل (اسم)",
+   "goderville": "جودفيل (اسم علم)",
    "ever": "في يوم",
    "understood": "فهم",
    "watched": "بص / راقب",
    "destroyed": "يدمر",
    "utterly": "تمامًا",
-   "worthless": "مالوش قيمة"
+   "worthless": "مالوش قيمة",
+   "harness": "سرج / عدة حصان",
+   "baseless": "مالوش أساس",
+   "implicated": "يدين / يورط",
+   "unacknowledged": "من غير اعتراف",
+   "unstoppable": "مش بيقف",
+   "perceive": "يدرك",
+   "acknowledge": "يعترف / يقرّ",
+   "conclude": "يستنتج",
+   "assert": "يؤكد",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "principle": "مبدأ",
+   "hesitation": "تردد",
+   "gathered": "يجمع / يتجمع",
+   "customary": "معتاد",
+   "weakened": "يضعف",
+   "certainty": "يقين",
+   "injustice": "ظلم",
+   "outcome": "نتيجة",
+   "acceptance": "قبول",
+   "evaluated": "يقيم",
+   "criteria": "معايير",
+   "inadequate": "غير كافٍ",
+   "nonetheless": "مع ذلك",
+   "governed": "يحكم",
+   "subsequent": "لاحق",
+   "obsession": "هوس"
   },
   "key": [
    {
@@ -1354,7 +1568,7 @@ var STORIES_C1_NEW = [
    },
    {
     "w": "perceive",
-    "ar": "يلاحظ / يدرك"
+    "ar": "يدرك"
    },
    {
     "w": "notion",
@@ -1370,7 +1584,7 @@ var STORIES_C1_NEW = [
    },
    {
     "w": "acknowledge",
-    "ar": "يعترف بـ / يقرّ"
+    "ar": "يعترف / يقرّ"
    },
    {
     "w": "indirectly",
@@ -1451,6 +1665,22 @@ var STORIES_C1_NEW = [
    {
     "w": "worthless",
     "ar": "مالوش قيمة"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -1513,14 +1743,61 @@ var STORIES_C1_NEW = [
      "why": "ضمير الملكية his بعد was not.",
      "word": "his"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"accusation\" mean?",
+     "options": [
+      "اتهام",
+      "تمامًا",
+      "يؤكد"
+     ],
+     "answer": 0,
+     "why": "accusation = اتهام، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"awareness\" mean?",
+     "options": [
+      "مضطرب",
+      "إدراك",
+      "افتراض"
+     ],
+     "answer": 1,
+     "why": "awareness = إدراك، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"perceive\" mean?",
+     "options": [
+      "مالوش قيمة",
+      "يستنتج",
+      "يدرك"
+     ],
+     "answer": 2,
+     "why": "perceive = يدرك، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"notion\" mean?",
+     "options": [
+      "فكرة / تصور",
+      "تمامًا",
+      "يعترف / يقرّ"
+     ],
+     "answer": 0,
+     "why": "notion = فكرة / تصور، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1036
  },
  {
   "id": "c1-three-students",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "exampaper",
   "title": "The Adventure of the Three Students",
   "titleAr": "مغامرة الطلبة التلاتة",
@@ -1536,20 +1813,28 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الورقة",
     "sentences": [
      {
+      "en": "There was a small piece of dark clay on the table, a cut in the wood, and a torn corner of paper near the window.",
+      "ar": "كان فيه حتة طين غامق صغيرة على الترابيزة، وشرخ في الخشب، وطرف ورقة مقطوع جنب الشباك."
+     },
+     {
       "en": "Hilton Soames, a tutor at a famous old college, sent a confidential note to Sherlock Holmes one afternoon in a state of open panic.",
-      "ar": "هيلتون سومز، مدرس خصوصي في كلية قديمة مشهورة، بعت ورقة لشيرلوك هولمز بعد ظهر يوم وهو في حالة ذعر واضحة."
+      "ar": "هيلتون سومز، مدرس خصوصي في كلية قديمة مشهورة، بعت ورقة سرية لشيرلوك هولمز بعد ظهر يوم وهو في حالة ذعر واضحة."
      },
      {
       "en": "He had been preparing the Greek translation paper for the Fortescue scholarship, the most valuable prize in the college.",
       "ar": "كان بيجهز ورقة ترجمة من اليوناني لمنحة فورتسكيو، أغلى جائزة في الكلية."
      },
      {
-      "en": "The examination was tomorrow, and the only copy of the paper had been lying on his desk, on the college premises, all afternoon, with no subsequent record of who had entered.",
-      "ar": "الامتحان كان بكرة الصبح، والنسخة الوحيدة من الورقة كانت على مكتبه طول بعد الظهر."
+      "en": "The examination was tomorrow, and the only copy of the paper had been lying on his desk, on the college premises, all afternoon.",
+      "ar": "الامتحان كان بكرة، والنسخة الوحيدة من الورقة كانت على مكتبه، في مكان الكلية، طول بعد الظهر."
+     },
+     {
+      "en": "There was no subsequent record of who had entered, a gap whose significance Soames was reluctant to acknowledge.",
+      "ar": "مكانش في سجل لاحق لمين دخل، وهي ثغرة سومز كان متردد يعترف بأهميتها."
      },
      {
       "en": "He had gone out for tea at four, and when he came back the key was in the door and the papers were disordered.",
-      "ar": "خرج يشرب شاي الساعة أربعة، ولما رجع لقى المفتاح في الباب، والأوراق مبعترة، ونشارة قلم على الأرض."
+      "ar": "خرج يشرب شاي الساعة أربعة، ولما رجع لقى المفتاح في الباب، والأوراق مبعترة."
      },
      {
       "en": "There was also a small piece of dark clay on the table, a cut in the wood, and a torn corner of paper near the window.",
@@ -1557,11 +1842,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Three students lived on the floor above him, and all three were eligible for the scholarship the next day.",
-      "ar": "تلات طلبة كانوا ساكنين في الدور اللي فوقه، وتلاتتهم كانوا بينافسوا على المنحة بكرة."
+      "ar": "تلات طلبة كانوا ساكنين في الدور اللي فوقه، وتلاتتهم كانوا مؤهلين للمنحة بكرة."
      },
      {
       "en": "Soames could not make an accusation without proof, and he could not remain silent without failing in his duty.",
-      "ar": "سومز مكانش يقدر يتهم حد من غير دليل، ومكانش يقدر يسكت من غير ما يقصّر في واجبه."
+      "ar": "سومز مكانش يقدر يعمل اتهام من غير دليل، ومكانش يقدر يسكت من غير ما يقصّر في واجبه."
+     },
+     {
+      "en": "His hesitation was a matter of principle: the criteria for accusation, he believed, must be stricter than suspicion.",
+      "ar": "تردده كان مسألة مبدأ: معايير الاتهام، كان مصدق، لازم تبقى أصرم من الشك."
      }
     ]
    },
@@ -1570,7 +1859,7 @@ var STORIES_C1_NEW = [
     "sentences": [
      {
       "en": "The first was Gilchrist, a cheerful, hard-working athlete and a fine scholar who had done nothing but study and train all year.",
-      "ar": "الأول كان جيلكريست، رياضي مبسوط ومجتهد ماعملش حاجة طول السنة غير إنه يدرس ويتمرن."
+      "ar": "الأول كان جيلكريست، رياضي مبسوط ومجتهد وباحث كويس ماعملش حاجة طول السنة غير إنه يدرس ويتمرن."
      },
      {
       "en": "The second was Daulat Ras, a quiet Indian student whose written work was careful and whose manners were excellent.",
@@ -1578,23 +1867,35 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The third was McLaren, a wild young man with a temper, a habit of borrowing money, open disrespect for the rules, and a notorious reputation.",
-      "ar": "التالت كان ماكلارين، شاب متهور وذكي وعصبي وعنده عادة إنه يستلف فلوس وميرجعهاش."
+      "ar": "التالت كان ماكلارين، شاب متهور وعصبي وعنده عادة إنه يستلف فلوس، وقلة احترام علنية للقواعد، وسمعة مشهورة بالسوء."
      },
      {
       "en": "Holmes listened to all of this without interest, then asked one question about the servant who had the only other key.",
       "ar": "هولمز سمع الكلام ده كله من غير اهتمام، وبعدين سأل سؤال واحد عن الخدام اللي معاه المفتاح التاني."
      },
      {
-      "en": "Bannister had worked there for ten years, and he had left the key in the door by mistake, an error he could not verify.",
-      "ar": "بانستر كان بيشتغل في الكلية عشر سنين، وساب المفتاح في الباب بالغلط وهو بينضف."
+      "en": "Bannister had worked there for ten years.",
+      "ar": "بانستر كان بيشتغل هناك عشر سنين."
+     },
+     {
+      "en": "He had left the key in the door by mistake, an error he could not verify.",
+      "ar": "وساب المفتاح في الباب بالغلط، وهو خطأ مكانش يقدر يتحقق منه."
      },
      {
       "en": "Holmes carried out a slow inspection of the room: the desk, the window, the carpet, the torn paper and the small lump of clay.",
-      "ar": "هولمز فحص الأوضة بهدوء: المكتب، والشباك، والسجادة، والورقة المقطوعة، وكتلة الطين الصغيرة."
+      "ar": "هولمز عمل فحص بطيء للأوضة: المكتب، والشباك، والسجادة، والورقة المقطوعة، وكتلة الطين الصغيرة."
      },
      {
-      "en": "Then he asked to see the three students, one at a time, in their own rooms, and he asked each of them nothing at all.",
-      "ar": "بعدها طلب يشوف الطلبة التلاتة، واحد واحد، في أوضهم، وماسألش ولا واحد فيهم أي حاجة."
+      "en": "Then he asked to see the three students, one at a time, in their own rooms.",
+      "ar": "بعدها طلب يشوف الطلبة التلاتة، واحد واحد، في أوضهم."
+     },
+     {
+      "en": "He asked each of them nothing at all.",
+      "ar": "وماسألش ولا واحد فيهم أي حاجة."
+     },
+     {
+      "en": "From Soames's perspective this was inadequate; from Holmes's, questions would only have contaminated the evidence.",
+      "ar": "من منظور سومز ده كان غير كافٍ؛ ومن منظور هولمز، الأسئلة كانت هتلوث الدليل بس."
      }
     ]
    },
@@ -1603,31 +1904,47 @@ var STORIES_C1_NEW = [
     "sentences": [
      {
       "en": "He glanced at their shoes, their windows, their desks and their hands, and caught a glimpse of fresh mud on one pair.",
-      "ar": "بص على جزمهم وشبابيكهم ومكاتبهم وإيديهم، وكان بيتكلم أكتر عن الجو."
+      "ar": "بص على جزمهم وشبابيكهم ومكاتبهم وإيديهم، وشاف لمحة طين طازة على جزمة واحدة."
      },
      {
       "en": "On the stairs he explained to Soames that the clay was the key to the whole business, because it does not occur naturally in a college.",
       "ar": "على السلم شرح لسومز إن الطين هو مفتاح الحكاية كلها، لأنه مش موجود طبيعي في كلية."
      },
      {
-      "en": "It was the dark, sandy clay of the athletic ground, and it had been carried in on somebody's shoe and left on the desk.",
-      "ar": "كان الطين الغامق اللي فيه رمل بتاع ملعب الرياضة، ودخل على جزمة حد واتساب على المكتب."
+      "en": "It was the dark, sandy clay of the athletic ground.",
+      "ar": "كان الطين الغامق اللي فيه رمل بتاع ملعب الرياضة."
      },
      {
-      "en": "The cut in the desk showed that the visitor had been nervous, and the implication was that he copied the paper in a hurry.",
-      "ar": "القطع في المكتب والورقة المقطوعة ورّوا إن الزائر كان متوتر، وإنه حاول ينسخ الورقة على عجل."
+      "en": "It had been carried in on somebody's shoe and left on the desk.",
+      "ar": "ودخل على جزمة حد واتساب على المكتب."
+     },
+     {
+      "en": "The cut in the desk showed that the visitor had been nervous.",
+      "ar": "القطع في المكتب ورّى إن الزائر كان متوتر."
+     },
+     {
+      "en": "The implication was that he copied the paper in a hurry.",
+      "ar": "والمعنى الضمني إنه نسخ الورقة على عجل."
      },
      {
       "en": "The pencil shaving suggested a man sharpening a pencil with a knife, which gave Holmes his first real insight into the visitor.",
-      "ar": "نشارة القلم كانت بتقول إن حد سنّ القلم بسكينة مش بماكينة، وده بيوحي بأوضة خاصة."
+      "ar": "نشارة القلم كانت بتقول إن حد سنّ القلم بسكينة، وده إدّى هولمز أول نظرة ثاقبة حقيقية في الزائر."
      },
      {
-      "en": "Holmes asked whether any of the three had been to the athletic ground that afternoon, and Soames said that Gilchrist trained there daily.",
-      "ar": "هولمز سأل إذا كان حد من التلاتة راح الملعب بعد الظهر، وسومز قال إن جيلكريست بيتمرن هناك كل يوم."
+      "en": "Holmes asked whether any of the three had been to the athletic ground that afternoon.",
+      "ar": "هولمز سأل إذا كان حد من التلاتة راح الملعب بعد الظهر."
+     },
+     {
+      "en": "Soames said that Gilchrist trained there daily.",
+      "ar": "وسومز قال إن جيلكريست بيتمرن هناك كل يوم."
      },
      {
       "en": "Holmes then asked a second question, which sounded unimportant and which he clearly considered decisive.",
       "ar": "بعدها سأل سؤال تاني، كان شكله مش مهم وواضح إنه شايفه حاسم."
+     },
+     {
+      "en": "Its significance lay in the criteria it excluded: reputation, however notorious, was not evidence.",
+      "ar": "أهميته كانت في المعايير اللي استبعدها: السمعة، مهما كانت مشهورة بالسوء، مكانتش دليل."
      }
     ]
    },
@@ -1644,15 +1961,19 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Gilchrist acknowledged everything, asserted that nobody else had been involved, and then stopped speaking altogether.",
-      "ar": "جيلكريست اعترف بكل حاجة: شاف المفتاح، دخل يبص على الورقة، ونسخ جزء منها قبل ما أعصابه تخونه."
+      "ar": "جيلكريست اعترف بكل حاجة، وأكد إن محدش تاني ليه دخل، وبعدها سكت خالص."
      },
      {
       "en": "He had been at the athletic ground before that, and he had run back across the grass without cleaning his shoes.",
       "ar": "كان في الملعب قبل كده، ورجع يجري على الحشيش من غير ما ينضف جزمته."
      },
      {
-      "en": "His father was a ruined man, the scholarship was his only chance of finishing his studies, and he had been awake for two nights.",
-      "ar": "أبوه كان راجل مفلس، والمنحة كانت فرصته الوحيدة يكمل تعليمه، وكان صاحي ليلتين."
+      "en": "His father was a ruined man, the scholarship was his only chance of finishing his studies.",
+      "ar": "أبوه كان راجل مفلس، والمنحة كانت فرصته الوحيدة يكمل تعليمه."
+     },
+     {
+      "en": "He had been awake for two nights.",
+      "ar": "وكان صاحي ليلتين."
      },
      {
       "en": "Holmes told him that he would not report him, on one condition: that he withdrew from the examination and never competed for it again.",
@@ -1661,6 +1982,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Gilchrist agreed at once, and he said something that Holmes repeated to Soames later without any comment.",
       "ar": "جيلكريست وافق على طول، وقال حاجة هولمز كررها لسومز بعدين من غير أي تعليق."
+     },
+     {
+      "en": "His resolve, in that moment, was more significant than the accusation he had escaped.",
+      "ar": "عزيمته، في اللحظة دي، كانت أهم من الاتهام اللي نجا منه."
      }
     ]
    },
@@ -1673,15 +1998,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He asked Holmes whether the college would not be better served by a public punishment, and Holmes grasped the point at once.",
-      "ar": "سأل هولمز إذا كانت الكلية مش هتستفيد أكتر بعقاب علني يخوّف باقي الطلبة."
+      "ar": "سأل هولمز إذا كانت الكلية مش هتستفيد أكتر بعقاب علني، وهولمز استوعب النقطة على طول."
      },
      {
       "en": "Holmes answered that a young man with a ruined father and one chance had already been punished, and that a public dismissal would destroy him.",
-      "ar": "هولمز رد إن شاب أبوه مفلس وعنده فرصة واحدة اتعاقب خلاص بخوفه هو."
+      "ar": "هولمز رد إن شاب أبوه مفلس وعنده فرصة واحدة اتعاقب خلاص، وإن الفصل العلني هيدمّره."
      },
      {
       "en": "He added that the purpose of an investigation is the truth, not an example, and that this was injustice rather than discipline.",
-      "ar": "وزاد إن هدف التحقيق إنه يثبت الحقيقة، مش إنه يعمل عبرة لباقي الناس."
+      "ar": "وزاد إن هدف التحقيق هو الحقيقة، مش عبرة، وإن ده كان ظلم مش انضباط."
      },
      {
       "en": "Then he asked about Bannister, and Soames said that the old servant had been in tears when he heard the papers had been disturbed.",
@@ -1689,11 +2014,19 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Holmes smiled and said that he presumed Bannister had known more than he admitted, and that his silence had been loyalty rather than corruption.",
-      "ar": "هولمز ابتسم وقال إن بانستر كان عارف أكتر مما اعترف، وإن سكوته كان وفاء مش خيانة."
+      "ar": "هولمز ابتسم وقال إنه افترض إن بانستر كان عارف أكتر مما اعترف، وإن سكوته كان وفاء مش فساد."
      },
      {
-      "en": "The examination was held the next morning, the scholarship went to Daulat Ras, and Gilchrist left for South Africa within the month.",
-      "ar": "الامتحان اتعمل تاني يوم الصبح، والمنحة راحت لدولات راس، وجيلكريست سافر جنوب أفريقيا في نفس الشهر."
+      "en": "The examination was held the next morning, the scholarship went to Daulat Ras.",
+      "ar": "الامتحان اتعمل تاني يوم الصبح، والمنحة راحت لدولات راس."
+     },
+     {
+      "en": "Gilchrist left for South Africa within the month.",
+      "ar": "وجيلكريست سافر جنوب أفريقيا في نفس الشهر."
+     },
+     {
+      "en": "The outcome satisfied the criteria of justice without satisfying the urge for a public example.",
+      "ar": "النتيجة أرضت معايير العدل من غير ما ترضي الدافع لعبرة علنية."
      }
     ]
    },
@@ -1718,22 +2051,26 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Soames resolved never to mention Gilchrist's name to anybody on the faculty.",
-      "ar": "المدرس قرا الجملة مرات كتير، وعمره ما ذكر اسم جيلكريست لحد في الكلية."
+      "ar": "سومز عزم عمره ما يذكر اسم جيلكريست لحد في هيئة التدريس."
      },
      {
       "en": "Years later, when a letter arrived from a lawyer in Cape Town, he felt an urge to open it slowly.",
-      "ar": "بعد سنين، لما وصل جواب من محامي في كيب تاون، فهم إن الحكاية ماخلصتش."
+      "ar": "بعد سنين، لما وصل جواب من محامي في كيب تاون، حس بدافع يفتحه بالراحة."
      },
      {
       "en": "The letter said that Gilchrist had left money for a scholarship in Greek, and the college honoured his wish to remain anonymous.",
-      "ar": "الجواب قال إن واحد اسمه جيلكريست ساب فلوس لمنحة في اليوناني، وإنه عايز يفضل من غير اسم."
+      "ar": "الجواب قال إن جيلكريست ساب فلوس لمنحة في اليوناني، والكلية احترمت رغبته يفضل من غير اسم."
+     },
+     {
+      "en": "Its significance was that acknowledgement, delayed for years, had finally become generosity rather than confession, a significance Soames acknowledged with hesitation.",
+      "ar": "أهميته إن الاعتراف، المتأخر سنين، بقى أخيرًا كرم مش اعتراف، وهي أهمية سومز اعترف بيها بتردد."
      }
     ]
    }
   ],
   "gloss": {
-   "hilton": "هيلتون (اسم)",
-   "soames": "سومز (اسم)",
+   "hilton": "هيلتون (اسم علم)",
+   "soames": "سومز (اسم علم)",
    "a": "أداة نكرة (واحد)",
    "tutor": "مدرس خصوصي",
    "at": "في / عند",
@@ -1744,8 +2081,8 @@ var STORIES_C1_NEW = [
    "confidential": "سري",
    "note": "ملاحظة / يلاحظ",
    "to": "لـ / إلى",
-   "sherlock": "شيرلوك (اسم)",
-   "holmes": "هولمز (اسم)",
+   "sherlock": "شيرلوك (اسم علم)",
+   "holmes": "هولمز (اسم علم)",
    "one": "واحد",
    "afternoon": "بعد الظهر",
    "in": "في / جوه",
@@ -1762,7 +2099,7 @@ var STORIES_C1_NEW = [
    "translation": "ترجمة",
    "paper": "ورق",
    "for": "لـ / عشان",
-   "fortescue": "فورتسكيو (اسم)",
+   "fortescue": "فورتسكيو (اسم علم)",
    "scholarship": "منحة دراسية",
    "most": "أكتر",
    "valuable": "قيّم",
@@ -1773,7 +2110,7 @@ var STORIES_C1_NEW = [
    "and": "و",
    "only": "بس",
    "copy": "نسخة",
-   "lying": "مستلقي / كدب",
+   "lying": "موجودة / مرمية",
    "on": "على",
    "his": "بتاعه",
    "desk": "مكتب (طاولة)",
@@ -1802,7 +2139,7 @@ var STORIES_C1_NEW = [
    "small": "صغير",
    "piece": "حتة",
    "dark": "ضلمة / غامق",
-   "clay": "كلاي (اسم)",
+   "clay": "طين",
    "table": "ترابيزة",
    "cut": "يقطع",
    "wood": "خشب",
@@ -1831,7 +2168,7 @@ var STORIES_C1_NEW = [
    "failing": "يفشل",
    "duty": "واجب",
    "first": "أول",
-   "gilchrist": "جيلكريست (اسم)",
+   "gilchrist": "جيلكريست (اسم علم)",
    "cheerful": "مبتهج",
    "hard-working": "مجتهد",
    "athlete": "رياضي",
@@ -1844,8 +2181,8 @@ var STORIES_C1_NEW = [
    "train": "قطر",
    "year": "سنة",
    "second": "تاني",
-   "daulat": "دولات (اسم)",
-   "ras": "راس (اسم)",
+   "daulat": "دولات (اسم علم)",
+   "ras": "راس (اسم علم)",
    "quiet": "هادي",
    "indian": "هندي",
    "student": "طالب",
@@ -1856,7 +2193,7 @@ var STORIES_C1_NEW = [
    "manners": "أخلاق / آداب",
    "excellent": "ممتاز",
    "third": "تالت",
-   "mclaren": "ماكلارين (اسم)",
+   "mclaren": "ماكلارين (اسم علم)",
    "wild": "بري",
    "young": "صغير (في السن)",
    "man": "راجل",
@@ -1877,7 +2214,7 @@ var STORIES_C1_NEW = [
    "about": "عن / حوالي",
    "servant": "خدامة",
    "other": "تاني",
-   "bannister": "بانستر (اسم)",
+   "bannister": "بانستر (اسم علم)",
    "worked": "اشتغل",
    "ten": "عشرة",
    "years": "سنين",
@@ -1988,7 +2325,7 @@ var STORIES_C1_NEW = [
    "would": "كان هـ",
    "report": "تقرير",
    "condition": "حالة / شرط",
-   "withdrew": "ينسحب",
+   "withdrew": "انسحب",
    "from": "من",
    "never": "عمره ما",
    "competed": "ينافس",
@@ -2082,7 +2419,28 @@ var STORIES_C1_NEW = [
    "slowly": "ببطء",
    "honoured": "احترم / وفى بـ",
    "wish": "يتمنى",
-   "anonymous": "من غير اسم"
+   "anonymous": "من غير اسم",
+   "contaminated": "يلوث",
+   "acknowledge": "يعترف / يقرّ",
+   "assert": "يؤكد",
+   "presume": "سومز (اسم)",
+   "resolve": "عزيمة",
+   "grasp": "يستوعب / يمسك",
+   "significance": "أهمية",
+   "criteria": "معايير",
+   "perspective": "منظور",
+   "hesitation": "تردد",
+   "reluctant": "متردد",
+   "principle": "مبدأ",
+   "suspicion": "شك",
+   "inadequate": "غير كافٍ",
+   "evidence": "دليل",
+   "excluded": "يستبعد",
+   "significant": "مهم / دال",
+   "outcome": "نتيجة",
+   "satisfying": "يرضي",
+   "generosity": "كرم",
+   "confession": "اعتراف"
   },
   "key": [
    {
@@ -2131,7 +2489,7 @@ var STORIES_C1_NEW = [
    },
    {
     "w": "acknowledge",
-    "ar": "يعترف بـ"
+    "ar": "يعترف / يقرّ"
    },
    {
     "w": "assert",
@@ -2139,7 +2497,7 @@ var STORIES_C1_NEW = [
    },
    {
     "w": "presume",
-    "ar": "يفترض"
+    "ar": "سومز (اسم)"
    },
    {
     "w": "subsequent",
@@ -2147,7 +2505,7 @@ var STORIES_C1_NEW = [
    },
    {
     "w": "resolve",
-    "ar": "يعقد العزم"
+    "ar": "عزيمة"
    },
    {
     "w": "urge",
@@ -2188,6 +2546,22 @@ var STORIES_C1_NEW = [
    {
     "w": "anonymous",
     "ar": "من غير اسم"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -2250,14 +2624,61 @@ var STORIES_C1_NEW = [
      "why": "on condition that = بشرط إن.",
      "word": "condition"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"confidential\" mean?",
+     "options": [
+      "سري",
+      "لمحة",
+      "قلة احترام"
+     ],
+     "answer": 0,
+     "why": "confidential = سري، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"premises\" mean?",
+     "options": [
+      "من غير اسم",
+      "المحل / المكان",
+      "اتهام"
+     ],
+     "answer": 1,
+     "why": "premises = المحل / المكان، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"scholarship\" mean?",
+     "options": [
+      "دافع / يحث",
+      "من غير اسم",
+      "منحة دراسية"
+     ],
+     "answer": 2,
+     "why": "scholarship = منحة دراسية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"eligible\" mean?",
+     "options": [
+      "مؤهل",
+      "دافع / يحث",
+      "من غير اسم"
+     ],
+     "answer": 0,
+     "why": "eligible = مؤهل، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1047
  },
  {
   "id": "c1-rip",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "winter",
   "title": "Rip Van Winkle",
   "titleAr": "ريب فان وينكل",
@@ -2273,8 +2694,16 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · راجل مشغول بمشاغل الناس",
     "sentences": [
      {
-      "en": "Rip Van Winkle slept for twenty years, and he never told anybody exactly why.",
-      "ar": "ريب فان وينكل نام عشرين سنة، وعمره ما قال لحد بالظبط ليه."
+      "en": "Rip Van Winkle slept for twenty years.",
+      "ar": "ريب فان وينكل نام عشرين سنة."
+     },
+     {
+      "en": "He never told anybody exactly why, perhaps because the principle of his life had always been avoidance of explanation.",
+      "ar": "وعمره ما قال لحد بالظبط ليه، يمكن لأن مبدأ حياته كان دايمًا تجنب الشرح."
+     },
+     {
+      "en": "The significance of that sleep was never established, which allowed every listener to evaluate it from a different perspective.",
+      "ar": "أهمية النومة دي عمرها ما اتحددت، وده سمح لكل سامع يقيّمها من منظور مختلف."
      },
      {
       "en": "Before that long nap he was the most amiable man in the village, and the least useful farmer in the whole valley.",
@@ -2299,6 +2728,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The burden of her complaints was immense, and his only answer was a stroll towards the inn with the dog at his heels.",
       "ar": "حمل شكاويها كان ضخم، وردّه الوحيد كان مشية هادية ناحية الخمارة والكلب وراه."
+     },
+     {
+      "en": "It was a reluctant principle of avoidance, subsequently mistaken by the village for simple laziness.",
+      "ar": "كان مبدأ تجنب متردد، القرية بعد كده افتكرته كسل بسيط."
      }
     ]
    },
@@ -2330,8 +2763,16 @@ var STORIES_C1_NEW = [
       "ar": "هدومهم كانت من قرن تاني، ووشوشهم جدية، وصوت لعبتهم كان بيرن في الجبال زي الرعد."
      },
      {
-      "en": "Nobody offered Rip a word, but somebody offered him a drink from the barrel, and he drank until the drink had a prolonged effect.",
-      "ar": "محدش كلم ريب بكلمة، بس حد إداه يشرب من البرميل، وشرب أكتر من مرة."
+      "en": "Nobody offered Rip a word, but somebody offered him a drink from the barrel.",
+      "ar": "محدش كلم ريب بكلمة، بس حد إداه يشرب من البرميل."
+     },
+     {
+      "en": "He drank until the drink had a prolonged effect.",
+      "ar": "وشرب لحد ما الشراب بقى ليه تأثير مطول."
+     },
+     {
+      "en": "He acknowledged no uncertainty, because uncertainty would have required a decision, and decisions were what he had come to escape.",
+      "ar": "هو ما اعترفش بعدم يقين، لأن عدم اليقين كان هيحتاج قرار، والقرارات هي اللي جه يهرب منها."
      }
     ]
    },
@@ -2339,8 +2780,12 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · عشرين سنة",
     "sentences": [
      {
-      "en": "His eyes grew heavy, the noise of the game faded, and he lay down on the grass without any readiness to consider what was coming.",
-      "ar": "عنينه تقلت، صوت اللعب خف، واتمدد على الحشيش من غير أي توقع للي جاي."
+      "en": "His eyes grew heavy, the noise of the game faded.",
+      "ar": "عنينه تقلت، صوت اللعب خف."
+     },
+     {
+      "en": "He lay down on the grass without any readiness to consider what was coming.",
+      "ar": "واتمدد على الحشيش من غير أي استعداد يفكر في اللي جاي."
      },
      {
       "en": "When he woke, the sun was high, the birds were singing, and the mountains looked exactly as he remembered them.",
@@ -2363,8 +2808,12 @@ var STORIES_C1_NEW = [
       "ar": "فتّش جيوبه على البندقية والبارود، ومولقاش ولا واحدة، وده قلقه أكتر من اللحية."
      },
      {
-      "en": "He walked down towards the village, expecting to be scolded, and found the path wider than his memory allowed.",
-      "ar": "نزل ناحية القرية مستني يتعيّط عليه، ولقى السكة أوسع مما ذاكرته بتسمح."
+      "en": "He walked down towards the village, expecting to be scolded, and found the path wider than his memory allowed, an inaccuracy whose significance he was reluctant to acknowledge.",
+      "ar": "نزل ناحية القرية مستني حد يزعّق عليه، ولقى السكة أوسع مما ذاكرته بتسمح، عدم دقة كان متردد يعترف بأهميته."
+     },
+     {
+      "en": "The assumption that only a night had passed became inadequate with every landmark he failed to recognise.",
+      "ar": "افتراض إن ليلة واحدة بس عدت بقى غير كافٍ مع كل علامة مميزة فشل يعرفها."
      }
     ]
    },
@@ -2377,7 +2826,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "His own house was there, but it was empty, the roof had fallen in, and the door was hanging from one hinge.",
-      "ar": "بيته هو كان موجود، بس كان فاضي، والسطح وقع، والباب متعلق بمسطرة واحدة."
+      "ar": "بيته هو كان موجود، بس كان فاضي، والسطح وقع، والباب متعلق بمفصلة واحدة."
      },
      {
       "en": "He saw ruins where his neighbour's barn had stood, and he saw vegetation growing through what had been a wall.",
@@ -2388,8 +2837,12 @@ var STORIES_C1_NEW = [
       "ar": "في الميدان الناس كانوا غرب: لبسهم مختلف، وبيتكلموا أسرع، وبصّوا له بشك."
      },
      {
-      "en": "He asked for his old acquaintance by name, and a man told him that most of them had been dead for twenty years.",
-      "ar": "سأل عن صاحبه القديم بالاسم، وراجل قاله إن معظمهم ميتين من عشرين سنة."
+      "en": "He asked for his old acquaintance by name.",
+      "ar": "سأل عن صاحبه القديم بالاسم."
+     },
+     {
+      "en": "A man told him that most of them had been dead for twenty years.",
+      "ar": "وراجل قاله إن معظمهم ميتين من عشرين سنة."
      },
      {
       "en": "A young man standing nearby looked so exactly like Rip that he felt his heart stop for a moment.",
@@ -2398,6 +2851,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The young man's posture, his walk and his careless manner were all so familiar that Rip could not speak.",
       "ar": "وقفة الشاب ومشيته وطريقته المهملة كانت مألوفة لدرجة إن ريب ماعرفش يتكلم."
+     },
+     {
+      "en": "From Rip's perspective, time had betrayed him; from the village's, he was merely an unexplained outcome.",
+      "ar": "من منظور ريب، الزمن خانه؛ ومن منظور القرية، كان مجرد نتيجة غير مفسرة."
      }
     ]
    },
@@ -2405,12 +2862,16 @@ var STORIES_C1_NEW = [
     "title": "الفصل الخامس · اللافتة",
     "sentences": [
      {
-      "en": "On the wall of the inn a new sign had been painted, and it carried the name of a general instead of the old king.",
-      "ar": "على حيطة الخمارة كانت اتدهنت لافتة جديدة، وكان مكتوب عليها اسم جنرال بدل الملك القديم."
+      "en": "On the wall of the inn a new sign had been painted.",
+      "ar": "على حيطة الخمارة كانت اتدهنت لافتة جديدة."
+     },
+     {
+      "en": "It carried the name of a general instead of the old king.",
+      "ar": "وكان مكتوب عليها اسم جنرال بدل الملك القديم."
      },
      {
       "en": "Rip read the sign three times and understood, without being told, that the country itself had to undergo a change.",
-      "ar": "ريب قرا اللافتة تلات مرات وفهم، من غير ما حد يقوله، إن البلد نفسه اتعرض لتغيير."
+      "ar": "ريب قرا اللافتة تلات مرات وفهم، من غير ما حد يقوله، إن البلد نفسه كان لازم يتعرض لتغيير."
      },
      {
       "en": "A crowd gathered around him, and he became a landmark that people pointed at rather than a man they greeted.",
@@ -2431,6 +2892,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Rip asked one question only, and it was about the dog, and nobody in the crowd could answer it.",
       "ar": "ريب سأل سؤال واحد بس، وكان عن الكلب، ومحدش في الزحمة عرف يجاوب."
+     },
+     {
+      "en": "The hesitation before that question acknowledged a significance the crowd could not evaluate.",
+      "ar": "التردد قبل السؤال ده اعترف بأهمية الزحمة ماقدرتش تقيّمها."
      }
     ]
    },
@@ -2443,7 +2908,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The village discussed his story for months, and the discussion produced a tendency that has never disappeared.",
-      "ar": "القرية ناقشت حكايته شهور، والمناقشة طلّعت اتجاهين عمرهم ما اختفوا."
+      "ar": "القرية ناقشت حكايته شهور، والمناقشة طلّعت اتجاه عمره ما اختفى."
      },
      {
       "en": "Some said that he had met spirits in the mountains, and others said that he had simply been asleep and idle.",
@@ -2454,24 +2919,36 @@ var STORIES_C1_NEW = [
       "ar": "ريب نفسه مكانش عنده تفسير، وكان بيوصف الأحداث بطريقة فيها فطنة وغموض لدرجة إن محدش يقدر يستجوبه."
      },
      {
-      "en": "He lived quietly after that, telling the story to anyone who listened, and he never once wished to go back up the mountain.",
-      "ar": "عاش هادي بعد كده، بيحكي الحكاية لأي حد يسمعه، وعمره ما تمنى يرجع الجبل تاني."
+      "en": "He lived quietly after that, telling the story to anyone who listened, with a reluctance to acknowledge its full significance.",
+      "ar": "عاش هادي بعد كده، بيحكي الحكاية لأي حد يسمعه، بتردد في الاعتراف بأهميتها الكاملة."
      },
      {
-      "en": "The younger generation found him tedious, the older one found him remarkable, and both of them fed him.",
-      "ar": "الجيل الصغير شافه ممل، والكبير شافه حاجة تستحق الانتباه، والاتنين كانوا بيطعموه."
+      "en": "He never once wished to go back up the mountain.",
+      "ar": "وعمره ما تمنى يرجع الجبل تاني."
+     },
+     {
+      "en": "The younger generation found him tedious, the older one found him remarkable.",
+      "ar": "الجيل الصغير شافه ممل، والكبير شافه حاجة تستحق الانتباه."
+     },
+     {
+      "en": "Both of them fed him, an acceptance whose significance he understood better than their arguments.",
+      "ar": "والاتنين كانوا بيطعموه، قبول فهم أهميته أكتر من حججهم."
      },
      {
       "en": "He had lost twenty years and gained a story, and he never showed any wish to yield to regret about it.",
-      "ar": "خسر عشرين سنة وكسب حكاية، وكان شكله شايف، على العموم، إن المقايضة مقبولة."
+      "ar": "خسر عشرين سنة وكسب حكاية، وعمره ما بان عليه أي رغبة يستسلم للندم عليها."
+     },
+     {
+      "en": "His acceptance was complete, and perhaps that, rather than the nap, was the outcome the village found hardest to acknowledge, despite its evident significance.",
+      "ar": "قبوله كان كامل، ويمكن ده، مش القيلولة، كان النتيجة اللي القرية لقت صعوبة تعترف بيها، رغم أهميته الواضحة."
      }
     ]
    }
   ],
   "gloss": {
-   "rip": "يمزق",
+   "rip": "ريب (اسم علم)",
    "van": "عربية نقل",
-   "winkle": "وينكل (اسم)",
+   "winkle": "وينكل (اسم علم)",
    "slept": "نام",
    "for": "لـ / عشان",
    "twenty": "عشرين",
@@ -2490,7 +2967,7 @@ var STORIES_C1_NEW = [
    "was": "كان",
    "the": "أداة تعريف (الـ)",
    "most": "أكتر",
-   "amiable": "طيب وودود",
+   "amiable": "طيب / ودود",
    "man": "راجل",
    "in": "في / جوه",
    "village": "قرية",
@@ -2504,10 +2981,10 @@ var STORIES_C1_NEW = [
    "customary": "معتاد",
    "seat": "مكان / كرسي",
    "outside": "برا",
-   "inn": "خمارة",
+   "inn": "خمارة / نزل",
    "dog": "كلب",
    "called": "كلم / اتسمى",
-   "wolf": "ذئب",
+   "wolf": "وولف (اسم علم)",
    "wife": "مرات",
    "whose": "بتاع مين",
    "voice": "صوت",
@@ -2520,14 +2997,14 @@ var STORIES_C1_NEW = [
    "of": "من / بتاع",
    "street": "شارع",
    "his": "بتاعه",
-   "fences": "سور",
+   "fences": "أسوار",
    "were": "كانوا",
    "always": "دايمًا",
    "falling": "يقع",
    "down": "تحت",
    "fields": "حقل",
    "full": "مليان",
-   "weeds": "حشيش ضار",
+   "weeds": "حشيش / أعشاب ضارة",
    "animals": "حيوانات",
    "wandered": "يتجول",
    "wherever": "أي مكان",
@@ -2624,7 +3101,7 @@ var STORIES_C1_NEW = [
    "other": "تاني",
    "men": "رجالة",
    "playing": "بيلعب",
-   "ninepins": "لعبة البولينج الخشبي",
+   "ninepins": "بولينج قديم",
    "their": "بتاعهم",
    "belonged": "ينتمي",
    "another": "تاني",
@@ -2696,7 +3173,7 @@ var STORIES_C1_NEW = [
    "troubled": "قلقان / متضايق",
    "more": "أكتر",
    "expecting": "يتوقع",
-   "scolded": "عيّط على",
+   "scolded": "اتزعق عليه",
    "wider": "أوسع",
    "memory": "ذاكرة",
    "allowed": "سمح",
@@ -2710,7 +3187,7 @@ var STORIES_C1_NEW = [
    "fallen": "وقع (تصريف تالت)",
    "door": "باب",
    "hanging": "يعلق",
-   "hinge": "مسطرة الباب",
+   "hinge": "مفصلة",
    "saw": "شاف",
    "ruins": "أطلال",
    "neighbour's": "بتاع الجار",
@@ -2845,7 +3322,31 @@ var STORIES_C1_NEW = [
    "showed": "وضّح",
    "wish": "يتمنى",
    "yield": "يستسلم / ينتج",
-   "regret": "يندم"
+   "regret": "يندم",
+   "avoidance": "تجنب",
+   "laziness": "كسل",
+   "recognise": "يعرف / يميّز",
+   "unexplained": "غير مفسر",
+   "reluctance": "تردد",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "uncertainty": "عدم يقين",
+   "principle": "مبدأ",
+   "established": "يؤسس",
+   "evaluate": "يقيم",
+   "reluctant": "متردد",
+   "subsequently": "لاحقًا",
+   "inaccuracy": "عدم دقة",
+   "assumption": "افتراض",
+   "inadequate": "غير كافٍ",
+   "betrayed": "يخون",
+   "merely": "مجرد",
+   "outcome": "نتيجة",
+   "hesitation": "تردد",
+   "examine": "يفحص",
+   "acceptance": "قبول",
+   "evident": "واضح"
   },
   "key": [
    {
@@ -2947,6 +3448,22 @@ var STORIES_C1_NEW = [
    {
     "w": "hollow",
     "ar": "هبطة / مجوف"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "uncertainty",
+    "ar": "عدم يقين"
    }
   ],
   "lesson": {
@@ -3009,14 +3526,61 @@ var STORIES_C1_NEW = [
      "why": "التوازي مع had lost: had gained، فبنستخدم التصريف التالت.",
      "word": "gained"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"nap\" mean?",
+     "options": [
+      "قيلولة",
+      "هبطة / مجوف",
+      "شخص يعرفه"
+     ],
+     "answer": 0,
+     "why": "nap = قيلولة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"customary\" mean?",
+     "options": [
+      "مشية هادية",
+      "معتاد",
+      "قيلولة"
+     ],
+     "answer": 1,
+     "why": "customary = معتاد، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"continually\" mean?",
+     "options": [
+      "ممل",
+      "فخم / مهيب",
+      "باستمرار"
+     ],
+     "answer": 2,
+     "why": "continually = باستمرار، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"burden\" mean?",
+     "options": [
+      "حمل",
+      "اتجاه / نزعة",
+      "علامة مميزة"
+     ],
+     "answer": 0,
+     "why": "burden = حمل، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1031
  },
  {
   "id": "c1-blind-country",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "door",
   "title": "The Country of the Blind",
   "titleAr": "بلد العميان",
@@ -3034,6 +3598,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Nunez fell into the Country of the Blind because he was too proud to turn back before dark.",
       "ar": "نونييز وقع في بلد العميان لأنه كان متكبر أكتر من إنه يرجع قبل ما يضلم."
+     },
+     {
+      "en": "His hesitation to acknowledge danger was a matter of principle, and the principle, subsequently, cost him his whole world.",
+      "ar": "تردده في الاعتراف بالخطر كان مسألة مبدأ، والمبدأ، بعد كده، كلّفه عالمه كله."
      },
      {
       "en": "He was a mountain guide with a fine voice, a quick laugh and an assumption that his own eyes were worth more than other people's experience.",
@@ -3058,6 +3626,10 @@ var STORIES_C1_NEW = [
      {
       "en": "They examined his face with their fingers, and the examination was gentle, patient and entirely without pity.",
       "ar": "فحصوا وشه بصوابعهم، والفحص كان لطيف وصبور ومن غير أي شفقة."
+     },
+     {
+      "en": "From their perspective, he was the incomplete one, a significance he was reluctant to acknowledge.",
+      "ar": "من منظورهم، هو اللي كان ناقص، وهي أهمية كان متردد يعترف بيها."
      }
     ]
    },
@@ -3090,7 +3662,11 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "For the first time in his life, he began to suspect that being able to see had inevitably given him nothing but an obstacle.",
-      "ar": "لأول مرة في حياته، بدأ يشك إن قدرته على الشوف ماإدتهوش غير عقبة."
+      "ar": "لأول مرة في حياته، بدأ يشك إن قدرته على الشوف ماإدتهوش حتمًا غير عقبة."
+     },
+     {
+      "en": "His assumption of superiority was inadequate, judged by criteria the valley had refined for fifteen generations.",
+      "ar": "افتراضه بالتفوق كان غير كافٍ، بالحكم بمعايير الوادي صقلها لخمستاشر جيل."
      }
     ]
    },
@@ -3098,20 +3674,32 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · شغل",
     "sentences": [
      {
-      "en": "They gave him work in the fields, and he was slow at it, because their work depended on hearing and touch rather than sight.",
-      "ar": "إدوه شغل في الحقول، وكان بطيء فيه، لأن شغلهم بيعتمد على السمع واللمس مش على النظر."
+      "en": "They gave him work in the fields.",
+      "ar": "إدوه شغل في الحقول."
      },
      {
-      "en": "He was compelled to accept the lowest tasks, and he was compelled to accept them without complaint, because he had nowhere else to go.",
-      "ar": "اتجبر يقبل أقل المهام، واتجبر يقبلها من غير شكوى، لأنه مكانش عنده مكان تاني يروحه."
+      "en": "He was slow at it, because their work depended on hearing and touch rather than sight.",
+      "ar": "وكان بطيء فيه، لأن شغلهم بيعتمد على السمع واللمس مش على النظر."
+     },
+     {
+      "en": "He was compelled to accept the lowest tasks.",
+      "ar": "اتجبر يقبل أقل المهام."
+     },
+     {
+      "en": "He was compelled to accept them without complaint, because he had nowhere else to go.",
+      "ar": "واتجبر يقبلها من غير شكوى، لأنه مكانش عنده مكان تاني يروحه."
      },
      {
       "en": "The elders were tolerant of his strangeness, but they were firm about the boundary between their customs and his claims.",
       "ar": "الشيوخ كانوا متسامحين مع غرابته، بس كانوا حاسمين في الحد الفاصل بين عاداتهم وكلامه."
      },
      {
-      "en": "They presumed that his talk of light was a symptom of illness, and they treated him with the patience they gave to sick children.",
-      "ar": "كانوا بيفترضوا إن كلامه عن النور عَرَض مرض، وكانوا بيعاملوه بنفس الصبر اللي بيدوه للأطفال المرضى."
+      "en": "They presumed that his talk of light was a symptom of illness.",
+      "ar": "كانوا بيفترضوا إن كلامه عن النور عَرَض مرض."
+     },
+     {
+      "en": "They treated him with the patience they gave to sick children.",
+      "ar": "وكانوا بيعاملوه بنفس الصبر اللي بيدوه للأطفال المرضى."
      },
      {
       "en": "He learned their songs, their jokes and their careful way of touching a wall before turning a corner.",
@@ -3124,6 +3712,10 @@ var STORIES_C1_NEW = [
      {
       "en": "He began to notice that the valley had its own diversity of skills, and that he was the least skilled person in it.",
       "ar": "بدأ يلاحظ إن الوادي فيه تنوع في المهارات، وإنه هو أقل واحد مهارة فيه."
+     },
+     {
+      "en": "To acknowledge that outcome was humiliating, and nonetheless it was the first honest evaluation he had made.",
+      "ar": "الاعتراف بالنتيجة دي كان مهين، ورغم كده كان أول تقييم صادق يعمله."
      }
     ]
    },
@@ -3155,8 +3747,16 @@ var STORIES_C1_NEW = [
       "ar": "العملية بسيطة، قالوا، وبعدها هيكون هادي ومفيد ويقدر يتجوز زي أي راجل تاني."
      },
      {
-      "en": "They did not say it as a threat; they said it as a kindness, and that was the part he could not answer.",
-      "ar": "مقولوهاش كتهديد؛ قالوها كرِفْق، وده الجزء اللي مكانش قادر يرد عليه."
+      "en": "They did not say it as a threat.",
+      "ar": "مقولوهاش كتهديد؛ قالوها كرِفْق."
+     },
+     {
+      "en": "They said it as a kindness, and that was the part he could not answer.",
+      "ar": "وده الجزء اللي مكانش قادر يرد عليه."
+     },
+     {
+      "en": "Their principle was sincere, and its implication was devastating: acceptance required the elimination of his perspective.",
+      "ar": "مبدأهم كان صادق، ومعناه الضمني كان مدمر: القبول كان بيطلب إزالة منظوره."
      }
     ]
    },
@@ -3176,8 +3776,16 @@ var STORIES_C1_NEW = [
       "ar": "منظور الوادي بقى هو نفسه، ومابقاش يقدر يتأكد فين رأيه الحقيقي بيخلص."
      },
      {
-      "en": "On the last night he could not sleep, and he went out to look at a sky that he alone in the valley could see.",
-      "ar": "آخر ليلة مانامش، وخرج يبص على سما هو الوحيد في الوادي اللي يقدر يشوفها."
+      "en": "His hesitation grew as the significance of the operation became clearer, and uncertainty replaced the earlier assumption of love.",
+      "ar": "تردده كبر كل ما أهمية العملية وضحت، وعدم اليقين حل محل افتراض الحب اللي قبله."
+     },
+     {
+      "en": "On the last night he could not sleep.",
+      "ar": "آخر ليلة مانامش."
+     },
+     {
+      "en": "He went out to look at a sky that he alone in the valley could see.",
+      "ar": "وخرج يبص على سما هو الوحيد في الوادي اللي يقدر يشوفها."
      },
      {
       "en": "He could grasp that the operation would eliminate not a disease but a whole world, and that nobody else would ever miss it.",
@@ -3197,8 +3805,12 @@ var STORIES_C1_NEW = [
     "title": "الفصل السادس · الفجر",
     "sentences": [
      {
-      "en": "Before dawn he walked to the wall that closed the valley on every side, and he studied it with the eyes of a guide.",
-      "ar": "قبل الفجر مشي للسور اللي بيقفل الوادي من كل ناحية، ودرسه بعينين مرشد جبال."
+      "en": "Before dawn he walked to the wall that closed the valley on every side.",
+      "ar": "قبل الفجر مشي للسور اللي بيقفل الوادي من كل ناحية."
+     },
+     {
+      "en": "He studied it with the eyes of a guide.",
+      "ar": "ودرسه بعينين مرشد جبال."
      },
      {
       "en": "He had climbed it once before and failed, but this time his hands found the holds more easily than his memory expected.",
@@ -3223,12 +3835,16 @@ var STORIES_C1_NEW = [
      {
       "en": "A man may be right, he had said, and still be entirely alone, and they had never found an answer to that.",
       "ar": "ممكن الواحد يبقى صح، قال، وبرضه يبقى لوحده خالص، وعمرهم ما لقوا رد على الجملة دي."
+     },
+     {
+      "en": "Its significance survived because neither perspective could finally acknowledge the other's principle without surrender.",
+      "ar": "أهميتها عاشت لأن ولا منظور قدر في النهاية يعترف بمبدأ التاني من غير استسلام."
      }
     ]
    }
   ],
   "gloss": {
-   "nunez": "نونييز (اسم)",
+   "nunez": "نونييز (اسم علم)",
    "fell": "وقع",
    "into": "جوه",
    "the": "أداة تعريف (الـ)",
@@ -3416,7 +4032,7 @@ var STORIES_C1_NEW = [
    "nowhere": "ولا مكان",
    "else": "تاني",
    "go": "يمشي",
-   "elders": "أكبر سنًا",
+   "elders": "الشيوخ / الكبار",
    "tolerant": "متسامح",
    "strangeness": "غرابة",
    "firm": "شركة",
@@ -3461,7 +4077,7 @@ var STORIES_C1_NEW = [
    "young": "صغير (في السن)",
    "woman": "ست",
    "whose": "بتاع مين",
-   "recognise": "يتعرف على",
+   "recognise": "يعرف / يميّز",
    "side": "جنب",
    "she": "هي",
    "curious": "فضولي",
@@ -3588,7 +4204,32 @@ var STORIES_C1_NEW = [
    "years": "سنين",
    "may": "يمكن",
    "right": "حق / صح",
-   "still": "لسه"
+   "still": "لسه",
+   "medina": "ميدينا (اسم علم)",
+   "sarote": "ساروتي (اسم علم)",
+   "earlier": "قبل كده",
+   "incomplete": "ناقص",
+   "significance": "أهمية",
+   "principle": "مبدأ",
+   "acknowledge": "يعترف بـ",
+   "hesitation": "تردد",
+   "subsequently": "لاحقًا",
+   "reluctant": "متردد",
+   "inadequate": "غير كافٍ",
+   "criteria": "معايير",
+   "refined": "يصقل",
+   "outcome": "نتيجة",
+   "humiliating": "مذل",
+   "nonetheless": "مع ذلك",
+   "evaluation": "تقييم",
+   "sincere": "مخلص",
+   "implication": "تأثير / دلالة",
+   "devastating": "مدمر",
+   "acceptance": "قبول",
+   "elimination": "إقصاء",
+   "uncertainty": "عدم يقين",
+   "survived": "يعيش / ينجو",
+   "neither": "ولا واحد"
   },
   "key": [
    {
@@ -3670,6 +4311,22 @@ var STORIES_C1_NEW = [
    {
     "w": "inevitably",
     "ar": "حتمًا"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -3732,14 +4389,61 @@ var STORIES_C1_NEW = [
      "why": "بعد be بنحتاج حال: entirely.",
      "word": "entirely"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"assumption\" mean?",
+     "options": [
+      "افتراض",
+      "ظاهرة",
+      "عقبة"
+     ],
+     "answer": 0,
+     "why": "assumption = افتراض، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"distinct\" mean?",
+     "options": [
+      "إدراك",
+      "مميز / واضح",
+      "قدرة"
+     ],
+     "answer": 1,
+     "why": "distinct = مميز / واضح، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"isolation\" mean?",
+     "options": [
+      "يشيل / يزيل",
+      "فكرة / تصور",
+      "عزلة"
+     ],
+     "answer": 2,
+     "why": "isolation = عزلة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"awareness\" mean?",
+     "options": [
+      "إدراك",
+      "ظاهرة",
+      "افتراض"
+     ],
+     "answer": 0,
+     "why": "awareness = إدراك، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1016
  },
  {
   "id": "c1-veto",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "train",
   "title": "The Son's Veto",
   "titleAr": "رفض الابن",
@@ -3759,6 +4463,10 @@ var STORIES_C1_NEW = [
       "ar": "سوفي وقعت على سلم بيت القسيس، والوقعة دي حددت باقي حياتها."
      },
      {
+      "en": "Its significance was not medical but social, an assumption nobody in the village thought to acknowledge.",
+      "ar": "أهميتها مكانتش طبية لكن اجتماعية، افتراض محدش في القرية فكر يعترف بيه."
+     },
+     {
       "en": "She was the parlourmaid, she was twenty-two, and she was known in the village for her patience and her beautiful hair.",
       "ar": "كانت الخدامة، وعندها اتنين وعشرين سنة، وكانت معروفة في القرية بصبرها وشعرها الجميل."
      },
@@ -3771,16 +4479,28 @@ var STORIES_C1_NEW = [
       "ar": "القسيس الأرمل، مستر توايكوت، حس إنه مسؤول عن اللي حصل في بيته، وحمل الإحساس ده بقى أتقل كل أسبوع."
      },
      {
-      "en": "After a long hesitation he asked her to marry him, and she consented because she could not imagine refusing a man in his position.",
-      "ar": "بعد تردد طويل طلبها للجواز، ووافقت لأنها مكانتش متخيلة ترفض راجل في مكانته."
+      "en": "After a long hesitation he asked her to marry him.",
+      "ar": "بعد تردد طويل طلبها للجواز."
+     },
+     {
+      "en": "She consented because she could not imagine refusing a man in his position.",
+      "ar": "ووافقت لأنها مكانتش متخيلة ترفض راجل في مكانته."
      },
      {
       "en": "Her consent cost her the kitchen, her friends and the only community she had ever known.",
       "ar": "موافقتها كلفتها المطبخ وصحابها والمجتمع الوحيد اللي عرفته في حياتها."
      },
      {
-      "en": "Within a month she had moved from the servants' stairs to a house of her own, and nobody asked her whether she was happy.",
-      "ar": "في أقل من شهر انتقلت من سلم الخدم لبيت ليها هي، ومحدش سألها إذا كانت مبسوطة."
+      "en": "Within a month she had moved from the servants' stairs to a house of her own.",
+      "ar": "في أقل من شهر انتقلت من سلم الخدم لبيت ليها هي."
+     },
+     {
+      "en": "Nobody asked her whether she was happy.",
+      "ar": "ومحدش سألها إذا كانت مبسوطة."
+     },
+     {
+      "en": "From the village perspective it was elevation; from hers, it was isolation with better furniture.",
+      "ar": "من منظور القرية كانت ترقية؛ ومن منظورها، كانت عزلة بأثاث أحسن."
      }
     ]
    },
@@ -3800,6 +4520,10 @@ var STORIES_C1_NEW = [
       "ar": "لهجتها وإيديها وسكوتها خلّوها حاجة مش عارفين يحطوها في خانة، وبطّلوا يحاولوا."
      },
      {
+      "en": "Their criteria were never stated, which made them impossible to evaluate or to satisfy.",
+      "ar": "معاييرهم عمرها ما اتقالت، وده خلاها مستحيلة التقييم أو الإرضاء."
+     },
+     {
       "en": "Her isolation was not cruel; it was simply complete, and it grew in a house with a garden and a servant of its own.",
       "ar": "عزلتها مكانتش قسوة؛ هي بس كانت كاملة، وكبرت في بيت فيه جنينة وخدامة خاصة."
      },
@@ -3814,6 +4538,10 @@ var STORIES_C1_NEW = [
      {
       "en": "By the time he was eight he had begun to correct her pronunciation in front of guests.",
       "ar": "لما بقى عنده تمان سنين كان بدأ يصحح نطقها قدام الضيوف."
+     },
+     {
+      "en": "The significance of those corrections was lost on nobody, least of all on Sophy herself.",
+      "ar": "أهمية التصحيحات دي ماضاعتش على حد، وخصوصًا سوفي نفسها."
      }
     ]
    },
@@ -3833,8 +4561,16 @@ var STORIES_C1_NEW = [
       "ar": "كان بيتكلم عن ناس الطبقة العاملة في المدينة كأنهم نوع تاني، وأمه مكانتش بتقول حاجة."
      },
      {
+      "en": "His assumption was that status required distance, and distance, subsequently, required her silence.",
+      "ar": "افتراضه كان إن المكانة محتاجة بعد، والبعد، بعد كده، احتاج سكوتها."
+     },
+     {
       "en": "She began to feel her loneliness as a physical thing, like a room she could not leave, and she stopped sleeping well.",
       "ar": "بدأت تحس بالوحدة كحاجة ملموسة، زي أوضة مش قادرة تخرج منها، وبطّلت تنام كويس."
+     },
+     {
+      "en": "She was so lonely that she stopped sleeping, and the loneliness itself became a burden she carried without complaint.",
+      "ar": "كانت وحيدة لدرجة إنها بطّلت تنام، والوحدة نفسها بقت حمل شالته من غير شكوى."
      },
      {
       "en": "The privilege of the house had become a restriction, and she was troubled by how easily she had accepted it.",
@@ -3863,7 +4599,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He was not educated, he did not speak carefully, and he treated her with a respectful ease that she had forgotten existed.",
-      "ar": "مكانش متعلم، ومكانش بيتكلم بحرص، وكان بيعاملها بسهولة محترمة كانت نسيتها."
+      "ar": "مكانش متعلم، ومكانش بيتكلم بحرص، وكان بيعاملها بسهولة محترمة كانت نسيت إنها موجودة."
      },
      {
       "en": "For the first time in years she laughed out loud in a public place, and she walked home more slowly than necessary.",
@@ -3875,11 +4611,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "When he proposed, she accepted without hesitation, and the acceptance felt like the first decision she had made for herself.",
-      "ar": "لما طلبها، وافقت من غير تردد، والموافقة حسّت كأنها أول قرار خدته لنفسها."
+      "ar": "لما طلبها، وافقت من غير تردد، والقبول حسّ كأنه أول قرار خدته لنفسها."
      },
      {
       "en": "She wrote to Randolph that same week, and she described Sam honestly, because she was not willing to begin with a lie.",
       "ar": "كتبت لراندولف نفس الأسبوع، ووصفت سام بصراحة، لأنها مكانتش مستعدة تبدأ بكدبة."
+     },
+     {
+      "en": "It was a principle she had kept through every restriction, and its significance she acknowledged only then.",
+      "ar": "كان مبدأ حافظت عليه رغم كل قيد، وأهميته اعترفت بيها وقتها بس."
      }
     ]
    },
@@ -3896,7 +4636,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He told her that such a marriage would make him ridiculous at school and would damage every prospect he had.",
-      "ar": "قالها إن جواز زي ده هيخليه مضحكة في المدرسة وهيبوّظ كل فرصة عنده."
+      "ar": "قالها إن جواز زي ده هيخليه مضحك في المدرسة وهيبوّظ كل فرصة عنده."
      },
      {
       "en": "His refusal was not a refusal of Sam; it was a refusal to accept that his mother had a life of her own.",
@@ -3907,12 +4647,20 @@ var STORIES_C1_NEW = [
       "ar": "قال إنه عمره ما هيوافق، واستخدم كلمة «يوافق» كأنه من حقه يمنعها."
      },
      {
+      "en": "From his perspective, her happiness was an inadequate argument against his status.",
+      "ar": "من منظوره، سعادتها كانت حجة غير كافية ضد مكانته."
+     },
+     {
       "en": "She wrote to Sam that the marriage would have to wait until Randolph was older, and she called it a delay.",
       "ar": "كتبت لسام إن الجواز لازم يستنى لحد ما راندولف يكبر، وسمّتها تأجيل."
      },
      {
       "en": "Randolph went to university, then to a theological college, and each year his objection became more polished and more absolute.",
       "ar": "راندولف دخل الجامعة، وبعدين كلية دين، وكل سنة اعتراضه بقى أكثر تهذيبًا وأكثر قطعية."
+     },
+     {
+      "en": "The outcome was uncertainty prolonged until uncertainty itself became the decision.",
+      "ar": "النتيجة كانت عدم يقين مطول لحد ما عدم اليقين نفسه بقى هو القرار."
      }
     ]
    },
@@ -3946,12 +4694,16 @@ var STORIES_C1_NEW = [
      {
       "en": "The story ends with a shopkeeper holding his hat outside a shop, and a young priest looking at him as if he were a problem.",
       "ar": "الحكاية بتخلص بتاجر واقف برا محله والطاقية في إيده، وقسيس شاب بيبص له كأنه مشكلة."
+     },
+     {
+      "en": "Its significance is that acceptance, delayed by hesitation, can become refusal without anyone acknowledging the change.",
+      "ar": "أهميتها إن القبول، لما يتأخر بالتردد، ينفع يبقى رفض من غير ما حد يعترف بالتغيير."
      }
     ]
    }
   ],
   "gloss": {
-   "sophy": "سوفي (اسم)",
+   "sophy": "سوفي (اسم علم)",
    "fell": "وقع",
    "down": "تحت",
    "the": "أداة تعريف (الـ)",
@@ -3991,7 +4743,7 @@ var STORIES_C1_NEW = [
    "widowed": "أرملة",
    "vicar": "قسيس",
    "mr": "أستاذ (لقب)",
-   "twycott": "توايكوت (اسم)",
+   "twycott": "توايكوت (اسم علم)",
    "felt": "حس",
    "responsible": "مسؤول",
    "what": "إيه / اللي",
@@ -4003,7 +4755,7 @@ var STORIES_C1_NEW = [
    "burden": "حمل",
    "feeling": "حاسس",
    "grew": "كبر",
-   "heavier": "أثقل",
+   "heavier": "أتقل",
    "each": "كل واحد",
    "week": "أسبوع",
    "after": "بعد",
@@ -4040,7 +4792,7 @@ var STORIES_C1_NEW = [
    "they": "هم",
    "left": "ساب / شمال",
    "suburb": "ضاحية",
-   "london": "لندن",
+   "london": "لندن (اسم علم)",
    "where": "فين",
    "knew": "عرف",
    "been": "كان (تصريف تالت)",
@@ -4074,7 +4826,7 @@ var STORIES_C1_NEW = [
    "servant": "خدامة",
    "its": "بتاعه (لغير العاقل)",
    "then": "بعد كده",
-   "randolph": "راندولف (اسم)",
+   "randolph": "راندولف (اسم علم)",
    "born": "اتولد",
    "discovered": "يكتشف",
    "motherhood": "أمومة",
@@ -4161,8 +4913,8 @@ var STORIES_C1_NEW = [
    "morning": "الصبح",
    "market": "سوق",
    "met": "قابل",
-   "sam": "سام (اسم)",
-   "hobson": "هوبسون (اسم)",
+   "sam": "سام (اسم علم)",
+   "hobson": "هوبسون (اسم علم)",
    "who": "اللي / مين",
    "boy": "ولد",
    "now": "دلوقتي",
@@ -4253,7 +5005,7 @@ var STORIES_C1_NEW = [
    "year": "سنة",
    "objection": "اعتراض",
    "became": "بقت",
-   "polished": "مهذّب / مصقول",
+   "polished": "مهذب / مصقول",
    "absolute": "مطلق",
    "waited": "استنى",
    "four": "أربعة",
@@ -4296,7 +5048,24 @@ var STORIES_C1_NEW = [
    "young": "صغير (في السن)",
    "priest": "قسيس",
    "looking": "بيبص",
-   "problem": "مشكلة"
+   "problem": "مشكلة",
+   "esteem": "تقدير الذات",
+   "elevation": "ترقية / رفع مكانة",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "assumption": "افتراض",
+   "medical": "طبي",
+   "criteria": "معايير",
+   "stated": "حالة",
+   "evaluate": "يقيم",
+   "satisfy": "يرضي",
+   "self": "النفس",
+   "principle": "مبدأ",
+   "inadequate": "غير كافٍ",
+   "outcome": "نتيجة",
+   "uncertainty": "عدم يقين",
+   "prolonged": "يطيل"
   },
   "key": [
    {
@@ -4312,8 +5081,8 @@ var STORIES_C1_NEW = [
     "ar": "موافقة"
    },
    {
-    "w": "middle-class",
-    "ar": "من الطبقة الوسطى"
+    "w": "would",
+    "ar": "كانت هـ"
    },
    {
     "w": "isolation",
@@ -4328,12 +5097,12 @@ var STORIES_C1_NEW = [
     "ar": "متضايق"
    },
    {
-    "w": "narrow-minded",
-    "ar": "ضيق الأفق"
+    "w": "they",
+    "ar": "هم"
    },
    {
-    "w": "working-class",
-    "ar": "من الطبقة العاملة"
+    "w": "randolph",
+    "ar": "راندولف (اسم)"
    },
    {
     "w": "loneliness",
@@ -4352,8 +5121,8 @@ var STORIES_C1_NEW = [
     "ar": "متضايق / قلقان"
    },
    {
-    "w": "self-esteem",
-    "ar": "تقدير الذات"
+    "w": "house",
+    "ar": "بيت"
    },
    {
     "w": "respectful",
@@ -4378,6 +5147,22 @@ var STORIES_C1_NEW = [
    {
     "w": "acceptance",
     "ar": "قبول"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "assumption",
+    "ar": "افتراض"
    }
   ],
   "lesson": {
@@ -4440,14 +5225,61 @@ var STORIES_C1_NEW = [
      "why": "in private = في السر.",
      "word": "in"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"burden\" mean?",
+     "options": [
+      "حمل",
+      "ظلم",
+      "محترم"
+     ],
+     "answer": 0,
+     "why": "burden = حمل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"hesitation\" mean?",
+     "options": [
+      "متضايق / قلقان",
+      "تردد",
+      "احترم / وفى بـ"
+     ],
+     "answer": 1,
+     "why": "hesitation = تردد، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"consent\" mean?",
+     "options": [
+      "احترم / وفى بـ",
+      "رفض",
+      "موافقة"
+     ],
+     "answer": 2,
+     "why": "consent = موافقة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"would\" mean?",
+     "options": [
+      "كانت هـ",
+      "قبول",
+      "ظلم"
+     ],
+     "answer": 0,
+     "why": "would = كانت هـ، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1002
  },
  {
   "id": "c1-banknote",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 13,
   "art": "envelope",
   "title": "The £1,000,000 Bank-Note",
   "titleAr": "ورقة المليون جنيه",
@@ -4463,32 +5295,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · راجل بلا بنسة",
     "sentences": [
      {
-      "en": "Henry Adams arrived in London with two dollars in his pocket and no idea that a bet between two rich brothers was about to change his life.",
-      "ar": "هنري آدامز وصل لندن وجيبه فيه دولارين ومفيش في دماغه إن رهان بين أخوين غنيين كان على وشك يغيّر حياته."
+      "en": "Henry Adams arrived in London with two dollars in his pocket, unaware a bet between two rich brothers was about to change his life.",
+      "ar": "هنري آدامز وصل لندن وجيبه فيه دولارين، ومش عارف إن رهان بين أخوين غنيين كان على وشك يغيّر حياته.",
+      "p": 1
      },
      {
-      "en": "He was an American clerk who had been carried out to sea, picked up by a ship, and landed in England with nothing.",
-      "ar": "كان موظف أمريكي اتشال في البحر، سفينة لقيته، ونزل إنجلترا وهو ماملكش حاجة."
+      "en": "He was an American clerk carried out to sea, picked up by a ship, and landed in England with nothing, a somewhat insecure beginning.",
+      "ar": "كان موظف أمريكي اتشال في البحر، سفينة لقيته، ونزل إنجلترا وهو ماملكش حاجة، بداية غير مستقرة إلى حد ما."
      },
      {
-      "en": "He was hungry, he was respectable, and he was exactly the kind of man that a certain kind of experiment requires.",
-      "ar": "كان جعان، ومحترم، وكان بالظبط نوع الراجل اللي تجربة معينة بتحتاجه."
+      "en": "He was hungry, respectable, and exactly the kind of man a certain kind of experiment requires, as the brothers had evidently determined.",
+      "ar": "كان جعان، ومحترم، وكان بالظبط نوع الراجل اللي تجربة معينة بتحتاجه، زي ما الأخوين باين إنهم قرروا."
      },
      {
-      "en": "Two elderly brothers had spent the evening arguing about what happens to a poor man who is suddenly given an enormous sum.",
+      "en": "Two elderly brothers had spent the evening arguing about what happens to a poor man suddenly given an enormous sum.",
       "ar": "اتنين إخوة كبار قضوا المسا بيتخانقوا على اللي يحصل لراجل فقير لو ادّوه فجأة مبلغ ضخم."
      },
      {
-      "en": "One of them had gone to the bank that morning and bought a single note worth one million pounds, which he now offered to Henry.",
-      "ar": "واحد منهم راح البنك الصبح واشترى ورقة واحدة بمليون جنيه، وقدمها لهنري دلوقتي."
+      "en": "It was a question neither could evaluate in theory, however confidently each asserted his own assumption.",
+      "ar": "كان سؤال محدش فيهم يقدر يقيّمه نظريًا، مهما أكد كل واحد افتراضه بثقة.",
+      "p": 1
      },
      {
-      "en": "The note was not a gift and not a loan; it was a speculation, and the brothers were prepared to lose it.",
-      "ar": "الورقة مكانتش هدية ولا سلفة؛ كانت مضاربة، والأخوين كانوا مستعدين يخسروها."
+      "en": "One had bought at the bank that morning a single note worth one million pounds, which he now offered to Henry, with notable ceremony.",
+      "ar": "واحد منهم اشترى من البنك الصبح ورقة واحدة بمليون جنيه، وقدمها لهنري دلوقتي، باحتفال ملحوظ."
      },
      {
-      "en": "Henry was told that if he could return the note in thirty days, he could keep whatever he had managed to do with it.",
-      "ar": "هنري اتقاله إنه لو قدر يرجّع الورقة بعد تلاتين يوم، يقدر يحتفظ بأي حاجة قدر يعملها بيها."
+      "en": "The note was not a gift and not a loan.",
+      "ar": "الورقة مكانتش هدية ولا سلفة."
+     },
+     {
+      "en": "It was a speculation, and the brothers were prepared to lose it, however drastic the outcome.",
+      "ar": "كانت مضاربة، والأخوين كانوا مستعدين يخسروها، مهما كانت النتيجة جذرية."
+     },
+     {
+      "en": "If he could return the note in thirty days, Henry was told, he could keep whatever he had managed to do with it.",
+      "ar": "اتقال لهنري إنه لو قدر يرجّع الورقة بعد تلاتين يوم، يقدر يحتفظ بأي حاجة قدر يعملها بيها."
      }
     ]
    },
@@ -4496,32 +5338,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · مطعم رخيص",
     "sentences": [
      {
-      "en": "The first thing Henry did was walk into a cheap restaurant and order a meal he could not pay for.",
-      "ar": "أول حاجة عملها هنري إنه دخل مطعم رخيص وطلب أكل مش قادر يدفع تمنه."
+      "en": "The first thing Henry did was walk into a cheap restaurant and order a meal he could not pay for, a decision both rational and desperate.",
+      "ar": "أول حاجة عملها هنري إنه دخل مطعم رخيص وطلب أكل مش قادر يدفع تمنه، قرار عقلاني ويائس في نفس الوقت.",
+      "p": 1
      },
      {
-      "en": "When the bill came, he explained honestly that he had no small change and offered the million-pound note.",
-      "ar": "لما الحساب جه، شرح بصراحة إن معاهوش فكة وقدم ورقة المليون جنيه."
+      "en": "When the bill came, he explained honestly that he had no small change and offered the million-pound note, with considerable hesitation.",
+      "ar": "لما الحساب جه، شرح بصراحة إن معاهوش فكة وقدم ورقة المليون جنيه، بتردد كبير."
      },
      {
-      "en": "The waiter looked at the note, then at Henry, then at the note again, and his face passed through several emotions.",
-      "ar": "الجرسون بص على الورقة، وبعدين على هنري، وبعدين على الورقة تاني، ووشه عدّى على كذا إحساس."
+      "en": "The waiter looked at the note, then at Henry, then at the note again, his face passing through several emotions, none of them neutral.",
+      "ar": "الجرسون بص على الورقة، وبعدين على هنري، وبعدين على الورقة تاني، ووشه عدّى على كذا إحساس، ولا واحد فيهم محايد."
      },
      {
-      "en": "The manager was called, and he was so frightened of the note that he refused payment and begged Henry to come again.",
-      "ar": "المدير اتنادى، وكان خايف من الورقة لدرجة إنه رفض ياخد فلوس وترجاه ييجي تاني."
+      "en": "The manager was called; so frightened was he of the note that he refused payment and begged Henry to come again.",
+      "ar": "المدير اتنادى؛ وكان خايف من الورقة لدرجة إنه رفض ياخد فلوس وترجاه ييجي تاني.",
+      "p": 1
      },
      {
-      "en": "Henry left the restaurant as a wealthy man in the opinion of everybody in it, and nobody had seen a penny.",
-      "ar": "هنري خرج من المطعم كراجل غني في نظر كل اللي فيه، ومحدش شاف قرش."
+      "en": "Henry left as a wealthy man in everybody's opinion.",
+      "ar": "هنري خرج كراجل غني في نظر الكل."
      },
      {
-      "en": "This was the beginning of a strange month in which his prestige grew without any money behind it.",
-      "ar": "كانت دي بداية شهر غريب، مكانته الاجتماعية كبرت فيه من غير أي فلوس وراها."
+      "en": "Nobody had seen a penny: prestige, it seemed, required no actual revenue.",
+      "ar": "ومحدش شاف قرش: والمكانة، باين، ما احتاجتش إيراد حقيقي."
      },
      {
-      "en": "He wrote to his American employer with a sincere account of the situation, and the answer changed his position entirely.",
-      "ar": "كتب لصاحب شغله الأمريكاني يشرح الموقف، وجاله رد غيّر موقفه بالكامل."
+      "en": "This began a strange month in which his prestige grew without any money behind it, a phenomenon he observed with increasing fascination.",
+      "ar": "كانت دي بداية شهر غريب، مكانته الاجتماعية كبرت فيه من غير أي فلوس وراها، ظاهرة راقبها بانبهار متزايد."
+     },
+     {
+      "en": "He wrote to his American employer with a sincere account of the situation.",
+      "ar": "كتب لصاحب شغله الأمريكاني بشرح صادق للموقف، وجاله رد غيّر موقفه بالكامل."
+     },
+     {
+      "en": "The answer changed his position entirely, and somewhat unexpectedly.",
+      "ar": "وبشكل غير متوقع إلى حد ما."
      }
     ]
    },
@@ -4529,32 +5381,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الصيت",
     "sentences": [
      {
-      "en": "Within a week Henry had become a guest in the most luxurious houses, invited to dinners in a mansion where his opinion was requested.",
-      "ar": "في أقل من أسبوع هنري بقى ضيف مطلوب، بيتعزم على عزومات رأيه بيتطلب فيها في مواضيع مايعرفش عنها حاجة."
+      "en": "Within a week Henry was a guest in the most luxurious houses, invited to dinners in a mansion where his opinion was requested.",
+      "ar": "في أقل من أسبوع هنري بقى ضيف في أفخم البيوت، بيتعزم على عزومات في قصر رأيه بيتطلب فيها.",
+      "p": 1
      },
      {
-      "en": "He was asked about the gold market, about a coming transaction, and about a speculative enterprise that everybody said was about to fail.",
-      "ar": "اتسأل عن سوق الدهب، وعن صفقة جاية، وعن مشروع كل الناس بتقول إنه على وشك يفلس."
+      "en": "He was asked about the gold market, a coming transaction, and an enterprise of speculation everybody said was about to fail.",
+      "ar": "اتسأل عن سوق الدهب، وعن صفقة جاية، وعن مشروع مضاربة كل الناس بتقول إنه على وشك يفلس."
      },
      {
-      "en": "He answered with the confidence of a man who had nothing to lose, and by a coincidence that he could not explain, he was right.",
-      "ar": "جاوب بثقة راجل ماعندهوش حاجة يخسرها، وبصدفة ماعرفش يفسرها، كان صح."
+      "en": "He answered such questions with apparent authority, and with a confidence his actual knowledge could not justify.",
+      "ar": "وكان بيجاوب أسئلة زي دي بسلطة ظاهرة، وبثقة معرفته الحقيقية ما تقدرش تبررها."
      },
      {
-      "en": "His reputation was now attached to a name, and that name was worth more than any asset he actually owned.",
-      "ar": "سمعته بقت مربوطة باسم، والاسم ده بقى يسوى أكتر من أي أصل يملكه فعلًا."
+      "en": "He answered with the confidence of a man with nothing to lose.",
+      "ar": "جاوب بثقة راجل ماعندهوش حاجة يخسرها."
      },
      {
-      "en": "He met a young woman called Portia, who had money of her own and no interest in his, and he fell in love with her honesty.",
-      "ar": "قابل بنت اسمها بورشيا، عندها فلوسها ومش مهتمة بفلوسه، وحب فيها صدقها."
+      "en": "By a coincidence he could not explain, he was right.",
+      "ar": "وبصدفة ماعرفش يفسرها، كان صح."
      },
      {
-      "en": "He also met an old acquaintance called Lloyd Hastings, whose mine was bankrupt and who needed somebody with a famous name.",
-      "ar": "قابل كمان صاحبه القديم لويد هاستنغز، اللي كان منجمه مفلس ومحتاج حد عنده اسم مشهور."
+      "en": "His reputation was now attached to a name worth more than any asset he actually owned, a considerable and somewhat fragile advantage.",
+      "ar": "سمعته بقت مربوطة باسم يسوى أكتر من أي أصل يملكه فعلًا، ميزة كبيرة وهشة إلى حد ما.",
+      "p": 1
      },
      {
-      "en": "Henry lent his name to the enterprise, and it sold shares to prospective buyers who would never have trusted a stranger.",
-      "ar": "هنري ساب اسمه للمشروع، والمشروع باع أسهم محدش كان هيشتريها من غريب."
+      "en": "He met Portia, a young woman with money of her own and no interest in his, and fell in love with her honesty.",
+      "ar": "قابل بورشيا، بنت عندها فلوسها ومش مهتمة بفلوسه، وحب فيها صدقها."
+     },
+     {
+      "en": "He also met an old acquaintance, Lloyd Hastings, whose mine was bankrupt and who needed somebody with a famous name, a notable deficiency.",
+      "ar": "قابل كمان صاحبه القديم لويد هاستنغز، اللي كان منجمه مفلس ومحتاج حد عنده اسم مشهور، نقص ملحوظ."
+     },
+     {
+      "en": "Henry lent his name to the enterprise; it sold shares to prospective buyers who would never have trusted a stranger, however persuasive.",
+      "ar": "هنري ساب اسمه للمشروع؛ والمشروع باع أسهم لمشترين محتملين عمرهم ما كانوا هيثقوا في غريب، مهما كان مقنعًا."
      }
     ]
    },
@@ -4562,31 +5424,37 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · الرهان",
     "sentences": [
      {
-      "en": "The month ended on a day of confusion, because Henry's real identity was discovered by a newspaper and printed beside his photograph.",
-      "ar": "الشهر خلص في يوم مليان لخبطة، لأن هوية هنري الحقيقية اكتشفها جورنال وطبعها جنب صورته."
+      "en": "The month ended in confusion, Henry's real identity having been discovered by a newspaper and printed beside his photograph, with sensational importance.",
+      "ar": "الشهر خلص في لخبطة، بعد ما جورنال اكتشف هوية هنري الحقيقية وطبعها جنب صورته، ببروز مثير.",
+      "p": 1
      },
      {
-      "en": "The men who had trusted his name understood that they had been trading on a fiction, and their hostility was immediate.",
-      "ar": "الرجالة اللي وثقوا في اسمه فهموا إنهم كانوا بيتاجروا في قصة مش حقيقية، وكان عداؤهم فوري."
+      "en": "Men who had trusted his name understood they had been trading on a fiction, and their hostility was immediate, and entirely understandable.",
+      "ar": "الرجالة اللي وثقوا في اسمه فهموا إنهم كانوا بيتاجروا في قصة مش حقيقية، وكان عداؤهم فوري، ومفهوم تمامًا."
      },
      {
-      "en": "Henry stood in the street with a million-pound note in his pocket, a fiancée he could not support, and no way of explaining himself.",
-      "ar": "هنري وقف في الشارع وجيبه ورقة بمليون جنيه، وخطيبة مايقدرش يصرف عليها، ومفيش طريقة يشرح بيها نفسه."
+      "en": "Henry stood in the street with a million-pound note, a fiancée he could not support, and no way of explaining himself adequately.",
+      "ar": "هنري وقف في الشارع وجيبه ورقة بمليون جنيه، وخطيبة مايقدرش يصرف عليها، ومفيش طريقة يشرح بيها نفسه كما ينبغي."
      },
      {
-      "en": "Then the two brothers appeared, and the elder one confirmed in public that the note had been his and that the experiment was complete.",
-      "ar": "بعدها الأخوين ظهروا، والكبير أكد قدام الناس إن الورقة كانت بتاعته وإن التجربة خلصت."
+      "en": "Then the brothers appeared; the elder confirmed publicly that the note had been his and the experiment was complete, acknowledging the speculation openly.",
+      "ar": "بعدها الأخوين ظهروا؛ والكبير أكد قدام الناس إن الورقة كانت بتاعته وإن التجربة خلصت، معترفًا بالمضاربة علنًا.",
+      "p": 1
      },
      {
-      "en": "Henry was not rich because of the note; he was rich because of what a month of credit had allowed him to build.",
-      "ar": "هنري مابقاش غني بسبب الورقة؛ بقى غني بسبب اللي شهر من الثقة سمح له يبنيه."
+      "en": "Henry was not rich because of the note.",
+      "ar": "هنري مابقاش غني بسبب الورقة."
      },
      {
-      "en": "He married Portia, kept the note as a framed souvenir, and refused every offer that required him to sell his name again.",
-      "ar": "اتجوز بورشيا، حافظ على الورقة كتذكار في برواز، ورفض كل عرض كان بيطلب منه يبيع اسمه تاني."
+      "en": "He was rich because of what a month of credit had allowed him to build.",
+      "ar": "بقى غني بسبب اللي شهر من الثقة سمح له يبنيه."
      },
      {
-      "en": "The bank note had done nothing at all, and it had done everything, which is the joke that the story refuses to explain.",
+      "en": "He married Portia, kept the note as a framed souvenir, and refused every offer requiring him to sell his name again, a principle he maintained conscientiously.",
+      "ar": "اتجوز بورشيا، حافظ على الورقة كتذكار في برواز، ورفض كل عرض كان بيطلب منه يبيع اسمه تاني، مبدأ حافظ عليه بضمير."
+     },
+     {
+      "en": "The bank note had done nothing at all, and it had done everything, which is the joke the story refuses to explain.",
       "ar": "ورقة البنك ماعملتش أي حاجة خالص، وعملت كل حاجة، ودي النكتة اللي الحكاية بترفض تفسرها."
      }
     ]
@@ -4595,32 +5463,46 @@ var STORIES_C1_NEW = [
     "title": "الفصل الخامس · ثمن الثقة",
     "sentences": [
      {
-      "en": "What the brothers had actually tested was not honesty but hospitality, and hospitality turned out to be the most profitable commodity in London.",
-      "ar": "اللي الأخوين اختبروه فعلًا مكانش الأمانة لكن الكرم، وطلع إن الكرم أربح سلعة في لندن."
+      "en": "What the brothers had tested was not honesty but hospitality, and hospitality proved the most profitable commodity in London, a somewhat cynical outcome.",
+      "ar": "اللي الأخوين اختبروه مكانش الأمانة لكن الكرم، وطلع إن الكرم أربح سلعة في لندن، نتيجة ساخرة إلى حد ما.",
+      "p": 1
      },
      {
-      "en": "A man with a famous name is invited everywhere, and a man invited everywhere can negotiate almost any transaction.",
-      "ar": "الراجل اللي اسمه مشهور بيتعزم في كل مكان، واللي بيتعزم في كل مكان يقدر يرتب تقريبًا أي صفقة."
+      "en": "A man with a famous name is invited everywhere, and a man invited everywhere can negotiate almost any transaction, however substantial.",
+      "ar": "الراجل اللي اسمه مشهور بيتعزم في كل مكان، واللي بيتعزم في كل مكان يقدر يرتب تقريبًا أي صفقة، مهما كانت كبيرة."
      },
      {
-      "en": "Henry discovered that credit is a currency, that reputation is a liability as well as an asset, and that both are fragile.",
-      "ar": "هنري اكتشف إن الثقة عملة، وإن السمعة مسؤولية وأصل في نفس الوقت، وإن الاتنين هشين."
+      "en": "Henry discovered credit is a currency, and reputation a liability as well as an asset.",
+      "ar": "هنري اكتشف إن الثقة عملة، وإن السمعة مسؤولية وأصل في نفس الوقت."
      },
      {
-      "en": "He also discovered that most of the people who had admired him had admired the note, and he was careful not to forget it.",
-      "ar": "اكتشف كمان إن معظم اللي عجبوا بيه كانوا معجبين بالورقة، وكان حريص إنه ماينساش ده."
+      "en": "Both, he learned, are fragile, their stability largely unreal and their value dependent on collective belief.",
+      "ar": "والاتنين، زي ما اتعلم، هشين، واستقرارهم وهمي إلى حد كبير وقيمتهم معتمدة على إيمان جماعي."
      },
      {
-      "en": "The prosperous weeks of that month had been real, and so had the risk, and he had carried both without any guarantee.",
-      "ar": "رخاء الشهر ده كان حقيقي، والخطر كان حقيقي، وهو شال الاتنين من غير أي ضمان."
+      "en": "He also discovered most people who had admired him had admired the note.",
+      "ar": "اكتشف كمان إن معظم اللي عجبوا بيه كانوا معجبين بالورقة.",
+      "p": 1
      },
      {
-      "en": "He told Portia the whole story on their wedding night, because he could not begin a marriage with an unexplained envelope.",
-      "ar": "حكى لبورشيا الحكاية كلها ليلة فرحهم، لأنه ماكانش يقدر يبدأ جواز بمظروف من غير تفسير."
+      "en": "He was careful not to forget that distinction.",
+      "ar": "وكان حريص إنه ماينساش الفرق ده."
      },
      {
-      "en": "She laughed for a long time and then asked him a question he had not prepared for.",
-      "ar": "ضحكت وقت طويل وبعدين سألته سؤال مكانش مستعد له."
+      "en": "The prosperous weeks had been real, and so had the risk.",
+      "ar": "أسابيع الرخاء كانت حقيقية، والخطر كان حقيقي."
+     },
+     {
+      "en": "He had carried both without any guarantee, an uncertainty he now acknowledged.",
+      "ar": "وهو شال الاتنين من غير أي ضمان، عدم يقين هو دلوقتي معترف بيه."
+     },
+     {
+      "en": "He told Portia the whole story on their wedding night, because he could not begin a marriage with a mysterious envelope, however trivial it seemed.",
+      "ar": "حكى لبورشيا الحكاية كلها ليلة فرحهم، لأنه ماكانش يقدر يبدأ جواز بمظروف من غير تفسير، مهما بان تافه."
+     },
+     {
+      "en": "She laughed a long time, then asked him a question he had not prepared for, with a directness he found both alarming and worthy of respect.",
+      "ar": "ضحكت وقت طويل، وبعدين سألته سؤال مكانش مستعد له، بمباشرة لقاها مقلقة وتستحق الإعجاب في نفس الوقت."
      }
     ]
    },
@@ -4628,42 +5510,56 @@ var STORIES_C1_NEW = [
     "title": "الفصل السادس · السؤال",
     "sentences": [
      {
-      "en": "She asked him what he would have done if the note had been worth nothing, and he understood that she had found the weak point.",
-      "ar": "سألته هيعمل إيه لو الورقة كانت مالهاش أي قيمة، وفهم إنها لقيت نقطة الضعف."
+      "en": "She asked what he would have done if the note had been worth nothing.",
+      "ar": "سألته هيعمل إيه لو الورقة كانت مالهاش أي قيمة.",
+      "p": 1
      },
      {
-      "en": "He answered honestly that he would have run, and she said that this was the only answer worth hearing.",
-      "ar": "جاوب بصراحة إنه كان هيجري، وقالت إن ده الإجابة الوحيدة اللي تستاهل تتسمع."
+      "en": "He understood she had found the weak point.",
+      "ar": "وفهم إنها لقيت نقطة الضعف."
      },
      {
-      "en": "The experiment had proved something about London, and it had also proved something about the man who was asked to carry it.",
-      "ar": "التجربة أثبتت حاجة عن لندن، وأثبتت كمان حاجة عن الراجل اللي اتطلب منه يحملها."
+      "en": "He answered honestly that he would have run.",
+      "ar": "جاوب بصراحة إنه كان هيجري."
      },
      {
-      "en": "Twain ends the story with a joke about the note and a wedding, and he does not say what happened to the two brothers.",
-      "ar": "توين بيقفل الحكاية بنكتة عن الورقة والفرح، ومابيقولش حصل إيه للأخوين."
+      "en": "She said this was the only answer worth hearing, a judgement he accepted without hesitation.",
+      "ar": "وقالت إن ده الإجابة الوحيدة اللي تستاهل تتسمع، حكم قبله من غير تردد."
      },
      {
-      "en": "What is clear is that the fortune did not come from the paper but from a month of behaving as if it were true.",
+      "en": "The experiment had proved something about London, and something about the man asked to carry it.",
+      "ar": "التجربة أثبتت حاجة عن لندن، وحاجة عن الراجل اللي اتطلب منه يحملها."
+     },
+     {
+      "en": "His perspective, notably, had been transformed by a month of being treated as wealthy.",
+      "ar": "التجربة أثبتت حاجة عن لندن، وحاجة عن الراجل اللي اتطلب منه يحملها، اللي منظوره اتحول."
+     },
+     {
+      "en": "Twain ends with a joke about the note and a wedding, and does not say what happened to the brothers, a notable omission.",
+      "ar": "توين بيقفل بنكتة عن الورقة والفرح، ومابيقولش حصل إيه للأخوين، سهو ملحوظ.",
+      "p": 1
+     },
+     {
+      "en": "What is clear is that the fortune came not from the paper but from a month of behaving as if it were true.",
       "ar": "الواضح إن الثروة مجتش من الورقة لكن من شهر اتعامل فيه كأنها حقيقة."
      },
      {
-      "en": "Henry kept the note in a frame and told the story to guests, and the guests always laughed in the same place.",
-      "ar": "هنري حط الورقة في برواز وحكى الحكاية للضيوف، والضيوف دايمًا كانوا بيضحكوا في نفس المكان."
+      "en": "Henry kept the note framed and told the story to guests, who always laughed in the same place, as expected, and with evident satisfaction.",
+      "ar": "هنري حط الورقة في برواز وحكى الحكاية للضيوف، اللي دايمًا كانوا بيضحكوا في نفس المكان، كما هو متوقع وبرضا واضح."
      },
      {
-      "en": "Nobody ever asked the question that mattered, which was whether he would have been trusted without it.",
-      "ar": "محدش سأل السؤال المهم، وهو إذا كان الناس كانوا هيوثقوا فيه من غيرها."
+      "en": "Nobody asked the question that mattered: whether he would have been trusted without it, a significance the story leaves, deliberately, unanswered.",
+      "ar": "محدش سأل السؤال المهم: إذا كان الناس كانوا هيوثقوا فيه من غيرها، أهمية الحكاية بتسيبها، متعمدة، من غير حسم."
      }
     ]
    }
   ],
   "gloss": {
-   "henry": "هنري (اسم)",
-   "adams": "آدامز (اسم)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
    "arrived": "وصل",
    "in": "في / جوه",
-   "london": "لندن",
+   "london": "اسم علم (لندن)",
    "with": "مع",
    "two": "اتنين",
    "dollars": "دولار",
@@ -4698,7 +5594,7 @@ var STORIES_C1_NEW = [
    "by": "بواسطة / بحلول",
    "ship": "سفينة",
    "landed": "أرض",
-   "england": "إنجلترا",
+   "england": "اسم علم (إنجلترا)",
    "nothing": "ولا حاجة",
    "hungry": "جعان",
    "respectable": "محترم",
@@ -4854,7 +5750,7 @@ var STORIES_C1_NEW = [
    "met": "قابل",
    "young": "صغير (في السن)",
    "woman": "ست",
-   "portia": "بورشيا (اسم)",
+   "portia": "اسم علم (بورشيا)",
    "her": "بتاعها / ها",
    "own": "بتاعه / خاص",
    "interest": "اهتمام / مصلحة",
@@ -4864,8 +5760,8 @@ var STORIES_C1_NEW = [
    "also": "كمان",
    "old": "قديم / عجوز",
    "acquaintance": "شخص يعرفه",
-   "lloyd": "لويد (اسم)",
-   "hastings": "هاستنغز (اسم)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
    "whose": "بتاع مين",
    "mine": "بتاعي",
    "bankrupt": "مفلس",
@@ -4980,7 +5876,7 @@ var STORIES_C1_NEW = [
    "proved": "أثبت",
    "something": "حاجة",
    "carry": "يشيل",
-   "twain": "توين (اسم)",
+   "twain": "اسم علم (توين)",
    "ends": "نهاية / ينتهي",
    "does": "يعمل",
    "say": "يقول",
@@ -4998,7 +5894,97 @@ var STORIES_C1_NEW = [
    "place": "مكان",
    "ever": "في يوم",
    "mattered": "يهتم / موضوع",
-   "whether": "إذا كان"
+   "whether": "إذا كان",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "unaware": "مش واعي",
+   "somewhat": "إلى حد ما",
+   "insecure": "غير آمن / غير واثق",
+   "evidently": "من الواضح",
+   "determined": "يحدد",
+   "neither": "ولا واحد",
+   "evaluate": "يقيم",
+   "theory": "نظرية",
+   "asserted": "يؤكد",
+   "assumption": "افتراض",
+   "notable": "بارز",
+   "drastic": "جذري",
+   "outcome": "نتيجة",
+   "rational": "عقلاني",
+   "desperate": "يائس",
+   "considerable": "كبير",
+   "hesitation": "تردد",
+   "neutral": "محايد",
+   "actual": "فعلي",
+   "revenue": "إيرادات",
+   "phenomenon": "ظاهرة",
+   "observed": "يلاحظ",
+   "fascination": "افتتان",
+   "apparent": "واضح / ظاهري",
+   "justify": "يبرر",
+   "deficiency": "نقص",
+   "persuasive": "مقنع",
+   "sensational": "مثير",
+   "understandable": "مفهوم",
+   "adequately": "بشكل كافٍ",
+   "acknowledging": "يعترف بـ",
+   "principle": "مبدأ",
+   "maintained": "يحافظ على",
+   "conscientiously": "مخلص ومتأني",
+   "cynical": "متشكك ساخر",
+   "substantial": "كبير / جوهري",
+   "stability": "استقرار",
+   "unreal": "غير حقيقي",
+   "dependent": "معتمد على",
+   "collective": "جماعي",
+   "belief": "مصدّق",
+   "distinction": "تمييز / فرق",
+   "uncertainty": "عدم يقين",
+   "acknowledged": "يعترف بـ",
+   "mysterious": "غامض",
+   "trivial": "تافه",
+   "worthy": "جدير",
+   "perspective": "منظور",
+   "notably": "بشكل ملحوظ",
+   "transformed": "يحوّل",
+   "treated": "يعامل",
+   "omission": "إغفال",
+   "evident": "واضح",
+   "satisfaction": "رضا",
+   "significance": "أهمية",
+   "deliberately": "بشكل متعمد",
+   "unanswered": "بلا إجابة"
   },
   "key": [
    {
@@ -5072,6 +6058,22 @@ var STORIES_C1_NEW = [
    {
     "w": "attached",
     "ar": "مرتبط / مرفق"
+   },
+   {
+    "w": "assumption",
+    "ar": "افتراض"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
    }
   ],
   "lesson": {
@@ -5134,14 +6136,61 @@ var STORIES_C1_NEW = [
      "why": "الحكاية في الماضي، والفعل ماضي: mattered.",
      "word": "mattered"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"speculation\" mean?",
+     "options": [
+      "مضاربة",
+      "صفقة",
+      "فخم"
+     ],
+     "answer": 0,
+     "why": "speculation = مضاربة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"prestige\" mean?",
+     "options": [
+      "مسؤولية / عبء",
+      "مكانة اجتماعية",
+      "محتمل / مستقبلي"
+     ],
+     "answer": 1,
+     "why": "prestige = مكانة اجتماعية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"transaction\" mean?",
+     "options": [
+      "مشروع",
+      "أصل",
+      "صفقة"
+     ],
+     "answer": 2,
+     "why": "transaction = صفقة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"enterprise\" mean?",
+     "options": [
+      "مشروع",
+      "قصر / بيت كبير",
+      "فخم"
+     ],
+     "answer": 0,
+     "why": "enterprise = مشروع، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1008
  },
  {
   "id": "c1-uncle-jules",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 14,
   "art": "sea",
   "title": "My Uncle Jules",
   "titleAr": "عمي جول",
@@ -5161,20 +6210,36 @@ var STORIES_C1_NEW = [
       "ar": "عمي جول كان بيتذكر في بيتنا كل مسا، وأنا ماشفتهوش غير لما بقيت راجل كبير."
      },
      {
-      "en": "He had been a young man of promise in Le Havre, and he had spent his share of the family money on wine and on schemes.",
-      "ar": "كان شاب واعد في لوهافر، وصرف نصيبه من فلوس العيلة على النبيت وعلى مشاريع."
+      "en": "His significance in the family was out of all proportion to his presence, which was precisely the problem.",
+      "ar": "أهميته في العيلة كانت أكبر بكتير من حضوره، وهي دي كانت المشكلة بالظبط."
+     },
+     {
+      "en": "He had been a young man of promise in Le Havre.",
+      "ar": "كان شاب واعد في لوهافر."
+     },
+     {
+      "en": "He had spent his share of the family money on wine and on schemes.",
+      "ar": "وصرف نصيبه من فلوس العيلة على النبيت وعلى مشاريع."
      },
      {
       "en": "His elder brother, my father, had bought him a passage to America and had said goodbye to him without much hope.",
       "ar": "أخوه الكبير، أبويا، كان دفعله تذكرة لأمريكا وسلّم عليه من غير أمل كبير."
      },
      {
+      "en": "From my father's perspective it was a reluctant sacrifice; from my mother's, it was an investment in status.",
+      "ar": "من منظور أبويا كانت تضحية مترددة؛ ومن منظور أمي، كانت استثمار في المكانة."
+     },
+     {
       "en": "Then a letter had arrived saying that Jules had found work, that he had money, and that he intended to come back.",
       "ar": "بعدها وصل جواب بيقول إن جول لقى شغل، وإن عنده فلوس، وإنه ناوي يرجع."
      },
      {
-      "en": "From that evening the name was spoken with acceptance and respect, and a photograph of a prosperous man was placed on the shelf.",
-      "ar": "من المسا ده الاسم بقى بيتقال باحترام، وصورة لراجل مزدهر اتحطت على الرف."
+      "en": "From that evening the name was spoken with acceptance and respect.",
+      "ar": "من المسا ده الاسم بقى بيتقال بقبول واحترام."
+     },
+     {
+      "en": "A photograph of a prosperous man was placed on the shelf.",
+      "ar": "وصورة لراجل مزدهر اتحطت على الرف."
      },
      {
       "en": "The letter became the family's asset: it was read aloud to guests, and it justified the sacrifice of a great many small things.",
@@ -5183,6 +6248,10 @@ var STORIES_C1_NEW = [
      {
       "en": "My mother had built a whole future on it, and she spoke about it with the sincerity of somebody who had rehearsed it.",
       "ar": "أمي كانت بنت عليه مستقبل كامل، وكانت بتتكلم عنه بصدق حد متدرب على الكلام."
+     },
+     {
+      "en": "Nobody acknowledged the uncertainty, because acknowledgement would have weakened the assumption on which everything rested.",
+      "ar": "محدش اعترف بعدم اليقين، لأن الاعتراف كان هيضعّف الافتراض اللي كل حاجة قايمة عليه."
      }
     ]
    },
@@ -5198,12 +6267,20 @@ var STORIES_C1_NEW = [
       "ar": "الرحلة كانت مسألة مكانة في شارعنا، وأبويا صرف أسبوع يشرح قد إيه هتكلف قليل."
      },
      {
-      "en": "We stood at the rail with the other passengers, and my father pointed out the coast with the authority of a man who has read about it.",
-      "ar": "وقفنا على السور مع باقي المسافرين، وأبويا بيورينا الساحل بثقة راجل قرا عنه."
+      "en": "We stood at the rail with the other passengers.",
+      "ar": "وقفنا على السور مع باقي المسافرين."
+     },
+     {
+      "en": "My father pointed out the coast with the authority of a man who has read about it.",
+      "ar": "وأبويا بيورينا الساحل بثقة راجل قرا عنه."
      },
      {
       "en": "Then he noticed a group of elderly men who were selling oysters from a basket, and he went pale.",
       "ar": "بعدها لاحظ مجموعة رجالة كبار بيبيعوا محار من سلة، ووشه ابيض."
+     },
+     {
+      "en": "His hesitation was brief, but its significance was immediate to anyone who knew the family principle of silence.",
+      "ar": "تردده كان قصير، بس أهميته كانت فورية لأي حد عارف مبدأ العيلة في السكوت."
      },
      {
       "en": "One of them was thin, tired and shabby, and he opened the oysters with a knife in a way that looked practised and desperate.",
@@ -5216,6 +6293,10 @@ var STORIES_C1_NEW = [
      {
       "en": "She looked at the man for a long moment and then said that we should move away from that part of the deck.",
       "ar": "بصت للراجل لحظة طويلة وبعدين قالت إننا لازم نبعد عن الجزء ده من سطح المركب."
+     },
+     {
+      "en": "From her perspective, distance was a form of denial; from mine, even then, it felt like refusal.",
+      "ar": "من منظورها، البعد كان شكل من الإنكار؛ ومن منظوري، حتى وقتها، حسّيته رفض."
      }
     ]
    },
@@ -5227,16 +6308,24 @@ var STORIES_C1_NEW = [
       "ar": "الراجل اللي بيبيع المحار كان عمي جول، والعيلة كلها عرفته في ثانية واحدة."
      },
      {
-      "en": "My father had gone to the ship's office, and he came back with the information that the man had been selling oysters on that route for years.",
-      "ar": "أبويا راح مكتب المركب، ورجع بمعلومة إن الراجل بيبيع محار على الخط ده من سنين."
+      "en": "My father had gone to the ship's office.",
+      "ar": "أبويا راح مكتب المركب."
+     },
+     {
+      "en": "He came back with the information that the man had been selling oysters on that route for years.",
+      "ar": "ورجع بمعلومة إن الراجل بيبيع محار على الخط ده من سنين."
      },
      {
       "en": "The distress was not that he was poor; it was that we had spent ten years describing him as rich.",
-      "ar": "الإهانة مكانتش إنه فقير؛ كانت إننا صرفنا عشر سنين بنوصفه إنه غني."
+      "ar": "الضيق مكانش إنه فقير؛ كان إننا صرفنا عشر سنين بنوصفه إنه غني."
+     },
+     {
+      "en": "Our assumption had become a principle, and reality, arriving without hesitation, was treated as an insult.",
+      "ar": "افتراضنا بقى مبدأ، والواقع، اللي وصل من غير تردد، اتعامل كإهانة."
      },
      {
       "en": "My mother was not tolerant for a single second, and she used the word impostor more than once.",
-      "ar": "عداء أمي كان فوري وقطعي، واستخدمت كلمة «نصاب» أكتر من مرة."
+      "ar": "أمي ماكانتش متسامحة لثانية واحدة، واستخدمت كلمة «نصاب» أكتر من مرة."
      },
      {
       "en": "She said that we had been generous for years with money we did not have, and that this was the reason.",
@@ -5245,6 +6334,10 @@ var STORIES_C1_NEW = [
      {
       "en": "My father said almost nothing, and his silence was the most sincere thing said on that deck all day.",
       "ar": "أبويا قال تقريبًا ولا حاجة، وسكوته كان أصدق حاجة اتقالت على السطح ده النهاردة."
+     },
+     {
+      "en": "He was reluctant to acknowledge what everyone had seen, and his reluctance itself acknowledged it completely.",
+      "ar": "كان متردد يعترف باللي الكل شافه، وتردده نفسه اعترف بيه بالكامل."
      },
      {
       "en": "The other passengers were eating oysters and laughing, and the old man was opening them for a few coins each.",
@@ -5268,8 +6361,16 @@ var STORIES_C1_NEW = [
       "ar": "بص لي، ولحظة كان في عينيه نوع من التعرف مكانش عايز أأكده."
      },
      {
-      "en": "I gave him the coin and said something about the oysters, and he thanked me in a voice that had nothing left in it.",
-      "ar": "إديته العملة وقولت حاجة عن المحار، وشكرني بصوت مابقاش فيه أي حاجة."
+      "en": "The significance of that glance has grown with every year since, whereas at fourteen I evaluated it only as embarrassment.",
+      "ar": "أهمية النظرة دي كبرت مع كل سنة من ساعتها، في حين أني وأنا عندي أربعتاشر قيّمتها كإحراج بس."
+     },
+     {
+      "en": "I gave him the coin and said something about the oysters.",
+      "ar": "إديته العملة وقولت حاجة عن المحار."
+     },
+     {
+      "en": "He thanked me in a voice that had nothing left in it.",
+      "ar": "وشكرني بصوت مابقاش فيه أي حاجة."
      },
      {
       "en": "When I returned, my mother asked how much I had given, and when I told her she hit me on the cheek.",
@@ -5277,11 +6378,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The blow was not about the money, and the implication was understood by everybody on that deck, including the man with the knife.",
-      "ar": "الضربة مكانتش على الفلوس، وكل اللي على السطح ده فهم كده، حتى الراجل اللي ماسك السكينة."
+      "ar": "الضربة مكانتش على الفلوس، والمعنى الضمني فهمه كل اللي على السطح ده، حتى الراجل اللي ماسك السكينة."
      },
      {
-      "en": "I did not cry, and I did not look back, and I have never been able to decide which of those two things I regret.",
-      "ar": "ماعيّطتش، ومابصّتش ورا، وعمري ما قدرت أقرر أنهي حاجة في الاتنين أندم عليها."
+      "en": "I did not cry, and I did not look back.",
+      "ar": "ماعيّطتش، ومابصّتش ورا."
+     },
+     {
+      "en": "I have never been able to decide which of those two things I regret.",
+      "ar": "وعمري ما قدرت أقرر أنهي حاجة في الاتنين أندم عليها."
      }
     ]
    },
@@ -5294,11 +6399,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Nobody said he was dead, and nobody said he was alive, and the photograph was removed in a respectful silence.",
-      "ar": "محدش قال إنه ميت، ومحدش قال إنه عايش، والصورة اتشالت من الرف بهدوء."
+      "ar": "محدش قال إنه ميت، ومحدش قال إنه عايش، والصورة اتشالت من الرف بصمت محترم."
      },
      {
       "en": "The refusal to speak about him was itself a form of speech, and it was the loudest thing in the room.",
       "ar": "الرفض إننا نتكلم عنه كان في حد ذاته كلام، وكان أعلى حاجة في الأوضة."
+     },
+     {
+      "en": "It was a principle of isolation, subsequently applied to every uncomfortable fact the family preferred not to acknowledge.",
+      "ar": "كان مبدأ عزلة، اتطبق بعد كده على كل حقيقة مزعجة العيلة فضّلت ما تعترفش بيها."
      },
      {
       "en": "My sisters married, and their husbands never learned that they had an uncle who sold oysters on a steamer.",
@@ -5306,7 +6415,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "I kept the knowledge like a small burden, and it left me in a kind of isolation for years.",
-      "ar": "حفظت المعلومة زي حمل صغير، وغيّرت طريقة بصّتي للناس المحترمين لباقي عمري."
+      "ar": "حفظت المعلومة زي حمل صغير، وخَلّتني في نوع من العزلة سنين."
      },
      {
       "en": "Whenever I see a poor man being treated politely by somebody with money, I remember that deck and that knife.",
@@ -5315,6 +6424,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The injustice of it was not that my uncle had failed; it was that we had needed him to succeed.",
       "ar": "الظلم مكانش إن عمي فشل؛ كان إننا كنا محتاجينه ينجح."
+     },
+     {
+      "en": "Our outcome depended on his prosperity, and that dependence, in retrospect, was the real distress.",
+      "ar": "نتيجتنا كانت معتمدة على ازدهاره، والاعتماد ده، لما ببص ورا، كان هو الضيق الحقيقي."
      }
     ]
    },
@@ -5327,7 +6440,11 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He thanked me without looking up, and I stood there until I had a sudden insight into my own sentiment.",
-      "ar": "شكرني من غير ما يرفع راسه، ووقفت هناك وقت كفاية إن إحساسي نفسه يكسفني."
+      "ar": "شكرني من غير ما يرفع راسه، ووقفت هناك لحد ما جاتلي نظرة ثاقبة مفاجئة في إحساسي نفسه."
+     },
+     {
+      "en": "The gesture was tolerant and sincere, and nonetheless it repeated the transaction that had shamed me as a boy.",
+      "ar": "الحركة كانت متسامحة وصادقة، ورغم كده كررت الصفقة اللي كسفتني وأنا ولد."
      },
      {
       "en": "My uncle died in America some years later, and the news arrived in a letter written by somebody who did not know our name.",
@@ -5338,6 +6455,10 @@ var STORIES_C1_NEW = [
       "ar": "ساب مبلغ صغير، وأمي قالت إن ده مابيثبتش حاجة وإننا مش لازم نقبله."
      },
      {
+      "en": "Her refusal was consistent with the principle; acceptance would have acknowledged a debt she preferred to deny.",
+      "ar": "رفضها كان متسق مع المبدأ؛ القبول كان هيعترف بدين هي فضّلت تنكره."
+     },
+     {
       "en": "My father accepted it quietly and put it towards my sister's wedding, and nobody mentioned where it came from.",
       "ar": "أبويا قبله بهدوء وحطه على فرح أختي، ومحدش ذكر جايبينه منين."
      },
@@ -5346,8 +6467,16 @@ var STORIES_C1_NEW = [
       "ar": "الصفقة الصغيرة دي قفلت الحكاية بالطريقة اللي معظم حكايات العيلة بتتقفل بيها: بسكوت وبفلوس."
      },
      {
-      "en": "I still think of him when a steamer leaves a port, and I have stopped being sure which of us was the poorer man.",
-      "ar": "لسه بفكر فيه لما مركب يسيب مينا، وبطّلت أتأكد مين فينا كان الأفقر."
+      "en": "I still think of him when a steamer leaves a port.",
+      "ar": "لسه بفكر فيه لما مركب يسيب مينا."
+     },
+     {
+      "en": "I have stopped being sure which of us was the poorer man.",
+      "ar": "وبطّلت أتأكد مين فينا كان الأفقر."
+     },
+     {
+      "en": "From his perspective, perhaps, we were the ones in isolation, bound by status to a significance we had invented.",
+      "ar": "من منظوره، يمكن، إحنا اللي كنا في عزلة، مربوطين بالمكانة لأهمية إحنا اخترعناها."
      }
     ]
    }
@@ -5355,7 +6484,7 @@ var STORIES_C1_NEW = [
   "gloss": {
    "my": "بتاعي",
    "uncle": "عم / خال",
-   "jules": "جول (اسم)",
+   "jules": "جول (اسم علم)",
    "was": "كان",
    "mentioned": "ذكر",
    "in": "في / جوه",
@@ -5380,7 +6509,7 @@ var STORIES_C1_NEW = [
    "of": "من / بتاع",
    "promise": "يوعد",
    "le": "لو (أداة فرنسية)",
-   "havre": "لوهافر (مدينة)",
+   "havre": "لوهافر (اسم علم)",
    "spent": "صرف / قضى",
    "his": "بتاعه",
    "share": "يشارك",
@@ -5389,14 +6518,14 @@ var STORIES_C1_NEW = [
    "money": "فلوس",
    "on": "على",
    "wine": "نبيت",
-   "schemes": "مخطط / خطة",
+   "schemes": "مشاريع / خطط",
    "elder": "أكبر سنًا",
    "brother": "أخ",
    "father": "أب",
    "bought": "اشترى",
    "passage": "ممر / فقرة",
    "to": "لـ / إلى",
-   "america": "أمريكا",
+   "america": "أمريكا (اسم علم)",
    "said": "قال",
    "goodbye": "مع السلامة",
    "without": "من غير",
@@ -5451,9 +6580,9 @@ var STORIES_C1_NEW = [
    "decided": "قرر",
    "spend": "يصرف / يقضي",
    "sunday": "الحد",
-   "steamer": "بخار",
+   "steamer": "مركب بخاري",
    "crossed": "يعدي",
-   "jersey": "جيرزي (جزيرة)",
+   "jersey": "جيرزي (اسم علم)",
    "trip": "رحلة",
    "matter": "يهتم / موضوع",
    "status": "مكانة",
@@ -5489,7 +6618,7 @@ var STORIES_C1_NEW = [
    "them": "هم (مفعول)",
    "thin": "رفيع / نحيف",
    "tired": "تعبان",
-   "shabby": "مهدود",
+   "shabby": "مهدود / رث",
    "opened": "فتح",
    "knife": "سكينة",
    "way": "طريقة / طريق",
@@ -5532,7 +6661,7 @@ var STORIES_C1_NEW = [
    "tolerant": "متسامح",
    "used": "استخدم / متعود",
    "word": "كلمة",
-   "impostor": "نصاب",
+   "impostor": "نصاب / مدّعي",
    "more": "أكتر",
    "than": "من (في المقارنة)",
    "once": "مرة",
@@ -5678,7 +6807,38 @@ var STORIES_C1_NEW = [
    "stopped": "وقف",
    "sure": "متأكد",
    "us": "إحنا (مفعول)",
-   "poorer": "فقير"
+   "poorer": "فقير",
+   "bound": "مربوطين",
+   "reluctance": "تردد",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "hesitation": "تردد",
+   "proportion": "نسبة",
+   "presence": "وجود",
+   "precisely": "بالظبط",
+   "reluctant": "متردد",
+   "investment": "استثمار",
+   "uncertainty": "عدم يقين",
+   "weakened": "يضعف",
+   "assumption": "افتراض",
+   "immediate": "فوري",
+   "principle": "مبدأ",
+   "denial": "إنكار",
+   "insult": "إهانة",
+   "whereas": "بينما",
+   "evaluated": "يقيم",
+   "embarrassment": "يحرج",
+   "subsequently": "لاحقًا",
+   "outcome": "نتيجة",
+   "prosperity": "ازدهار",
+   "dependence": "اعتماد",
+   "retrospect": "استذكار",
+   "gesture": "إيماءة",
+   "nonetheless": "مع ذلك",
+   "consistent": "متسق",
+   "debt": "دين",
+   "deny": "ينكر"
   },
   "key": [
    {
@@ -5756,6 +6916,22 @@ var STORIES_C1_NEW = [
    {
     "w": "implication",
     "ar": "معنى ضمني"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -5818,14 +6994,61 @@ var STORIES_C1_NEW = [
      "why": "بعد spend time بنستخدم ing: spend years describing.",
      "word": "describing"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"prosperous\" mean?",
+     "options": [
+      "مزدهر",
+      "أصل",
+      "إحساس / عاطفة"
+     ],
+     "answer": 0,
+     "why": "prosperous = مزدهر، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"asset\" mean?",
+     "options": [
+      "معنى ضمني",
+      "أصل",
+      "صفقة"
+     ],
+     "answer": 1,
+     "why": "asset = أصل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"sacrifice\" mean?",
+     "options": [
+      "متسامح",
+      "رفض",
+      "تضحية"
+     ],
+     "answer": 2,
+     "why": "sacrifice = تضحية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"sincere\" mean?",
+     "options": [
+      "صادق",
+      "معنى ضمني",
+      "مبرر"
+     ],
+     "answer": 0,
+     "why": "sincere = صادق، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 1130
  },
  {
   "id": "c1-lottery",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 12,
   "art": "exampaper",
   "title": "The Lottery Ticket",
   "titleAr": "ورقة اليانصيب",
@@ -5840,6 +7063,14 @@ var STORIES_C1_NEW = [
    {
     "title": "الفصل الأول · الرقم",
     "sentences": [
+     {
+      "en": "Ivan read the lottery results aloud, and for one evening he and his wife owned seventy-five thousand roubles.",
+      "ar": "إيفان قرأ نتيجة اليانصيب بصوت عالي، ومسا واحد هو ومراته كانوا بيملكوا خمسة وسبعين ألف روبل."
+     },
+     {
+      "en": "The significance of that ownership was entirely imaginary, which did not make its outcome any less significant.",
+      "ar": "أهمية الملكية دي كانت خيالية بالكامل، وده ماخلاش نتيجتها أقل أهمية."
+     },
      {
       "en": "Ivan Dmitritch read the evening paper aloud, and his wife listened from the other side of the table with her chin in her hand.",
       "ar": "إيفان دميتريتش كان بيقرا الجورنال بصوت عالي، ومراته بتسمع من الناحية التانية من الترابيزة ودقنها في إيدها."
@@ -5865,6 +7096,10 @@ var STORIES_C1_NEW = [
       "ar": "دوّر على رقمهم في اللستة، واللستة كانت طويلة، وصباعه نزل العمود بهدوء."
      },
      {
+      "en": "His hesitation was deliberate, because uncertainty, for a few more seconds, was more pleasurable than knowledge.",
+      "ar": "تردده كان متعمد، لأن عدم اليقين، لكام ثانية كمان، كان أمتع من المعرفة."
+     },
+     {
       "en": "Then he found it, and he said the number out loud, and neither of them spoke for a moment.",
       "ar": "بعدها لقاه، وقال الرقم بصوت عالي، ومحدش فيهم اتكلم لحظة."
      }
@@ -5886,6 +7121,10 @@ var STORIES_C1_NEW = [
       "ar": "وصف أملاك وبيت بجنينة وعربية ومكتب فخم بيطل على النهر."
      },
      {
+      "en": "From his perspective, prosperity meant status; from hers, it meant freedom, and the two criteria were in obvious contradiction.",
+      "ar": "من منظوره، الرخاء كان معناه مكانة؛ ومن منظورها، كان معناه حرية، والمعيارين كانوا في تناقض واضح."
+     },
+     {
       "en": "Masha described the same money, and she described it differently, and the difference was immediate and hostile.",
       "ar": "ماشا وصفت نفس الفلوس، ووصفتها بشكل مختلف، والاختلاف كان فوري وعدائي."
      },
@@ -5900,6 +7139,10 @@ var STORIES_C1_NEW = [
      {
       "en": "He noticed that her expenses were irresponsible, and she noticed that his plans were selfish.",
       "ar": "لاحظ إن مصاريفها مش مسؤولة، وهي لاحظت إن خططه أنانية."
+     },
+     {
+      "en": "Neither acknowledged the assumption beneath the argument: that the money was already theirs to allocate.",
+      "ar": "محدش فيهم اعترف بالافتراض اللي تحت الخناقة: إن الفلوس بقت بتاعتهم خلاص يوزعوها."
      }
     ]
    },
@@ -5923,6 +7166,10 @@ var STORIES_C1_NEW = [
       "ar": "عدائيته مكانتش على الفلوس؛ كانت على إن حد يطلب منه يشارك حاجة لسه ماخدهاش."
      },
      {
+      "en": "The implication was clear to Masha, even if he would not acknowledge it in so many words.",
+      "ar": "المعنى الضمني كان واضح لماشا، حتى لو هو مش هيعترف بيه صراحة."
+     },
+     {
       "en": "He said something about people who only appear when there is something to divide, and Masha went pale.",
       "ar": "قال حاجة عن الناس اللي بتظهر بس لما يكون في حاجة تتقسم، وماشا وشها ابيض."
      },
@@ -5933,6 +7180,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Neither of them noticed that they were already behaving like rich people who hate each other.",
       "ar": "ولا واحد فيهم لاحظ إنهم خلاص بيتصرفوا زي أغنياء بيكرهوا بعض."
+     },
+     {
+      "en": "Their mutual reluctance to share had become, in effect, a principle neither would have defended in daylight.",
+      "ar": "ترددهم المتبادل في المشاركة بقى، فعليًا، مبدأ محدش فيهم كان هيدافع عنه في النهار."
      }
     ]
    },
@@ -5953,7 +7204,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The thrill of the evening collapsed into something flat, and the distress in the room was visible to both of them.",
-      "ar": "رعشة المسا اتهدت لحاجة فاترة ومكسفة، ومحدش فيهم كان عايز يتكلم الأول."
+      "ar": "رعشة المسا اتهدت لحاجة فاترة، والضيق في الأوضة كان باين للاتنين."
      },
      {
       "en": "Masha said that she had known it was too good to be true, and her voice was vague and tired.",
@@ -5966,6 +7217,10 @@ var STORIES_C1_NEW = [
      {
       "en": "They sat in the same room, at the same table, with the same newspaper between them, and something had been devastated.",
       "ar": "قعدوا في نفس الأوضة على نفس الترابيزة ونفس الجورنال بينهم، وكان في حاجة اتدمرت."
+     },
+     {
+      "en": "The outcome was not poverty, which they already knew, but a new and inadequate knowledge of each other.",
+      "ar": "النتيجة مكانتش الفقر، اللي كانوا عارفينه أصلًا، لكن معرفة جديدة وغير كافية ببعض."
      }
     ]
    },
@@ -5982,7 +7237,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "She looked at his face with a recognition that he did not like, and she remembered a sentence about relatives.",
-      "ar": "بصت على وشه وافتكرت جملة عن القرايب عمرها ما هتنساها."
+      "ar": "بصت على وشه بتعرف ماعجبوش، وافتكرت جملة عن القرايب."
      },
      {
       "en": "The mutual hatred was quiet, ordinary and entirely domestic, which is the worst kind.",
@@ -5990,15 +7245,19 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Ivan had a troubled insight: the ticket had done its damage without ever being worth anything.",
-      "ar": "إيفان فهم، بطريقة مقلقة، إن التذكرة عملت ضررها من غير ما تسوى حاجة في يوم."
+      "ar": "إيفان جاتله نظرة ثاقبة مقلقة: التذكرة عملت ضررها من غير ما تسوى حاجة في يوم."
      },
      {
       "en": "He folded the paper carefully, as if it were evidence, and put it on the shelf.",
       "ar": "طوى الجورنال بحرص، كأنه دليل، وحطه على الرف."
      },
      {
-      "en": "They went to bed at the usual hour, and neither of them slept, and neither of them said so.",
-      "ar": "ناموا في الساعة المعتادة، ومحدش فيهم نام، ومحدش فيهم قال كده."
+      "en": "They went to bed at the usual hour, and neither of them slept, and neither of them said so, each reluctant to acknowledge the significance of the silence.",
+      "ar": "ناموا في الساعة المعتادة، ومحدش فيهم نام، ومحدش فيهم قال كده، كل واحد متردد يعترف بأهمية السكوت."
+     },
+     {
+      "en": "From either perspective, silence was preferable to acknowledging what the evening had revealed.",
+      "ar": "من أي منظور، السكوت كان أفضل من الاعتراف باللي المسا كشفه."
      }
     ]
    },
@@ -6010,8 +7269,8 @@ var STORIES_C1_NEW = [
       "ar": "الصبح الجورنال كان لسه على الرف، والرقم كان لسه ستة وأربعين."
      },
      {
-      "en": "Masha made tea, and Ivan read the news, and the household returned to its ordinary shape.",
-      "ar": "ماشا عملت شاي، وإيفان قرا الأخبار، والبيت رجع لشكله العادي."
+      "en": "Masha made tea, and Ivan read the news, and the household returned to its ordinary shape, although its underlying assumption about itself had changed.",
+      "ar": "ماشا عملت شاي، وإيفان قرا الأخبار، والبيت رجع لشكله العادي، رغم أن افتراضه الأساسي عن نفسه كان اتغير."
      },
      {
       "en": "But something had been learned that could not be unlearned, and it was not about lottery tickets.",
@@ -6032,13 +7291,17 @@ var STORIES_C1_NEW = [
      {
       "en": "And that idea had been enough to turn two ordinary people into two careful strangers.",
       "ar": "والفكرة دي كانت كفاية إنها تحوّل اتنين عاديين لغريبين حريصين."
+     },
+     {
+      "en": "Its significance lies in the hesitation it removes: given the assumption of wealth, character speaks without hesitation or restraint.",
+      "ar": "أهميتها في التردد اللي بتشيله: بافتراض الغنى، الطبع بيتكلم من غير تردد أو قيود."
      }
     ]
    }
   ],
   "gloss": {
-   "ivan": "إيفان (اسم)",
-   "dmitritch": "دميتريتش (اسم)",
+   "ivan": "إيفان (اسم علم)",
+   "dmitritch": "دميتريتش (اسم علم)",
    "read": "يقرا",
    "the": "أداة تعريف (الـ)",
    "evening": "المسا",
@@ -6088,7 +7351,7 @@ var STORIES_C1_NEW = [
    "something": "حاجة",
    "filled": "يملا",
    "room": "أوضة",
-   "masha": "ماشا (اسم)",
+   "masha": "ماشا (اسم علم)",
    "put": "يحط",
    "down": "تحت",
    "cup": "كوباية",
@@ -6121,7 +7384,7 @@ var STORIES_C1_NEW = [
    "moment": "لحظة",
    "seventy-five": "خمسة وسبعين",
    "thousand": "ألف",
-   "roubles": "روبل",
+   "roubles": "روبلات",
    "not": "مش",
    "fantasy": "خيال",
    "could": "كان يقدر",
@@ -6193,7 +7456,7 @@ var STORIES_C1_NEW = [
    "counted": "عد",
    "already": "خلاص",
    "burden": "حمل",
-   "hostility": "عداء",
+   "hostility": "عدائية",
    "about": "عن / حوالي",
    "being": "بيكون",
    "asked": "سأل",
@@ -6212,7 +7475,7 @@ var STORIES_C1_NEW = [
    "prosperity": "رخاء",
    "ten": "عشرة",
    "minutes": "دقايق",
-   "earlier": "أبكر",
+   "earlier": "قبل كده",
    "produced": "ينتج",
    "real": "حقيقي",
    "argument": "خناقة",
@@ -6306,7 +7569,7 @@ var STORIES_C1_NEW = [
    "returned": "رجع",
    "shape": "شكل",
    "learned": "اتعلم",
-   "unlearned": "مايتنسى",
+   "unlearned": "يتنسى / يتلغي تعلمه",
    "tickets": "تذكرة",
    "discovered": "يكتشف",
    "do": "يعمل",
@@ -6314,7 +7577,7 @@ var STORIES_C1_NEW = [
    "cost": "تكلفة",
    "nothing": "ولا حاجة",
    "night": "الليل",
-   "chekhov": "تشيخوف (اسم)",
+   "chekhov": "تشيخوف (اسم علم)",
    "does": "يعمل",
    "tell": "يقول لـ",
    "us": "إحنا (مفعول)",
@@ -6330,7 +7593,36 @@ var STORIES_C1_NEW = [
    "turn": "يلف / يبقى",
    "two": "اتنين",
    "careful": "حريص",
-   "strangers": "غريب"
+   "strangers": "غريب",
+   "reluctance": "تردد",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "hesitation": "تردد",
+   "ownership": "ملكية",
+   "imaginary": "خيالي",
+   "outcome": "نتيجة",
+   "significant": "مهم / دال",
+   "deliberate": "متعمد",
+   "uncertainty": "عدم يقين",
+   "pleasurable": "ممتع",
+   "status": "مكانة / وضع",
+   "freedom": "حرية",
+   "criteria": "معايير",
+   "contradiction": "تناقض",
+   "beneath": "تحت",
+   "allocate": "يخصص",
+   "implication": "تأثير / دلالة",
+   "principle": "مبدأ",
+   "daylight": "ضوء النهار",
+   "poverty": "فقر",
+   "inadequate": "غير كافٍ",
+   "reluctant": "متردد",
+   "preferable": "مُفضّل",
+   "revealed": "يكشف",
+   "underlying": "كامن",
+   "wealth": "ثروة",
+   "restraint": "ضبط النفس"
   },
   "key": [
    {
@@ -6404,6 +7696,22 @@ var STORIES_C1_NEW = [
    {
     "w": "recognition",
     "ar": "تعرف / تقدير"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -6466,14 +7774,61 @@ var STORIES_C1_NEW = [
      "why": "not X but Y = مش X لكن Y.",
      "word": "but"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"assumption\" mean?",
+     "options": [
+      "افتراض",
+      "حمل",
+      "انتصار"
+     ],
+     "answer": 0,
+     "why": "assumption = افتراض، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"thrill\" mean?",
+     "options": [
+      "رخاء",
+      "رعشة / إثارة",
+      "مدمر / متدمر"
+     ],
+     "answer": 1,
+     "why": "thrill = رعشة / إثارة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"triumph\" mean?",
+     "options": [
+      "غامض",
+      "تسوية",
+      "انتصار"
+     ],
+     "answer": 2,
+     "why": "triumph = انتصار، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"prosperous\" mean?",
+     "options": [
+      "مزدهر",
+      "مبلغ شهري / مصروف",
+      "متبادل"
+     ],
+     "answer": 0,
+     "why": "prosperous = مزدهر، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 963
  },
  {
   "id": "c1-six-napoleons",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 11,
   "art": "shopfront",
   "title": "The Six Napoleons",
   "titleAr": "تماثيل نابليون الستة",
@@ -6488,6 +7843,10 @@ var STORIES_C1_NEW = [
    {
     "title": "الفصل الأول · تماثيل بتتكسر",
     "sentences": [
+     {
+      "en": "Lestrade came to Baker Street with a case that he himself described as absurd.",
+      "ar": "ليستراد جه شارع بيكر بقضية هو نفسه وصفها إنها سخيفة."
+     },
      {
       "en": "Lestrade came to Baker Street with a case that he himself described as absurd, and Holmes listened with unusual attention.",
       "ar": "ليستراد جه شارع بيكر بقضية هو نفسه وصفها بالسخيفة، وهولمز سمع باهتمام غير عادي."
@@ -6505,8 +7864,12 @@ var STORIES_C1_NEW = [
       "ar": "التاني اتكسر في بيت دكتور، والدكتور ماخسرش حاجة غير التمثال نفسه."
      },
      {
-      "en": "The third was not broken at all; it was stolen from a shop, and the shopkeeper was found dead the same night.",
-      "ar": "التالت ماتكسرش خالص؛ اتسرق من محل، وصاحب المحل اتلقى ميت نفس الليلة."
+      "en": "The third was not broken at all; it was stolen from a shop.",
+      "ar": "التالت ماتكسرش خالص؛ اتسرق من محل."
+     },
+     {
+      "en": "The shopkeeper was found dead the same night.",
+      "ar": "وصاحب المحل اتلقى ميت نفس الليلة."
      },
      {
       "en": "Lestrade presumed that the murderer was a madman with a grudge against the Emperor, and he said so with confidence.",
@@ -6526,8 +7889,12 @@ var STORIES_C1_NEW = [
       "ar": "العناوين وصلت لمصنع واحد، شركة اسمها جيلدر وشركاه، وترتيب الأحداث بدأ يتشكل."
      },
      {
-      "en": "The firm had made six busts from one mould, and they had been sent to six different shops in the same week.",
-      "ar": "المصنع عمل ستة تماثيل من قالب واحد، واتبعتوا لست محلات مختلفة في نفس الأسبوع."
+      "en": "The firm had made six busts from one mould.",
+      "ar": "المصنع عمل ستة تماثيل من قالب واحد."
+     },
+     {
+      "en": "They had been sent to six different shops in the same week.",
+      "ar": "واتبعتوا لست محلات مختلفة في نفس الأسبوع."
      },
      {
       "en": "Holmes carried out a careful inspection of the workshop and spoke to the manager about the men who had worked there.",
@@ -6605,7 +7972,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Beppo fought, was held, and was taken away, and the bust was still standing on the table with its base unbroken.",
-      "ar": "بيبو اتخانق، واتمسك، واتشال، والتمثال كان لسه واقف على الترابيزة وقاعدته مكسورة لأ."
+      "ar": "بيبو اتخانق، واتمسك، واتشال، والتمثال كان لسه واقف على الترابيزة وقاعدته لسه سليمة."
      },
      {
       "en": "Holmes broke the base himself, and a small dark pearl rolled onto the wood and stopped against the edge.",
@@ -6674,8 +8041,12 @@ var STORIES_C1_NEW = [
       "ar": "هولمز رد إنه آسف على الخسارة وإنه مايقدرش يلاقي أي طريقة يساعد بيها."
      },
      {
-      "en": "Watson asked whether the case had taught him anything, and Holmes said that it had taught him the price of an advertisement.",
-      "ar": "واطسون سأل إذا كانت القضية علمته حاجة، وهولمز قال إنها علمته تمن الإعلان."
+      "en": "Watson asked whether the case had taught him anything.",
+      "ar": "واطسون سأل إذا كانت القضية علمته حاجة."
+     },
+     {
+      "en": "Holmes said that it had taught him the price of an advertisement.",
+      "ar": "وهولمز قال إنها علمته تمن الإعلان."
      },
      {
       "en": "He added that a man who hides a treasure in a statue has already told the world where to look.",
@@ -7147,7 +8518,7 @@ var STORIES_C1_NEW = [
   "id": "c1-white-heron",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 12,
   "art": "garden",
   "title": "A White Heron",
   "titleAr": "البلشون الأبيض",
@@ -7164,31 +8535,41 @@ var STORIES_C1_NEW = [
     "sentences": [
      {
       "en": "Sylvia had never told anybody where the white heron lived, although ten dollars had once been almost in her hand.",
-      "ar": "سيلفيا عمرها ما قالت لحد فين بيعيش البلشون الأبيض، مع إن العشرة دولار كانوا مرة تقريبًا في إيدها."
+      "ar": "سيلفيا عمرها ما قالت لحد فين بيعيش البلشون الأبيض، مع إن العشرة دولار كانوا مرة تقريبًا في إيدها.",
+      "p": 1
      },
      {
-      "en": "She was nine years old, and she had come to her grandmother's farm from a crowded city where she had been unhappy.",
-      "ar": "كان عندها تسع سنين، وجت مزرعة جدتها من مدينة مزحومة كانت فيها مش مبسوطة."
+      "en": "She was nine, and had come to her grandmother's farm from a crowded city where she had been unhappy, and somewhat overwhelmed.",
+      "ar": "كان عندها تسع سنين، وجت مزرعة جدتها من مدينة مزحومة كانت فيها مش مبسوطة، ومضغوطة إلى حد ما."
      },
      {
-      "en": "The farm was small and poor, and the woods behind it were immense, quiet and full of lives that she learned to recognise.",
-      "ar": "المزرعة كانت صغيرة وفقيرة، والغابة اللي وراها كانت ضخمة وهادية ومليانة حياة اتعلمت تعرفها."
+      "en": "The farm was small and poor; the woods behind it were immense, tranquil, and full of lives she learned to know.",
+      "ar": "المزرعة كانت صغيرة وفقيرة؛ والغابة اللي وراها كانت ضخمة وهادية ومليانة حياة اتعلمت تعرفها."
      },
      {
-      "en": "Her grandmother, Mrs Tilley, was old and tired, and the two of them lived on milk, eggs and vegetables from the garden.",
-      "ar": "جدتها، مسز تيلي، كانت كبيرة وتعبانة، والاتنين عايشين على اللبن والبيض والخضار من الجنينة."
+      "en": "Her grandmother, Mrs Tilley, was old and tired.",
+      "ar": "جدتها، مسز تيلي، كانت كبيرة وتعبانة.",
+      "p": 1
      },
      {
-      "en": "The vegetation around the farm was thick and untidy, and the habitat it made for birds was the richest thing in Sylvia's world.",
-      "ar": "النباتات حوالين المزرعة كانت كثيفة ومش مرتبة، والموطن اللي بتعمله للطيور كان أغنى حاجة في عالم سيلفيا."
+      "en": "The two lived on milk, eggs, and vegetables from the garden, a modest, sustainable economy.",
+      "ar": "والاتنين عايشين على اللبن والبيض والخضار من الجنينة، اقتصاد بسيط ومستدام."
      },
      {
-      "en": "She knew every tree, every nest and every call, and she moved through the woods with a quietness that surprised adults.",
-      "ar": "كانت عارفة كل شجرة وكل عش وكل صوت، وكانت بتمشي في الغابة بهدوء يفاجئ الكبار."
+      "en": "The vegetation around the farm was thick and untidy.",
+      "ar": "النباتات حوالين المزرعة كانت كثيفة ومش مرتبة."
      },
      {
-      "en": "Her isolation had made her shy, and her awareness of small things had made her difficult to frighten.",
-      "ar": "عزلتها خلتها خجولة، وإدراكها للحاجات الصغيرة خلاها صعب تخاف."
+      "en": "The habitat it made for birds was the richest thing in Sylvia's world.",
+      "ar": "والموطن اللي بتعمله للطيور كان أغنى حاجة في عالم سيلفيا."
+     },
+     {
+      "en": "She knew every tree, nest, and call, and moved through the woods with a quietness that surprised adults, who found her knowledge remarkable.",
+      "ar": "كانت عارفة كل شجرة وعش وصوت، وكانت بتمشي في الغابة بهدوء يفاجئ الكبار، اللي لقوا معرفتها ملحوظة."
+     },
+     {
+      "en": "Her isolation had made her shy; her awareness of small things, notably, had made her difficult to frighten.",
+      "ar": "عزلتها خلتها خجولة؛ وإدراكها للحاجات الصغيرة، بشكل ملحوظ، خلاها صعب تخاف."
      }
     ]
    },
@@ -7196,32 +8577,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الغريب",
     "sentences": [
      {
-      "en": "One evening in June a young man came out of the woods with a gun and a collecting box, and asked for a night's hospitality.",
-      "ar": "مسا يونيو شاب خرج من الغابة ببندقية وصندوق تجميع، وطلب كرم ضيافة لليلة."
+      "en": "One June evening a young man came out of the woods with a gun and a collecting box, asking for a night's hospitality.",
+      "ar": "مسا يونيو شاب خرج من الغابة ببندقية وصندوق تجميع، وطلب كرم ضيافة لليلة.",
+      "p": 1
      },
      {
-      "en": "He was an ornithologist, he explained, and he was looking for birds that he could shoot, study and preserve.",
-      "ar": "شرح إنه عالم طيور، وإنه بيدور على طيور يقدر يضربها بالنار ويدرسها ويحفظها."
+      "en": "He was an ornithologist, he explained, seeking birds he could shoot, study, and preserve, work he regarded as unquestionably scientific.",
+      "ar": "شرح إنه عالم طيور، بيدور على طيور يقدر يضربها بالنار ويدرسها ويحفظها، سعي اعتبره علمي بلا شك."
      },
      {
-      "en": "He was cheerful, polite and full of stories, and Mrs Tilley gave him supper and the best bed in the house, out of pure curiosity about the world he came from.",
-      "ar": "كان مبسوط ومؤدب ومليان حكايات، ومسز تيلي إدته عشا وأحسن سرير في البيت."
+      "en": "He was cheerful, polite, and full of stories.",
+      "ar": "كان مبسوط ومؤدب ومليان حكايات."
      },
      {
-      "en": "Sylvia was reluctant to come into the room, and she stood in the doorway watching him as if he were a strange animal.",
-      "ar": "سيلفيا كانت مترددة تدخل الأوضة، ووقفت في الباب بتراقبه كأنه حيوان غريب."
+      "en": "Mrs Tilley gave him supper and the best bed, out of curiosity about his world.",
+      "ar": "ومسز تيلي إدته عشا وأحسن سرير، من فضولها عن عالمه."
      },
      {
-      "en": "Then he whistled a bird's call, and she smiled for the first time in months in front of a stranger.",
-      "ar": "بعدها صفّر صفيرة طير، وابتسمت لأول مرة من شهور قدام غريب."
+      "en": "Sylvia was reluctant to come into the room, and stood in the doorway watching him as if he were a strange animal.",
+      "ar": "سيلفيا كانت مترددة تدخل الأوضة، ووقفت في الباب بتراقبه كأنه حيوان غريب.",
+      "p": 1
      },
      {
-      "en": "By the end of the evening she had shown him her collection of feathers, and he had shown her how to hold an egg without breaking it.",
-      "ar": "بآخر المسا كانت ورّته مجموعة الريش بتاعتها، وهو ورّاها إزاي تشيل بيضة من غير ما تكسرها."
+      "en": "Then he whistled a bird's call, accurately and without hesitation, and she smiled before a stranger for the first time in months.",
+      "ar": "بعدها صفّر صفيرة طير، بدقة ومن غير تردد، وابتسمت قدام غريب لأول مرة من شهور."
      },
      {
-      "en": "She had never met anybody who was interested in the same things, and the pleasure of being understood was new to her.",
-      "ar": "عمرها ما قابلت حد مهتم بنفس الحاجات، ومتعة إن حد يفهمها كانت جديدة عليها."
+      "en": "By evening's end she had shown him her feathers, and he had shown her how to hold an egg without breaking it.",
+      "ar": "بآخر المسا كانت ورّته الريش بتاعها، وهو ورّاها إزاي تشيل بيضة من غير ما تكسرها."
+     },
+     {
+      "en": "She had never met anybody interested in the same things; the pleasure of being understood was new, and somewhat overwhelming.",
+      "ar": "عمرها ما قابلت حد مهتم بنفس الحاجات؛ ومتعة إن حد يفهمها كانت جديدة، وضاغطة إلى حد ما."
      }
     ]
    },
@@ -7229,32 +8616,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · العشرة دولار",
     "sentences": [
      {
-      "en": "On the second day the young man explained why he had come to that particular piece of coast.",
-      "ar": "تاني يوم الشاب شرح ليه جه للحتة الساحلية دي بالذات."
+      "en": "On the second day the young man explained why he had come to that particular, seemingly ordinary piece of coast.",
+      "ar": "تاني يوم الشاب شرح ليه جه للحتة الساحلية دي بالذات، اللي باينة عادية.",
+      "p": 1
      },
      {
-      "en": "He had heard that a white heron nested somewhere nearby, and he wanted it more than anything else in his collection.",
-      "ar": "سمع إن بلشون أبيض بيعشش في مكان قريب، وكان عايزه أكتر من أي حاجة في مجموعته."
+      "en": "He had heard a white heron nested nearby, and wanted it more than anything else in his collection, whose scope was already considerable.",
+      "ar": "سمع إن بلشون أبيض بيعشش قريب، وكان عايزه أكتر من أي حاجة في مجموعته، اللي نطاقها كان كبير أصلًا."
      },
      {
-      "en": "He offered ten dollars to anybody who could show him the nest, and ten dollars was a great deal of money in that house.",
+      "en": "He offered ten dollars to anybody who could show him the nest, and ten dollars was a great deal in that house.",
       "ar": "عرض عشرة دولار لأي حد يوريه العش، والعشرة دولار كانوا مبلغ كبير في البيت ده."
      },
      {
-      "en": "Sylvia's grandmother looked at the floor, and Sylvia understood that the money would matter to her more than to anybody.",
-      "ar": "جدة سيلفيا بصت في الأرض، وسيلفيا فهمت إن الفلوس هتفرق معاها أكتر من أي حد."
+      "en": "Sylvia's grandmother looked at the floor; Sylvia understood the money would matter to her more than to anybody, a significance neither acknowledged aloud.",
+      "ar": "جدة سيلفيا بصت في الأرض؛ وسيلفيا فهمت إن الفلوس هتفرق معاها أكتر من أي حد، أهمية محدش اعترف بيها بصوت عالي."
      },
      {
-      "en": "The young man spoke about preservation, about science and about the value of a rare bird in a museum.",
-      "ar": "الشاب اتكلم عن الحفظ، وعن العلم، وعن قيمة طير نادر في متحف."
+      "en": "The young man spoke of preservation, of science, and of a rare bird's value in a museum, persuasively and at considerable length.",
+      "ar": "الشاب اتكلم عن الحفظ، وعن العلم، وعن قيمة طير نادر في متحف، بإقناع وبطول كبير.",
+      "p": 1
      },
      {
-      "en": "He did not speak about the bird itself, and Sylvia noticed that, although she could not have said why it mattered.",
+      "en": "He did not speak of the bird itself, and Sylvia noticed that, although she could not have said why it mattered.",
       "ar": "ماتكلمش عن الطير نفسه، وسيلفيا لاحظت ده، مع إنها مكانتش تعرف تقول ليه ده مهم."
      },
      {
-      "en": "That night she lay awake and imagined the ten dollars, and then she imagined the heron, and the two pictures would not stay in the same room.",
-      "ar": "الليلة دي فضلت صاحية وتخيلت العشرة دولار، وبعدين تخيلت البلشون، والصورة الاتنين مابقوش يقعدوا في نفس الأوضة."
+      "en": "That night she lay awake imagining the ten dollars, then the heron.",
+      "ar": "الليلة دي فضلت صاحية تتخيل العشرة دولار، وبعدين البلشون."
+     },
+     {
+      "en": "The two pictures would not stay in the same room.",
+      "ar": "والصورة الاتنين مابقوش يقعدوا في نفس الأوضة."
+     },
+     {
+      "en": "It was an uncertainty she had no language for, and no adult, however considerate, to whom she could convey it.",
+      "ar": "كان عدم يقين مالهاش لغة له، ومفيش كبير، مهما كان مراعي، تقدر توصله له."
      }
     ]
    },
@@ -7262,32 +8659,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · الشجرة",
     "sentences": [
      {
-      "en": "Before dawn she left the house and walked to the great pine that stood above the coast like a landmark.",
-      "ar": "قبل الفجر سابت البيت ومشيت للصنوبرة الكبيرة اللي واقفة فوق الساحل زي علامة مميزة."
+      "en": "Before dawn she left the house and walked to the great pine above the coast, a landmark visible for miles.",
+      "ar": "قبل الفجر سابت البيت ومشيت للصنوبرة الكبيرة اللي فوق الساحل، علامة مميزة باينة من أميال.",
+      "p": 1
      },
      {
-      "en": "She had climbed it once before, and she knew that the top of it gave a view of the whole shore and the sea beyond.",
-      "ar": "كانت طلعتها مرة قبل كده، وكانت عارفة إن قمتها بتدي منظر للساحل كله والبحر اللي وراه."
+      "en": "She had climbed it once before.",
+      "ar": "كانت طلعتها مرة قبل كده."
      },
      {
-      "en": "The climb was harder than she remembered, and twice she had to stop and hold the trunk with both arms.",
-      "ar": "الطلعة كانت أصعب مما فكرت، ومرتين كان لازم تقف وتلمس الجذع بإيديها الاتنين."
+      "en": "Its top gave a view of the whole shore and the sea beyond, a perspective no adult had offered her.",
+      "ar": "وقمتها بتدي منظر للساحل كله والبحر اللي وراه، منظور محدش كبير عرضه عليها."
      },
      {
-      "en": "At the top she had a glimpse of the world as a bird sees it, and for a moment she forgot why she had come.",
+      "en": "The climb was harder than she remembered; twice she stopped and held the trunk with both arms, restless with determination.",
+      "ar": "الطلعة كانت أصعب مما فكرت؛ ومرتين وقفت ولمست الجذع بإيديها الاتنين، مضطربة من العزم."
+     },
+     {
+      "en": "At the top she had a glimpse of the world as a bird sees it, and for a moment forgot why she had come.",
       "ar": "في القمة خدت لمحة للعالم زي ما الطير بيشوفه، ولحظة نسيت جت ليه."
      },
      {
-      "en": "Then she saw the heron, standing in the shallow water with its wings half open, and she heard its cry across the distance.",
-      "ar": "بعدها شافت البلشون واقف في الميه الضحلة وجناحاته نص مفتوحة، وسمعت صوته عبر المسافة."
+      "en": "Then she saw the heron in shallow water, wings half open, and heard its cry across the distance, distinct and clear.",
+      "ar": "بعدها شافت البلشون في الميه الضحلة، وجناحاته نص مفتوحة، وسمعت صوته عبر المسافة، مميز وواضح.",
+      "p": 1
      },
      {
-      "en": "The bird was fragile and enormous at the same time, and it was doing nothing except being exactly where it belonged.",
-      "ar": "الطير كان هش وضخم في نفس اللحظة، ومكانش بيعمل حاجة غير إنه في مكانه بالظبط."
+      "en": "The bird was fragile and enormous at once, doing nothing except being exactly where it belonged, in its proper habitat.",
+      "ar": "الطير كان هش وضخم في نفس اللحظة، ومكانش بيعمل حاجة غير إنه في مكانه بالظبط، في موطنه الصح."
      },
      {
-      "en": "She stayed there until the sun was up, and she came down with the answer that the young man wanted and could not have.",
-      "ar": "فضلت هناك لغاية ما الشمس طلعت، ونزلت ومعاها الإجابة اللي الشاب عايزها ومايقدرش ياخدها."
+      "en": "She stayed until the sun was up, and came down with the answer the young man wanted and could not have.",
+      "ar": "فضلت لغاية ما الشمس طلعت، ونزلت ومعاها الإجابة اللي الشاب عايزها ومايقدرش ياخدها."
+     },
+     {
+      "en": "Her resolve, though she could not have expressed it, had already determined the outcome.",
+      "ar": "وعزمها، مع إنها مكانتش تقدر تعبر عنه، كان حسم النتيجة أصلًا."
      }
     ]
    },
@@ -7295,32 +8702,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الخامس · السكوت",
     "sentences": [
      {
-      "en": "At breakfast the young man asked her directly whether she had found the nest, and she looked at her plate.",
-      "ar": "على الفطار الشاب سألها على طول إذا كانت لقيت العش، وهي بصت في طبقها."
+      "en": "At breakfast the young man asked directly whether she had found the nest.",
+      "ar": "على الفطار الشاب سألها على طول إذا كانت لقيت العش.",
+      "p": 1
      },
      {
-      "en": "Her grandmother said nothing, and the silence in the room became a burden that the child had to carry alone.",
-      "ar": "جدتها مقالتش حاجة، والسكوت في الأوضة بقى حمل على البنت تشيله لوحدها."
+      "en": "She looked at her plate, reluctant to meet his eyes.",
+      "ar": "وهي بصت في طبقها، مترددة تبص في عينيه."
      },
      {
-      "en": "She thought about the ten dollars, about her grandmother's tired face and about the winter coats they needed.",
-      "ar": "فكرت في العشرة دولار، وفي وش جدتها التعبان، وفي الجواكيت اللي محتاجينها للشتا."
+      "en": "Her grandmother said nothing; the silence became a burden the child had to carry alone, without guidance or comfort.",
+      "ar": "جدتها مقالتش حاجة؛ والسكوت بقى حمل على البنت تشيله لوحدها، من غير إرشاد ولا طمأنة."
      },
      {
-      "en": "Then she thought about the bird standing in the water, and about the fact that a museum was not a home.",
-      "ar": "بعدها فكرت في الطير الواقف في الميه، وفي إن المتحف مش بيت."
+      "en": "She thought of the ten dollars, her grandmother's tired face, and the winter coats they needed, a hardship she understood precisely.",
+      "ar": "فكرت في العشرة دولار، وفي وش جدتها التعبان، وفي الجواكيت اللي محتاجينها للشتا، مشقة هي فاهماها بالظبط."
      },
      {
-      "en": "She said that she did not know where the nest was, and she said it quietly and without any hesitation.",
-      "ar": "قالت إنها مش عارفة العش فين، وقالتها بهدوء ومن غير أي تردد."
+      "en": "Then she thought of the bird in the water, and that a museum, however reputable, was not a home.",
+      "ar": "بعدها فكرت في الطير في الميه، وإن المتحف، مهما كانت سمعته، مش بيت.",
+      "p": 1
      },
      {
-      "en": "The young man looked at her for a long moment, and then he packed his box and said that he would try the other side of the coast.",
+      "en": "She said she did not know where the nest was, quietly and without any hesitation, though the statement was, strictly, untrue.",
+      "ar": "قالت إنها مش عارفة العش فين، بهدوء ومن غير أي تردد، مع إن الكلام كان، بدقة، غير صحيح."
+     },
+     {
+      "en": "The young man looked at her a long moment, then packed his box and said he would try the coast's other side.",
       "ar": "الشاب بص لها لحظة طويلة، وبعدين لمّ صندوقه وقال إنه هيجرب الناحية التانية من الساحل."
      },
      {
-      "en": "She watched him go, and she felt the sacrifice and the relief at the same time, and she could not separate them.",
-      "ar": "بصت له وهو ماشي، وحست بالتضحية والراحة في نفس الوقت، وماعرفتش تفصل بينهم."
+      "en": "She watched him go, feeling sacrifice and relief together, unable to separate them or evaluate which was stronger.",
+      "ar": "بصت له وهو ماشي، وحست بالتضحية والراحة مع بعض، مش قادرة تفصلهم ولا تقيّم أيهم الغالب."
      }
     ]
    },
@@ -7328,38 +8741,44 @@ var STORIES_C1_NEW = [
     "title": "الفصل السادس · الصوت",
     "sentences": [
      {
-      "en": "Years later Sylvia still remembered the sound of the heron's cry, and she remembered it as something she had earned.",
-      "ar": "بعد سنين سيلفيا كانت لسه فاكرة صوت البلشون، وكانت فاكراه حاجة هي كسبتها."
+      "en": "Years later Sylvia still remembered the heron's cry, and remembered it as something she had earned, a significance no money could have purchased.",
+      "ar": "بعد سنين سيلفيا كانت لسه فاكرة صوت البلشون، وكانت فاكراه حاجة هي كسبتها، أهمية مفيش فلوس تقدر تشتريها.",
+      "p": 1
      },
      {
       "en": "The ten dollars were spent on other things eventually, and nobody in the house ever mentioned the white bird again.",
       "ar": "العشرة دولار اتصرفوا على حاجات تانية بعدين، ومحدش في البيت ذكر الطير الأبيض تاني."
      },
      {
-      "en": "Her grandmother died, the farm changed hands, and the woods were cut back in places where she had once walked.",
-      "ar": "جدتها ماتت، والمزرعة غيرت إيد، والغابة اتقطعت في أماكن كانت هي بتمشي فيها."
+      "en": "Her grandmother died, the farm changed hands, and the woods were cut back where she had once walked, their vegetation diminished.",
+      "ar": "جدتها ماتت، والمزرعة غيرت إيد، والغابة اتقطعت في أماكن كانت هي بتمشي فيها، ونباتاتها قلّت."
      },
      {
-      "en": "The heron came back for several summers, and then it did not come back, and nobody wrote about that in any journal.",
-      "ar": "البلشون رجع كام صيف، وبعدين مارجعش، ومحدش كتب عن ده في أي دورية."
+      "en": "The heron returned for several summers, then did not, and nobody wrote about that in any journal, however comprehensive.",
+      "ar": "البلشون رجع كام صيف، وبعدين مارجعش، ومحدش كتب عن ده في أي دورية، مهما كانت شاملة.",
+      "p": 1
      },
      {
-      "en": "What the story leaves us with is a decision that made no money and changed nothing except one person's resolve.",
+      "en": "What the story leaves us is a decision that made no money and changed nothing except one person's resolve.",
       "ar": "اللي الحكاية بتسيبه معانا قرار ماجابش فلوس ومالغيّرش حاجة غير عزم شخص واحد."
      },
      {
-      "en": "Jewett does not tell us whether Sylvia was right, and the story is stronger because she does not.",
-      "ar": "جيويت مابتقولناش إذا كانت سيلفيا صح ولا غلط، والحكاية أقوى لأنها مابتقولش."
+      "en": "Jewett does not tell us whether Sylvia was right, and the story is stronger because she does not, its uncertainty deliberate.",
+      "ar": "جيويت مابتقولناش إذا كانت سيلفيا صح ولا غلط، والحكاية أقوى لأنها مابتقولش، وغموضها متعمد."
      },
      {
-      "en": "The bird was not saved by the child; the child was saved by the bird, and that is a different kind of ending.",
-      "ar": "الطير ماإتشالش على إيد البنت؛ البنت هي اللي اتنقذت بالطير، ودي نهاية من نوع تاني."
+      "en": "The bird was not saved by the child.",
+      "ar": "الطير ماإتشالش على إيد البنت."
+     },
+     {
+      "en": "The child was saved by the bird, and that is a different, deeper kind of ending.",
+      "ar": "البنت هي اللي اتنقذت بالطير، ودي نهاية مختلفة وأعمق."
      }
     ]
    }
   ],
   "gloss": {
-   "sylvia": "سيلفيا (اسم)",
+   "sylvia": "اسم علم (سيلفيا)",
    "had": "كان عنده",
    "never": "عمره ما",
    "told": "قال لـ",
@@ -7409,7 +8828,7 @@ var STORIES_C1_NEW = [
    "recognise": "يتعرف على",
    "grandmother": "ستّ / جدة",
    "mrs": "المدام",
-   "tilley": "تيلي (اسم)",
+   "tilley": "اسم علم (تيلي)",
    "tired": "تعبان",
    "two": "اتنين",
    "them": "هم (مفعول)",
@@ -7449,7 +8868,7 @@ var STORIES_C1_NEW = [
    "frighten": "يخوّف",
    "one": "واحد",
    "evening": "المسا",
-   "june": "يونيو",
+   "june": "اسم علم (يونيو)",
    "young": "صغير (في السن)",
    "man": "راجل",
    "came": "جه",
@@ -7682,7 +9101,7 @@ var STORIES_C1_NEW = [
    "no": "لا",
    "person's": "بتاع شخص",
    "resolve": "يعزم / يحل",
-   "jewett": "جيويت (اسم)",
+   "jewett": "اسم علم (جيويت)",
    "does": "يعمل",
    "tell": "يقول لـ",
    "right": "حق / صح",
@@ -7691,7 +9110,87 @@ var STORIES_C1_NEW = [
    "saved": "وفّر / أنقذ",
    "different": "مختلف",
    "kind": "طيب / نوع",
-   "ending": "نهاية"
+   "ending": "نهاية",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "somewhat": "إلى حد ما",
+   "overwhelmed": "يغمر",
+   "tranquil": "هادئ",
+   "modest": "متواضع",
+   "sustainable": "مستدام",
+   "economy": "اقتصاد",
+   "remarkable": "جدير بالملاحظة",
+   "notably": "بشكل ملحوظ",
+   "seeking": "يبحث عن",
+   "regarded": "يعتبر / يخص",
+   "unquestionably": "بلا شك",
+   "overwhelming": "ساحق",
+   "seemingly": "ظاهريًا",
+   "scope": "نطاق",
+   "considerable": "كبير",
+   "significance": "أهمية",
+   "neither": "ولا واحد",
+   "acknowledged": "يعترف بـ",
+   "persuasively": "مقنع",
+   "uncertainty": "عدم يقين",
+   "considerate": "مراعي للشعور",
+   "whom": "اللي (مفعول)",
+   "convey": "ينقل",
+   "visible": "مرئي",
+   "perspective": "منظور",
+   "restless": "قلق لا يهدأ",
+   "determination": "إصرار",
+   "distinct": "متميز",
+   "expressed": "يعبّر",
+   "determined": "يحدد",
+   "outcome": "نتيجة",
+   "guidance": "إرشاد",
+   "comfort": "راحة",
+   "hardship": "مشقة",
+   "precisely": "بالظبط",
+   "reputable": "ذو سمعة طيبة",
+   "statement": "بيان",
+   "untrue": "غير صحيح",
+   "evaluate": "يقيم",
+   "purchased": "شراء",
+   "diminished": "يقلل",
+   "comprehensive": "شامل",
+   "deliberate": "متعمد"
   },
   "key": [
    {
@@ -7765,6 +9264,22 @@ var STORIES_C1_NEW = [
    {
     "w": "doorway",
     "ar": "مدخل الباب"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "uncertainty",
+    "ar": "عدم يقين"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
    }
   ],
   "lesson": {
@@ -7827,14 +9342,61 @@ var STORIES_C1_NEW = [
      "why": "بعد النفي nobody بنستخدم any مش no.",
      "word": "any"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"awareness\" mean?",
+     "options": [
+      "وعي / إدراك",
+      "دورية علمية",
+      "تردد"
+     ],
+     "answer": 0,
+     "why": "awareness = وعي / إدراك، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"burden\" mean?",
+     "options": [
+      "وعي / إدراك",
+      "حمل / عبء",
+      "ضخم"
+     ],
+     "answer": 1,
+     "why": "burden = حمل / عبء، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"fragile\" mean?",
+     "options": [
+      "بيئة طبيعية",
+      "تضحية",
+      "هش"
+     ],
+     "answer": 2,
+     "why": "fragile = هش، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"glimpse\" mean?",
+     "options": [
+      "لمحة",
+      "تضحية",
+      "ضخم"
+     ],
+     "answer": 0,
+     "why": "glimpse = لمحة، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 930
  },
  {
   "id": "c1-gooseberries",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 12,
   "art": "garden",
   "title": "Gooseberries",
   "titleAr": "العنب البري",
@@ -7850,16 +9412,24 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · المطر",
     "sentences": [
      {
-      "en": "Ivan Ivanovitch told the story of his brother on an afternoon when the rain had already begun, and nobody had asked him to.",
-      "ar": "إيفان إيفانوفيتش حكى حكاية أخوه في بعد ظهر كان المطر بدأ فيه خلاص، ومحدش كان طلبه."
+      "en": "Ivan Ivanovitch told the story of his brother on an afternoon when the rain had already begun.",
+      "ar": "إيفان إيفانوفيتش حكى حكاية أخوه في بعد ظهر كان المطر بدأ فيه خلاص."
+     },
+     {
+      "en": "Nobody had asked him to, a hesitation he chose not to acknowledge.",
+      "ar": "ومحدش كان طلبه، تردد اختار ما يعترفش بيه."
      },
      {
       "en": "He and Bourkin had been walking across the fields all day, and the village they intended to reach was still far away.",
       "ar": "هو وبوركين كانوا ماشيين في الحقول طول النهار، والقرية اللي ناويين يوصلوها كانت لسه بعيدة."
      },
      {
-      "en": "They came to a mill, then to a river, then to a hill, and at last to the house of Aliokhin, a landowner they knew slightly.",
-      "ar": "وصلوا لطاحونة، وبعدين لنهر، وبعدين لتل، وأخيرًا لبيت أليوخين، راجل من الأعيان يعرفوه بالشكل."
+      "en": "They came to a mill, then to a river, then to a hill.",
+      "ar": "وصلوا لطاحونة، وبعدين لنهر، وبعدين لتل."
+     },
+     {
+      "en": "At last to the house of Aliokhin, a landowner they knew slightly.",
+      "ar": "وأخيرًا لبيت أليوخين، مالك أراضي يعرفوه بالشكل."
      },
      {
       "en": "Aliokhin was a large, tired man who had given up his education to run an estate he did not enjoy.",
@@ -7867,7 +9437,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He welcomed them with genuine hospitality, offered them a bath, and then fed them until they could not move.",
-      "ar": "رحّب بيهم بكرم حقيقي، عرض عليهم حمام، وبعدين أكلهم لغاية ما مابقوش يقدروا يتحركوا."
+      "ar": "رحّب بيهم بكرم ضيافة حقيقي، عرض عليهم حمام، وبعدين أكلهم لغاية ما مابقوش يقدروا يتحركوا."
      },
      {
       "en": "The rain did not stop, and the three men sat in a warm room while the water ran down the windows.",
@@ -7876,6 +9446,10 @@ var STORIES_C1_NEW = [
      {
       "en": "It was then that Ivan Ivanovitch began, in the voice of a man who has been waiting for an audience.",
       "ar": "وقتها إيفان إيفانوفيتش بدأ، بصوت راجل كان مستني جمهور."
+     },
+     {
+      "en": "The significance he attached to the story was evident, although his listeners were reluctant to acknowledge it.",
+      "ar": "الأهمية اللي علّقها على الحكاية كانت واضحة، رغم أن سامعيه كانوا مترددين يعترفوا بيها."
      }
     ]
    },
@@ -7892,7 +9466,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He wanted to live in the country, in a house of his own, with gooseberries growing solely for him.",
-      "ar": "كان عايز يعيش في الريف، في بيت بتاعه، وفيه عنب بري بينمو في الجنينة."
+      "ar": "كان عايز يعيش في الريف، في بيت بتاعه، وفيه عنب بري بينمو بس عشانه."
      },
      {
       "en": "Ivan Ivanovitch described the ambition as a burden that his brother had carried through every day of his working life.",
@@ -7904,11 +9478,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He read agricultural catalogues in the evening instead of going out, and he counted his savings, his only asset, twice a month.",
-      "ar": "كان بيقرا كتالوجات زراعة في المسا بدل ما يخرج، وكان بيعد مدخراته مرتين في الشهر."
+      "ar": "كان بيقرا كتالوجات زراعة في المسا بدل ما يخرج، وكان بيعد مدخراته، أصله الوحيد، مرتين في الشهر."
      },
      {
       "en": "The poverty of his life was not an accident; it was a plan, and the plan had only one line in it.",
       "ar": "فقر حياته مكانش حادث؛ كان خطة، والخطة كان فيها سطر واحد بس."
+     },
+     {
+      "en": "Its principle was assumption rather than experience: happiness, he assumed, would arrive with the gooseberries.",
+      "ar": "مبدأها كان افتراض مش خبرة: السعادة، افترض، هتوصل مع العنب البري."
      }
     ]
    },
@@ -7916,8 +9494,12 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الجوازة",
     "sentences": [
      {
-      "en": "Then Nikolai married a widow who was rich, ugly and much older than he was, and nobody in the family pretended to be happy.",
-      "ar": "بعدها نيكولاي اتجوز أرملة غنية ووحشة وأكبر منه بكتير، ومحدش في العيلة عمل نفسه مبسوط."
+      "en": "Then Nikolai married a widow who was rich, ugly and much older than he was.",
+      "ar": "بعدها نيكولاي اتجوز أرملة غنية ووحشة وأكبر منه بكتير."
+     },
+     {
+      "en": "Nobody in the family pretended to be happy.",
+      "ar": "ومحدش في العيلة عمل نفسه مبسوط."
      },
      {
       "en": "Ivan Ivanovitch said plainly that his brother had married for money, and that the widow had understood this perfectly.",
@@ -7925,7 +9507,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The marriage was a transaction and a settlement, and like most settlements of that kind it produced prosperity and no affection.",
-      "ar": "الجواز كان صفقة، وزي معظم الصفقات من النوع ده طلّع رخاء ومن غير أي مودة."
+      "ar": "الجواز كان صفقة وتسوية، وزي معظم التسويات من النوع ده طلّع رخاء ومن غير أي مودة."
      },
      {
       "en": "He kept her short of food, and the neighbours spoke about it, and the story of the hungry wife became a small scandal.",
@@ -7942,6 +9524,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The estate was mortgaged, the house was cold, and the gooseberries grew in a garden that had no other purpose.",
       "ar": "الأملاك كانت مرهونة، والبيت كان بارد، والعنب البري كان بينمو في جنينة مالهاش غرض تاني."
+     },
+     {
+      "en": "From Nikolai's perspective, the outcome justified everything; from Ivan's, it acknowledged nothing but greed.",
+      "ar": "من منظور نيكولاي، النتيجة بررت كل حاجة؛ ومن منظور إيفان، ما اعترفتش بحاجة غير الطمع."
      }
     ]
    },
@@ -7954,11 +9540,11 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He spoke about the peasants as if they were children, and his self-esteem had grown with the estate.",
-      "ar": "كان بيتكلم عن الفلاحين كأنهم أطفال، وبيتكلم عن الحكومة كأنه جزء منها."
+      "ar": "كان بيتكلم عن الفلاحين كأنهم أطفال، وعزة نفسه كبرت مع الأملاك."
      },
      {
       "en": "He had built a fountain, installed a bell, and planted a garden with revenue from an estate he never discussed.",
-      "ar": "كان بنى نافورة، وركب جرس، وزرع جنينة غالية ومالهاش أي ذوق."
+      "ar": "كان بنى نافورة، وركب جرس، وزرع جنينة من إيراد أملاك عمره ما اتكلم عنها."
      },
      {
       "en": "Then the gooseberries were served, and Nikolai ate them with the satisfaction of a man who has finished a long argument.",
@@ -7970,11 +9556,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Ivan Ivanovitch ate one, and he had a sudden insight: the estate, the marriage and the thirty years had been for this.",
-      "ar": "إيفان إيفانوفيتش أكل واحدة، وفهم إن الأملاك والجوازة والتلاتين سنة كانوا كلهم عشان كده."
+      "ar": "إيفان إيفانوفيتش أكل واحدة، وجاتله نظرة ثاقبة مفاجئة: الأملاك والجوازة والتلاتين سنة كانوا كلهم عشان كده."
      },
      {
       "en": "His brother was happy, and the happiness was real, and that was the part that Ivan could not accept.",
       "ar": "أخوه كان مبسوط، والسعادة كانت حقيقية، وده الجزء اللي إيفان مكانش قادر يقبله."
+     },
+     {
+      "en": "The significance was not the fruit but the assumption that a life could be evaluated by a single taste.",
+      "ar": "الأهمية مكانتش الفاكهة لكن افتراض إن حياة تنفع تتقيّم بطعم واحد."
      }
     ]
    },
@@ -7987,19 +9577,23 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He said that a man should not be happy when others are suffering, and that happiness without justice is a form of greed dressed as peace.",
-      "ar": "قال إن الواحد مش لازم يبقى مبسوط والناس بتتعب، وإن السعادة من غير عدل نوع من السرقة."
+      "ar": "قال إن الواحد مش لازم يبقى مبسوط والناس بتتعب، وإن السعادة من غير عدل نوع من الطمع لابس سلام."
      },
      {
       "en": "He said that the privileged live in a kind of blindness, and that the privilege they enjoy is an injustice they cannot hear.",
-      "ar": "قال إن أصحاب الامتيازات عايشين في نوع من العمى، وبيسمّوه سلام لأنهم مايقدروش يسمعوا الدوشة."
+      "ar": "قال إن أصحاب الامتيازات عايشين في نوع من العمى، وإن الامتياز اللي بيتمتعوا بيه ظلم مش قادرين يسمعوه."
      },
      {
       "en": "He said that every happy man should have somebody standing behind him with a hammer, reminding him of the misery of others.",
       "ar": "قال إن كل راجل مبسوط لازم يكون فيه حد واقف وراه بشاكوش يفكّره بتعب الناس التانيين."
      },
      {
-      "en": "His principles were sincere, and his speech was also a little ridiculous, and he knew both things at once.",
-      "ar": "مبادئه كانت صادقة، وخطبته كانت كمان مضحكة شوية، وكان عارف الاتنين في نفس اللحظة."
+      "en": "His principles were sincere, and his speech was also a little ridiculous.",
+      "ar": "مبادئه كانت صادقة، وخطبته كانت كمان مضحكة شوية."
+     },
+     {
+      "en": "He knew both things at once, an uncertainty that made his principle harder to evaluate.",
+      "ar": "وكان عارف الاتنين في نفس اللحظة، عدم يقين خلّى مبدأه أصعب في التقييم."
      },
      {
       "en": "Aliokhin was tired from his own work, and he wanted to sleep, and he said so as politely as he could.",
@@ -8008,6 +9602,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Bourkin said nothing at all, and his silence was more honest than either the speech or the answer.",
       "ar": "بوركين مقالش أي حاجة، وسكوته كان أصدق من الخطبة ومن الرد."
+     },
+     {
+      "en": "Neither listener acknowledged the principle, because acknowledgement would have required evaluating their own prosperity.",
+      "ar": "ولا سامع اعترف بالمبدأ، لأن الاعتراف كان هيتطلب تقييم رخائهم نفسه."
      }
     ]
    },
@@ -8020,7 +9618,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The estate was beautiful in that light, and it was also badly managed, and the distress of the peasants was visible.",
-      "ar": "الأملاك كانت جميلة في النور ده، وكانت كمان متدارة بشكل وحش، والحقيقتين صح مع بعض."
+      "ar": "الأملاك كانت جميلة في النور ده، وكانت كمان متدارة بشكل وحش، وضيق الفلاحين كان باين."
      },
      {
       "en": "Ivan Ivanovitch looked at the wet garden and understood that his brother would have called this evening perfect.",
@@ -8028,11 +9626,15 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He did not say that out loud, and the implication was left hanging in the wet air.",
-      "ar": "مقالش ده بصوت عالي، لأن العبرة اللي اتقالت مرة مش لازم تتقال مرتين."
+      "ar": "مقالش ده بصوت عالي، والمعنى الضمني فضل معلق في الهوا المبلول."
      },
      {
-      "en": "Aliokhin went back to his own accounts, and Bourkin lit a cigar, and the evening ended like any other evening.",
-      "ar": "أليوخين رجع لحساباته، وبوركين ولّع سيجار، والمسا خلص زي أي مسا تاني."
+      "en": "Aliokhin went back to his own accounts, and Bourkin lit a cigar.",
+      "ar": "أليوخين رجع لحساباته، وبوركين ولّع سيجار."
+     },
+     {
+      "en": "The evening ended like any other evening, its significance acknowledged by nobody present.",
+      "ar": "والمسا خلص زي أي مسا تاني، وأهميته محدش من الحاضرين اعترف بيها."
      },
      {
       "en": "What the story leaves is not an answer but a picture: a fat man eating unripe gooseberries and calling it a life.",
@@ -8041,13 +9643,17 @@ var STORIES_C1_NEW = [
      {
       "en": "Chekhov gives the moral to the wrong character, and then lets the right character go to bed.",
       "ar": "تشيخوف بيدي العبرة للشخصية الغلط، وبعدين يسيب الشخصية الصح تروح تنام."
+     },
+     {
+      "en": "The outcome is hesitation rather than reform, which is precisely its significance for anyone who acknowledges it.",
+      "ar": "النتيجة تردد مش إصلاح، وهي بالظبط أهميتها لأي حد يعترف بيها."
      }
     ]
    }
   ],
   "gloss": {
-   "ivan": "إيفان (اسم)",
-   "ivanovitch": "إيفانوفيتش (اسم)",
+   "ivan": "إيفان (اسم علم)",
+   "ivanovitch": "إيفانوفيتش (اسم علم)",
    "told": "قال لـ",
    "the": "أداة تعريف (الـ)",
    "story": "قصة",
@@ -8068,7 +9674,7 @@ var STORIES_C1_NEW = [
    "him": "هو (مفعول)",
    "to": "لـ / إلى",
    "he": "هو",
-   "bourkin": "بوركين (اسم)",
+   "bourkin": "بوركين (اسم علم)",
    "been": "كان (تصريف تالت)",
    "walking": "ماشي",
    "across": "عبر",
@@ -8092,7 +9698,7 @@ var STORIES_C1_NEW = [
    "at": "في / عند",
    "last": "آخر",
    "house": "بيت",
-   "aliokhin": "أليوخين (اسم)",
+   "aliokhin": "أليوخين (اسم علم)",
    "landowner": "مالك أراضي",
    "knew": "عرف",
    "slightly": "شوية بسيطة",
@@ -8139,7 +9745,7 @@ var STORIES_C1_NEW = [
    "waiting": "مستني",
    "for": "لـ / عشان",
    "audience": "جمهور",
-   "nikolai": "نيكولاي (اسم)",
+   "nikolai": "نيكولاي (اسم علم)",
    "clerk": "موظف",
    "government": "حكومة",
    "office": "مكتب",
@@ -8182,7 +9788,7 @@ var STORIES_C1_NEW = [
    "necessary": "ضروري",
    "read": "يقرا",
    "agricultural": "زراعي",
-   "catalogues": "كتالوج",
+   "catalogues": "كتالوجات",
    "evening": "المسا",
    "instead": "بدل",
    "going": "ماشي",
@@ -8200,7 +9806,7 @@ var STORIES_C1_NEW = [
    "married": "اتجوز",
    "widow": "أرملة",
    "rich": "غني",
-   "ugly": "وحش",
+   "ugly": "وحشة",
    "much": "كتير",
    "older": "قديم / كبير",
    "than": "من (في المقارنة)",
@@ -8250,7 +9856,7 @@ var STORIES_C1_NEW = [
    "never": "عمره ما",
    "forgave": "سامح",
    "order": "يطلب / ترتيب",
-   "mortgaged": "مرهون",
+   "mortgaged": "مرهونة",
    "cold": "بارد",
    "grew": "كبر",
    "garden": "جنينة",
@@ -8263,7 +9869,7 @@ var STORIES_C1_NEW = [
    "confident": "واثق",
    "red": "أحمر",
    "face": "وش",
-   "peasants": "فلاح",
+   "peasants": "فلاحين",
    "if": "لو",
    "were": "كانوا",
    "children": "أطفال",
@@ -8373,7 +9979,7 @@ var STORIES_C1_NEW = [
    "picture": "صورة",
    "eating": "بياكل",
    "calling": "بيكلم",
-   "chekhov": "تشيخوف (اسم)",
+   "chekhov": "تشيخوف (اسم علم)",
    "gives": "يدي",
    "moral": "أخلاقي",
    "wrong": "غلط",
@@ -8381,7 +9987,27 @@ var STORIES_C1_NEW = [
    "lets": "يخلي / يسمح",
    "right": "حق / صح",
    "go": "يمشي",
-   "bed": "سرير"
+   "bed": "سرير",
+   "esteem": "تقدير الذات",
+   "listeners": "سامعين",
+   "significance": "أهمية",
+   "perspective": "منظور",
+   "acknowledge": "يعترف بـ",
+   "assumption": "افتراض",
+   "hesitation": "تردد",
+   "evident": "واضح",
+   "reluctant": "متردد",
+   "principle": "مبدأ",
+   "assumed": "يفترض",
+   "outcome": "نتيجة",
+   "justified": "مبرر",
+   "self": "النفس",
+   "evaluated": "يقيم",
+   "uncertainty": "عدم يقين",
+   "evaluate": "يقيم",
+   "neither": "ولا واحد",
+   "reform": "إصلاح",
+   "precisely": "بالظبط"
   },
   "key": [
    {
@@ -8425,8 +10051,8 @@ var STORIES_C1_NEW = [
     "ar": "ظلم"
    },
    {
-    "w": "self-esteem",
-    "ar": "تقدير الذات"
+    "w": "ivan",
+    "ar": "إيفان (اسم)"
    },
    {
     "w": "settlement",
@@ -8459,6 +10085,22 @@ var STORIES_C1_NEW = [
    {
     "w": "accounts",
     "ar": "حسابات"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "assumption",
+    "ar": "افتراض"
    }
   ],
   "lesson": {
@@ -8521,14 +10163,61 @@ var STORIES_C1_NEW = [
      "why": "as … as he could = بأقصى ما يقدر.",
      "word": "as"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"hospitality\" mean?",
+     "options": [
+      "كرم ضيافة",
+      "صفقة",
+      "بس / فقط"
+     ],
+     "answer": 0,
+     "why": "hospitality = كرم ضيافة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"burden\" mean?",
+     "options": [
+      "نظرة ثاقبة",
+      "حمل",
+      "ممل"
+     ],
+     "answer": 1,
+     "why": "burden = حمل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"tedious\" mean?",
+     "options": [
+      "طمع",
+      "صادق",
+      "ممل"
+     ],
+     "answer": 2,
+     "why": "tedious = ممل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"prosperity\" mean?",
+     "options": [
+      "رخاء",
+      "تسوية",
+      "صاحب امتيازات"
+     ],
+     "answer": 0,
+     "why": "prosperity = رخاء، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 975
  },
  {
   "id": "c1-brown-wolf",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 11,
   "art": "winter",
   "title": "Brown Wolf",
   "titleAr": "الذئب البني",
@@ -8544,32 +10233,42 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الكلب اللي جه من الشمال",
     "sentences": [
      {
-      "en": "The dog came out of the wilderness and into their lives on a morning when neither of them was looking for a dog.",
-      "ar": "الكلب خرج من البرية ودخل حياتهم في صباح محدش فيهم كان بيدور على كلب."
+      "en": "The dog came out of the wilderness into their lives on a morning when neither of them was looking for a dog.",
+      "ar": "الكلب خرج من البرية ودخل حياتهم في صباح محدش فيهم كان بيدور على كلب.",
+      "p": 1
      },
      {
-      "en": "Walt Irvine and his wife Madge lived on a small farm in California, and their life was calm, ordered and complete.",
-      "ar": "والت إيرفين ومراته مادج كانوا عايشين في مزرعة صغيرة في كاليفورنيا، وحياتهم كانت هادية ومنظمة وكاملة."
+      "en": "Walt Irvine and his wife Madge lived on a small California farm, their life calm, ordered, and seemingly complete.",
+      "ar": "والت إيرفين ومراته مادج كانوا عايشين في مزرعة صغيرة في كاليفورنيا، وحياتهم هادية ومنظمة وباينة كاملة."
      },
      {
-      "en": "The animal was thin, scarred and cautious, and he stood at the edge of the yard with the alert stillness of a wild thing.",
+      "en": "The animal was thin, scarred, and cautious, standing at the yard's edge with the alert stillness of a wild thing.",
       "ar": "الحيوان كان رفيع ومليان آثار جروح وحريص، ووقف على حرف الفناء بسكون حذر زي حيوان بري."
      },
      {
-      "en": "Irvine whistled once, and the dog did not come, and his posture said clearly that he had never been called by that sound.",
-      "ar": "إيرفين صفّر مرة، والكلب مجاش، ووقفته قالت بوضوح إنه عمره ما اتنادى بالصوت ده."
+      "en": "Irvine whistled once; the dog did not come.",
+      "ar": "إيرفين صفّر مرة؛ والكلب مجاش.",
+      "p": 1
      },
      {
-      "en": "Madge brought food and put it down at a distance, and the dog waited until she had withdrawn before he touched it.",
-      "ar": "مادج جابت أكل وحطته على بعد، والكلب استنى لحد ما هي انسحبت قبل ما يلمسه."
+      "en": "His posture said clearly he had never been called by that sound.",
+      "ar": "ووقفته قالت بوضوح إنه عمره ما اتنادى بالصوت ده."
      },
      {
-      "en": "It took three weeks before he would enter the house, and three months before he would let Irvine touch his head.",
-      "ar": "خد تلات أسابيع قبل ما يدخل البيت، وتلات شهور قبل ما يسمح لإيرفين يلمس راسه."
+      "en": "Madge put food down at a distance.",
+      "ar": "مادج حطت أكل على بعد."
      },
      {
-      "en": "They called him Brown Wolf because of his colour and because of something in the way he moved.",
-      "ar": "سمّوه الذئب البني بسبب لونه وبسبب حاجة في طريقة حركته."
+      "en": "The dog waited until she had withdrawn before he touched it, a customary caution.",
+      "ar": "والكلب استنى لحد ما هي انسحبت قبل ما يلمسه، حذر معتاد."
+     },
+     {
+      "en": "Three weeks passed before he would enter the house, three months before he would let Irvine touch his head, a lengthy, uncertain negotiation.",
+      "ar": "عدّت تلات أسابيع قبل ما يدخل البيت، وتلات شهور قبل ما يسمح لإيرفين يلمس راسه، مفاوضة طويلة وغير مؤكدة."
+     },
+     {
+      "en": "They called him Brown Wolf for his colour and for something in his movement, a distinctive, restless grace.",
+      "ar": "سمّوه الذئب البني بسبب لونه وبسبب حاجة في حركته، رشاقة مميزة ومضطربة."
      }
     ]
    },
@@ -8577,32 +10276,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · البيت",
     "sentences": [
      {
-      "en": "Within a year the dog had a bed, a collar and a place in the household that was solely his.",
-      "ar": "في أقل من سنة الكلب بقى عنده سرير وطوق ومكان في البيت محدش بيتكلم فيه لأنه واضح."
+      "en": "Within a year the dog had a bed, a collar, and a place in the household that was solely his, unquestionably.",
+      "ar": "في أقل من سنة الكلب بقى عنده سرير وطوق ومكان في البيت بتاعه بس، بلا شك.",
+      "p": 1
      },
      {
-      "en": "He was tolerant of the cat, dominant with the other dogs, and completely detached from the visitors who came to the farm.",
+      "en": "He was tolerant of the cat, dominant with other dogs, and completely detached from visitors who came to the farm.",
       "ar": "كان متسامح مع القطة، ومسيطر مع الكلاب التانية، ومنفصل تمامًا عن الزوار اللي بييجوا المزرعة."
      },
      {
-      "en": "With Madge he was different: he followed her from room to room, and he slept outside her door every night.",
-      "ar": "مع مادج كان مختلف: كان يمشي وراها من أوضة لأوضة، وينام برا بابها كل ليلة."
+      "en": "With Madge he was different: he followed her room to room and slept outside her door every night, a loyalty both intense and tranquil.",
+      "ar": "مع مادج كان مختلف: كان يمشي وراها من أوضة لأوضة وينام برا بابها كل ليلة، إخلاص شديد وهادي في نفس الوقت."
      },
      {
-      "en": "But twice a year he would disappear for a day or two, and he would come back restless, muddy and unwilling to be touched.",
-      "ar": "بس مرتين في السنة كان يختفي يوم أو يومين، ويرجع مضطرب ومليان طين ومش قابل إن حد يلمسه."
+      "en": "Twice a year, however, he disappeared for a day or two, returning restless, muddy, and unwilling to be touched, his perspective evidently altered.",
+      "ar": "بس مرتين في السنة كان يختفي يوم أو يومين، ويرجع مضطرب ومليان طين ومش قابل إن حد يلمسه، ومنظوره باين متغير.",
+      "p": 1
      },
      {
-      "en": "Irvine had a metal plate made with his own name and address, and he fixed it to the collar himself.",
-      "ar": "إيرفين عمل لوحة معدنية فيها اسمه وعنوانه، وثبتها في الطوق بإيده."
+      "en": "Irvine had a metal plate made with his name and address, and fixed it to the collar himself, a small assertion of ownership.",
+      "ar": "إيرفين عمل لوحة معدنية فيها اسمه وعنوانه، وثبتها في الطوق بإيده، تأكيد صغير للملكية."
      },
      {
-      "en": "He said that this was ownership, and Madge said that it was a hope, and neither of them was wrong.",
-      "ar": "قال إن ده ملكية، ومادج قالت إنه أمل، ومحدش فيهم كان غلط."
+      "en": "He called it ownership; Madge called it a hope; neither, notably, was wrong, and both understood the distinction.",
+      "ar": "قال إن ده ملكية؛ ومادج قالت إنه أمل؛ ومحدش فيهم، بشكل ملحوظ، كان غلط، والاتنين فهموا الفرق."
      },
      {
-      "en": "The dog wore the plate without complaint, and every spring he tried to go north anyway.",
-      "ar": "الكلب لبس اللوحة من غير شكوى، وكل ربيع كان بيحاول يمشي شمال برضه."
+      "en": "The dog wore the plate without complaint.",
+      "ar": "الكلب لبس اللوحة من غير شكوى."
+     },
+     {
+      "en": "Every spring tried to go north anyway, compelled by something neither could evaluate.",
+      "ar": "وكل ربيع كان بيحاول يمشي شمال برضه، مجبر بحاجة محدش فيهم يقدر يقيّمها."
      }
     ]
    },
@@ -8610,32 +10315,46 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الغريب",
     "sentences": [
      {
-      "en": "The stranger arrived in the autumn, on foot, with a pack on his back and the look of a man who had walked a long way.",
-      "ar": "الغريب وصل في الخريف، ماشي على رجليه، وشنطة على ظهره، وشكله راجل مشي مسافة طويلة."
+      "en": "The stranger arrived in autumn, on foot, pack on his back, with the look of a man who had walked a long way.",
+      "ar": "الغريب وصل في الخريف، ماشي على رجليه، وشنطة على ظهره، وشكله راجل مشي مسافة طويلة.",
+      "p": 1
      },
      {
-      "en": "He stopped at the gate, looked at the dog, and said a single word in a voice that was not loud.",
-      "ar": "وقف عند البوابة، بص على الكلب، وقال كلمة واحدة بصوت مكانش عالي."
+      "en": "He stopped at the gate, looked at the dog, and said a single word in a voice that was not loud, yet carried considerable significance.",
+      "ar": "وقف عند البوابة، بص على الكلب، وقال كلمة واحدة بصوت مكانش عالي، بس شايل أهمية كبيرة."
      },
      {
-      "en": "The dog's head came up, his whole body changed, and he crossed the yard at a speed that frightened Madge.",
-      "ar": "راس الكلب اترفعت، وجسمه كله اتغير، وقطع الفناء بسرعة خوّفت مادج."
+      "en": "The dog's head came up, his whole body changed.",
+      "ar": "راس الكلب اترفعت، وجسمه كله اتغير."
      },
      {
-      "en": "The man knelt down, and the two of them stood there for a long moment in a greeting that had nothing human in it.",
-      "ar": "الراجل نزل على ركبته، والاتنين وقفوا لحظة طويلة في سلام مافيهوش أي حاجة بشرية."
+      "en": "He crossed the yard at a speed that frightened Madge.",
+      "ar": "وقطع الفناء بسرعة خوّفت مادج."
      },
      {
-      "en": "His name was Skiff Miller, he had come from the Klondike, and he said that the dog was his.",
-      "ar": "اسمه سكيف ميلر، وكان جاي من كلوندايك، وقال إن الكلب بتاعه."
+      "en": "The man knelt, and the two stood a long moment in a greeting that had nothing human in it, a mutual knowing beyond language.",
+      "ar": "الراجل نزل على ركبته، والاتنين وقفوا لحظة طويلة في سلام مافيهوش أي حاجة بشرية، تعرّف متبادل برّه اللغة.",
+      "p": 1
      },
      {
-      "en": "He explained that the dog had been lost three years earlier, and that he had been looking for him ever since.",
-      "ar": "شرح إن الكلب ضاع منه من تلات سنين، وإنه بيدور عليه من وقتها."
+      "en": "His name was Skiff Miller, from the Klondike.",
+      "ar": "اسمه سكيف ميلر، وكان جاي من كلوندايك."
      },
      {
-      "en": "Irvine asked for proof, and Miller gave him a story with so many details that it could not have been invented.",
-      "ar": "إيرفين طلب دليل، وميلر حكاله حكاية بتفاصيل كتير لدرجة إنها مستحيل تكون مخترعة."
+      "en": "He said the dog was his, a claim he made without hesitation.",
+      "ar": "وقال إن الكلب بتاعه، تأكيد قاله من غير تردد."
+     },
+     {
+      "en": "The dog had been lost three years before, he explained.",
+      "ar": "شرح إن الكلب ضاع منه من تلات سنين."
+     },
+     {
+      "en": "He had been searching ever since, through considerable hardship.",
+      "ar": "وإنه بيدور عليه من وقتها، عبر مشقة كبيرة."
+     },
+     {
+      "en": "Irvine asked for proof; Miller gave a story with so many details it could not have been invented, however persuasive a liar he might be.",
+      "ar": "إيرفين طلب دليل؛ وميلر حكاله حكاية بتفاصيل كتير لدرجة إنها مستحيل تكون مخترعة، مهما كان كذاب مقنع."
      }
     ]
    },
@@ -8643,32 +10362,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · المفاوضة",
     "sentences": [
      {
-      "en": "The three of them sat in the kitchen and negotiated for two hours, and neither side felt compelled to win.",
-      "ar": "التلاتة قعدوا في المطبخ يتفاوضوا ساعتين، والكلب اتمدد بينهم على الأرض."
+      "en": "The three sat in the kitchen and negotiated two hours, neither side feeling compelled to win, the dog stretched between them.",
+      "ar": "التلاتة قعدوا في المطبخ يتفاوضوا ساعتين، ومفيش طرف حاسس إنه مجبر يكسب، والكلب ممدد بينهم.",
+      "p": 1
      },
      {
-      "en": "Miller offered money, and Irvine refused it, and both of them understood that money was not the subject.",
-      "ar": "ميلر عرض فلوس، وإيرفين رفضها، والاتنين فهموا إن الفلوس مش الموضوع."
+      "en": "Miller offered money; Irvine refused it; both understood money was not the subject, nor an adequate criterion for deciding.",
+      "ar": "ميلر عرض فلوس؛ وإيرفين رفضها؛ والاتنين فهموا إن الفلوس مش الموضوع، ولا معيار مناسب للحسم."
      },
      {
-      "en": "Madge said very little, and what she said was said in a low voice and with a great effort.",
-      "ar": "مادج قالت قليل جدًا، واللي قالته قالته بصوت واطي وبمجهود كبير."
+      "en": "Madge said very little, and what she said came in a low voice, with great effort and evident hesitation.",
+      "ar": "مادج قالت قليل جدًا، واللي قالته قالته بصوت واطي، وبمجهود كبير وتردد واضح."
      },
      {
-      "en": "She was reluctant to accept that an animal could belong to somebody who had lost him by accident.",
-      "ar": "كانت مترددة تقبل إن حيوان يقدر يبقى ملك حد ضيّعه بالغلط."
+      "en": "She was reluctant to accept that an animal could belong to somebody who had lost him by accident, however innocent that accident.",
+      "ar": "كانت مترددة تقبل إن حيوان يقدر يبقى ملك حد ضيّعه بالغلط، مهما كانت الغلطة بريئة.",
+      "p": 1
      },
      {
-      "en": "Miller said that he was not asking for a surrender, only for a chance to see whether the dog remembered him.",
-      "ar": "ميلر قال إنه مش بيطلب استسلام، بس فرصة يشوف إذا كان الكلب فاكره."
+      "en": "Miller said he was not asking for a surrender, only a chance to see whether the dog remembered him, a moderate, reasonable proposition.",
+      "ar": "ميلر قال إنه مش بيطلب استسلام، بس فرصة يشوف إذا كان الكلب فاكره، عرض معتدل ومعقول."
      },
      {
-      "en": "Irvine, who had spent a year being careful about this animal, agreed to a test that he knew he might lose.",
-      "ar": "إيرفين، اللي صرف سنة يحترس على الحيوان ده، وافق على اختبار كان عارف إنه ممكن يخسره."
+      "en": "Irvine, who had spent a year being careful about this animal, agreed to a test he knew he might lose, acknowledging the uncertainty.",
+      "ar": "إيرفين، اللي صرف سنة يحترس على الحيوان ده، وافق على اختبار كان عارف إنه ممكن يخسره، معترفًا بعدم اليقين."
      },
      {
-      "en": "They went out to the yard, and Miller called the dog in the language of the north.",
-      "ar": "خرجوا للفناء، وميلر نادى الكلب بلغة الشمال."
+      "en": "They went out to the yard, and Miller called the dog in the language of the north, a sound both familiar and foreign.",
+      "ar": "خرجوا للفناء، وميلر نادى الكلب بلغة الشمال، صوت مألوف وغريب في نفس الوقت."
      }
     ]
    },
@@ -8676,32 +10397,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الخامس · الاختيار",
     "sentences": [
      {
-      "en": "The dog went to Miller first, and Madge made a small sound and turned her face away.",
-      "ar": "الكلب راح لميلر الأول، ومادج طلّعت صوت صغير وحوّلت وشها."
+      "en": "The dog went to Miller first, and Madge made a small sound and turned her face away, unable to evaluate what she was witnessing.",
+      "ar": "الكلب راح لميلر الأول، ومادج طلّعت صوت صغير وحوّلت وشها، مش قادرة تقيّم اللي بتشوفه.",
+      "p": 1
      },
      {
       "en": "Then he came back to her, put his head against her hand, and stood there as if he were apologising.",
       "ar": "بعدها رجع لها، حط راسه في إيدها، ووقف هناك كأنه بيعتذر."
      },
      {
-      "en": "He went back and forth three times, and each time the choice became harder rather than easier.",
-      "ar": "راح وجاء تلات مرات، وكل مرة الاختيار كان بيبقى أصعب مش أسهل."
+      "en": "He went back and forth three times, and each time the choice became harder rather than easier, its significance deepening.",
+      "ar": "راح وجاء تلات مرات، وكل مرة الاختيار كان بيبقى أصعب مش أسهل، وأهميته بتعمق."
      },
      {
-      "en": "Miller said that his insight into the animal was better than theirs, and that a dog like this had no real boundary.",
-      "ar": "ميلر قال إن كلب زي ده مفيش عنده حد فاصل حقيقي بين البرية والبيت، وإنه عمره ما هيستقر."
+      "en": "Miller claimed insight into the animal: a dog like this, he said, had no real boundary between wilderness and home.",
+      "ar": "ميلر ادعى نظرة ثاقبة للحيوان: كلب زي ده، قال، مفيش عنده حد فاصل حقيقي بين البرية والبيت.",
+      "p": 1
      },
      {
-      "en": "Irvine answered that a domain can be chosen rather than inherited, and that the dog had chosen once already.",
-      "ar": "إيرفين رد إن المنطقة ممكن تختارها مش تورثها، وإن الكلب اختار مرة خلاص."
+      "en": "Irvine answered that a domain can be chosen rather than inherited.",
+      "ar": "إيرفين رد إن المنطقة ممكن تختارها مش تورثها."
      },
      {
-      "en": "In the end Miller took him, because the dog followed him to the gate without being pulled.",
-      "ar": "في الآخر ميلر خده، لأن الكلب مشي وراه للبوابة من غير ما حد يشدّه."
+      "en": "The dog had chosen once already, a principle he would not dismiss.",
+      "ar": "وإن الكلب اختار مرة خلاص، مبدأ هو مش هيتجاهله."
      },
      {
-      "en": "Madge did not cry until the gate was closed, and then she cried in a way that Irvine had never seen.",
-      "ar": "مادج ماعيّطتش غير لما البوابة اتقفلت، وبعدها عيّطت بطريقة إيرفين عمره ما شافها."
+      "en": "In the end Miller took him, because the dog followed him to the gate without being pulled, seemingly voluntarily.",
+      "ar": "في الآخر ميلر خده، لأن الكلب مشي وراه للبوابة من غير ما حد يشدّه، باين تطوعيًا."
+     },
+     {
+      "en": "Madge did not cry until the gate was closed, and then cried in a way Irvine had never seen, with a force that alarmed him.",
+      "ar": "مادج ماعيّطتش غير لما البوابة اتقفلت، وبعدها عيّطت بطريقة إيرفين عمره ما شافها، بشدة قلقته."
      }
     ]
    },
@@ -8709,32 +10436,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل السادس · الميه",
     "sentences": [
      {
-      "en": "Miller took the dog north by boat, and the boat left from a small harbour two days later.",
-      "ar": "ميلر خد الكلب شمال بالمركب، والمركب سابت من مينا صغير بعدها بيومين."
+      "en": "Miller took the dog north by boat, leaving from a small harbour two days later, a departure neither Irvine nor Madge could accept as final.",
+      "ar": "ميلر خد الكلب شمال بالمركب، وساب من مينا صغير بعدها بيومين، رحيل محدش في إيرفين ومادج قدر يقبله كنهائي.",
+      "p": 1
      },
      {
-      "en": "Irvine and Madge went down to the harbour, because Madge said that she would not spend the rest of her life wondering.",
-      "ar": "إيرفين ومادج نزلوا المينا، لأن مادج قالت إنها مش هتصرف باقي عمرها وهي بتتساءل."
+      "en": "They went down to the harbour, because Madge would not spend her life wondering, an uncertainty she found unbearable.",
+      "ar": "نزلوا المينا، لأن مادج ما كانتش هتصرف عمرها وهي بتتساءل، عدم يقين لقته لا يُحتمل."
      },
      {
-      "en": "The dog was on the deck, and he saw them, and he began to move before anybody had called him.",
-      "ar": "الكلب كان على السطح، وشافهم، وبدأ يتحرك قبل ما حد يناديه."
+      "en": "The dog was on deck; he saw them and began to move before anybody had called him, his decision apparently already made.",
+      "ar": "الكلب كان على السطح؛ وشافهم وبدأ يتحرك قبل ما حد يناديه، وقراره باين إنه اتاخد أصلًا."
      },
      {
-      "en": "He jumped into the water, and the water was cold, and he swam towards the harbour with the persistence of an animal that had decided.",
-      "ar": "نط في الميه، والميه كانت باردة، وعام ناحية المينا بإصرار حيوان قرر."
+      "en": "He jumped into cold water and swam towards the harbour with the determination of an animal that had decided, clearly and finally.",
+      "ar": "نط في ميه باردة وعام ناحية المينا بإصرار حيوان قرر، بلا شك ونهائيًا.",
+      "p": 1
      },
      {
-      "en": "Miller stood at the rail and watched, and then he laughed and waved, and he did not call the dog back.",
-      "ar": "ميلر وقف على السور وبص، وبعدين ضحك ولوى بإيده، وماشدّش الكلب يرجع."
+      "en": "Miller stood at the rail watching, then laughed and waved, and did not call the dog back, acknowledging an outcome he could not alter.",
+      "ar": "ميلر وقف على السور يبص، وبعدين ضحك ولوى بإيده، وماشدّش الكلب يرجع، معترفًا بنتيجة ما يقدرش يغيرها."
      },
      {
-      "en": "The dog came out of the water, shook himself over Madge's shoes, and lay down at her feet, exhausted but settled.",
-      "ar": "الكلب خرج من الميه، نفض نفسه على جزم مادج، واتمدد عند رجليها."
+      "en": "The dog came out of the water, shook himself over Madge's shoes, and lay at her feet, exhausted but settled, his restlessness gone.",
+      "ar": "الكلب خرج من الميه، نفض نفسه على جزم مادج، واتمدد عند رجليها، منهك بس مستقر، واضطرابه راح."
      },
      {
-      "en": "Irvine said nothing at all, and he never mentioned the collar, the plate or the word ownership again, and he was content.",
-      "ar": "إيرفين مقالش أي حاجة خالص، وعمره ما ذكر الطوق ولا اللوحة ولا كلمة ملكية تاني."
+      "en": "Irvine said nothing, never mentioned collar, plate, or ownership again, and was content: the principle, at last, was understood.",
+      "ar": "إيرفين مقالش أي حاجة، وعمره ما ذكر الطوق ولا اللوحة ولا الملكية تاني، وكان راضي: والمبدأ، أخيرًا، اتفهم."
      }
     ]
    }
@@ -8759,16 +10488,16 @@ var STORIES_C1_NEW = [
    "was": "كان",
    "looking": "بيبص",
    "for": "لـ / عشان",
-   "walt": "والت (اسم)",
-   "irvine": "إيرفين (اسم)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
    "his": "بتاعه",
    "wife": "مرات",
-   "madge": "مادج (اسم)",
+   "madge": "اسم علم (مادج)",
    "lived": "عاش",
    "small": "صغير",
    "farm": "مزرعة",
    "in": "في / جوه",
-   "california": "كاليفورنيا",
+   "california": "اسم علم (كاليفورنيا)",
    "life": "حياة",
    "calm": "هادي",
    "ordered": "يطلب / ترتيب",
@@ -8921,9 +10650,9 @@ var STORIES_C1_NEW = [
    "greeting": "تحية",
    "nothing": "ولا حاجة",
    "human": "إنساني / بشري",
-   "skiff": "سكيف (اسم)",
-   "miller": "ميلر (اسم)",
-   "klondike": "كلوندايك (منطقة)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
    "explained": "شرح",
    "lost": "خسر / ضاع",
    "years": "سنين",
@@ -9060,7 +10789,91 @@ var STORIES_C1_NEW = [
    "all": "كل",
    "mentioned": "ذكر",
    "again": "تاني",
-   "content": "محتوى / راضي"
+   "content": "محتوى / راضي",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "seemingly": "ظاهريًا",
+   "customary": "معتاد",
+   "caution": "حذر",
+   "lengthy": "طويل",
+   "uncertain": "غير متأكد",
+   "negotiation": "تفاوض",
+   "distinctive": "مميز",
+   "grace": "نعمة / رشاقة",
+   "unquestionably": "بلا شك",
+   "loyalty": "وفاء",
+   "intense": "شديد",
+   "tranquil": "هادئ",
+   "perspective": "منظور",
+   "evidently": "من الواضح",
+   "altered": "يغيّر",
+   "assertion": "تأكيد",
+   "notably": "بشكل ملحوظ",
+   "distinction": "تمييز / فرق",
+   "evaluate": "يقيم",
+   "considerable": "كبير",
+   "significance": "أهمية",
+   "mutual": "متبادل",
+   "beyond": "أبعد من",
+   "claim": "يدّعي / مطالبة",
+   "hesitation": "تردد",
+   "hardship": "مشقة",
+   "persuasive": "مقنع",
+   "liar": "كذّاب",
+   "stretched": "إطالة (تمارين شد)",
+   "nor": "ولا",
+   "adequate": "كافي",
+   "criterion": "معيار",
+   "evident": "واضح",
+   "innocent": "بريء",
+   "moderate": "معتدل",
+   "proposition": "اقتراح",
+   "acknowledging": "يعترف بـ",
+   "uncertainty": "عدم يقين",
+   "witnessing": "شاهد",
+   "deepening": "يعمق",
+   "claimed": "يدّعي / مطالبة",
+   "principle": "مبدأ",
+   "dismiss": "يصرف / يرفض",
+   "voluntarily": "طوعًا",
+   "unbearable": "لا يُطاق",
+   "apparently": "على ما يبدو",
+   "determination": "إصرار",
+   "outcome": "نتيجة",
+   "alter": "يغيّر",
+   "restlessness": "قلق لا يهدأ"
   },
   "key": [
    {
@@ -9076,8 +10889,8 @@ var STORIES_C1_NEW = [
     "ar": "وقفة الجسم"
    },
    {
-    "w": "withdraw",
-    "ar": "ينسحب"
+    "w": "wolf",
+    "ar": "ذئب"
    },
    {
     "w": "tolerant",
@@ -9134,6 +10947,22 @@ var STORIES_C1_NEW = [
    {
     "w": "solely",
     "ar": "بس / فقط"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "uncertainty",
+    "ar": "عدم يقين"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
    }
   ],
   "lesson": {
@@ -9196,14 +11025,61 @@ var STORIES_C1_NEW = [
      "why": "towards = ناحية، وبتناسب الحركة المستمرة.",
      "word": "towards"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"wilderness\" mean?",
+     "options": [
+      "برية",
+      "منفصل / بارد",
+      "ملكية"
+     ],
+     "answer": 0,
+     "why": "wilderness = برية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"alert\" mean?",
+     "options": [
+      "ملكية",
+      "حذر / منتبه",
+      "منسحب / متحفظ"
+     ],
+     "answer": 1,
+     "why": "alert = حذر / منتبه، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"posture\" mean?",
+     "options": [
+      "منطقة / مجال",
+      "مضطرب",
+      "وقفة الجسم"
+     ],
+     "answer": 2,
+     "why": "posture = وقفة الجسم، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"wolf\" mean?",
+     "options": [
+      "ذئب",
+      "وقفة الجسم",
+      "منفصل / بارد"
+     ],
+     "answer": 0,
+     "why": "wolf = ذئب، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 902
  },
  {
   "id": "c1-white-elephant",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 10,
   "art": "office",
   "title": "The Stolen White Elephant",
   "titleAr": "الفيل الأبيض المسروق",
@@ -9219,8 +11095,12 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الهدية",
     "sentences": [
      {
-      "en": "The white elephant of Siam was a gift to the Queen of England, and it disappeared from a New York hotel within a day of arriving.",
-      "ar": "الفيل الأبيض بتاع سيام كان هدية لملكة إنجلترا، واختفى من فندق في نيويورك في أقل من يوم من وصوله."
+      "en": "The white elephant of Siam was a gift to the Queen of England.",
+      "ar": "الفيل الأبيض بتاع سيام كان هدية لملكة إنجلترا."
+     },
+     {
+      "en": "It disappeared from a New York hotel within a day of arriving.",
+      "ar": "واختفى من فندق في نيويورك في أقل من يوم من وصوله."
      },
      {
       "en": "The animal was sacred, valuable and entirely useless, which made the loss a diplomatic embarrassment of the first order.",
@@ -9896,7 +11776,7 @@ var STORIES_C1_NEW = [
   "id": "c1-town-poor",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 9,
+  "minutes": 12,
   "art": "winter",
   "title": "The Town Poor",
   "titleAr": "فقرا البلد",
@@ -9920,16 +11800,16 @@ var STORIES_C1_NEW = [
       "ar": "الطريق كان طيني، والحصان عجوز، والكلام كان عن الجو والقرايب وأسعار كل حاجة."
      },
      {
-      "en": "They were going to the Bray sisters, who had once been the most comfortable family in the district.",
-      "ar": "كانوا رايحين للأختين براي، اللي كانوا زمان أكتر عيلة مرتاحة في المنطقة."
+      "en": "They were going to see the Bray sisters, who had once been the most comfortable family in the district.",
+      "ar": "كانوا رايحين يشوفوا الأختين براي، اللي كانوا زمان أكتر عيلة مرتاحة في المنطقة."
      },
      {
       "en": "The sisters had lost their money years before, and the municipal authority now paid for their housing with the Johnsons.",
       "ar": "الأختين خسروا فلوسهم من سنين، والسلطة المحلية بقت بتدفع إسكانهم عند عيلة جونسون."
      },
      {
-      "en": "The arrangement was legal, cheap and entirely without any provision for dignity.",
-      "ar": "الترتيب كان قانوني ورخيص ومن غير أي بند للكرامة."
+      "en": "The arrangement was legal, cheap and entirely without any provision for dignity, a fact whose significance nobody had acknowledged.",
+      "ar": "الترتيب كان قانوني ورخيص ومن غير أي بند للكرامة، وهي حقيقة محدش اعترف بأهميتها."
      },
      {
       "en": "Miss Wright said she had heard that the household was not satisfactory, and Mrs Trimble said she had heard the same.",
@@ -9938,6 +11818,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Neither of them said what they thought, because in that country a strong opinion was usually delivered as a question.",
       "ar": "ولا واحدة فيهم قالت اللي بتفكر فيه، لأن في الريف ده الرأي القوي بيتقال عادةً على شكل سؤال."
+     },
+     {
+      "en": "From their perspective, hesitation was politeness; from the sisters' perspective, it was simply another form of isolation.",
+      "ar": "من منظورهم، التردد كان أدب؛ ومن منظور الأختين، كان مجرد شكل تاني من العزلة."
      }
     ]
    },
@@ -9957,6 +11841,10 @@ var STORIES_C1_NEW = [
       "ar": "هدومهم كانت نضيفة بس رقيقة، وإيديهم باردة، والأخت الصغيرة اعتذرت مرتين عن الأوضة."
      },
      {
+      "en": "The apology itself was a burden, imposed by criteria of respectability that poverty had made inadequate.",
+      "ar": "الاعتذار نفسه كان عبء، فرضته معايير احترام الفقر خلاها غير كافية."
+     },
+     {
       "en": "Mrs Johnson explained, without being asked, that times were hard and that the town paid less than people imagined.",
       "ar": "مسز جونسون شرحت، من غير ما حد يسأل، إن الأيام صعبة وإن البلد بيدفع أقل مما الناس متخيلة."
      },
@@ -9971,6 +11859,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Mrs Trimble asked about their health, their sleep and their food, and each answer was shorter than the question.",
       "ar": "مسز تريمبل سألت عن صحتهم ونومهم وأكلهم، وكل إجابة كانت أقصر من السؤال."
+     },
+     {
+      "en": "Reluctance governed every reply, because acknowledgement of need carried its own humiliation.",
+      "ar": "التردد حكم كل رد، لأن الاعتراف بالاحتياج كان ليه إذلاله الخاص."
      }
     ]
    },
@@ -9990,6 +11882,10 @@ var STORIES_C1_NEW = [
       "ar": "مسز تريمبل ردت إن واجب البلد إنه يخلي الناس عايشة، وإن محدش قال أكتر من كده."
      },
      {
+      "en": "That principle, examined closely, was inadequate: survival without dignity was provision in name only.",
+      "ar": "المبدأ ده، لما يتبص له عن قرب، كان غير كافٍ: البقاء من غير كرامة كان توفير بالاسم بس."
+     },
+     {
       "en": "They worked out the arithmetic together: what the town paid, what the Johnsons kept, and what was left.",
       "ar": "حسبوا الحساب مع بعض: البلد بيدفع كام، وجونسون بياخدوا كام، ويفضل كام."
      },
@@ -9998,12 +11894,16 @@ var STORIES_C1_NEW = [
       "ar": "الأرقام مكانتش قاسية في حد ذاتها؛ كانت صغيرة أوي إنها تغطي التدفية والأكل والكرامة في نفس الوقت."
      },
      {
-      "en": "Miss Wright said that this was not neglect by a person but neglect by a system.",
-      "ar": "مس رايت قالت إن ده مش إهمال من شخص لكن إهمال من نظام."
+      "en": "Miss Wright said that this was not neglect by a person but neglect by a system, whose criteria nobody owned.",
+      "ar": "مس رايت قالت إن ده مش إهمال من شخص لكن إهمال من نظام، معاييره محدش بيملكها."
      },
      {
       "en": "Mrs Trimble said that a system is only a name for a group of people who could each do one small thing.",
       "ar": "مسز تريمبل قالت إن النظام مجرد اسم لمجموعة ناس كل واحد فيهم يقدر يعمل حاجة صغيرة."
+     },
+     {
+      "en": "The insight was uncomfortable precisely because it acknowledged individual responsibility inside administrative neglect.",
+      "ar": "النظرة الثاقبة كانت مزعجة بالظبط لأنها اعترفت بمسؤولية فردية جوه إهمال إداري."
      }
     ]
    },
@@ -10023,6 +11923,10 @@ var STORIES_C1_NEW = [
       "ar": "قال إن أي بيت مؤهل يقدر ياخد دعم صغير، بس الورق بياخد أسابيع."
      },
      {
+      "en": "The criteria were not unreasonable in themselves; their outcome, however, was uncertainty for people with no margin.",
+      "ar": "المعايير مكانتش غير معقولة في حد ذاتها؛ نتيجتها، مع ذلك، كانت عدم يقين لناس ماعندهمش هامش."
+     },
+     {
       "en": "She asked whether two elderly women were expected to spend those weeks in the cold, and he did not answer.",
       "ar": "سألت إذا كان المتوقع إن ستين كبار يقضوا الأسابيع دي في البرد، ومجاوبش."
      },
@@ -10037,6 +11941,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Mrs Trimble thanked him and left, and she understood that this was how most things in the world were done.",
       "ar": "مسز تريمبل شكرته ومشيت، وفهمت إن ده إزاي معظم حاجات الدنيا بتتعمل."
+     },
+     {
+      "en": "It was a small acknowledgement, but its significance exceeded the administrative act that contained it.",
+      "ar": "كان اعتراف صغير، بس أهميته فاقت الفعل الإداري اللي احتواه."
      }
     ]
    },
@@ -10048,8 +11956,12 @@ var STORIES_C1_NEW = [
       "ar": "الدعم وصل في مارس، وكان صغير، وكان كفاية إنهم ينقلوا الأختين لبيت أحسن."
      },
      {
-      "en": "Miss Wright found the house herself, and Mrs Trimble paid for the cart solely because nobody else would, and neither of them mentioned it afterwards.",
-      "ar": "مس رايت لقيت البيت بنفسها، ومسز تريمبل دفعت تمن العربية، ومحدش فيهم ذكر الموضوع بعدين."
+      "en": "Miss Wright found the house herself, and Mrs Trimble paid for the cart solely because nobody else would.",
+      "ar": "مس رايت لقيت البيت بنفسها، ومسز تريمبل دفعت تمن العربية بس لأن محدش تاني كان هيدفع."
+     },
+     {
+      "en": "Neither of them mentioned it afterwards, a refusal of credit that matched the sisters' own reluctance.",
+      "ar": "محدش فيهم ذكر الموضوع بعدين، رفض للفضل طابق تردد الأختين نفسه."
      },
      {
       "en": "The new room had a stove, two windows and a door that closed properly, and the sisters called it luxury.",
@@ -10070,6 +11982,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Mrs Trimble wrote one line in her diary that night: the whole business cost less than a new coat.",
       "ar": "مسز تريمبل كتبت سطر واحد في مذكراتها الليلة دي: الحكاية كلها كلفت أقل من بالطو جديد."
+     },
+     {
+      "en": "The outcome was modest, and precisely therefore it exposed how inadequate the previous provision had been.",
+      "ar": "النتيجة كانت متواضعة، وبالظبط عشان كده كشفت قد إيه التوفير اللي قبله كان غير كافٍ."
      }
     ]
    },
@@ -10089,8 +12005,8 @@ var STORIES_C1_NEW = [
       "ar": "حمل الدفع ده وقع على ناس ماعندهمش سلطة وعندهم وقت قليل جدًا."
      },
      {
-      "en": "Jewett's insight is not that the poor are unfortunate but that they are inconvenient.",
-      "ar": "مقصود جيويت مش إن الفقرا تعساء لكن إنهم مزعجين للنظام."
+      "en": "Jewett's insight is not that the poor are unfortunate but that they are inconvenient, a significance the town preferred not to acknowledge.",
+      "ar": "نظرة جيويت الثاقبة مش إن الفقرا تعساء لكن إنهم مزعجين، وهي أهمية البلد فضّلت ما تعترفش بيها."
      },
      {
       "en": "A town can provide housing and still fail at well-being, and the difference is measured in details.",
@@ -10103,21 +12019,25 @@ var STORIES_C1_NEW = [
      {
       "en": "That refusal is the whole moral, and it is smaller and more useful than a lecture about charity.",
       "ar": "الرفض ده هو العبرة كلها، وهو أصغر وأنفع من محاضرة عن الصدقة."
+     },
+     {
+      "en": "It is a principle of attention: evaluate the provision, acknowledge the neglect, and insist on an outcome with dignity.",
+      "ar": "هو مبدأ انتباه: قيّم التوفير، اعترف بالإهمال، وأصر على نتيجة بكرامة."
      }
     ]
    }
   ],
   "gloss": {
    "mrs": "المدام",
-   "trimble": "تريمبل (اسم)",
+   "trimble": "تريمبل (اسم علم)",
    "and": "و",
    "miss": "يفوت / يفتقد",
-   "rebecca": "ريبيكا (اسم)",
-   "wright": "رايت (اسم)",
+   "rebecca": "ريبيكا (اسم علم)",
+   "wright": "رايت (اسم علم)",
    "drove": "ساق",
    "along": "على طول",
    "the": "أداة تعريف (الـ)",
-   "hampden": "هامبدن (اسم)",
+   "hampden": "هامبدن (اسم علم)",
    "road": "طريق",
    "one": "واحد",
    "spring": "ربيع",
@@ -10145,7 +12065,7 @@ var STORIES_C1_NEW = [
    "everything": "كل حاجة",
    "were": "كانوا",
    "going": "ماشي",
-   "bray": "براي (اسم)",
+   "bray": "براي (اسم علم)",
    "sisters": "أخت",
    "who": "اللي / مين",
    "once": "مرة",
@@ -10165,7 +12085,7 @@ var STORIES_C1_NEW = [
    "paid": "دفع",
    "housing": "إسكان",
    "with": "مع",
-   "johnsons": "عيلة جونسون",
+   "johnsons": "عيلة جونسون (اسم علم)",
    "arrangement": "ترتيب",
    "legal": "قانوني",
    "cheap": "رخيص",
@@ -10396,7 +12316,7 @@ var STORIES_C1_NEW = [
    "story": "قصة",
    "does": "يعمل",
    "reform": "إصلاح",
-   "jewett": "جيويت (اسم)",
+   "jewett": "جيويت (اسم علم)",
    "pretend": "يتظاهر",
    "ends": "نهاية / ينتهي",
    "warm": "دافي",
@@ -10434,7 +12354,32 @@ var STORIES_C1_NEW = [
    "smaller": "صغير",
    "useful": "مفيد",
    "lecture": "محاضرة",
-   "charity": "جمعية خيرية"
+   "charity": "جمعية خيرية",
+   "humiliation": "إذلال",
+   "reluctance": "تردد",
+   "respectability": "احترام / وجاهة",
+   "criteria": "معايير",
+   "significance": "أهمية",
+   "acknowledge": "يعترف بـ",
+   "inadequate": "غير كافٍ",
+   "perspective": "منظور",
+   "hesitation": "تردد",
+   "poverty": "فقر",
+   "governed": "يحكم",
+   "principle": "مبدأ",
+   "examined": "يفحص",
+   "survival": "بقاء",
+   "precisely": "بالظبط",
+   "responsibility": "مسؤولية",
+   "administrative": "إداري",
+   "unreasonable": "غير معقول",
+   "outcome": "نتيجة",
+   "uncertainty": "عدم يقين",
+   "margin": "هامش",
+   "exceeded": "يتجاوز",
+   "modest": "نمط",
+   "exposed": "يكشف / يعرض",
+   "evaluate": "يقيم"
   },
   "key": [
    {
@@ -10478,8 +12423,8 @@ var STORIES_C1_NEW = [
     "ar": "حمل / عبء"
    },
    {
-    "w": "well-being",
-    "ar": "رفاهية"
+    "w": "they",
+    "ar": "هم"
    },
    {
     "w": "refusal",
@@ -10508,6 +12453,22 @@ var STORIES_C1_NEW = [
    {
     "w": "insight",
     "ar": "نظرة ثاقبة"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "inadequate",
+    "ar": "غير كافٍ"
    }
   ],
   "lesson": {
@@ -10570,14 +12531,61 @@ var STORIES_C1_NEW = [
      "why": "less than = أقل من.",
      "word": "than"
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"municipal\" mean?",
+     "options": [
+      "بلدي / محلي",
+      "رفض",
+      "إصلاح"
+     ],
+     "answer": 0,
+     "why": "municipal = بلدي / محلي، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"provision\" mean?",
+     "options": [
+      "نظرة ثاقبة",
+      "توفير / بند",
+      "عزلة"
+     ],
+     "answer": 1,
+     "why": "provision = توفير / بند، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"deprived\" mean?",
+     "options": [
+      "عزلة",
+      "بس / فقط",
+      "محروم"
+     ],
+     "answer": 2,
+     "why": "deprived = محروم، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"neglect\" mean?",
+     "options": [
+      "إهمال",
+      "حمل / عبء",
+      "فهموا"
+     ],
+     "answer": 0,
+     "why": "neglect = إهمال، من كلمات القصة."
+    }
    ]
-  }
+  },
+  "words": 969
  },
  {
   "id": "c1-clockmaker",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 6,
   "art": "window",
   "title": "The Clockmaker",
   "titleAr": "مصلّح الساعات",
@@ -10586,28 +12594,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · المحل",
     "sentences": [
      {
-      "en": "For thirty-one years, Younis had repaired the clocks of a town that had never learned to be on time.",
-      "ar": "إحدى وثلاثين سنة أصلح يونس ساعات بلدة لم تتعلم قط أن تكون في الموعد."
+      "en": "For thirty-one years Younis had repaired the clocks of a town that had never learned to be on time, a somewhat unusual distinction.",
+      "ar": "حداشر وتلاتين سنة يونس صلّح ساعات بلد عمرها ما اتعلمت تكون في الميعاد، تميّز ممل إلى حد ما.",
+      "p": 1
      },
      {
-      "en": "His shop stood at the corner of the market, four metres wide, and smelled of brass and oil.",
-      "ar": "وكان دكانه عند زاوية السوق، عرضه أربعة أمتار، وتفوح منه رائحة النحاس والزيت."
+      "en": "His shop stood at the market corner, four metres wide, smelling of brass and oil, its shelves crowded with other people's neglected time.",
+      "ar": "دكانه كان عند ناصية السوق، عرضه أربع متر، وريحته نحاس وزيت، وأرففه زحمة بوقت الناس المهمل."
      },
      {
-      "en": "People brought him watches that had stopped, and he returned them working, and they were grateful for a week.",
-      "ar": "كان الناس يحضرون إليه ساعات توقفت، فيعيدها تعمل، فيشكرونه أسبوعاً."
+      "en": "People brought him stopped watches; he returned them working, and they were grateful, notably, for about a week.",
+      "ar": "الناس كانت تجيبله ساعات وقفت؛ فيرجّعها ماشية، وامتنانهم، بشكل ملحوظ، نادرًا ما كان يعيش الأسبوع."
      },
      {
-      "en": "The town clock, above the municipality building, had been wrong for eleven years.",
-      "ar": "أما ساعة البلدة، فوق مبنى البلدية، فكانت خاطئة منذ أحد عشر عاماً."
+      "en": "The town clock above the municipality building had been wrong for eleven years, a public inaccuracy nobody seemed inclined to rectify.",
+      "ar": "ساعة البلد فوق مبنى البلدية كانت غلط من حداشر سنة، غلط علني محدش باين إنه ميال يصلحه.",
+      "p": 1
      },
      {
-      "en": "Nobody repaired it, and nobody complained about it either.",
-      "ar": "لم يصلحها أحد، ولم يشكُ منها أحد أيضاً."
+      "en": "Nobody repaired it, and nobody complained either; the town had become accustomed to its own unreliable habits.",
+      "ar": "محدش صلّحها، ومحدش اشتكى كمان؛ البلد اتعودت على عدم انتظامها هي."
      },
      {
-      "en": "Younis had been asked three times, and had found three different reasons to refuse.",
-      "ar": "وقد سُئل يونس ثلاث مرات، فوجد ثلاثة أسباب مختلفة للرفض."
+      "en": "Younis had been asked three times and had found three distinct reasons to refuse, each more persuasive than the last.",
+      "ar": "يونس اتسأل تلات مرات ولقى تلات أسباب مختلفة للرفض، كل واحد مقنع أكتر من اللي قبله."
      }
     ]
    },
@@ -10615,28 +12625,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · العرض",
     "sentences": [
      {
-      "en": "In the spring the mayor came to the shop himself, which he had never done before.",
-      "ar": "في الربيع جاء رئيس البلدية إلى الدكان بنفسه، وهو ما لم يفعله من قبل."
+      "en": "In spring the mayor came to the shop himself, which he had never done before, an indication of how much the matter now meant.",
+      "ar": "في الربيع العمدة جه الدكان بنفسه، وده عمره ما عمله قبل كده، علامة على قد إيه الموضوع بقى مهم.",
+      "p": 1
      },
      {
-      "en": "He offered Younis a fair price, a written contract, and the thanks of the town.",
-      "ar": "وعرض على يونس سعراً منصفاً، وعقداً مكتوباً، وشكر البلدة."
+      "en": "He offered a fair price, a written contract, and the town's thanks: a comprehensive, if somewhat impersonal, offer.",
+      "ar": "عرض سعر عادل، وعقد مكتوب، وشكر البلد: عرض شامل، وإن كان غير شخصي إلى حد ما."
      },
      {
       "en": "\"It is a small job for a man like you,\" the mayor said, looking at the wall of clocks.",
-      "ar": "قال الرئيس وهو ينظر إلى حائط الساعات: «إنها مهمة صغيرة لرجل مثلك»."
+      "ar": "«دي شغلانة صغيرة لراجل زيك،» قال العمدة، وهو بيبص على حيطة الساعات."
      },
      {
-      "en": "Younis said he would think about it, and he did think about it, for a week.",
-      "ar": "قال يونس إنه سيفكر، وفكّر فعلاً، أسبوعاً كاملاً."
+      "en": "Younis said he would think about it, and did, carefully, for a week, evaluating every consequence.",
+      "ar": "يونس قال إنه هيفكر، وفكّر فعلًا، بضمير، أسبوع، بيقيّم كل نتيجة.",
+      "p": 1
      },
      {
-      "en": "What he did not say was that half his income came from watches that people forgot because the town clock was wrong.",
-      "ar": "أما ما لم يقله فهو أن نصف دخله كان من ساعات نسيها الناس لأن ساعة البلدة خاطئة."
+      "en": "What he did not say was that half his income derived from watches forgotten because the town clock was wrong.",
+      "ar": "اللي ما قالهوش إن نص دخله جاي من ساعات بتتنسى لأن ساعة البلد غلط."
      },
      {
-      "en": "He was not a dishonest man; he was a man with a shop.",
-      "ar": "لم يكن رجلاً غير شريف؛ كان رجلاً يملك دكاناً."
+      "en": "He was not a dishonest man.",
+      "ar": "ما كانش راجل مش أمين."
+     },
+     {
+      "en": "He was a man with a shop, and the distinction, though convenient, was not entirely false.",
+      "ar": "كان راجل عنده دكان، والفرق، مع إنه مريح، ما كانش غلط تمامًا."
      }
     ]
    },
@@ -10644,28 +12660,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · القرار",
     "sentences": [
      {
-      "en": "On the seventh day he took his tools and climbed the stairs of the municipality building.",
-      "ar": "في اليوم السابع حمل أدواته وصعد درج مبنى البلدية."
+      "en": "On the seventh day he took his tools and climbed the municipality stairs, having finally acknowledged what principle required.",
+      "ar": "في اليوم السابع خد عدّته وطلع سلم البلدية، بعد ما اعترف أخيرًا المبدأ بيطلب إيه.",
+      "p": 1
      },
      {
-      "en": "The mechanism was rusted, and it took him four hours to make the hands move again.",
-      "ar": "كانت الآلية مصدئة، واستغرق منه أربع ساعات أن يعيد العقارب إلى الحركة."
+      "en": "The mechanism was rusted; restoring its component parts to movement took him four tedious hours.",
+      "ar": "الماكينة كانت مصدية؛ وإرجاع أجزائها للحركة خد منه أربع ساعات مملة."
      },
      {
-      "en": "When he came down, a small crowd was standing in the square, looking up.",
-      "ar": "وحين نزل، كانت جماعة صغيرة تقف في الساحة وتنظر إلى أعلى."
+      "en": "When he came down, a small crowd stood in the square, looking up with an unfamiliar, shared attention.",
+      "ar": "لما نزل، كان فيه زحمة صغيرة واقفة في الميدان، بيبصوا فوق بانتباه جماعي غير مألوف."
      },
      {
       "en": "An old woman said, loudly enough for everyone to hear, that now she would know when to take her medicine.",
-      "ar": "قالت امرأة عجوز، بصوت سمعه الجميع، إنها ستعرف الآن متى تأخذ دواءها."
+      "ar": "ست عجوزة قالت، بصوت عالي كفاية عشان الكل يسمع، إنها بقت تعرف تاخد دواها إمتى.",
+      "p": 1
      },
      {
-      "en": "Younis stood there with his bag in his hand and felt something he had not expected.",
-      "ar": "وقف يونس هناك وحقيبته في يده وشعر بشيء لم يكن يتوقعه."
+      "en": "Younis stood there, bag in hand, feeling something he had not anticipated and could not immediately classify.",
+      "ar": "يونس وقف هناك، وشنطته في إيده، وحاسس بحاجة ما كانش متوقعها ومش قادر يصنفها على طول."
      },
      {
-      "en": "It was not pride, and it was not shame, but it was close to both.",
-      "ar": "لم يكن كبرياءً ولا خجلاً، لكنه كان قريباً من الاثنين."
+      "en": "It was not pride, and it was not shame, but it was close to both, and considerably more lasting.",
+      "ar": "ما كانش كِبر، وما كانش عار، بس كان قريب من الاتنين، وأدوم منهم بكتير."
      }
     ]
    },
@@ -10674,33 +12692,39 @@ var STORIES_C1_NEW = [
     "sentences": [
      {
       "en": "That winter his income fell by a third, as he had known it would.",
-      "ar": "في ذلك الشتاء هبط دخله بالثلث، كما كان يعلم أنه سيحدث."
+      "ar": "الشتا دي دخله قلّ بالتلت، زي ما كان عارف إنه هيحصل.",
+      "p": 1
      },
      {
-      "en": "He sold two of his own clocks, and he stopped repairing the third, which had belonged to his father.",
-      "ar": "باع ساعتين من ساعاته، وتوقف عن إصلاح الثالثة التي كانت لأبيه."
+      "en": "The outcome was neither surprising nor, somehow, a matter for regret.",
+      "ar": "والنتيجة ما كانتش مفاجئة ولا، بشكل ما، مؤسفة."
      },
      {
-      "en": "In March the mayor came back, this time with a smaller envelope and a larger request: the school's clock.",
-      "ar": "في مارس عاد الرئيس، هذه المرة بمظروف أصغر وطلب أكبر: ساعة المدرسة."
+      "en": "He sold two of his own clocks and stopped repairing the third, his father's, whose mechanism he could not bear to modify.",
+      "ar": "باع ساعتين من ساعاته وبطّل يصلّح التالتة، بتاعة أبوه، اللي ماكينتها ما قدرش يتحمل يعدّلها."
      },
      {
-      "en": "Younis repaired it in one afternoon and refused payment.",
-      "ar": "أصلحها يونس في عصر واحد ورفض الأجر."
+      "en": "In March the mayor returned with a smaller envelope and a larger request: the school clock, whose inaccuracy affected numerous children.",
+      "ar": "في مارس العمدة رجع بظرف أصغر وطلب أكبر: ساعة المدرسة، اللي غلطها بيأثر على عيال كتير."
+     },
+     {
+      "en": "Younis repaired it in one afternoon and refused payment, a voluntary sacrifice the mayor seemed unable to evaluate.",
+      "ar": "يونس صلّحها في بعد ضهر واحد ورفض يتقاضى، تضحية تطوعية العمدة باين إنه مش قادر يقيّمها.",
+      "p": 1
      },
      {
       "en": "\"Why?\" the mayor asked, and Younis answered with the only sentence he had that was completely true.",
-      "ar": "سأله الرئيس: «لماذا؟» فأجاب يونس بالجملة الوحيدة التي كانت صحيحة تماماً."
+      "ar": "«ليه؟» سأل العمدة، ويونس رد بالجملة الوحيدة اللي كانت صح تمامًا."
      },
      {
-      "en": "\"Because children cannot wait eleven years to learn the time.\"",
-      "ar": "«لأن الأطفال لا يستطيعون انتظار أحد عشر عاماً ليعرفوا الوقت»."
+      "en": "\"Because children cannot wait eleven years to learn the time.\" The principle, once stated, required no further explanation.",
+      "ar": "«لأن الولاد ما ينفعش يستنوا حداشر سنة يتعلموا الوقت». والمبدأ، بعد ما اتقال، ما احتاجش تبرير تاني."
      }
     ]
    }
   ],
   "gloss": {
-   "younis": "يونس (اسم)",
+   "younis": "اسم علم (يونس)",
    "repaired": "أصلح",
    "clocks": "ساعات",
    "on time": "في الموعد",
@@ -10734,7 +12758,86 @@ var STORIES_C1_NEW = [
    "shame": "خجل",
    "sold": "باع",
    "refused payment": "رفض الأجر",
-   "children": "أطفال"
+   "children": "أطفال",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "somewhat": "إلى حد ما",
+   "distinction": "تمييز / فرق",
+   "neglected": "مهمل",
+   "notably": "بشكل ملحوظ",
+   "seldom": "نادرًا",
+   "survived": "يعيش / ينجو",
+   "inaccuracy": "عدم دقة",
+   "inclined": "مائل / نزّاع",
+   "rectify": "يصحح",
+   "accustomed": "معتاد",
+   "unreliable": "غير موثوق",
+   "distinct": "متميز",
+   "persuasive": "مقنع",
+   "indication": "دلالة",
+   "comprehensive": "شامل",
+   "impersonal": "غير شخصي",
+   "evaluating": "يقيم",
+   "consequence": "نتيجة",
+   "derived": "يستمد",
+   "entirely": "بالكامل",
+   "acknowledged": "يعترف بـ",
+   "principle": "مبدأ",
+   "restoring": "يعيد / يرمم",
+   "component": "مكون",
+   "tedious": "ممل",
+   "unfamiliar": "غير مألوف",
+   "anticipated": "يتوقع",
+   "classify": "يصنف",
+   "considerably": "بشكل كبير",
+   "outcome": "نتيجة",
+   "neither": "ولا واحد",
+   "nor": "ولا",
+   "modify": "يعدل",
+   "affected": "يؤثر على",
+   "numerous": "عديد",
+   "voluntary": "تطوعي",
+   "sacrifice": "تضحية",
+   "evaluate": "يقيم",
+   "stated": "حالة"
   },
   "key": [
    {
@@ -10776,6 +12879,22 @@ var STORIES_C1_NEW = [
    {
     "w": "grateful",
     "ar": "شاكرين"
+   },
+   {
+    "w": "inaccuracy",
+    "ar": "عدم دقة"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
    }
   ],
   "lesson": {
@@ -10820,17 +12939,64 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did Younis repair the school clock for free?",
      "answer": "Because children should not lose years of learning because of a clock that does not work."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"municipality\" mean?",
+     "options": [
+      "بلدية",
+      "دخل",
+      "آلية"
+     ],
+     "answer": 0,
+     "why": "municipality = بلدية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"mechanism\" mean?",
+     "options": [
+      "بلدية",
+      "آلية",
+      "مصدئة"
+     ],
+     "answer": 1,
+     "why": "mechanism = آلية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"rusted\" mean?",
+     "options": [
+      "غير شريف",
+      "رئيس البلدية",
+      "مصدئة"
+     ],
+     "answer": 2,
+     "why": "rusted = مصدئة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"contract\" mean?",
+     "options": [
+      "عقد",
+      "خجل",
+      "كبرياء"
+     ],
+     "answer": 0,
+     "why": "contract = عقد، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 16
+  "order": 16,
+  "words": 471
  },
  {
   "id": "c1-committee",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 6,
   "art": "window",
   "title": "The Committee",
   "titleAr": "اللجنة",
@@ -10839,28 +13005,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الجلسة",
     "sentences": [
      {
-      "en": "The committee met on the first Tuesday of every month, in a room with no windows and too much light.",
-      "ar": "كانت اللجنة تجتمع في أول ثلاثاء من كل شهر، في غرفة بلا نوافذ وفيها ضوء أكثر من اللازم."
+      "en": "The committee met on the first Tuesday of every month, in a room without windows with excessive light and a somewhat impersonal atmosphere.",
+      "ar": "اللجنة كانت بتجتمع أول تلات من كل شهر، في أوضة من غير شبابيك ونورها زايد وجوها غير شخصي إلى حد ما.",
+      "p": 1
      },
      {
-      "en": "Samir had sat on it for two years, and in that time it had approved everything placed before it.",
-      "ar": "جلس سمير فيها سنتين، ولم ترفض خلالها شيئاً عُرض عليها."
+      "en": "Samir had sat on it two years, during which it had approved everything placed before it, seemingly without evaluating anything.",
+      "ar": "سمير قعد فيها سنتين، وفيهم وافقت على كل حاجة اتحطت قدامها، باين من غير ما تقيّم أي حاجة."
      },
      {
-      "en": "That morning the file concerned a factory that wanted to build beside the canal.",
-      "ar": "في ذلك الصباح كان الملف عن مصنع يريد البناء بجانب الترعة."
+      "en": "That morning's file concerned a factory proposing to build beside the canal, a development presented as unquestionably beneficial.",
+      "ar": "ملف الصبح ده كان عن مصنع بيقترح يبني جنب الترعة، مشروع متقدم على إنه مفيد بلا شك."
      },
      {
-      "en": "The papers said the factory would employ four hundred men.",
-      "ar": "قالت الأوراق إن المصنع سيوظّف أربعمئة رجل."
+      "en": "The papers said the factory would employ four hundred men, a figure repeated with notable confidence.",
+      "ar": "الأوراق قالت إن المصنع هيوظّف أربعمية راجل، رقم اتكرر بثقة ملحوظة.",
+      "p": 1
      },
      {
       "en": "The same papers, in an appendix nobody had printed, said it would also discharge into the canal.",
-      "ar": "والأوراق نفسها، في ملحق لم يطبعه أحد، قالت إنه سيصرف مياهه في الترعة أيضاً."
+      "ar": "نفس الأوراق، في ملحق محدش طبعه، قالت إنه هيصرف مياهه في الترعة كمان."
      },
      {
-      "en": "Samir read the appendix twice before the meeting began.",
-      "ar": "قرأ سمير الملحق مرتين قبل أن يبدأ الاجتماع."
+      "en": "Samir read the appendix twice, wrote two lines on his hand, and went in, reluctant yet determined to acknowledge what others omitted.",
+      "ar": "سمير قرا الملحق مرتين، كتب سطرين على إيده، ودخل، متردد بس مصمم يعترف باللي غيره سابوه."
      }
     ]
    },
@@ -10868,28 +13036,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · التصويت",
     "sentences": [
      {
-      "en": "The chairman spoke for eleven minutes about jobs, and for forty seconds about the canal.",
-      "ar": "تحدّث الرئيس إحدى عشرة دقيقة عن الوظائف، وأربعين ثانية عن الترعة."
+      "en": "The chairman spoke for eleven minutes about jobs, and for forty seconds about the canal: a selective allocation of attention.",
+      "ar": "الرئيس اتكلم حداشر دقيقة عن الوظايف، وأربعين ثانية عن الترعة: توزيع انتقائي للانتباه.",
+      "p": 1
      },
      {
       "en": "\"The technical points have been settled,\" he said, which was not the same as saying they were safe.",
-      "ar": "قال: «النقاط الفنية حُسمت»، وهذا ليس مثل القول إنها آمنة."
+      "ar": "قال: «النقاط الفنية اتحسمت»، وده مش زي ما يقول إنها آمنة."
      },
      {
       "en": "When the vote came, seven hands went up, and Samir's did not.",
-      "ar": "وحين جاء التصويت، ارتفعت سبع أيدٍ، ولم ترتفع يد سمير."
+      "ar": "لما جه التصويت، سبع إيدين اترفعوا، وإيد سمير لأ."
      },
      {
-      "en": "It was the first time in two years that anyone had abstained.",
-      "ar": "كانت أول مرة في سنتين يمتنع فيها أحد."
+      "en": "The outcome, for once, was not unanimous in appearance.",
+      "ar": "والنتيجة، لمرة، ما كانتش بالإجماع في الشكل."
+     },
+     {
+      "en": "It was the first time in two years that anyone had abstained, an occurrence the room received with visible discomfort.",
+      "ar": "دي كانت أول مرة في سنتين حد يمتنع، حدث الأوضة استقبلته بانزعاج واضح.",
+      "p": 1
      },
      {
       "en": "The room went quiet in a way that made his ears hot.",
-      "ar": "وسكتت الغرفة سكوتاً جعل أذنيه تحترقان."
+      "ar": "الأوضة سكتت بطريقة خلّت ودانه تحرق."
      },
      {
-      "en": "\"Is there a problem?\" the chairman asked, and Samir said that he would like the appendix discussed.",
-      "ar": "سأل الرئيس: «هل هناك مشكلة؟» فقال سمير إنه يريد مناقشة الملحق."
+      "en": "Silence, he discovered, can constitute a form of pressure.",
+      "ar": "واكتشف إن السكوت ممكن يبقى شكل من الضغط."
+     },
+     {
+      "en": "\"Is there a problem?\" the chairman asked, and Samir said that he would like the appendix discussed, specifically and in full.",
+      "ar": "الرئيس سأل: «في مشكلة؟» وسمير قال إنه عايز الملحق يتناقش، بشكل محدد وبالكامل."
      }
     ]
    },
@@ -10897,28 +13075,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · بعد الجلسة",
     "sentences": [
      {
-      "en": "Afterwards, in the corridor, two members told him he had been brave, and neither of them said it warmly.",
-      "ar": "بعدها، في الممر، قال له عضوان إنه كان شجاعاً، ولم يقلها أي منهما بحرارة."
+      "en": "Afterwards, in the corridor, two members called him brave, neither of them warmly; praise, evidently, has its own criteria.",
+      "ar": "بعدها في الطرقة، عضوين قالوله إنه شجاع، ومفيش واحد فيهم قالها بحرارة؛ والمدح، باين، له معاييره.",
+      "p": 1
      },
      {
-      "en": "A third told him that the canal was already polluted, which was true and irrelevant.",
-      "ar": "وقال ثالث إن الترعة ملوّثة أصلاً، وهذا صحيح ولا علاقة له بالموضوع."
+      "en": "A third told him the canal was already polluted, which was true and irrelevant, a distinction the committee preferred not to examine.",
+      "ar": "وتالت قاله إن الترعة ملوّثة أصلًا، وده صح وملهوش لازمة، فرق اللجنة فضّلت ما تفحصوش."
      },
      {
-      "en": "The file was approved, as everyone had known it would be.",
-      "ar": "وأُقرّ الملف، كما كان الجميع يعلم أنه سيُقرّ."
+      "en": "The file was approved, as everyone had known it would be; the procedure had been, in essence, a formality.",
+      "ar": "الملف اتوافق عليه، زي ما الكل كان عارف إنه هيحصل؛ والإجراء كان، في جوهره، شكلي."
      },
      {
-      "en": "Samir went home and slept badly, and in the morning he wrote a page of notes to himself.",
-      "ar": "عاد سمير إلى البيت ونام نائماً سيئاً، وفي الصباح كتب صفحة من الملاحظات لنفسه."
+      "en": "Samir went home, slept badly, and in the morning wrote a page of notes to himself, compiling what the minutes had omitted.",
+      "ar": "سمير رجع البيت، نام وحش، والصبح كتب صفحة ملاحظات لنفسه، بيجمع اللي المحضر سابه.",
+      "p": 1
      },
      {
-      "en": "He did not resign, and he did not become a hero.",
-      "ar": "لم يستقل، ولم يصبح بطلاً."
+      "en": "He did not resign, and he did not become a hero; both options seemed, in their way, somewhat dramatic.",
+      "ar": "ما استقالش، وما بقاش بطل؛ والاختيارين بانوا، بطريقتهم، مسرحيين إلى حد ما."
      },
      {
-      "en": "He simply began to print the appendices himself.",
-      "ar": "كل ما فعله أنه بدأ يطبع الملاحق بنفسه."
+      "en": "He simply began to print the appendices himself, at night, on the machine in the store room, thereby altering what the committee could ignore.",
+      "ar": "هو بس بدأ يطبع الملاحق بنفسه، بالليل، على الماكينة اللي في المخزن، وبكده غيّر اللي اللجنة تقدر تتجاهله."
+     },
+     {
+      "en": "The cleaner caught him once, at midnight.",
+      "ar": "عامل النضافة مسكه مرة، نص الليل."
+     },
+     {
+      "en": "He claimed to be fixing the machine, she did not believe him, and brought him tea.",
+      "ar": "قال إنه بيصلّح الماكينة، وهي ما صدقتوش، وجابتله شاي."
      }
     ]
    },
@@ -10926,34 +13114,36 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · السنة التالية",
     "sentences": [
      {
-      "en": "In October the canal water was tested by an independent laboratory, and the results were published.",
-      "ar": "في أكتوبر اختبر ماء الترعة معمل مستقل، ونُشرت النتائج."
+      "en": "In October the canal water was tested by an independent laboratory, and the results, notably, were published in full.",
+      "ar": "في أكتوبر مية الترعة اتفحصت في معمل مستقل، والنتايج، بشكل ملحوظ، اتنشرت بالكامل.",
+      "p": 1
      },
      {
-      "en": "The factory was given six months to build a treatment unit.",
-      "ar": "وأُعطي المصنع ستة أشهر لبناء وحدة معالجة."
+      "en": "The factory was given six months to build a treatment unit, a requirement its original proposal had somehow omitted.",
+      "ar": "المصنع اتداله ست شهور يبني وحدة معالجة، مطلب عرضه الأصلي سابه بشكل ما."
      },
      {
-      "en": "Nobody thanked Samir, and he did not expect them to.",
-      "ar": "ولم يشكر أحد سمير، ولم يكن يتوقع ذلك."
+      "en": "Nobody thanked Samir, and he did not expect them to; acknowledgement was not, he had learned, the committee's customary language.",
+      "ar": "محدش شكر سمير، وهو ما كانش متوقع حد يشكره؛ والاعتراف ما كانش، زي ما اتعلم، لغة اللجنة المعتادة."
      },
      {
-      "en": "But at the next meeting the chairman asked, before the vote, whether there were any appendices.",
-      "ar": "لكن في الاجتماع التالي سأل الرئيس، قبل التصويت، إن كانت هناك ملاحق."
+      "en": "But at the next meeting the chairman asked, before the vote, whether there were any appendices, and the implication was undeniable.",
+      "ar": "بس في الاجتماع اللي بعده الرئيس سأل، قبل التصويت، إذا كان فيه أي ملاحق، والمقصود كان واضح ما يتلخبطش.",
+      "p": 1
      },
      {
-      "en": "It was a small question, asked in a tired voice, and it changed the room.",
-      "ar": "كان سؤالاً صغيراً، قيل بصوت متعب، وغيّر الغرفة."
+      "en": "It was a small question, asked in a tired voice, and it changed the room more than any speech could have.",
+      "ar": "كان سؤال صغير، اتقال بصوت تعبان، وغيّر الأوضة أكتر من أي خطبة."
      },
      {
-      "en": "Samir went home that evening and slept well for the first time in months.",
-      "ar": "عاد سمير إلى البيت تلك الليلة ونام جيداً لأول مرة منذ شهور."
+      "en": "Samir went home that evening and slept well for the first time in months, the principle, at last, having become procedure.",
+      "ar": "سمير رجع البيت المسا ده ونام كويس لأول مرة من شهور، والمبدأ، أخيرًا، بقى إجراء."
      }
     ]
    }
   ],
   "gloss": {
-   "samir": "سمير (اسم)",
+   "samir": "اسم علم (سمير)",
    "committee": "لجنة",
    "approved": "أقرّت",
    "file": "ملف",
@@ -10982,7 +13172,97 @@ var STORIES_C1_NEW = [
    "treatment unit": "وحدة معالجة",
    "expect": "يتوقع",
    "tired voice": "صوت متعب",
-   "notes": "ملاحظات"
+   "notes": "ملاحظات",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "excessive": "مفرط",
+   "somewhat": "إلى حد ما",
+   "impersonal": "غير شخصي",
+   "seemingly": "ظاهريًا",
+   "evaluating": "يقيم",
+   "concerned": "قلق / اهتمام",
+   "proposing": "يقترح",
+   "unquestionably": "بلا شك",
+   "beneficial": "مفيد",
+   "notable": "بارز",
+   "confidence": "ثقة",
+   "reluctant": "متردد",
+   "determined": "يحدد",
+   "acknowledge": "يعترف بـ",
+   "omitted": "حذف / ترك",
+   "selective": "انتقائي",
+   "allocation": "تخصيص",
+   "outcome": "نتيجة",
+   "unanimous": "بالإجماع",
+   "occurrence": "حادثة",
+   "visible": "مرئي",
+   "discomfort": "عدم راحة",
+   "constitute": "يشكل",
+   "pressure": "ضغط",
+   "specifically": "تحديدًا",
+   "neither": "ولا واحد",
+   "praise": "يثني / مدح",
+   "evidently": "من الواضح",
+   "criteria": "معايير",
+   "distinction": "تمييز / فرق",
+   "examine": "يفحص",
+   "procedure": "إجراء",
+   "essence": "جوهر",
+   "formality": "رسمي",
+   "compiling": "يجمع / يحرر",
+   "dramatic": "مسرحي / درامي",
+   "simply": "ببساطة",
+   "appendices": "ملاحق",
+   "thereby": "وبذلك",
+   "altering": "يغيّر",
+   "ignore": "يتجاهل",
+   "claimed": "يدّعي / مطالبة",
+   "notably": "بشكل ملحوظ",
+   "treatment": "علاج / معاملة",
+   "proposal": "اقتراح",
+   "acknowledgement": "يعترف بـ",
+   "customary": "معتاد",
+   "implication": "تأثير / دلالة",
+   "undeniable": "لا ينكر",
+   "principle": "مبدأ"
   },
   "key": [
    {
@@ -11024,6 +13304,22 @@ var STORIES_C1_NEW = [
    {
     "w": "committee",
     "ar": "لجنة"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "implication",
+    "ar": "ما يعنيه ضمنيًا"
+   },
+   {
+    "w": "acknowledgement",
+    "ar": "اعتراف"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
    }
   ],
   "lesson": {
@@ -11068,17 +13364,64 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, what changed at the next meeting?",
      "answer": "The chairman asked about appendices before the vote, so the hidden information could no longer be ignored."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"appendix\" mean?",
+     "options": [
+      "ملحق",
+      "حُسمت",
+      "يستقيل"
+     ],
+     "answer": 0,
+     "why": "appendix = ملحق، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"abstained\" mean?",
+     "options": [
+      "ملوّثة",
+      "امتنع",
+      "يصرف"
+     ],
+     "answer": 1,
+     "why": "abstained = امتنع، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"irrelevant\" mean?",
+     "options": [
+      "وحدة معالجة",
+      "امتنع",
+      "لا علاقة له"
+     ],
+     "answer": 2,
+     "why": "irrelevant = لا علاقة له، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"discharge\" mean?",
+     "options": [
+      "يصرف",
+      "يستقيل",
+      "امتنع"
+     ],
+     "answer": 0,
+     "why": "discharge = يصرف، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 17
+  "order": 17,
+  "words": 506
  },
  {
   "id": "c1-translator",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 6,
   "art": "window",
   "title": "The Translator",
   "titleAr": "المترجم",
@@ -11087,28 +13430,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الغرفة",
     "sentences": [
      {
-      "en": "Youssef had translated for the hospital for six years, and he had learned to translate silence as well as words.",
-      "ar": "ترجم يوسف للمستشفى ست سنوات، وتعلّم أن يترجم الصمت كما يترجم الكلمات."
+      "en": "Youssef had translated for the hospital six years, learning to translate silence as well as words, and to perceive what hesitation hid.",
+      "ar": "يوسف ترجم للمستشفى ست سنين، واتعلم يترجم الصمت زي الكلام، ويدرك التردد مخبي إيه.",
+      "p": 1
      },
      {
-      "en": "He was called at eleven at night for a family that had arrived that morning from a city nobody in the building could place on a map.",
-      "ar": "استُدعي في الحادية عشرة ليلاً من أجل أسرة وصلت ذلك الصباح من مدينة لم يستطع أحد في المبنى تحديد موقعها على خريطة."
+      "en": "He was called at eleven at night for a family newly arrived from a city nobody could place on a map.",
+      "ar": "اتصلوا بيه حداشر بالليل عشان عيلة لسه واصلة من مدينة محدش عارف يحطها على الخريطة."
      },
      {
-      "en": "The father spoke quickly and without stopping, as if the words themselves were keeping him upright.",
-      "ar": "تحدّث الأب بسرعة ودون توقف، كأن الكلمات نفسها هي التي تُبقيه واقفاً."
+      "en": "The father spoke rapidly, without pause, as if the words themselves were keeping him upright and silence might admit the fear.",
+      "ar": "الأب اتكلم بسرعة، من غير وقفة، كأن الكلام لوحده مخليه واقف والسكوت ممكن يدخّل الخوف."
      },
      {
-      "en": "The doctor asked three questions, and Youssef turned them into six, because a direct question sounded like an accusation.",
-      "ar": "سأل الطبيب ثلاثة أسئلة، فحوّلها يوسف إلى ستة، لأن السؤال المباشر يبدو كاتهاماً."
+      "en": "The doctor asked three questions; Youssef turned them into six, because a direct question sounded like an accusation.",
+      "ar": "الدكتور سأل تلات أسئلة؛ ويوسف حوّلهم ستة، لأن السؤال المباشر بيبان زي اتهام.",
+      "p": 1
      },
      {
-      "en": "In the corridor the mother asked him a question he had no answer for: would her son walk again?",
-      "ar": "وفي الممر سألته الأم سؤالاً لا جواب له: هل سيمشي ابنها مرة أخرى؟"
+      "en": "In the corridor the mother asked what he could not answer: would her son walk again?",
+      "ar": "في الطرقة الأم سألت اللي ما يقدرش يجاوبه: ابنها هيمشي تاني؟"
      },
      {
-      "en": "He said what the doctor had said, word for word, and he watched her face close like a door.",
-      "ar": "قال ما قاله الطبيب، كلمة بكلمة، ورأى وجهها ينغلق كباب."
+      "en": "The uncertainty became, briefly, his.",
+      "ar": "وعدم اليقين بقى، للحظة، بتاعه."
+     },
+     {
+      "en": "He repeated the doctor word for word, watched her face close like a door, and grasped the limitation of literal accuracy.",
+      "ar": "كرر كلام الدكتور كلمة بكلمة، وشاف وشها بيتقفل زي باب، وفهم حدود الدقة الحرفية."
      }
     ]
    },
@@ -11116,28 +13465,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الصمت",
     "sentences": [
      {
-      "en": "For the next three days he came before his shift and sat with the boy, who was fourteen and had stopped speaking in any language.",
-      "ar": "في الأيام الثلاثة التالية كان يأتي قبل نوبته ويجلس مع الفتى، الذي كان في الرابعة عشرة وقد توقف عن الكلام بأي لغة."
+      "en": "For three days he arrived before his shift and sat with the boy, fourteen years old and silent in every language.",
+      "ar": "تلات أيام كان بييجي قبل شيفته ويقعد مع الولد، اللي عنده أربعتاشر سنة وساكت بكل اللغات.",
+      "p": 1
      },
      {
-      "en": "He did not try to make him talk; he described the hospital instead, the machines, the nurses, the food.",
-      "ar": "لم يحاول أن يجعله يتكلم؛ بل كان يصف له المستشفى: الأجهزة والممرضات والطعام."
+      "en": "He never pressed him to talk.",
+      "ar": "عمره ما ضغط عليه يتكلم."
      },
      {
-      "en": "On the fourth day the boy said one word in his own language, and Youssef did not translate it for anyone.",
-      "ar": "في اليوم الرابع قال الفتى كلمة واحدة بلغته، ولم يترجمها يوسف لأحد."
+      "en": "Instead he described the hospital, its machines, nurses, and food, demanding nothing in return.",
+      "ar": "بدل كده كان بيوصف المستشفى وأجهزتها وممرضاتها وأكلها، من غير ما يطلب حاجة في المقابل."
      },
      {
-      "en": "He told the doctor only that the boy had spoken, and the doctor wrote it down as a good sign.",
-      "ar": "أخبر الطبيب فقط أن الفتى تكلم، فكتب الطبيب ذلك كعلامة جيدة."
+      "en": "He brought biscuits once, was told off by a nurse, and brought them again: a minor act of opposition he declined to justify.",
+      "ar": "جاب بسكوت مرة، وممرضة زعّقت عليه، وجابه تاني: فعل معارضة صغير رفض يبرره."
      },
      {
-      "en": "The word had been \"home\", and Youssef was not sure the boy meant the place he had come from.",
-      "ar": "كانت الكلمة «بيت»، ولم يكن يوسف متأكداً أن الفتى يعني المكان الذي جاء منه."
+      "en": "On the fourth day the boy said one word in his own language, which Youssef translated for nobody.",
+      "ar": "في اليوم الرابع الولد قال كلمة واحدة بلغته، ويوسف ما ترجمهاش لحد.",
+      "p": 1
      },
      {
-      "en": "He began to wonder whether a translator was allowed to have an opinion.",
-      "ar": "بدأ يتساءل إن كان للمترجم أن يكون له رأي."
+      "en": "He told the doctor merely that the boy had spoken; the doctor recorded it, reasonably, as a good sign.",
+      "ar": "قال للدكتور بس إن الولد اتكلم؛ والدكتور سجلها، بمنطق، كعلامة كويسة."
+     },
+     {
+      "en": "The word was \"home\", though whether it meant the place he had left, or simply not this place, remained unclear.",
+      "ar": "الكلمة كانت «بيت»، مع إن مش واضح إذا كانت تعني المكان اللي سابه، ولا بس مش المكان ده."
+     },
+     {
+      "en": "He began to wonder whether a translator was allowed to have an opinion, and whether neutrality can become a respectable form of dismissal.",
+      "ar": "بدأ يتساءل إذا كان المترجم ينفع يبقى عنده رأي، وإذا كان الحياد ممكن يبقى شكل محترم للتجاهل."
      }
     ]
    },
@@ -11145,28 +13504,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · القرار",
     "sentences": [
      {
-      "en": "On the sixth day the hospital asked the family to sign a form they could not read.",
-      "ar": "في اليوم السادس طلب المستشفى من الأسرة التوقيع على نموذج لا يستطيعون قراءته."
+      "en": "On the sixth day the hospital asked the family to sign a form they could not read: convenience built on their ignorance.",
+      "ar": "في اليوم السادس المستشفى طلب من العيلة تمضي ورقة مش قادرين يقراها: راحة مبنية على جهلهم.",
+      "p": 1
      },
      {
-      "en": "It gave permission for a treatment that was cheap, quick, and unlikely to help.",
-      "ar": "كان يمنح الإذن بعلاج رخيص وسريع وغير مُرجَّح أن ينفع."
+      "en": "It gave permission for a treatment that was cheap, quick, and unlikely to help; its criteria were financial, not clinical.",
+      "ar": "الورقة أذنت بعلاج رخيص وسريع ومش متوقع ينفع؛ ومعاييره كانت مالية، مش طبية."
      },
      {
-      "en": "Youssef read it twice, and then he did something he had never done in six years.",
-      "ar": "قرأه يوسف مرتين، ثم فعل شيئاً لم يفعله في ست سنوات."
+      "en": "Youssef read it twice, then did what he had never done in six years: he stepped outside his protective, customary role.",
+      "ar": "يوسف قراها مرتين، وبعدها عمل اللي عمره ما عمله في ست سنين: خرج برّه دوره المعتاد اللي بيحميه."
      },
      {
-      "en": "He told them, in their own language, that the form was a choice and not an order.",
-      "ar": "أخبرهم، بلغتهم، أن النموذج خيار لا أمر."
+      "en": "He told them, in their language, that the form was a choice, not an order, and consent without understanding was no consent.",
+      "ar": "قالهم، بلغتهم، إن الورقة اختيار، مش أمر، وإن الموافقة من غير فهم مش موافقة.",
+      "p": 1
      },
      {
-      "en": "The father put down the pen, and the room became very quiet.",
-      "ar": "وضع الأب القلم، وصارت الغرفة هادئة جداً."
+      "en": "The father put down the pen; the room fell quiet as the significance of that small refusal settled on everyone.",
+      "ar": "الأب حط القلم؛ والأوضة سكتت وأهمية الرفض الصغير ده استقرت على الكل."
      },
      {
-      "en": "The doctor asked what he had said, and Youssef answered honestly, and waited to be dismissed.",
-      "ar": "سأل الطبيب عمّا قاله، فأجاب يوسف بصدق، وانتظر أن يُقال له انصرف."
+      "en": "Asked what he had said, Youssef answered honestly and waited for dismissal, acknowledging some principles outweigh any salary.",
+      "ar": "لما اتسأل قال إيه، يوسف جاوب بصدق واستنى الفصل، معترفًا إن فيه مبادئ أتقل من أي مرتب."
      }
     ]
    },
@@ -11174,34 +13535,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · الرأي",
     "sentences": [
      {
-      "en": "He was not dismissed. The treatment was explained again, properly, with a second opinion.",
-      "ar": "لم يُقال له انصرف. بل شُرح العلاج مرة أخرى كما ينبغي، مع رأي طبيب ثانٍ."
+      "en": "He was not dismissed. The treatment was explained again, properly, with a second opinion, as it should have been initially.",
+      "ar": "مقالولوش امشي. العلاج اتشرح تاني، صح، ومعاه رأي دكتور تاني، زي ما كان لازم من الأول.",
+      "p": 1
      },
      {
-      "en": "The boy was operated on in the morning, and the surgeon said the delay had not cost him anything.",
-      "ar": "أُجريت للفتى عملية في الصباح، وقال الجراح إن التأخير لم يكلّفه شيئاً."
+      "en": "The boy was operated on that morning.",
+      "ar": "الولد اتعمله عملية الصبح ده."
      },
      {
-      "en": "A month later the father came to the office with a bag of bread and a question.",
-      "ar": "بعد شهر جاء الأب إلى المكتب بكيس خبز وسؤال."
+      "en": "The surgeon said the delay had cost him nothing, a comfort almost too late to credit.",
+      "ar": "والجراح قال إن التأخير ما كلفهوش حاجة، طمأنة متأخرة تقريبًا لدرجة ما تتصدقش."
      },
      {
-      "en": "\"Why did you do that for us?\"",
-      "ar": "«لماذا فعلت ذلك من أجلنا؟»"
+      "en": "A month later the father brought bread and a question to the office, thanks and curiosity travelling together.",
+      "ar": "بعد شهر الأب جاب عيش وسؤال للمكتب، الامتنان والفضول جايين مع بعض."
      },
      {
-      "en": "Youssef thought about the honest answer, which was that he had been ashamed of his own silence for years.",
-      "ar": "فكّر يوسف في الجواب الصادق، وهو أنه كان يخجل من صمته هو سنوات."
+      "en": "\"Why did you do that for us?\" he asked; the question's simplicity made any vague answer impossible.",
+      "ar": "سأل: «إنت عملت كده ليه عشانا؟» وبساطة السؤال خلّت أي جواب غامض مستحيل.",
+      "p": 1
      },
      {
-      "en": "What he said was shorter: \"Because you could not read the form, and I could.\"",
-      "ar": "أما ما قاله فكان أقصر: «لأنكم لا تستطيعون قراءة النموذج، وأنا أستطيع»."
+      "en": "Youssef considered the honest answer: years of being ashamed of his own silence, shame that had ultimately proved invaluable.",
+      "ar": "يوسف فكر في الجواب الصادق: سنين من الخجل من سكوته هو، خجل طلع في الآخر لا يُقدَّر بثمن."
+     },
+     {
+      "en": "What he said was shorter: \"Because you could not read the form, and I could.\" It constituted, in its way, a complete account.",
+      "ar": "اللي قاله كان أقصر: «لأنكم ما كنتوش عارفين تقروا الورقة، وأنا كنت عارف». وكان، بطريقته، شرح كامل."
      }
     ]
    }
   ],
   "gloss": {
-   "youssef": "يوسف (اسم)",
+   "youssef": "اسم علم (يوسف)",
    "translated": "ترجم",
    "silence": "صمت",
    "shift": "نوبة",
@@ -11226,7 +13593,88 @@ var STORIES_C1_NEW = [
    "opinion": "رأي",
    "honestly": "بصدق",
    "quiet": "هادئة",
-   "pen": "قلم"
+   "pen": "قلم",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "perceive": "يدرك",
+   "hesitation": "تردد",
+   "rapidly": "بسرعة",
+   "upright": "مستقيم",
+   "uncertainty": "عدم يقين",
+   "grasped": "يفهم / يقبض",
+   "limitation": "قيد",
+   "literal": "حرفي",
+   "accuracy": "دقة",
+   "minor": "ثانوي / بسيط",
+   "opposition": "معارضة",
+   "declined": "انخفاض / يرفض",
+   "justify": "يبرر",
+   "merely": "مجرد",
+   "simply": "ببساطة",
+   "unclear": "غير واضح",
+   "translator": "مترجم",
+   "neutrality": "محايد",
+   "respectable": "محترم",
+   "dismissal": "فصل من العمل",
+   "convenience": "راحة",
+   "ignorance": "جهل",
+   "authorized": "معتمد",
+   "criteria": "معايير",
+   "clinical": "طبي / سريري",
+   "protective": "وقائي / حامي",
+   "customary": "معتاد",
+   "consent": "موافقة",
+   "significance": "أهمية",
+   "refusal": "رفض",
+   "settled": "يستقر / يحل",
+   "acknowledging": "يعترف بـ",
+   "principles": "مبدأ",
+   "outweigh": "يفوق",
+   "comfort": "راحة",
+   "curiosity": "فضول",
+   "simplicity": "بساطة",
+   "vague": "غامض",
+   "ultimately": "في النهاية",
+   "invaluable": "لا يقدر بتمن",
+   "constituted": "يشكل"
   },
   "key": [
    {
@@ -11268,6 +13716,22 @@ var STORIES_C1_NEW = [
    {
     "w": "translator",
     "ar": "مترجم"
+   },
+   {
+    "w": "consent",
+    "ar": "موافقة"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "principles",
+    "ar": "مبادئ"
    }
   ],
   "lesson": {
@@ -11312,17 +13776,64 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did Youssef finally speak his own mind?",
      "answer": "Because the family could not read the form and he could, so staying silent would have made him part of the deception."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"accusation\" mean?",
+     "options": [
+      "اتهام",
+      "مترجم",
+      "جراح"
+     ],
+     "answer": 0,
+     "why": "accusation = اتهام، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"surgeon\" mean?",
+     "options": [
+      "نوبة",
+      "جراح",
+      "مترجم"
+     ],
+     "answer": 1,
+     "why": "surgeon = جراح، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"dismissed\" mean?",
+     "options": [
+      "رأي طبيب ثانٍ",
+      "نوبة",
+      "يُقال له انصرف"
+     ],
+     "answer": 2,
+     "why": "dismissed = يُقال له انصرف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"unlikely\" mean?",
+     "options": [
+      "غير مُرجَّح",
+      "كما ينبغي",
+      "يخجل"
+     ],
+     "answer": 0,
+     "why": "unlikely = غير مُرجَّح، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 18
+  "order": 18,
+  "words": 511
  },
  {
   "id": "c1-archive",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 6,
   "art": "window",
   "title": "The Archive",
   "titleAr": "الأرشيف",
@@ -11331,28 +13842,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الفراغ",
     "sentences": [
      {
-      "en": "The municipal archive occupied the basement of a building that had once been a school, and it smelled of paper and slow water.",
-      "ar": "كان الأرشيف البلدي يشغل قبو مبنى كان مدرسة في يوم من الأيام، وتفوح منه رائحة الورق والماء الراكد."
+      "en": "The municipal archive occupied the basement of a former school, and smelled of paper, dust, and slow water.",
+      "ar": "الأرشيف البلدي كان في قبو مدرسة سابقة، وريحته ورق وتراب ومية واقفة.",
+      "p": 1
      },
      {
-      "en": "Fathy had worked there for twenty-two years, and he could find any document within four minutes.",
-      "ar": "عمل فتحي هناك اثنتين وعشرين سنة، وكان يستطيع أن يجد أي وثيقة في أربع دقائق."
+      "en": "Fathy had worked there twenty-two years; his competence was such that any document took him under four minutes to find.",
+      "ar": "فتحي اشتغل هناك اتنين وعشرين سنة؛ وكفاءته كانت لدرجة إن أي وثيقة بتاخد منه أقل من أربع دقايق."
      },
      {
-      "en": "In March a researcher asked for the land records of a street that no longer existed.",
-      "ar": "في مارس طلب باحث سجلات الأراضي لشارع لم يعد موجوداً."
+      "en": "In March a researcher requested the land records of a vanished street: a modest request, with notable consequences.",
+      "ar": "في مارس باحث طلب سجلات أراضي شارع اختفى: طلب بسيط، بعواقب ملحوظة."
      },
      {
       "en": "Fathy looked in the usual place and found a gap: eleven folders had been removed, and no note said where.",
-      "ar": "بحث فتحي في المكان المعتاد فوجد فراغاً: أحد عشر ملفاً أُزيلت، ولا ملاحظة تقول إلى أين."
+      "ar": "فتحي بص في المكان المعتاد ولقى فراغ: حداشر ملف اتشالوا، ومفيش ورقة بتقول راحوا فين.",
+      "p": 1
      },
      {
-      "en": "The register showed that they had been borrowed in 1998 and never returned.",
-      "ar": "وأظهر السجل أنها استُعيرت عام 1998 ولم تُرَد قط."
+      "en": "The register showed they had been borrowed in 1998 and never returned, an omission nobody had subsequently rectified.",
+      "ar": "السجل قال إنهم اتسلفوا سنة 1998 وما رجعوش، سهو محدش صلحه بعدها."
      },
      {
-      "en": "The name in the register belonged to a man who had been the mayor for one year.",
-      "ar": "والاسم في السجل كان لرجل كان رئيساً للبلدية سنة واحدة."
+      "en": "The name belonged to a man who had been mayor for one somewhat undistinguished year, remembered chiefly for its brevity.",
+      "ar": "الاسم كان لراجل كان رئيس البلدية سنة واحدة غير مميزة إلى حد ما، بتتذكر أساسًا لقصرها."
      }
     ]
    },
@@ -11360,28 +13873,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الجواب",
     "sentences": [
      {
-      "en": "Fathy reported the gap in writing, as the rules required, and the answer came back in four days.",
-      "ar": "أبلغ فتحي عن الفراغ كتابةً، كما تقتضي القواعد، فجاء الجواب بعد أربعة أيام."
+      "en": "Fathy reported the gap in writing, as the rules required.",
+      "ar": "فتحي بلّغ عن الفراغ في ورقة، زي ما القواعد بتقول.",
+      "p": 1
      },
      {
-      "en": "It said that the files were \"administratively closed\" and that no further action was needed.",
-      "ar": "قال إن الملفات «مغلقة إدارياً» وإنه لا حاجة لأي إجراء آخر."
+      "en": "The answer returned in four days, assuring him the situation was stable.",
+      "ar": "والجواب رجع بعد أربع أيام، بيطمنه إن الوضع مستقر."
      },
      {
-      "en": "He asked a second time, and this time he was invited to a meeting with a director he had never met.",
-      "ar": "سأل مرة ثانية، وهذه المرة دُعي إلى اجتماع مع مدير لم يقابله قط."
+      "en": "The files were \"administratively closed\", it said, and no further action was needed: a phrase seemingly designed to discourage curiosity.",
+      "ar": "قال إن الملفات «مقفولة إداريًا»، وإنه مفيش داعي لإجراء تاني: عبارة باين إنها معمولة تثبط الفضول."
      },
      {
-      "en": "The director was polite, offered him tea, and explained that some documents belonged to a period the city preferred to describe differently.",
-      "ar": "كان المدير مؤدباً، وقدّم له الشاي، وشرح أن بعض الوثائق تنتمي إلى فترة تفضّل المدينة وصفها بشكل آخر."
+      "en": "He asked again, more specifically, and was invited to meet a director he had never encountered, a notably impersonal man.",
+      "ar": "سأل تاني، بشكل محدد أكتر، واتعزم يقابل مدير عمره ما شافه، راجل غير شخصي بشكل ملحوظ."
      },
      {
-      "en": "\"You have done your duty,\" he said. \"Now let it rest.\"",
-      "ar": "قال: «لقد أديت واجبك. والآن اترك الأمر»."
+      "en": "The director was polite, offered tea, and explained that some documents belonged to a period the city preferred to describe differently.",
+      "ar": "المدير كان مؤدب، عرض شاي، وشرح إن فيه وثايق بتاعة فترة المدينة بتفضل توصفها بشكل تاني.",
+      "p": 1
      },
      {
-      "en": "Fathy went back to the basement and sat among the shelves for a long time.",
-      "ar": "عاد فتحي إلى القبو وجلس بين الأرفف وقتاً طويلاً."
+      "en": "\"You have done your duty,\" he said. \"Now let it rest.\" The instruction was courteous; its implication was undeniable.",
+      "ar": "قال: «إنت عملت اللي عليك. سيبه بقى». التعليمات كانت مؤدبة؛ والمقصود منها لا يُنكر."
+     },
+     {
+      "en": "Fathy sat among the shelves a long time, register on his knees, weighing duty against principle, reluctant to accept either easily.",
+      "ar": "فتحي قعد بين الأرفف وقت طويل، والسجل على ركبته، بيوازن بين الطاعة والمبدأ، متردد يقبل أي واحد بسهولة."
+     },
+     {
+      "en": "That night he copied the page, dates and folder numbers, and kept the copy in his own drawer, which was not allowed.",
+      "ar": "بالليل صوّر الصفحة، بالتواريخ وأرقام الملفات، وحط الصورة في درجه هو، وده مش مسموح."
      }
     ]
    },
@@ -11389,28 +13912,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الصفحة",
     "sentences": [
      {
-      "en": "He could not restore the files, and he could not pretend he had not noticed.",
-      "ar": "لم يكن يستطيع إعادة الملفات، ولم يكن يستطيع أن يتظاهر بأنه لم يلاحظ."
+      "en": "He could not restore the files, nor pretend he had not noticed; either silence seemed a form of consent.",
+      "ar": "ما كانش يقدر يرجّع الملفات، ولا يعمل نفسه ملاحظش؛ وأي سكوت من الاتنين بان شكل من الموافقة.",
+      "p": 1
      },
      {
-      "en": "What he could do was write down what he knew, on one page, with dates and folder numbers.",
-      "ar": "ما كان يستطيعه هو أن يكتب ما يعرفه في صفحة واحدة، بالتواريخ وأرقام الملفات."
+      "en": "What he could do was write down what he knew, on one page, with dates and folder numbers, conscientiously and in full.",
+      "ar": "اللي كان يقدر يعمله إنه يكتب اللي يعرفه، في صفحة واحدة، بالتواريخ وأرقام الملفات، بضمير وبالكامل."
      },
      {
-      "en": "He put the page in an envelope addressed to the city's historical society and posted it on his way home.",
-      "ar": "وضع الصفحة في مظروف موجّه إلى جمعية المدينة التاريخية وأرسله في طريقه إلى البيت."
+      "en": "He put that page in an envelope addressed to the city's historical society and posted it on his way home: a quiet act of opposition.",
+      "ar": "بعت الصفحة دي لجمعية المدينة التاريخية في سكته للبيت: فعل معارضة هادي."
      },
      {
-      "en": "He told nobody at work, and for two weeks nothing happened.",
-      "ar": "ولم يخبر أحداً في العمل، ولم يحدث شيء لأسبوعين."
+      "en": "He told nobody at work; for two weeks nothing happened, which was somehow more disturbing than dismissal.",
+      "ar": "ما قالش لحد في الشغل؛ وأسبوعين مفيش حاجة حصلت، وده كان مقلق أكتر من الفصل.",
+      "p": 1
      },
      {
-      "en": "Then a local newspaper published a short piece about the missing land records.",
-      "ar": "ثم نشرت صحيفة محلية مقالاً قصيراً عن سجلات الأراضي المفقودة."
+      "en": "Then a local newspaper reported the missing land records, and the gap's significance could no longer be dismissed.",
+      "ar": "بعدها جورنال محلي نشر عن سجلات الأراضي الضايعة، وأهمية الفراغ ما بقتش قابلة للتجاهل."
      },
      {
-      "en": "The director called him in again, and this time he did not offer tea.",
-      "ar": "استدعاه المدير مرة أخرى، وهذه المرة لم يقدّم له الشاي."
+      "en": "The director summoned him again, without tea this time; the courtesy was withdrawn, though no accusation, notably, was made.",
+      "ar": "المدير ناداه تاني، من غير شاي المرة دي؛ المجاملة اتسحبت، مع إن مفيش اتهام، بشكل ملحوظ، اتقال."
      }
     ]
    },
@@ -11418,37 +13943,43 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · قاعة القراءة",
     "sentences": [
      {
-      "en": "Fathy was moved to the reading room, where the work was slower and the pay was the same.",
-      "ar": "نُقل فتحي إلى قاعة القراءة، حيث العمل أبطأ والراتب نفسه."
+      "en": "Fathy was moved to the reading room, slower work at the same pay: a punishment designed to resemble an ordinary transfer.",
+      "ar": "فتحي اتنقل لقاعة القراءة، شغل أبطأ بنفس المرتب: عقاب متصمم يشبه النقل العادي.",
+      "p": 1
      },
      {
-      "en": "He understood the message, and he also understood that he had not been accused of anything.",
-      "ar": "فهم الرسالة، وفهم أيضاً أنه لم يُتهم بشيء."
+      "en": "He understood the message, and that he had not been accused of anything, since an accusation would require evidence.",
+      "ar": "فهم الرسالة، وإنه ما اتهمش بأي حاجة، لأن الاتهام كان هيحتاج دليل."
      },
      {
-      "en": "A year later a committee was formed to review the missing period, and the eleven folders were \"found\" in a storage room.",
-      "ar": "بعد سنة شُكّلت لجنة لمراجعة الفترة المفقودة، و«عُثر» على الملفات الأحد عشر في غرفة تخزين."
+      "en": "A year later a committee reviewed the missing period.",
+      "ar": "بعد سنة لجنة راجعت الفترة الضايعة."
      },
      {
-      "en": "The researcher who had asked the first question wrote a book, and he thanked Fathy in the introduction.",
-      "ar": "والباحث الذي سأل السؤال الأول كتب كتاباً، وشكر فتحي في المقدمة."
+      "en": "The eleven folders were \"found\" in a storage room, somewhat conveniently.",
+      "ar": "والملفات الحداشر «اتلقوا» في أوضة مخزن، بشكل مناسب إلى حد ما."
      },
      {
-      "en": "Fathy read the page twice and put the book on the shelf beside his desk.",
-      "ar": "قرأ فتحي الصفحة مرتين ووضع الكتاب على الرف بجانب مكتبه."
+      "en": "The researcher wrote a book and thanked Fathy in the introduction, acknowledging a debt the archive itself would not acknowledge.",
+      "ar": "الباحث كتب كتاب وشكر فتحي في المقدمة، معترفًا بدين الأرشيف نفسه ما اعترفش بيه.",
+      "p": 1
      },
      {
-      "en": "He still works in the reading room, and he still finds any document within four minutes.",
-      "ar": "ما زال يعمل في قاعة القراءة، وما زال يجد أي وثيقة في أربع دقائق."
+      "en": "Fathy read that page twice and placed the book beside his desk: a small, sufficient acknowledgement.",
+      "ar": "فتحي قرا الصفحة دي مرتين وحط الكتاب جنب مكتبه: اعتراف صغير وكافي."
+     },
+     {
+      "en": "He still works in the reading room, and still finds any document within four minutes, as if accuracy were loyalty.",
+      "ar": "لسه بيشتغل في قاعة القراءة، ولسه بيطلع أي وثيقة في أربع دقايق، كأن الدقة وفا."
      }
     ]
    }
   ],
-  "gloss": {"shelves": "أرفف",
-  "administratively": "إدارياً",
-  "preferred": "فضّل",
-  
-   "fathy": "فتحي (اسم)",
+  "gloss": {
+   "shelves": "أرفف",
+   "administratively": "إدارياً",
+   "preferred": "فضّل",
+   "fathy": "اسم علم (فتحي)",
    "archive": "أرشيف",
    "basement": "قبو",
    "municipal": "بلدي",
@@ -11479,12 +14010,111 @@ var STORIES_C1_NEW = [
    "accused": "مُتهم",
    "committee": "لجنة",
    "storage room": "غرفة تخزين",
-   "introduction": "مقدمة"
+   "introduction": "مقدمة",
+   "tarek": "اسم علم (طارق)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "occupied": "يحتل",
+   "competence": "كفاءة",
+   "vanished": "يختفي",
+   "modest": "متواضع",
+   "notable": "بارز",
+   "consequences": "نتيجة",
+   "omission": "إغفال",
+   "subsequently": "لاحقًا",
+   "rectified": "يصحح",
+   "somewhat": "إلى حد ما",
+   "undistinguished": "عادي",
+   "chiefly": "رئيسي",
+   "brevity": "قِصَر",
+   "assuring": "يؤكد",
+   "stable": "مستقر",
+   "seemingly": "ظاهريًا",
+   "discourage": "يثبط",
+   "curiosity": "فضول",
+   "specifically": "تحديدًا",
+   "encountered": "يواجه / لقاء",
+   "notably": "بشكل ملحوظ",
+   "impersonal": "غير شخصي",
+   "instruction": "تعليمات",
+   "courteous": "مؤدب",
+   "implication": "تأثير / دلالة",
+   "undeniable": "لا ينكر",
+   "principle": "مبدأ",
+   "reluctant": "متردد",
+   "nor": "ولا",
+   "consent": "موافقة",
+   "conscientiously": "مخلص ومتأني",
+   "opposition": "معارضة",
+   "disturbing": "مقلق",
+   "dismissal": "فصل من العمل",
+   "significance": "أهمية",
+   "dismissed": "يصرف / يرفض",
+   "summoned": "يستدعي",
+   "courtesy": "لباقة / مجاملة",
+   "withdrawn": "منسحب",
+   "accusation": "اتهام",
+   "resemble": "يشبه",
+   "evidence": "دليل",
+   "storage": "تخزين",
+   "acknowledging": "يعترف بـ",
+   "debt": "دين",
+   "acknowledge": "يعترف بـ",
+   "sufficient": "كافي",
+   "acknowledgement": "يعترف بـ",
+   "accuracy": "دقة",
+   "loyalty": "وفاء"
   },
   "key": [
-  {"w": "shelves", "ar": "أرفف"},
-  {"w": "administratively", "ar": "إدارياً"},
-  {"w": "preferred", "ar": "فضّل"},
+   {
+    "w": "shelves",
+    "ar": "أرفف"
+   },
+   {
+    "w": "administratively",
+    "ar": "إدارياً"
+   },
+   {
+    "w": "preferred",
+    "ar": "فضّل"
+   },
    {
     "w": "archive",
     "ar": "أرشيف"
@@ -11524,6 +14154,22 @@ var STORIES_C1_NEW = [
    {
     "w": "envelope",
     "ar": "مظروف"
+   },
+   {
+    "w": "competence",
+    "ar": "كفاءة"
+   },
+   {
+    "w": "implication",
+    "ar": "ما يعنيه ضمنيًا"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "acknowledgement",
+    "ar": "اعتراف"
    }
   ],
   "lesson": {
@@ -11568,11 +14214,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did Fathy send the page to the historical society?",
      "answer": "Because he could not restore the files himself, but he could make sure the truth was written down somewhere."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"shelves\" mean?",
+     "options": [
+      "أرفف",
+      "مظروف",
+      "أرشيف"
+     ],
+     "answer": 0,
+     "why": "shelves = أرفف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"administratively\" mean?",
+     "options": [
+      "مغلقة إدارياً",
+      "إدارياً",
+      "مُتهم"
+     ],
+     "answer": 1,
+     "why": "administratively = إدارياً، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"preferred\" mean?",
+     "options": [
+      "إدارياً",
+      "باحث",
+      "فضّل"
+     ],
+     "answer": 2,
+     "why": "preferred = فضّل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"archive\" mean?",
+     "options": [
+      "أرشيف",
+      "مغلقة إدارياً",
+      "باحث"
+     ],
+     "answer": 0,
+     "why": "archive = أرشيف، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 19
+  "order": 19,
+  "words": 495
  },
  {
   "id": "c1-the-well",
@@ -11824,7 +14517,7 @@ var STORIES_C1_NEW = [
   "id": "c1-the-second-copy",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 8,
+  "minutes": 7,
   "art": "shopfront",
   "title": "The Second Copy",
   "titleAr": "النسخة الثانية",
@@ -11832,6 +14525,14 @@ var STORIES_C1_NEW = [
    {
     "title": "الفصل الأول · صندوق كتب",
     "sentences": [
+     {
+      "en": "Two of the men were smiling at the camera.",
+      "ar": "اتنين من الرجالة كانوا بيبتسموا للكاميرا."
+     },
+     {
+      "en": "The third had been scratched out with something sharp, an act whose significance Salim did not yet grasp.",
+      "ar": "والتالت كان مشخبط بحاجة حادة، فعل سليم لسه ما فهمش أهميته."
+     },
      {
       "en": "Salim bought the box of books for the price of the cardboard, and the seller helped him carry it into the shop.",
       "ar": "سليم اشترى صندوق الكتب بتمن الكرتونة، والبياع ساعده يشيله للدكان."
@@ -11841,12 +14542,12 @@ var STORIES_C1_NEW = [
       "ar": "معظمه ما كانش يسوى: دلايل قديمة، وأطلس مقطوع، وتلات نسخ من رواية محدش بيقراها بقى."
      },
      {
-      "en": "At the bottom, wrapped in newspaper from 1974, lay two copies of the same book.",
-      "ar": "في القاع، ملفوفين في جورنال من 1974، كان فيه نسختين من نفس الكتاب."
+      "en": "At the bottom, wrapped in newspaper from 1974, lay two copies of the same book, preserved with a care that suggested principle rather than value.",
+      "ar": "في القاع، ملفوفين في جورنال من 1974، كان فيه نسختين من نفس الكتاب، محفوظين بعناية توحي بالمبدأ مش بالقيمة."
      },
      {
-      "en": "The first was clean and unmarked; the second had been read so often that the spine had given way.",
-      "ar": "الأولى كانت نضيفة ومن غير علامات؛ والتانية اتقرت كتير لدرجة إن الكعب اتكسر."
+      "en": "The first was clean and unmarked; the second copy had been read so often that the spine had given way.",
+      "ar": "الأولى كانت نضيفة ومن غير علامات؛ والنسخة التانية اتقرت كتير لدرجة إن الكعب اتكسر."
      },
      {
       "en": "Its margins carried notes in a small, disciplined hand, and every note was signed with two letters: A.K.",
@@ -11855,6 +14556,10 @@ var STORIES_C1_NEW = [
      {
       "en": "Between the last pages, pressed flat, was a photograph of three men standing in front of a printing press.",
       "ar": "بين آخر الصفحات، مضغوطة، كانت فيه صورة لتلات رجالة واقفين قدام مطبعة."
+     },
+     {
+      "en": "From Salim's perspective it was merely stock; in fact it was evidence of an injustice that had waited decades to be acknowledged.",
+      "ar": "من منظور سليم كانت مجرد بضاعة؛ في الحقيقة كانت دليل ظلم استنى عقود عشان يتم الاعتراف بيه."
      }
     ]
    },
@@ -11862,28 +14567,32 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · وجه ممسوح",
     "sentences": [
      {
-      "en": "Two of the men were smiling at the camera; the third had been scratched out with something sharp.",
-      "ar": "اتنين من الرجالة كانوا بيبتسموا للكاميرا؛ والتالت كان محكوك بحاجة سنّها حاد."
-     },
-     {
       "en": "Salim held the photograph to the window and could just make out a collar, a shoulder, half an ear.",
       "ar": "سليم رفع الصورة للشباك وكان بالعافية يميّز ياقة وكتف ونص ودن."
      },
      {
-      "en": "The notes in the margin were not comments on the text; they were corrections, page after page.",
-      "ar": "الملاحظات في الهامش ما كانتش تعليقات على النص؛ كانت تصحيحات، صفحة ورا صفحة."
+      "en": "The notes in the margin were not comments on the text.",
+      "ar": "الملاحظات في الهامش ما كانتش تعليقات على النص."
      },
      {
-      "en": "A word changed, a sentence shortened, a whole paragraph moved to the previous chapter.",
-      "ar": "كلمة بتتغير، وجملة بتتقصر، وفقرة كاملة بتتنقل للفصل اللي قبله."
+      "en": "They were corrections, page after page, restoring its principle sentence by sentence.",
+      "ar": "كانت تصحيحات، صفحة ورا صفحة، بترجع مبدأه جملة جملة."
+     },
+     {
+      "en": "A word changed, a sentence shortened, a whole paragraph moved to the previous chapter, each alteration precise and reluctant.",
+      "ar": "كلمة بتتغير، وجملة بتتقصر، وفقرة كاملة بتتنقل للفصل اللي قبله، كل تغيير دقيق ومتردد."
      },
      {
       "en": "Whoever wrote them had known the book better than the man whose name was printed on the cover.",
       "ar": "اللي كتبهم كان عارف الكتاب أكتر من الراجل اللي اسمه مطبوع على الغلاف."
      },
      {
-      "en": "The book had been published in 1961, and the publisher's office had closed in 1988.",
-      "ar": "الكتاب اتنشر في 1961، ومكتب الناشر اتقفل في 1988."
+      "en": "The book had been published in 1961, and the publisher's office had closed in 1988, leaving the injustice without an obvious remedy.",
+      "ar": "الكتاب اتنشر في 1961، ومكتب الناشر اتقفل في 1988، وساب الظلم من غير علاج واضح."
+     },
+     {
+      "en": "Salim began to evaluate the notes as a record, not as damage, and their significance changed entirely.",
+      "ar": "سليم بدأ يقيّم الملاحظات كسجل، مش كتلف، وأهميتها اتغيرت تمامًا."
      }
     ]
    },
@@ -11891,28 +14600,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الرجل اللي فضل",
     "sentences": [
      {
-      "en": "It took Salim four months to find a name that matched the initials, and the name led him to a flat above a bakery.",
-      "ar": "سليم خد أربع شهور لحد ما لقى اسم يطابق الحرفين، والاسم ودّاه لشقة فوق فرن."
+      "en": "It took Salim four months to find a name that matched the initials.",
+      "ar": "سليم خد أربع شهور لحد ما لقى اسم يطابق الحرفين."
+     },
+     {
+      "en": "The name led him to a flat above a bakery.",
+      "ar": "والاسم ودّاه لشقة فوق فرن."
      },
      {
       "en": "The old typesetter was eighty-three, and he recognised the handwriting before Salim had finished his sentence.",
       "ar": "المُنضِّد العجوز كان عنده تلاتة وتمانين سنة، وعرف الخط قبل ما سليم يكمّل جملته."
      },
      {
-      "en": "The book had been written by a schoolteacher, he said, and the publisher had put his own name on the cover.",
-      "ar": "قال إن الكتاب كان مكتوب لمدرس، والناشر حط اسمه هو على الغلاف."
+      "en": "The book had been written by a schoolteacher, he said.",
+      "ar": "قال إن الكتاب كان مكتوب لمدرس."
      },
      {
-      "en": "The teacher had asked for his name back, in letters, twice, and had been refused twice.",
-      "ar": "المدرس طلب اسمه يرجع، برسايل، مرتين، واترفض مرتين."
+      "en": "The publisher had put his own name on the cover, an injustice of status and prestige.",
+      "ar": "والناشر حط اسمه هو على الغلاف، ظلم مكانة وهيبة."
+     },
+     {
+      "en": "The teacher had asked for his name back, in letters, twice, and had been refused twice, without the publisher acknowledging anything.",
+      "ar": "المدرس طلب اسمه يرجع، برسايل، مرتين، واترفض مرتين، من غير ما الناشر يعترف بأي حاجة."
      },
      {
       "en": "The typesetter had kept this copy and corrected every page the publisher had altered without permission.",
       "ar": "المنضّد احتفظ بالنسخة دي وصحّح كل صفحة الناشر غيّرها من غير إذن."
      },
      {
-      "en": "He had also kept the photograph, and he had been the one who scratched out the publisher's face.",
-      "ar": "وكمان احتفظ بالصورة، وكان هو اللي حكّ وش الناشر."
+      "en": "He had also kept the photograph, and he had been the one who scratched out the publisher's face, a gesture of refusal, reluctance and principle rather than revenge.",
+      "ar": "وكمان احتفظ بالصورة، وكان هو اللي حكّ وش الناشر، حركة رفض وتردد ومبدأ مش انتقام."
+     },
+     {
+      "en": "His principle, he said, was simple: a book should carry the name of the person who had written it.",
+      "ar": "مبدأه، قال، كان بسيط: الكتاب لازم يحمل اسم الشخص اللي كتبه."
      }
     ]
    },
@@ -11920,43 +14641,47 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · اسم على الغلاف",
     "sentences": [
      {
-      "en": "Salim printed a small note for the shop window: a book by the teacher, with the corrections included.",
-      "ar": "سليم طبع ورقة صغيرة لشباك الدكان: كتاب للمدرس، والتصحيحات جوّاه."
+      "en": "Salim printed a small note for the shop window: a book by the teacher, with the corrections included, acknowledging the authorship at last.",
+      "ar": "سليم طبع ورقة صغيرة لشباك الدكان: كتاب للمدرس، والتصحيحات جوّاه، معترفًا بالمؤلف أخيرًا."
      },
      {
       "en": "He sold eleven copies in a month, which for a book from 1961 in a coastal town is a great deal.",
       "ar": "باع حداشر نسخة في شهر، وده لكتاب من 1961 في بلدة ساحلية رقم كبير."
      },
      {
-      "en": "A letter arrived at the shop asking whether the author had left any other papers.",
-      "ar": "وصل جواب للدكان بيسأل إذا كان المؤلف سايب ورق تاني."
+      "en": "A letter arrived at the shop asking whether the author had left any other papers, and its significance was evident from the first line.",
+      "ar": "وصل جواب للدكان بيسأل إذا كان المؤلف سايب ورق تاني، وأهميته كانت واضحة من أول سطر."
      },
      {
       "en": "The writer was his daughter, and she had grown up believing that her father had never finished anything.",
       "ar": "اللي كتب كان بنته، وكبرت وهي فاكرة إن أبوها ما كمّلش أي حاجة."
      },
      {
-      "en": "Salim sent her the second copy and the photograph, and kept only a photocopy for the shop's file.",
-      "ar": "سليم بعتلها النسخة التانية والصورة، واحتفظ هو بصورة ضوئية بس في ملف الدكان."
+      "en": "Salim sent her the second copy and the photograph, and kept only a photocopy for the shop's file, preserving the significance of the record.",
+      "ar": "سليم بعتلها النسخة التانية والصورة، واحتفظ هو بصورة ضوئية بس في ملف الدكان، محافظًا على أهمية السجل."
      },
      {
       "en": "The catalogue still lists the book under the publisher's name, with one line beneath it in small print.",
       "ar": "الكاتالوج لسه بيسجل الكتاب باسم الناشر، وتحته سطر واحد بخط صغير."
+     },
+     {
+      "en": "That line, Salim insists, is where the injustice ends and the acknowledgement begins.",
+      "ar": "السطر ده، سليم بيصر، هو المكان اللي الظلم بيخلص عنده والاعتراف بيبدأ."
      }
     ]
    }
   ],
   "gloss": {
-   "cardboard": "كرتون",
-   "directories": "دلايل (كتب عناوين)",
-   "atlas": "أطلس خرائط",
+   "cardboard": "كرتونة",
+   "directories": "دلايل",
+   "atlas": "أطلس",
    "wrapped": "ملفوف",
    "spine": "كعب الكتاب",
    "given way": "انهار / اتكسر",
    "margins": "هوامش",
-   "disciplined": "منظّم",
+   "disciplined": "منظم",
    "hand": "خط اليد",
-   "initials": "الحروف الأولى من الاسم",
+   "initials": "الحروف الأولى",
    "printing press": "مطبعة",
    "scratched out": "محكوك",
    "collar": "ياقة",
@@ -11972,7 +14697,46 @@ var STORIES_C1_NEW = [
    "coastal": "ساحلي",
    "photocopy": "صورة ضوئية",
    "catalogue": "كاتالوج",
-   "small print": "خط صغير"
+   "small print": "خط صغير",
+   "salim": "سليم (اسم علم)",
+   "unmarked": "من غير علامات",
+   "authorship": "التأليف / نسبة الكتاب لمؤلفه",
+   "recognised": "عرف / ميّز",
+   "schoolteacher": "مدرس مدرسة",
+   "reluctance": "تردد",
+   "injustice": "ظلم",
+   "acknowledge": "يعترف بـ",
+   "significance": "أهمية",
+   "principle": "مبدأ",
+   "scratched": "يخربش / خدش",
+   "grasp": "يفهم / يقبض",
+   "worthless": "بلا قيمة",
+   "preserved": "يحافظ على",
+   "k": "اسم علم",
+   "perspective": "منظور",
+   "merely": "مجرد",
+   "stock": "مخزون / أسهم",
+   "evidence": "دليل",
+   "decades": "عقد (10 سنين)",
+   "margin": "هامش",
+   "restoring": "يعيد / يرمم",
+   "shortened": "يقصر",
+   "alteration": "تعديل",
+   "precise": "دقيق",
+   "reluctant": "متردد",
+   "whoever": "أي حد",
+   "remedy": "علاج",
+   "evaluate": "يقيم",
+   "entirely": "بالكامل",
+   "bakery": "فرن",
+   "status": "مكانة / وضع",
+   "prestige": "مكانة",
+   "gesture": "إيماءة",
+   "refusal": "رفض",
+   "revenge": "انتقام",
+   "evident": "واضح",
+   "preserving": "يحافظ على",
+   "beneath": "تحت"
   },
   "key": [
    {
@@ -12014,6 +14778,22 @@ var STORIES_C1_NEW = [
    {
     "w": "catalogue",
     "ar": "كاتالوج"
+   },
+   {
+    "w": "injustice",
+    "ar": "ظلم"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
    }
   ],
   "lesson": {
@@ -12058,11 +14838,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did the typesetter keep the second copy?",
      "answer": "Because he had watched the publisher take the teacher's name, and the corrected copy was the only proof left."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"typesetter\" mean?",
+     "options": [
+      "مُنضِّد الحروف",
+      "مطبعة",
+      "صورة ضوئية"
+     ],
+     "answer": 0,
+     "why": "typesetter = مُنضِّد الحروف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"initials\" mean?",
+     "options": [
+      "غيّر",
+      "الحروف الأولى",
+      "صورة ضوئية"
+     ],
+     "answer": 1,
+     "why": "initials = الحروف الأولى، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"margins\" mean?",
+     "options": [
+      "مطبعة",
+      "الحروف الأولى",
+      "هوامش"
+     ],
+     "answer": 2,
+     "why": "margins = هوامش، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"spine\" mean?",
+     "options": [
+      "كعب الكتاب",
+      "كاتالوج",
+      "الحروف الأولى"
+     ],
+     "answer": 0,
+     "why": "spine = كعب الكتاب، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 21
+  "order": 21,
+  "words": 578
  },
  {
   "id": "c1-the-late-shift",
@@ -12310,240 +15137,846 @@ var STORIES_C1_NEW = [
   "id": "c1-the-ferry",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 8,
+  "minutes": 10,
   "art": "sea",
   "title": "The Ferry",
   "titleAr": "المعدية",
-  "chapters": [
-   {
-    "title": "الفصل الأول · أربعين سنة تجديف",
-    "sentences": [
-     {
-      "en": "Abbas had rowed the same stretch of the river for forty years, and he knew every current by the sound it made.",
-      "ar": "عباس جدّف في نفس الجزء من النهر أربعين سنة، وكان يعرف كل تيار من صوته."
-     },
-     {
-      "en": "In winter the water rose and carried branches; in summer it fell and left sandbanks where no sandbank had been.",
-      "ar": "في الشتا المية بتعلى وتشيل فروع شجر؛ وفي الصيف بتقل وتسيب حصى في أماكن ما كانش فيها حصى."
-     },
-     {
-      "en": "He charged the passengers whatever they offered, and kept a small notebook of who had paid and who had not.",
-      "ar": "كان بياخد من الركاب اللي هما عايزين يدوه، وبيكتب في نوتة صغيرة مين دفع ومين لسه."
-     },
-     {
-      "en": "In April the surveyors arrived with red flags and marked a line across the river where the bridge would stand.",
-      "ar": "في أبريل وصل المساحين بأعلام حمر وحددوا خط عبر النهر حيث هيتقيم الكوبري."
-     },
-     {
-      "en": "The village celebrated that night; Abbas sat on the bank and watched the flags moving in the wind.",
-      "ar": "القرية عملت حفلة بالليل؛ عباس قعد على البر وشاف الأعلام بتتحرك مع الريح."
-     },
-     {
-      "en": "A bridge means the end of a ferry, and he was old enough to know that without being told.",
-      "ar": "الكوبري معناه نهاية المعدية، وكان كبير كفاية إنه يعرف ده من غير ما حد يقوله."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثاني · الماء الهادي",
-    "sentences": [
-     {
-      "en": "The young engineer came down to the water in July and asked whether he could cross with the ferry.",
-      "ar": "المهندس الشاب نزل على المية في يوليو وسأل إذا كان يقدر يعدّي بالمعدية."
-     },
-     {
-      "en": "He sat in the boat with a folder of drawings and asked Abbas where the river was deepest in flood.",
-      "ar": "قعد في المركب ومعه ملف رسومات وسأل عباس فين النهر أعمق وقت الفيضان."
-     },
-     {
-      "en": "Abbas pointed to a place where the surface was smooth, and told him that the smooth water was the dangerous one.",
-      "ar": "عباس ورّاه على مكان سطح المية فيه ناعم، وقاله إن المية الناعمة هي الخطرة."
-     },
-     {
-      "en": "The engineer wrote it down politely and said that the maps put the deepest channel two hundred metres north.",
-      "ar": "المهندس كتبها بأدب وقال إن الخرايط بتحط أعمق مجرى على بعد ميتين متر شمال."
-     },
-     {
-      "en": "Abbas said the maps had been drawn in a dry year, and that the river had moved since.",
-      "ar": "عباس قال إن الخرايط اترسمت في سنة جفاف، وإن النهر اتحرك من ساعتها."
-     },
-     {
-      "en": "The engineer thanked him, and Abbas could see that the thanks were a way of ending the conversation.",
-      "ar": "المهندس شكره، وعباس شاف إن الشكر ده طريقة لإنهاء الكلام."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثالث · العمود",
-    "sentences": [
-     {
-      "en": "In October the first pier went down where the maps said, and by December the current had cut a hole under it.",
-      "ar": "في أكتوبر أول عمود نزل مكان ما الخرايط قالت، وقبل ديسمبر التيار حفر حفرة تحته."
-     },
-     {
-      "en": "The work stopped, the engineers argued, and the folder with the drawings came back to the village.",
-      "ar": "الشغل وقف، والمهندسين اختلفوا، والملف بالرسومات رجع القرية تاني."
-     },
-     {
-      "en": "The young man returned in January, this time without the folder, and asked Abbas to show him the smooth water.",
-      "ar": "الشاب رجع في يناير، المرة دي من غير الملف، وطلب من عباس يوريه المية الناعمة."
-     },
-     {
-      "en": "They crossed at dawn, and Abbas took him along the line of the old channel, naming each sandbank as they passed.",
-      "ar": "عدّوا وقت الفجر، وعباس خده على خط المجرى القديم، وسمّى كل حصوة وهما عدّيين."
-     },
-     {
-      "en": "The engineer measured for three days, and the new drawings moved the pier a hundred and eighty metres south.",
-      "ar": "المهندس قاس تلات أيام، والرسومات الجديدة نقلت العمود مية وتمانين متر جنوب."
-     },
-     {
-      "en": "He told Abbas that the report would say the position came from a local informant, and Abbas said that was fine.",
-      "ar": "قاله إن التقرير هيكتب إن المكان جه من مصدر محلي، وعباس قال تمام."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الرابع · افتتاح",
-    "sentences": [
-     {
-      "en": "The bridge opened in the spring, and the village band played badly in front of the governor.",
-      "ar": "الكوبري اتفتح في الربيع، وفرقة القرية عزفت وحش قدام المحافظ."
-     },
-     {
-      "en": "Abbas was invited to the opening, and he stood at the back with the notebook in his pocket.",
-      "ar": "عباس اتعزم على الافتتاح، ووقف في الآخر والنوتة في جيبه."
-     },
-     {
-      "en": "The ferry stayed in the water for a year, carrying the people who preferred it, and then it was sold.",
-      "ar": "المعدية فضلت في المية سنة، بتنقل الناس اللي بيفضلوها، وبعدين اتباعت."
-     },
-     {
-      "en": "The young engineer came once more, to say that the pier had held through the flood.",
-      "ar": "المهندس الشاب جه مرة كمان، يقول إن العمود صمد في الفيضان."
-     },
-     {
-      "en": "He asked Abbas whether he had ever wanted to be an engineer, and Abbas said that he had wanted to be a ferryman.",
-      "ar": "سأله إذا كان نفسه يبقى مهندس في يوم، وعباس قال إنه كان نفسه يبقى معدّي."
-     },
-     {
-      "en": "The notebook went to the engineer as a gift, and it is still in his desk, with the sandbanks written in pencil.",
-      "ar": "النوتة اتهدت للمهندس، ولسه في مكتبه، والحصى مكتوب فيها بالقلم الرصاص."
-     }
-    ]
-   }
-  ],
-  "gloss": {"sandbank": "ضفة رملية",
-  "ferryman": "صاحب المعدية",
-  
-   "rowed": "جدّف",
-   "stretch": "جزء من النهر",
-   "current": "تيار",
-   "sandbanks": "حصى/رمال في النهر",
-   "surveyors": "مساحين",
-   "flags": "أعلام",
-   "pier": "عمود الكوبري",
-   "flood": "فيضان",
-   "channel": "مجرى",
-   "informant": "مصدر معلومات",
-   "governor": "المحافظ",
-   "band": "فرقة موسيقية",
-   "held": "صمد",
-   "preferred": "فضّلوا",
-   "engineer": "مهندس",
-   "folder": "ملف",
-   "drawings": "رسومات",
-   "bank": "بر النهر",
-   "ferry": "معدية",
-   "crossed": "عدّى",
-   "pencil": "قلم رصاص"
-  },
+  "words": 810,
   "key": [
-  {"w": "sandbank", "ar": "ضفة رملية"},
-  {"w": "ferryman", "ar": "صاحب المعدية"},
-   {
-    "w": "ferry",
-    "ar": "معدية"
-   },
    {
     "w": "current",
     "ar": "تيار"
    },
    {
-    "w": "sandbanks",
-    "ar": "حصى النهر"
+    "w": "sandbank",
+    "ar": "ضفة رملية"
    },
    {
-    "w": "surveyors",
-    "ar": "مساحين"
+    "w": "notebook",
+    "ar": "دفتر صغير"
    },
    {
-    "w": "pier",
-    "ar": "عمود الكوبري"
+    "w": "surface",
+    "ar": "سطح الماء"
    },
    {
     "w": "channel",
     "ar": "مجرى"
    },
    {
+    "w": "pier",
+    "ar": "دعامة"
+   },
+   {
+    "w": "oar",
+    "ar": "مجداف"
+   },
+   {
     "w": "informant",
-    "ar": "مصدر معلومات"
+    "ar": "مصدر محلي"
+   },
+   {
+    "w": "surveyor",
+    "ar": "مسّاح"
    },
    {
     "w": "flood",
     "ar": "فيضان"
    },
    {
-    "w": "rowed",
-    "ar": "جدّف"
+    "w": "significance",
+    "ar": "أهمية"
    },
    {
-    "w": "governor",
-    "ar": "المحافظ"
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "perspective",
+    "ar": "منظور"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
+   }
+  ],
+  "chapters": [
+   {
+    "title": "الفصل الأول · أربعون عامًا على الماء",
+    "predict": {
+     "q": "إيه اللي قلق عباس؟",
+     "options": [
+      "الاحتفال صوته عالي",
+      "مكان الأعلام غلط",
+      "المعدية قديمة"
+     ],
+     "answer": 1,
+     "why": "الأعلام اتحطت في مكان التيار هيحفر تحته."
+    },
+    "sentences": [
+     {
+      "en": "For forty years Abbas had rowed the same stretch of river.",
+      "ar": "لأربعين عامًا جدّف عباس في المقطع نفسه من النهر.",
+      "p": 1
+     },
+     {
+      "en": "He could read its current, its tendency and nature, as other men read a familiar face, with knowledgeable ease.",
+      "ar": "وكان يقرأ تياره وميله ومزاجه كما يقرأ غيره وجهًا مألوفًا، بسهولة العارف."
+     },
+     {
+      "en": "In winter the water rose and dragged branches down the river.",
+      "ar": "في الشتاء كان الماء يرتفع ويجرّ الأغصان مع التيار."
+     },
+     {
+      "en": "In summer it fell, exposing a sandbank where none had existed before.",
+      "ar": "وفي الصيف ينخفض كاشفًا ضفة رملية لم تكن موجودة من قبل."
+     },
+     {
+      "en": "It was a variable, restless geography, whose modification no map could adequately record.",
+      "ar": "كانت جغرافيا متغيرة ومضطربة، لا تستطيع أي خريطة أن تسجل تعديلها كما ينبغي."
+     },
+     {
+      "en": "He charged passengers whatever they could offer, recording in a notebook who had paid and who had promised.",
+      "ar": "كان يأخذ من الركاب ما يستطيعون تقديمه، ويسجل في دفتر صغير من دفع ومن وعد.",
+      "p": 1
+     },
+     {
+      "en": "He recorded, too, who had quietly, perhaps conveniently, forgotten, a distinction he maintained without resentment.",
+      "ar": "وكان يسجل أيضًا من نسي بهدوء، وربما على نحو مريح له، فرقًا حافظ عليه دون استياء."
+     },
+     {
+      "en": "One April, surveyors arrived with red flags marking a confident line across the river where the new bridge, that considerable infrastructure, would stand.",
+      "ar": "في أحد شهور أبريل وصل المسّاحون بأعلام حمراء ورسموا خطًّا واثقًا عبر النهر حيث سيقوم الجسر الجديد."
+     },
+     {
+      "en": "The village celebrated that night with drums and sweet tea, while Abbas sat on the bank, oar across his knees, watching the flags shake in a wind whose significance nobody else perceived.",
+      "ar": "احتفلت القرية تلك الليلة بالطبول والشاي الحلو، بينما جلس عباس على الضفة ومجدافه على ركبتيه يراقب الأعلام ترتجف."
+     },
+     {
+      "en": "Yet what troubled him was not the flags themselves, but where the surveyors had chosen to plant them.",
+      "ar": "لكن ما أقلقه لم يكن الأعلام نفسها، بل الموضع الذي اختار المسّاحون غرسها فيه."
+     },
+     {
+      "en": "It was a seemingly minor but significant error, based on inadequate criteria.",
+      "ar": "كان خطأ يبدو صغيرًا وذا أهمية، مبنيًا على معايير غير كافية."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الثاني · الماء الأملس",
+    "predict": {
+     "q": "المهندس هيصدق عباس إمتى؟",
+     "options": [
+      "فورًا",
+      "أبدًا",
+      "بعد ما الدعامة تتأثر"
+     ],
+     "answer": 2,
+     "why": "بعد ما التيار يحفر تحت أول دعامة."
+    },
+    "sentences": [
+     {
+      "en": "In July the young engineer came down to the water and asked, politely enough, whether the ferry might take him across, his manner considerate but somewhat detached.",
+      "ar": "في يوليو نزل المهندس الشاب إلى الماء وسأل بأدب كافٍ ما إذا كانت المعدية تستطيع أن تعبر به.",
+      "p": 1
+     },
+     {
+      "en": "He sat clutching a folder of drawings and asked Abbas where the river ran deepest during a flood, his perspective entirely theoretical and, Abbas suspected, insufficient.",
+      "ar": "جلس ممسكًا بملف رسومات وسأل عباس أين يجري النهر بأعمق ما يكون وقت الفيضان، ومنظوره نظري تمامًا."
+     },
+     {
+      "en": "Abbas pointed with his oar to water lying unnaturally smooth, and said smooth water was precisely the dangerous kind.",
+      "ar": "أشار عباس بمجدافه إلى ماء بدا أملس على نحو غير طبيعي، وقال إن الماء الأملس هو الخطير تحديدًا."
+     },
+     {
+      "en": "It was a phenomenon people on land consistently misread, mistaking calm for safety and depth for calm.",
+      "ar": "كانت ظاهرة يخطئ أهل البر قراءتها باستمرار، فيخلطون بين الهدوء والأمان وبين العمق والسكون."
+     },
+     {
+      "en": "“The maps put the deepest channel two hundred metres north,” the engineer replied, tapping the folder as if paper, however comprehensive, could settle an argument with a river.",
+      "ar": "رد المهندس: «الخرائط تضع أعمق مجرى على بعد مئتي متر شمالًا»، ناقرًا الملف كأن الورق يستطيع حسم جدال مع نهر.",
+      "sp": "Engineer"
+     },
+     {
+      "en": "Abbas answered that the maps had been drawn in a dry year, the channel had migrated since.",
+      "ar": "أجاب عباس بأن الخرائط رُسمت في سنة جافة، وأن المجرى انتقل منذ ذلك الحين.",
+      "p": 1
+     },
+     {
+      "en": "He had watched it migrate, season by season, with conscientious attention.",
+      "ar": "وأنه شاهده ينتقل، موسمًا بعد موسم."
+     },
+     {
+      "en": "The engineer thanked him warmly; Abbas recognised the thanks for what it was.",
+      "ar": "شكره المهندس بحرارة؛ وعرف عباس الامتنان على حقيقته."
+     },
+     {
+      "en": "It was a courteous way of ending the conversation and dismissing a warning he found inconvenient, however significant.",
+      "ar": "كانت طريقة مهذبة لإنهاء الحديث وتجاهل تحذير وجده غير مريح، مهما كانت أهميته."
+     },
+     {
+      "en": "That evening he opened his notebook and wrote, beside the coffee and eggs, one line about the smooth surface and the date, conscientiously, for subsequent reference.",
+      "ar": "في ذلك المساء فتح دفتره الصغير وكتب بجوار القهوة والبيض سطرًا واحدًا عن السطح الأملس والتاريخ، بضمير."
+     },
+     {
+      "en": "He did not know why he wrote it; he only knew that rivers, unlike officials, eventually repeat themselves.",
+      "ar": "لم يعرف لماذا كتبه؛ عرف فقط أن الأنهار، بخلاف المسؤولين."
+     },
+     {
+      "en": "Their patterns are remarkably stable, if one evaluates them over sufficient duration.",
+      "ar": "تكرر نفسها في النهاية، وأنماطها مستقرة بشكل ملحوظ."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الثالث · الحفرة",
+    "predict": {
+     "q": "التقرير الرسمي هيقول إيه عن مصدر المعلومة؟",
+     "options": [
+      "مصدر محلي",
+      "اسم عباس كامل",
+      "الخرائط القديمة"
+     ],
+     "answer": 0,
+     "why": "هيتكتب «مصدر محلي» وعباس هيسأل عن الأجر."
+    },
+    "sentences": [
+     {
+      "en": "In October the first pier went down exactly where the maps prescribed, to general satisfaction and a photograph in the provincial newspaper, a notable public acknowledgement.",
+      "ar": "في أكتوبر نزلت أول دعامة تمامًا حيث قررت الخرائط، وسط رضا عام وصورة في صحيفة المحافظة.",
+      "p": 1
+     },
+     {
+      "en": "By December the current, patient and unseen, had scoured a hole beneath the pier deep enough to swallow a wagon.",
+      "ar": "بحلول ديسمبر كان التيار، صبورًا وغير مصوَّر، قد حفر تحت الدعامة حفرة عميقة بما يكفي لابتلاع عربة."
+     },
+     {
+      "en": "It had happened precisely as Abbas had anticipated, and as the maps, with their inadequate criteria, had failed to anticipate.",
+      "ar": "حدث ذلك تمامًا كما توقع عباس، وكما عجزت الخرائط، بمعاييرها غير الكافية، عن توقعه."
+     },
+     {
+      "en": "In January the engineer returned without the folder, which Abbas considered the first honest thing about him, and a notable, welcome change of perspective.",
+      "ar": "في يناير عاد المهندس دون الملف، وهو ما اعتبره عباس أول شيء صادق فيه، وتغيّرًا ملحوظًا في المنظور."
+     },
+     {
+      "en": "“Show me the smooth water,” he said sheepishly, bringing a measuring line instead of an opinion, prepared at last to verify.",
+      "ar": "قال بخجل: «أرني الماء الأملس»، محضرًا حبل قياس بدل رأي جاهز.",
+      "p": 1,
+      "sp": "Engineer"
+     },
+     {
+      "en": "They crossed at dawn, Abbas naming each sandbank as they passed, the way a man introduces old relatives, with customary accuracy and considerable local knowledge.",
+      "ar": "عبرا عند الفجر، وعباس يسمي كل ضفة رملية وهما يمران بها كما يقدّم رجل أقاربه القدامى، بدقة معتادة."
+     },
+     {
+      "en": "For three days the engineer measured, sounded, and measured again, conscientiously and without complaint.",
+      "ar": "لثلاثة أيام قاس المهندس وسبر وقاس من جديد، بضمير ودون شكوى."
+     },
+     {
+      "en": "The current confirmed, point by point, everything the notebook had implied, establishing its reliability beyond doubt.",
+      "ar": "وأكد التيار نقطة نقطة كل ما أوحى به الدفتر الصغير، مثبتًا موثوقيته بلا شك."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الرابع · المصدر المحلي",
+    "predict": {
+     "q": "ليه عباس ادى الدفتر للمهندس؟",
+     "options": [
+      "عشان يبيعه",
+      "عشان المعرفة تفضل محفوظة",
+      "عشان ينسى النهر"
+     ],
+     "answer": 1,
+     "why": "الدفتر بقى شاهد على معرفة النهر عند المهندس."
+    },
+    "sentences": [
+     {
+      "en": "The engineer explained, somewhat shyly, that the report would credit the revised position to a local informant.",
+      "ar": "شرح المهندس بخجل إلى حد ما أن التقرير سينسب الموضع المعدّل إلى مُخبِر محلي.",
+      "p": 1
+     },
+     {
+      "en": "The pier would move south, a modification whose significance officials preferred to minimize in their subsequent account.",
+      "ar": "وستنتقل الدعامة جنوبًا، تعديلًا فضّل المسؤولون تقليل أهميته في روايتهم اللاحقة."
+     },
+     {
+      "en": "“And will this informant be paid?” Abbas asked, resting on his oar with an innocence that fooled neither of them, a question of principle disguised as humor.",
+      "ar": "سأل عباس متكئًا على مجدافه ببراءة لم تخدع أيًّا منهما: «وهل سيُدفع لهذا المخبر؟»",
+      "sp": "Abbas"
+     },
+     {
+      "en": "The bridge opened after the spring flood; the village band played badly.",
+      "ar": "افتُتح الجسر بعد فيضان الربيع؛ وعزفت فرقة القرية بشكل سيئ."
+     },
+     {
+      "en": "Abbas stood at the back, notebook in his pocket.",
+      "ar": "ووقف عباس في الخلف ودفتره في جيبه."
+     },
+     {
+      "en": "He was watching a transformation he had quietly facilitated, at some personal cost nobody had thought to evaluate.",
+      "ar": "كان يراقب تحوّلًا يسّره بهدوء، بتكلفة شخصية لم يفكر أحد في تقييمها."
+     },
+     {
+      "en": "The engineer returned after the flood to tell the informant the pier had held and the channel had kept its word.",
+      "ar": "عاد المهندس بعد الفيضان ليخبر المخبر أن الدعامة صمدت وأن المجرى وفى بوعده.",
+      "p": 1
+     },
+     {
+      "en": "Both men acknowledged that outcome with relief and mutual respect.",
+      "ar": "اعترف الرجلان بتلك النتيجة بارتياح واحترام متبادل."
+     },
+     {
+      "en": "Asked whether he had wanted to be an engineer, Abbas replied he had wanted to be a ferryman, and had got exactly what he wanted, a rare and sufficient outcome.",
+      "ar": "حين سُئل ما إذا كان قد أراد أن يكون مهندسًا، أجاب عباس بأنه أراد أن يكون صاحب معدية، وحصل على ما أراده تمامًا."
+     },
+     {
+      "en": "Before leaving, Abbas gave him the notebook, with its coffees, eggs.",
+      "ar": "قبل أن يرحل أعطاه عباس الدفتر الصغير."
+     },
+     {
+      "en": "One crossed-out line about a smooth surface.",
+      "ar": "بقهوته وبيضه وسطر واحد مشطوب عن سطح أملس."
+     },
+     {
+      "en": "The ferry itself, subsequently obsolete, was later sold for timber, an outcome Abbas accepted with characteristic resignation.",
+      "ar": "أما المعدية نفسها، التي صارت لاحقًا عتيقة، فبيعت من أجل الخشب، نتيجة قبلها عباس باستسلامه المعهود."
+     },
+     {
+      "en": "It is still in the engineer's desk, sandbanks pencilled in a hand that never learned to draw a bridge, but never once misread a river, whose language he had learned conscientiously.",
+      "ar": "ما زال في مكتب المهندس، والضفاف الرملية مرسومة بقلم رصاص بخط لم يتعلم رسم جسر قط، لكنه لم يخطئ قراءة نهر مرة واحدة."
+     }
+    ]
    }
   ],
   "lesson": {
    "grammar": [
     {
-     "t": "enough to + مصدر مبني للمجهول",
-     "b": "He was old enough to know that without being told. being + التصريف التالت بعد حرف جر = مبني للمجهول."
+     "t": "Precisely / invariably: التحديد الأسلوبي",
+     "b": "precisely = تحديدًا، وتستخدم لتأكيد أن الشيء المذكور هو المقصود بالضبط. مثال: smooth water was precisely the dangerous kind."
     },
     {
-     "t": "الماضي التام المستمر في السبب",
-     "b": "The current had cut a hole under it. had + التصريف التالت لما حاجة حصلت قبل نتيجة ظهرت بعدها."
+     "t": "Had + past participle (الماضي التام)",
+     "b": "نستخدمه لحدث سبق حدثًا ماضيًا آخر: the maps had been drawn in a dry year قبل ما المجرى ينتقل."
     }
    ],
+   "synonyms": {
+    "migrated": [
+     "moved gradually"
+    ],
+    "courteous": [
+     "polite"
+    ],
+    "scoured": [
+     "dug out by water"
+    ],
+    "sheepishly": [
+     "embarrassedly"
+    ]
+   },
    "ex": [
     {
+     "type": "mcq",
+     "q": "Why was the smooth surface dangerous?",
+     "options": [
+      "It attracted surveyors",
+      "It hid the deepest, fastest channel",
+      "It froze in winter"
+     ],
+     "answer": 1,
+     "why": "الماء الأملس كان فوق أعمق مجرى."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to the first pier?",
+     "options": [
+      "It was photographed twice",
+      "Abbas repaired it",
+      "The current dug a hole beneath it"
+     ],
+     "answer": 2,
+     "why": "التيار حفر تحته حفرة عميقة."
+    },
+    {
+     "type": "fill",
+     "q": "The revised drawings moved the ___ south.",
+     "options": [
+      "pier",
+      "oar",
+      "notebook"
+     ],
+     "answer": 0,
+     "why": "الدعامة اتنقلت جنوبًا."
+    },
+    {
+     "type": "match",
+     "q": "Match each word with a word or phrase that means the same.",
+     "pairs": [
+      [
+       "migrated",
+       "moved gradually"
+      ],
+      [
+       "courteous",
+       "polite"
+      ],
+      [
+       "scoured",
+       "dug out by water"
+      ],
+      [
+       "sheepishly",
+       "embarrassedly"
+      ]
+     ],
+     "why": "migrated = moved gradually؛ courteous = polite؛ scoured = dug out by water؛ sheepishly = embarrassedly."
+    },
+    {
      "type": "order",
-     "q": "Put the words in order to make a sentence.",
-     "answer": "The smooth water was the dangerous one, and the maps were wrong."
-    },
-    {
-     "type": "choice",
-     "q": "Why did the first pier fail?",
-     "options": [
-      "The river had moved since the maps were drawn",
-      "The concrete was weak",
-      "The workers were slow"
+     "q": "Put the words in order.",
+     "answer": "The channel had migrated since the maps were drawn.",
+     "words": [
+      "The",
+      "had",
+      "since",
+      "maps",
+      "drawn",
+      "channel",
+      "migrated",
+      "the",
+      "were"
      ],
-     "answer": "The river had moved since the maps were drawn"
+     "why": "الماضي التام قبل حدث ماضٍ آخر."
     },
     {
-     "type": "choice",
-     "q": "What did Abbas want in the end?",
+     "type": "fill",
+     "q": "He thanked him, ___ Abbas recognised it as a polite ending.",
      "options": [
-      "To stay a ferryman",
-      "To become an engineer",
-      "To work on the bridge"
+      "because of",
+      "and",
+      "despite"
      ],
-     "answer": "To stay a ferryman"
+     "answer": 1,
+     "why": "and تربط جملتين مستقلتين."
+    }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "How did some passengers pay Abbas?",
+     "options": [
+      "By bank transfer",
+      "With coffee or eggs",
+      "With red flags"
+     ],
+     "answer": 1,
+     "why": "الدفتر فيه قهوة وبيض بدل الفلوس."
     },
     {
-     "type": "open",
-     "q": "In one sentence, why did the engineer come back without the folder?",
-     "answer": "Because the drawings had already failed once, and he needed the river's own knowledge rather than the paper."
+     "type": "mcq",
+     "q": "What did the engineer bring on his second visit?",
+     "options": [
+      "A folder",
+      "A photograph",
+      "A measuring line"
+     ],
+     "answer": 2,
+     "why": "جاب حبل قياس بدل الرأي الجاهز."
+    },
+    {
+     "type": "mcq",
+     "q": "How was Abbas credited in the report?",
+     "options": [
+      "As a local informant",
+      "By his full name",
+      "As chief engineer"
+     ],
+     "answer": 0,
+     "why": "اتكتب «مصدر محلي»."
+    },
+    {
+     "type": "mcq",
+     "q": "What happened to the ferry?",
+     "options": [
+      "It became a museum",
+      "It was sold for timber",
+      "It sank in the flood"
+     ],
+     "answer": 1,
+     "why": "اتباعت من أجل الخشب بعد سنة."
     }
    ]
+  },
+  "gloss": {
+   "for": "لمدة / عشان",
+   "forty": "أربعين",
+   "years": "سنين",
+   "had": "كان لديه",
+   "rowed": "جدّف",
+   "the": "أداة تعريف (الـ)",
+   "same": "نفس",
+   "stretch": "جزء من النهر",
+   "of": "من / بتاع",
+   "river": "نهر",
+   "until": "لحد",
+   "he": "هو",
+   "could": "تقدر",
+   "read": "يقرأ",
+   "its": "بتاعه",
+   "current": "تيار",
+   "way": "طريق",
+   "other": "تاني",
+   "men": "رجالة",
+   "a": "أداة نكرة (واحد)",
+   "familiar": "مألوف",
+   "face": "وش",
+   "in": "في / جوه",
+   "winter": "شتا",
+   "water": "مية",
+   "rose": "قام / نهض",
+   "and": "و",
+   "down": "تحت",
+   "summer": "صيف",
+   "it": "هو / هي (لغير العاقل)",
+   "fell": "وقع",
+   "sandbank": "ضفة رملية",
+   "where": "فين",
+   "no": "لا",
+   "existed": "يوجد",
+   "year": "سنة",
+   "before": "قبل",
+   "charged": "اتُّهم",
+   "passengers": "ركاب",
+   "whatever": "أي حاجة",
+   "they": "هم",
+   "offer": "يعرض",
+   "kept": "فضل / حافظ",
+   "notebook": "دفتر صغير",
+   "recording": "تسجيل",
+   "who": "مين",
+   "paid": "دفع",
+   "promised": "وعد",
+   "quietly": "بهدوء",
+   "forgotten": "ينسى",
+   "one": "واحد",
+   "surveyors": "مساحين",
+   "arrived": "وصل",
+   "with": "مع",
+   "red": "أحمر",
+   "flags": "أعلام",
+   "confident": "واثق",
+   "line": "سطر",
+   "across": "عبر",
+   "new": "جديد",
+   "bridge": "جسر",
+   "would": "كانت هـ",
+   "stand": "يقف",
+   "village": "قرية",
+   "celebrated": "يحتفل",
+   "that": "ده / اللي",
+   "night": "ليل",
+   "sweet": "حلو",
+   "tea": "شاي",
+   "while": "بينما",
+   "sat": "جلس",
+   "on": "على",
+   "bank": "بنك",
+   "his": "بتاعه",
+   "oar": "مجداف",
+   "knees": "ركب",
+   "watching": "ساعة (يد) / يشوف",
+   "shake": "ترجف",
+   "yet": "بس / ومع كده",
+   "what": "إيه",
+   "troubled": "متضايق",
+   "him": "ـه / ليه",
+   "was": "كان",
+   "not": "مش",
+   "themselves": "هم نفسهم",
+   "but": "بس / لكن",
+   "chosen": "مختار",
+   "to": "لـ / إلى",
+   "plant": "نبتة / يزرع",
+   "them": "هم",
+   "young": "صغير في السن",
+   "engineer": "مهندس",
+   "came": "جاء",
+   "asked": "سأل",
+   "politely": "بأدب",
+   "enough": "كفاية",
+   "whether": "إذا كان",
+   "ferry": "معدية",
+   "might": "ممكن",
+   "take": "ياخد",
+   "boat": "مركب",
+   "folder": "فايل",
+   "drawings": "رسومات",
+   "ran": "جرى",
+   "flood": "فيضان",
+   "pointed": "أشار",
+   "surface": "سطح الماء",
+   "lay": "اتمدد",
+   "smooth": "ناعم / سلس",
+   "said": "قال",
+   "precisely": "بالظبط",
+   "dangerous": "خطير",
+   "kind": "طيب / نوع",
+   "put": "يحط",
+   "channel": "مجرى",
+   "two": "اتنين",
+   "hundred": "مية",
+   "metres": "متر",
+   "north": "الشمال",
+   "replied": "يرد",
+   "as": "كـ",
+   "if": "لو",
+   "paper": "ورق",
+   "settle": "يسدد",
+   "an": "أداة نكرة (قبل صوت متحرك)",
+   "argument": "خناقة",
+   "answered": "رد",
+   "been": "كان (had been)",
+   "dry": "ناشف",
+   "moved": "يتحرك",
+   "since": "من ساعتها",
+   "watched": "بص / راقب",
+   "move": "يتحرك",
+   "thanked": "شكر",
+   "warmly": "بدفء",
+   "thanks": "يشكر",
+   "courteous": "مؤدب",
+   "ending": "نهاية",
+   "conversation": "محادثة",
+   "evening": "مسا",
+   "opened": "يفتح",
+   "wrote": "كتب",
+   "beside": "جنب",
+   "coffee": "قهوة",
+   "eggs": "بيض",
+   "single": "ولا",
+   "about": "عن / حوالي",
+   "date": "تاريخ",
+   "did": "فعل مساعد للنفي",
+   "know": "يعرف",
+   "why": "ليه",
+   "only": "بس",
+   "knew": "عارف",
+   "officials": "موظفين",
+   "eventually": "في الآخر",
+   "repeat": "يكرّر",
+   "october": "اسم علم (أكتوبر)",
+   "first": "أول",
+   "pier": "دعامة",
+   "went": "مشي",
+   "exactly": "بالظبط",
+   "general": "عام",
+   "satisfaction": "رضا",
+   "photograph": "صورة",
+   "newspaper": "جريدة",
+   "by": "بـ / جنب",
+   "december": "اسم علم (ديسمبر)",
+   "patient": "صبور / مريض",
+   "searched": "دوّر",
+   "hole": "خرم",
+   "beneath": "تحت",
+   "deep": "عميق",
+   "swallow": "يبلع",
+   "cart": "عربية / كارو",
+   "january": "اسم علم (يناير)",
+   "back": "ضهر / يرجع",
+   "without": "من غير",
+   "which": "أنهي",
+   "considered": "فكرت في",
+   "honest": "صريح",
+   "thing": "حاجة",
+   "show": "يورّي",
+   "me": "ـني",
+   "this": "ده",
+   "time": "وقت",
+   "brought": "جاب",
+   "instead": "بدل",
+   "opinion": "رأي",
+   "crossed": "يعدي",
+   "at": "في / على",
+   "dawn": "فجر",
+   "naming": "اسم",
+   "each": "كل واحد",
+   "passed": "يعدّي / يمر",
+   "man": "راجل",
+   "old": "قديم / كبير",
+   "relatives": "أقارب",
+   "three": "تلاتة",
+   "days": "أيام",
+   "measured": "قاس",
+   "sounded": "صوت",
+   "again": "تاني",
+   "confirmed": "يؤكد",
+   "point": "نقطة",
+   "everything": "كل حاجة",
+   "explained": "شرح",
+   "little": "صغير / شوية",
+   "report": "تقرير",
+   "credit": "ائتمان",
+   "position": "وظيفة / منصب",
+   "informant": "مصدر محلي",
+   "will": "هـ (مستقبل)",
+   "be": "يكون",
+   "resting": "يرتاح / الباقي",
+   "innocence": "براءة",
+   "fooled": "أحمق",
+   "neither": "ولا واحد من",
+   "after": "بعد",
+   "spring": "الربيع",
+   "band": "شريطة",
+   "played": "يلعب",
+   "badly": "بشكل سيئ",
+   "stood": "وقف",
+   "pocket": "جيب",
+   "returned": "رجع",
+   "once": "على طول",
+   "more": "أكتر",
+   "tell": "يحكي / يقول",
+   "held": "أمسك",
+   "word": "كلمة",
+   "ever": "في يوم",
+   "wanted": "عايز",
+   "ferryman": "صاحب المعدية",
+   "got": "خد / وصل",
+   "leaving": "تسافر",
+   "gave": "أعطى",
+   "out": "برا",
+   "is": "أنا",
+   "still": "لسه",
+   "desk": "مكتب (طاولة)",
+   "sandbanks": "حصى النهر",
+   "hand": "إيد",
+   "never": "أبدًا",
+   "learned": "اتعلم",
+   "draw": "يرسم",
+   "surveyor": "مسّاح",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "tendency": "نزعة",
+   "knowledgeable": "واسع المعرفة",
+   "ease": "سهولة",
+   "exposing": "يكشف / يعرض",
+   "variable": "متغير",
+   "restless": "قلق لا يهدأ",
+   "modification": "تعديل",
+   "adequately": "بشكل كافٍ",
+   "distinction": "تمييز / فرق",
+   "maintained": "يحافظ على",
+   "resentment": "استياء",
+   "considerable": "كبير",
+   "infrastructure": "بنية تحتية",
+   "significance": "أهمية",
+   "perceived": "يدرك",
+   "seemingly": "ظاهريًا",
+   "minor": "ثانوي / بسيط",
+   "significant": "مهم / دال",
+   "error": "خطأ",
+   "inadequate": "غير كافٍ",
+   "criteria": "معايير",
+   "considerate": "مراعي للشعور",
+   "somewhat": "إلى حد ما",
+   "detached": "منفصل / غير مبالٍ",
+   "clutching": "قبضة / دواسة",
+   "perspective": "منظور",
+   "entirely": "بالكامل",
+   "theoretical": "نظري",
+   "suspected": "يشك",
+   "insufficient": "غير كافٍ",
+   "lying": "يقع / ممتد",
+   "unnaturally": "غير طبيعي",
+   "phenomenon": "ظاهرة",
+   "consistently": "باستمرار",
+   "misread": "يخطئ القراءة",
+   "safety": "سلامة",
+   "comprehensive": "شامل",
+   "migrated": "انتقل",
+   "migrate": "ينتقل",
+   "conscientious": "مخلص ومتأني",
+   "recognised": "عرف / أدرك",
+   "dismissing": "يصرف / يرفض",
+   "inconvenient": "غير مناسب",
+   "conscientiously": "مخلص ومتأني",
+   "subsequent": "لاحق",
+   "reference": "مرجع / إشارة",
+   "unlike": "على عكس",
+   "remarkably": "بشكل ملحوظ",
+   "stable": "مستقر",
+   "evaluates": "يقيم",
+   "sufficient": "كافي",
+   "duration": "مدة",
+   "prescribed": "يصف دواء",
+   "provincial": "إقليمي",
+   "notable": "بارز",
+   "acknowledgement": "يعترف بـ",
+   "unseen": "غير مرئي",
+   "scoured": "حفر بالماء",
+   "wagon": "عربة",
+   "anticipated": "يتوقع",
+   "anticipate": "يتوقع",
+   "sheepishly": "بخجل",
+   "measuring": "يقيس",
+   "verify": "يتحقق",
+   "customary": "معتاد",
+   "accuracy": "دقة",
+   "implied": "يعني ضمنا",
+   "establishing": "يؤسس",
+   "reliability": "موثوقية",
+   "beyond": "أبعد من",
+   "minimize": "يقلل",
+   "principle": "مبدأ",
+   "disguised": "تنكر",
+   "transformation": "تحول",
+   "facilitated": "يسهل",
+   "evaluate": "يقيم",
+   "outcome": "نتيجة",
+   "acknowledged": "يعترف بـ",
+   "relief": "ارتياح",
+   "mutual": "متبادل",
+   "subsequently": "لاحقًا",
+   "obsolete": "قديم / منتهي",
+   "timber": "خشب",
+   "characteristic": "صفة مميزة",
+   "resignation": "استقالة"
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
@@ -12553,7 +15986,7 @@ var STORIES_C1_NEW = [
   "id": "c1-the-proof",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 8,
+  "minutes": 7,
   "art": "exampaper",
   "title": "The Proof",
   "titleAr": "البرهان",
@@ -12562,28 +15995,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · إحدى عشرة سطر",
     "sentences": [
      {
-      "en": "Fathi taught mathematics in a secondary school and spent his evenings on a problem that had been open for sixty years.",
-      "ar": "فتحي كان بيدرّس رياضة في مدرسة ثانوي، وبيصرف ليله على مسألة مفتوحة من ستين سنة."
+      "en": "Fathi taught maths in a secondary school and spent his evenings on a problem open for sixty years, resisting every conventional approach.",
+      "ar": "فتحي كان بيدرّس رياضة في مدرسة ثانوي، وبيصرف ليله على مسألة مفتوحة من ستين سنة، تحدّت كل الطرق المعتادة.",
+      "p": 1
      },
      {
-      "en": "He had filled four notebooks with attempts, and each notebook began with the same page of definitions.",
-      "ar": "كان ملا أربع كشاكيل بمحاولات، وكل كشكول بيبدأ بنفس صفحة التعريفات."
+      "en": "Four notebooks held his attempts, each beginning with the same page of definitions, copied with conscientious, almost ceremonial care.",
+      "ar": "أربع كشاكيل شالوا محاولاته، وكل واحد بيبدأ بنفس صفحة التعريفات، منقولة بعناية ضميرية تكاد تكون طقسية."
      },
      {
-      "en": "In the fifth year he found the step he had been missing, and the proof closed in eleven lines.",
-      "ar": "في السنة الخامسة لقى الخطوة اللي كانت ناقصة، والبرهان قفل في حداشر سطر."
+      "en": "In the fifth year he found the step he had been missing.",
+      "ar": "في السنة الخامسة لقى الخطوة الناقصة."
      },
      {
-      "en": "He typed it on the school's machine, using two fingers, and posted it to a journal in Europe.",
-      "ar": "كتبه على ماكينة المدرسة، بإصبعين، وبعته لمجلة في أوروبا."
+      "en": "The proof closed in eleven lines of undeniable elegance.",
+      "ar": "والبرهان قفل في حداشر سطر بأناقة لا تُنكر."
      },
      {
-      "en": "The answer came after nine months: the paper was returned, with a note saying that it was not suitable.",
-      "ar": "الرد وصل بعد تسع شهور: الورقة رجعت، ومعاها ملاحظة بتقول إنها مش مناسبة."
+      "en": "He typed it with two fingers on the school machine and posted it to a European journal, naively assuming merit was self-evident.",
+      "ar": "كتبه بإصبعين على ماكينة المدرسة وبعته لمجلة أوروبية، مفترضًا بسذاجة إن الجدارة بتبان لوحدها.",
+      "p": 1
      },
      {
-      "en": "There was no referee's report, no reason, and no address to write back to.",
-      "ar": "ما كانش فيه تقرير محكّم، ولا سبب، ولا عنوان ترد عليه."
+      "en": "Nine months later the paper returned, declared unsuitable in a note that offered no explanation whatsoever.",
+      "ar": "بعد تسع شهور الورقة رجعت، واتقال إنها غير مناسبة في ملاحظة من غير أي تبرير خالص."
+     },
+     {
+      "en": "There was no referee's report, no reason, no address for reply: a vague dismissal, complete precisely because it was unexplained.",
+      "ar": "ما كانش فيه تقرير محكّم، ولا سبب، ولا عنوان للرد: رفض غامض، كامل تحديدًا لأنه من غير تفسير."
+     },
+     {
+      "en": "He read the note twice, replaced it in the envelope, and taught the third form that afternoon as if nothing had happened.",
+      "ar": "قرا الملاحظة مرتين، رجّعها في الظرف، ودرّس الصف التالت بعد الضهر كأن مفيش حاجة حصلت."
      }
     ]
    },
@@ -12591,28 +16034,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الظرف في الدرج",
     "sentences": [
      {
-      "en": "He put the envelope in a drawer and taught for another twelve years without mentioning it.",
-      "ar": "حط الظرف في درج ودرّس اتناشر سنة كمان من غير ما يذكره."
+      "en": "He put the envelope in a drawer and taught twelve more years without mentioning it; silence became, gradually, a principle.",
+      "ar": "حط الظرف في درج ودرّس اتناشر سنة كمان من غير ما يذكره؛ والسكوت بقى بالتدريج مبدأ.",
+      "p": 1
      },
      {
-      "en": "His students remembered him as strict about definitions and generous with chalk.",
-      "ar": "طلابه افتكروه دقيق في التعريفات وكريم في الطباشير."
+      "en": "He kept chalk ends in a tobacco tin, counting them aloud before every lesson: a small economy his pupils found endearing.",
+      "ar": "كان بيحفظ بواقي الطباشير في علبة تتن، وبيعدّها بصوت عالي قبل كل حصة: اقتصاد صغير طلابه كانوا بيحبوه."
      },
      {
-      "en": "One of them, a boy who could not afford university, came back to the school at night to read in the library.",
-      "ar": "واحد منهم، ولد ما كانش قادر يدفع مصاريف الجامعة، رجع المدرسة بالليل يقرا في المكتبة."
+      "en": "One pupil, too poor for university, returned at night to read in the library, hungry for a world beyond his circumstances.",
+      "ar": "طالب واحد، أفقر من إنه يدخل جامعة، رجع بالليل يقرا في المكتبة، متعطش لعالم برّه ظروفه."
      },
      {
-      "en": "In the drawer he found the envelope, and he asked Fathi whether he could copy the proof for himself.",
-      "ar": "في الدرج لقى الظرف، وسأل فتحي إذا كان يقدر ينقل البرهان لنفسه."
+      "en": "In the drawer he found the envelope and asked, with evident hesitation, whether he could copy the proof.",
+      "ar": "في الدرج لقى الظرف وسأل، بتردد واضح، إذا كان يقدر ينقل البرهان.",
+      "p": 1
      },
      {
-      "en": "Fathi told him to take the envelope, and to send it somewhere that answered letters.",
-      "ar": "فتحي قاله خد الظرف، وابعته لمكان بيرد على الرسايل."
+      "en": "Fathi told him to take it and send it somewhere that answered letters: a direction, and quietly a giving up of anger.",
+      "ar": "فتحي قاله خده وابعته لمكان بيرد على الرسايل: تعليمات، وبهدوء تنازل عن الاستياء."
      },
      {
       "en": "The boy sent it to a university in Cairo, with a cover letter of four lines.",
       "ar": "الولد بعته لجامعة في القاهرة، ومعاه خطاب أربع سطور."
+     },
+     {
+      "en": "Fathi paid for the envelope and did not say so.",
+      "ar": "وفتحي دفع تمن الظرف وما قالش."
      }
     ]
    },
@@ -12620,28 +16069,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · حداشر سطر على السبورة",
     "sentences": [
      {
-      "en": "A professor read it in one sitting and asked two colleagues to check the middle section.",
-      "ar": "أستاذ قراه في قعدة واحدة وطلب من زميلين يراجعوا الجزء اللي في النص."
+      "en": "A professor read it in one sitting and asked two colleagues to check the middle section, reluctant to trust his own excitement.",
+      "ar": "أستاذ قراه في قعدة واحدة وطلب من زميلين يراجعوا الجزء اللي في النص، متردد يثق في حماسه هو.",
+      "p": 1
      },
      {
-      "en": "The proof was correct, and the method was one that nobody in the department had seen before.",
-      "ar": "البرهان كان صح، والطريقة ما كانش حد في القسم شافها قبل كده."
+      "en": "The proof was correct, its method unfamiliar to the whole department; its originality was, looking back, undeniable.",
+      "ar": "البرهان كان صح، وطريقته غريبة على القسم كله؛ وأصالته، بالنظر لورا، كانت لا تُنكر."
      },
      {
-      "en": "The professor wrote to the school, and the letter arrived on a morning when Fathi was teaching the third form.",
-      "ar": "الأستاذ كتب للمدرسة، والجواب وصل في صباح فتحي فيه بيدرّس الصف التالت."
+      "en": "The professor wrote to the school.",
+      "ar": "الأستاذ كتب للمدرسة."
      },
      {
-      "en": "He read it in the corridor, folded it, and went back in to finish the lesson on triangles.",
-      "ar": "قراه في الطرقة، وطواه، ورجع يكمّل درس المثلثات."
+      "en": "The letter arrived during an entirely ordinary, somewhat monotonous lesson with the third form.",
+      "ar": "والجواب وصل في نص حصة عادية تمامًا، ومملة إلى حد ما، مع الصف التالت."
      },
      {
-      "en": "When the inspector came to ask about the paper, Fathi said that it had been written in the evenings.",
-      "ar": "لما المفتش جه يسأل عن الورقة، فتحي قال إنها اتكتبت في الليل."
+      "en": "He read it in the corridor, folded it, and finished the lesson on triangles before permitting himself any triumph.",
+      "ar": "قراه في الطرقة، وطواه، وكمّل درس المثلثات قبل ما يسمح لنفسه بأي انتصار.",
+      "p": 1
      },
      {
-      "en": "He was offered a place at the university, at fifty-eight, and he asked whether he could keep teaching in the mornings.",
-      "ar": "اتعرض عليه مكان في الجامعة، وهو عنده تمانية وخمسين، وسأل إذا كان يقدر يفضل يدرّس الصبح."
+      "en": "When the inspector asked about the paper, Fathi said it had been written in the evenings, which explained everything and nothing.",
+      "ar": "لما المفتش سأل عن الورقة، فتحي قال إنها اتكتبت في الليل، وده شرح كل حاجة ولا حاجة."
+     },
+     {
+      "en": "Offered a university place at fifty-eight, he asked to keep teaching mornings, reluctant to abandon the pupils who had supported him.",
+      "ar": "اتعرض عليه مكان في الجامعة وهو عنده تمانية وخمسين، فطلب يفضل يدرّس الصبح، متردد يسيب الطلاب اللي سندوه."
      }
     ]
    },
@@ -12649,24 +16104,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · هامش",
     "sentences": [
      {
-      "en": "For three years he taught in the morning and attended seminars in the afternoon, and he was never once late.",
-      "ar": "تلات سنين درّس الصبح وحضر سيمنارات بعد الضهر، وما اتأخرش ولا مرة."
+      "en": "For three years he taught mornings and attended afternoon seminars, never once late: a reliability younger colleagues found somewhat excessive.",
+      "ar": "تلات سنين درّس الصبح وحضر سيمنارات بعد الضهر، وما اتأخرش ولا مرة: انتظام زمايله الأصغر لقوه زايد إلى حد ما.",
+      "p": 1
      },
      {
-      "en": "His students at the school learned the proof in the last month of the final year, as a reward.",
-      "ar": "طلابه في المدرسة اتعلموا البرهان في آخر شهر من السنة الأخيرة، كمكافأة."
+      "en": "His school students learned the proof in the last month of the final year, as a reward and as evidence that patience is not resignation.",
+      "ar": "طلابه في المدرسة اتعلموا البرهان في آخر شهر من السنة الأخيرة، كمكافأة وكدليل إن الصبر مش استسلام."
      },
      {
-      "en": "The boy who had found the envelope studied with him and finished his degree in four years.",
-      "ar": "الولد اللي لقى الظرف درس معاه وخلّص شهادته في أربع سنين."
+      "en": "The boy who found the envelope studied with him and finished his degree in four years, an ambition poverty had nearly made unreal.",
+      "ar": "الولد اللي لقى الظرف درس معاه وخلّص شهادته في أربع سنين، طموح الفقر كان تقريبًا خلاه غير حقيقي."
      },
      {
-      "en": "The journal that had returned the paper printed a correction in 2019, with Fathi's name in a footnote.",
-      "ar": "المجلة اللي رجّعت الورقة نشرت تصحيح في 2019، واسم فتحي في هامش."
+      "en": "The journal printed a correction in 2019, Fathi's name in a footnote: a late, inadequate acknowledgement.",
+      "ar": "المجلة نشرت تصحيح في 2019، واسم فتحي في هامش: اعتراف متأخر وغير كافي.",
+      "p": 1
      },
      {
-      "en": "He read the footnote once and did not keep the page.",
-      "ar": "قرا الهامش مرة واحدة وما احتفظش بالصفحة."
+      "en": "He read that note once, remarked on the print, and put the page aside.",
+      "ar": "قرا الملاحظة دي مرة، علّق على الطباعة، وحط الصفحة على جنب."
+     },
+     {
+      "en": "Acknowledgement had arrived too late to matter much.",
+      "ar": "الاعتراف وصل متأخر لدرجة إنه ما يفرقش كتير."
      },
      {
       "en": "In his last lecture he wrote the eleven lines on the board and said that the answer had waited for him, not the other way round.",
@@ -12675,9 +16136,9 @@ var STORIES_C1_NEW = [
     ]
    }
   ],
-  "gloss": {"final year": "السنة الأخيرة",
-  "middle section": "الجزء الأوسط",
-  
+  "gloss": {
+   "final year": "السنة الأخيرة",
+   "middle section": "الجزء الأوسط",
    "secondary school": "مدرسة ثانوي",
    "open problem": "مسألة مفتوحة (من غير حل)",
    "definitions": "تعريفات",
@@ -12703,14 +16164,117 @@ var STORIES_C1_NEW = [
    "method": "طريقة",
    "attempts": "محاولات",
    "folded": "طوى",
-   "mention": "يذكر"
+   "mention": "يذكر",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "resisting": "يقاوم",
+   "conventional": "تقليدي",
+   "conscientious": "مخلص ومتأني",
+   "ceremonial": "طقسي",
+   "undeniable": "لا ينكر",
+   "elegance": "أناقة",
+   "naively": "ساذج",
+   "assuming": "يفترض",
+   "merit": "جدارة",
+   "self": "النفس",
+   "evident": "واضح",
+   "unsuitable": "غير مناسب",
+   "whatsoever": "إطلاقًا",
+   "vague": "غامض",
+   "dismissal": "فصل من العمل",
+   "precisely": "بالظبط",
+   "unexplained": "غير مفسَّر",
+   "gradually": "بالتدريج",
+   "principle": "مبدأ",
+   "tobacco": "تبغ",
+   "economy": "اقتصاد",
+   "endearing": "محبَّب",
+   "beyond": "أبعد من",
+   "circumstances": "ظرف",
+   "hesitation": "تردد",
+   "anger": "غضب",
+   "reluctant": "متردد",
+   "unfamiliar": "غير مألوف",
+   "entirely": "بالكامل",
+   "somewhat": "إلى حد ما",
+   "monotonous": "رتيب",
+   "triangles": "مثلث",
+   "triumph": "انتصار",
+   "abandon": "يتخلى عن",
+   "seminars": "ندوة",
+   "reliability": "موثوقية",
+   "excessive": "مفرط",
+   "evidence": "دليل",
+   "patience": "صبر",
+   "resignation": "استقالة",
+   "poverty": "فقر",
+   "unreal": "غير حقيقي",
+   "inadequate": "غير كافٍ",
+   "acknowledgement": "يعترف بـ",
+   "remarked": "ملاحظة",
+   "aside": "على جنب",
+   "european": "أوروبي"
   },
   "key": [
-  {"w": "secondary school", "ar": "مدرسة ثانوية"},
-  {"w": "cover letter", "ar": "خطاب تعريفي"},
-  {"w": "in one sitting", "ar": "في جلسة واحدة"},
-  {"w": "final year", "ar": "السنة الأخيرة"},
-  {"w": "middle section", "ar": "الجزء الأوسط"},
+   {
+    "w": "secondary school",
+    "ar": "مدرسة ثانوية"
+   },
+   {
+    "w": "cover letter",
+    "ar": "خطاب تعريفي"
+   },
+   {
+    "w": "in one sitting",
+    "ar": "في جلسة واحدة"
+   },
+   {
+    "w": "final year",
+    "ar": "السنة الأخيرة"
+   },
+   {
+    "w": "middle section",
+    "ar": "الجزء الأوسط"
+   },
    {
     "w": "proof",
     "ar": "برهان"
@@ -12750,6 +16314,22 @@ var STORIES_C1_NEW = [
    {
     "w": "lecture",
     "ar": "محاضرة"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
+   },
+   {
+    "w": "reluctant",
+    "ar": "متردد"
+   },
+   {
+    "w": "acknowledgement",
+    "ar": "اعتراف"
+   },
+   {
+    "w": "elegance",
+    "ar": "أناقة"
    }
   ],
   "lesson": {
@@ -12794,11 +16374,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, what did Fathi mean by 'the answer waited for him'?",
      "answer": "That he had been working towards the proof for years without knowing it would arrive, and it came when he was ready."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"secondary school\" mean?",
+     "options": [
+      "مدرسة ثانوية",
+      "السنة الأخيرة",
+      "في جلسة واحدة"
+     ],
+     "answer": 0,
+     "why": "secondary school = مدرسة ثانوية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"cover letter\" mean?",
+     "options": [
+      "السنة الأخيرة",
+      "خطاب تعريفي",
+      "تعريفات"
+     ],
+     "answer": 1,
+     "why": "cover letter = خطاب تعريفي، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"in one sitting\" mean?",
+     "options": [
+      "هامش",
+      "مدرسة ثانوية",
+      "في جلسة واحدة"
+     ],
+     "answer": 2,
+     "why": "in one sitting = في جلسة واحدة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"final year\" mean?",
+     "options": [
+      "السنة الأخيرة",
+      "تصحيح",
+      "الجزء الأوسط"
+     ],
+     "answer": 0,
+     "why": "final year = السنة الأخيرة، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 24
+  "order": 24,
+  "words": 523
  },
  {
   "id": "c1-the-night-class",
@@ -12817,8 +16444,8 @@ var STORIES_C1_NEW = [
       "ar": "رجب قضى واحد وتلاتين سنة موظف في السكة الحديد، ولما اتقاعد فتح درس ليلي في ساحة الجامع."
      },
      {
-      "en": "He taught reading and writing to men who worked in the day: porters, guards, two mechanics, a baker.",
-      "ar": "كان بيدرّس قراءة وكتابة لرجالة بيشتغلوا بالنهار: عتالية، وحراس، وميكانيكيين اتنين، وخباز."
+      "en": "He taught reading and writing to men who worked in the day: porters, guards, two mechanics, a baker, all judged by criteria that had nothing to do with schooling.",
+      "ar": "كان بيدرّس قراءة وكتابة لرجالة بيشتغلوا بالنهار: عتالية، وحراس، وميكانيكيين اتنين، وخباز، كلهم اتحكم عليهم بمعايير مالهاش علاقة بالتعليم."
      },
      {
       "en": "The class met four evenings a week, under one bulb, on benches borrowed from the café next door.",
@@ -12826,15 +16453,23 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "He kept a register, because he had kept registers his whole working life, and because numbers were the only argument he trusted.",
-      "ar": "كان بيمسك دفتر حضور، لأنه مسك دفاتر طول عمره في الشغل، ولأن الأرقام هي الحجة الوحيدة اللي كان واثق فيها."
+      "ar": "كان بيمسك دفتر حضور، لأنه مسك دفاتر طول عمره في الشغل، ولأن الأرقام هي الحجة الوحيدة اللي كان بيثق فيها."
      },
      {
-      "en": "In the second year the owner of the workshop behind the mosque asked for the yard.",
-      "ar": "في السنة التانية صاحب الورشة اللي ورا الجامع طلب الساحة."
+      "en": "The significance of that register was not yet apparent; it was merely a principle, applied without hesitation every evening.",
+      "ar": "أهمية الدفتر ده ماكانتش باينة لسه؛ كان مجرد مبدأ، بيطبقه من غير تردد كل ليلة."
+     },
+     {
+      "en": "In the second year the owner of the workshop behind the mosque asked for the yard, evaluating it purely as storage space.",
+      "ar": "في السنة التانية صاحب الورشة اللي ورا الجامع طلب الساحة، مقيّمًا إياها كمخزن بس."
      },
      {
       "en": "He wanted it for storage, and he had a paper that said the yard belonged to the endowment.",
       "ar": "كان عايزها مخزن، ومعه ورقة بتقول إن الساحة ملك الأوقاف."
+     },
+     {
+      "en": "The outcome, from his perspective, was administrative; from Ragab's, it concerned the significance of forty-one names.",
+      "ar": "النتيجة، من منظوره، كانت إدارية؛ ومن منظور رجب، كانت تخص أهمية واحد وأربعين اسم."
      }
     ]
    },
@@ -12846,24 +16481,36 @@ var STORIES_C1_NEW = [
       "ar": "الورقة كانت حقيقية، لكن الساحة اتستخدمت للتدريس سنتين، والدرس عنده دفتر حضور."
      },
      {
-      "en": "Ragab took the register to the endowment office and asked to see the file on the yard.",
-      "ar": "رجب خد الدفتر لمكتب الأوقاف وطلب يشوف ملف الساحة."
+      "en": "Ragab took the register to the endowment office and asked to see the file on the yard, acknowledging the paper but not its conclusion.",
+      "ar": "رجب خد الدفتر لمكتب الأوقاف وطلب يشوف ملف الساحة، معترفًا بالورقة بس مش بنتيجتها."
      },
      {
       "en": "The file said the yard was to be used for the benefit of the people of the street, in whatever way the trustee decided.",
       "ar": "الملف قال إن الساحة تتستخدم لمصلحة أهل الشارع، بالطريقة اللي الناظر يقررها."
      },
      {
-      "en": "The trustee had decided in favour of the workshop owner, in a letter of two lines.",
-      "ar": "الناظر قرر لصالح صاحب الورشة، في جواب من سطرين."
+      "en": "The trustee had decided in favour of the workshop owner, in a letter of two lines, without stating any criteria at all.",
+      "ar": "الناظر قرر لصالح صاحب الورشة، في جواب من سطرين، من غير ما يذكر أي معايير خالص."
      },
      {
-      "en": "Ragab asked what the class cost the endowment, and the answer was nothing.",
-      "ar": "رجب سأل الدرس بيكلّف الأوقاف كام، والجواب كان ولا حاجة."
+      "en": "Ragab asked what the class cost the endowment, and the answer was nothing, which he recorded as a significant fact.",
+      "ar": "رجب سأل الدرس بيكلّف الأوقاف كام، والجواب كان ولا حاجة، وسجلها كحقيقة مهمة."
      },
      {
       "en": "He asked what the storage would pay, and the answer was a monthly sum that nobody had written down.",
       "ar": "سأل المخزن هيدفع كام، والجواب كان مبلغ شهري محدش كتبه في أي ورقة."
+     },
+     {
+      "en": "The uncertainty was itself an argument: an outcome based on an unwritten sum could not be evaluated honestly.",
+      "ar": "عدم اليقين نفسه كان حجة: نتيجة مبنية على مبلغ غير مكتوب ماينفعش تتقيّم بصدق."
+     },
+     {
+      "en": "He wrote both answers on the back of the register, in pencil.",
+      "ar": "كتب الإجابتين على ضهر الدفتر، بالقلم الرصاص."
+     },
+     {
+      "en": "The clerk watched him do it without saying anything.",
+      "ar": "والموظف شافه وهو بيكتب وما قالش حاجة."
      }
     ]
    },
@@ -12875,16 +16522,24 @@ var STORIES_C1_NEW = [
       "ar": "كتب جواب من عنده، أربع صفحات، ومعاه أرقام الحضور لسنتين."
      },
      {
-      "en": "Forty-one men had learned to write their names in that yard; nineteen had passed a government test.",
-      "ar": "واحد وأربعين راجل اتعلموا يكتبوا اسمهم في الساحة دي؛ وتسعتاشر نجحوا في امتحان حكومي."
+      "en": "So the criteria could be judged in public.",
+      "ar": "عشان المعايير تتحكم علنًا."
+     },
+     {
+      "en": "Forty-one men had learned to write their names in that yard.",
+      "ar": "واحد وأربعين راجل اتعلموا يكتبوا اسمهم في الساحة دي."
+     },
+     {
+      "en": "Nineteen had passed a government test, an outcome whose significance no storage rent could reasonably outweigh.",
+      "ar": "تسعتاشر نجحوا في امتحان حكومي، نتيجة أهميتها مفيش إيجار مخزن يقدر يفوقها بمعقولية."
      },
      {
       "en": "He sent the letter to the ministry and a copy to the newspaper that printed the Friday page.",
       "ar": "بعت الجواب للوزارة ونسخة للجورنال اللي بينشر صفحة الجمعة."
      },
      {
-      "en": "The newspaper sent a reporter, who counted the benches and photographed the register.",
-      "ar": "الجورنال بعت مراسل، عدّ الدكك وصوّر الدفتر."
+      "en": "The newspaper sent a reporter, who counted the benches and photographed the register, acknowledging the principle behind the numbers.",
+      "ar": "الجورنال بعت مراسل، عدّ الدكك وصوّر الدفتر، معترفًا بالمبدأ ورا الأرقام."
      },
      {
       "en": "The workshop owner offered to pay for a room in the school instead, and Ragab asked to see the room.",
@@ -12893,6 +16548,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The room had no window and a ceiling that leaked, and he said so in one sentence to the reporter.",
       "ar": "القاعة ما كانش فيها شباك وسقفها بينقط، وقال كده في جملة واحدة للمراسل."
+     },
+     {
+      "en": "It was, he added, an inadequate substitute, judged by the same criteria the endowment claimed to respect.",
+      "ar": "وأضاف إنها بديل غير كافٍ، بالحكم بنفس المعايير اللي الأوقاف ادعت احترامها."
      }
     ]
    },
@@ -12900,8 +16559,8 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · نفس الدفتر",
     "sentences": [
      {
-      "en": "The endowment wrote again, this time in four lines, and the yard stayed with the class.",
-      "ar": "الأوقاف كتبت تاني، المرة دي أربع سطور، والساحة فضلت مع الدرس."
+      "en": "The endowment wrote again, this time in four lines, and the yard stayed with the class, an outcome Ragab accepted without triumph.",
+      "ar": "الأوقاف كتبت تاني، المرة دي أربع سطور، والساحة فضلت مع الدرس، نتيجة رجب قبلها من غير انتصار."
      },
      {
       "en": "The workshop owner moved his storage to a lot behind his own building, which he had been renting out.",
@@ -12912,16 +16571,24 @@ var STORIES_C1_NEW = [
       "ar": "رجب درّس ست سنين كمان وما غابش ليلة، حتى لما ركبته بقت تصعّب عليه السلم."
      },
      {
-      "en": "The register went to the school when he stopped, and the new teacher kept it the same way.",
-      "ar": "الدفتر راح المدرسة لما وقف، والمدرس الجديد مسكه بنفس الطريقة."
+      "en": "The register went to the school when he stopped.",
+      "ar": "الدفتر راح المدرسة لما وقف."
      },
      {
-      "en": "The bulb was replaced by two, and the benches by chairs that a family donated.",
-      "ar": "اللمبة بقت اتنين، والدكك بقت كراسي تبرعت بيهم عيلة."
+      "en": "The new teacher kept it the same way, preserving its significance as evidence.",
+      "ar": "والمدرس الجديد مسكه بنفس الطريقة، محافظًا على أهميته كدليل."
+     },
+     {
+      "en": "The bulb was replaced by two, and the benches by chairs that a family donated, a modest improvement he acknowledged with gratitude.",
+      "ar": "اللمبة بقت اتنين، والدكك بقت كراسي تبرعت بيهم عيلة، تحسين متواضع اعترف بيه بامتنان."
      },
      {
       "en": "Nobody wrote a plaque, and Ragab would have refused one, because he had only done the arithmetic.",
       "ar": "محدش كتب لوحة، ورجب كان هيرفضها، لأنه عمل الحساب بس."
+     },
+     {
+      "en": "The principle remained in the register itself: attendance, honestly recorded, was argument enough.",
+      "ar": "المبدأ فضل في الدفتر نفسه: الحضور، المسجل بصدق، كان حجة كفاية."
      }
     ]
    }
@@ -12943,10 +16610,40 @@ var STORIES_C1_NEW = [
    "attendance": "حضور",
    "ministry": "الوزارة",
    "reporter": "مراسل",
-   "leaked": "بينقط",
+   "leaked": "بينقط / بيسرّب",
    "donated": "تبرع",
    "plaque": "لوحة تذكارية",
-   "arithmetic": "حساب"
+   "arithmetic": "حساب",
+   "ragab": "رجب (اسم علم)",
+   "porter": "عتال",
+   "caf": "قهوة (café)",
+   "gratitude": "امتنان",
+   "unwritten": "غير مكتوب",
+   "criteria": "معايير",
+   "significance": "أهمية",
+   "acknowledge": "يعترف بـ",
+   "outcome": "نتيجة",
+   "apparent": "واضح / ظاهري",
+   "merely": "مجرد",
+   "principle": "مبدأ",
+   "hesitation": "تردد",
+   "evaluating": "يقيم",
+   "storage": "تخزين",
+   "perspective": "منظور",
+   "administrative": "إداري",
+   "concerned": "قلق / اهتمام",
+   "stating": "حالة",
+   "significant": "مهم / دال",
+   "uncertainty": "عدم يقين",
+   "evaluated": "يقيم",
+   "outweigh": "يفوق",
+   "inadequate": "غير كافٍ",
+   "substitute": "بديل",
+   "claimed": "يدّعي / مطالبة",
+   "triumph": "انتصار",
+   "preserving": "يحافظ على",
+   "evidence": "دليل",
+   "modest": "نمط"
   },
   "key": [
    {
@@ -12988,6 +16685,22 @@ var STORIES_C1_NEW = [
    {
     "w": "in favour of",
     "ar": "لصالح"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
    }
   ],
   "lesson": {
@@ -13032,240 +16745,883 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did Ragab keep a register?",
      "answer": "Because after thirty-one years as a clerk he trusted numbers more than promises, and the numbers were what saved the class."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"endowment\" mean?",
+     "options": [
+      "أوقاف",
+      "دفتر حضور",
+      "لصالح"
+     ],
+     "answer": 0,
+     "why": "endowment = أوقاف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"trustee\" mean?",
+     "options": [
+      "حضور",
+      "ناظر الوقف",
+      "عتال"
+     ],
+     "answer": 1,
+     "why": "trustee = ناظر الوقف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"register\" mean?",
+     "options": [
+      "ورشة",
+      "عتال",
+      "دفتر حضور"
+     ],
+     "answer": 2,
+     "why": "register = دفتر حضور، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"attendance\" mean?",
+     "options": [
+      "حضور",
+      "عتال",
+      "مراسل"
+     ],
+     "answer": 0,
+     "why": "attendance = حضور، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 25
+  "order": 25,
+  "words": 622
  },
  {
   "id": "c1-the-keymaker",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 10,
   "art": "door",
   "title": "The Keymaker",
   "titleAr": "صانع المفاتيح",
-  "chapters": [
-   {
-    "title": "الفصل الأول · ورقة قبل المفتاح",
-    "sentences": [
-     {
-      "en": "Youssef had cut keys in the same shop for twenty-six years, and he had one rule that he never bent.",
-      "ar": "يوسف قطع مفاتيح في نفس الدكان ستة وعشرين سنة، وكان عنده قاعدة واحدة ما لواهاش أبداً."
-     },
-     {
-      "en": "He would not cut a key for a flat unless the customer brought a paper with the address and a name on it.",
-      "ar": "ما كانش بيقطع مفتاح لشقة إلا لو الزبون جاب ورقة مكتوب فيها العنوان واسم."
-     },
-     {
-      "en": "The rule cost him customers every month, and it had once cost him a window.",
-      "ar": "القاعدة كانت بتضيّع عليه زباين كل شهر، ومرة ضيّعتله شباك الدكان كمان."
-     },
-     {
-      "en": "His son told him that the rule belonged to another century, and Youssef said that locks do not change.",
-      "ar": "ابنه قاله إن القاعدة بتاعة قرن تاني، ويوسف قال إن الأقفال ما بتتغيرش."
-     },
-     {
-      "en": "The shop stood at the corner of a street where the buildings were old and the tenants were poor.",
-      "ar": "الدكان كان على ناصية شارع عماراته قديمة وسكانه غلابة."
-     },
-     {
-      "en": "Most of his work was small: a spare key, a lock that had jammed, a hinge that needed a screw.",
-      "ar": "معظم شغله كان صغير: مفتاح احتياطي، أو قفل اتزنق، أو مفصلة محتاجة مسمار."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثاني · الرجل اللي عايز مفتاح",
-    "sentences": [
-     {
-      "en": "In September a man came in with a key in his hand and asked for three copies of it, quickly.",
-      "ar": "في سبتمبر دخل راجل ومعه مفتاح في إيده وطلب منه تلات نسخ منه، بسرعة."
-     },
-     {
-      "en": "Youssef asked for the paper, and the man said that he owned the building and did not need a paper for his own flats.",
-      "ar": "يوسف طلب الورقة، والراجل قال إنه صاحب العمارة ومش محتاج ورقة لشققته."
-     },
-     {
-      "en": "The key was new, and its cuts were still bright, and Youssef noticed that it had been made somewhere else.",
-      "ar": "المفتاح كان جديد، وحتته المقطوعة لسه لامعة، ويوسف لاحظ إنه اتعمل في مكان تاني."
-     },
-     {
-      "en": "He said he would cut the copies when the paper arrived, and the man left without saying anything.",
-      "ar": "قال إنه هيقطع النسخ لما الورقة تيجي، والراجل مشي من غير ما يقول حاجة."
-     },
-     {
-      "en": "Two days later the same man came back with a paper, and the paper had the address and a name on it.",
-      "ar": "بعد يومين نفس الراجل رجع بورقة، والورقة فيها العنوان واسم."
-     },
-     {
-      "en": "The name was not the man's, and Youssef read it twice before he put the key in the machine.",
-      "ar": "الاسم ما كانش اسم الراجل، ويوسف قراه مرتين قبل ما يحط المفتاح في الماكينة."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثالث · اسم تاني",
-    "sentences": [
-     {
-      "en": "He cut the three copies and wrote the address in his book, as he wrote every address he worked on.",
-      "ar": "قطع التلات نسخ وكتب العنوان في دفتره، زي ما بيكتب كل عنوان بيشتغل عليه."
-     },
-     {
-      "en": "That evening he walked past the building, and the flat on the second floor had a broken door and no furniture.",
-      "ar": "بالليل عدّى على العمارة، والشقة اللي في الدور التاني بابها مكسور ومفيش فيها عفش."
-     },
-     {
-      "en": "A neighbour told him that the tenant had been away for a month and that the landlord had changed the lock.",
-      "ar": "جار قاله إن الساكن كان مسافر شهر وإن صاحب العمارة غيّر القفل."
-     },
-     {
-      "en": "The tenant came back on a Thursday, and the key he had left with his brother did not open his own door.",
-      "ar": "الساكن رجع يوم الخميس، والمفتاح اللي سابه مع أخوه ما فتحش بابه."
-     },
-     {
-      "en": "He came to the shop with a photograph of his rent receipts and asked whether anyone had cut a key for that address.",
-      "ar": "جه الدكان ومعاه صورة من إيصالات الإيجار وسأل إذا كان حد قطع مفتاح للعنوان ده."
-     },
-     {
-      "en": "Youssef opened the book, and the page with the address was three days old.",
-      "ar": "يوسف فتح الدفتر، والصفحة اللي فيها العنوان كان عمرها تلات أيام."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الرابع · القاعدة بترجع",
-    "sentences": [
-     {
-      "en": "He wrote a statement, signed it, and went with the tenant to the police station on his own time.",
-      "ar": "كتب إفادة، ووقّعها، وراح مع الساكن لقسم الشرطة في وقته هو."
-     },
-     {
-      "en": "The landlord was asked to explain the paper with someone else's name, and he could not.",
-      "ar": "صاحب العمارة اتطلب منه يفسّر الورقة اللي فيها اسم حد تاني، وما قدرش."
-     },
-     {
-      "en": "The tenant got his flat back, and the lock was changed again, this time by a key that Youssef kept himself.",
-      "ar": "الساكن رجع شقته، والقفل اتغير تاني، المرة دي بمفتاح يوسف احتفظ بيه هو."
-     },
-     {
-      "en": "The story reached the local paper, and for a month the shop had more customers than it had ever had.",
-      "ar": "الحكاية وصلت الجورنال المحلي، وشهر كامل الدكان بقى فيه زباين أكتر من أي وقت."
-     },
-     {
-      "en": "His son asked whether he would now cut keys without a paper, and Youssef said that the rule was the reason they came.",
-      "ar": "ابنه سأله إذا كان هيقطع مفاتيح من غير ورقة بقى، ويوسف قال إن القاعدة هي السبب في إنهم جم."
-     },
-     {
-      "en": "He is still there at eight every morning, with the book open, asking for a paper before he touches the machine.",
-      "ar": "لسه هناك كل يوم الساعة تمانية، والدفتر مفتوح، وبيطلب ورقة قبل ما يلمس الماكينة."
-     }
-    ]
-   }
-  ],
-  "gloss": {
-   "cut a key": "يقطع مفتاح",
-   "bent": "لوى (قاعدة)",
-   "flat": "شقة",
-   "tenant": "ساكن",
-   "landlord": "صاحب العمارة",
-   "jammed": "اتزنق",
-   "hinge": "مفصلة",
-   "screw": "مسمار",
-   "copies": "نسخ",
-   "cuts": "الحتة المقطوعة في المفتاح",
-   "statement": "إفادة",
-   "rent receipts": "إيصالات إيجار",
-   "police station": "قسم الشرطة",
-   "on his own time": "في وقته الشخصي",
-   "local paper": "جورنال محلي"
-  },
+  "words": 804,
   "key": [
    {
+    "w": "rule",
+    "ar": "قاعدة"
+   },
+   {
     "w": "tenant",
-    "ar": "ساكن"
+    "ar": "مستأجر"
    },
    {
     "w": "landlord",
-    "ar": "صاحب العمارة"
+    "ar": "مالك"
    },
    {
-    "w": "hinge",
-    "ar": "مفصلة"
+    "w": "ledger",
+    "ar": "سجل"
+   },
+   {
+    "w": "address",
+    "ar": "عنوان"
+   },
+   {
+    "w": "spare",
+    "ar": "احتياطي"
+   },
+   {
+    "w": "copy",
+    "ar": "نسخة"
+   },
+   {
+    "w": "document",
+    "ar": "وثيقة"
    },
    {
     "w": "statement",
     "ar": "إفادة"
    },
    {
-    "w": "rent receipts",
-    "ar": "إيصالات إيجار"
+    "w": "lock",
+    "ar": "قفل"
    },
    {
-    "w": "jammed",
-    "ar": "اتزنق"
+    "w": "principle",
+    "ar": "مبدأ"
    },
    {
-    "w": "flat",
-    "ar": "شقة"
+    "w": "significance",
+    "ar": "أهمية"
    },
    {
-    "w": "screw",
-    "ar": "مسمار"
+    "w": "uncertainty",
+    "ar": "عدم يقين"
    },
    {
-    "w": "police station",
-    "ar": "قسم الشرطة"
+    "w": "customary",
+    "ar": "معتاد"
+   }
+  ],
+  "chapters": [
+   {
+    "title": "الفصل الأول · القاعدة",
+    "predict": {
+     "q": "يوسف هيطلب إيه؟",
+     "options": [
+      "فلوس زيادة",
+      "المفتاح الأصلي بس",
+      "وثيقة فيها العنوان والاسم"
+     ],
+     "answer": 2,
+     "why": "القاعدة: مفيش نسخة من غير وثيقة."
+    },
+    "sentences": [
+     {
+      "en": "For twenty-six years Youssef had cut keys in the same narrow shop, with one rule he never bent for anybody.",
+      "ar": "لستة وعشرين عامًا صنع يوسف المفاتيح في المحل الضيق نفسه، بقاعدة واحدة لم يكسرها لأي أحد.",
+      "p": 1
+     },
+     {
+      "en": "However persuasive or seemingly respectable the customer, the rule remained absolute, a principle he regarded as absolute.",
+      "ar": "مهما كان الزبون مقنعًا أو محترمًا في الظاهر، فضلت القاعدة مطلقة، مبدأ اعتبره غير قابل للتفاوض."
+     },
+     {
+      "en": "He would not cut a copy for any flat unless the customer produced a document bearing both the address and a name.",
+      "ar": "لم يكن يصنع نسخة لأي شقة ما لم يقدّم الزبون وثيقة تحمل العنوان والاسم معًا."
+     },
+     {
+      "en": "The rule cost him numerous customers, and once, memorably, a shop window and a week of sweeping glass.",
+      "ar": "كلفته القاعدة زبائن كل شهر، ومرة لا تُنسى واجهة المحل وأسبوعًا من كنس الزجاج."
+     },
+     {
+      "en": "His son maintained the rule was obsolete, a survival from another century, and said so with increasing frequency.",
+      "ar": "كان ابنه يرى أن القاعدة عتيقة، بقايا من قرن آخر، وكان يقول ذلك بتكرار متزايد."
+     },
+     {
+      "en": "Youssef replied that locks, unlike centuries, do not change their nature, however much the surrounding world might transform.",
+      "ar": "كان ابنه يرى أن القاعدة تنتمي إلى قرن آخر؛ فرد يوسف بأن الأقفال، بخلاف القرون، لا تغيّر طبيعتها.",
+      "p": 1
+     },
+     {
+      "en": "The shop stood where buildings were old and tenants poor, in a neighbourhood accustomed to hardship.",
+      "ar": "وقف المحل حيث المباني قديمة والمستأجرون فقراء، في حي متعود على المشقة."
+     },
+     {
+      "en": "Every spare key there represented a small but significant act of mutual trust.",
+      "ar": "وقف المحل حيث المباني قديمة والمستأجرون فقراء، وكل مفتاح احتياطي يمثل فعل ثقة صغيرًا وذا أهمية."
+     },
+     {
+      "en": "He entered every address in a cloth-bound ledger, conscientiously and in full.",
+      "ar": "كان يدوّن كل عنوان في سجل مجلد بالقماش، بضمير وبالكامل."
+     },
+     {
+      "en": "His handwriting was so regular that the police once borrowed the ledger as evidence of his reputable character.",
+      "ar": "وكان خطه منتظمًا لدرجة أن الشرطة استعارت السجل مرة دليلًا على حسن سيرته."
+     },
+     {
+      "en": "Then, one September morning, a man walked in holding a key and asked for three copies of it, quickly, with notable and somewhat suspicious impatience.",
+      "ar": "ثم في صباح من سبتمبر دخل رجل يمسك مفتاحًا وطلب ثلاث نسخ منه، بسرعة، وبنفاد صبر ملحوظ."
+     }
+    ]
    },
    {
-    "w": "local paper",
-    "ar": "جورنال محلي"
+    "title": "الفصل الثاني · اسم آخر",
+    "predict": {
+     "q": "هيلاقي إيه في الشقة؟",
+     "options": [
+      "باب مكسور وشقة فاضية",
+      "حفلة",
+      "المستأجر نايم"
+     ],
+     "answer": 0,
+     "why": "الشقة في الدور التاني بابها مكسور ومن غير عفش."
+    },
+    "sentences": [
+     {
+      "en": "Youssef asked for the document; the man laughed shortly and said he owned the building and needed no paper, no document, for his own flats.",
+      "ar": "طلب يوسف الوثيقة؛ فضحك الرجل ضحكة قصيرة وقال إنه يملك المبنى ولا يحتاج ورقًا لشققه.",
+      "p": 1
+     },
+     {
+      "en": "The key was new, its cuts still bright, and had evidently been made somewhere else, and recently.",
+      "ar": "كان المفتاح جديدًا وقطوعه ما تزال لامعة، وباين إنه صُنع في مكان آخر، وحديثًا."
+     },
+     {
+      "en": "It was an indication Youssef, knowledgeable and cautious, did not dismiss, however inconvenient his suspicion might prove.",
+      "ar": "كانت علامة لم يتجاهلها يوسف، العارف والحذر، مهما ثبت أن شكه غير مريح."
+     },
+     {
+      "en": "“When the paper arrives, the copies will follow,” he said.",
+      "ar": "قال: «حين تصل الورقة تتبعها النسخ».",
+      "sp": "Youssef"
+     },
+     {
+      "en": "The man left without another word, which told its own, somewhat revealing story.",
+      "ar": "فغادر الرجل دون كلمة أخرى، وهو ما حكى قصته بنفسه."
+     },
+     {
+      "en": "Two days later the man returned with a document bearing an address and a name, exactly as the rule, in its customary rigidity, required.",
+      "ar": "بعد يومين عاد الرجل بوثيقة تحمل عنوانًا واسمًا، تمامًا كما تقتضي القاعدة."
+     },
+     {
+      "en": "The name, however, was not the man's.",
+      "ar": "لكن الاسم لم يكن اسم الرجل.",
+      "p": 1
+     },
+     {
+      "en": "Youssef read it twice before allowing the key anywhere near the machine, his hesitation deliberate and entirely justified by uncertainty.",
+      "ar": "فقرأه يوسف مرتين قبل أن يسمح للمفتاح بالاقتراب من الماكينة، وتردده متعمد."
+     },
+     {
+      "en": "Asked whose name it was, the landlord said it was his brother's, with the fluency of a man reciting something rehearsed, a performance Youssef found vague.",
+      "ar": "وحين سُئل اسم من هذا، قال المالك إنه اسم أخيه، بطلاقة رجل يردد شيئًا تمرّن عليه."
+     },
+     {
+      "en": "Youssef cut the three copies, took the money, and entered address, name, and hour in his book, conscientiously, in full, and without omitting the hour.",
+      "ar": "صنع يوسف النسخ الثلاث وأخذ المال ودوّن العنوان والاسم والساعة في سجله، بضمير وبالكامل."
+     },
+     {
+      "en": "That evening, troubled by a detail he could not name, he walked home by way of that address.",
+      "ar": "في ذلك المساء، مضطربًا من تفصيلة لم يستطع تسميتها، عاد إلى بيته مارًّا بذلك العنوان."
+     },
+     {
+      "en": "He was unable to dismiss his uncertainty, or to evaluate the risk in any rational, detached manner.",
+      "ar": "كان عاجزًا عن تجاهل عدم يقينه، أو تقييم الخطر بأي طريقة عقلانية ومنفصلة."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الثالث · الإيصال",
+    "predict": {
+     "q": "النتيجة هتكون إيه؟",
+     "options": [
+      "المستأجر يخسر الشقة",
+      "المستأجر يرجع شقته",
+      "يوسف يقفل المحل"
+     ],
+     "answer": 1,
+     "why": "المستأجر هيستعيد شقته والقفل هيتغير تاني."
+    },
+    "sentences": [
+     {
+      "en": "The second-floor flat had a broken door, bare walls, and the particular, tranquil silence of a home emptied in somebody's absence.",
+      "ar": "كانت شقة الدور الثاني ذات باب مكسور وجدران عارية وصمت خاص ببيت أُفرغ في غياب صاحبه.",
+      "p": 1
+     },
+     {
+      "en": "A neighbour explained that the tenant had been away a month.",
+      "ar": "شرحت جارة أن المستأجر غائب منذ شهر."
+     },
+     {
+      "en": "The landlord had changed the lock while the flat stood empty, an act of considerable significance.",
+      "ar": "وأن المالك غيّر القفل بينما الشقة فارغة."
+     },
+     {
+      "en": "On Thursday the tenant returned.",
+      "ar": "يوم الخميس عاد المستأجر."
+     },
+     {
+      "en": "The spare key left with his brother would not open his own door, a discovery he received with restless, almost overwhelming surprise.",
+      "ar": "فلم يفتح المفتاح الاحتياطي الذي تركه مع أخيه بابه، اكتشاف استقبله بعدم تصديق مضطرب."
+     },
+     {
+      "en": "He came carrying photographs of rent receipts, each stamped, dated, and bearing, undeniably, the very name in Youssef's book.",
+      "ar": "جاء حاملًا صور إيصالات الإيجار، كل منها مختوم ومؤرخ ويحمل الاسم نفسه في سجل يوسف."
+     },
+     {
+      "en": "“Did anyone cut a copy for this address?” he asked.",
+      "ar": "سأل: «هل صنع أحد نسخة لهذا العنوان؟».",
+      "p": 1,
+      "sp": "Tenant"
+     },
+     {
+      "en": "Youssef opened the book, somewhat reluctantly, the evidence having rendered opposition impossible, to a page three days old.",
+      "ar": "ففتح يوسف السجل على صفحة عمرها ثلاثة أيام."
+     },
+     {
+      "en": "Youssef wrote a statement, signed it without being asked twice, and walked with the tenant to the police station, acknowledging his own part in the outcome and the principle it had violated.",
+      "ar": "كتب يوسف إفادة ووقّعها دون أن يُطلب منه مرتين، ومشى مع المستأجر إلى قسم الشرطة، معترفًا بدوره في النتيجة."
+     },
+     {
+      "en": "The landlord was invited to explain a document bearing another man's name, and his customary fluency deserted him.",
+      "ar": "دُعي المالك لشرح وثيقة تحمل اسم رجل آخر، فهجرته طلاقته المعتادة."
+     },
+     {
+      "en": "Fluency, he discovered, deserts a man at inconvenient moments, precisely when credibility matters most.",
+      "ar": "اكتشف أن الطلاقة تهجر الإنسان في اللحظات غير المناسبة، تحديدًا حين تكون المصداقية أهم ما يكون."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الرابع · سبب مجيئهم",
+    "predict": {
+     "q": "ليه الزباين بقوا ييجوا أكتر؟",
+     "options": [
+      "الأسعار نزلت",
+      "المحل اتنقل",
+      "القاعدة بقت سبب ثقة"
+     ],
+     "answer": 2,
+     "why": "القاعدة نفسها بقت سبب مجيئهم وثقتهم."
+    },
+    "sentences": [
+     {
+      "en": "The tenant recovered his flat.",
+      "ar": "استعاد المستأجر شقته.",
+      "p": 1
+     },
+     {
+      "en": "The lock was changed once more, with a key Youssef cut and recorded himself, restoring a measure of stability and, notably, of trust.",
+      "ar": "وغُيّر القفل مرة أخرى، بمفتاح صنعه يوسف وسجّله بنفسه، مستعيدًا قدرًا من الاستقرار."
+     },
+     {
+      "en": "The story reached the local newspaper, which praised the rule it would previously have called old-fashioned, a somewhat late, if welcome, acknowledgement of its significance.",
+      "ar": "وصلت القصة إلى الصحيفة المحلية، فمدحت القاعدة التي كانت ستسميها من قبل قديمة الطراز، اعتراف متأخر إلى حد ما."
+     },
+     {
+      "en": "For a month the shop had more customers than ever, many requesting a spare copy and bringing documents unprompted.",
+      "ar": "لشهر كان للمحل زبائن أكثر من أي وقت، كثير منهم يطلبون نسخة احتياطية ويحضرون الوثائق دون أن يُطلب منهم."
+     },
+     {
+      "en": "They came precisely because the rule was not given carelessly, and because verification, however tedious, inspired trust.",
+      "ar": "جاءوا تحديدًا لأن القاعدة لم تُمنح بإهمال، ولأن التحقق، مهما كان مملًا، يلهم الثقة."
+     },
+     {
+      "en": "His son, half joking, asked whether fame had earned him the right to relax the rule, a notion Youssef dismissed with unusual warmth, regarding it as fundamentally inappropriate.",
+      "ar": "سأله ابنه مازحًا نصف مزاح ما إذا كانت الشهرة منحته حق تخفيف القاعدة، فكرة رفضها يوسف بحرارة غير معتادة.",
+      "p": 1
+     },
+     {
+      "en": "“The rule is the reason they come,” Youssef said, closing the book on another page of addresses, his humble shop suddenly reputable, its perspective transformed.",
+      "ar": "قال يوسف مغلقًا السجل على صفحة أخرى من العناوين: «القاعدة هي سبب مجيئهم»، ومحله المتواضع صار فجأة ذا سمعة.",
+      "sp": "Youssef"
+     },
+     {
+      "en": "He is still there at eight every morning, ledger open, machine oiled, asking for a document before he touches a key, as custom, principle, and long experience require.",
+      "ar": "ما زال هناك في الثامنة كل صباح، والسجل مفتوح والماكينة مزيّتة، يطلب وثيقة قبل أن يلمس مفتاحًا، كما تقتضي العادة والمبدأ."
+     },
+     {
+      "en": "A lock, Youssef likes to say, is only metal.",
+      "ar": "يحب يوسف أن يقول إن القفل مجرد معدن."
+     },
+     {
+      "en": "The rule is what makes it a promise, and promises, unlike metal, must be kept conscientiously and without exception.",
+      "ar": "أما القاعدة فهي ما يجعله وعدًا، والوعود، بخلاف المعدن، يجب أن تُحفظ بضمير."
+     }
+    ]
    }
   ],
   "lesson": {
    "grammar": [
     {
-     "t": "would not + مصدر",
-     "b": "He would not cut a key = كان رافض يقطع مفتاح. would not هنا للرفض المتكرر في الماضي، مش للمستقبل."
+     "t": "Unless: الشرط المنفي",
+     "b": "unless = ما لم / إلا إذا. مثال: He would not cut a copy unless the customer produced a document."
     },
     {
-     "t": "on his own time",
-     "b": "on his own time = في وقته الشخصي، مش وقت الشغل. تعبير ثابت بحرف on."
+     "t": "Precisely because: التعليل المؤكد",
+     "b": "precisely because = تحديدًا لأن، وتقوّي السبب. مثال: They came precisely because the rule was not given carelessly."
     }
    ],
+   "synonyms": {
+    "humble": [
+     "modest"
+    ],
+    "fluency": [
+     "smoothness of speech"
+    ],
+    "deserts": [
+     "abandons"
+    ],
+    "unprompted": [
+     "without being asked"
+    ]
+   },
    "ex": [
     {
+     "type": "mcq",
+     "q": "What was Youssef's rule?",
+     "options": [
+      "Cash only",
+      "No copies on Fridays",
+      "A document with address and name before cutting a copy"
+     ],
+     "answer": 2,
+     "why": "مفيش نسخة من غير وثيقة بالعنوان والاسم."
+    },
+    {
+     "type": "mcq",
+     "q": "Whose name was on the landlord's document?",
+     "options": [
+      "The tenant's",
+      "The landlord's",
+      "Youssef's son's"
+     ],
+     "answer": 0,
+     "why": "الاسم كان اسم المستأجر نفسه."
+    },
+    {
+     "type": "fill",
+     "q": "The spare key would not open his own ___.",
+     "options": [
+      "ledger",
+      "door",
+      "receipt"
+     ],
+     "answer": 1,
+     "why": "المفتاح الاحتياطي ما فتحش بابه."
+    },
+    {
+     "type": "match",
+     "q": "Match each word with a word or phrase that means the same.",
+     "pairs": [
+      [
+       "humble",
+       "modest"
+      ],
+      [
+       "fluency",
+       "smoothness of speech"
+      ],
+      [
+       "deserts",
+       "abandons"
+      ],
+      [
+       "unprompted",
+       "without being asked"
+      ]
+     ],
+     "why": "humble = modest؛ fluency = smoothness of speech؛ deserts = abandons؛ unprompted = without being asked."
+    },
+    {
      "type": "order",
-     "q": "Put the words in order to make a sentence.",
-     "answer": "He would not cut a key without a paper with the address on it."
-    },
-    {
-     "type": "choice",
-     "q": "Why did Youssef read the name twice?",
-     "options": [
-      "The name was not the customer's",
-      "He could not read",
-      "The paper was old"
+     "q": "Put the words in order.",
+     "answer": "The rule is the reason they come.",
+     "words": [
+      "The",
+      "is",
+      "reason",
+      "come",
+      "rule",
+      "the",
+      "they"
      ],
-     "answer": "The name was not the customer's"
+     "why": "فاعل + is + the reason + جملة."
     },
     {
-     "type": "choice",
-     "q": "What happened to the shop after the story?",
+     "type": "fill",
+     "q": "He signed the statement without ___ asked twice.",
      "options": [
-      "It had more customers than before",
-      "It was closed",
-      "It moved"
+      "be",
+      "been",
+      "being"
      ],
-     "answer": "It had more customers than before"
+     "answer": 2,
+     "why": "without being + اسم مفعول."
+    }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What did the tenant bring to the shop?",
+     "options": [
+      "A broken lock",
+      "Three copies",
+      "Photographs of rent receipts"
+     ],
+     "answer": 2,
+     "why": "جاب صور إيصالات مختومة ومؤرخة."
     },
     {
-     "type": "open",
-     "q": "In one sentence, why did the rule bring customers instead of losing them?",
-     "answer": "Because people understood that a man who asks for a paper will not help someone take their home."
+     "type": "mcq",
+     "q": "What had the landlord done during the tenant's absence?",
+     "options": [
+      "Changed the lock and emptied it",
+      "Painted the flat",
+      "Paid the rent"
+     ],
+     "answer": 0,
+     "why": "غيّر القفل والشقة اتفرغت."
+    },
+    {
+     "type": "mcq",
+     "q": "Where did Youssef go with the tenant?",
+     "options": [
+      "The newspaper",
+      "The police station",
+      "The landlord's house"
+     ],
+     "answer": 1,
+     "why": "راح معاه قسم الشرطة بوقته الخاص."
+    },
+    {
+     "type": "mcq",
+     "q": "Why do customers trust the shop now?",
+     "options": [
+      "It is the cheapest",
+      "It opens early",
+      "The rule was not bent carelessly"
+     ],
+     "answer": 2,
+     "why": "الثقة جت من القاعدة نفسها."
     }
    ]
+  },
+  "gloss": {
+   "for": "لمدة / عشان",
+   "twenty": "عشرين",
+   "six": "ستة",
+   "years": "سنين",
+   "youssef": "اسم علم (يوسف)",
+   "had": "كان لديه",
+   "cut": "يقطع",
+   "keys": "مفاتيح",
+   "in": "في / جوه",
+   "the": "أداة تعريف (الـ)",
+   "same": "نفس",
+   "narrow": "ضيق",
+   "shop": "محل",
+   "and": "و",
+   "he": "هو",
+   "one": "واحد",
+   "rule": "قاعدة",
+   "that": "ده / اللي",
+   "never": "أبدًا",
+   "bent": "يلف",
+   "anybody": "أي حد",
+   "would": "كانت هـ",
+   "not": "مش",
+   "a": "أداة نكرة (واحد)",
+   "copy": "نسخة",
+   "any": "أي",
+   "flat": "شقة",
+   "customer": "زبون",
+   "produced": "ينتج",
+   "document": "وثيقة",
+   "bearing": "بلية",
+   "both": "الاتنين",
+   "address": "عنوان",
+   "name": "اسم",
+   "cost": "تكلفة",
+   "him": "ـه / ليه",
+   "customers": "عميل",
+   "every": "كل",
+   "month": "شهر",
+   "once": "على طول",
+   "it": "هو / هي (لغير العاقل)",
+   "window": "شباك",
+   "week": "أسبوع",
+   "of": "من / بتاع",
+   "sweeping": "يكنس",
+   "glass": "زجاج",
+   "his": "بتاعه",
+   "son": "ابن",
+   "belonged": "ملك",
+   "to": "لـ / إلى",
+   "another": "تاني",
+   "century": "قرن",
+   "replied": "يرد",
+   "do": "يعمل",
+   "change": "يغيّر",
+   "their": "بتاعهم",
+   "nature": "الطبيعة",
+   "stood": "وقف",
+   "on": "على",
+   "corner": "ناصية",
+   "where": "فين",
+   "buildings": "المبنى",
+   "were": "كانوا",
+   "old": "قديم / كبير",
+   "poor": "فقير",
+   "spare": "احتياطي",
+   "key": "مفتاح",
+   "small": "صغير",
+   "act": "تصرف / فعل",
+   "trust": "ثقة",
+   "entered": "دخل",
+   "cloth": "قماش",
+   "bound": "مربوط (كتاب)",
+   "ledger": "سجل",
+   "handwriting": "خط اليد",
+   "so": "كده / عشان كده",
+   "regular": "منتظم",
+   "police": "بوليس",
+   "borrowed": "استلف",
+   "as": "كـ",
+   "evidence": "دليل",
+   "character": "شخصية",
+   "then": "بعد كده",
+   "september": "اسم علم (سبتمبر)",
+   "morning": "صباح",
+   "man": "راجل",
+   "walked": "يمشي",
+   "holding": "ماسك",
+   "asked": "سأل",
+   "three": "تلاتة",
+   "copies": "نسخ",
+   "quickly": "بسرعة",
+   "laughed": "ضحك",
+   "said": "قال",
+   "owned": "ملك",
+   "building": "المبنى",
+   "needed": "يحتاج",
+   "no": "لا",
+   "paper": "ورق",
+   "own": "بتاعه",
+   "was": "كان",
+   "new": "جديد",
+   "its": "بتاعه",
+   "cuts": "يقطع",
+   "still": "لسه",
+   "bright": "ساطع",
+   "noticed": "لاحظ",
+   "at": "في / على",
+   "been": "كان (had been)",
+   "made": "عمل",
+   "somewhere": "في مكان ما",
+   "else": "تاني",
+   "when": "امتى",
+   "arrives": "يوصل",
+   "will": "هـ (مستقبل)",
+   "follow": "يتبع",
+   "left": "شمال / ساب",
+   "without": "من غير",
+   "word": "كلمة",
+   "which": "أنهي",
+   "told": "قالتلها",
+   "story": "قصة",
+   "two": "اتنين",
+   "days": "أيام",
+   "later": "بعد كده",
+   "returned": "رجع",
+   "with": "مع",
+   "an": "أداة نكرة (قبل صوت متحرك)",
+   "exactly": "بالظبط",
+   "required": "مطلوب",
+   "however": "لكن / مع ذلك",
+   "man's": "بتاع الراجل",
+   "read": "يقرأ",
+   "twice": "مرتين",
+   "before": "قبل",
+   "allowed": "سمح",
+   "anywhere": "في أي مكان",
+   "near": "قريب",
+   "machine": "ماكينة",
+   "whose": "بتاع مين",
+   "landlord": "مالك",
+   "something": "حاجة",
+   "rehearsed": "اتدرب عليه",
+   "took": "أخذ",
+   "money": "فلوس",
+   "hour": "ساعة (مدة)",
+   "evening": "مسا",
+   "troubled": "متضايق",
+   "by": "بـ / جنب",
+   "detail": "تفصيلة",
+   "could": "تقدر",
+   "home": "بيت",
+   "way": "طريق",
+   "second": "تاني",
+   "floor": "أرضية / دور",
+   "broken": "مكسور",
+   "door": "باب",
+   "walls": "حيطة",
+   "particular": "معين / بالذات",
+   "silence": "سكوت",
+   "somebody's": "بتاع حد",
+   "neighbour": "جار",
+   "explained": "شرح",
+   "tenant": "مستأجر",
+   "away": "بعيد",
+   "changed": "يغيّر",
+   "lock": "قفل",
+   "while": "بينما",
+   "empty": "فاضي",
+   "thursday": "اسم علم (الخميس)",
+   "brother": "أخ",
+   "open": "يفتح",
+   "came": "جاء",
+   "carrying": "يشيل",
+   "rent": "إيجار",
+   "receipts": "إيصالات",
+   "each": "كل واحد",
+   "receipt": "إيصال",
+   "stamped": "مختوم",
+   "very": "جدا",
+   "did": "فعل مساعد للنفي",
+   "anyone": "حد",
+   "this": "ده",
+   "opened": "يفتح",
+   "page": "صفحة",
+   "wrote": "كتب",
+   "statement": "إفادة",
+   "signed": "لافتة",
+   "being": "بيكون",
+   "station": "محطة",
+   "invited": "عزم",
+   "explain": "يشرح",
+   "discovered": "يكتشف",
+   "inconvenient": "غير مناسب",
+   "recovered": "استعاد",
+   "more": "أكتر",
+   "time": "وقت",
+   "himself": "هو نفسه",
+   "reached": "وصل",
+   "newspaper": "جريدة",
+   "praised": "مدح",
+   "have": "عنده",
+   "called": "كلمت",
+   "than": "من",
+   "ever": "في يوم",
+   "many": "كثير (للمعدود)",
+   "them": "هم",
+   "asking": "بيسأل",
+   "half": "نص",
+   "whether": "إذا كان",
+   "now": "دلوقتي",
+   "since": "من ساعتها",
+   "earned": "كسب",
+   "right": "صح / يمين",
+   "is": "أنا",
+   "reason": "سبب",
+   "they": "هم",
+   "come": "يجي",
+   "closing": "يقفل / قريب",
+   "addresses": "عنوان",
+   "there": "هناك",
+   "eight": "تمانية",
+   "likes": "يحب",
+   "say": "يقول",
+   "only": "بس",
+   "metal": "معدن / حديدة",
+   "what": "إيه",
+   "makes": "يعمل / يصنع",
+   "promise": "يوعد",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "persuasive": "مقنع",
+   "seemingly": "ظاهريًا",
+   "respectable": "محترم",
+   "absolute": "مطلق",
+   "principle": "مبدأ",
+   "regarded": "يعتبر / يخص",
+   "numerous": "عديد",
+   "memorably": "بشكل لا يُنسى",
+   "maintained": "يحافظ على",
+   "obsolete": "قديم / منتهي",
+   "survival": "بقاء",
+   "frequency": "تكرار",
+   "unlike": "على عكس",
+   "transform": "يحوّل",
+   "tenants": "مستأجر",
+   "accustomed": "معتاد",
+   "hardship": "مشقة",
+   "represented": "يمثل",
+   "significant": "مهم / دال",
+   "mutual": "متبادل",
+   "conscientiously": "مخلص ومتأني",
+   "reputable": "ذو سمعة طيبة",
+   "notable": "بارز",
+   "somewhat": "إلى حد ما",
+   "suspicious": "مريب",
+   "impatience": "عدم صبر",
+   "evidently": "من الواضح",
+   "indication": "دلالة",
+   "knowledgeable": "واسع المعرفة",
+   "cautious": "حذر",
+   "dismiss": "يصرف / يرفض",
+   "suspicion": "شك",
+   "revealing": "يكشف",
+   "customary": "معتاد",
+   "rigidity": "جامد",
+   "hesitation": "تردد",
+   "deliberate": "متعمد",
+   "entirely": "بالكامل",
+   "justified": "مبرر",
+   "uncertainty": "عدم يقين",
+   "fluency": "طلاقة",
+   "reciting": "يردد",
+   "vague": "غامض",
+   "omitting": "يحذف",
+   "evaluate": "يقيم",
+   "risk": "مخاطرة",
+   "rational": "عقلاني",
+   "detached": "منفصل / غير مبالٍ",
+   "bare": "عارٍ / مجرد",
+   "tranquil": "هادئ",
+   "absence": "غياب",
+   "considerable": "كبير",
+   "significance": "أهمية",
+   "discovery": "اكتشاف",
+   "restless": "قلق لا يهدأ",
+   "overwhelming": "ساحق",
+   "undeniably": "بلا جدال",
+   "reluctantly": "متردد",
+   "rendered": "يجعل / يقدم",
+   "opposition": "معارضة",
+   "acknowledging": "يعترف بـ",
+   "outcome": "نتيجة",
+   "violated": "ينتهك",
+   "precisely": "بالظبط",
+   "credibility": "مصداقية",
+   "restoring": "يعيد / يرمم",
+   "measure": "يقيس",
+   "stability": "استقرار",
+   "notably": "بشكل ملحوظ",
+   "acknowledgement": "يعترف بـ",
+   "unprompted": "دون أن يُطلب منه",
+   "verification": "تحقُّق",
+   "tedious": "ممل",
+   "inspired": "يلهم",
+   "fame": "شهرة",
+   "notion": "فكرة",
+   "dismissed": "يصرف / يرفض",
+   "warmth": "دفء",
+   "fundamentally": "أساسي",
+   "inappropriate": "غير لائق",
+   "humble": "متواضع",
+   "perspective": "منظور",
+   "transformed": "يحوّل",
+   "exception": "استثناء"
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
@@ -13275,7 +17631,7 @@ var STORIES_C1_NEW = [
   "id": "c1-the-timetable",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 8,
   "art": "station",
   "title": "The Timetable",
   "titleAr": "الجدول",
@@ -13284,28 +17640,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · تعديل في الجدول",
     "sentences": [
      {
-      "en": "Kamal had been station master at the small halt for nineteen years, and he knew the timetable better than the book did.",
-      "ar": "كمال كان رئيس محطة في الوقفة الصغيرة تسعتاشر سنة، وكان يعرف الجدول أكتر من الكتاب نفسه."
+      "en": "The station master, Kamal, had served the small halt for nineteen years and knew the timetable better than the municipal administration that printed it.",
+      "ar": "رئيس المحطة، كمال، خدم الوقفة الصغيرة تسعتاشر سنة وكان يعرف الجدول أكتر من الإدارة البلدية اللي طبعته."
      },
      {
-      "en": "The halt served four villages, and the morning train stopped there for two minutes at six forty.",
-      "ar": "الوقفة كانت بتخدم أربع قرى، وقطر الصبح كان بيقف فيها دقيقتين الساعة ستة وأربعين."
+      "en": "The halt served four villages whose isolation depended on the morning train.",
+      "ar": "الوقفة كانت بتخدم أربع قرى عزلتها معتمدة على قطر الصبح."
      },
      {
-      "en": "In October a printed notice arrived: from the first of November the morning train would not stop at the halt.",
-      "ar": "في أكتوبر وصل إشعار مطبوع: من أول نوفمبر قطر الصبح مش هيقف في الوقفة."
+      "en": "The train stopped there for two minutes at six forty.",
+      "ar": "وكان بيقف فيها دقيقتين الساعة ستة وأربعين."
      },
      {
-      "en": "The reason given was a saving of four minutes on the line, and the notice was one page long.",
-      "ar": "السبب المكتوب كان توفير أربع دقايق على الخط، والإشعار كان صفحة واحدة."
+      "en": "In October a printed notice arrived announcing an amendment: from the first of November the morning train would not stop at the halt.",
+      "ar": "في أكتوبر وصل إشعار مطبوع بيعلن تعديل: من أول نوفمبر قطر الصبح مش هيقف في الوقفة."
      },
      {
-      "en": "Kamal read it in the office, then walked to the four villages and read it to whoever was awake.",
-      "ar": "كمال قراه في المكتب، وبعدين مشي على القرى الأربعة وقواه على اللي كان صاحي."
+      "en": "The reason given was a saving of four minutes on the line.",
+      "ar": "السبب المكتوب كان توفير أربع دقايق على الخط."
      },
      {
-      "en": "The farmers who sold milk in the market town used that train, and they had no other way to arrive before seven.",
-      "ar": "الفلاحين اللي بيبيعوا لبن في المدينة كانوا بيستخدموا القطر ده، وما كانش عندهم طريقة تانية يوصلوا قبل سبعة."
+      "en": "Yet no criteria were offered by which that saving had been evaluated.",
+      "ar": "ومع ذلك مفيش معايير اتقدمت اتقيّم بيها التوفير ده."
+     },
+     {
+      "en": "Kamal read it in the office, then walked to the four villages and read it to whoever was awake, determined that nobody would learn of it by rumour.",
+      "ar": "كمال قراه في المكتب، وبعدين مشي على القرى الأربعة وقراه على اللي كان صاحي، مصمم إن محدش يعرف عنه بالإشاعة."
+     },
+     {
+      "en": "The farmers who sold milk in the market town used that train.",
+      "ar": "الفلاحين اللي بيبيعوا لبن في المدينة كانوا بيستخدموا القطر ده."
+     },
+     {
+      "en": "They were vulnerable precisely because they had no alternative way to arrive before seven.",
+      "ar": "وكانوا معرضين للخطر تحديدًا لأن ما كانش عندهم بديل يوصلوا بيه قبل سبعة."
      }
     ]
    },
@@ -13313,28 +17681,36 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · أربع دقايق",
     "sentences": [
      {
-      "en": "He wrote to the district office and asked whether the halt could keep one stop a week.",
-      "ar": "كتب لمكتب المنطقة وسأل إذا كانت الوقفة تقدر تحتفظ بمحطة واحدة في الأسبوع."
+      "en": "He wrote to the district office and asked whether some provision might preserve one stop a week, an amendment he described as modest.",
+      "ar": "كتب لمكتب المنطقة وسأل إذا كان فيه نص يقدر يحفظ وقفة واحدة في الأسبوع، تعديل وصفه بإنه متواضع."
      },
      {
-      "en": "The answer said that the decision had been taken on the basis of passenger counts.",
-      "ar": "الجواب قال إن القرار اتاخد على أساس عدد الركاب."
+      "en": "The answer said that the decision had been taken on the basis of passenger counts, an assumption he was invited to accept without inspection.",
+      "ar": "الجواب قال إن القرار اتاخد على أساس أعداد الركاب، افتراض اتدعى يقبله من غير فحص."
      },
      {
-      "en": "Kamal asked to see the counts, and the counts for his halt were four years old.",
-      "ar": "كمال طلب يشوف الأعداد، والأعداد بتاعة وقفته كان عمرها أربع سنين."
+      "en": "Kamal asked to see the counts.",
+      "ar": "كمال طلب يشوف الأعداد."
      },
      {
-      "en": "In those four years the villages had grown, and a new road had made the halt easier to reach.",
-      "ar": "في الأربع سنين دول القرى كبرت، وطريق جديد خلّى الوصول للوقفة أسهل."
+      "en": "The counts for his halt were four years old, an inaccuracy that rendered the whole calculation obsolete.",
+      "ar": "والأعداد بتاعة وقفته كان عمرها أربع سنين، عدم دقة خلى الحساب كله باليًا."
      },
      {
-      "en": "He stood at the halt for eleven mornings with a counter in his hand and counted every passenger himself.",
-      "ar": "وقف في الوقفة حداشر صباح بعدّاد في إيده وعدّ كل راكب بنفسه."
+      "en": "In those four years the villages had grown, and new infrastructure had made the halt easier to reach, a development the old figures entirely ignored.",
+      "ar": "في الأربع سنين دول القرى كبرت، وبنية تحتية جديدة خلّت الوصول للوقفة أسهل، تطور الأرقام القديمة تجاهلته تمامًا."
      },
      {
-      "en": "The average was thirty-one passengers a day, and the office had a figure of nine.",
-      "ar": "المتوسط كان واحد وتلاتين راكب في اليوم، والمكتب عنده رقم تسعة."
+      "en": "He stood at the halt for eleven mornings with a counter in his hand and counted every passenger himself, in a preliminary survey of his own.",
+      "ar": "وقف في الوقفة حداشر صباح بعدّاد في إيده وعدّ كل راكب بنفسه، في مسح أولي من عنده."
+     },
+     {
+      "en": "He counted the man who sold tea on the platform twice by mistake, took one off the total, and then, in an act of integrity, put it back.",
+      "ar": "عدّ بياع الشاي اللي على الرصيف مرتين بالغلط، نقص واحد من المجموع، وبعدين، في عمل نزاهة، رجّعه تاني."
+     },
+     {
+      "en": "The average was thirty-one passengers a day, a proportion more than three times the figure of nine that the office had preserved.",
+      "ar": "المتوسط كان واحد وتلاتين راكب في اليوم، نسبة أكتر من تلات أضعاف رقم تسعة اللي المكتب احتفظ بيه."
      }
     ]
    },
@@ -13342,28 +17718,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · الرقم الصح",
     "sentences": [
      {
-      "en": "He sent the count with the dates, the weather, and the number of passengers who bought a ticket at the halt.",
-      "ar": "بعت العدّ مع التواريخ والجو وعدد الركاب اللي اشتروا تذكرة في الوقفة."
+      "en": "He compiled the count with the dates, the weather, and the number of passengers who bought a ticket at the halt, so that the evidence could not be dismissed as impression.",
+      "ar": "جمّع العدّ مع التواريخ والجو وعدد الركاب اللي اشتروا تذكرة في الوقفة، عشان الأدلة ما تترفضش كانطباع."
      },
      {
-      "en": "The reply came in December and said that the decision would be reviewed in the spring.",
-      "ar": "الرد وصل في ديسمبر وقال إن القرار هيتشاف تاني في الربيع."
+      "en": "The reply came in December and said that the decision would be evaluated again in the spring.",
+      "ar": "الرد وصل في ديسمبر وقال إن القرار هيتقيّم تاني في الربيع."
      },
      {
-      "en": "Meanwhile the notice took effect, and on the first of November the six forty went past without stopping.",
-      "ar": "في الوقت ده الإشعار سري، وأول نوفمبر قطر الستة وأربعين عدّى من غير ما يقف."
+      "en": "No date was specified for that subsequent review.",
+      "ar": "ومفيش تاريخ اتحدد للمراجعة اللاحقة دي."
      },
      {
-      "en": "Kamal stood on the platform and watched it pass, and then he wrote down the number of people standing beside him.",
-      "ar": "كمال وقف على الرصيف وشافه بيعدّي، وبعدين كتب عدد الناس اللي كانوا واقفين جنبه."
+      "en": "Meanwhile the notice took effect.",
+      "ar": "في الوقت ده الإشعار سري."
      },
      {
-      "en": "For three months he counted the people who came to the halt and found that the train had gone.",
-      "ar": "تلات شهور عدّ الناس اللي كانوا بيجوا الوقفة ويلاقوا القطر مشي."
+      "en": "On the first of November the six forty went past without stopping, exactly as the amendment had prescribed.",
+      "ar": "وأول نوفمبر قطر الستة وأربعين عدّى من غير ما يقف، بالظبط زي ما التعديل نصّ."
      },
      {
-      "en": "The total was two thousand and forty-one, and he sent it as one line in a letter of two lines.",
-      "ar": "المجموع كان ألفين وواحد وأربعين، وبعته في سطر واحد جوه جواب من سطرين."
+      "en": "Kamal stood on the platform and watched it pass, then wrote down the number of people standing beside him, convinced that the record would acquire significance.",
+      "ar": "كمال وقف على الرصيف وشافه بيعدّي، وبعدين كتب عدد الناس اللي كانوا واقفين جنبه، مقتنع إن السجل هيكتسب أهمية."
+     },
+     {
+      "en": "For three months he counted the people who came to the halt and found the train gone, accumulating an outcome the office could not reasonably dispute.",
+      "ar": "تلات شهور عدّ الناس اللي كانوا بيجوا الوقفة ويلاقوا القطر مشي، مراكمًا نتيجة المكتب ما يقدرش ينازع فيها بمعقولية."
+     },
+     {
+      "en": "The total was two thousand and forty-one.",
+      "ar": "المجموع كان ألفين وواحد وأربعين."
+     },
+     {
+      "en": "He sent it as one line in a letter of two lines, a restraint that made the figure impossible to overlook.",
+      "ar": "وبعته في سطر واحد جوه جواب من سطرين، ضبط خلى الرقم مستحيل يتجاهل."
      }
     ]
    },
@@ -13371,28 +17759,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · القطر بيقف تاني",
     "sentences": [
      {
-      "en": "In March a new timetable was printed, and the six forty had a stop of one minute at the halt.",
-      "ar": "في مارس طبع جدول جديد، وقطر الستة وأربعين بقى له وقفة دقيقة في الوقفة."
+      "en": "In March a new timetable was printed with an amendment Kamal had scarcely dared to anticipate.",
+      "ar": "في مارس طبع جدول جديد بتعديل كمال يا دوب جرؤ يتوقعه."
      },
      {
-      "en": "One minute instead of two, which meant that the milk went into the guard's van quickly and the old men walked faster.",
-      "ar": "دقيقة بدل دقيقتين، يعني اللبن كان بيتشال لعربية المراقب بسرعة والعواجيز كانوا بيمشوا أسرع."
+      "en": "The six forty would stop for one minute at the halt.",
+      "ar": "قطر الستة وأربعين هيقف دقيقة في الوقفة."
      },
      {
-      "en": "Kamal wrote to the district office to thank them, and he added a sentence about the counter.",
-      "ar": "كمال كتب لمكتب المنطقة يشكرهم، وزاد جملة عن العدّاد."
+      "en": "One minute instead of two, which meant that the milk went into the guard's van quickly and the old men walked faster, an adjustment everyone accepted without resentment.",
+      "ar": "دقيقة بدل دقيقتين، يعني اللبن كان بيتشال لعربية المراقب بسرعة والعواجيز كانوا بيمشوا أسرع، تعديل الكل قبله من غير استياء."
      },
      {
-      "en": "The counter was put in a drawer, and he brought it out once a year, in October, for no reason he could name.",
-      "ar": "العدّاد اتحط في درج، وكان بيطلعه مرة في السنة، في أكتوبر، من غير سبب يقدر يسميه."
+      "en": "Kamal wrote to the district office to thank them and added a sentence acknowledging the counter, as if it had been a colleague.",
+      "ar": "كمال كتب لمكتب المنطقة يشكرهم، وزاد جملة بتعترف بالعدّاد، كأنه كان زميل."
      },
      {
-      "en": "He retired in 2021, and the halt still has the one minute, which is now printed in every timetable.",
-      "ar": "اتقاعد في 2021، والوقفة لسه فيها الدقيقة الواحدة، اللي بقت مطبوعة في كل جدول."
+      "en": "The counter was put in a drawer.",
+      "ar": "العدّاد اتحط في درج."
      },
      {
-      "en": "The station clock was repaired with money the villages collected, and his name is on the small plate under it.",
-      "ar": "ساعة المحطة اتصلحت بفلوس جمعتها القرى، واسمه على اللوحة الصغيرة اللي تحتها."
+      "en": "He brought it out once a year, in October, an occasional ritual for which he could name no rational reason.",
+      "ar": "وكان بيطلعه مرة في السنة، في أكتوبر، طقس عارض ما يقدرش يسمي له سبب عقلاني."
+     },
+     {
+      "en": "He retired in 2021, and the halt still has the one minute, a provision now printed in every timetable as if it had always been inevitable.",
+      "ar": "اتقاعد في 2021، والوقفة لسه فيها الدقيقة الواحدة، نص مطبوع دلوقتي في كل جدول كأنه كان حتمي دايمًا."
+     },
+     {
+      "en": "The station clock was repaired with money the villages collected in an act of solidarity.",
+      "ar": "ساعة المحطة اتصلحت بفلوس جمعتها القرى في عمل تضامن."
+     },
+     {
+      "en": "His name is on the small plate under it.",
+      "ar": "واسمه على اللوحة الصغيرة اللي تحتها."
      }
     ]
    }
@@ -13412,7 +17812,63 @@ var STORIES_C1_NEW = [
    "platform": "رصيف المحطة",
    "guard's van": "عربية المراقب",
    "retired": "اتقاعد",
-   "plate": "لوحة"
+   "plate": "لوحة",
+   "municipal": "بلدي",
+   "administration": "إدارة",
+   "isolation": "عزلة",
+   "amendment": "تعديل",
+   "criteria": "معايير",
+   "evaluated": "تم تقييمه",
+   "vulnerable": "معرض للخطر",
+   "alternative": "بديل",
+   "provision": "نص / حكم",
+   "assumption": "افتراض",
+   "inspection": "فحص",
+   "inaccuracy": "عدم دقة",
+   "rendered": "جعل",
+   "obsolete": "بالي / عتيق",
+   "infrastructure": "بنية تحتية",
+   "preliminary": "أولي / تمهيدي",
+   "integrity": "نزاهة",
+   "proportion": "نسبة",
+   "compiled": "جمّع ورتّب",
+   "dismissed": "رُفض / استُبعد",
+   "subsequent": "لاحق",
+   "prescribed": "نصّ على / فرض",
+   "significance": "أهمية",
+   "accumulating": "مراكمًا",
+   "outcome": "نتيجة",
+   "dispute": "ينازع / يعترض على",
+   "overlook": "يتجاهل / يغفل",
+   "restraint": "ضبط / تحفظ",
+   "anticipate": "يتوقع",
+   "adjustment": "تعديل / ضبط",
+   "resentment": "استياء",
+   "acknowledging": "معترفًا بـ",
+   "occasional": "عارض / من حين لآخر",
+   "ritual": "طقس",
+   "rational": "عقلاني",
+   "inevitable": "حتمي",
+   "solidarity": "تضامن",
+   "acquire": "يكتسب",
+   "basis": "أساس",
+   "calculation": "حساب",
+   "dared": "يتجرأ",
+   "determined": "يحدد",
+   "easier": "أسهل",
+   "entirely": "بالكامل",
+   "evidence": "دليل",
+   "ignored": "يتجاهل",
+   "impression": "انطباع",
+   "master": "يتقن / سيد",
+   "modest": "متواضع",
+   "precisely": "دقيق",
+   "preserve": "يحافظ على",
+   "rumour": "إشاعة",
+   "scarcely": "نادر",
+   "specified": "يحدد",
+   "survey": "استطلاع",
+   "whoever": "أي حد"
   },
   "key": [
    {
@@ -13454,6 +17910,22 @@ var STORIES_C1_NEW = [
    {
     "w": "district office",
     "ar": "مكتب المنطقة"
+   },
+   {
+    "w": "amendment",
+    "ar": "تعديل"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "provision",
+    "ar": "نص"
+   },
+   {
+    "w": "inaccuracy",
+    "ar": "عدم دقة"
    }
   ],
   "lesson": {
@@ -13498,17 +17970,64 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did one minute matter more than the four minutes saved?",
      "answer": "Because the four minutes served the timetable, while the one minute served four villages that had no other way to reach the market."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"halt\" mean?",
+     "options": [
+      "وقفة قطار",
+      "سرَى",
+      "مكتب المنطقة"
+     ],
+     "answer": 0,
+     "why": "halt = وقفة قطار، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"timetable\" mean?",
+     "options": [
+      "عدّاد",
+      "جدول القطر",
+      "مكتب المنطقة"
+     ],
+     "answer": 1,
+     "why": "timetable = جدول القطر، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"station master\" mean?",
+     "options": [
+      "متوسط",
+      "سرَى",
+      "رئيس محطة"
+     ],
+     "answer": 2,
+     "why": "station master = رئيس محطة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"passenger counts\" mean?",
+     "options": [
+      "أعداد الركاب",
+      "سرَى",
+      "عربية المراقب"
+     ],
+     "answer": 0,
+     "why": "passenger counts = أعداد الركاب، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 27
+  "order": 27,
+  "words": 633
  },
  {
   "id": "c1-the-salt",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 8,
   "art": "market",
   "title": "The Salt",
   "titleAr": "الملح",
@@ -13517,28 +18036,32 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · بركة الملح",
     "sentences": [
      {
-      "en": "The cooperative had fourteen members, one pump, and a shallow lagoon that the sea filled twice a year.",
-      "ar": "الجمعية كان فيها أربعتاشر عضو، وطلمبة واحدة، وبركة ضحلة البحر بيملاها مرتين في السنة."
+      "en": "The cooperative had fourteen members, one pump, and a shallow lagoon that the sea filled twice a year, a fragile basis for a commodity on which every household depended.",
+      "ar": "الجمعية كان فيها أربعتاشر عضو، وطلمبة واحدة، وبركة ضحلة البحر بيملاها مرتين في السنة، أساس هش لسلعة كل بيت معتمد عليها."
      },
      {
-      "en": "The salt was harvested in September, when the water had gone and the crust could be broken with a spade.",
-      "ar": "الملح كان بيتحصد في سبتمبر، لما المية تنشف والقشرة تتكسر بالمر."
+      "en": "The salt was harvested in September, when the water had gone and the crust could be broken with a spade, after a season of patient cultivation.",
+      "ar": "الملح كان بيتحصد في سبتمبر، لما المية تنشف والقشرة تتكسر بالمر، بعد موسم من الزراعة الصبورة."
      },
      {
-      "en": "A buyer came from the city every year, weighed the crop, and named a price that the members accepted without argument.",
-      "ar": "تاجر كان بييجي من المدينة كل سنة، يوزن المحصول، ويحدد سعر الأعضاء يقبلوه من غير جدال."
+      "en": "A buyer came from the city every year, weighed the crop, and named a price that the members accepted without negotiation, in the customary silence of men who felt they had no alternative.",
+      "ar": "تاجر كان بييجي من المدينة كل سنة، يوزن المحصول، ويحدد سعر الأعضاء يقبلوه من غير تفاوض، في الصمت المعتاد لرجالة حاسين إن مفيش بديل."
      },
      {
-      "en": "Saber, the youngest member, had finished school and asked the buyer how the price was worked out.",
-      "ar": "صابر، أصغر عضو، كان خلّص مدرسة وسأل التاجر السعر بيتحسب إزاي."
+      "en": "The youngest member, Saber, had finished school and asked the buyer how the price was evaluated, a question nobody had previously dared to ask.",
+      "ar": "أصغر عضو، صابر، كان خلّص مدرسة وسأل التاجر السعر بيتقيّم إزاي، سؤال محدش قبل كده جرؤ يسأله."
      },
      {
-      "en": "The buyer said it was worked out on weight and quality, and that quality was judged by eye.",
-      "ar": "التاجر قال إنه بيتحسب على الوزن والجودة، والجودة بتتحكم بالعين."
+      "en": "The older members called him the engineer, a nickname they did not mean kindly, and the irony was lost on nobody.",
+      "ar": "الأعضاء الكبار كانوا بينادوه «المهندس»، لقب ما كانوش يقصدوه بلطف، والسخرية ما فاتتش على حد."
      },
      {
-      "en": "Saber asked which eye, and the buyer laughed, and the other members looked at the ground.",
-      "ar": "صابر سأل أي عين، والتاجر ضحك، وباقي الأعضاء بصّوا في الأرض."
+      "en": "The buyer said it was worked out on weight and quality, although the criteria for quality remained his private assumption, judged by eye.",
+      "ar": "التاجر قال إنه بيتحسب على الوزن والجودة، مع إن معايير الجودة فضلت افتراضه الخاص، بتتحكم بالعين."
+     },
+     {
+      "en": "Saber asked which eye, and the buyer laughed, while the other members, reluctant to break solidarity, looked at the ground.",
+      "ar": "صابر سأل أي عين، والتاجر ضحك، وباقي الأعضاء، مترددين يكسروا التضامن، بصّوا في الأرض."
      }
     ]
    },
@@ -13546,28 +18069,36 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الميزان",
     "sentences": [
      {
-      "en": "That winter Saber borrowed a book on salt and read the part about moisture and grading twice.",
-      "ar": "الشتا دي صابر استلف كتاب عن الملح وقرا الجزء بتاع الرطوبة والتدريج مرتين."
+      "en": "That winter Saber borrowed a book on salt and read the part about moisture and grading twice, until he could classify a sample by its water content alone.",
+      "ar": "الشتا دي صابر استلف كتاب عن الملح وقرا الجزء بتاع الرطوبة والتدريج مرتين، لحد ما بقى يقدر يصنّف عينة من محتواها المائي بس."
      },
      {
-      "en": "He learned that salt is graded by the percentage of water in it, and that the test takes ten minutes.",
-      "ar": "عرف إن الملح بيتدرج بنسبة المية اللي فيه، وإن الاختبار بياخد عشر دقايق."
+      "en": "He learned that salt is graded by the percentage of water in it, that density alters the result, and that the test takes ten minutes.",
+      "ar": "عرف إن الملح بيتدرج بنسبة المية اللي فيه، وإن الكثافة بتغيّر النتيجة، وإن الاختبار بياخد عشر دقايق."
      },
      {
-      "en": "In August he bought a small scale and a drying tray with money he had saved for a bicycle.",
-      "ar": "في أغسطس اشترى ميزان صغير وصينية تجفيف بفلوس كان جامعها لعجلة."
+      "en": "In August he bought a small scale and a drying tray with money he had accumulated for a bicycle, a sacrifice he mentioned to nobody.",
+      "ar": "في أغسطس اشترى ميزان صغير وصينية تجفيف بفلوس كان جمعها لعجلة، تضحية ما ذكرهاش لحد."
      },
      {
-      "en": "The buyer arrived in September with his own scale, and Saber asked whether they could weigh together.",
-      "ar": "التاجر وصل في سبتمبر بميزانه، وصابر سأله إذا كانوا يقدروا يوزنوا مع بعض."
+      "en": "The buyer arrived in September with his own scale.",
+      "ar": "التاجر وصل في سبتمبر بميزانه."
      },
      {
-      "en": "The buyer's scale showed four hundred kilos more than the cooperative's own record of the crop.",
-      "ar": "ميزان التاجر طلّع أربعميت كيلو أكتر من سجل الجمعية للمحصول."
+      "en": "Saber asked whether they could weigh together, so that the process would be transparent to both sides.",
+      "ar": "وصابر سأله إذا كانوا يقدروا يوزنوا مع بعض، عشان العملية تبقى شفافة للطرفين."
      },
      {
-      "en": "Nobody had weighed the crop before, and nobody had written the number down, so there was nothing to compare.",
-      "ar": "محدش كان وزن المحصول قبل كده، ومحدش كتب الرقم، فما كانش فيه حاجة يتقارن بيها."
+      "en": "The buyer's scale showed four hundred kilos more than the cooperative's own record, an indication that somebody's figures, or somebody's honesty, was defective.",
+      "ar": "ميزان التاجر طلّع أربعميت كيلو أكتر من سجل الجمعية، دلالة إن أرقام حد، أو أمانة حد، فيها عيب."
+     },
+     {
+      "en": "Nobody had weighed the crop before and nobody had written the number down.",
+      "ar": "محدش كان وزن المحصول قبل كده ومحدش كتب الرقم."
+     },
+     {
+      "en": "So the evidence was insufficient and there was nothing to compare.",
+      "ar": "فالأدلة كانت غير كافية وما كانش فيه حاجة تتقارن."
      }
     ]
    },
@@ -13575,28 +18106,44 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · عشرة في المية",
     "sentences": [
      {
-      "en": "Saber took a sample from three corners of the pile, dried it in the tray, and weighed it again.",
-      "ar": "صابر خد عينة من تلات أركان الكوم، جففها في الصينية، ووزنها تاني."
+      "en": "Saber took a sample from three corners of the pile, dried it in the tray with meticulous care, and weighed it again.",
+      "ar": "صابر خد عينة من تلات أركان الكوم، جففها في الصينية بعناية دقيقة، ووزنها تاني."
      },
      {
-      "en": "The salt held eleven per cent water, which the buyer had graded as second quality for six years.",
-      "ar": "الملح كان فيه حداشر في المية مية، والتاجر كان بيدرجه درجة تانية ست سنين."
+      "en": "The salt held eleven per cent water and was graded second quality.",
+      "ar": "الملح كان فيه حداشر في المية مية واتدرج درجة تانية."
      },
      {
-      "en": "Dried properly, the same salt graded first quality, and first quality was worth a third more.",
-      "ar": "لما يتجفف صح، نفس الملح بيتدرج درجة أولى، والدرجة الأولى بتسوى التلت الزيادة."
+      "en": "Yet the buyer had applied that classification for six years without ever demonstrating it.",
+      "ar": "ومع ذلك التاجر طبّق التصنيف ده ست سنين من غير ما يثبته أبدًا."
      },
      {
-      "en": "He showed the tray to the members in the yard, and one of them asked what would happen if the buyer refused.",
-      "ar": "ورّى الصينية للأعضاء في الساحة، وواحد منهم سأل هيحصل إيه لو التاجر رفض."
+      "en": "Dried properly, the same salt graded first quality.",
+      "ar": "لما يتجفف صح، نفس الملح بيتدرج درجة أولى."
      },
      {
-      "en": "Saber said they would dry the crop before weighing it, and that the buyer could grade it however he liked.",
-      "ar": "صابر قال إنهم هيجففوا المحصول قبل الوزن، والتاجر يدرجه زي ما يعجبه."
+      "en": "The outcome was a revenue a third higher than the members had ever received.",
+      "ar": "والنتيجة كانت إيراد أعلى بالتلت مما الأعضاء خدوه قبل كده."
      },
      {
-      "en": "The buyer came back the following week and found the pile covered with tarpaulin and a scale beside it.",
-      "ar": "التاجر رجع الأسبوع اللي بعده ولقى الكوم مغطى بمشمع وميزان جنبه."
+      "en": "He showed the tray to the members in the yard.",
+      "ar": "ورّى الصينية للأعضاء في الساحة."
+     },
+     {
+      "en": "One of them, aware of how vulnerable they were, asked what would happen if the buyer refused.",
+      "ar": "وواحد منهم، واعي قد إيه هم معرضين للخطر، سأل هيحصل إيه لو التاجر رفض."
+     },
+     {
+      "en": "Saber said they would dry the crop before weighing it, and that the buyer could grade it by whatever criteria he chose to disclose.",
+      "ar": "صابر قال إنهم هيجففوا المحصول قبل الوزن، والتاجر يقدر يدرجه بأي معايير يختار يكشفها."
+     },
+     {
+      "en": "His uncle was the one who asked.",
+      "ar": "عمه كان اللي سأل."
+     },
+     {
+      "en": "His uncle was the one who carried the tarpaulin out the next morning, an act of solidarity that settled the argument.",
+      "ar": "وعمه كان اللي شال المشمع وطلّع برة الصبح، عمل تضامن حسم الجدل."
      }
     ]
    },
@@ -13604,28 +18151,44 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · سعر جديد",
     "sentences": [
      {
-      "en": "He argued for an hour, then weighed the dried salt, and the weight had fallen by a fifth.",
-      "ar": "جادل ساعة، وبعدين وزن الملح الجاف، والوزن قلّ الخُمس."
+      "en": "The buyer came back the following week and found the pile covered with tarpaulin and a scale beside it, a precaution he plainly had not anticipated.",
+      "ar": "التاجر رجع الأسبوع اللي بعده ولقى الكوم مغطى بمشمع وميزان جنبه، احتياط واضح إنه ما توقعوش."
      },
      {
-      "en": "But the grade had risen, and the price he finally paid was a third higher than the year before.",
-      "ar": "بس الدرجة عليت، والسعر اللي دفعه في الآخر كان التلت أعلى من السنة اللي فاتت."
+      "en": "He argued for an hour, then weighed the dried salt, and although the weight had diminished by a fifth, the proportion of water no longer justified his price.",
+      "ar": "جادل ساعة، وبعدين وزن الملح الجاف، ومع إن الوزن قلّ الخُمس، نسبة المية ما بقتش تبرر سعره."
      },
      {
-      "en": "The cooperative bought a drying floor with the difference, and the next year they dried the whole crop.",
-      "ar": "الجمعية اشترت أرضية تجفيف بالفرق، والسنة اللي بعدها جففوا المحصول كله."
+      "en": "But the grade had risen.",
+      "ar": "بس الدرجة عليت."
      },
      {
-      "en": "The buyer kept coming, because a graded crop is easier to sell than a pile of wet salt.",
-      "ar": "التاجر فضل بييجي، لأن محصول مدرج أسهل في البيع من كوم ملح مبلول."
+      "en": "The price he finally paid was a third higher than the year before, an outcome nobody had previously thought attainable.",
+      "ar": "والسعر اللي دفعه في الآخر كان التلت أعلى من السنة اللي فاتت، نتيجة محدش قبل كده افتكرها ممكنة."
      },
      {
-      "en": "Saber kept the book, and the scale, and the habit of writing the number down before anybody speaks.",
-      "ar": "صابر احتفظ بالكتاب والميزان، وبعاده إنه يكتب الرقم قبل ما حد يتكلم."
+      "en": "The cooperative bought a drying floor with the difference, an investment in infrastructure.",
+      "ar": "الجمعية اشترت أرضية تجفيف بالفرق، استثمار في البنية التحتية."
      },
      {
-      "en": "The bicycle was never bought, and he says the scale was the better machine.",
-      "ar": "العجلة ما اشتريتش أبداً، وهو بيقول إن الميزان كان الآلة الأحسن."
+      "en": "The next year they dried the whole crop.",
+      "ar": "والسنة اللي بعدها جففوا المحصول كله."
+     },
+     {
+      "en": "Saber kept the book and the scale, and the principle of writing the number down before anybody speaks.",
+      "ar": "صابر احتفظ بالكتاب والميزان، وبمبدأ كتابة الرقم قبل ما حد يتكلم."
+     },
+     {
+      "en": "So memory could never be asked to acknowledge what paper had not recorded.",
+      "ar": "فالذاكرة ما تتطلبش تعترف بحاجة الورق ما سجلهاش."
+     },
+     {
+      "en": "The bicycle was never bought.",
+      "ar": "العجلة ما اشتريتش أبداً."
+     },
+     {
+      "en": "He says the scale was the superior machine, because it changed what the village was able to negotiate.",
+      "ar": "وهو بيقول إن الميزان كان الآلة الأفضل، لأنه غيّر اللي القرية تقدر تتفاوض عليه."
      }
     ]
    }
@@ -13646,7 +18209,61 @@ var STORIES_C1_NEW = [
    "second quality": "درجة تانية",
    "tarpaulin": "مشمع",
    "pile": "كوم",
-   "a fifth": "الخُمس"
+   "a fifth": "الخُمس",
+   "fragile": "هش",
+   "commodity": "سلعة",
+   "cultivation": "زراعة / استصلاح",
+   "negotiation": "تفاوض",
+   "customary": "معتاد",
+   "evaluated": "تم تقييمه",
+   "previously": "سابقًا",
+   "nickname": "لقب",
+   "irony": "سخرية / مفارقة",
+   "criteria": "معايير",
+   "assumption": "افتراض",
+   "reluctant": "متردد",
+   "solidarity": "تضامن",
+   "classify": "يصنّف",
+   "density": "كثافة",
+   "accumulated": "جمع / راكم",
+   "sacrifice": "تضحية",
+   "transparent": "شفاف",
+   "indication": "دلالة",
+   "defective": "معيب",
+   "insufficient": "غير كافٍ",
+   "meticulous": "دقيق جدًا",
+   "classification": "تصنيف",
+   "outcome": "نتيجة",
+   "revenue": "إيراد",
+   "vulnerable": "معرض للخطر",
+   "disclose": "يكشف / يفصح",
+   "precaution": "احتياط",
+   "anticipated": "توقّع",
+   "diminished": "قلّ / تناقص",
+   "proportion": "نسبة",
+   "attainable": "قابل للتحقيق",
+   "infrastructure": "بنية تحتية",
+   "principle": "مبدأ",
+   "acknowledge": "يعترف بـ",
+   "superior": "أفضل / متفوق",
+   "negotiate": "يتفاوض",
+   "alternative": "بديل",
+   "alters": "يغيّر",
+   "aware": "واعي",
+   "basis": "أساس",
+   "content": "محتوى / راضي",
+   "dared": "يتجرأ",
+   "demonstrating": "يوضح / يثبت",
+   "evidence": "دليل",
+   "honesty": "صراحة",
+   "household": "أسرة / منزل",
+   "investment": "استثمار",
+   "justified": "يبرر",
+   "percentage": "نسبة مئوية",
+   "process": "عملية",
+   "settled": "يستقر / يحل",
+   "shallow": "ضحل",
+   "tray": "صينية"
   },
   "key": [
    {
@@ -13688,13 +18305,29 @@ var STORIES_C1_NEW = [
    {
     "w": "spade",
     "ar": "مر"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "negotiation",
+    "ar": "تفاوض"
+   },
+   {
+    "w": "solidarity",
+    "ar": "تضامن"
+   },
+   {
+    "w": "revenue",
+    "ar": "إيراد"
    }
   ],
   "lesson": {
    "grammar": [
     {
-     "t": "which the buyer had graded",
-     "b": "جملة وصفية غير محددة بين فاصلتين، had graded بيوضح إن التقدير كان بيحصل قبل كده لسنين."
+     "t": "although the buyer had applied that classification",
+     "b": "although + الماضي التام (had applied) بيبين إن التصنيف كان بيحصل قبل كده لسنين، من غير ما يتثبت."
     },
     {
      "t": "the year before / a third higher",
@@ -13732,244 +18365,927 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, what changed for the cooperative after the scale?",
      "answer": "They stopped accepting a price they could not check, and the same salt earned a third more."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"cooperative\" mean?",
+     "options": [
+      "جمعية تعاونية",
+      "بيتحصد",
+      "محصول"
+     ],
+     "answer": 0,
+     "why": "cooperative = جمعية تعاونية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"lagoon\" mean?",
+     "options": [
+      "بيتدرج",
+      "بركة مالحة",
+      "محصول"
+     ],
+     "answer": 1,
+     "why": "lagoon = بركة مالحة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"harvested\" mean?",
+     "options": [
+      "مشمع",
+      "عينة",
+      "بيتحصد"
+     ],
+     "answer": 2,
+     "why": "harvested = بيتحصد، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"moisture\" mean?",
+     "options": [
+      "رطوبة",
+      "محصول",
+      "بركة مالحة"
+     ],
+     "answer": 0,
+     "why": "moisture = رطوبة، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 28
+  "order": 28,
+  "words": 630
  },
  {
   "id": "c1-the-bridge-master",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 8,
+  "minutes": 10,
   "art": "station",
   "title": "The Bridge Master",
   "titleAr": "حارس الكوبري",
-  "chapters": [
-   {
-    "title": "الفصل الأول · ربع ساعة",
-    "sentences": [
-     {
-      "en": "Hussein had opened and closed the same railway bridge for twenty-nine years, and he could tell the hour by the sound of the river.",
-      "ar": "حسين كان بيفتح ويقفل نفس كوبري السكة تسعة وعشرين سنة، وكان يعرف الساعة من صوت النهر."
-     },
-     {
-      "en": "The bridge turned on a single iron wheel, and the wheel turned on a single man.",
-      "ar": "الكوبري كان بيلف على عجلة حديد واحدة، والعجلة كانت بتلف على راجل واحد."
-     },
-     {
-      "en": "Every afternoon he closed it to the river for the six forty, and opened it again once the last wagon had passed.",
-      "ar": "كل عصر كان بيقفله على النهر عشان قطر الستة وأربعين، ويفتحه تاني بعد ما آخر عربية تعدي."
-     },
-     {
-      "en": "The company wrote to him twice a year, and the letter always said the same thing: the bridge must be manned at all times.",
-      "ar": "الشركة كانت بتكتبله مرتين في السنة، والجواب دايماً بيقول نفس الحاجة: الكوبري لازم يبقى عليه حد في كل وقت."
-     },
-     {
-      "en": "In the spring a new manager arrived from the capital with a folder of savings.",
-      "ar": "في الربيع وصل مدير جديد من العاصمة ومعاه ملف توفير."
-     },
-     {
-      "en": "The savings were simple: one man instead of two, and the bridge would open on a timer.",
-      "ar": "التوفير كان بسيط: راجل واحد بدل اتنين، والكوبري هيفتح بمؤقت."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثاني · المؤقت",
-    "sentences": [
-     {
-      "en": "The timer was installed in June, and Hussein was told to watch it for a month and report any fault.",
-      "ar": "المؤقت اتركّب في يونيو، وقيل لحسين يراقبه شهر ويبلّغ عن أي عيب."
-     },
-     {
-      "en": "For three weeks the timer was exact, and Hussein wrote nothing in his log.",
-      "ar": "تلات أسابيع المؤقت كان مظبوط، وحسين ما كتبش حاجة في دفتره."
-     },
-     {
-      "en": "In the fourth week a barge came up the river late, loaded with stone for the new quay.",
-      "ar": "في الأسبوع الرابع وصل صندل متأخر، محمّل حجر للرصيف الجديد."
-     },
-     {
-      "en": "The timer had already begun to turn, and the barge was still in the channel.",
-      "ar": "المؤقت كان بدأ يلف، والصندل لسه في المجرى."
-     },
-     {
-      "en": "Hussein put his hand on the wheel and held it, which is not a thing a man is supposed to do.",
-      "ar": "حسين حط إيده على العجلة وثبتها، وده مش حاجة المفروض راجل يعملها."
-     },
-     {
-      "en": "The barge passed with a metre to spare, and the log recorded the minute, the hour, and the name of the barge.",
-      "ar": "الصندل عدّى وفاضل متر، والدفتر سجّل الدقيقة والساعة واسم الصندل."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الثالث · تقرير",
-    "sentences": [
-     {
-      "en": "He wrote the incident on one page and sent it to the manager, who replied that the timer had been tested.",
-      "ar": "كتب الواقعة في صفحة واحدة وبعتها للمدير، والمدير رد إن المؤقت اتجرب."
-     },
-     {
-      "en": "The reply did not mention the barge, the metre, or the hand on the wheel.",
-      "ar": "الرد ما ذكرش الصندل ولا المتر ولا الإيد اللي كانت على العجلة."
-     },
-     {
-      "en": "Hussein began to keep a second log, in his own notebook, with the times written twice.",
-      "ar": "حسين بدأ يمسك دفتر تاني، في نوتته، والمواعيد مكتوبة مرتين."
-     },
-     {
-      "en": "By September the notebook held eleven near misses, and each one had a time beside it.",
-      "ar": "قبل سبتمبر النوتة كان فيها حداشر حادثة كادت تحصل، وكل واحدة جنبها وقت."
-     },
-     {
-      "en": "He sent a copy to the union office and another to the inspector who came twice a year.",
-      "ar": "بعت نسخة لمكتب النقابة ونسخة تانية للمفتش اللي بييجي مرتين في السنة."
-     },
-     {
-      "en": "The inspector read it in the office, then walked down to the bridge without his coat.",
-      "ar": "المفتش قراها في المكتب، وبعدين نزل للكوبري من غير بالطو."
-     }
-    ]
-   },
-   {
-    "title": "الفصل الرابع · راجل على العجلة",
-    "sentences": [
-     {
-      "en": "The inspector stood beside the wheel for two hours and watched the timer run against the river.",
-      "ar": "المفتش وقف جنب العجلة ساعتين وشاف المؤقت ماشي ضد النهر."
-     },
-     {
-      "en": "His report recommended that the bridge stay manned, and that the timer be used only as a warning.",
-      "ar": "تقريره أوصى إن الكوبري يفضل عليه راجل، والمؤقت يستخدم كتحذير بس."
-     },
-     {
-      "en": "The company accepted the report in November, and the second post was restored in January.",
-      "ar": "الشركة قبلت التقرير في نوفمبر، والوظيفة التانية رجعت في يناير."
-     },
-     {
-      "en": "Hussein trained the new man himself, and told him that the wheel is not a machine but a promise.",
-      "ar": "حسين درّب الراجل الجديد بنفسه، وقاله إن العجلة مش ماكينة، العجلة وعد."
-     },
-     {
-      "en": "He retired in 2022, and the bridge still has two men, one on each side, exactly as it did in 1935.",
-      "ar": "اتقاعد في 2022، والكوبري لسه عليه راجلين، واحد على كل ناحية، زي ما كان في 1935 بالظبط."
-     },
-     {
-      "en": "His notebook went to the union archive, where it is filed under the year of the barge.",
-      "ar": "نوتته راحت لأرشيف النقابة، وهناك متسجلة تحت سنة الصندل."
-     }
-    ]
-   }
-  ],
-  "gloss": {"the quay": "الرصيف",
-  
-   "bridge": "كوبري",
-   "railway": "سكة حديد",
-   "barge": "صندل / مركب نقل",
-   "quay": "رصيف الميناء",
-   "channel": "مجرى النهر",
-   "timer": "مؤقت",
-   "log": "دفتر تسجيل",
-   "inspector": "مفتش",
-   "union": "نقابة",
-   "near misses": "حوادث كادت تقع",
-   "manned": "عليه عامل",
-   "restored": "أُعيد",
-   "archive": "أرشيف",
-   "wheel": "عجلة",
-   "fault": "عيب",
-   "savings": "توفير",
-   "wagon": "عربة قطار"
-  },
+  "words": 825,
   "key": [
-  {"w": "the quay", "ar": "الرصيف"},
-   {
-    "w": "barge",
-    "ar": "صندل"
-   },
    {
     "w": "timer",
-    "ar": "مؤقت"
+    "ar": "مؤقّت"
    },
    {
-    "w": "log",
-    "ar": "دفتر تسجيل"
+    "w": "barge",
+    "ar": "صندل شحن"
+   },
+   {
+    "w": "logbook",
+    "ar": "دفتر التسجيل"
+   },
+   {
+    "w": "margin",
+    "ar": "هامش أمان"
+   },
+   {
+    "w": "warning",
+    "ar": "تحذير"
    },
    {
     "w": "inspector",
     "ar": "مفتش"
    },
    {
-    "w": "manned",
-    "ar": "عليه عامل"
-   },
-   {
-    "w": "near misses",
-    "ar": "حوادث كادت تقع"
-   },
-   {
     "w": "channel",
-    "ar": "مجرى النهر"
+    "ar": "مجرى مائي"
    },
    {
-    "w": "quay",
-    "ar": "رصيف"
+    "w": "fault",
+    "ar": "عطل"
    },
    {
-    "w": "union",
-    "ar": "نقابة"
+    "w": "staffed",
+    "ar": "مزود بعاملين"
    },
    {
-    "w": "archive",
-    "ar": "أرشيف"
+    "w": "incident",
+    "ar": "حادثة"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
+   }
+  ],
+  "chapters": [
+   {
+    "title": "الفصل الأول · رجل والجسر",
+    "predict": {
+     "q": "إيه اللي هيحصل في الأسبوع الرابع؟",
+     "options": [
+      "مركب شحن هتوصل متأخرة",
+      "المؤقّت هيتعطل تمامًا",
+      "حسين هيستقيل"
+     ],
+     "answer": 0,
+     "why": "مركب محمّلة بالحجارة هتيجي متأخرة والمؤقّت بدأ يدور فعلًا."
+    },
+    "sentences": [
+     {
+      "en": "For twenty-nine years Hussein had opened and closed the same railway bridge.",
+      "ar": "على مدى تسعة وعشرين عامًا فتح حسين جسر السكة الحديد نفسه وأغلقه.",
+      "p": 1
+     },
+     {
+      "en": "Its moods, its tendency to resist, were as familiar to him as his own pulse, and considerably less predictable.",
+      "ar": "وكانت أحواله وميله للمقاومة مألوفة لديه كأنها نبضه، وأقل قابلية للتنبؤ بكثير."
+     },
+     {
+      "en": "Every afternoon he closed the channel to river traffic for the six-forty, then reopened it once the last cart had shaken safely across, restoring the channel to its customary traffic.",
+      "ar": "في كل عصر كان يغلق المجرى أمام حركة النهر من أجل قطار السادسة وأربعين دقيقة، ثم يعيد فتحه ما إن تعبر العربة الأخيرة بأمان."
+     },
+     {
+      "en": "That spring, however, a new manager arrived from the capital with a folder of savings.",
+      "ar": "لكن في ذلك الربيع وصل مدير جديد من العاصمة يحمل ملفًا من التوفيرات."
+     },
+     {
+      "en": "He had the confidence of a man who had never watched a river rise, or evaluated such a risk carefully.",
+      "ar": "وكانت لديه ثقة رجل لم يشاهد نهرًا يرتفع قط، أو يقيّم مثل هذا الخطر بضمير.",
+      "p": 1
+     },
+     {
+      "en": "The savings were elegantly simple: one man instead of two.",
+      "ar": "كانت التوفيرات بسيطة بأناقة: رجل واحد بدل اثنين."
+     },
+     {
+      "en": "A timer to decide when the bridge should turn.",
+      "ar": "ومؤقّت يقرر متى يدور الجسر."
+     },
+     {
+      "en": "It was an administrative notion of efficiency, seemingly rational and, as Hussein suspected, entirely insufficient.",
+      "ar": "كانت فكرة إدارية عن الكفاءة، تبدو عقلانية، وكما اشتبه حسين، غير كافية تمامًا."
+     },
+     {
+      "en": "In June the timer was installed.",
+      "ar": "في يونيو رُكّب المؤقّت."
+     },
+     {
+      "en": "Hussein was instructed to observe it for a month and report any fault, however slight or seemingly trivial, and to evaluate its significance carefully.",
+      "ar": "وكُلّف حسين بمراقبته شهرًا والإبلاغ عن أي عطل، مهما بدا تافهًا أو صغيرًا في الظاهر."
+     },
+     {
+      "en": "For three weeks the timer was perfectly exact, his logbook stayed blank.",
+      "ar": "لثلاثة أسابيع كان المؤقّت دقيقًا بلا عيب."
+     },
+     {
+      "en": "The manager's faith appeared justified, at least superficially, to those who preferred not to inspect too closely.",
+      "ar": "فبقي دفتر تسجيله فارغًا وبدا إيمان المدير مبررًا، على الأقل ظاهريًا."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الثاني · متر واحد",
+    "predict": {
+     "q": "حسين هيعمل إيه بعد الرد ده؟",
+     "options": [
+      "هيسيب الشغل",
+      "هيكتب دفتر تاني خاص بيه",
+      "هيكسّر المؤقّت"
+     ],
+     "answer": 1,
+     "why": "هيبدأ يحتفظ بدفتر خاص يسجل فيه كل حادثة مرتين."
+    },
+    "sentences": [
+     {
+      "en": "In the fourth week a barge came upriver late, heavily laden with stone and fighting a current that had strengthened overnight.",
+      "ar": "في الأسبوع الرابع جاء صندل يصعد النهر متأخرًا، محمّلًا بالحجارة ويصارع تيارًا اشتدّ أثناء الليل.",
+      "p": 1
+     },
+     {
+      "en": "It was an unforeseen complication no official criteria had anticipated, however complete they claimed to be.",
+      "ar": "كان تعقيدًا غير متوقع لم تتوقعه أي معايير إدارية، مهما ادعت أنها شاملة."
+     },
+     {
+      "en": "The timer, indifferent to stone, current, and consequence, had already begun to turn the bridge across the channel, precisely as programmed, without hesitation or judgement.",
+      "ar": "كان المؤقّت، غير مبالٍ بالحجارة والتيار والعواقب، قد بدأ بالفعل يدير الجسر عبر المجرى، تمامًا كما بُرمج."
+     },
+     {
+      "en": "Hussein put both hands on the wheel and held it, although no instruction permitted a man to fight machinery.",
+      "ar": "وضع حسين يديه على العجلة وأمسكها، مع أن أي تعليمات لم تكن تسمح لرجل بأن يصارع آلة."
+     },
+     {
+      "en": "The machinery, however inadequate in unforeseen circumstances, was not supposed to be questioned, let alone resisted.",
+      "ar": "ولم يكن من المفترض أن تُساءل الآلة، مهما كان قصورها في الظروف غير المتوقعة، ناهيك عن مقاومتها."
+     },
+     {
+      "en": "The barge slid past with barely a metre to spare, close enough to hear its captain swearing with relief, an outcome nobody could subsequently deny.",
+      "ar": "انزلق الصندل مارًّا بهامش لا يكاد يبلغ مترًا، قريبًا بما يكفي لأن يسمع قبطانه يشتم من فرط الارتياح.",
+      "p": 1
+     },
+     {
+      "en": "Shaken but methodical, he entered the incident in the logbook: minute, hour, boat, and the narrow margin separating routine from disaster, a distinction of undeniable significance.",
+      "ar": "مهتزًّا لكن منهجيًّا، سجّل الحادثة في دفتر التسجيل: الدقيقة والساعة والصندل والهامش الضيق الذي فصل الروتين عن الكارثة."
+     },
+     {
+      "en": "He sent the report and waited, assuming a near crash would command at least a serious reply.",
+      "ar": "أرسل التقرير وانتظر، مفترضًا أن تصادمًا وشيكًا سيستدعي على الأقل ردًّا جادًّا."
+     },
+     {
+      "en": "It was an assumption the manager promptly disappointed, dismissing the evidence as subjective and therefore unimportant.",
+      "ar": "كان افتراضًا خيّبه المدير فورًا، رافضًا الدليل بوصفه ذاتيًا وبالتالي بلا أهمية."
+     },
+     {
+      "en": "The reply stated merely that the timer had been tested under controlled conditions, mentioning neither the boat nor the metre, an omission Hussein found inappropriate.",
+      "ar": "أما الرد فاكتفى بالقول إن المؤقّت قد اختُبر في ظروف مضبوطة، دون أن يذكر الصندل ولا المتر."
+     }
+    ]
+   },
+   {
+    "title": "الفصل الثالث · الدفتر الثاني",
+    "predict": {
+     "q": "تقرير المفتش هيوصي بإيه؟",
+     "options": [
+      "إلغاء الجسر",
+      "زيادة سرعة المؤقّت",
+      "الجسر يفضل مزود بعاملين"
+     ],
+     "answer": 2,
+     "why": "هيوصي إن الجسر يبقى مزودًا بعاملين والمؤقّت مجرد تحذير."
+    },
+    "sentences": [
+     {
+      "en": "So Hussein began a second, private logbook, recording every incident twice: once for the company, and once for the truth, carefully and without distorting it.",
+      "ar": "وهكذا بدأ حسين دفتر تسجيل ثانيًا خاصًّا به، يسجل فيه كل حادثة مرتين: مرة للشركة ومرة للحقيقة، بضمير.",
+      "p": 1
+     },
+     {
+      "en": "Once in August, exhausted after a double shift, he failed to record an incident.",
+      "ar": "مرة في أغسطس، منهكًا بعد وردية مضاعفة."
+     },
+     {
+      "en": "That missing line shamed him for a month, a failure he regarded as unjustified.",
+      "ar": "أخفق في تسجيل حادثة، فأخجله ذلك السطر الغائب شهرًا كاملًا."
+     },
+     {
+      "en": "By September the private logbook held eleven incidents, each with time, margin, and a boat that had nearly struck the bridge.",
+      "ar": "بحلول سبتمبر ضمّ دفتر التسجيل الخاص إحدى عشرة حادثة، لكل منها وقتها وهامشها وسفينة كادت تصطدم بالجسر."
+     },
+     {
+      "en": "Together they constituted a comprehensive record whose implication was undeniable, however reluctant the company might be.",
+      "ar": "وشكّلت معًا سجلًا شاملًا لا يمكن إنكار ما يعنيه، مهما كانت الشركة مترددة."
+     },
+     {
+      "en": "He sent copies to the union and to the inspector who visited twice yearly and actually read what he signed, a notably conscientious official, accustomed to evaluating evidence rationally.",
+      "ar": "أرسل نسخًا إلى النقابة وإلى المفتش الذي يزور مرتين في السنة ويقرأ فعلًا ما يوقّع عليه، مسؤول ضميري بشكل ملحوظ.",
+      "p": 1
+     },
+     {
+      "en": "The inspector read it standing, then walked down to the bridge without bothering to fetch his coat, his concern evidently genuine and his manner unusually considerate.",
+      "ar": "قرأه المفتش واقفًا، ثم نزل إلى الجسر دون أن يتكبد عناء إحضار معطفه، وقلقه باين إنه حقيقي."
+     },
+     {
+      "en": "For two hours he stood beside the wheel, watching the timer compete with a channel that kept no timetable.",
+      "ar": "لساعتين وقف بجوار العجلة يراقب المؤقّت ينافس مجرى لا يلتزم بأي جدول."
+     },
+     {
+      "en": "The river acknowledged no official criteria, however complete, and its tendency was to expose every weak assumption.",
+      "ar": "لم يعترف النهر بأي معايير إدارية، مهما كانت شاملة، وكان ميله أن يفضح كل افتراض غير كافٍ."
+     },
+     {
+      "en": "When a fishing boat hurried through against the warning, the inspector said quietly, “Your margin is not a margin at all, and your criteria are inadequate.”",
+      "ar": "حين أسرع قارب صيد مارًّا رغم التحذير، قال المفتش بهدوء: «هامشك ليس هامش أمان أصلًا.»"
+     }
+    ]
+   },
+   {
+    "title": "الفصل الرابع · وعد",
+    "predict": {
+     "q": "إيه الدرس الأساسي من القصة؟",
+     "options": [
+      "التسجيل الدقيق يقدر يغيّر قرار",
+      "الآلات دايمًا أأمن",
+      "النهر مالوش جدول"
+     ],
+     "answer": 0,
+     "why": "الدفتر الموثق بالحوادث هو اللي أجبر الشركة تغيّر قرارها."
+    },
+    "sentences": [
+     {
+      "en": "His report recommended the bridge remain staffed day and night, the timer reduced to a warning device and nothing more.",
+      "ar": "أوصى تقريره بأن يبقى الجسر مزودًا بعاملين ليلًا ونهارًا، وأن يُخفَّض المؤقّت إلى مجرد وسيلة تحذير لا أكثر.",
+      "p": 1
+     },
+     {
+      "en": "Its fault, at last acknowledged, made that restriction unavoidable; Hussein had advocated it, consistently, all along.",
+      "ar": "وجعل عطله، الذي اعترُف به أخيرًا، ذلك التقييد لا مفر منه؛ وكان حسين قد دعا إليه، بضمير، طوال الوقت."
+     },
+     {
+      "en": "The company, confronted with eleven dated incidents rather than one man's opinion, accepted the report in November, somewhat reluctantly, the evidence having rendered opposition impossible.",
+      "ar": "الشركة، إذ واجهت إحدى عشرة حادثة مؤرخة لا مجرد رأي رجل واحد، قبلت التقرير في نوفمبر، بتردد إلى حد ما."
+     },
+     {
+      "en": "In January the second post was restored.",
+      "ar": "في يناير أُعيدت الوظيفة الثانية."
+     },
+     {
+      "en": "Hussein trained the new man himself, refusing to let the manual do the talking.",
+      "ar": "ودرّب حسين الرجل الجديد بنفسه رافضًا أن يتكلم الدليل بدلًا منه."
+     },
+     {
+      "en": "However comprehensive the manual claimed to be, practical knowledge could not be transmitted so simply, or evaluated so easily.",
+      "ar": "مهما ادعى الدليل أنه شامل، لم تكن المعرفة العملية تُنقل بهذه البساطة، أو تُقيَّم بهذه السهولة."
+     },
+     {
+      "en": "“The wheel is not a machine,” he told him. “It is a promise you make to people you will never see, whose safety depends on your reliability.”",
+      "ar": "قال له: «العجلة ليست آلة، بل وعد تقطعه لأناس لن تراهم أبدًا.»",
+      "p": 1,
+      "sp": "Hussein"
+     },
+     {
+      "en": "Hussein retired in 2022; the bridge is still staffed by two posts, one on either side, exactly as it was in 1935.",
+      "ar": "تقاعد حسين عام 2022؛ وما زال للجسر رجلان، واحد على كل جانب، تمامًا كما كان عام 1935."
+     },
+     {
+      "en": "He had defended that stability, patiently and at some cost.",
+      "ar": "وكان قد دافع عن ذلك الاستقرار بصبر وبثمن ما."
+     },
+     {
+      "en": "The timer remains too, blinking its warning each afternoon, useful at last because nobody must obey it blindly.",
+      "ar": "وما زال المؤقّت موجودًا أيضًا يومض بتحذيره كل عصر، مفيدًا أخيرًا لأن أحدًا ليس ملزمًا بطاعته طاعة عمياء."
+     },
+     {
+      "en": "That modification restored human judgement to its proper scope, invariably and, Hussein thought, permanently.",
+      "ar": "وأعاد ذلك التعديل الحكم البشري إلى نطاقه الصحيح، دائمًا، وفي ظن حسين، نهائيًا."
+     },
+     {
+      "en": "His private logbook rests in the union records, filed under the year of the boat.",
+      "ar": "يستقر دفتر تسجيله الخاص في أرشيف النقابة، مصنفًا تحت سنة الصندل."
+     },
+     {
+      "en": "There any inspector may read what a margin really costs, and evaluate the principle for himself.",
+      "ar": "وهناك يستطيع أي مفتش أن يقرأ ما يكلّفه هامش الأمان حقًّا، وأن يقيّم المبدأ بنفسه."
+     }
+    ]
    }
   ],
   "lesson": {
    "grammar": [
     {
-     "t": "which is not a thing a man is supposed to do",
-     "b": "الجملة الوصفية بترجع على الفعل كله، وbe supposed to = المفروض."
+     "t": "Invariably / however: ربط الأفكار بدقة",
+     "b": "invariably = دائمًا دون استثناء، وhowever في وسط الجملة تعني لكن وتضيف اعتراضًا هادئًا. مثال: The letter invariably insisted... / That spring, however, a new manager arrived."
     },
     {
-     "t": "had already begun",
-     "b": "الماضي التام مع already: الحدث بدأ قبل لحظة تانية في الماضي (لحظة وصول الصندل)."
+     "t": "Used to / remain + صفة",
+     "b": "remain staffed تعني يبقى مزودًا بعاملين؛ remain تتبعها صفة أو اسم مفعول لوصف حالة مستمرة، وهي أرقى من stay في الكتابة الرسمية."
     }
    ],
+   "synonyms": {
+    "indifferent": [
+     "not caring"
+    ],
+    "trivial": [
+     "unimportant"
+    ],
+    "methodical": [
+     "systematic"
+    ],
+    "demoted": [
+     "reduced in rank"
+    ]
+   },
    "ex": [
     {
-     "type": "order",
-     "q": "Put the words in order to make a sentence.",
-     "answer": "The bridge turned on a single iron wheel."
-    },
-    {
-     "type": "choice",
-     "q": "What did the new manager want to save?",
-     "options": [
-      "One man's post and a timer instead of two men",
-      "The cost of the barge",
-      "The bridge itself"
-     ],
-     "answer": "One man's post and a timer instead of two men"
-    },
-    {
-     "type": "choice",
+     "type": "mcq",
      "q": "Why did Hussein hold the wheel?",
      "options": [
-      "A barge was still in the channel when the timer turned",
-      "The wheel was broken",
-      "He wanted to go home"
+      "To stop the bridge turning into the barge's path",
+      "To repair a fault in the timer",
+      "To impress the inspector"
      ],
-     "answer": "A barge was still in the channel when the timer turned"
+     "answer": 0,
+     "why": "المؤقّت بدأ يدور والصندل لسه في المجرى، فمسك العجلة."
     },
     {
-     "type": "open",
-     "q": "In one sentence, why did the inspector side with Hussein?",
-     "answer": "Because he watched the timer run against the river and saw that a machine cannot judge a channel it cannot see."
+     "type": "mcq",
+     "q": "What made the company change its decision?",
+     "options": [
+      "A strike by the union",
+      "Eleven dated incidents in the logbook",
+      "A new manager's opinion"
+     ],
+     "answer": 1,
+     "why": "الحوادث المؤرخة الموثقة أقنعت الشركة مش رأي فرد."
+    },
+    {
+     "type": "fill",
+     "q": "The barge passed with barely a metre to ___.",
+     "options": [
+      "fault",
+      "warning",
+      "spare"
+     ],
+     "answer": 2,
+     "why": "to spare = فائض/هامش متبقٍ."
+    },
+    {
+     "type": "match",
+     "q": "Match each word with a word or phrase that means the same.",
+     "pairs": [
+      [
+       "indifferent",
+       "not caring"
+      ],
+      [
+       "trivial",
+       "unimportant"
+      ],
+      [
+       "methodical",
+       "systematic"
+      ],
+      [
+       "demoted",
+       "reduced in rank"
+      ]
+     ],
+     "why": "indifferent = not caring؛ trivial = unimportant؛ methodical = systematic؛ demoted = reduced in rank."
+    },
+    {
+     "type": "order",
+     "q": "Put the words in order.",
+     "answer": "The bridge must remain staffed at all times.",
+     "words": [
+      "The",
+      "must",
+      "staffed",
+      "all",
+      "bridge",
+      "remain",
+      "at",
+      "times"
+     ],
+     "why": "الترتيب: فاعل + must + فعل + صفة + ظرف."
+    },
+    {
+     "type": "fill",
+     "q": "The reply mentioned ___ the barge nor the metre.",
+     "options": [
+      "neither",
+      "either",
+      "both"
+     ],
+     "answer": 0,
+     "why": "neither...nor للنفي المزدوج."
+    }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What was the timer originally meant to replace?",
+     "options": [
+      "The second worker",
+      "The warning bell",
+      "The logbook"
+     ],
+     "answer": 0,
+     "why": "التوفير كان رجل واحد بدل اتنين والمؤقّت يقرر."
+    },
+    {
+     "type": "mcq",
+     "q": "Why was Hussein ashamed in August?",
+     "options": [
+      "He slept on duty",
+      "He failed to record a near miss",
+      "He broke the wheel"
+     ],
+     "answer": 1,
+     "why": "نسي يسجل حادثة وشيكة والسطر الغائب أخجله."
+    },
+    {
+     "type": "mcq",
+     "q": "What did the inspector do at the bridge?",
+     "options": [
+      "Repaired the timer",
+      "Dismissed Hussein",
+      "Watched for two hours"
+     ],
+     "answer": 2,
+     "why": "وقف ساعتين يراقب المؤقّت ضد النهر."
+    },
+    {
+     "type": "mcq",
+     "q": "What is the timer used for now?",
+     "options": [
+      "Only as a warning",
+      "Deciding alone",
+      "Nothing; it was removed"
+     ],
+     "answer": 0,
+     "why": "بقى وسيلة تحذير فقط والجسر مزود بعاملين."
     }
    ]
+  },
+  "gloss": {
+   "for": "لمدة / عشان",
+   "twenty": "عشرين",
+   "nine": "تسعة",
+   "years": "سنين",
+   "had": "كان لديه",
+   "opened": "يفتح",
+   "and": "و",
+   "closed": "مقفول",
+   "the": "أداة تعريف (الـ)",
+   "same": "نفس",
+   "railway": "سكة حديد",
+   "bridge": "جسر",
+   "until": "لحد",
+   "its": "بتاعه",
+   "become": "يبقى",
+   "as": "كـ",
+   "familiar": "مألوف",
+   "to": "لـ / إلى",
+   "him": "ـه / ليه",
+   "his": "بتاعه",
+   "own": "بتاعه",
+   "pulse": "نبض",
+   "every": "كل",
+   "afternoon": "بعد الظهر",
+   "he": "هو",
+   "channel": "مجرى مائي",
+   "river": "نهر",
+   "traffic": "زحام",
+   "six": "ستة",
+   "forty": "أربعين",
+   "then": "بعد كده",
+   "again": "تاني",
+   "it": "هو / هي (لغير العاقل)",
+   "once": "على طول",
+   "last": "آخر / يستمر",
+   "cart": "عربية / كارو",
+   "shook": "رجف",
+   "across": "عبر",
+   "that": "ده / اللي",
+   "spring": "الربيع",
+   "however": "لكن / مع ذلك",
+   "a": "أداة نكرة (واحد)",
+   "new": "جديد",
+   "manager": "مدير",
+   "arrived": "وصل",
+   "from": "من",
+   "capital": "العاصمة",
+   "carrying": "يشيل",
+   "folder": "فايل",
+   "of": "من / بتاع",
+   "savings": "مدخرات",
+   "confidence": "ثقة",
+   "man": "راجل",
+   "who": "مين",
+   "never": "أبدًا",
+   "watched": "بص / راقب",
+   "rise": "يعلى",
+   "were": "كانوا",
+   "simple": "بسيط",
+   "one": "واحد",
+   "instead": "بدل",
+   "two": "اتنين",
+   "timer": "مؤقّت",
+   "decide": "يقرر",
+   "when": "امتى",
+   "should": "لازم / المفروض",
+   "turn": "يلف / يبقى",
+   "in": "في / جوه",
+   "june": "اسم علم (يونيو)",
+   "was": "كان",
+   "installed": "يثبّت",
+   "month": "شهر",
+   "report": "تقرير",
+   "any": "أي",
+   "fault": "عطل",
+   "slight": "طفيف",
+   "three": "تلاتة",
+   "weeks": "أسابيع",
+   "perfectly": "بالظبط",
+   "exact": "بالظبط",
+   "so": "كده / عشان كده",
+   "logbook": "دفتر التسجيل",
+   "stayed": "يفضل",
+   "blank": "فاضي",
+   "appeared": "يظهر",
+   "proved": "أثبت",
+   "right": "صح / يمين",
+   "fourth": "رابع",
+   "week": "أسبوع",
+   "barge": "صندل شحن",
+   "came": "جاء",
+   "up": "فوق",
+   "late": "متأخر",
+   "full": "مليان",
+   "with": "مع",
+   "stone": "حجر",
+   "bank": "بنك",
+   "current": "تيار",
+   "indifferent": "مش مهتم",
+   "already": "خلاص",
+   "begun": "بدأ (تصريف تالت)",
+   "put": "يحط",
+   "both": "الاتنين",
+   "hands": "إيدين",
+   "on": "على",
+   "wheel": "عجلة (عجلة العربية)",
+   "held": "أمسك",
+   "although": "مع إن",
+   "no": "لا",
+   "fight": "خناقة",
+   "machinery": "ماكينات",
+   "slid": "اتزحلق",
+   "past": "بعد",
+   "spare": "احتياطي",
+   "close": "يقفل / قريب",
+   "enough": "كفاية",
+   "hear": "يسمع",
+   "captain": "نقيب",
+   "relief": "ارتياح",
+   "shaken": "اتهز",
+   "but": "بس / لكن",
+   "careful": "حريص",
+   "entered": "دخل",
+   "incident": "حادثة",
+   "minute": "دقيقة",
+   "hour": "ساعة (مدة)",
+   "narrow": "ضيق",
+   "margin": "هامش أمان",
+   "routine": "روتين",
+   "disaster": "كارثة",
+   "sent": "بعت",
+   "waited": "يستنى",
+   "near": "قريب",
+   "would": "كانت هـ",
+   "command": "يأمر",
+   "at": "في / على",
+   "least": "أقل",
+   "serious": "جدي",
+   "reply": "يرد",
+   "stated": "حالة",
+   "merely": "مجرد / بس",
+   "been": "كان (had been)",
+   "tested": "اختبر",
+   "under": "تحت",
+   "began": "بدأ",
+   "second": "تاني",
+   "recording": "تسجيل",
+   "twice": "مرتين",
+   "company": "شركة",
+   "truth": "الحقيقة",
+   "august": "اسم علم (أغسطس)",
+   "exhausted": "ناضب",
+   "after": "بعد",
+   "double": "ضعف",
+   "shift": "وردية",
+   "failed": "يفشل",
+   "record": "سجل / يسجّل",
+   "an": "أداة نكرة (قبل صوت متحرك)",
+   "missing": "ناقص",
+   "line": "سطر",
+   "shamed": "خجّله",
+   "by": "بـ / جنب",
+   "september": "اسم علم (سبتمبر)",
+   "private": "خاص",
+   "eleven": "حداشر",
+   "each": "كل واحد",
+   "time": "وقت",
+   "name": "اسم",
+   "boat": "مركب",
+   "very": "جدا",
+   "nearly": "تقريبًا",
+   "struck": "دقّ",
+   "copy": "نسخة",
+   "union": "نقابة",
+   "office": "مكتب",
+   "another": "تاني",
+   "inspector": "مفتش",
+   "visited": "زار",
+   "year": "سنة",
+   "actually": "في الحقيقة",
+   "read": "يقرأ",
+   "what": "إيه",
+   "signed": "لافتة",
+   "standing": "واقف",
+   "walked": "يمشي",
+   "down": "تحت",
+   "without": "من غير",
+   "coat": "بالطو",
+   "hours": "ساعات",
+   "stood": "وقف",
+   "beside": "جنب",
+   "watching": "ساعة (يد) / يشوف",
+   "kept": "فضل / حافظ",
+   "timetable": "جدول القطر",
+   "fishing": "صيد سمك",
+   "hurried": "استعجل",
+   "through": "من خلال / عبر",
+   "against": "ضد / على",
+   "warning": "تحذير",
+   "said": "قال",
+   "quietly": "بهدوء",
+   "your": "بتاعتك",
+   "is": "أنا",
+   "not": "مش",
+   "all": "كل",
+   "remain": "يفضل / يتبقى",
+   "staffed": "مزود بعاملين",
+   "day": "يوم",
+   "night": "ليل",
+   "be": "يكون",
+   "moved": "يتحرك",
+   "acknowledged": "يعترف",
+   "nothing": "ولا حاجة",
+   "more": "أكتر",
+   "rather": "شوية / بالأحرى",
+   "than": "من",
+   "man's": "بتاع الراجل",
+   "opinion": "رأي",
+   "accepted": "قبل",
+   "november": "نوفمبر",
+   "january": "اسم علم (يناير)",
+   "post": "بريد / يبعت",
+   "restored": "أُعيد",
+   "trained": "قطر",
+   "himself": "هو نفسه",
+   "refusing": "يرفض",
+   "let": "يدع",
+   "do": "يعمل",
+   "talking": "يتكلم",
+   "machine": "ماكينة",
+   "told": "قالتلها",
+   "promise": "يوعد",
+   "you": "أنت",
+   "make": "يعمل / يصنع",
+   "people": "ناس",
+   "will": "هـ (مستقبل)",
+   "see": "يشوف",
+   "retired": "تقاعد",
+   "still": "لسه",
+   "either": "ولا",
+   "side": "جنب / جانب",
+   "exactly": "بالظبط",
+   "did": "فعل مساعد للنفي",
+   "too": "كمان / زيادة",
+   "useful": "مفيد",
+   "because": "عشان",
+   "nobody": "محدش",
+   "records": "سجلات",
+   "filed": "اتحفظ في ملف",
+   "where": "فين",
+   "may": "اسم علم (مايو)",
+   "really": "حقًا",
+   "costs": "سعره / يكلف",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "tendency": "نزعة",
+   "resist": "يقاوم",
+   "considerably": "بشكل كبير",
+   "predictable": "متوقع",
+   "reopened": "أعاد فتح",
+   "restoring": "يعيد / يرمم",
+   "customary": "معتاد",
+   "evaluated": "يقيم",
+   "risk": "مخاطرة",
+   "elegantly": "أنيق",
+   "administrative": "إداري",
+   "notion": "فكرة",
+   "efficiency": "كفاءة",
+   "seemingly": "ظاهريًا",
+   "rational": "عقلاني",
+   "suspected": "يشك",
+   "entirely": "بالكامل",
+   "insufficient": "غير كافٍ",
+   "instructed": "يوجه",
+   "observe": "يلاحظ",
+   "trivial": "تافه",
+   "evaluate": "يقيم",
+   "significance": "أهمية",
+   "faith": "إيمان",
+   "justified": "مبرر",
+   "superficially": "سطحي",
+   "inspect": "يفحص",
+   "upriver": "أعلى النهر",
+   "laden": "محمَّل",
+   "strengthened": "يقوي",
+   "unforeseen": "غير متوقع",
+   "complication": "مضاعفة / تعقيد",
+   "official": "رسمي",
+   "criteria": "معايير",
+   "anticipated": "يتوقع",
+   "claimed": "يدّعي / مطالبة",
+   "consequence": "نتيجة",
+   "precisely": "بالظبط",
+   "hesitation": "تردد",
+   "instruction": "تعليمات",
+   "inadequate": "غير كافٍ",
+   "circumstances": "ظرف",
+   "resisted": "يقاوم",
+   "barely": "بالعافية",
+   "swearing": "يحلف",
+   "outcome": "نتيجة",
+   "subsequently": "لاحقًا",
+   "deny": "ينكر",
+   "methodical": "منهجي",
+   "distinction": "تمييز / فرق",
+   "undeniable": "لا ينكر",
+   "assuming": "يفترض",
+   "assumption": "افتراض",
+   "promptly": "فورًا",
+   "dismissing": "يصرف / يرفض",
+   "evidence": "دليل",
+   "subjective": "ذاتي",
+   "neither": "ولا واحد",
+   "nor": "ولا",
+   "omission": "إغفال",
+   "inappropriate": "غير لائق",
+   "distorting": "يشوه",
+   "failure": "فشل",
+   "regarded": "يعتبر / يخص",
+   "unjustified": "غير مبرر",
+   "incidents": "حادث",
+   "constituted": "يشكل",
+   "comprehensive": "شامل",
+   "implication": "تأثير / دلالة",
+   "reluctant": "متردد",
+   "notably": "بشكل ملحوظ",
+   "conscientious": "مخلص ومتأني",
+   "accustomed": "معتاد",
+   "evaluating": "يقيم",
+   "rationally": "عقلاني",
+   "concern": "قلق / اهتمام",
+   "evidently": "من الواضح",
+   "genuine": "حقيقي",
+   "considerate": "مراعي للشعور",
+   "expose": "يكشف / يعرض",
+   "device": "جهاز",
+   "restriction": "قيد",
+   "unavoidable": "لا مفر منه",
+   "advocated": "يناصر",
+   "consistently": "باستمرار",
+   "confronted": "يواجه",
+   "somewhat": "إلى حد ما",
+   "reluctantly": "متردد",
+   "rendered": "يجعل / يقدم",
+   "opposition": "معارضة",
+   "manual": "يدوي / دليل",
+   "practical": "عملي",
+   "transmitted": "ينقل / يبث",
+   "simply": "ببساطة",
+   "safety": "سلامة",
+   "reliability": "موثوقية",
+   "stability": "استقرار",
+   "blinking": "يرمش",
+   "obey": "يطيع",
+   "modification": "تعديل",
+   "scope": "نطاق",
+   "invariably": "دائمًا",
+   "principle": "مبدأ"
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
@@ -13993,7 +19309,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "Sabry had been the accountant for eleven years, and he had written both of them in the same careful hand.",
-      "ar": "صبري كان المحاسب حداشر سنة، وكان بيكتب الاتنين بنفس الخط المنظم."
+      "ar": "صبري كان المحاسب حداشر سنة، وكتب الاتنين بنفس الخط المنظم."
      },
      {
       "en": "The ministry's book showed a building that needed repairs and a budget that could not cover them.",
@@ -14001,7 +19317,7 @@ var STORIES_C1_NEW = [
      },
      {
       "en": "The other book showed what the headmaster actually spent: chalk, paper, and a new roof for the science room.",
-      "ar": "الدفتر التاني كان بيوري اللي المدير صرفه فعلاً: طباشير وورق وسقف جديد لحجرة العلوم."
+      "ar": "الدفتر التاني كان بيوري اللي المدير صرفه فعلًا: طباشير وورق وسقف جديد لحجرة العلوم."
      },
      {
       "en": "The money for the roof had come from parents, in small amounts, over three years.",
@@ -14097,6 +19413,10 @@ var STORIES_C1_NEW = [
      {
       "en": "The old school's second book is still in the drawer, and the roof still holds.",
       "ar": "الدفتر التاني بتاع المدرسة القديمة لسه في الدرج، والسقف لسه صامد."
+     },
+     {
+      "en": "The headmaster still telephones him in March, on the day the payment came, and neither of them says much.",
+      "ar": "المدير لسه بيتصل بيه في مارس، في يوم ما الدفعة وصلت، ومحدش فيهم بيقول كتير."
      }
     ]
    }
@@ -14211,7 +19531,7 @@ var STORIES_C1_NEW = [
   "id": "c1-the-night-ferry",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 6,
   "art": "sea",
   "title": "The Night Ferry",
   "titleAr": "معدية الليل",
@@ -14220,28 +19540,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · آخر رحلة",
     "sentences": [
      {
-      "en": "The last ferry left the island at eleven, and it was never full.",
-      "ar": "آخر معدية كانت بتسيب الجزيرة الساعة حداشر، وما كانتش بتمتلي أبداً."
+      "en": "The last ferry left the island at eleven, never full.",
+      "ar": "آخر معدية كانت بتسيب الجزيرة الساعة حداشر.",
+      "p": 1
      },
      {
-      "en": "Tarek had run it for six years, and he knew the eleven passengers by name.",
-      "ar": "طارق شغّلها ست سنين، وكان يعرف ركاب الحداشر بالاسم."
+      "en": "Yet its significance was out of all proportion to its size.",
+      "ar": "وعمرها ما امتلت، بس أهميتها كانت أكبر بكتير من حجمها."
      },
      {
-      "en": "There was the nurse who worked the night shift at the mainland hospital, and the two fishermen who sold in the morning market.",
+      "en": "Tarek had run it for six years and knew the late passengers by name, habit, and the reasons that compelled them to cross.",
+      "ar": "طارق شغّلها ست سنين، وكان يعرف ركاب آخر الليل بالاسم والعادة والأسباب اللي بتجبرهم يعدّوا."
+     },
+     {
+      "en": "There was the nurse on the night shift at the mainland hospital, and the two fishermen who sold in the morning market.",
       "ar": "كان فيه الممرض اللي بيشتغل وردية ليل في مستشفى البر، والصيادين الاتنين اللي بيبيعوا في سوق الصبح."
      },
      {
-      "en": "In August the company announced that the eleven o'clock sailing would stop in October.",
-      "ar": "في أغسطس الشركة أعلنت إن رحلة الحداشر هتتوقف في أكتوبر."
+      "en": "In August the company announced, with administrative finality, that the eleven o'clock sailing would stop in October.",
+      "ar": "في أغسطس الشركة أعلنت، بحسم إداري، إن رحلة الحداشر هتتوقف في أكتوبر.",
+      "p": 1
      },
      {
-      "en": "The reason was written in one line: the route did not cover its cost.",
-      "ar": "السبب كان مكتوب في سطر واحد: الخط مش مغطي تكلفته."
+      "en": "The reason occupied one line: the route did not cover its cost, its revenue being inadequate by criteria nobody had published.",
+      "ar": "السبب كان في سطر واحد: الخط مش مغطي تكلفته، وإيراده غير كافي بمعايير محدش نشرها."
      },
      {
-      "en": "Tarek asked how many passengers a route needed to cover its cost, and nobody could tell him.",
-      "ar": "طارق سأل الخط محتاج كام راكب يغطي تكلفته، ومحدش عرف يرد عليه."
+      "en": "Tarek asked how many passengers would cover its cost; nobody could verify the figure or acknowledge the question.",
+      "ar": "طارق سأل كام راكب يغطوا التكلفة؛ ومحدش عرف يتحقق من الرقم ولا يعترف بالسؤال."
      }
     ]
    },
@@ -14249,24 +19575,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · العدّ",
     "sentences": [
      {
-      "en": "He started counting on the first of September, with a notebook and a pencil in his coat.",
-      "ar": "بدأ يعدّ أول سبتمبر، بنوتة وقلم رصاص في بالطوه."
+      "en": "He began counting on the first of September, notebook in his coat, determined to evaluate the claim himself.",
+      "ar": "بدأ يعدّ أول سبتمبر، والنوتة في بالطوه، ومصمم يقيّم الادعاء بنفسه.",
+      "p": 1
      },
      {
-      "en": "Every night he wrote the number of passengers, the weather, and the reason they were travelling.",
-      "ar": "كل ليلة كان بيكتب عدد الركاب والجو وسبب السفر."
+      "en": "Every night he recorded the passengers, the weather, and their reasons for travelling, however mundane those reasons seemed.",
+      "ar": "كل ليلة كان بيسجل الركاب والجو وأسباب سفرهم، مهما بانت الأسباب عادية."
      },
      {
-      "en": "The nurse travelled four nights a week, and without the ferry her shift would end at midnight on the mainland with no way home.",
-      "ar": "الممرض كان بيسافر أربع ليالي في الأسبوع، ومن غير المعدية ورديته هتخلص نص الليل على البر ومن غير طريقة يرجع."
+      "en": "The nurse crossed four nights a week; without the ferry, her shift would end at midnight with no way home.",
+      "ar": "الممرض كان بيعدّي أربع ليالي في الأسبوع؛ ومن غير المعدية ورديته هتخلص نص الليل ومفيش طريقة ترجع بيها."
      },
      {
-      "en": "The fishermen travelled six nights, because the morning market opened before the first ferry.",
-      "ar": "الصيادين كانوا بيسافروا ست ليالي، لأن سوق الصبح بيفتح قبل أول معدية."
+      "en": "The fishermen crossed six nights, since the market opened before the first ferry and their income depended on that margin.",
+      "ar": "الصيادين كانوا بيعدّوا ست ليالي، لأن السوق بيفتح قبل أول معدية ودخلهم معتمد على الهامش ده.",
+      "p": 1
      },
      {
-      "en": "By the end of September the average was nine passengers, and the company's figure was two.",
-      "ar": "آخر سبتمبر المتوسط كان تسعة ركاب، ورقم الشركة كان اتنين."
+      "en": "Once he carried a boy across for nothing and recorded him anyway: the only dishonest number in the notebook.",
+      "ar": "مرة عدّى ولد ببلاش وكتبه برضه: الرقم الوحيد الغير أمين في النوتة."
+     },
+     {
+      "en": "By late September the average was nine, whereas the company's figure, on which the outcome depended, was two.",
+      "ar": "آخر سبتمبر المتوسط كان تسعة، في حين إن رقم الشركة، اللي النتيجة معتمدة عليه، كان اتنين."
      },
      {
       "en": "The company's figure had been measured in February, when nobody crossed at night.",
@@ -14278,28 +19610,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · اجتماع",
     "sentences": [
      {
-      "en": "Tarek asked for a meeting and was given fifteen minutes in a corridor.",
-      "ar": "طارق طلب اجتماع واتناله ربع ساعة في طرقة."
+      "en": "Tarek requested a meeting and was granted fifteen minutes in a corridor, a concession that revealed how the company valued the route.",
+      "ar": "طارق طلب اجتماع واتناله ربع ساعة في طرقة، تنازل كشف الشركة بتقيّم الخط إزاي.",
+      "p": 1
      },
      {
-      "en": "He put the notebook on the table and read the numbers aloud, night by night.",
-      "ar": "حط النوتة على الطربيزة وقرا الأرقام بصوت عالي، ليلة بليلة."
+      "en": "He read the numbers aloud, night by night, until February's selective counting became impossible to defend.",
+      "ar": "قرا الأرقام بصوت عالي، ليلة بليلة، لحد ما عدّ فبراير الانتقائي بقى مستحيل الدفاع عنه."
      },
      {
-      "en": "The manager said that nine passengers were still not enough, and Tarek asked what number would be.",
-      "ar": "المدير قال إن تسعة ركاب لسه مش كفاية، وطارق سأل إيه الرقم اللي يبقى كفاية."
+      "en": "Nine passengers, the manager said, were still insufficient; Tarek asked, reasonably, what number would be adequate.",
+      "ar": "المدير قال إن تسعة ركاب لسه غير كافيين؛ وطارق سأل بمنطق: إيه الرقم اللي يبقى مناسب؟"
      },
      {
-      "en": "The manager said that the route was a service, not a business, and that services are judged differently.",
-      "ar": "المدير قال إن الخط خدمة مش تجارة، والخدمات بتتحكم بشكل تاني."
+      "en": "The route was not sustainable as a business, the manager said; the island must seek a subsidy for night crossings.",
+      "ar": "المدير قال إن الخط مش مستدام كتجارة؛ والجزيرة لازم تطلب دعم للعبور الليلي.",
+      "p": 1
      },
      {
-      "en": "Tarek asked him to put that in writing, and the manager did not.",
-      "ar": "طارق طلب منه يكتب ده، والمدير ما كتبش."
+      "en": "Tarek asked him to put that assumption in writing, so it could be examined; notably, the manager declined.",
+      "ar": "طارق طلب منه يكتب الافتراض ده عشان يبقى قابل للفحص؛ وبشكل ملحوظ، المدير رفض."
      },
      {
-      "en": "That evening Tarek wrote to the island's council and sent a copy to the newspaper.",
-      "ar": "بالليل طارق كتب لمجلس الجزيرة وبعت نسخة للجورنال."
+      "en": "That evening he wrote to the island's council and copied the newspaper: a private refusal is easier to dismiss than a public record.",
+      "ar": "بالليل كتب لمجلس الجزيرة وبعت نسخة للجورنال: الرفض الخاص أسهل في تجاهله من السجل العلني."
      }
     ]
    },
@@ -14307,28 +19641,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · توقيع",
     "sentences": [
      {
-      "en": "The council met in October and asked the company for the passenger figures it had used.",
-      "ar": "المجلس اجتمع في أكتوبر وطلب من الشركة أرقام الركاب اللي استخدمتها."
+      "en": "The council met in October and demanded the figures the company had used, and the criteria behind them.",
+      "ar": "المجلس اجتمع في أكتوبر وطلب الأرقام اللي الشركة استخدمتها، والمعايير اللي وراها.",
+      "p": 1
      },
      {
-      "en": "The figures arrived, and they were from February.",
-      "ar": "الأرقام وصلت، وكانت بتاعة فبراير."
+      "en": "The figures arrived from February, and the inaccuracy, once acknowledged, could not be explained away.",
+      "ar": "الأرقام وصلت من فبراير، والغلط، بعد ما اتعرف، ما بقاش قابل للتبرير."
      },
      {
-      "en": "The route was kept for a trial period of one year, with a review in the spring.",
-      "ar": "الخط اتفضل لفترة تجريبية سنة، مع مراجعة في الربيع."
+      "en": "The route was kept for a trial period of one year, with a spring review and funds allocated if the numbers held.",
+      "ar": "الخط اتفضل لفترة تجريبية سنة، مع مراجعة في الربيع وتخصيص فلوس لو الأرقام ثبتت."
      },
      {
-      "en": "In the spring the average was eleven, and the trial became permanent.",
-      "ar": "في الربيع المتوسط بقى حداشر، والتجربة بقت دايمة."
+      "en": "By spring the average was eleven, the uncertainty had resolved itself, and the trial became permanent.",
+      "ar": "في الربيع المتوسط بقى حداشر، وعدم اليقين اتحسم، والتجربة بقت دايمة.",
+      "p": 1
      },
      {
       "en": "Tarek kept the notebook, and he still writes the number every night, even now that the route is safe.",
       "ar": "طارق احتفظ بالنوتة، ولسه بيكتب الرقم كل ليلة، حتى بعد ما الخط بقى مأمّن."
      },
      {
-      "en": "The nurse and the two fishermen never knew how close the eleven o'clock sailing came to ending.",
-      "ar": "الممرض والصيادين الاتنين ما عرفوش أبداً قد إيه رحلة الحداشر كانت قريبة من النهاية."
+      "en": "The nurse and fishermen never knew how close the sailing came to ending, or how simple the principle at stake had been.",
+      "ar": "الممرض والصيادين ما عرفوش أبداً قد إيه الرحلة كانت قريبة من النهاية، ولا قد إيه المبدأ اللي على المحك كان بسيط."
      }
     ]
    }
@@ -14345,7 +19681,95 @@ var STORIES_C1_NEW = [
    "council": "مجلس محلي",
    "trial period": "فترة تجريبية",
    "permanent": "دايم",
-   "figures": "أرقام"
+   "figures": "أرقام",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "significance": "أهمية",
+   "proportion": "نسبة",
+   "compelled": "مضطر",
+   "fishermen": "صياد",
+   "administrative": "إداري",
+   "o'clock": "الساعة",
+   "occupied": "يحتل",
+   "revenue": "إيرادات",
+   "inadequate": "غير كافٍ",
+   "criteria": "معايير",
+   "verify": "يتحقق",
+   "acknowledge": "يعترف بـ",
+   "determined": "يحدد",
+   "evaluate": "يقيم",
+   "claim": "يدّعي / مطالبة",
+   "mundane": "عاديّ ممل",
+   "income": "دخل",
+   "margin": "هامش",
+   "dishonest": "غير أمين",
+   "whereas": "بينما",
+   "outcome": "نتيجة",
+   "measured": "يقيس",
+   "corridor": "طرقة",
+   "concession": "تنازل",
+   "revealed": "يكشف",
+   "selective": "انتقائي",
+   "insufficient": "غير كافٍ",
+   "adequate": "كافي",
+   "sustainable": "مستدام",
+   "seek": "يبحث عن",
+   "subsidy": "دعم مالي",
+   "assumption": "افتراض",
+   "examined": "يفحص",
+   "notably": "بشكل ملحوظ",
+   "declined": "انخفاض / يرفض",
+   "refusal": "رفض",
+   "easier": "أسهل",
+   "dismiss": "يصرف / يرفض",
+   "inaccuracy": "عدم دقة",
+   "acknowledged": "يعترف بـ",
+   "trial": "محاكمة / تجربة",
+   "funds": "أموال",
+   "allocated": "يخصص",
+   "uncertainty": "عدم يقين",
+   "resolved": "يحل",
+   "principle": "مبدأ",
+   "stake": "حصة / رهان"
   },
   "key": [
    {
@@ -14387,6 +19811,22 @@ var STORIES_C1_NEW = [
    {
     "w": "figures",
     "ar": "أرقام"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "subsidy",
+    "ar": "دعم"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
    }
   ],
   "lesson": {
@@ -14431,17 +19871,64 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did the notebook matter more than the meeting?",
      "answer": "Because the meeting could be argued with, but a night-by-night record of real passengers could not."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"ferry\" mean?",
+     "options": [
+      "معدية",
+      "أرقام",
+      "يغطي تكلفته"
+     ],
+     "answer": 0,
+     "why": "ferry = معدية، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"route\" mean?",
+     "options": [
+      "فترة تجريبية",
+      "خط سير",
+      "يغطي تكلفته"
+     ],
+     "answer": 1,
+     "why": "route = خط سير، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"cover its cost\" mean?",
+     "options": [
+      "معدية",
+      "مجلس محلي",
+      "يغطي تكلفته"
+     ],
+     "answer": 2,
+     "why": "cover its cost = يغطي تكلفته، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"shift\" mean?",
+     "options": [
+      "وردية",
+      "مجلس محلي",
+      "متوسط"
+     ],
+     "answer": 0,
+     "why": "shift = وردية، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 31
+  "order": 31,
+  "words": 475
  },
  {
   "id": "c1-the-quiet-room",
   "level": "C1",
   "levelAr": "متقدم",
-  "minutes": 7,
+  "minutes": 8,
   "art": "door",
   "title": "The Quiet Room",
   "titleAr": "الأوضة الهادية",
@@ -14450,28 +19937,48 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · تسع أسرّة",
     "sentences": [
      {
-      "en": "Adel worked the night desk at the hospital, and part of the job was writing the bed count at midnight.",
-      "ar": "عادل كان بيشتغل مكتب الليل في المستشفى، وجزء من الشغل إنه يكتب عدد الأسرّة نص الليل."
+      "en": "Adel worked the night desk at the hospital.",
+      "ar": "عادل كان بيشتغل مكتب الليل في المستشفى."
+     },
+     {
+      "en": "Part of the job was writing the bed count at midnight, according to criteria nobody had revised for years.",
+      "ar": "وجزء من الشغل إنه يكتب عدد الأسرّة نص الليل، حسب معايير محدش راجعها من سنين."
      },
      {
       "en": "The paper said nine beds in the quiet room, and the quiet room had had nine beds since 1998.",
       "ar": "الورق كان بيقول تسع أسرّة في الأوضة الهادية، والأوضة الهادية فيها تسع أسرّة من 1998."
      },
      {
-      "en": "One night he walked the corridor to check the oxygen cylinders and counted eight.",
-      "ar": "ليلة عدّى في الطرقة يتأكد من أسطوانات الأكسجين وعدّ تمانية."
+      "en": "So the figure had acquired the authority of a principle.",
+      "ar": "فالرقم خد سلطة المبدأ."
+     },
+     {
+      "en": "For eleven years Adel had written nine without walking down the corridor to look, because nine was what the paper said.",
+      "ar": "حداشر سنة عادل كتب تسعة من غير ما ينزل الطرقة يبص، لأن تسعة هي اللي الورق بيقولها."
+     },
+     {
+      "en": "The inaccuracy was therefore not his invention; it was an administrative assumption, repeated until repetition made it seem verified.",
+      "ar": "عدم الدقة بالتالي ماكانش اختراعه؛ كان افتراضًا إداريًا، اتكرر لحد ما التكرار خلاه يبان متأكد منه."
+     },
+     {
+      "en": "One night he walked the corridor to check the oxygen cylinders and counted eight, then evaluated the room again, bed by bed.",
+      "ar": "ليلة عدّى في الطرقة يتأكد من أسطوانات الأكسجين وعدّ تمانية، وبعدين قيّم الأوضة تاني، سرير سرير."
      },
      {
       "en": "He counted again, and the ninth bed was not missing; the space where it had stood was tiled over.",
       "ar": "عدّ تاني، والتسعيبة مش ناقصة؛ المكان اللي كانت واقفة فيه كان مبلّط."
      },
      {
-      "en": "He asked the day supervisor, who said that the bed had been removed in the summer for repairs.",
-      "ar": "سأل مشرف النهار، اللي قال إن السرير اتشال في الصيف للتصليح."
+      "en": "The paper said nine beds, and the quiet room had eight.",
+      "ar": "الورق كان بيقول تسع أسرّة، والأوضة الهادية فيها تمانية."
      },
      {
-      "en": "The paper had not been changed, and the paper was what the ministry paid for.",
-      "ar": "الورق ما اتغيرش، والورق هو اللي الوزارة بتدفع عليه."
+      "en": "He asked the day supervisor, who said that the bed had been removed in the summer for repairs, a fact the records had failed to acknowledge.",
+      "ar": "سأل مشرف النهار، اللي قال إن السرير اتشال في الصيف للتصليح، وهي حقيقة السجلات فشلت تعترف بيها."
+     },
+     {
+      "en": "The paper had not been changed, and the paper was what the ministry paid for, which gave the inaccuracy a financial significance.",
+      "ar": "الورق ما اتغيرش، والورق هو اللي الوزارة بتدفع عليه، وده إدى عدم الدقة أهمية مالية."
      }
     ]
    },
@@ -14479,12 +19986,12 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · السجل",
     "sentences": [
      {
-      "en": "Adel opened the admissions book and read the entries for July.",
-      "ar": "عادل فتح دفتر الدخول وقرا قيود يوليو."
+      "en": "Adel opened the admissions book and read the entries for July, looking for the outcome of that unrecorded removal.",
+      "ar": "عادل فتح دفتر الدخول وقرا قيود يوليو، بيدور على نتيجة الإزالة غير المسجلة دي."
      },
      {
-      "en": "On the night the bed was removed, three patients had been admitted to the quiet room.",
-      "ar": "في الليلة اللي اتشال فيها السرير، تلات مرضى اتدخلوا الأوضة الهادية."
+      "en": "On the night the bed was removed, three patients had been admitted to the quiet room, under criteria that assumed nine places.",
+      "ar": "في الليلة اللي اتشال فيها السرير، تلات مرضى اتدخلوا الأوضة الهادية، بمعايير افترضت تسع أماكن."
      },
      {
       "en": "One of them had been moved to another ward at two in the morning, and the reason written was crowding.",
@@ -14495,8 +20002,20 @@ var STORIES_C1_NEW = [
       "ar": "العنبر ما كانش زحم؛ العنبر كان فيه سرير مش موجود."
      },
      {
-      "en": "The patient's family had been told that the hospital was full, and they had accepted it.",
-      "ar": "أهل المريض اتقالهم إن المستشفى مليان، وقبلوا."
+      "en": "So the explanation was inadequate as well as untrue.",
+      "ar": "فالتفسير كان غير كافٍ وكمان غير صحيح."
+     },
+     {
+      "en": "The patient's family had been told that the hospital was full.",
+      "ar": "أهل المريض اتقالهم إن المستشفى مليان."
+     },
+     {
+      "en": "They had accepted it, with a reluctance Adel now understood.",
+      "ar": "وقبلوا، بتردد عادل فهمه دلوقتي."
+     },
+     {
+      "en": "From their perspective, the decision had seemed inevitable; from the records, it had merely been convenient.",
+      "ar": "من منظورهم، القرار بان حتميًا؛ ومن السجلات، كان مجرد مريح."
      },
      {
       "en": "Adel wrote the number nine on the midnight sheet, as he had done for eleven years, and then he crossed it out.",
@@ -14508,28 +20027,32 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · تصحيح",
     "sentences": [
      {
-      "en": "He wrote eight, and beside it: bed removed in July, records not updated.",
-      "ar": "كتب تمانية، وجنبها: السرير اتشال في يوليو، السجلات ما اتحدّثتش."
+      "en": "He wrote eight, and beside it: bed removed in July, records not updated, an acknowledgement that the inaccuracy had a history.",
+      "ar": "كتب تمانية، وجنبها: السرير اتشال في يوليو، السجلات ما اتحدّثتش، اعترافًا إن عدم الدقة ليه تاريخ."
      },
      {
-      "en": "The morning supervisor told him that a correction of that kind needed a form and two signatures.",
-      "ar": "مشرف الصبح قاله إن تصحيح من النوع ده محتاج استمارة وتوقيعين."
+      "en": "The morning supervisor told him that a correction of that kind needed a form and two signatures, according to the administrative criteria.",
+      "ar": "مشرف الصبح قاله إن تصحيح من النوع ده محتاج استمارة وتوقيعين، حسب المعايير الإدارية."
      },
      {
-      "en": "Adel filled the form, and the second signature was refused for three weeks.",
-      "ar": "عادل ملا الاستمارة، والتوقيع التاني اترفض تلات أسابيع."
+      "en": "Adel filled the form, and the second signature was refused for three weeks, without any explanation he could evaluate.",
+      "ar": "عادل ملا الاستمارة، والتوقيع التاني اترفض تلات أسابيع، من غير أي تفسير يقدر يقيّمه."
      },
      {
-      "en": "Meanwhile the sheet said nine every night, and every night he wrote eight and attached a note.",
-      "ar": "في الوقت ده الورقة كانت بتقول تسعة كل ليلة، وكل ليلة هو بيكتب تمانية ويحط ملاحظة."
+      "en": "Meanwhile the sheet said nine every night, and every night he wrote eight and attached a note, a small act of principle.",
+      "ar": "في الوقت ده الورقة كانت بتقول تسعة كل ليلة، وكل ليلة هو بيكتب تمانية ويحط ورقة مرفقة، تصرف صغير من باب المبدأ."
      },
      {
-      "en": "In October a ministry audit compared the sheets with the admissions book, and the two did not match.",
-      "ar": "في أكتوبر مراجعة الوزارة قارنت الورق بدفتر الدخول، والاتنين ما طابقوش."
+      "en": "In October a ministry audit compared the sheets with the admissions book.",
+      "ar": "في أكتوبر مراجعة الوزارة قارنت الورق بدفتر الدخول."
      },
      {
-      "en": "The audit asked why one clerk had written eight while the hospital had claimed nine.",
-      "ar": "المراجعة سألت ليه موظف واحد كتب تمانية والمستشفى بتطالب بتسعة."
+      "en": "The two did not match, which was precisely the outcome he had anticipated.",
+      "ar": "والاتنين ما طابقوش، وهي بالظبط النتيجة اللي كان متوقعها."
+     },
+     {
+      "en": "The audit asked why one clerk had written eight while the hospital had claimed nine, and whether the criteria themselves were inadequate.",
+      "ar": "المراجعة سألت ليه موظف واحد كتب تمانية والمستشفى بتطالب بتسعة، وإذا كانت المعايير نفسها غير كافية."
      }
     ]
    },
@@ -14537,28 +20060,28 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · سرير رجع",
     "sentences": [
      {
-      "en": "The bed was returned in November, repaired, and bolted to the floor in the same tiled square.",
-      "ar": "السرير رجع في نوفمبر، مصلّح، ومربوط في الأرض في نفس المربع المبلّط."
+      "en": "The bed was returned in November, repaired, and bolted to the floor in the same tiled square, restoring the provision the paper had claimed.",
+      "ar": "السرير رجع في نوفمبر، مصلّح، ومربوط في الأرض في نفس المربع المبلّط، مستعيدًا الإتاحة اللي الورق ادعاها."
      },
      {
-      "en": "Adel wrote nine again, and this time the number was true.",
-      "ar": "عادل كتب تسعة تاني، والمرة دي الرقم كان صح."
+      "en": "Adel wrote nine again, and this time the number was true, and its significance was that truth required no attachment.",
+      "ar": "عادل كتب تسعة تاني، والمرة دي الرقم كان صح، وأهميته إن الحقيقة ماحتاجتش مرفق."
      },
      {
       "en": "The patient who had been moved at two in the morning came back to the quiet room in December for a check-up.",
       "ar": "المريض اللي اتنقل الساعة اتنين بالليل رجع الأوضة الهادية في ديسمبر للفحص."
      },
      {
-      "en": "He did not remember Adel, and Adel did not tell him anything.",
-      "ar": "ما افتكرش عادل، وعادل ما قالهوش أي حاجة."
+      "en": "He did not remember Adel, and Adel did not tell him anything, although he acknowledged, silently, what the inaccuracy had cost.",
+      "ar": "ما افتكرش عادل، وعادل ما قالهوش أي حاجة، رغم أنه اعترف، في صمت، بتكلفة عدم الدقة."
      },
      {
-      "en": "The audit's report used one sentence about the clerk, and it was not a complaint.",
-      "ar": "تقرير المراجعة استخدم جملة واحدة عن الموظف، وما كانتش شكوى."
+      "en": "The audit's report used one sentence about the clerk, and it was not a complaint; it acknowledged the principle behind the correction.",
+      "ar": "تقرير المراجعة استخدم جملة واحدة عن الموظف، وما كانتش شكوى؛ اعترف بالمبدأ ورا التصحيح."
      },
      {
-      "en": "Adel still counts the beds at midnight, and he still writes what he counts.",
-      "ar": "عادل لسه بيعدّ الأسرّة نص الليل، ولسه بيكتب اللي عدّه."
+      "en": "Adel still counts the beds at midnight, and he still writes what he counts, because the outcome depends on the count being honest.",
+      "ar": "عادل لسه بيعدّ الأسرّة نص الليل، ولسه بيكتب اللي عدّه، لأن النتيجة بتعتمد على إن العدّ يبقى صادق."
      }
     ]
    }
@@ -14575,7 +20098,40 @@ var STORIES_C1_NEW = [
    "clerk": "موظف",
    "check-up": "فحص",
    "bolted": "مربوط بمسامير",
-   "records": "سجلات"
+   "records": "سجلات",
+   "adel": "عادل (اسم علم)",
+   "tiled": "مبلّط",
+   "oxygen": "أكسجين",
+   "cylinders": "أسطوانات",
+   "reluctance": "تردد",
+   "removal": "إزالة",
+   "unrecorded": "غير مسجلة",
+   "criteria": "معايير",
+   "inaccuracy": "عدم دقة",
+   "acknowledge": "يعترف بـ",
+   "outcome": "نتيجة",
+   "acquired": "يكتسب",
+   "principle": "مبدأ",
+   "corridor": "طرقة",
+   "administrative": "إداري",
+   "assumption": "افتراض",
+   "repetition": "تكرار",
+   "verified": "يتحقق",
+   "evaluated": "يقيم",
+   "ministry": "وزارة",
+   "significance": "أهمية",
+   "assumed": "يفترض",
+   "inadequate": "غير كافٍ",
+   "untrue": "غير صحيح",
+   "perspective": "منظور",
+   "inevitable": "محتم",
+   "merely": "مجرد",
+   "evaluate": "يقيم",
+   "precisely": "بالظبط",
+   "anticipated": "يتوقع",
+   "claimed": "يدّعي / مطالبة",
+   "restoring": "يعيد / يرمم",
+   "provision": "توفير"
   },
   "key": [
    {
@@ -14607,8 +20163,8 @@ var STORIES_C1_NEW = [
     "ar": "موظف"
    },
    {
-    "w": "check-up",
-    "ar": "فحص"
+    "w": "adel",
+    "ar": "اسم علم"
    },
    {
     "w": "tiled over",
@@ -14617,6 +20173,22 @@ var STORIES_C1_NEW = [
    {
     "w": "records",
     "ar": "سجلات"
+   },
+   {
+    "w": "criteria",
+    "ar": "معايير"
+   },
+   {
+    "w": "inaccuracy",
+    "ar": "عدم دقة"
+   },
+   {
+    "w": "acknowledge",
+    "ar": "يعترف بـ"
+   },
+   {
+    "w": "outcome",
+    "ar": "نتيجة"
    }
   ],
   "lesson": {
@@ -14661,11 +20233,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did the audit treat Adel's number kindly?",
      "answer": "Because he had written the truth every night and attached the reason, so the wrong number belonged to the records and not to him."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"ward\" mean?",
+     "options": [
+      "عنبر",
+      "مبلّط",
+      "مراجعة"
+     ],
+     "answer": 0,
+     "why": "ward = عنبر، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"audit\" mean?",
+     "options": [
+      "زحمة",
+      "مراجعة",
+      "أسطوانات أكسجين"
+     ],
+     "answer": 1,
+     "why": "audit = مراجعة، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"admissions book\" mean?",
+     "options": [
+      "زحمة",
+      "موظف",
+      "دفتر الدخول"
+     ],
+     "answer": 2,
+     "why": "admissions book = دفتر الدخول، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"supervisor\" mean?",
+     "options": [
+      "مشرف",
+      "مبلّط",
+      "اسم علم"
+     ],
+     "answer": 0,
+     "why": "supervisor = مشرف، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 32
+  "order": 32,
+  "words": 602
  },
  {
   "id": "c1-the-second-harvest",
@@ -14680,28 +20299,38 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · خلايا ميتة",
     "sentences": [
      {
-      "en": "Fathy kept forty hives at the edge of the fields, and the bees had been with his family for three generations.",
-      "ar": "فتحي كان عنده أربعين خلية على حدود الأراضي، والنحل كان مع عيلته تلات أجيال."
+      "en": "Fathy kept forty hives at the edge of the fields.",
+      "ar": "فتحي كان عنده أربعين خلية على حدود الأراضي.",
+      "p": 1
      },
      {
-      "en": "In April he found the first hive silent, and by the end of the week he had lost nineteen.",
-      "ar": "في أبريل لقى أول خلية ساكتة، وقبل آخر الأسبوع خسر تسعتاشر."
+      "en": "The bees had been with his family for three generations, a continuity he regarded as sacred.",
+      "ar": "والنحل كان مع عيلته تلات أجيال، استمرارية كان بيعتبرها مقدسة."
      },
      {
-      "en": "The bees were on the ground, and the frames were clean, which is worse than finding them robbed.",
-      "ar": "النحل كان على الأرض، والبراويز نضيفة، وده أسوأ من إنه يلاقيهم مسروقين."
+      "en": "In April he found the first hive silent.",
+      "ar": "في أبريل لقى أول خلية ساكتة."
      },
      {
-      "en": "He took three dead bees to the agricultural office and asked for a test.",
-      "ar": "خد تلات نحلات ميتين لمكتب الزراعة وطلب تحليل."
+      "en": "By week's end he had lost nineteen, a decline too rapid to be natural.",
+      "ar": "وقبل آخر الأسبوع خسر تسعتاشر، تدهور أسرع من إنه يكون طبيعي."
      },
      {
-      "en": "The clerk said the test would take a month and cost more than the hive.",
-      "ar": "الموظف قال إن التحليل هياخد شهر وهيكلف أكتر من الخلية."
+      "en": "The bees lay on the ground and the frames were clean, which is worse than finding them robbed: an absence, notably, of explanation.",
+      "ar": "النحل كان على الأرض والبراويز نضيفة، وده أسوأ من إنه يلاقيهم مسروقين: غياب، بشكل ملحوظ، للتفسير."
      },
      {
-      "en": "Fathy went home and wrote down everything he knew: the dates, the weather, the hour of each death.",
-      "ar": "فتحي رجع بيته وكتب كل حاجة يعرفها: التواريخ والجو وساعة كل موت."
+      "en": "He took three dead bees to the agricultural office and asked for a test, determined to evaluate the cause scientifically.",
+      "ar": "خد تلات نحلات ميتين لمكتب الزراعة وطلب تحليل، مصمم يقيّم السبب علميًا.",
+      "p": 1
+     },
+     {
+      "en": "The clerk said the test would take a month and cost more than the hive, a barrier that seemed almost designed to discourage inquiry.",
+      "ar": "الموظف قال إن التحليل هياخد شهر وهيكلف أكتر من الخلية، حاجز باين إنه معمول تقريبًا يثبط السؤال."
+     },
+     {
+      "en": "Fathy went home and recorded everything he knew: dates, weather, the hour of each death, compiling evidence before memory could distort it.",
+      "ar": "فتحي رجع بيته وسجل كل حاجة يعرفها: التواريخ والجو وساعة كل موت، بيجمع دليل قبل ما الذاكرة تشوهه."
      }
     ]
    },
@@ -14709,28 +20338,34 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · الجيران",
     "sentences": [
      {
-      "en": "The fields around the hives belonged to four families, and three of them grew clover.",
-      "ar": "الأراضي اللي حوالين الخلايا كانت لأربع عيلات، وتلاتة منهم بيزرعوا برسيم."
+      "en": "The surrounding fields belonged to four families, three of whom grew clover, a crop the bees visited continually.",
+      "ar": "الأراضي اللي حوالين كانت لأربع عيلات، تلاتة منهم بيزرعوا برسيم، محصول النحل بيزوره باستمرار.",
+      "p": 1
      },
      {
-      "en": "The fourth had planted cotton and had sprayed it twice in April.",
-      "ar": "الرابعة كانت زارعة قطن ورشّته مرتين في أبريل."
+      "en": "The fourth had planted cotton and sprayed it twice in April, on a schedule nobody had thought to question.",
+      "ar": "الرابعة كانت زارعة قطن ورشّته مرتين في أبريل، على جدول محدش فكر يسأل عنه."
      },
      {
-      "en": "Spraying cotton in the morning kills bees that are working; spraying at night, when they are inside, does not.",
-      "ar": "رش القطن الصبح بيقتل النحل اللي بيشتغل؛ والرش بالليل، وهو جوّه، ما بيقتلوش."
+      "en": "Spraying cotton in the morning kills working bees; spraying at night, when they are inside, does not: the distinction is absolute.",
+      "ar": "رش القطن الصبح بيقتل النحل اللي بيشتغل؛ والرش بالليل، وهو جوّه، ما بيقتلوش: الفرق مطلق."
      },
      {
-      "en": "Fathy did not accuse anyone, because an accusation without a paper is a quarrel.",
-      "ar": "فتحي ما اتهمش حد، لأن اتهام من غير ورقة خناقة."
+      "en": "Fathy knew that rule because he had broken it himself once, on his own clover, twelve years before, and had never forgotten the outcome.",
+      "ar": "فتحي كان عارف القاعدة دي لأنه خالفها بنفسه مرة، على برسيمه هو، قبلها باتناشر سنة، وعمره ما نسي النتيجة.",
+      "p": 1
      },
      {
-      "en": "He asked the agricultural office for the spraying schedule, and the schedule was a public record.",
-      "ar": "طلب من مكتب الزراعة جدول الرش، والجدول سجل عام."
+      "en": "Fathy did not accuse anyone, because an accusation without a paper is a quarrel, and quarrels seldom produce change.",
+      "ar": "فتحي ما اتهمش حد، لأن اتهام من غير ورقة خناقة، والخناقات نادرًا ما تعمل تغيير."
      },
      {
-      "en": "The record showed two morning sprays on the cotton field, on the sixth and the ninth of April.",
-      "ar": "السجل كان فيه رشتين صباحيتين على أرض القطن، يوم ستة وتسعة أبريل."
+      "en": "He asked the agricultural office for the spraying schedule, which was, conveniently, a public record anyone might inspect.",
+      "ar": "طلب من مكتب الزراعة جدول الرش، والجدول كان، لحسن الحظ، سجل عام أي حد يقدر يفحصه."
+     },
+     {
+      "en": "The record showed two morning sprays on the cotton field, on the sixth and the ninth of April, precisely when his losses accelerated.",
+      "ar": "السجل كان فيه رشتين صباحيتين على أرض القطن، يوم ستة وتسعة أبريل، بالظبط لما خسايره زادت بسرعة."
      }
     ]
    },
@@ -14738,28 +20373,30 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · ورقة",
     "sentences": [
      {
-      "en": "He wrote to the cooperative that sold the pesticide and asked for the label's instructions.",
-      "ar": "كتب للجمعية اللي بتبيع المبيد وطلب تعليمات العلبة."
+      "en": "He wrote to the cooperative that sold the pesticide and requested the label's instructions, seeking a standard beyond his own claim.",
+      "ar": "كتب للجمعية اللي بتبيع المبيد وطلب تعليمات العلبة، بيدور على معيار برّه كلامه هو.",
+      "p": 1
      },
      {
-      "en": "The label said that the product was harmful to bees and must be applied in the evening.",
-      "ar": "العلبة كانت بتقول إن المنتج ضار بالنحل ولازم يترش في المساء."
+      "en": "The label said the product was harmful to bees and must be applied in the evening: a guideline, seemingly, that nobody had enforced.",
+      "ar": "العلبة كانت بتقول إن المنتج ضار بالنحل ولازم يترش في المساء: إرشاد، باين، محدش طبّقه."
      },
      {
-      "en": "He put the label, the spraying record, and his own dates on one sheet of paper.",
-      "ar": "حط العلبة وسجل الرش وتواريخه هو في ورقة واحدة."
+      "en": "He put the label, the spraying record, and his own dates on one sheet, a comprehensive summary no reasonable neighbour could dismiss.",
+      "ar": "حط العلبة وسجل الرش وتواريخه هو في ورقة واحدة، ملخص شامل مفيش جار عاقل يقدر يتجاهله."
      },
      {
-      "en": "He took the sheet to the neighbour's house and asked him to read it before they spoke.",
-      "ar": "خد الورقة لبيت الجار وطلب منه يقراها قبل ما يتكلموا."
+      "en": "He took the sheet to the neighbour's house and asked him to read it before they spoke, preferring evidence to accusation.",
+      "ar": "خد الورقة لبيت الجار وطلب منه يقراها قبل ما يتكلموا، مفضلًا الدليل على الاتهام.",
+      "p": 1
      },
      {
-      "en": "The neighbour read it twice, and then he asked what Fathy wanted.",
-      "ar": "الجار قراها مرتين، وبعدين سأل فتحي عايز إيه."
+      "en": "The neighbour read it twice, with a hesitation that acknowledged more than words, and asked what Fathy wanted.",
+      "ar": "الجار قراها مرتين، بتردد اعترف بأكتر من الكلام، وسأل فتحي عايز إيه."
      },
      {
-      "en": "Fathy said he wanted the next spray at night, and nothing else.",
-      "ar": "فتحي قال إنه عايز الرشة الجاية بالليل، ومفيش حاجة تانية."
+      "en": "Fathy said he wanted the next spray at night, and nothing else: a moderate demand, and therefore a persuasive one.",
+      "ar": "فتحي قال إنه عايز الرشة الجاية بالليل، ومفيش حاجة تانية: مطلب معتدل، وعشان كده مقنع."
      }
     ]
    },
@@ -14767,36 +20404,46 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · حصاد تاني",
     "sentences": [
      {
-      "en": "The neighbour sprayed at night in May, and Fathy's remaining hives came through the season.",
-      "ar": "الجار رش بالليل في مايو، والخلايا الباقية عند فتحي عدّت الموسم."
+      "en": "The neighbour sprayed at night in May, and Fathy's remaining hives came through the season, their stability gradually restored.",
+      "ar": "الجار رش بالليل في مايو، والخلايا الباقية عند فتحي عدّت الموسم، واستقرارها رجع بالتدريج.",
+      "p": 1
      },
      {
-      "en": "In July the two men bought a shared sprayer with a timer, so the hour would not depend on memory.",
-      "ar": "في يوليو الراجلين اشتروا رشاشة مشتركة بمؤقت، عشان الساعة ما تعتمدش على الذاكرة."
+      "en": "In July the two men bought a shared sprayer with a timer, so the hour would not depend on memory or kindness.",
+      "ar": "في يوليو الراجلين اشتروا رشاشة مشتركة بمؤقت، عشان الساعة ما تعتمدش على الذاكرة ولا حسن النية."
      },
      {
-      "en": "The cooperative printed the label's warning in Arabic on a card and gave one to every buyer.",
-      "ar": "الجمعية طبعت تحذير العلبة بالعربي على كارت وادّت واحد لكل مشتري."
+      "en": "The cooperative printed the label's warning in Arabic on a card and gave one to every buyer, an inclusion that was long overdue.",
+      "ar": "الجمعية طبعت تحذير العلبة بالعربي على كارت وادّت واحد لكل مشتري، إضافة اتأخرت كتير."
      },
      {
-      "en": "Fathy rebuilt the nineteen hives over two years, and he counts them twice a season.",
-      "ar": "فتحي بنى التسعتاشر خلية تاني في سنتين، وبيعدّهم مرتين في الموسم."
+      "en": "Fathy built the nineteen hives again over two years, and counts them twice a season, conscientiously, as his grandfather had.",
+      "ar": "فتحي بنى التسعتاشر خلية تاني في سنتين، وبيعدّهم مرتين في الموسم، بضمير، زي ما جده كان بيعمل.",
+      "p": 1
      },
      {
-      "en": "The bees do not know about the record or the timer, and they came back anyway.",
-      "ar": "النحل ما يعرفش عن السجل ولا المؤقت، ورجعوا برضه."
+      "en": "The bees do not know about the record or the timer.",
+      "ar": "النحل ما يعرفش عن السجل ولا المؤقت."
      },
      {
-      "en": "He still writes the hour of every death in the same notebook, and now the page is mostly empty.",
-      "ar": "لسه بيكتب ساعة كل موت في نفس النوتة، والصفحة دلوقتي أغلبيتها فاضية."
+      "en": "They came back anyway, indifferent to the principle that saved them.",
+      "ar": "ورجعوا برضه، غير مبالين بالمبدأ اللي أنقذهم."
+     },
+     {
+      "en": "He still writes the hour of every death in the same notebook.",
+      "ar": "لسه بيكتب ساعة كل موت في نفس النوتة."
+     },
+     {
+      "en": "Now the page is mostly empty, a significance he understands.",
+      "ar": "والصفحة دلوقتي أغلبيتها فاضية، أهمية هو فاهمها."
      }
     ]
    }
   ],
-  "gloss": {"accusation": "اتهام",
-  "clerk": "موظف",
-  "hive": "خلية نحل",
-  
+  "gloss": {
+   "accusation": "اتهام",
+   "clerk": "موظف",
+   "hive": "خلية نحل",
    "hives": "خلايا نحل",
    "bees": "نحل",
    "frames": "براويز الخلية",
@@ -14809,12 +20456,119 @@ var STORIES_C1_NEW = [
    "cooperative": "جمعية تعاونية",
    "sprayer": "رشاشة",
    "quarrel": "خناقة",
-   "schedule": "جدول مواعيد"
+   "schedule": "جدول مواعيد",
+   "tarek": "اسم علم (طارق)",
+   "fathy": "اسم علم (فتحي)",
+   "fathi": "اسم علم (فتحي)",
+   "youssef": "اسم علم (يوسف)",
+   "younis": "اسم علم (يونس)",
+   "samir": "اسم علم (سمير)",
+   "sylvia": "اسم علم (سيلفيا)",
+   "tilley": "اسم علم (تيلي)",
+   "jewett": "اسم علم (جيويت)",
+   "walt": "اسم علم (والت)",
+   "irvine": "اسم علم (إيرفين)",
+   "madge": "اسم علم (مادج)",
+   "skiff": "اسم علم (سكيف)",
+   "miller": "اسم علم (ميلر)",
+   "klondike": "اسم علم (كلوندايك)",
+   "california": "اسم علم (كاليفورنيا)",
+   "henry": "اسم علم (هنري)",
+   "adams": "اسم علم (آدامز)",
+   "portia": "اسم علم (بورشيا)",
+   "lloyd": "اسم علم (لويد)",
+   "hastings": "اسم علم (هاستنغز)",
+   "twain": "اسم علم (توين)",
+   "hussein": "اسم علم (حسين)",
+   "abbas": "اسم علم (عباس)",
+   "cairo": "اسم علم (القاهرة)",
+   "london": "اسم علم (لندن)",
+   "england": "اسم علم (إنجلترا)",
+   "europe": "اسم علم (أوروبا)",
+   "september": "اسم علم (سبتمبر)",
+   "october": "اسم علم (أكتوبر)",
+   "february": "اسم علم (فبراير)",
+   "august": "اسم علم (أغسطس)",
+   "march": "اسم علم (مارس)",
+   "april": "اسم علم (أبريل)",
+   "may": "اسم علم (مايو)",
+   "june": "اسم علم (يونيو)",
+   "july": "اسم علم (يوليو)",
+   "december": "اسم علم (ديسمبر)",
+   "january": "اسم علم (يناير)",
+   "thursday": "اسم علم (الخميس)",
+   "tuesday": "اسم علم (الثلاثاء)",
+   "continuity": "استمرارية",
+   "regarded": "يعتبر / يخص",
+   "sacred": "مقدس",
+   "decline": "تدهور",
+   "rapid": "سريع",
+   "absence": "غياب",
+   "notably": "بشكل ملحوظ",
+   "agricultural": "زراعي",
+   "determined": "يحدد",
+   "evaluate": "يقيم",
+   "cause": "سبب",
+   "scientifically": "علميًا",
+   "barrier": "حاجز",
+   "discourage": "يثبط",
+   "compiling": "يجمع / يحرر",
+   "evidence": "دليل",
+   "distort": "يشوه",
+   "whom": "اللي (مفعول)",
+   "continually": "باستمرار",
+   "spraying": "يرش",
+   "distinction": "تمييز / فرق",
+   "absolute": "مطلق",
+   "outcome": "نتيجة",
+   "accuse": "يتهم",
+   "quarrels": "خناقة",
+   "seldom": "نادرًا",
+   "inspect": "يفحص",
+   "sprays": "يرش",
+   "precisely": "بالظبط",
+   "losses": "خسارة / ضياع",
+   "accelerated": "يعجل",
+   "seeking": "يبحث عن",
+   "standard": "معيار",
+   "beyond": "أبعد من",
+   "claim": "يدّعي / مطالبة",
+   "harmful": "ضار",
+   "guideline": "إرشاد",
+   "seemingly": "ظاهريًا",
+   "enforced": "يفرض",
+   "comprehensive": "شامل",
+   "summary": "ملخص",
+   "dismiss": "يصرف / يرفض",
+   "hesitation": "تردد",
+   "acknowledged": "يعترف بـ",
+   "spray": "يرش",
+   "moderate": "معتدل",
+   "persuasive": "مقنع",
+   "stability": "استقرار",
+   "gradually": "بالتدريج",
+   "restored": "يعيد / يرمم",
+   "inclusion": "شمول",
+   "overdue": "متأخر",
+   "conscientiously": "مخلص ومتأني",
+   "indifferent": "غير مبالٍ",
+   "principle": "مبدأ",
+   "significance": "أهمية",
+   "arabic": "العربية"
   },
   "key": [
-  {"w": "accusation", "ar": "اتهام"},
-  {"w": "clerk", "ar": "موظف"},
-  {"w": "hive", "ar": "خلية نحل"},
+   {
+    "w": "accusation",
+    "ar": "اتهام"
+   },
+   {
+    "w": "clerk",
+    "ar": "موظف"
+   },
+   {
+    "w": "hive",
+    "ar": "خلية نحل"
+   },
    {
     "w": "hives",
     "ar": "خلايا نحل"
@@ -14854,6 +20608,22 @@ var STORIES_C1_NEW = [
    {
     "w": "schedule",
     "ar": "جدول مواعيد"
+   },
+   {
+    "w": "evaluate",
+    "ar": "يقيّم"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
+   },
+   {
+    "w": "significance",
+    "ar": "أهمية"
+   },
+   {
+    "w": "hesitation",
+    "ar": "تردد"
    }
   ],
   "lesson": {
@@ -14898,11 +20668,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did Fathy bring papers instead of accusing anyone?",
      "answer": "Because an accusation without a paper is a quarrel, and a paper turns a quarrel into a change."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"accusation\" mean?",
+     "options": [
+      "اتهام",
+      "رشّ",
+      "مبيد"
+     ],
+     "answer": 0,
+     "why": "accusation = اتهام، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"clerk\" mean?",
+     "options": [
+      "خلية نحل",
+      "موظف",
+      "جمعية تعاونية"
+     ],
+     "answer": 1,
+     "why": "clerk = موظف، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"hive\" mean?",
+     "options": [
+      "رشاشة",
+      "مبيد",
+      "خلية نحل"
+     ],
+     "answer": 2,
+     "why": "hive = خلية نحل، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"hives\" mean?",
+     "options": [
+      "خلايا نحل",
+      "رشّ",
+      "خلية نحل"
+     ],
+     "answer": 0,
+     "why": "hives = خلايا نحل، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 33
+  "order": 33,
+  "words": 532
  },
  {
   "id": "c1-the-lost-minute",
@@ -14917,28 +20734,40 @@ var STORIES_C1_NEW = [
     "title": "الفصل الأول · الوقت في الإذاعة",
     "sentences": [
      {
-      "en": "The town's time came from a small radio station on the roof of the post office.",
-      "ar": "وقت البلد كان جاي من محطة راديو صغيرة على سطح مكتب البريد."
+      "en": "The town's time came from a small radio station on the roof of the post office, the sole municipal voice that everyone trusted.",
+      "ar": "وقت البلد كان جاي من محطة راديو صغيرة على سطح مكتب البريد، الصوت البلدي الوحيد اللي الكل كان بيثق فيه."
      },
      {
-      "en": "Yehia read the news at seven and again at nine, and between them he read the time every quarter of an hour.",
-      "ar": "يحيى كان بيقرا الأخبار الساعة سبعة وتاني تسعة، وبينهم بيقرا الوقت كل ربع ساعة."
+      "en": "The announcer, Yehia, read the news at seven and again at nine.",
+      "ar": "المذيع، يحيى، كان بيقرا الأخبار الساعة سبعة وتاني تسعة."
      },
      {
-      "en": "The station's clock was checked against the national signal every morning, and the difference was written in a book.",
-      "ar": "ساعة المحطة كانت بتتقارن بالإشارة القومية كل صبح، والفرق بيتكتب في دفتر."
+      "en": "Between them he transmitted the time every quarter of an hour in the customary manner.",
+      "ar": "وبينهم بينقل الوقت كل ربع ساعة بالطريقة المعتادة."
      },
      {
-      "en": "In February the power failed for four hours, and the clock stopped at twenty minutes past two.",
-      "ar": "في فبراير الكهربا قطعت أربع ساعات، والساعة وقفت الساعة اتنين وتلت."
+      "en": "The station's clock was verified against the national signal every morning, and any inaccuracy, however slight, was entered in a book.",
+      "ar": "ساعة المحطة كانت بتتتحقق منها مقابل الإشارة القومية كل صبح، وأي عدم دقة مهما كان بسيط بيتسجل في دفتر."
      },
      {
-      "en": "The generator was old, and it started at the fourth attempt.",
-      "ar": "المولد كان قديم، ودار في المحاولة الرابعة."
+      "en": "In February the power failed for four hours, exposing how fragile the town's infrastructure had become.",
+      "ar": "في فبراير الكهربا قطعت أربع ساعات، وكشفت قد إيه البنية التحتية للبلد بقت هشة."
      },
      {
-      "en": "When the power came back, the clock began to run again from the wrong minute.",
-      "ar": "لما الكهربا رجعت، الساعة بدأت تمشي تاني من الدقيقة الغلط."
+      "en": "The clock stopped at twenty minutes past two.",
+      "ar": "والساعة وقفت الساعة اتنين وتلت."
+     },
+     {
+      "en": "The generator was old, its mechanism unreliable and its reliability doubtful, and it started only at the fourth attempt.",
+      "ar": "المولد كان قديم، وآليته مش موثوقة واعتماديته مشكوك فيها، ودار بس في المحاولة الرابعة."
+     },
+     {
+      "en": "When the power came back, the clock resumed from the wrong minute.",
+      "ar": "لما الكهربا رجعت، الساعة كملت من الدقيقة الغلط."
+     },
+     {
+      "en": "Nobody questioned the assumption that it had corrected itself.",
+      "ar": "ومحدش شكك في افتراض إنها صححت نفسها."
      }
     ]
    },
@@ -14946,28 +20775,44 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثاني · عشر دقايق",
     "sentences": [
      {
-      "en": "Yehia had no way to know the true time until the national signal came at six the next morning.",
-      "ar": "يحيى ما كانش عنده طريقة يعرف الوقت الصح غير لما الإشارة القومية تيجي الساعة ستة الصبح."
+      "en": "Yehia had no means to verify the true time until the national signal came at six the next morning, so uncertainty governed every announcement he made.",
+      "ar": "يحيى ما كانش عنده وسيلة يتحقق من الوقت الصح غير لما الإشارة القومية تيجي الساعة ستة الصبح، فعدم اليقين حكم كل إعلان قاله."
      },
      {
-      "en": "Between the failure and the signal there were sixteen hours of broadcasts, and every one of them carried the time.",
-      "ar": "بين العطل والإشارة كان فيه ستاشر ساعة بث، وكل واحدة فيهم بتنقل الوقت."
+      "en": "Between the failure and the signal there were sixteen hours of broadcasts.",
+      "ar": "بين العطل والإشارة كان فيه ستاشر ساعة بث."
      },
      {
-      "en": "He called the telephone exchange, which kept a clock, and the exchange said its clock was ten minutes fast.",
-      "ar": "اتصل بسنترال التليفون، اللي عنده ساعة، والسنترال قال إن ساعته مقدّمة عشر دقايق."
+      "en": "Every one of them carried a time that accumulated authority simply by being repeated.",
+      "ar": "وكل واحدة فيهم بتنقل وقت بيجمع سلطة لمجرد إنه بيتكرر."
      },
      {
-      "en": "He called the railway station, and the station said its clock was set by the trains.",
-      "ar": "اتصل بمحطة القطر، والمحطة قالت إن ساعتها بتتظبط بالقطر."
+      "en": "He could have acknowledged on air that the time was uncertain, and for the first two hours hesitation prevented him.",
+      "ar": "كان يقدر يعترف على الهوا إن الوقت مش مؤكد، وأول ساعتين التردد منعه."
      },
      {
-      "en": "At six the signal arrived, and the station's clock was eleven minutes and forty seconds behind.",
-      "ar": "الساعة ستة الإشارة وصلت، وساعة المحطة كانت متأخرة حداشر دقيقة وأربعين ثانية."
+      "en": "That was because he was afraid of being wrong out loud.",
+      "ar": "لأنه كان خايف يبان غلط."
      },
      {
-      "en": "For sixteen hours the town had been living eleven minutes in the past.",
-      "ar": "ستاشر ساعة البلد كانت عايشة حداشر دقيقة في الماضي."
+      "en": "He called the telephone exchange, which kept a clock of its own.",
+      "ar": "اتصل بسنترال التليفون، اللي عنده ساعة خاصة بيه."
+     },
+     {
+      "en": "His counterpart there said its clock was ten minutes fast.",
+      "ar": "ونظيره هناك قال إن ساعته مقدّمة عشر دقايق."
+     },
+     {
+      "en": "He called the railway station, where the clock was set by the trains rather than by any independent standard, which rendered the comparison useless.",
+      "ar": "اتصل بمحطة القطر، حيث الساعة بتتظبط بالقطر مش بأي معيار مستقل، وده خلى المقارنة بلا فايدة."
+     },
+     {
+      "en": "At six the signal arrived, and the indication was plain: the station's clock was eleven minutes and forty seconds behind.",
+      "ar": "الساعة ستة الإشارة وصلت، والدلالة كانت واضحة: ساعة المحطة متأخرة حداشر دقيقة وأربعين ثانية."
+     },
+     {
+      "en": "For sixteen hours the town had been living eleven minutes in the past, an inaccuracy nobody had authorized and nobody had detected.",
+      "ar": "ستاشر ساعة البلد كانت عايشة حداشر دقيقة في الماضي، عدم دقة محدش أذن بيه ومحدش اكتشفه."
      }
     ]
    },
@@ -14975,28 +20820,28 @@ var STORIES_C1_NEW = [
     "title": "الفصل الثالث · تصحيح على الهوا",
     "sentences": [
      {
-      "en": "Yehia wrote the correction into the seven o'clock bulletin, in one sentence, without explaining why.",
-      "ar": "يحيى كتب التصحيح في نشرة السبعة، في جملة واحدة، من غير ما يشرح ليه."
+      "en": "Yehia wrote the correction into the seven o'clock bulletin in one sentence, offering no clarification and hoping that a single sentence would be sufficient.",
+      "ar": "يحيى كتب التصحيح في نشرة السبعة في جملة واحدة، من غير ما يقدم توضيح، وآمل إن جملة واحدة تكفي."
      },
      {
-      "en": "He said: the time is now twenty past seven, and the station apologises for the difference.",
-      "ar": "قال: الوقت دلوقتي سبعة وتلت، والمحطة بتعتذر عن الفرق."
+      "en": "He said that the time was now twenty past seven and that the station apologises for the difference, an admission more explicit than anyone expected.",
+      "ar": "قال إن الوقت دلوقتي سبعة وتلت وإن المحطة بتعتذر عن الفرق، اعتراف أصرح مما أي حد توقع."
      },
      {
-      "en": "The post office received nine calls that morning, and eight of them were about the apology.",
-      "ar": "مكتب البريد استقبل تسع مكالمات الصبح، وتمانية منهم عن الاعتذار."
+      "en": "The post office received nine calls that subsequent morning, and a striking proportion of them concerned the apology rather than the error.",
+      "ar": "مكتب البريد استقبل تسع مكالمات في الصبح اللي بعده، ونسبة لافتة منهم كانت عن الاعتذار مش عن الغلط."
      },
      {
-      "en": "One caller said that he had missed a train because of the eleven minutes, and asked for a paper.",
-      "ar": "واحد من المتصلين قال إنه فاته قطر بسبب الحداشر دقيقة، وطلب ورقة."
+      "en": "One caller said that he had missed a train as a consequence of the eleven minutes, and asked for a paper that would make the station liable.",
+      "ar": "واحد من المتصلين قال إنه فاته قطر كنتيجة للحداشر دقيقة، وطلب ورقة تخلي المحطة مسؤولة قانونًا."
      },
      {
-      "en": "Yehia wrote him the paper himself, with the times of the failure and the signal, and signed it.",
-      "ar": "يحيى كتبله الورقة بنفسه، بمواعيد العطل والإشارة، ووقّعها."
+      "en": "Yehia compiled the paper himself, with the times of the failure and the signal, and signed it without consulting the administration.",
+      "ar": "يحيى جمّع الورقة بنفسه، بمواعيد العطل والإشارة، ووقّعها من غير ما يستشير الإدارة."
      },
      {
-      "en": "The man took it to the station, and the station accepted it without argument.",
-      "ar": "الراجل خدها المحطة، والمحطة قبلتها من غير جدال."
+      "en": "The man took it to the station, where it was accepted without argument and, somewhat to his surprise, without scrutiny.",
+      "ar": "الراجل خدها المحطة، وهناك اتقبلت من غير جدال، ولدهشته شوية، من غير تدقيق."
      }
     ]
    },
@@ -15004,28 +20849,32 @@ var STORIES_C1_NEW = [
     "title": "الفصل الرابع · ساعة تانية",
     "sentences": [
      {
-      "en": "In March the station bought a second clock, battery-powered, and set it beside the first.",
-      "ar": "في مارس المحطة اشترت ساعة تانية بتشتغل ببطارية وحطتها جنب الأولى."
+      "en": "In March the station bought a second clock, battery-powered and independent of the mains.",
+      "ar": "في مارس المحطة اشترت ساعة تانية بتشتغل ببطارية ومستقلة عن الكهربا العمومية."
      },
      {
-      "en": "The rule became: if the two clocks disagree, read neither, and say so.",
-      "ar": "القاعدة بقت: لو الساعتين اختلفوا، متقراش ولا واحدة، وقول كده."
+      "en": "Its installation beside the first was treated as a permanent precaution.",
+      "ar": "وتركيبها جنب الأولى اتعامل كاحتياط دائم."
      },
      {
-      "en": "Yehia read the news for another nine years, and he never read a time he could not check.",
-      "ar": "يحيى قرا الأخبار تسع سنين كمان، وما قراش وقت ما يقدرش يتأكد منه."
+      "en": "The guideline became a principle: if the two clocks disagree, read neither, and acknowledge the uncertainty on air.",
+      "ar": "الإرشاد بقى مبدأ: لو الساعتين اختلفوا، متقراش ولا واحدة، واعترف بعدم اليقين على الهوا."
      },
      {
-      "en": "The book of differences is still in the post office, and it is the only record of that February.",
-      "ar": "دفتر الفروق لسه في مكتب البريد، وهو السجل الوحيد لشهر فبراير ده."
+      "en": "Yehia read the news for another nine years, and in all that subsequent time he never read a time he could not verify.",
+      "ar": "يحيى قرا الأخبار تسع سنين كمان، وفي كل الوقت اللي بعد كده ما قراش وقت ما يقدرش يتحقق منه."
      },
      {
-      "en": "Children in the town still say that the radio man once gave them eleven minutes back.",
-      "ar": "ولاد البلد لسه بيقولوا إن راجل الراديو رجّعلهم حداشر دقيقة مرة."
+      "en": "The book of differences is still in the post office, the sole record of that February and, in its modest way, a document of real significance.",
+      "ar": "دفتر الفروق لسه في مكتب البريد، السجل الوحيد لشهر فبراير ده، وبطريقته المتواضعة وثيقة ذات أهمية حقيقية."
      },
      {
-      "en": "He says he only wrote down what the signal said, and that the rest was arithmetic.",
-      "ar": "هو بيقول إنه كتب بس اللي الإشارة قالته، والباقي كان حساب."
+      "en": "Children in the town still describe the phenomenon by saying that the radio man once gave them eleven minutes back.",
+      "ar": "ولاد البلد لسه بيوصفوا الظاهرة بأنهم يقولوا إن راجل الراديو رجّعلهم حداشر دقيقة مرة."
+     },
+     {
+      "en": "He says he only wrote down what the signal said, and that the rest was merely arithmetic, a deduction rather than a gift.",
+      "ar": "هو بيقول إنه كتب بس اللي الإشارة قالته، والباقي كان مجرد حساب، استنتاج مش هدية."
      }
     ]
    }
@@ -15040,7 +20889,67 @@ var STORIES_C1_NEW = [
    "arithmetic": "حساب",
    "battery-powered": "بيشتغل ببطارية",
    "disagree": "يختلفوا",
-   "set by": "بيتظبط بـ"
+   "set by": "بيتظبط بـ",
+   "sole": "الوحيد",
+   "municipal": "بلدي / محلي",
+   "transmitted": "نقل / بثّ",
+   "customary": "معتاد",
+   "verified": "تم التحقق منه",
+   "inaccuracy": "عدم دقة",
+   "fragile": "هش",
+   "infrastructure": "بنية تحتية",
+   "mechanism": "آلية",
+   "reliability": "اعتمادية / موثوقية",
+   "resumed": "استأنف / كمّل",
+   "assumption": "افتراض",
+   "verify": "يتحقق من",
+   "uncertainty": "عدم يقين",
+   "accumulated": "تراكم / جمع",
+   "acknowledged": "اعترف بـ",
+   "hesitation": "تردد",
+   "counterpart": "نظير",
+   "rendered": "جعل / حوّل",
+   "indication": "دلالة / مؤشر",
+   "authorised": "مأذون به",
+   "detected": "اكتُشف",
+   "clarification": "توضيح",
+   "explicit": "صريح وواضح",
+   "subsequent": "لاحق / تالٍ",
+   "proportion": "نسبة",
+   "liable": "مسؤول قانونًا",
+   "compiled": "جمّع ورتّب",
+   "administration": "إدارة",
+   "somewhat": "إلى حد ما",
+   "scrutiny": "تدقيق وتمحيص",
+   "installation": "تركيب",
+   "precaution": "احتياط",
+   "guideline": "إرشاد / قاعدة توجيهية",
+   "principle": "مبدأ",
+   "significance": "أهمية",
+   "phenomenon": "ظاهرة",
+   "deduction": "استنتاج",
+   "acknowledge": "يعترف بـ",
+   "authorized": "يصرح",
+   "comparison": "مقارنة",
+   "concerned": "قلق / اهتمام",
+   "consequence": "نتيجة",
+   "consulting": "يستشير",
+   "doubtful": "مشكوك فيه",
+   "error": "خطأ",
+   "exposing": "يكشف / يعرض",
+   "failure": "فشل",
+   "governed": "يحكم",
+   "merely": "مجرد",
+   "modest": "متواضع",
+   "neither": "ولا واحد",
+   "signal": "شبكة",
+   "simply": "ببساطة",
+   "slight": "طفيف",
+   "standard": "معيار",
+   "sufficient": "كافي",
+   "treated": "يعامل",
+   "uncertain": "غير متأكد",
+   "unreliable": "غير موثوق"
   },
   "key": [
    {
@@ -15080,8 +20989,24 @@ var STORIES_C1_NEW = [
     "ar": "بيتظبط بـ"
    },
    {
-    "w": "battery-powered",
-    "ar": "بيشتغل ببطارية"
+    "w": "clock",
+    "ar": "ساعة"
+   },
+   {
+    "w": "verify",
+    "ar": "يتحقق من"
+   },
+   {
+    "w": "uncertainty",
+    "ar": "عدم يقين"
+   },
+   {
+    "w": "inaccuracy",
+    "ar": "عدم دقة"
+   },
+   {
+    "w": "principle",
+    "ar": "مبدأ"
    }
   ],
   "lesson": {
@@ -15126,11 +21051,58 @@ var STORIES_C1_NEW = [
      "q": "In one sentence, why did the station buy a second clock?",
      "answer": "Because one clock can fail silently, but two clocks that disagree tell the announcer to stop and say so."
     }
+   ],
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "What does \"broadcasts\" mean?",
+     "options": [
+      "بث إذاعي",
+      "حساب",
+      "نشرة أخبار"
+     ],
+     "answer": 0,
+     "why": "broadcasts = بث إذاعي، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"generator\" mean?",
+     "options": [
+      "يعتذر",
+      "مولد كهرباء",
+      "نشرة أخبار"
+     ],
+     "answer": 1,
+     "why": "generator = مولد كهرباء، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"bulletin\" mean?",
+     "options": [
+      "مولد كهرباء",
+      "بيتظبط بـ",
+      "نشرة أخبار"
+     ],
+     "answer": 2,
+     "why": "bulletin = نشرة أخبار، من كلمات القصة."
+    },
+    {
+     "type": "mcq",
+     "q": "What does \"telephone exchange\" mean?",
+     "options": [
+      "سنترال",
+      "الإشارة القومية",
+      "بيتظبط بـ"
+     ],
+     "answer": 0,
+     "why": "telephone exchange = سنترال، من كلمات القصة."
+    }
    ]
   },
   "section": "series",
   "sectionAr": "قصص أصلية",
-  "order": 34
+  "order": 34,
+  "words": 581
  }
 ];
 

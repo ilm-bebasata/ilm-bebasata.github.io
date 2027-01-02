@@ -213,6 +213,14 @@ function renderExercise(){
     /* تمارين القصص بتستخدم type:"choice" والإجابة فيها نص الخيار مش رقمه —
        قبل كده النوع ده مكانش بيتعرض خالص (شاشة فاضية ونتيجة غلط). */
     if(typeof it.answer!=="number" && it.options){ it.answer=it.options.indexOf(it.answer); }
+    /* خلط الخيارات: الإجابة الصح كانت أول خيار في 62% من الأسئلة */
+    if(it.options && !it.__shuffled){
+      var order=it.options.map(function(o,i){return i;});
+      for(var si2=order.length-1;si2>0;si2--){var sj=Math.floor(Math.random()*(si2+1));var tmp=order[si2];order[si2]=order[sj];order[sj]=tmp;}
+      it.options=order.map(function(i){return it.options[i];});
+      it.answer=order.indexOf(it.answer);
+      it.__shuffled=1;
+    }
     var opts=it.options.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+o+'</button>';}).join('');
     box.innerHTML=head+'<div class="qtext">'+q+'</div><div class="opts">'+opts+'</div><div class="fb" id="fb"></div>'+
       '<button class="checkbtn" id="checkMcq" disabled>تحقق</button>';

@@ -59,8 +59,8 @@
       sub.textContent = "القصة اللي بعدها جاهزة";
       primary.textContent = "القصة اللي بعدها: " + (n.next.titleAr || n.next.title) + " ›";
       secondary.textContent = "رجوع للمكتبة";
-      primary.onclick = function () { wrap.remove(); openStory(n.next.id); };
-      secondary.onclick = function () { wrap.remove(); go("s-lib"); };
+      primary.onclick = function () { wrap.remove(); if (typeof openStory === "function") openStory(n.next.id); };
+      secondary.onclick = function () { wrap.remove(); if (typeof go === "function") go("s-lib"); };
     } else {
       sub.textContent = "دي آخر قصة في المستوى — تقدر تفتح اللي بعده";
       var hasTest = typeof HKLevelTest !== "undefined" && HKLevelTest && typeof HKLevelTest.open === "function";
@@ -69,9 +69,9 @@
       primary.onclick = function () {
         wrap.remove();
         if (hasTest) { try { HKLevelTest.open("test"); return; } catch (e) {} }
-        go("s-path");
+        if (typeof go === "function") go("s-path");
       };
-      secondary.onclick = function () { wrap.remove(); go("s-lib"); };
+      secondary.onclick = function () { wrap.remove(); if (typeof go === "function") go("s-lib"); };
     }
 
     card.appendChild(title);
@@ -86,25 +86,30 @@
       try { wrap.style.transition = "opacity .25s ease"; wrap.style.opacity = "1"; } catch (e) {}
     }, 2000);
 
-    /* انتقال تلقائي بعد 7 ثواني لو المستخدم سابه (بس لو في قصة بعدها) */
-    if (n.next) {
-      var left = 7;
-      var tick = function () {
-        auto.textContent = "هيفتح لوحده بعد " + left + " ثانية — أو دوس الزرار";
-        if (left <= 0) { clearInterval(t); wrap.remove(); openStory(n.next.id); return; }
-        left--;
-      };
-      tick();
-      var t = setInterval(tick, 1000);
-      wrap.addEventListener("click", function (e) { if (e.target === wrap) { clearInterval(t); wrap.remove(); } });
-    }
+    /* مفيش انتقال تلقائي: المستخدم هو اللي يختار (كان بيفرض القصة اللي بعدها
+       حتى لو اختار يراجع كلماته). الكارت بيقفل بأي اختيار أو ضغطة برّه. */
+    auto.textContent = "خد وقتك — اختار لما تكون جاهز";
+    var close = document.createElement("button");
+    close.textContent = "✕";
+    close.setAttribute("aria-label", "إغلاق");
+    close.style.cssText = "position:absolute;top:8px;inset-inline-end:10px;background:transparent;border:0;color:#8FB0AB;font-size:16px;cursor:pointer";
+    card.style.position = "relative";
+    close.onclick = function () { wrap.remove(); };
+    card.appendChild(close);
   }
 
   /* خلص قصة من أي مسار (قراءة / كلمات / كويز): علامة واحدة + كارت «القصة اللي بعدها» */
+  var lastMarked = null, lastMarkedAt = 0;
   function markDone(id) {
-    var st = (window.STORIES || []).filter(function (x) { return x.id === id; })[0];
+    var st = (window.STORIES || []).filter(function (x) { return x && x.id === id; })[0];
     if (!st) return;
+    /* مراقب النتيجة بينده كذا مرة لنفس الإتمام: علامة وكارت مرة واحدة */
+    var nowMs = Date.now();
+    if (lastMarked === id && nowMs - lastMarkedAt < 10000) return;
+    lastMarked = id; lastMarkedAt = nowMs;
     try {
+      if (!window.S) return;
+      S.read = S.read || {}; S.pos = S.pos || {};
       S.read[id] = true;
       S.pos[id] = Math.max(0, (st.chapters ? st.chapters.length : 1) - 1);
       S.lastStory = id;
@@ -153,10 +158,12 @@
   if (typeof _finish === "function") {
     window.onChapterFinished = function () {
       var st = window.R && R.story;
-      var last = st && R.ch >= st.chapters.length - 1;
+      var last = st && st.chapters && st.chapters.length && R.ch >= st.chapters.length - 1;
       if (!last) return _finish.apply(this, arguments);
       /* آخر فصل: نسجّل الإتمام بنفسنا ونعرض السلسلة بدل ما نروح لصفحة الكلمات */
       try {
+        if (!window.S) throw new Error('no state');
+        S.read = S.read || {}; S.pos = S.pos || {};
         S.read[st.id] = true;
         S.pos[st.id] = Math.max(0, st.chapters.length - 1);
         S.lastStory = st.id;

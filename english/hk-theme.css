@@ -36,7 +36,7 @@
   /* النصوص */
   --ink:#F1ECE1;
   --ink-2:#9DB0C8;
-  --ink-3:#6A8AA8;
+  --ink-3:#7396B5;
   --on-dark:#FFFFFF;
   --on-brand:#1A1206;
   --on-ok:#06170F;
@@ -95,7 +95,7 @@
   /* النصوص */
   --ink:#D4CDBC;
   --ink-2:#9BAA97;
-  --ink-3:#7D877A;
+  --ink-3:#87917F;
   --on-dark:#FFFFFF;
   --on-brand:#1F0F05;
   --on-ok:#06170F;
@@ -154,15 +154,15 @@
   /* النصوص */
   --ink:#1E2927;
   --ink-2:#5B6A64;
-  --ink-3:#8A968F;
+  --ink-3:#66736B;
   --on-dark:#FFFFFF;
   --on-brand:#FFF8F1;
-  --on-ok:#0B2A05;
+  --on-ok:#FFFFFF;
   --on-warm:#2B1703;
   --on-bad:#3A0A08;
 
   /* العلامة: لون الأزرار والتقدم والحالة النشِطة */
-  --brand:#B85B2B;
+  --brand:#A9501F;
   --brand-d:#9A4A21;
   --brand-soft:rgba(184,91,43,.12);
   --brand-line:rgba(184,91,43,.30);
@@ -213,15 +213,15 @@
   /* النصوص */
   --ink:#161F2F;
   --ink-2:#55617A;
-  --ink-3:#8A93A6;
+  --ink-3:#6B7488;
   --on-dark:#FFFFFF;
   --on-brand:#FFF6F2;
-  --on-ok:#0B2A05;
+  --on-ok:#FFFFFF;
   --on-warm:#2B1703;
   --on-bad:#3A0A08;
 
   /* العلامة: لون الأزرار والتقدم والحالة النشِطة */
-  --brand:#D24428;
+  --brand:#C03A20;
   --brand-d:#B33A20;
   --brand-soft:rgba(210,68,40,.10);
   --brand-line:rgba(210,68,40,.28);

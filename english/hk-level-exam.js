@@ -653,10 +653,10 @@
     var lv = currentLevel();
     var stories = (scope === 'unit') ? unitStories(lv, unitIdx) : levelStories(lv);
     var p = pool(lv, stories);
-    if (!p.sents.length) { toast(T('محتوى المستوى ده لسه مش جاهز', 'This level has no content yet')); return false; }
+    if (!p.sents.length) { toast(T('محتوى المستوى ده لسه بيجهّز 🦊 جرّب مستوى تاني دلوقتي', 'This level is still being prepared — try another level for now')); return false; }
     var total = (scope === 'unit') ? CP_TOTAL : LV_TOTAL;
     var qs = buildQuestions(p, planFor(total, scope));
-    if (qs.length < 3) { toast(T('محتوى المستوى ده لسه مش جاهز', 'This level has no content yet')); return false; }
+    if (qs.length < 3) { toast(T('محتوى المستوى ده لسه بيجهّز 🦊 جرّب مستوى تاني دلوقتي', 'This level is still being prepared — try another level for now')); return false; }
     var prev = lastIdsFor(lv, scope, unitIdx);
     var ids = qs.map(function (q) { return q.key; }).join('|');
     if (prev === ids && qs.length === prev.split('|').length) { qs = buildQuestions(p, planFor(total, scope)); }
@@ -910,7 +910,7 @@
       : T('اختبار ' + ex.lv, ex.lv + ' test');
     var h = '';
     h += '<div class="hkex-card" style="text-align:center">';
-    h += '<p class="hkex-kick">' + (r.pass ? (isUnit ? T('الجزء خلص', 'Part done') : T('المستوى خلص', 'Level done')) : T('لسه', 'Not yet')) + '</p>';
+    h += '<p class="hkex-kick">' + (r.pass ? (isUnit ? T('الجزء خلص', 'Part done') : T('المستوى خلص', 'Level done')) : T('قربت! 🦊', 'So close! 🦊')) + '</p>';
     h += '<div class="hkex-big ' + (r.pass ? 'hkex-ok' : 'hkex-no') + '"><span dir="ltr">' + r.score + ' / ' + r.total + '</span></div>';
     h += '<p class="hkex-sub" style="margin:0">' + (r.pass
       ? (isUnit ? T('عدّيت الجزء ' + (ex.unit + 1) + ' — الجزء اللي بعده اتفتح.',
@@ -923,7 +923,7 @@
     if (!r.pass) {
       var wl = wrongList(ex);
       if (wl) {
-        h += '<div class="hkex-card"><p class="hkex-kick" style="color:var(--bad)">' + T('اللي غلطت فيه بس', 'What you missed') + '</p>' + wl + '</div>';
+        h += '<div class="hkex-card"><p class="hkex-kick" style="color:var(--bad)">' + T('اللي نراجعه مع بعض', 'What you missed') + '</p>' + wl + '</div>';
       }
     }
     if (r.pass) {
@@ -1003,7 +1003,7 @@
             (up.total - up.done) + ((up.total - up.done) === 1 ? ' story' : ' stories') + ' left in this part'))) + '</span>';
       h += '</div>';
       h += '<button class="go' + (cp ? ' done' : '') + '" id="hkexCpGo"' + ((!cp && !up.complete) ? ' disabled' : '') + '>' +
-        (cp ? T('أعد', 'Retake') : (up.complete ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
+        (cp ? T('جرّب تاني', 'Retake') : (up.complete ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
       h += '</div>';
       /* Level exam */
       h += '<div class="row"><div class="tx">';
@@ -1021,7 +1021,7 @@
               of20 + ' questions from the whole level · pass ' + passTxt + (nx ? (' to open ' + nx) : '')))) + '</span>';
       h += '</div>';
       h += '<button class="go' + (lp ? ' done' : '') + '" id="hkexLvGo"' + ((!lp && !unlocked) ? ' disabled' : '') + '>' +
-        (lp ? T('أعد', 'Retake') : (unlocked ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
+        (lp ? T('جرّب تاني', 'Retake') : (unlocked ? T('ابدأ', 'Start') : T('مقفول', 'Locked'))) + '</button>';
       h += '</div>';
       /* كارت المستوى اللي بعده (بيتعرض بس لو مفيش كارت من إيجنت القفل) */
       if (nx && !document.getElementById('hklNextCard')) {

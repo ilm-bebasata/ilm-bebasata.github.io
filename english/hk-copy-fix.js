@@ -139,7 +139,7 @@
   /* ================= 2) النصوص الجديدة ================= */
   var ABOUT = {
     ar:
-      '<p class="aboutp">حكايات تطبيق صغير عمله فريق <b>علم ببساطة</b> عشان تتعلم إنجليزي بالطريقة اللي بتعلّم فعلاً: تقرا قصة على مقاس مستواك، تسمعها، وتضغط على أي كلمة صعبة تفهمها وتسمع نطقها.</p>' +
+      '<p class="aboutp">حكايات تطبيق صغير عمله فريق <b>علم ببساطة</b> عشان تتعلم إنجليزي بالطريقة اللي بتعلّم فعلاً: تقرا قصة على مقاس مستواك، تسمعها، وتدوس على أي كلمة صعبة تفهمها وتسمع نطقها.</p>' +
       '<p class="aboutp">القصص كلها مكتوبة عندنا، مش من كتب محمية، وكل مستوى له حصيلة كلمات واضحة تعرف منها إنت فين.</p>' +
       '<p class="aboutp" style="font-size:12px;opacity:.75">مستويات الكلمات على معيار Cambridge. وحصيلة القصص على قايمة NGSL 1.2 (Browne, Culligan &amp; Phillips — CC BY-SA 4.0).</p>' +
       '<p class="aboutp">التطبيق مجاني بالكامل: مفيش اشتراك، ولا حد يومي، ولا إعلانات. وتقدر تستخدمه من غير حساب — القصص والصوت وحصيلة الكلمات والفلاش كاردز شغالين كلهم من غير تسجيل.</p>' +
@@ -159,25 +159,25 @@
   var PRIV = {
     ar:
       '<div class="sec-title" style="margin:0 0 6px">الخصوصية والبيانات</div>' +
-      '<p class="aboutp">من غير حساب: مفيش أي حاجة عنك بتتخزن عندنا. كلماتك وتقدمك على جهازك بس، ومفيش اسم ولا إيميل ولا رقم تليفون.</p>' +
+      '<p class="aboutp">من غير حساب: كلماتك وتقدمك على جهازك بس، ومفيش اسم ولا إيميل ولا رقم تليفون عندنا.</p>' +
       '<p class="aboutp">لو عملت حساب: بنحفظ إيميلك (للدخول بس) + اسم مستعار تختاره + مستواك + الرسايل اللي بتكتبها في الغرف. مفيش اسم حقيقي ولا رقم تليفون ولا صورة ولا بيانات دفع.</p>' +
       '<p class="aboutp">أي رسالة فيها لينك أو رقم تليفون أو حساب تواصل بتترفض تلقائيًا، وفي زرار «إبلاغ» على كل رسالة.</p>' +
       '<p class="aboutp">تقدر تطلب مسح حسابك وكل رسايلك في أي وقت من صفحة سياسة الخصوصية.</p>' +
-      '<p class="aboutp">مفيش إعلانات ومفيش تتبع.</p>' +
+      '<p class="aboutp">مفيش إعلانات. فيه بس عدّ مجهول لزيارات التطبيق واستخدامه العام (من غير كوكيز، ومن غير اسم ولا إيميل ولا محتوى) عشان نعرف نطوّره.</p>' +
       '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">سياسة الخصوصية الكاملة ↗</a> · <a href="https://ilm-bebasata.github.io/terms/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">شروط الاستخدام ↗</a></p>',
     en:
       '<div class="sec-title" style="margin:0 0 6px">Privacy and data</div>' +
-      '<p class="aboutp">Without an account: nothing about you is stored on our side. Your words and progress stay on your device - no name, no email, no phone number.</p>' +
+      '<p class="aboutp">Without an account: your words and progress stay on your device only - no name, no email, no phone number stored on our side.</p>' +
       '<p class="aboutp">With an account we store: your email (sign-in only), a nickname you choose, your level, and the messages you post in the rooms. No real name, no phone number, no photo, no payment data.</p>' +
       '<p class="aboutp">Any message with a link, phone number or social handle is rejected automatically, and every message has a Report button.</p>' +
       '<p class="aboutp">You can ask us to delete your account and all your messages at any time from the privacy policy page.</p>' +
-      '<p class="aboutp">No ads, no tracking.</p>' +
+      '<p class="aboutp">No ads. We only count anonymous visits and general usage (no cookies, no name, no email, no content) so we can improve the app.</p>' +
       '<p class="aboutp" style="font-size:12.5px"><a href="https://ilm-bebasata.github.io/privacy/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Full privacy policy ↗</a> · <a href="https://ilm-bebasata.github.io/terms/" target="_blank" rel="noopener" style="color:var(--org2);font-weight:800;display:inline-flex;align-items:center;min-height:44px;padding:6px 0">Terms of use ↗</a></p>'
   };
 
   var HINT = {
-    ar: "من غير اشتراك ولا حد يومي ولا إعلانات، ومن غير حساب كمان. القصص والصوت والمكتبة كلها مفتوحة.",
-    en: "No subscription, no daily limit, no ads, and no account needed. Every story, every audio and the whole library are open."
+    ar: "من غير اشتراك ولا حد يومي ولا إعلانات، ومن غير حساب كمان. القصص بتتفتح مستوى مستوى مع تقدمك، وكلها مجانية.",
+    en: "No subscription, no daily limit, no ads, and no account needed. Stories open level by level as you progress, and every one is free."
   };
 
   var HINT_ABOUT = { ar: "التطبيق هدية من علم ببساطة.", en: "The app is a gift from Ilm Bebasata." };

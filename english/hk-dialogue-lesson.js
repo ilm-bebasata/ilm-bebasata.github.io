@@ -78,7 +78,7 @@
     var ords = ss.filter(function (s) { var n = String(s.en).trim().split(/\s+/).length; return n >= 4 && n <= 8; });
     sh(ords);
     if (ords[0]) {
-      quiz.push({ type: "order", answer: String(ords[0].en).trim(), why: ords[0].ar, word: "", q: "رتّب الكلمات جملة صحيحة" });
+      quiz.push({ type: "order", answer: String(ords[0].en).trim(), why: ords[0].ar, word: "", q: "رتّب الكلمات عشان تعمل جملة صح" });
     }
 
     /* 4) مين قال الجملة */

@@ -188,7 +188,7 @@
       if (typeof window.go === 'function') { go('s-levels'); }
     }));
     /* «غيّر مستواي»: اختبار المستوى كان مدفون — مكانه الطبيعي هنا وفي «التقدم» */
-    grid.appendChild(item(ICON.target, 'غيّر مستواي', 'اختبار 20 سؤال يحدد مستواك', function () {
+    grid.appendChild(item(ICON.target, 'غيّر مستواي', 'اختبار قصير يحدد مستواك', function () {
       closeSheet();
       setTimeout(function () {
         var err = null;

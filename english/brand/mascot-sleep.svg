@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="حكّاوي نائم — الراحة جزء من التعلم">
+<title>حكّاوي نائم — الراحة جزء من التعلم</title>
+<ellipse cx="120" cy="224" rx="54" ry="8" fill="#22303A" opacity="0.09"/>
+
+    <path d="M166 208 C204 206 226 178 219 144 C215 121 200 109 187 112 C196 135 189 157 172 170 C160 180 158 196 166 208Z" fill="#E8641F"/>
+    <path d="M187 112 C200 109 215 121 219 144 C211 135 200 131 191 133 C194 125 192 117 187 112Z" fill="#FFF1DE"/>
+    <ellipse cx="91" cy="217" rx="19" ry="9" fill="#7A3B14"/><ellipse cx="149" cy="217" rx="19" ry="9" fill="#7A3B14"/>
+    <ellipse cx="120" cy="176" rx="50" ry="43" fill="#F77F36"/>
+    <ellipse cx="120" cy="191" rx="29" ry="27" fill="#FFF1DE"/>
+<path d="M76 174 Q60 194 74 208" stroke="#F77F36" stroke-width="21" fill="none" stroke-linecap="round"/><circle cx="76" cy="210" r="12.5" fill="#F77F36"/><circle cx="76" cy="213" r="6" fill="#7A3B14" opacity="0.85"/>
+<path d="M164 174 Q180 194 166 208" stroke="#F77F36" stroke-width="21" fill="none" stroke-linecap="round"/><circle cx="164" cy="210" r="12.5" fill="#F77F36"/><circle cx="164" cy="213" r="6" fill="#7A3B14" opacity="0.85"/>
+<g transform="rotate(5 120 112)">
+    <path d="M66 80 C54 52 49 29 56 16 C75 25 93 42 99 61 C86 63 74 69 66 80Z" fill="#F77F36"/>
+    <path d="M174 80 C186 52 191 29 184 16 C165 25 147 42 141 61 C154 63 166 69 174 80Z" fill="#F77F36"/>
+    <path d="M67 67 C61 50 59 37 62 29 C74 37 84 48 88 58 C80 59 72 62 67 67Z" fill="#FFC9A3"/>
+    <path d="M173 67 C179 50 181 37 178 29 C166 37 156 48 152 58 C160 59 168 62 173 67Z" fill="#FFC9A3"/>
+    <path d="M60 116 L43 131 L59 133 L49 149 L74 146 C64 137 60 127 60 116Z" fill="#F77F36"/>
+    <path d="M180 116 L197 131 L181 133 L191 149 L166 146 C176 137 180 127 180 116Z" fill="#F77F36"/>
+    <ellipse cx="120" cy="104" rx="64" ry="56" fill="#F77F36"/>
+    <path d="M103 53 Q111 37 121 48 Q129 35 138 51 Q122 44 103 53Z" fill="#E8641F"/>
+    <ellipse cx="77" cy="126" rx="17" ry="19" fill="#FFF1DE"/>
+    <ellipse cx="163" cy="126" rx="17" ry="19" fill="#FFF1DE"/>
+    <ellipse cx="120" cy="128" rx="43" ry="29" fill="#FFF1DE"/>
+    <ellipse cx="68" cy="130" rx="9.5" ry="6" fill="#FF8F7A" opacity="0.4"/>
+    <ellipse cx="172" cy="130" rx="9.5" ry="6" fill="#FF8F7A" opacity="0.4"/>
+    
+    <path d="M80 99 Q95 111 110 99" stroke="#22303A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M130 99 Q145 111 160 99" stroke="#22303A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M82 106 l-5 4 M158 106 l5 4" stroke="#22303A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M108 119 Q120 113 132 119 Q130.5 131 120 135.5 Q109.5 131 108 119Z" fill="#22303A"/>
+    <ellipse cx="115.5" cy="120.5" rx="3.4" ry="2" fill="#FFFFFF" opacity="0.35"/>
+    <circle cx="120" cy="146" r="5.5" fill="#8A3324"/>
+    <path d="M64 74 Q66 34 116 30 Q168 27 186 58 Q206 66 202 92 Q188 78 172 76 Q120 58 64 74Z" fill="#0FA3A3"/>
+    <path d="M60 78 Q120 58 180 78 L178 92 Q120 73 62 92Z" fill="#FFF1DE"/>
+    <polygon points="120.0,43.0 122.5,48.5 128.6,49.2 124.1,53.3 125.3,59.3 120.0,56.3 114.7,59.3 115.9,53.3 111.4,49.2 117.5,48.5" fill="#FFB020"/>
+    <circle cx="203" cy="98" r="11" fill="#FFF1DE"/></g>
+
+    <path d="M68 148 Q120 168 172 148 L174 165 Q120 187 66 165Z" fill="#0FA3A3"/>
+    <path d="M76 156 Q120 174 164 156" stroke="#7FD8D2" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M150 166 h21 v34 a10 10 0 0 1 -21 0Z" fill="#0FA3A3"/>
+    <path d="M150 188 h21" stroke="#FFF1DE" stroke-width="5"/>
+    <path d="M154 206 v7 M160.5 207 v7 M167 206 v7" stroke="#0A7A7A" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="160" cy="163" r="10.5" fill="#0A7A7A"/>
+<path d="M206 30 a17 17 0 1 0 12 27 a13.5 13.5 0 1 1 -12 -27Z" fill="#FFB020"/>
+<path d="M30 36 Q31.76 42.24 38 44 Q31.76 45.76 30 52 Q28.24 45.76 22 44 Q28.24 42.24 30 36Z" fill="#7C5CFC" opacity="0.85"/><path d="M52 90 Q53.32 94.68 58 96 Q53.32 97.32 52 102 Q50.68 97.32 46 96 Q50.68 94.68 52 90Z" fill="#7FD8D2" opacity="1"/>
+<text x="196" y="112" font-family="'Baloo Bhaijaan 2','Cairo','Rubik','Noto Kufi Arabic',sans-serif" font-size="26" font-weight="800" fill="#0A7A7A">z</text>
+<text x="210" y="94" font-family="'Baloo Bhaijaan 2','Cairo','Rubik','Noto Kufi Arabic',sans-serif" font-size="19" font-weight="800" fill="#0FA3A3">z</text>
+</svg>

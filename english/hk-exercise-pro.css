@@ -1,0 +1,45 @@
+/* حكايات · hk-exercise-pro.css — تمارين متوازنة + مراجعة أخطاء (Phase 5)
+   نفس هوية حكّاوي: كريمي #FFF8EF، برتقالي #F77F36، فيروزي #0FA3A3. */
+#hkExPro{position:fixed;inset:0;z-index:1300;background:rgba(24,32,38,.72);display:flex;align-items:flex-end;justify-content:center}
+#hkExPro .hkxp-card{background:#FFF8EF;color:#22303A;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;box-sizing:border-box}
+@media(min-width:640px){#hkExPro{align-items:center;padding:16px}#hkExPro .hkxp-card{border-radius:24px}}
+#hkExPro h3{margin:0 0 8px;font-size:20px}
+#hkExPro .hkxp-x{float:left;background:#fff;border:2px solid #F3E2CC;border-radius:999px;width:44px;height:44px;cursor:pointer;font-size:16px;color:#22303A}
+#hkExPro .hkxp-bar{height:10px;background:#F3E2CC;border-radius:999px;overflow:hidden;margin:8px 0}
+#hkExPro .hkxp-bar i{display:block;height:100%;width:0;background:#0FA3A3;border-radius:999px;transition:width .3s}
+#hkExPro .hkxp-meta{color:#5A6B73;font-size:13.5px;font-weight:800;margin:6px 2px}
+#hkExPro .hkxp-q{font-size:18px;font-weight:900;line-height:1.8;margin:10px 0}
+#hkExPro .hkxp-en{background:#fff;border:2px solid #F3E2CC;border-radius:14px;padding:12px;font-size:18px;font-weight:800;line-height:1.7;text-align:left}
+#hkExPro .hkxp-targets{font-weight:800;line-height:2}
+#hkExPro .hkxp-btn{background:#F77F36;color:#22303A;border:0;border-bottom:4px solid #D95F1E;border-radius:12px;padding:11px 16px;font-weight:900;cursor:pointer;margin:5px 2px;font:inherit}
+#hkExPro .hkxp-btn.teal{background:#0FA3A3;border-bottom-color:#0B7C7C}
+#hkExPro .hkxp-btn.ghost{background:#fff;color:#22303A;border:2px solid #F3E2CC;border-bottom-width:4px}
+#hkExPro .hkxp-btn:disabled{opacity:.5;cursor:default}
+#hkExPro .hkxp-btn.opt{display:block;width:100%;text-align:start;background:#fff;color:#22303A;border:2px solid #F3E2CC;border-bottom-width:4px;margin:7px 0}
+#hkExPro .hkxp-btn.opt.sel{border-color:#0FA3A3;background:#EAF7F5}
+#hkExPro .hkxp-btn.opt.ok{border-color:#57B26B;background:#E4F6E9}
+#hkExPro .hkxp-btn.opt.bad{border-color:#E58A8A;background:#FDECEC}
+#hkExPro .hkxp-btn.chip{background:#fff;color:#22303A;border:2px solid #F3E2CC;border-bottom-width:4px}
+#hkExPro .hkxp-btn.chip.used{opacity:.35}
+#hkExPro .hkxp-line{min-height:52px;background:#fff;border:2px dashed #0FA3A3;border-radius:14px;padding:12px;font-size:18px;font-weight:800;line-height:1.7;text-align:left;margin:10px 0}
+#hkExPro .hkxp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#hkExPro .hkxp-grid .hkxp-btn.opt{margin:0;text-align:center}
+#hkExPro .hkxp-in,#hkExPro .hkxp-ta{width:100%;border:2px solid #F3E2CC;border-radius:14px;padding:12px;font-size:17px;line-height:1.7;box-sizing:border-box;background:#fff;color:#22303A;font:inherit}
+#hkExPro .hkxp-check{display:block;background:#fff;border:2px solid #F3E2CC;border-radius:12px;padding:10px 12px;margin:7px 0;font-weight:700;cursor:pointer}
+#hkExPro .hkxp-fb{border-radius:14px;padding:11px 14px;margin:12px 0;line-height:1.9;font-weight:800}
+#hkExPro .hkxp-fb.good{background:#E4F6E9;border:2px solid #57B26B}
+#hkExPro .hkxp-fb.bad{background:#FDECEC;border:2px solid #E58A8A}
+#hkExProEntry button{background:#0FA3A3;color:#fff;border:0;border-bottom:4px solid #0B7C7C;border-radius:12px;padding:10px 16px;font-weight:900;cursor:pointer;margin:4px 2px;font:inherit}
+#hkExProEntry button.alt{background:#F77F36;color:#22303A;border-bottom-color:#D95F1E}
+body.hk-night #hkExPro .hkxp-card{background:#1D2A31;color:#FFF8EF}
+body.hk-night #hkExPro .hkxp-en,body.hk-night #hkExPro .hkxp-line,body.hk-night #hkExPro .hkxp-check,
+body.hk-night #hkExPro .hkxp-in,body.hk-night #hkExPro .hkxp-ta,
+body.hk-night #hkExPro .hkxp-btn.opt,body.hk-night #hkExPro .hkxp-btn.chip,
+body.hk-night #hkExPro .hkxp-btn.ghost,body.hk-night #hkExPro .hkxp-x{background:#24363F;color:#FFF8EF;border-color:#33474F}
+body.hk-night #hkExPro .hkxp-btn.opt.sel{background:#173A3A}
+body.hk-night #hkExPro .hkxp-btn.opt.ok{background:#1E3A28}
+body.hk-night #hkExPro .hkxp-btn.opt.bad{background:#3A2222}
+body.hk-night #hkExPro .hkxp-meta{color:#C7D6DB}
+body.hk-night #hkExPro .hkxp-fb.good{background:#1E3A28;border-color:#57B26B;color:#FFF8EF}
+body.hk-night #hkExPro .hkxp-fb.bad{background:#3A2222;border-color:#E58A8A;color:#FFF8EF}
+@media(prefers-reduced-motion:reduce){#hkExPro *{transition:none!important;animation:none!important}}

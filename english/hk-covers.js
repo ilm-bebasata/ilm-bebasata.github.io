@@ -1,5 +1,5 @@
 /* ============================================================================
-   حكايات · hk-covers.js · v4
+   حكايات · hk-covers.js · v5
    صورة مصغّرة لكل قصة في المكتبة:
      · رسمة القصة نفسها (ART) — بتظهر كاملة جوه الإطار (meet) مش مقصوصة
      · خلفية متدرّجة من بالِت القصة تملا الفراغ حوالين الرسمة
@@ -11,7 +11,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  if (window.HKCOVERS && window.HKCOVERS.v >= 4) { return; }
+  if (window.HKCOVERS && window.HKCOVERS.v >= 5) { return; }
 
   var PAL = [
     ['#1F3A5F', '#3C6E9B'], ['#3B2450', '#7A4C9B'], ['#123A32', '#2E7F6B'],
@@ -52,6 +52,13 @@
 
   /* رسمة القصة: بنخليها تملأ الغلاف (slice) بدل ما تتقصّر جواه */
   function artSvg(st, c) {
+    /* Phase 3: نفس مشهد الغلاف الدافئ في المكتبة (CHAPTER_ART) بدل الخريطة القديمة */
+    try {
+      if (typeof window.CHAPTER_ART === 'function') {
+        var scene = window.CHAPTER_ART(st, 0, (st.chapters && st.chapters[0] && st.chapters[0].title) || '');
+        if (scene && scene.indexOf('<svg') >= 0) return scene;
+      }
+    } catch (e) {}
     var art = (window.ART && st.art) ? window.ART[st.art] : '';
     if (!art || typeof art !== 'string' || art.indexOf('<svg') < 0) { return fallback(st, c); }
     if (/preserveAspectRatio/.test(art)) { return art.replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidYMid meet"'); }
@@ -108,11 +115,17 @@
       var row = rows[i], id = idOf(row);
       var st = id ? storyOf(id) : null;
       if (!st) { continue; }
+      /* Phase 5: متولّدش SVG لصفوف بعيدة عن الشاشة — paint بيتنادى كل 900ms
+         فالصف هيترسم لما يقرب. الصف المخفي (display:none) rect بتاعه صفر فيترسم عادي. */
+      try {
+        var r = row.getBoundingClientRect(), vh = window.innerHeight || 800;
+        if (r.height && (r.top > vh + 600 || r.bottom < -600)) { continue; }
+      } catch (e) {}
       var boxes = row.querySelectorAll('.hl2-cv, .hl2-contcv');
       for (var j = 0; j < boxes.length; j++) {
         var b = boxes[j];
-        if (b.getAttribute('data-hkcov') === 'v3-' + st.id) { continue; }
-        b.setAttribute('data-hkcov', 'v3-' + st.id);
+        if (b.getAttribute('data-hkcov') === 'v5-' + st.id) { continue; }
+        b.setAttribute('data-hkcov', 'v5-' + st.id);
         b.innerHTML = cover(st);
       }
     }
@@ -126,6 +139,6 @@
       mo.observe(document.documentElement, { childList: true, subtree: true });
     } catch (e) {}
   }
-  window.HKCOVERS = { v: 4, cover: cover, paint: paint };
+  window.HKCOVERS = { v: 5, cover: cover, paint: paint };
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();

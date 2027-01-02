@@ -65,9 +65,9 @@
       'background:#3FD4C0', 'color:#07201D', 'font:800 16px/1.5 "Nunito","Cairo",system-ui,sans-serif',
       'box-shadow:0 8px 24px rgba(0,0,0,.35)', 'cursor:pointer'
     ].join(';');
-    bar.textContent = 'فيه تحديث جديد — اضغط للتحديث';
+    bar.textContent = 'فيه تحديث جديد — دوس عشان تحدّث 🦊';
     bar.addEventListener('click', function () {
-      bar.textContent = 'بنجدّد…';
+      bar.textContent = 'بنحدّث…';
       var done = false;
       function reload() { if (done) { return; } done = true; location.reload(); }
       try {

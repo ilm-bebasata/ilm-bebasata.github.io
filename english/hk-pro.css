@@ -1,0 +1,32 @@
+/* حكايات Pro — هوية دافئة، قراءة مريحة، سطح مكتب محترم */
+:root{--hkp-green:#2fb457;--hkp-green-d:#1e7d3c;--hkp-cream:#fff8ec;--hkp-ink:#20312a;--hkp-fox:#f59e0b}
+@media(min-width:900px){
+  body{background:linear-gradient(180deg,#eaf7ee,#fff8ec)}
+  .screen{max-width:780px;margin-inline:auto}
+  .nav{max-width:780px;margin-inline:auto;left:0;right:0}
+  #s-read img,.story-art img,.chapter-art img{max-height:46vh;object-fit:cover;width:100%}
+}
+#s-read{padding-bottom:120px}
+button.play,button.primary,.btn-primary{box-shadow:0 4px 0 var(--hkp-green-d);border-radius:16px;transition:transform .08s,box-shadow .08s}
+button.play:active,button.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hkp-green-d)}
+.hkp-session{background:var(--hkp-cream);border:2px solid #f3dfae;border-radius:20px;padding:16px;margin:14px 0;color:var(--hkp-ink)}
+.hkp-session h3{margin:0 0 6px;font-size:19px}
+.hkp-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hkp-chip{background:#fff;border:1.5px solid #ead9ae;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px}
+.hkp-cta{background:var(--hkp-green);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:0 4px 0 var(--hkp-green-d);cursor:pointer}
+.hkp-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hkp-green-d)}
+.hkp-bubble{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #d9ecd9;border-radius:18px;padding:12px 14px;margin:12px 0}
+.hkp-bubble img{width:52px;height:52px;flex:0 0 auto}
+.hkp-bubble p{margin:4px 0;font-size:15.5px;line-height:1.7}
+.hkp-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.hkp-tool{background:#fff;border:1.5px solid #d9ecd9;border-radius:999px;padding:7px 13px;font-weight:700;cursor:pointer}
+body.hkp-night{background:#14201b;color:#e8f2ec}
+body.hkp-night .hkp-session,body.hkp-night .hkp-bubble{background:#1d2f27;color:#e8f2ec;border-color:#33503f}
+body.hkp-focus .nav,body.hkp-focus header,body.hkp-focus .hkp-session{display:none!important}
+#s-read .sent,#s-read p{line-height:1.9}
+body.hkp-font-lg #s-read{font-size:118%}
+body.hkp-font-xl #s-read{font-size:132%}
+.hkp-predict{background:#eef7ff;border:2px dashed #9cc7ee;border-radius:18px;padding:14px;margin:14px 0}
+.hkp-predict button{margin:4px}
+.hkp-sheet{max-width:560px;margin-inline:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

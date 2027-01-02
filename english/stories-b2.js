@@ -50,8 +50,12 @@ var STORIES_B2 = [
     "title": "الفصل الثاني · الورق",
     "sentences": [
      {
-      "en": "Johnsy was counting the leaves of the ivy plant outside, and she said that when the last leaf fell, she would die too.",
-      "ar": "جونزي كانت بتعدّ ورق اللبلاب اللي برا، وقالت إن آخر ورقة لما تقع، هي كمان هتموت."
+      "en": "Johnsy was counting the leaves of the ivy plant outside.",
+      "ar": "جونزي كانت بتعدّ ورق اللبلاب اللي برا."
+     },
+     {
+      "en": "She said that when the last leaf fell, she would die too.",
+      "ar": "وقالت إن آخر ورقة لما تقع، هي كمان هتموت."
      },
      {
       "en": "Sue told her to sleep, and then she went downstairs to find help.",
@@ -903,8 +907,12 @@ var STORIES_B2 = [
       "ar": "كان عندها طفلين وشقة صغيرة وشغل بيدفع ملاليم."
      },
      {
-      "en": "For two days she had been planning how to spend the money, because the children needed shoes and the flat needed coal for the winter.",
-      "ar": "يومين وهي بتخطط تصرف الفلوس إزاي، لأن الولاد محتاجين جزم والشقة محتاجة فحم للشتا."
+      "en": "For two days she had been planning how to spend the money.",
+      "ar": "يومين وهي بتخطط تصرف الفلوس إزاي."
+     },
+     {
+      "en": "That was because the children needed shoes and the flat needed coal for the winter.",
+      "ar": "كان ذلك لأن الولاد محتاجين جزم والشقة محتاجة فحم للشتا."
      },
      {
       "en": "She had written a list on the back of an envelope, and now she was tired, and her head hurt, and the list felt oppressive.",
@@ -915,8 +923,12 @@ var STORIES_B2 = [
       "ar": "يوم السبت راحت السوق والفلوس في شنطتها، والشارع كان حر ومليان ناس وصوت."
      },
      {
-      "en": "She went into a shop to rest and sat down by a table of stockings, where a pair of silk ones lay in front of her, soft and light.",
-      "ar": "دخلت محل تستريح وقعدت جنب ترابيزة شرابات، وكان قدامها جوز شرابات حرير ناعم وخفيف."
+      "en": "She went into a shop to rest and sat down by a table of stockings.",
+      "ar": "دخلت محل تستريح وقعدت جنب ترابيزة شرابات."
+     },
+     {
+      "en": "There a pair of silk ones lay in front of her, soft and light.",
+      "ar": "وكان قدامها جوز شرابات حرير ناعم وخفيف."
      }
     ]
    },
@@ -978,8 +990,12 @@ var STORIES_B2 = [
       "ar": "طلعت الأتوبيس وحطت شنطتها على ركبتها."
      },
      {
-      "en": "A man next to her said something about the weather, and she answered, and she felt the silk on her legs and the weight of the empty purse.",
-      "ar": "راجل جنبها قال حاجة عن الجو وهي ردت، وحست بالحرير على رجليها وبثقل الشنطة الفاضية."
+      "en": "A man next to her said something about the weather, and she answered.",
+      "ar": "راجل جنبها قال حاجة عن الجو وهي ردت."
+     },
+     {
+      "en": "She felt the silk on her legs and the weight of the empty purse.",
+      "ar": "وحست بالحرير على رجليها وبثقل الشنطة الفاضية."
      },
      {
       "en": "She thought about the children, and about the coal, and about Monday.",
@@ -4607,8 +4623,12 @@ var STORIES_B2 = [
      "ar": "وصل في الليلة الأولى بمعطف جديد ولا يعرف ماذا يفعل بيديه."
     },
     {
-     "en": "The supervisor, an old man called Hamza, gave him a broom, told him to start at the far end, and said that the work needed patience more than strength and kindness more than either.",
-     "ar": "أعطاه المشرف، وهو رجل عجوز اسمه حمزة، مكنسة، وقال له أن يبدأ من الطرف البعيد، وقال إن العمل يحتاج صبراً أكثر من القوة ولطفاً أكثر من الاثنين."
+     "en": "The supervisor, an old man called Hamza, gave him a broom and told him to start at the far end.",
+     "ar": "أعطاه المشرف، وهو رجل عجوز اسمه حمزة، مكنسة، وقال له أن يبدأ من الطرف البعيد."
+    },
+    {
+     "en": "He said that the work needed patience more than strength, and kindness more than either.",
+     "ar": "وقال إن العمل يحتاج صبراً أكثر من القوة، ولطفاً أكثر من الاثنين."
     },
     {
      "en": "By midnight the hall was full, and the noise of forty men settling down filled the room.",

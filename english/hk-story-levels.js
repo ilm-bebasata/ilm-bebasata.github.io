@@ -11,7 +11,7 @@
    المستويات: A1 مبتدئ · A2 ما قبل المتوسط · B1 متوسط · B2 فوق المتوسط · C1 متقدم · C2 إتقان
    ================================================================ */
 (function () {
-  var MAP = {"bk-b1-envelope-from-alexandria": "A2", "broken": "A2", "c1-monkeyspaw": "B2", "c1-regret": "B2", "diary10": "C1", "diary9": "B2", "phone": "A2", "plans": "A2", "power": "A2", "train": "A2"};
+  var MAP = {"bk-b1-envelope-from-alexandria": "B1", "broken": "A2", "c1-monkeyspaw": "B2", "c1-regret": "B2", "diary10": "C1", "diary9": "B2", "phone": "A2", "plans": "A2", "power": "A2", "train": "A2", "voa-world-cup-surprise": "A2", "voa-robot-cow": "A2", "street-s2-a2-taxi": "B1", "bk-a1-wallet": "A2"};
   var AR = {A1:"مبتدئ",A2:"ما قبل المتوسط",B1:"متوسط",B2:"فوق المتوسط",C1:"متقدم",C2:"إتقان"};
   function fix(list) {
     if (!list || !list.length) return;

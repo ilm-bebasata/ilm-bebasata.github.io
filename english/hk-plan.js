@@ -306,9 +306,9 @@
       eta.short = eta.text;
     } else if (seeded) {
       eta.none = true;
-      eta.text = T('اقرا قصة كمان وأنا أحسبلك تاريخ التخلص',
+      eta.text = T('اقرا قصة كمان وأنا أحسب لك هتخلص المستوى إمتى',
                    'Read one more story and I will work out your finish date');
-      eta.short = T('اقرا قصة كمان عشان أحسبلك تاريخ التخلص',
+      eta.short = T('اقرا قصة كمان عشان أحسب لك هتخلص المستوى إمتى',
                     'Read one more story to see your finish date');
     } else {
       var weeks = Math.max(1, Math.ceil(rem / paceStories));
@@ -341,10 +341,10 @@
   };
   var BADGES = [
     { id: 'first_story', ic: 'book', ar: 'أول قصة', en: 'First story', dAr: 'خلصت أول قصة كاملة', dEn: 'You finished your first full story', get: function (x) { return x.stories; }, need: 1 },
-    { id: 'streak_3', ic: 'flame', ar: '3 أيام', en: '3 days', dAr: 'ستريك 3 أيام', dEn: '3 days in a row', get: function (x) { return x.streak; }, need: 3 },
+    { id: 'streak_3', ic: 'flame', ar: '3 أيام', en: '3 days', dAr: 'قريت 3 أيام ورا بعض', dEn: '3 days in a row', get: function (x) { return x.streak; }, need: 3 },
     { id: 'words_100', ic: 'words', ar: '100 كلمة', en: '100 words', dAr: '100 كلمة في مكتبتك', dEn: '100 words in your library', get: function (x) { return x.words; }, need: 100 },
     { id: 'stories_10', ic: 'shelf', ar: '10 قصص', en: '10 stories', dAr: '10 قصص كاملة', dEn: '10 complete stories', get: function (x) { return x.stories; }, need: 10 },
-    { id: 'streak_7', ic: 'flame7', ar: 'أسبوع كامل', en: 'Full week', dAr: 'ستريك 7 أيام', dEn: '7 days in a row', get: function (x) { return x.streak; }, need: 7 },
+    { id: 'streak_7', ic: 'flame7', ar: 'أسبوع كامل', en: 'Full week', dAr: 'قريت 7 أيام ورا بعض', dEn: '7 days in a row', get: function (x) { return x.streak; }, need: 7 },
     { id: 'first_book', ic: 'mark', ar: 'أول كتاب', en: 'First book', dAr: 'خلصت أول كتاب', dEn: 'You finished your first book', get: function (x) { return x.books; }, need: 1 },
     { id: 'level_done', ic: 'medal', ar: 'مستوى كامل', en: 'Level done', dAr: 'كل قصص مستوى اتقرت', dEn: 'Every story of a level read', get: function (x) { return x.levelDone ? 1 : 0; }, need: 1 },
     { id: 'quiz_5', ic: 'check', ar: '5 تمارين', en: '5 quizzes', dAr: '5 اختبارات كاملة', dEn: '5 completed quizzes', get: function (x) { return x.quizzes; }, need: 5 }
@@ -496,10 +496,10 @@
     var en = isEn();
 
     /* --- كارت الخطة --- */
-    setTxt('hkplTitle', T('خطتي هذا الأسبوع', 'My week plan'));
+    setTxt('hkplTitle', T('خطتي الأسبوع ده', 'My week plan'));
     setTxt('hkplBasis', d.plan.basis);
     var dl = d.week.daysLeft;
-    setTxt('hkplPill', dl <= 0 ? T('آخر يوم', 'Last day') : T('باقي ' + dl + ' أيام', dl + ' days left'));
+    setTxt('hkplPill', dl <= 0 ? T('آخر يوم', 'Last day') : T('فاضل ' + dl + ' يوم', dl + ' days left'));
 
     setTxt('hkplS1', d.plan.stories); setTxt('hkplL1', cnt(d.plan.stories, F_STORY, false));
     setTxt('hkplS2', d.plan.words); setTxt('hkplL2', cnt(d.plan.words, F_WORD, false));

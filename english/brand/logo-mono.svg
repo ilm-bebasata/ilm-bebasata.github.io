@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="شعار حكايات أحادي اللون">
+<title>شعار حكايات أحادي اللون</title>
+<defs><mask id="hk-knock"><rect width="240" height="240" fill="#FFFFFF"/>
+<ellipse cx="120" cy="142" rx="41" ry="29" fill="#000000"/>
+<circle cx="94" cy="108" r="15.5" fill="#000000"/><circle cx="146" cy="108" r="15.5" fill="#000000"/>
+<path d="M52 177 Q86 164 120 177 Q154 164 188 177 L188 208 Q154 196 120 208 Q86 196 52 208Z" fill="#000000"/></mask></defs>
+<g mask="url(#hk-knock)" fill="#22303A">
+<path d="M62 96 L46 32 Q47 23 56 27 L108 60 Q82 72 62 96Z"/>
+<path d="M178 96 L194 32 Q193 23 184 27 L132 60 Q158 72 178 96Z"/>
+<ellipse cx="120" cy="118" rx="63" ry="55"/>
+<path d="M44 176 Q82 160 120 176 Q158 160 196 176 L196 216 Q158 201 120 216 Q82 201 44 216Z"/>
+</g>
+<circle cx="96" cy="110" r="7.6" fill="#22303A"/><circle cx="148" cy="110" r="7.6" fill="#22303A"/>
+<path d="M109 131 Q120 125.5 131 131 Q129.5 142 120 146 Q110.5 142 109 131Z" fill="#22303A"/>
+<path d="M106 152 Q120 163 134 152" stroke="#22303A" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M113 182 h14 v34 l-7 -6 l-7 6Z" fill="#22303A"/>
+</svg>

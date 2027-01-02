@@ -91,7 +91,7 @@
   var BLOCK_ID = 'hktBlock';
 
   function blockHTML() {
-    var segs = [['light', 'فاتح'], ['dark', 'غامق'], ['system', 'حسب الموبايل']];
+    var segs = [['light', 'فاتح'], ['dark', 'غامق'], ['system', 'حسب إعدادات الجهاز']];
     var h = '<div class="hkt-block" id="' + BLOCK_ID + '">' +
       '<div class="hkt-head"><span class="hkt-title">المظهر</span>' +
       '<span class="hkt-now" id="hktNow"></span></div>' +
@@ -130,7 +130,7 @@
     }
     var now = document.getElementById('hktNow');
     if (now) {
-      var txt = LABEL[r.theme] + (state.mode === 'system' ? ' · حسب الموبايل' : '');
+      var txt = LABEL[r.theme] + (state.mode === 'system' ? ' · حسب إعدادات الجهاز' : '');
       now.textContent = txt;
     }
   }

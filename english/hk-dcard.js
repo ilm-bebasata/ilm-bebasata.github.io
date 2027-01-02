@@ -168,7 +168,7 @@
     if (!body) { return; }
     if (!c) {
       body.innerHTML = '<div class="dc-card"><div class="dc-rule">' + T("مفيش كارت للدرس ده لسه", "No card for this lesson yet") + "</div>" +
-        '<div class="dc-ruleAr">' + T("الكارت بيتبني من قاعدة الدرس. الدرس ده لسه ما اتعملوش كارت.", "Cards are built from the lesson rule. This lesson has no card yet.") + "</div></div>";
+        '<div class="dc-ruleAr">' + T("الكارت بيتبني من قاعدة الدرس، والدرس ده لسه ما اتعملوش كارت. جرّب درس تاني دلوقتي وارجع له بعدين 🦊", "Cards are built from the lesson rule, and this lesson has no card yet. Try another lesson for now and come back later.") + "</div></div>";
       if (sub) { sub.textContent = ""; }
       return;
     }
@@ -271,7 +271,7 @@
       { a: "اسأل سؤال واحد بالقالب ده.", b: "Ask one question with the pattern." }
     ];
     var html = '<div class="dc-card"><div class="dc-h">' + T("٣ · اتكلم", "3 · Speak") + "</div>" +
-      '<div class="dc-s">' + T("اتكلم بصوت عالي، وبعدين افتح مدرب الكلام وهصححلك جوّه الأب.", "Say it out loud, then open the speaking coach for corrections.") + "</div>";
+      '<div class="dc-s">' + T("اتكلم بصوت عالي، وبعدين افتح مدرب الكلام وهيصحح لك جوه التطبيق.", "Say it out loud, then open the speaking coach for corrections.") + "</div>";
     if (c.pattern) { html += '<div class="dc-pat">' + esc(c.pattern) + "</div>"; }
     for (var i = 0; i < prompts.length; i++) {
       html += '<div class="dc-prompt"><div class="a">' + esc(T(prompts[i].a, prompts[i].b)) + "</div></div>";
@@ -355,7 +355,7 @@
             save(st);
             window.HK_TALK.openChat(level());
           } else if (window.HK_TALK && window.HK_TALK.open) { window.HK_TALK.open(); }
-          else { toastDC(T("مدرب الكلام مش متحمّل", "Speaking coach not loaded")); }
+          else { toastDC(T("مدرب الكلام لسه بيجهّز — جرّب تاني بعد ثواني 🦊", "The speaking coach is still loading — try again in a few seconds")); }
         } catch (e) { }
         watchTalk(st);
         return;

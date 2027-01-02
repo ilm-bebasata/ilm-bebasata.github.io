@@ -118,6 +118,120 @@
   }
   try { window.HKLIB2 = window.HKLIB2 || {}; window.HKLIB2.countsFor = countsFor; } catch (e) {}
 
+  /* ---------------- بحث المكتبة وفلترتها (Phase 9B) ----------------
+     البحث بيشتغل على ميتاداتا stories-meta.js (HK_STORY_META) مدموجة
+     مع كائن القصة: النص لما بينزل بيستبدل مدخل الميتاداتا في STORIES،
+     فالـtags والدقايق وعدد الكلمات بيتاخدوا من الميتاداتا دايمًا.
+     التطبيع العربي: همزات (إأآ←ا)، ة←ه، ى←ي، ؤ←و، ئ←ي، وحذف
+     التشكيل والتطويل — «القطه» تلاقي «القطة» و«اسكندريه» تلاقي «إسكندرية».
+     الإنجليزي: حروف صغيرة ومن غير فواصل، والمطابقة جزئية لكل كلمة بحث. */
+  var libQuery = "", libTheme = "", libLength = "", libSort = "";
+  function normalizeSearch(t) {
+    return String(t == null ? "" : t).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+      .replace(/[إأآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ء/g, "")
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9\u0621-\u064A]+/g, " ")
+      .replace(/(^| )ال(?=[\u0621-\u064A]{2,})/g, "$1")  /* «القطه» تلاقي «قطة» */
+      .replace(/\s+/g, " ").trim();
+  }
+  function metaOf(s) {
+    var m = window.HK_STORY_META || [], i;
+    if (!s) { return null; }
+    if (s.tags && s.newWords != null) { return s; }   /* المدخل نفسه ميتاداتا */
+    for (i = 0; i < m.length; i++) { if (m[i] && m[i].id === s.id) { return m[i]; } }
+    return null;
+  }
+  function minutesOf(s) {
+    var m = metaOf(s);
+    return Number((m && m.minutes) || (s && s.minutes)) || 0;
+  }
+  function allStories() {
+    /* كل المستويات من غير تكرار id (آخر نسخة تكسب) ومن غير المستورد؛
+       الكتب داخلة عشان البحث يلاقيها، ووسمها «كتب طويلة». */
+    var all = window.STORIES || [], last = {}, i, out = [];
+    for (i = 0; i < all.length; i++) { if (all[i] && all[i].id) { last[all[i].id] = i; } }
+    for (i = 0; i < all.length; i++) {
+      var s = all[i];
+      if (!s || !s.id || last[s.id] !== i || s.imported) { continue; }
+      out.push(s);
+    }
+    return out;
+  }
+  function haystackOf(s) {
+    var m = metaOf(s) || {};
+    return normalizeSearch([s.title, s.titleAr, m.title, m.titleAr,
+      (m.tags || s.tags || []).join(" "), m.sectionAr || s.sectionAr || "",
+      levelOf(s) || m.level || ""].join(" "));
+  }
+  function searchStories(list, query) {
+    var toks = normalizeSearch(query).split(" ").filter(Boolean), i, j, out = [];
+    if (!toks.length) { return (list || []).slice(); }
+    for (i = 0; i < (list || []).length; i++) {
+      var hay = haystackOf(list[i]), ok = true;
+      for (j = 0; j < toks.length; j++) { if (hay.indexOf(toks[j]) < 0) { ok = false; break; } }
+      if (ok) { out.push(list[i]); }
+    }
+    return out;
+  }
+  function lengthBucket(s) {
+    var m = minutesOf(s);
+    return m <= 4 ? "short" : (m <= 8 ? "medium" : "long");
+  }
+  function filterStories(list, opts) {
+    opts = opts || {};
+    var out = searchStories(list, opts.query || "");
+    if (opts.level) {
+      out = out.filter(function (s) {
+        var m = metaOf(s) || {};
+        return (levelOf(s) || m.level) === opts.level;
+      });
+    }
+    if (opts.theme) {
+      out = out.filter(function (s) {
+        var m = metaOf(s) || {};
+        return (m.tags || s.tags || []).indexOf(opts.theme) >= 0;
+      });
+    }
+    if (opts.length) {
+      out = out.filter(function (s) { return lengthBucket(s) === opts.length; });
+    }
+    return sortStories(out, opts.sort || "");
+  }
+  function sortStories(list, sort) {
+    var out = (list || []).slice();
+    if (!sort) { return out; }
+    var ORD = ["A1", "A2", "B1", "B2", "C1", "C2"];
+    function words(s) { var m = metaOf(s) || {}; return Number(m.words || s.words) || wordsOf(s); }
+    function fresh(s) { var m = metaOf(s) || {}; return Number(m.newWords != null ? m.newWords : (s.key || []).length) || 0; }
+    out.sort(function (a, b) {
+      if (sort === "minutes-asc") { return minutesOf(a) - minutesOf(b); }
+      if (sort === "minutes-desc") { return minutesOf(b) - minutesOf(a); }
+      if (sort === "words-asc") { return words(a) - words(b); }
+      if (sort === "newwords-desc") { return fresh(b) - fresh(a); }
+      if (sort === "level") {
+        return ORD.indexOf(levelOf(a) || "") - ORD.indexOf(levelOf(b) || "") ||
+          minutesOf(a) - minutesOf(b);
+      }
+      if (sort === "title") {
+        return String(a.title || "").localeCompare(String(b.title || ""));
+      }
+      return 0;
+    });
+    return out;
+  }
+  function themeCounts() {
+    var m = window.HK_STORY_META || [], counts = {}, i, j;
+    for (i = 0; i < m.length; i++) {
+      var tags = (m[i] && m[i].tags) || [];
+      for (j = 0; j < tags.length; j++) { counts[tags[j]] = (counts[tags[j]] || 0) + 1; }
+    }
+    return counts;
+  }
+  function searchActive() { return !!(libQuery || libTheme || libLength); }
+  function clearSearch() { libQuery = ""; libTheme = ""; libLength = ""; libSort = ""; }
+
   function continueTarget(list) {
     var i, s, p, best = null, bestP = -1;
     for (i = 0; i < list.length; i++) {
@@ -132,13 +246,20 @@
   }
 
   function cardRow(s) {
-    var hook = hookOf(s), w = wordsOf(s), p = pctOf(s);
+    var hook = hookOf(s), p = pctOf(s), m = metaOf(s) || {};
+    var w = Number(m.words || s.words) || wordsOf(s);
+    var titleAr = s.titleAr || m.titleAr || "";
+    var tags = (m.tags || s.tags || []).slice(0, 2).join(" · ");
     return '<button class="hl2-row" onclick="openStory(\'' + esc(s.id) + '\')">' +
       '<div class="hl2-cv">' + (window.ART && ART[s.art] ? ART[s.art] : '') + '</div>' +
       '<div class="hl2-m">' +
-        '<div class="hl2-n">' + esc(s.title) + '</div>' +
-        (hook ? '<div class="hl2-h">' + esc(hook) + '</div>' : '') +
-        '<div class="hl2-meta"><em>' + wordsN(w) + '</em> · ' + minsN(s.minutes || 0) + ' · ' + esc(s.level) + '</div>' +
+        '<div class="hl2-n" lang="en" dir="ltr" style="text-align:left">' + esc(s.title) + '</div>' +
+        (titleAr ? '<div class="hl2-h">' + esc(titleAr) + (hook ? ' — <span lang="en" dir="ltr">' + esc(hook) + '</span>' : '') + '</div>'
+                 : (hook ? '<div class="hl2-h">' + esc(hook) + '</div>' : '')) +
+        '<div class="hl2-meta"><em>' + wordsN(w) + '</em> · ' + minsN(minutesOf(s)) + ' · ' +
+          esc(levelOf(s) || m.level || s.level || "") +
+          (m.newWords != null ? ' · ✨ ' + m.newWords : '') +
+          (tags ? ' · ' + esc(tags) : '') + '</div>' +
       '</div>' +
       (p > 0 ? '<div class="hl2-pct">' + p + '%</div>' : '<div class="hl2-pct hl2-zero">0%</div>') +
       '</button>';
@@ -171,7 +292,7 @@
     document.body.classList.add("hl2-wait");
     box.innerHTML = '<div class="hl2">' +
       '<div class="hl2-head"><h1>' + T("المكتبة", "Library") + '</h1><div class="hl2-sub">' + T("مش محمّلة", "Not loaded") + '</div></div>' +
-      '<div class="hl2-rec"><div class="hl2-rect">' + T("القصص ما نزلتش.", "We couldn\u2019t load the stories.") + '</div>' +
+      '<div class="hl2-rec"><div class="hl2-rect">' + T("القصص لسه ما نزلتش 🦊", "The stories haven\u2019t loaded yet.") + '</div>' +
       '<div class="hl2-recs">' + T("اتأكد من النت وجرّب تاني.", "Check your connection and try again.") + '</div>' +
       '<button class="hl2-retry" onclick="HKLIB2.retry()">' + T("حاول تاني", "Try again") + '</button></div></div>';
   }
@@ -189,9 +310,21 @@
     var info = levelInfo(code);
 
 
-    var ct = continueTarget(all);
-    var rows = expanded ? all : all.slice(0, 4);
+    var searching = searchActive();
+    var ct = searching ? null : continueTarget(all);
+    /* بحث/موضوع/طول: من كل المستويات. ترتيب لوحده: جوه المستوى الحالي. */
+    var filtered = searching
+      ? filterStories(allStories(), { query: libQuery, theme: libTheme, length: libLength, sort: libSort })
+      : sortStories(all, libSort);
+    var rows = searching ? filtered.slice(0, 80)
+      : (expanded || libSort ? filtered : filtered.slice(0, 4));
     var shown = rows.map(cardRow).join("");
+    /* إعادة الرسم مع كل حرف ما تضيّعش تركيز خانة البحث ولا مكان المؤشر */
+    var focusSearch = false, caret = 0;
+    try {
+      var ae = document.activeElement;
+      if (ae && ae.id === "hl2Search") { focusSearch = true; caret = ae.selectionStart || 0; }
+    } catch (e) {}
 
     /* التبويبات المقفولة لازم تبان مقفولة، والضغط عليها يرد بحاجة
        (قبل كده الضغط كان بيسكت خالص والمستخدم يفتكر التطبيق باظ) */
@@ -213,13 +346,13 @@
       return i > cur + 1;                       /* المستوى اللي بعده مسموح كتشويقة */
     }
     function chipClick(c) {
-      if (!lockedCode(c)) { openLevel(c); return; }
+      if (!lockedCode(c)) { clearSearch(); openLevel(c); return; }
       var prev = ORD[Math.max(0, iOf(c) - 1)];
       /* نفس البوب-أب بتاع شاشة المستويات — كان هنا شريط صغير 195×120 بشكل مختلف */
       try {
         if (window.HKLockNote && typeof window.HKLockNote.open === "function") { window.HKLockNote.open(c); return; }
       } catch (e) {}
-      var msg = "المستوى " + c + " مقفول — خلّص " + prev + " الأول";
+      var msg = "المستوى " + c + " لسه مقفول — خلّص " + prev + " الأول، وإنت قدها 🦊";
       try {
         if (typeof window.hkUndoBar === "function") {
           window.hkUndoBar(msg, function () { try { go("s-levels"); } catch (e) {} });
@@ -236,7 +369,11 @@
         var _st = document.createElement("style");
         _st.id = "hl2LockCSS";
         _st.textContent = ".hl2-chip.locked{opacity:.5;border-style:dashed}" +
-          ".hl2-chip.locked .lk{font-size:11px;margin-inline-end:4px;opacity:.9}";
+          ".hl2-chip.locked .lk{font-size:11px;margin-inline-end:4px;opacity:.9}" +
+          ".hl2-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}" +
+          ".hl2-tools input[type=search]{flex:1 1 100%;min-height:44px;padding:10px 12px;border:1px solid var(--line-2,#ddd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#111);font:inherit;font-size:15px}" +
+          ".hl2-tools select{flex:1 1 30%;min-height:44px;padding:8px;border:1px solid var(--line-2,#ddd);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#111);font:inherit;font-size:13px;font-weight:700}" +
+          ".hl2-nores{padding:18px 12px;text-align:center;color:var(--ink-2,#555);font-weight:700}";
         (document.head || document.documentElement).appendChild(_st);
       }
     } catch (e) {}
@@ -266,26 +403,67 @@
           (hk ? '<div class="hl2-conth">' + esc(hk) + '</div>' : '') +
           '<div class="hl2-pr"><i style="width:' + (p || 3) + '%"></i></div>' +
           '<button class="hl2-go" onclick="openStory(\'' + esc(s.id) + '\')">▶ ' +
-            (ct.fresh ? T('ابدأ', 'Start') : T('كمّل', 'Continue')) + ' · ' + minsN(s.minutes || 0) + '</button>' +
+            (ct.fresh ? T('ابدأ', 'Start') : T('كمّل', 'Continue')) + ' · ' + minsN(minutesOf(s)) + '</button>' +
         '</div></div>';
     }
 
     html += '<div class="hl2-chips">' + chips + '</div>';
-    html += '<div class="hl2-sh"><b>' + T('قصص', 'Stories') + ' · ' + esc(code) + '</b>' +
-      '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ ' + T('تمرين', 'Practice') + '</button></div>';
+    /* أدوات البحث: عنوان عربي أو إنجليزي (جزئي)، موضوع، طول، ترتيب */
+    var tc = themeCounts();
+    var themeOpts = '<option value="">' + T('كل الموضوعات', 'All themes') + '</option>' +
+      Object.keys(tc).sort(function (a, b) { return tc[b] - tc[a]; }).map(function (t) {
+        return '<option value="' + esc(t) + '"' + (t === libTheme ? ' selected' : '') + '>' +
+          esc(t) + ' (' + tc[t] + ')</option>';
+      }).join("");
+    function selOpts(pairs, cur) {
+      return pairs.map(function (pr) {
+        return '<option value="' + pr[0] + '"' + (pr[0] === cur ? ' selected' : '') + '>' + pr[1] + '</option>';
+      }).join("");
+    }
+    html += '<div class="hl2-tools" role="search">' +
+      '<input type="search" id="hl2Search" value="' + esc(libQuery) + '" ' +
+        'placeholder="' + T('ابحث بالعربي أو الإنجليزي… مثال: قطة أو wallet', 'Search Arabic or English… e.g. wallet') + '" ' +
+        'aria-label="' + T('ابحث في المكتبة', 'Search the library') + '" ' +
+        'oninput="HKLIB2.setQuery(this.value)">' +
+      '<select aria-label="' + T('الموضوع', 'Theme') + '" onchange="HKLIB2.setTheme(this.value)">' + themeOpts + '</select>' +
+      '<select aria-label="' + T('الطول', 'Length') + '" onchange="HKLIB2.setLength(this.value)">' +
+        selOpts([["", T('أي طول', 'Any length')], ["short", T('قصيرة ≤4 دقايق', 'Short ≤4 min')],
+                 ["medium", T('متوسطة 5–8', 'Medium 5–8')], ["long", T('طويلة 9+', 'Long 9+')]], libLength) + '</select>' +
+      '<select aria-label="' + T('الترتيب', 'Sort') + '" onchange="HKLIB2.setSort(this.value)">' +
+        selOpts([["", T('الترتيب الأصلي', 'Default order')], ["minutes-asc", T('الأقصر الأول', 'Shortest first')],
+                 ["minutes-desc", T('الأطول الأول', 'Longest first')], ["level", T('حسب المستوى', 'By level')],
+                 ["newwords-desc", T('كلمات جديدة أكتر', 'Most new words')], ["title", T('العنوان أ–ي', 'Title A–Z')]], libSort) + '</select>' +
+      '</div>';
+    html += '<div class="hl2-sh"><b>' + (searching
+        ? T('نتائج البحث من كل المستويات', 'Results from all levels') + ' · ' + filtered.length
+        : T('قصص', 'Stories') + ' · ' + esc(code)) + '</b>' +
+      (searching
+        ? '<button class="hl2-prac" onclick="HKLIB2.clearSearch()">' + T('امسح البحث ✕', 'Clear ✕') + '</button>'
+        : '<button class="hl2-prac" onclick="document.getElementById(\'hkpLibBtn\')&&document.getElementById(\'hkpLibBtn\').click()">✎ ' + T('تمرين', 'Practice') + '</button>') + '</div>';
     html += shown;
-    if (!expanded && all.length > rows.length) {
+    if (searching && !filtered.length) {
+      html += '<div class="hl2-nores">' + T('مفيش حكاية بالبحث ده 🦊 جرّب كلمة أقصر أو امسح الفلاتر.', 'No story matches that search. Try a shorter word or clear the filters.') + '</div>';
+    } else if (searching && filtered.length > rows.length) {
+      html += '<div class="hl2-nores">' + T('عرضنا أول ' + rows.length + ' من ' + filtered.length + ' — ضيّق البحث شوية.', 'Showing the first ' + rows.length + ' of ' + filtered.length + ' — narrow the search.') + '</div>';
+    }
+    if (!searching && !libSort && !expanded && all.length > rows.length) {
       /* الزر كان بيقول «stories» وبيعدّ الحوارات كمان (44 بدل 40) —
          والكارت في المسار بيقول 40 قصة. الاتنين بقوا نفس التفصيل. */
       var lbl = T(arN(CNT.total, 'قصة واحدة', 'قصتين', 'قصص', 'قصة') + (nDial ? ' وحوار' : ''),
                   CNT.total + (nDial ? ' stories and dialogues' : ' stories'));
       html += '<button class="hl2-all" onclick="HKLIB2.expand()">' + T('شوف كل ' + lbl + ' ←', 'See all ' + lbl + ' →') + '</button>';
-    } else if (expanded && all.length > 4) {
+    } else if (!searching && !libSort && expanded && all.length > 4) {
       html += '<button class="hl2-all" onclick="HKLIB2.collapse()">' + T('أقل', 'Show less') + '</button>';
     }
     html += '</div>';
 
     box.innerHTML = html;
+    if (focusSearch) {
+      try {
+        var inp = document.getElementById("hl2Search");
+        if (inp) { inp.focus(); inp.setSelectionRange(caret, caret); }
+      } catch (e) {}
+    }
 
     /* عنوان الرف جوه الكونتينر بتاعنا — مش بنصارع على عنوان التطبيق */
   }
@@ -311,7 +489,19 @@
     _state: function (which) { show(which || "skel"); },
     _wake: function () { wake(); },
     expand: function () { expanded = true; render(); },
-    collapse: function () { expanded = false; render(); }
+    collapse: function () { expanded = false; render(); },
+    /* بحث وفلترة وترتيب (Phase 9B) — الدوال النقية متصدّرة للفحص الآلي */
+    setQuery: function (q) { libQuery = String(q || ""); render(); },
+    setTheme: function (t) { libTheme = String(t || ""); render(); },
+    setLength: function (l) { libLength = String(l || ""); render(); },
+    setSort: function (s) { libSort = String(s || ""); render(); },
+    clearSearch: function () { clearSearch(); render(); },
+    normalizeSearch: normalizeSearch,
+    searchStories: searchStories,
+    filterStories: filterStories,
+    sortStories: sortStories,
+    themeCounts: themeCounts,
+    allStories: allStories
   };
 
   /* البار السفلي: 5 عناصر على 390 — سطر واحد وخط أصغر. بنحطها inline
