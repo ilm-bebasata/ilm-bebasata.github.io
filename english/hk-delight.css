@@ -1,0 +1,14 @@
+/* حكايات delight: colors, icons, celebrations, daily surprise */
+.lvl.a1 .badge{background:#22c55e!important;color:#fff!important}.lvl.a2 .badge{background:#00b8a9!important;color:#fff!important}.lvl.b1 .badge{background:#0ea5e9!important;color:#fff!important}.lvl.b2 .badge{background:#7c5cff!important;color:#fff!important}.lvl.c1 .badge{background:#ff4d8d!important;color:#fff!important}.lvl.c2 .badge{background:linear-gradient(120deg,#7c5cff,#ff4d8d)!important;color:#fff!important}
+.hkdelight{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.hkdelight-card{border-radius:28px;padding:18px;color:#fff;box-shadow:0 8px 0 rgba(7,59,58,.18),0 18px 34px rgba(7,59,58,.18);min-height:150px}
+.hkdelight-card h3{margin:8px 0 4px;font-size:21px}.hkdelight-card p{margin:0;font-weight:800;color:rgba(255,255,255,.92)}
+.hkdelight .c1{background:linear-gradient(135deg,#ff6b4a,#ffb703)}.hkdelight .c2{background:linear-gradient(135deg,#7c5cff,#ff4d8d)}.hkdelight .c3{background:linear-gradient(135deg,#00b8a9,#0ea5e9)}.hkdelight .c4{background:linear-gradient(135deg,#22c55e,#00b8a9)}
+.hkicon{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.hkicon svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hkdelight button{margin-top:12px;background:#fff!important;color:#073b3a!important;box-shadow:0 5px 0 rgba(0,0,0,.18)!important;padding:10px 16px!important}
+.hkgarden{font-size:30px;letter-spacing:4px;line-height:1.5}
+.hkbadges{display:flex;gap:8px;flex-wrap:wrap}.hkbadges span{background:rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;font-weight:950}
+.hkstars{position:fixed;inset:0;pointer-events:none;z-index:10000;overflow:hidden}.hkstars i{position:absolute;font-style:normal;animation:hkStar 2.2s ease-out forwards}
+@keyframes hkStar{0%{transform:translateY(20px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-45vh) scale(1.5) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hkstars{display:none}}
