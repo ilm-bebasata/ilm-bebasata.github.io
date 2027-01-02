@@ -1135,15 +1135,19 @@ document.getElementById("rNext").addEventListener("click",nextChapter);
    عشان أي قصة بتعيد بناء حاوية النص ما تفقدش الربط. */
 document.addEventListener("click",function(e){
   var el=e.target && e.target.closest ? e.target.closest(".w") : null;
-  if(!el || !el.closest("#rText")) return;
+  if(!el) return;
+  /* أي كلمة في شاشة القراءة (نص القصة · العنوان · الترجمة) تفتح الشيت،
+     مش #rText بس — قبل كده الضغطة على كلمة برّاه كانت بتتبلع. */
+  var scr=el.closest("#s-read")||el.closest("#rText")||el.closest(".text");
+  if(!scr) return;
   var si=+el.getAttribute("data-s");
   var chs=(R.story && Array.isArray(R.story.chapters))?R.story.chapters:null;
   var senEl=null;
   if(chs && chs[R.ch] && chs[R.ch].sentences){ senEl=chs[R.ch].sentences[si]||null; }
   /* القصة اللي chapters بتاعها رقم (ميتاداتا) أو مش مصفوفة: بنفتح الشيت برضه
      وبنجيب الجملة من النص المعروض بدل ما الضغطة تتبلع. */
-  var ctx=senEl&&senEl.en?senEl.en:(el.closest("#rText")||{}).textContent||"";
-  if(!ctx) return;
+  var ctx=senEl&&senEl.en?senEl.en:((el.closest(".sent")||el.closest("#rText")||el.parentNode||{}).textContent||"");
+  if(!ctx) ctx=el.textContent;
   openSheet(el.textContent,si,ctx);
 });
 
