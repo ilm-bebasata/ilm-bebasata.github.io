@@ -29,12 +29,12 @@
     will:   { n: "إرادة / وصية", v: "هـ (سوف)" },
     can:    { v: "يقدر", n: "علبة" },
     own:    { a: "بتاعه / الخاص", v: "يملك" },
-    second: { a: "تاني", n: "ثانية (وقت)" },
+    second: { a: "تاني", n: "ثانية (وقت)", v: "يأيّد" },
     leaf:   { n: "ورقة شجر", n2: "إجازة" },
-    leaves: { n: "ورق شجر", n2: "إجازات" },
+    leaves: { n: "ورق شجر", v: "يغادر / يترك", n2: "إجازات" },
     lot:    { n: "كمية / كتير", n2: "ساحة" },
     single: { a: "واحد / فردي", n: "فردي (أغنية)" },
-    back:   { n: "ضهر", v: "يرجع", a: "خلفي" },
+    back:   { n: "ضهر", v: "يرجع", a: "خلفي", d: "رجوع / تاني" },
     draw:   { v: "يرسم / يسحب", n: "تعادل" },
     sound:  { n: "صوت", v: "يبدو / يبان", a: "سليم" },
     train:  { n: "قطر", v: "يتدرّب / يدرّب" },
@@ -50,8 +50,10 @@
     file:   { n: "ملف", v: "يحفظ في ملف" },
     need:   { v: "يحتاج", n: "حاجة / احتياج" },
     help:   { v: "يساعد", n: "مساعدة" },
-    well:   { d: "كويس / تمام", n: "بير ميه" },
+    well:   { d: "كويس / تمام", n: "بير ميه", a: "بخير / سليم" },
     over:   { p: "فوق / على", a: "خلص / انتهى" },
+    still:  { d: "لسه / ما زال", a: "ساكن / بدون حركة" },
+
     off:    { d: "مقفول / بعيد", v: "يمشي / يقفل" },
     even:   { d: "حتى", a: "متساوي" },
     flat:   { n: "شقة", a: "مفلطح / مسطّح" },
@@ -64,10 +66,10 @@
     warm:   { a: "دافي", v: "يسخّن" },
     empty:  { a: "فاضي", v: "يفضي" },
     evening: { n: "مسا / ليل" },
-    quiet:  { a: "هادي / ساكت", v: "يسكّت" },
+    quiet:  { a: "هادي / ساكت", v: "يسكّت", n: "سكون / هدوء" },
     slow:   { a: "بطيء", v: "يبطّأ" },
-    fast:   { a: "سريع", v: "يصوم" },
-    near:   { a: "قريب", v: "يقرب من" },
+    fast:   { a: "سريع", v: "يصوم", d: "بسرعة" },
+    near:   { a: "قريب", v: "يقرب من", p: "جنب / قريب من" },
     long:   { a: "طويل", v: "يشتاق / يتلهف" },
     front:  { n: "قدام / واجهة", a: "أمامي" },
     sentence: { n: "جملة", v: "يحكم على" },
@@ -89,7 +91,8 @@
     class:  { n: "فصل / طبقة", v: "يصنّف" },
     full:   { a: "مليان / كامل", v: "يملا" },
     past:   { n: "الماضي", a: "اللي فات", p: "بعد / فوق" },
-    times:  { n: "مرات / أضعاف" },
+    times:  { n: "مرات / أضعاف", v: "يوقّت / يقيس الوقت" },
+    time:   { n: "وقت", v: "يوقّت / يقيس الوقت" },
     little: { a: "صغير", d: "شوية" },
     good:   { a: "كويس", n: "الخير" },
     board:  { n: "لوح / مجلس", v: "يركب" },
@@ -106,7 +109,7 @@
     wet:    { a: "مبلول", v: "يبلّل" },
     buy:    { v: "يشتري", n: "شراء" },
     air:    { n: "هوا", v: "يبث / يهوّي" },
-    calm:   { a: "هادي", v: "يهدّي" },
+    calm:   { a: "هادي", v: "يهدّي", n: "هدوء / سكون" },
     black:  { a: "أسود", v: "يسوّد" },
     best:   { a: "الأحسن", v: "يتفوق على" },
     green:  { a: "أخضر", n: "خضرة" },
@@ -142,7 +145,7 @@
     dust:   { n: "تراب / غبار", v: "ينفض التراب" },
     pity:   { n: "شفقة", v: "يرثي" },
     smile:  { v: "يبتسم", n: "ابتسامة" },
-    date:   { n: "تاريخ", n2: "بلح" },
+    date:   { n: "تاريخ", n2: "بلح", v: "يؤرّخ" },
     milk:   { n: "لبن", v: "يحلب" },
     snow:   { n: "تلج", v: "بيتلّج" },
     stone:  { n: "حجر", v: "يرجم" },
@@ -360,7 +363,7 @@
     fall:   { v: "يقع / ينخفض", n: "الخريف" },
     fly:    { v: "يطير", n: "ذبابة" },
     park:   { n: "حديقة", v: "يركن" },
-    mean:   { v: "يعني", a: "وحش / بخيل" },
+    mean:   { v: "يعني", a: "وحش / بخيل", n: "المتوسط" },
     fine:   { a: "كويس / تمام", n: "غرامة" },
     kind:   { n: "نوع", a: "طيب" },
     mind:   { n: "عقل / بال", v: "يهتم / يمانع" },
@@ -443,7 +446,7 @@
     scale:  { n: "ميزان / حجم" },
     season: { n: "موسم / فصل" },
     seat:   { n: "كرسي / مكان", v: "يقعد حد" },
-    set:    { v: "يحط / يظبط", n: "مجموعة" },
+    set:    { v: "يحط / يظبط", n: "مجموعة", a: "ثابت / محدّد" },
     shake:  { v: "يهز / يرتجف", n: "ميلك شيك" },
     shape:  { n: "شكل", v: "يشكّل" },
     share:  { v: "يشارك", n: "سهم / نصيب" },
@@ -635,7 +638,15 @@
     lost: "lose", paid: "pay", met: "meet", sent: "send", spent: "spend", built: "build",
     won: "win", became: "become", understood: "understand", sold: "sell", fed: "feed",
     led: "lead", fought: "fight", lent: "lend", meant: "mean", got: "get", gotten: "get",
-    did: "do", done: "do", had: "have", was: "be", were: "be", been: "be", is: "be", are: "be"
+    did: "do", done: "do", had: "have", was: "be", were: "be", been: "be", is: "be", are: "be",
+    rode: "ride", ridden: "ride", drew: "draw", drawn: "draw", blew: "blow", blown: "blow",
+    fled: "flee", shot: "shoot", swore: "swear", sworn: "swear", tore: "tear", torn: "tear",
+    froze: "freeze", frozen: "freeze", hung: "hang", dug: "dig", stuck: "stick", struck: "strike",
+    swept: "sweep", wept: "weep", crept: "creep", knelt: "kneel", bent: "bend", dealt: "deal",
+    dreamt: "dream", sought: "seek", shone: "shine", sank: "sink", sunk: "sink", rang: "ring",
+    rung: "ring", sprang: "spring", clung: "cling", flung: "fling", stung: "sting", swung: "swing",
+    wove: "weave", woven: "weave", learnt: "learn", burnt: "burn", spilt: "spill", bled: "bleed",
+    sped: "speed", fled2: "flee"
   };
 
   /* ---------- ٣) جذور الكلمة ---------- */
@@ -662,6 +673,32 @@
     return out;
   }
 
+  /* ---------- ٣أ٠) استكمال الأنواع الناقصة (اسم/فعل/صفة/حال/حرف جر) ----------
+     الكلمة اللي نوعها ناقص = قاعدة الاختيار مش هتلاقي حاجة تختارها. */
+  (function () {
+    var MORE = {
+      table:  { v: "يقدّم / يؤجّل" }, front: { v: "يواجه" }, full: { d: "تمامًا" },
+      little: { n: "القليل" }, voice: { v: "يعبّر عن" }, company: { v: "يرافق" },
+      bank:   { v: "يعتمد على" }, bill: { v: "يحاسب / يطالب بفاتورة" },
+      ground: { v: "يؤسّس" }, wet: { n: "بلل" }, black: { n: "الأسود (لون)" },
+      even:   { v: "يسوّي" }, part: { d: "جزئيًا" }, gift: { v: "يهدي" },
+      salt:   { a: "مالح" }, middle: { v: "يوسّط" }, hollow: { v: "يجوّف" },
+      clean:  { d: "تمامًا" }, subject: { v: "يخضع / يعرّض" }, cut: { a: "مقطوع" },
+      slow:   { d: "ببطء" }, side: { a: "جانبي" }, party: { v: "يحتفل" },
+      blind:  { n: "ستارة" }, jar: { v: "يهزّ / يرجّ" }, low: { d: "بإنخفاض" },
+      knife:  { v: "يطعن بسكينة" }, left: { d: "على الشمال" }, last: { d: "أخيرًا" },
+      long:   { d: "طويلًا / منذ وقت طويل" }, right: { d: "على اليمين / تمامًا" },
+      quiet:  { d: "بهدوء" }, calm: { d: "بهدوء" }, warm: { d: "بدفء" },
+      thin:   { d: "بشكل رفيع" }, best: { d: "أحسن" }, deep: { d: "بعمق" },
+      high:   { d: "عالياً" }, wide: { d: "بشكل واسع" }, hard: { d: "بجهد" }
+    };
+    for (var k in MORE) {
+      if (!Object.prototype.hasOwnProperty.call(MORE, k)) { continue; }
+      if (!SENSES[k]) { SENSES[k] = MORE[k]; continue; }
+      for (var kk in MORE[k]) { if (SENSES[k][kk] === undefined) { SENSES[k][kk] = MORE[k][kk]; } }
+    }
+  })();
+
   /* ---------- ٣أ) تصحيحات مباشرة قبل أي طبقة تانية ----------
      مداخل كانت مترجمة غلط في طبقات تانية (كلاي (اسم) · se = حد ذاتها). */
   var FIX = {
@@ -674,7 +711,48 @@
     covered: "متغطي", removed: "متشال", broken2: "مكسور", mom: "ماما", halfway: "في منتصف الطريق",
     firefly: "اليراعة (حشرة)", "i'm": "أنا", "i'll": "هـ / سوف", children: "أطفال", said: "قال",
     seed: "بذرة", seeds: "بذور", seedling: "شتلة",
-    beer: "بيرة", user: "مستخدم", wing: "جناح", deer: "غزال", weed: "حشيشة / عشب ضار", upper: "أعلى"
+    beer: "بيرة", user: "مستخدم", wing: "جناح", deer: "غزال", weed: "حشيشة / عشب ضار", upper: "أعلى",
+    /* مواد وخامات وطبيعة (كانت فاضية خالص) */
+    dough: "عجين", ivory: "عاج", moss: "طحالب", mosses: "طحالب", yeast: "خميرة",
+    hay: "قش ناشف / دريس", dew: "ندى", ember: "جمرة", embers: "جمر", soot: "هباب",
+    lumber: "خشب مقطوع", twig: "غصن صغير", twigs: "أغصان صغيرة", petal: "ورقة زهرة", petals: "ورق زهر",
+    thorn: "شوكة", thorns: "شوك", fern: "سرخس", reed: "قصب / بوص", reeds: "قصب",
+    pebble: "حصاة", pebbles: "حصى", boulder: "صخرة كبيرة", gravel: "زلط",
+    marble: "رخام / كلة زجاج", granite: "جرانيت",
+    /* خياطة وأدوات */
+    twine: "خيط مجدول", lace: "دانتيل", buckle: "إبزيم / يحزم", hem: "حاشية (الهدوم)",
+    seam: "خط الخياطة", thimble: "كشتبان", wrench: "مفتاح صواميل", axe: "فأس",
+    chisel: "إزميل", shovel: "مجرفة / كرك", rake: "مدمة / شوكة تجميع",
+    /* بيت وأغراض */
+    crate: "صندوق خشب", pouch: "كيس صغير / جيب", mattress: "مرتبة", sponge: "سفنجة", mop: "ممسحة",
+    /* عجل وزراعة وقوارب */
+    axle: "محور العجلة", rein: "لجام", reins: "لجام", plough: "محراث", plow: "محراث",
+    sled: "زحلاقة", raft: "طوف", canoe: "قارب صغير (كانو)", buoy: "عوامة",
+    mast: "صاري", paddle: "مجداف / يجدف",
+    /* دفعة ٢: أسماء محسوسة شائعة كانت فاضية */
+    acorn: "بلوطة (ثمرة البلوط)", almond: "لوز", antler: "قرن غزال", beetle: "خنفساء",
+    blossom: "زهر / يزهر", cane: "عصا / قصب", claw: "مخلب", cobweb: "بيت العنكبوت",
+    cork: "فلين / سدادة", cradle: "مهد", dagger: "خنجر", dam: "سد", ditch: "خندق",
+    dove: "يمامة", eel: "أنقليس (ثعبان البحر)", elm: "شجرة الدردار", eyelash: "رمش",
+    fir: "شجرة التنوب", flap: "يرفرف / رفرفة", flask: "قارورة / زمزمية", fleece: "صوف الخروف",
+    flint: "حجر الزناد", flock: "قطيع / سرب", foam: "رغوة", furnace: "فرن / أتون",
+    ginger: "زنجبيل", gourd: "قرعة", grease: "شحم / دهن", harp: "قيثارة", hawk: "صقر",
+    hazel: "بندق / عسلي (لون)", hen: "دجاجة", hoof: "حافر", jelly: "جيلي / هلام",
+    lark: "قنبرة (طير)", latch: "ترباس الباب", lime: "ليمون أخضر / جير",
+    lizard: "حردون (ضب)", lobster: "كركند (لوبستر)", lotus: "لوتس", mane: "عرف (شعر الفرس)",
+    meadow: "مرج", mole: "خلد / شامة", moth: "عثّة", oat: "شوفان", ore: "خام (معدن)",
+    otter: "قضاعة (ثعلب الماء)", ox: "ثور", pail: "دلو", pantry: "مخزن أكل",
+    peck: "ينقر", peg: "وتد", pestle: "مدقة (الهاون)", pewter: "قصدير (سبيكة)",
+    pigeon: "حمامة", plum: "برقوق", pod: "قرن (بذور)", prawn: "جمبري", quail: "سمانة",
+    quill: "ريشة كتابة", rag: "خرقة", ram: "كبش", raven: "غراب", reef: "شعبة مرجانية",
+    rick: "كومة قش", robe: "رداء / عباءة", rod: "قضيب", sap: "عصارة النبات",
+    slate: "حجر أردوازي / لوح", smith: "حداد", snail: "حلزون", sparrow: "عصفور",
+    spike: "مسمار مدبب / سن", spool: "بكرة خيط", sprout: "برعم / يبرعم", spruce: "شجرة التنوب",
+    squirrel: "سنجاب", stag: "أيل (ذكر الغزال)", stalk: "ساق / يتعقب", starch: "نشا",
+    swine: "خنزير", tar: "قطران", toad: "ضفدع بري", tongs: "ملقاط / كماشة",
+    trough: "حوض / معلف", tub: "حوض / بانيو", turnip: "لفت", violet: "بنفسجي / بنفسجة",
+    walnut: "جوز", weasel: "ابن عرس", whip: "سوط / يسوط", wig: "باروكة",
+    willow: "شجرة الصفصاف", yarn: "خيط غزل / حكاية", yolk: "صفار البيض"
   };
   function isPlaceholder(v) { return /^اسم علم( \(|$)/.test(String(v || "").trim()); }
   function nameOf(v) {
@@ -870,7 +948,17 @@
         for (var ii = 0; ii < infl.length; ii++) { if (inSentence(infl[ii], sentence)) { ctxw = infl[ii]; break; } }
       }
     }
+    /* ride في جملة فيها rode: ندور على الصيغة الشاذة اللي في الجملة */
+    if (sentence && !inSentence(ctxw, sentence)) {
+      for (var ir in IRREG) { if (IRREG[ir] === w || IRREG[ir] === ctxw) { if (inSentence(ir, sentence)) { ctxw = ir; break; } } }
+    }
     var p = posInSentence(ctxw, sentence);
+    /* did not even look: even هنا حال (حتى) مش فعل (يسوّي) */
+    if (w === "even" && S.d && ctxw === w) {
+      var pe = prevWord(ctxw, sentence);
+      if (/^(is|was|are|were|be|been|seems|seemed|looks|looked|felt)$/.test(pe)) { return "متساوي"; }
+      return "حتى";
+    }
     /* What does this word mean? — بعد does / did / do = فعل */
     if (S.v && /\b(does|did|do|doesn't|didn't|don't)\b/i.test(String(sentence || "").split(w)[0] || "")) {
       var tail = String(sentence || "").split(new RegExp("\\b" + w + "\\b"))[0] || "";
@@ -883,8 +971,21 @@
     try { pv = String((window.HK_POS || {})[pw] || ""); } catch (e) { pv = ""; }
     var prevIsVerb = pv.charAt(0) === "v" || !!IRREG[pw] || /ed$/.test(pw) ||
       /^(is|was|are|were|be|been|look|looks|looked|seem|seems|seemed|feel|feels|felt|go|goes|went|sound|sounds|sounded|taste|tastes|tasted)$/.test(pw);
+    /* well: بعد BE = بخير · بعد أداة = بير · غير كده = كويس */
+    if (w === "well" && S.n) {
+      if (/^(is|was|are|were|be|been|feel|feels|felt)$/.test(pw)) { return "بخير / سليم"; }
+      if (/^(a|an|the|this|that|old|deep|new|dry|water)$/.test(pw)) { return "بير ميه"; }
+      return "كويس / تمام";
+    }
+    /* at last = أخيرًا */
+    if (w === "last" && /at last/i.test(String(sentence || ""))) { return "أخيرًا"; }
+    /* back بعد فعل حركة = رجوع */
+    if (w === "back" && S.d && /^(come|came|go|goes|went|give|gave|get|got|bring|brought|put|walk|walked|run|ran|turn|turned|look|looked)$/.test(pw)) { return "رجوع / تاني"; }
     /* went fine · looked calm: بعد فعل = صفة (بس لما مفيش قرينة أوضح) */
-    if (!p && S.a && prevIsVerb) { return S.a; }
+    if (!p && S.a && prevIsVerb) {
+      var nwv = nextWord(ctxw, sentence);
+      if (!(S.p && nwv && (DET[nwv] || posHasN(nwv)))) { return S.a; }
+    }
     /* last year / last night: قبل اسم وقت = صفة */
     if (!p && S.a && /^(year|years|month|week|day|night|summer|winter|spring|autumn|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(nextWord(ctxw, sentence))) { return S.a; }
     /* nothing left / no charge left: بعد اسم وآخر الجملة = صفة */
@@ -981,13 +1082,28 @@
     if (w === "till" && S.p) { return /^(a|an|the|this|that)$/.test(pw) ? "درج النقدية" : "لحد / حتى"; }
     /* mine: بعد أداة = منجم · غير كده = بتاعي */
     if (w === "mine" && S.n) { return /^(a|an|the|this|that|old|coal|gold)$/.test(pw) ? "منجم" : "بتاعي (ملكي)"; }
+    /* mean بعد أداة = المتوسط */
+    if (w === "mean" && S.n && /^(a|an|the|this|that)$/.test(pw)) { return "المتوسط"; }
+    /* still: بعد BE + صفة/فعل = لسه · بعد BE وآخر الجملة = ساكن */
+    if (w === "still" && S.d) {
+      var nst2 = nextWord(ctxw, sentence);
+      if (/^(is|was|are|were|be|been|am)$/.test(pw)) {
+        if (!nst2) { return "ساكن / بدون حركة"; }
+        return "لسه / ما زال";
+      }
+      return "لسه / ما زال";
+    }
+    /* over: قبل اسم/أداة = فوق · بعد BE = خلص */
+    if (w === "over" && S.p) {
+      var nov = nextWord(ctxw, sentence);
+      if (DET[nov] || posHasN(nov)) { return "فوق / على"; }
+      if (/^(is|was|are|were|be|been)$/.test(pw)) { return "خلص / انتهى"; }
+      return "فوق / على";
+    }
+    /* leaves: بعد فاعل = يغادر · كلام عن شجر = ورق شجر */
+    if (w === "leaves" && S.v && /^(i|you|he|she|it|we|they|who|nobody|someone)$/.test(pw)) { return "يغادر / يترك"; }
     /* even: بعد BE = متساوي · غير كده = حتى */
     if (w === "even" && S.d) { return /^(is|was|are|were|be|been)$/.test(pw) ? "متساوي" : "حتى"; }
-    /* well: the well = بير · غير كده = كويس */
-    if (w === "well" && S.n) {
-      if (/^(a|an|the|this|that|old|deep|new|dry|water)$/.test(pw)) { return "بير ميه"; }
-      return "كويس / تمام";
-    }
     /* over بعد BE = خلص */
     if (w === "over" && /^(is|was|are|were|be|been)$/.test(pw)) { return "خلص / انتهى"; }
     /* will: بعد فاعل = سوف · قبل اسم = إرادة */
@@ -1059,6 +1175,11 @@
     if (p === "n" && S.n) { return S.n; }
     /* فعل شاذ (rose / fell / broke) بعد فاعل = فعل، مش اسم */
     if (!p && IRREG[ctxw] && S.v) { return S.v; }
+    /* حال (d): بعد فعل = حال · حرف جر (p): قبل اسم/أداة = حرف جر */
+    var nws = nextWord(ctxw, sentence);
+    if (S.p && nws && (DET[nws] || posHasN(nws)) && !/^(is|was|are|were|be|been)$/.test(pw)) { return S.p; }
+    if (S.d && !S.n && !S.v && !S.a) { return S.d; }
+    if (S.d && nws && cls(nws) === "a") { return S.d; }
     /* صيغة فعل (played / playing) = فعل، مش اسم الكلمة */
     if (isVerbForm(ctxw) && S.v) { return S.v; }
     /* مفيش قرينة خالص: المعنى الافتراضي المسجّل، وبعده الاسم/الفعل/الصفة */
