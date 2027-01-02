@@ -172,9 +172,7 @@
       '<button class="hkp-tool" data-hkp="export">نسخة احتياطية</button>' +
       '<button class="hkp-tool" data-hkp="import">استرجاع</button>' +
       '</div>' +
-      '<p style="font-size:13px;opacity:.75;margin:6px 0 0">عايز نسخة ورقية للطباعة؟ حزمة A1 الكاملة (430 كلمة + تمارين + قصة) بـ25 جنيه على متجر علم ببساطة — والتطبيق نفسه مجاني بالكامل. ' +
-      '<a href="https://store-7b37b12b.basata.shop/p/hkayat-hzma-mstwa-a1-klmat-tmaryn-qsa" target="_blank" rel="noopener">شوف الحزمة</a> · ' +
-      '<a href="https://store-7b37b12b.basata.shop/p/hkayat-a1-free-sample" target="_blank" rel="noopener">عينة مجانية</a></p>';
+      '';
     var b;
     if ((b = $('hkpDue'))) b.onclick = function () { touchDay('reviews'); if (typeof startCards === 'function') startCards(); };
     if ((b = $('hkpNext')) && ns) b.onclick = function () { if (typeof openStory === 'function') openStory(ns.id); };
