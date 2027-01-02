@@ -1105,8 +1105,18 @@ function nextChapter(){
   if(!R.story) return;
   stopPlay();
   if(R.ch===R.story.chapters.length-1){
-    /* وصل لآخر فصل ودوس «التالي» = القصة اتقرت. قبل كده S.read كان بيتكتب
-       من مسار الصوت بس، فاللي بيقرا وبيتمرّن من غير ما يسمع كان بيفضل صفر. */
+    /* «التالي» في آخر فصل مش إكمال لوحده: لو مفيش قراءة/استماع فعلي كفاية،
+       أول دوسة تنبيه لطيف، والتانية تأكيد صريح من المستخدم إنه خلّص. */
+    var genuine=(window.HKFUN&&HKFUN.genuineStory&&HKFUN.genuineStory(R.story))||window.__hkExplicitFinish===R.story.id;
+    if(!genuine){
+      if(window.__hkFinishArm===R.story.id && Date.now()-(window.__hkFinishArmAt||0)<8000){
+        window.__hkExplicitFinish=R.story.id; window.__hkFinishArm=null;
+      }else{
+        window.__hkFinishArm=R.story.id; window.__hkFinishArmAt=Date.now();
+        if(typeof toastMsg==='function')toastMsg('لسه مخلصتش القصة — كمّل قراءة أو استماع، أو دوس تاني لو خلصت فعلًا 🦊');
+        return;
+      }
+    }
     S.read[R.story.id]=true;
     S.pos[R.story.id]=Math.max(0,R.story.chapters.length-1); save();
     if(lessonOf(R.story.id)){

@@ -334,9 +334,9 @@
     if (!sents || !sents.length) { toastAr('افتح قصة الأول 🦊'); return; }
     playGen++; /* أي وقفة معلقة من الجملة اللي فاتت تتلغي */
     if (delta > 0 && (R.sent || 0) >= sents.length - 1) {
-      /* آخر جملة: «التالي» ينهي الفصل زي ما القراءة الطبيعية تعمل */
-      if (typeof stopPlay === 'function') stopPlay();
-      if (typeof onChapterFinished === 'function') onChapterFinished();
+      /* آخر جملة: «التالي» هنا مش إكمال — لا تصفيق ولا علامة من مجرد التخطي.
+         الإكمال بييجي من سماع/قراءة فعلي أو زرار الإنهاء الصريح. */
+      toastAr('دي آخر جملة في الفصل — كمّل استماع أو دوس «الفصل اللي بعده» 🦊');
       refreshLabels();
       return;
     }

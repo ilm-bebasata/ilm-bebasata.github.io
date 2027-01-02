@@ -64,6 +64,8 @@
     o.mute = !!o.mute;
     o.ch = (o.ch && typeof o.ch === 'object' && !Array.isArray(o.ch)) ? o.ch : {};
     o.story = (o.story && typeof o.story === 'object' && !Array.isArray(o.story)) ? o.story : {};
+    o.cov = (o.cov && typeof o.cov === 'object' && !Array.isArray(o.cov)) ? o.cov : {};
+    o.doneCh = (o.doneCh && typeof o.doneCh === 'object' && !Array.isArray(o.doneCh)) ? o.doneCh : {};
     o.wel = (typeof o.wel === 'string') ? o.wel : '';
     return o;
   }
@@ -389,7 +391,33 @@
   }
 
   /* ---------- القارئ: شريط التقدم ---------- */
-  var RUN = { key: '', ok: 0, ans: 0, xp: 0, start: 0, done: false, seen: {}, shown: 0 };
+  var RUN = { key: '', ok: 0, ans: 0, xp: 0, start: 0, done: false, seen: {}, shown: 0, dwell: {}, lastSample: 0, hinted: false };
+  /* إكمال حقيقي: الجملة بتتحسب لما تفضل قدام عينك/في ودنك وقت كافي.
+     التمرير السريع لآخر القصة مش إكمال: لا تصفيق ولا XP ولا علامة. */
+  var DWELL_MS = 500, COV_NEED = 0.8;
+  function dwellCoverage() {
+    var box = $('rText'); if (!box) { return 0; }
+    var total = box.querySelectorAll('.sent').length; if (!total) { return 0; }
+    var n = 0, k;
+    for (k in RUN.dwell) { if (RUN.dwell[k] >= DWELL_MS) { n++; } }
+    return Math.min(1, n / total);
+  }
+  function chapterCoverage(key) {
+    if (key && key === RUN.key) { return Math.max(dwellCoverage(), Number(st().cov[key]) || 0); }
+    return key ? (Number(st().cov[key]) || 0) : dwellCoverage();
+  }
+  function storyCoverage(story) {
+    if (!story || !story.chapters || !story.chapters.length) { return 0; }
+    var sum = 0, i;
+    for (i = 0; i < story.chapters.length; i++) { sum += chapterCoverage(story.id + ':' + i); }
+    return sum / story.chapters.length;
+  }
+  function genuineChapter() { return chapterCoverage(RUN.key) >= COV_NEED; }
+  function genuineStory(story) { return storyCoverage(story) >= 0.7; }
+  function hint(msg) {
+    try { if (typeof window.toastMsg === 'function') { window.toastMsg(msg); return; } } catch (e) {}
+    try { if (typeof window.toast === 'function') { window.toast(msg); } } catch (e) {}
+  }
   var queued = false;
   function readerOn() { return isOn($('s-read')); }
   function chapKey() {
@@ -417,22 +445,38 @@
     var bar = qs('#s-read .hkf-rbar'), box = $('rText');
     if (!bar || !box) { return; }
     var now = Date.now(), vh = window.innerHeight || 640;
-    var sents = box.querySelectorAll('.sent'), i, r, read = 0, total = sents.length;
-    /* السطر بيتحسب «اتقرا» لما يعدّي نص الشاشة العلوي */
-    for (i = 0; i < total; i++) {
-      r = sents[i].getBoundingClientRect();
-      if (r.top < vh * 0.6) { read++; }
+    var sents = box.querySelectorAll('.sent'), i, r, total = sents.length;
+    /* عيّنة وقت: الجمل الظاهرة فعلًا بتجمع وقت بقاء، بسقف لكل عينة عشان
+       التمرير السريع ما يزوّرش قراءة. الجملة اللي الصوت بيقولها بتتحسب برضه. */
+    var dt = RUN.lastSample ? Math.min(300, Math.max(0, now - RUN.lastSample)) : 0;
+    RUN.lastSample = now;
+    if (dt > 0 && !document.hidden) {
+      for (i = 0; i < total; i++) {
+        r = sents[i].getBoundingClientRect();
+        if (r.bottom > 80 && r.top < vh * 0.85) { RUN.dwell[i] = (RUN.dwell[i] || 0) + dt; }
+      }
+      var R = window.R;
+      if (R && R.playing && typeof R.sent === 'number') {
+        RUN.dwell[R.sent] = (RUN.dwell[R.sent] || 0) + dt;
+      }
     }
-    var readPct = total ? Math.min(1, read / total) : 1;
+    var pct = dwellCoverage();
     var rect = box.getBoundingClientRect(), h = Math.max(1, rect.height);
     var scrollPct = Math.max(0, Math.min(1, (vh * 0.7 - rect.top) / h));
-    var pct = Math.min(1, 0.85 * readPct + 0.15 * scrollPct);
     var fill = bar.firstChild;
     if (fill) { fill.style.width = Math.round(pct * 100) + '%'; }
-    bar.className = 'hkf-rbar' + (pct >= 0.995 ? ' full' : '');
-    if (pct >= 0.995 && !RUN.done && RUN.start && now - RUN.start >= 6000 && !blocked()) {
+    bar.className = 'hkf-rbar' + (pct >= COV_NEED ? ' full' : '');
+    if (RUN.key && pct > 0) {
+      var o = st();
+      if (pct > (Number(o.cov[RUN.key]) || 0)) { o.cov[RUN.key] = Math.round(pct * 1000) / 1000; save(o); }
+    }
+    if (pct >= COV_NEED && !RUN.done && RUN.start && now - RUN.start >= 8000 && !blocked()) {
       RUN.done = true;
       finish();
+    } else if (scrollPct >= 0.98 && pct < COV_NEED && !RUN.hinted && RUN.start && now - RUN.start >= 3000) {
+      /* وصل لآخر الصفحة بسرعة: تلميح لطيف، من غير تصفيق ولا XP */
+      RUN.hinted = true;
+      hint('لسه مخلصتش الفصل — كمّل قراءة أو استماع على مهلك 🦊');
     }
   }
   function queue() {
@@ -444,7 +488,7 @@
     if (!readerOn()) { return; }
     var key = chapKey();
     if (!key || RUN.key === key) { return; }
-    RUN = { key: key, ok: 0, ans: 0, xp: 0, start: Date.now(), done: false, seen: {}, shown: RUN.shown };
+    RUN = { key: key, ok: 0, ans: 0, xp: 0, start: Date.now(), done: false, seen: {}, shown: RUN.shown, dwell: {}, lastSample: 0, hinted: false };
     ensureBar();
     queue();
   }
@@ -613,8 +657,13 @@
     }
     return out;
   }
-  function finish() {
+  function finish(opts) {
     if (qs('.hkf-ov')) { return null; }
+    /* لا احتفال من غير إكمال حقيقي (قراءة/استماع فعلي أو تأكيد صريح) */
+    if (!(opts && opts.explicit) && !genuineChapter()) {
+      if (!RUN.hinted) { RUN.hinted = true; hint('لسه مخلصتش الفصل — كمّل قراءة أو استماع على مهلك 🦊'); }
+      return null;
+    }
     /* مودال «خلصت الفصل» ممنوع يطلع وفيه تمرين/كويز مفتوح قدام الطالب */
     try {
       var scr = (document.querySelector('.screen.on') || {}).id || '';
@@ -626,7 +675,10 @@
     var ch = typeof R.ch === 'number' ? R.ch : 0;
     var last = ch >= story.chapters.length - 1;
     var key = story.id + ':' + ch;
-    var o = st(), bonus = last ? XP_ST : XP_CH, gained = (RUN.xp || 0) + bonus;
+    var o = st();
+    if (o.doneCh[key]) { return null; } /* التصفيق والـXP مرة واحدة لكل فصل */
+    o.doneCh[key] = today();
+    var bonus = last ? XP_ST : XP_CH, gained = (RUN.xp || 0) + bonus;
     o.xp += bonus;
     if (last) { o.story[story.id] = today(); }
     save(o);
@@ -732,6 +784,10 @@
     },
     settings: settings,
     finish: finish,
+    chapterCoverage: chapterCoverage,
+    storyCoverage: storyCoverage,
+    genuineChapter: genuineChapter,
+    genuineStory: genuineStory,
     refresh: tick,
     _run: function () { return RUN; }
   };

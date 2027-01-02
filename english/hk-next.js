@@ -160,7 +160,17 @@
       var st = window.R && R.story;
       var last = st && st.chapters && st.chapters.length && R.ch >= st.chapters.length - 1;
       if (!last) return _finish.apply(this, arguments);
-      /* آخر فصل: نسجّل الإتمام بنفسنا ونعرض السلسلة بدل ما نروح لصفحة الكلمات */
+      /* آخر فصل: الإتمام والتصفيق بس لو القصة اتقرت/اتسمعت فعلًا أو المستخدم أكّد صراحة.
+         التخطي لآخر فصل وتشغيله لوحده مش إكمال. */
+      var genuine = (window.HKFUN && HKFUN.genuineStory && HKFUN.genuineStory(st)) ||
+        window.__hkExplicitFinish === st.id;
+      if (!genuine) {
+        try {
+          if (typeof toastMsg === 'function') toastMsg('وصلت لآخر فصل، بس لسه مخلصتش القصة — كمّل قراءة أو استماع 🦊');
+          else if (typeof toast === 'function') toast('لسه مخلصتش القصة — كمّل قراءة أو استماع 🦊');
+        } catch (e) {}
+        return;
+      }
       try {
         if (!window.S) throw new Error('no state');
         S.read = S.read || {}; S.pos = S.pos || {};
