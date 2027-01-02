@@ -171,6 +171,11 @@ function openSheet(word,si,sentence){
   if(!SH.ar&&window.HK_MSA) SH.ar=window.HK_MSA[SH.key]||"";
   if(S.words[SH.key]) SH.ar=S.words[SH.key].ar||SH.ar;
   SH.ctx=sentence||"";
+  /* آخر طبقة: محرك المعاني (hk-word-sense) — بيغطي ~5000 كلمة شائعة،
+     عشان كلمة زي cat/milk تفتح الشيت حتى لو مش في قاموس القصة. */
+  if(!SH.ar){
+    try{ if(window.__hkwSenseResolve){ var rv=window.__hkwSenseResolve(SH.key, SH.ctx||""); if(rv) SH.ar=rv; } }catch(e){}
+  }
   /* قاعدة محمد: كلمة مالهاش معنى مؤكد متفتحش ليها شيت خالص */
   if(!SH.ar){ return; }
   document.getElementById("shWord").textContent=word;
