@@ -34,7 +34,7 @@
     leaves: { n: "ورق شجر", v: "يغادر / يترك", n2: "إجازات" },
     lot:    { n: "كمية / كتير", n2: "ساحة" },
     single: { a: "واحد / فردي", n: "فردي (أغنية)" },
-    back:   { n: "ضهر", v: "يرجع", a: "خلفي", d: "رجوع / تاني" },
+    back:   { n: "ضهر", v: "يرجع", a: "خلفي", d: "يرجع / لورا" },
     draw:   { v: "يرسم / يسحب", n: "تعادل" },
     sound:  { n: "صوت", v: "يبدو / يبان", a: "سليم" },
     train:  { n: "قطر", v: "يتدرّب / يدرّب" },
@@ -760,7 +760,49 @@
     trough: "حوض / معلف", tub: "حوض / بانيو", turnip: "لفت", violet: "بنفسجي / بنفسجة",
     walnut: "جوز", weasel: "ابن عرس", whip: "سوط / يسوط", wig: "باروكة",
     willow: "شجرة الصفصاف", yarn: "خيط غزل / حكاية", yolk: "صفار البيض",
-    dressing: "صوص السلطة / تتبيلة / تضميد", drawer: "درج",
+    dressing: "صوص السلطة / تتبيلة / تضميد", drawer: "درج", piled: "متكوّم / متراكم", pile: "كومة / يكوّم", piles: "أكوام",
+    slowly: "ببطء", stadium: "استاد / ملعب", ghosts: "أشباح (جمع شبح)",
+    quickly: "بسرعة",
+    badly: "وحش / بشكل سيّئ",
+    softly: "بهدوء",
+    loudly: "بصوت عالي",
+    quietly: "بهدوء",
+    happily: "بسعادة",
+    easily: "بسهولة",
+    carefully: "بحذر",
+    finally: "في الآخر",
+    suddenly: "فجأة",
+    probably: "يمكن / غالبًا",
+    usually: "عادةً",
+    rarely: "نادرًا",
+    hardly: "بالكاد / بصعوبة",
+    nearly: "تقريبًا",
+    really: "بجد",
+    sadly: "بحزن",
+    angrily: "بغضب",
+    politely: "بأدب",
+    kindly: "بلطف",
+    bravely: "بشجاعة",
+    honestly: "بصراحة",
+    luckily: "لحسن الحظ",
+    unfortunately: "للأسف",
+    actually: "في الحقيقة",
+    exactly: "بالظبط",
+    immediately: "فورًا",
+    recently: "مؤخرًا",
+    silently: "بصمت",
+    gently: "بلطف",
+    strongly: "بقوة",
+    clearly: "بوضوح",
+    completely: "تمامًا",
+    directly: "مباشرة",
+    properly: "بشكل صحيح",
+    seriously: "بجدية",
+    simply: "ببساطة",
+    slightly: "شوية",
+    surely: "بالتأكيد",
+    truly: "بصدق",
+    widely: "على نطاق واسع",
     is: "يكون / هو", am: "أكون", are: "يكونوا", was: "كان", were: "كانوا", be: "يكون", been: "كان", being: "كائن / يكون",
     bathtub: "بانيو / حوض استحمام",
     closet: "دولاب",
@@ -1486,8 +1528,127 @@
     waiting: "منتظر", tired: "تعبان", published: "منشور", cancelled: "ملغي", canceled: "ملغي",
     broken: "مكسور", hidden: "مخفي", written: "مكتوب", gone: "مشيو / خلص", lost: "ضايع",
     known: "معروف", given: "معطى / متّدى", taken: "متاخد", found: "موجود / اتلقى", made: "معمول",
-    married: "متجوز", dressed: "لابس", surprised: "متفاجئ", worried: "قلقان", pleased: "مبسوط"
+    married: "متجوز", dressed: "لابس", surprised: "متفاجئ", worried: "قلقان", pleased: "مبسوط", piled: "متكوّم", stacked: "متكوّم", heaped: "متكوّم"
   };
+
+
+  /* ---------- ٣ج) الأفعال المركبة: الفعل + حرف الجر بيغيّر المعنى تمامًا ----------
+     pick up ≠ يقطف · put off ≠ يحط · look after ≠ يبص. بنبص على الكلمة اللي بعدها. */
+  var PHRASAL = {
+    "pick up": "يلتقط / يرفع",
+    "pick out": "يختار",
+    "put off": "يأجّل",
+    "put on": "يلبس",
+    "put away": "يرتّب / يحفظ",
+    "put down": "يحطّ",
+    "put up": "ينصب / يستضيف",
+    "take off": "يقلع / يخلع",
+    "take out": "يستخرج / يخرج",
+    "take over": "يتولّى",
+    "take back": "يرجّع",
+    "look after": "يعتني بـ",
+    "look for": "يدوّر على",
+    "look at": "يبص على",
+    "look up": "يدوّر على (في قاموس)",
+    "look out": "خد بالك",
+    "look into": "يحقّق في",
+    "get up": "يصحى / يقوم",
+    "get on": "يركب",
+    "get off": "ينزل من",
+    "get back": "يرجع",
+    "get out": "يخرج",
+    "get over": "يتخطّى",
+    "get along": "يتفاهم",
+    "get in": "يدخل",
+    "get through": "يعدّي / يخلّص",
+    "turn on": "يشغّل",
+    "turn off": "يطفي",
+    "turn up": "يرفع الصوت / يوصل",
+    "turn down": "يوطّي الصوت / يرفض",
+    "turn out": "يطلع في الآخر",
+    "turn into": "يتحوّل لـ",
+    "give up": "يبطّل / يستسلم",
+    "give back": "يرجّع",
+    "give in": "يستسلم",
+    "give out": "يوزّع",
+    "find out": "يكتشف",
+    "go on": "يكمّل",
+    "go out": "يخرج",
+    "go back": "يرجع",
+    "go away": "يمشي",
+    "go over": "يراجع",
+    "go through": "يعدّي في",
+    "come back": "يرجع",
+    "come in": "يدخل",
+    "come out": "يخرج",
+    "come over": "يجي",
+    "come up": "يظهر / يطلع",
+    "run out": "يخلص",
+    "run away": "يهرب",
+    "run into": "يقابل بالصدفة",
+    "break down": "يتعطّل",
+    "break up": "ينفصل",
+    "break in": "يقتحم",
+    "carry on": "يكمّل",
+    "carry out": "ينفّذ",
+    "set up": "يجهّز / ينشئ",
+    "set off": "يبدأ المشوار",
+    "wake up": "يصحى",
+    "throw away": "يرمي",
+    "throw up": "يستفرغ",
+    "try on": "يقيس (هدوم)",
+    "try out": "يجرّب",
+    "work out": "يتمرّن / يحلّ",
+    "grow up": "يكبر",
+    "hurry up": "يستعجل",
+    "cheer up": "يفرح",
+    "clean up": "ينضّف",
+    "shut up": "يسكت",
+    "sit down": "يقعد",
+    "stand up": "يقف",
+    "lie down": "يتمدّد",
+    "slow down": "يهدّي",
+    "calm down": "يهدّي",
+    "write down": "يكتب",
+    "hand in": "يسلّم",
+    "hand out": "يوزّع",
+    "fill in": "يملا",
+    "fill out": "يملا",
+    "check in": "يعمل تشيك إن",
+    "check out": "يمشي من الفندق",
+    "hold on": "يستنى",
+    "hold up": "يعطّل",
+    "show up": "يظهر",
+    "end up": "ينتهي بـ",
+    "figure out": "يفهم",
+    "point out": "يوضّح",
+    "call back": "يرجّع المكالمة",
+    "call off": "يلغي",
+    "cut off": "يقطع",
+    "drop off": "ينزّل / يوصّل",
+    "pay back": "يرجّع فلوس",
+    "save up": "يجمّع فلوس",
+    "take part": "يشارك",
+    "take place": "يحصل",
+    "keep on": "يكمّل",
+    "move on": "يكمّل",
+    "put up with": "يتحمّل",
+    "get rid": "يتخلّص",
+    "make up": "يألّف / يتصالح",
+    "make out": "يفهم بصعوبة",
+    "mix up": "يلخبط",
+    "found out": "يكتشف", "found up": "يكتشف",
+    "came back": "يرجع", "went on": "يكمّل", "went back": "يرجع",
+    "got out": "يخرج", "took out": "يستخرج", "picked up": "يلتقط / يرفع",
+    "gave back": "يرجّع", "kept on": "يكمّل", "ran out": "يخلص", "woke up": "يصحى",
+    "pick on": "يتنمّر على"
+  };
+  function phrasalOf(w, nw) {
+    if (!w || !nw) { return ""; }
+    var k = w + " " + nw;
+    if (PHRASAL[k]) { return PHRASAL[k]; }
+    return "";
+  }
 
   /* ---------- ٤) نوع الكلمة من الجملة ---------- */
   var DET = { a: 1, an: 1, the: 1, my: 1, your: 1, his: 1, her: 1, its: 1, our: 1, their: 1, this: 1, that: 1, these: 1, those: 1, some: 1, any: 1, every: 1, each: 1, no: 1, another: 1, one: 1, two: 1, three: 1, "a's": 1, whose: 1, which: 1, what: 1 };
@@ -1669,6 +1830,11 @@
       for (var ir in IRREG) { if (IRREG[ir] === w || IRREG[ir] === ctxw) { if (inSentence(ir, sentence)) { ctxw = ir; break; } } }
     }
     var p = posInSentence(ctxw, sentence);
+    /* فعل مركّب؟ (pick up · put off · look after) */
+    try {
+      var ph = phrasalOf(w, nextWord(ctxw, sentence));
+      if (ph && S.v) { return ph; }
+    } catch (e) {}
     /* did not even look: even هنا حال (حتى) مش فعل (يسوّي) */
     if (w === "even" && S.d && ctxw === w) {
       var pe = prevWord(ctxw, sentence);
@@ -1683,6 +1849,25 @@
     /* نبع ميه: spring = نبع لو الجملة فيها كلام عن ميه أو بئر */
     if (w === "spring" && S.n2 && /\b(water|river|well|stream|drink|springs|flowing|flows)\b/i.test(String(sentence || ""))) { return S.n2; }
     var pw = prevWord(ctxw, sentence);
+    /* بعد فعل + الاتجاه (back home · go back · come back) = «يرجع» مش «ضهر» */
+    if (S.d && pw) {
+      var pvp = "";
+      try { pvp = String((window.HK_POS || {})[pw] || ""); } catch (e1) { pvp = ""; }
+      var isV = pvp.charAt(0) === "v" || /ed$/.test(pw) || /^(is|was|are|were|be|been)$/.test(pw);
+      if (isV) {
+        var nbk = nextWord(ctxw, sentence);
+        if (!nbk || /^(home|there|here|soon|again|now|then|later|to|into|at|for|with|from|up|down|in|out|off|away)$/.test(nbk)) { return S.d; }
+      }
+    }
+    /* the + كلمة بحرف كبير (زي عنوان «The Country of the Blind») = صفة،
+       مش اسم. الكلمة في العناوين بتتكتب بحرف كبير والمستخدم بيشوفها الأول. */
+    if (S.a && /^(the|a|an)$/.test(pw) && ctxw && ctxw.charAt(0)) {
+      var capw = ctxw.charAt(0).toUpperCase() + ctxw.slice(1);
+      var isCap = false;
+      try { isCap = new RegExp("\\b" + capw + "\\b").test(String(sentence || "")); } catch (e0) { isCap = false; }
+      var nxc = nextWord(ctxw, sentence);
+      if (isCap && (!nxc || !posHasN(nxc))) { return S.a; }
+    }
     var pv = "";
     try { pv = String((window.HK_POS || {})[pw] || ""); } catch (e) { pv = ""; }
     var prevIsVerb = pv.charAt(0) === "v" || !!IRREG[pw] || /ed$/.test(pw) ||
@@ -1943,6 +2128,17 @@
 
     /* (٠أ) تصحيحات مسجّلة بالاسم — بتغلب أي طبقة تانية */
     if (FIX[w]) { return FIX[w]; }
+
+    /* (٠ب) فعل مركّب: pick up · put off · take off · look after · give up …
+       لازم قبل أي قاموس، وإلا القاموس بيرجّع معنى الفعل لوحده. */
+    try {
+      var ph0 = phrasalOf(w, nextWord(w, sentence));
+      if (ph0) { return ph0; }
+      for (var pb = 0; pb < bs.length; pb++) {
+        var ph1 = phrasalOf(bs[pb], nextWord(w, sentence));
+        if (ph1) { return ph1; }
+      }
+    } catch (e) {}
 
     /* (٠) بعد is/was: اسم المفعول أو الفاعل (was closed = مقفول) */
     if (/^(is|was|are|were|be|been|am|isn't|wasn't)$/.test(prevWord(w, sentence))) {
