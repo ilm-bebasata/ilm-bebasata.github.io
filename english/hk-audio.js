@@ -538,7 +538,10 @@
         var fu = window.__hkForceUntimed;
         if (fu === true || (typeof fu === "string" && fu === (R.ch + ":" + si0))) { timed0 = false; }
       } catch (x) {}
-      if (!onWord || isDlg || !timed0) {
+      /* الضغطة على كلمة لازم تفتح شيت الكلمة دايمًا — حتى لو السطر مالوش تسجيل.
+         قبل كده الفرع ده كان بيعترض ضغطة الكلمة في السطور اللي مالهاش توقيت
+         (cat · milk · but · is · why · late · ali) فالشيت مكانش بيفتح خالص. */
+      if (!onWord || isDlg) {
         e.preventDefault(); e.stopPropagation();
         var si = si0;
         var pr = playSentence(R.story, R.ch, si);
