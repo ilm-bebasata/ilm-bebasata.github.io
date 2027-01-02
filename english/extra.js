@@ -329,8 +329,14 @@ function renderCards(){
   speak(w.en||FC.deck[FC.i],"en-US",0.85);
 }
 function flipCard(){FC.flip=!FC.flip;var c=document.getElementById("fcCard");if(c)c.classList.toggle("flip",FC.flip);}
-function cardKnown(){FC.known++;FC.i++;FC.flip=false;renderCards();}
-function cardAgain(){var k=FC.deck.splice(FC.i,1)[0];FC.deck.push(k);FC.flip=false;renderCards();}
+function fcMark(known){
+  try{
+    var key=FC.deck[FC.i];
+    if(key&&window.HK_SRS&&HK_SRS.mark){ HK_SRS.mark(key, known); }
+  }catch(e){}
+}
+function cardKnown(){fcMark(true);FC.known++;FC.i++;FC.flip=false;renderCards();}
+function cardAgain(){fcMark(false);var k=FC.deck.splice(FC.i,1)[0];FC.deck.push(k);FC.flip=false;renderCards();}
 
 /* ============ تشغيل ============ */
 var _go=go;
