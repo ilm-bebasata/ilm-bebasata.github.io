@@ -504,6 +504,10 @@
     "#rText .sent.on .ar{opacity:.95}" +
     "#rText .sent.hk-noaudio{opacity:.55;box-shadow:0 0 0 2px rgba(255,120,120,.35);border-radius:8px}" +
     "#rText .sent.hk-line-say{background:rgba(31,191,160,.16);border-radius:7px;box-shadow:0 0 0 3px rgba(31,191,160,.08)}";
+  /* الكلمة اللي صوتها شغال: خلفية فاتحة + نص غامق مقروء (كان النص بيختفي جوه المستطيل) */
+  var wstyle=document.createElement("style");
+  wstyle.textContent="#rText .w.on,#rText .sent .w.on{background:#ffd9b0!important;color:#1a1206!important;border-radius:5px;box-shadow:none!important;padding:0 1px}";
+  document.head.appendChild(wstyle);
   document.head.appendChild(style);
 
   /* اعتراض زرار «اتكلم» قبل هاندلر app.js */
