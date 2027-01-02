@@ -694,6 +694,23 @@
   }
 
   /* ---------------- الواجهة البرمجية ---------------- */
+  /* تسجيل مراجعة كارت من أي شاشة (فلاش كاردز «أعرفها / راجعها تاني»).
+     قبل كده extra.js كان بيزوّد عدّاد على الشاشة بس، فالجدول ماكانش بيتغيّر خالص:
+     interval/reps/last فاضيين وdue فاضل النهاردة للأبد. */
+  function mark(key, known, day) {
+    if (!C) load();
+    var k = norm(key);
+    if (!k) return null;
+    if (!C.cards[k]) {
+      var words = legacyWords();
+      if (!words[k]) return null;
+      C.cards[k] = newCard(words[k]);
+    }
+    schedule(C.cards[k], !!known, day);
+    persist();
+    return C.cards[k];
+  }
+
   window.HK_SRS = {
     version: VERSION,
     refresh: function () { refresh(); return weekStats(); },
@@ -702,6 +719,7 @@
     isOpen: function () { return S.on; },
     /* الدالة اللي بتحدد الجدول — مكشوفة عشان تتختبر لوحدها */
     schedule: function (card, known, day) { return schedule(card, known, day); },
+    mark: mark,
     knownCount: knownCount,
     dueCount: function () { return dueCards().length; },
     dueKeys: dueCards,
