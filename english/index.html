@@ -877,6 +877,7 @@ body.hk-en .aboutp{text-align:left}
 .ptop #hkUnitLabel{flex:1;min-width:0;text-align:center;font-size:12.5px;font-weight:800;color:#9BB0BA;overflow:hidden;white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding:0 6px}
 </style>
 <script src="hk-safe-actions.js?v=3"></script>
+<script defer src="hk-sheets.js?v=1"></script>
 <link rel="stylesheet" href="hk-theme.css?v=1" id="hkTheme">
 </head>
 <body>
@@ -1062,7 +1063,6 @@ body.hk-en .aboutp{text-align:left}
         <p class="aboutp">القصص كلها مكتوبة عندنا، مش من كتب محمية، وكل مستوى له حصيلة كلمات واضحة تعرف منها إنت فين.</p>
         <p class="aboutp" style="font-size:12px;opacity:.75">مستويات الكلمات على معيار Cambridge. وحصيلة القصص على قايمة NGSL 1.2 (Browne, Culligan &amp; Phillips — CC BY-SA 4.0).</p>
         <p class="aboutp">التطبيق مجاني بالكامل: مفيش اشتراك، ولا حد يومي، ولا إعلانات، ولا تسجيل حساب. كل حاجة (كلماتك وتقدمك) متخزنة على جهازك، ويعمل من غير إنترنت بعد أول زيارة.</p>
-        <p class="aboutp">عايز نسخة للطباعة والمذاكرة أوفلاين؟ فيه حزمة PDF كاملة (430 كلمة + 12 تمرين بإجاباتهم + قصة كاملة) على متجر علم ببساطة: <a href="https://store-7b37b12b.basata.shop/p/hkayat-hzma-mstwa-a1-klmat-tmaryn-qsa" target="_blank" rel="noopener" style="color:#7FB2FF;text-decoration:underline">الحزمة الكاملة (25 ج.م)</a>، وفي <a href="https://store-7b37b12b.basata.shop/p/hkayat-a1-free-sample" target="_blank" rel="noopener" style="color:#7FB2FF;text-decoration:underline">عينة مجانية 3 صفحات</a> تجربها الأول.</p>
         <p class="aboutp">لو حابب تتابعنا أو تسأل عن حاجة:</p>
       </div>
       <div class="quietlinks" style="margin-top:14px">
@@ -2655,7 +2655,7 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 <script defer src="hk-fun.js?v=8"></script>
 <script defer src="hk-order-fix.js?v=4"></script>
 <script defer src="hk-level-fix.js?v=5"></script>
-<script src="hk-build.js?v=242"></script>
+<script src="hk-build.js?v=246"></script>
 <script defer src="hk-story-levels.js?v=2"></script>
 <script defer src="hk-cardbg.js?v=2"></script>
 <script defer src="hk-ui-en.js?v=2"></script>
@@ -2895,7 +2895,7 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
    رسم وبعد load، بنفس ترتيب index.html، وبتنفّذ بالترتيب (async=false).
    كل واحد فيهم بيسجّل شغلُه عند الحاجة، فلما الشاشة تفتح بيلاقي نفسه محمّل. */
 (function(){
-  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "4"], ["hk-stats.js", "6"], ["hk-word-context.js", "6"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-book-covers.js", "2"], ["hk-books-shelf.js", "5"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "13"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "4"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "13"], ["hk-dcard.js", "5"], ["hk-word-all-gloss.js", "1"], ["hk-word-sense.js", "16"], ["hk-word-extra2.js", "5"]];
+  var TAIL=[["chapter-art.js", "2"], ["voa-stories.js", "12"], ["hk-vocab-cefr.js", "2"], ["hk-vocab-forms.js", "2"], ["street.js", "5"], ["hk-dialogue-levels.js", "2"], ["hk-dialogues.js", "4"], ["book-a1.js", "2"], ["book-a2.js", "2"], ["book-b1.js", "2"], ["hk-dialogue-lesson.js", "4"], ["hk-stats.js", "6"], ["hk-word-context.js", "6"], ["hk-ex-types.js", "99"], ["knowlearn.js", "6"], ["guide.js", "4"], ["hk-book-covers.js", "2"], ["hk-books-shelf.js", "5"], ["hk-chapter-session.js", "3"], ["hk-ngsl-stories.js", "3"], ["leveltest.js", "13"], ["hk-listen.js", "99"], ["hk-dialogue-fill.js", "18"], ["hk-read-aloud.js", "21"], ["hk-lib-order.js", "7"], ["hk-quiz-fill.js", "4"], ["hk-msa-gloss.js", "4"], ["hk-gloss-fix.js", "4"], ["hk-story-vocab.js", "22"], ["hk-dialogue-view.js", "2"], ["hk-lib-v2.js", "23"], ["hk-dcards-data.js", "13"], ["hk-dcard.js", "5"], ["hk-word-all-gloss.js", "1"], ["hk-word-sense.js", "18"], ["hk-word-extra2.js", "5"]];
   function load(){
     for(var i=0;i<TAIL.length;i++){
       var s=document.createElement("script");
@@ -2920,6 +2920,10 @@ body.hk-boot #hkBootSk{display:block;min-height:68vh;padding:18px 16px}
 <script defer src="hk-reader-art.js?v=2"></script>
 <script defer src="hk-placement-pro.js?v=1"></script>
 <script defer src="hk-pro.js?v=1"></script>
+<link rel="stylesheet" href="hk-exercise-pro.css?v=1">
+<link rel="stylesheet" href="hk-pro.css?v=1">
+<link rel="stylesheet" href="hk-fun.css?v=1">
+<link rel="stylesheet" href="hk-plan.css?v=1">
 <link rel="stylesheet" href="hk-story-form.css?v=1">
 <script defer src="hk-story-form.js?v=3"></script>
 <script defer src="hk-quests.js?v=1"></script>
