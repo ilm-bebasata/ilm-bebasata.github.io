@@ -54,7 +54,20 @@
     document.body.appendChild(el);
     $('hkcStart').onclick = function () {
       if (this.disabled) return; this.disabled = true;
-      var id = pendingId; closeCover(); if (origOpen) origOpen(id);
+      var id = pendingId;
+      closeCover();
+      /* «ابدأ الحكاية» لازم تفتح القارئ فعلًا. سلسلة الـwrappers على
+         window.openStory بتتكسر لما أكتر من موديول يلفّها، فبنجرّب بالترتيب:
+         startStory (مدخل القارئ في app.v5) → النسخة الخام → اللي اتخزن. */
+      var openers = [window.startStory, window.__hkRawStartStory, window.__hkRawOpenStory, origOpen];
+      for (var i = 0; i < openers.length; i++) {
+        var fn = openers[i];
+        if (typeof fn !== 'function') continue;
+        try { fn.call(window, id); return; }
+        catch (e) { try { console.error('hkcStart: opener ' + i + ' failed', e); } catch (x) {} }
+      }
+      try { console.error('hkcStart: مفيش دالة تفتح القصة', { id: id, hasStart: typeof window.startStory }); } catch (x) {}
+      this.disabled = false;
     };
     $('hkcClose').onclick = closeCover;
     $('hkcShare').onclick = function () { shareStory(st); };
