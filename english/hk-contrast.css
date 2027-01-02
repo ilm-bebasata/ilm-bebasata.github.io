@@ -90,3 +90,50 @@ html[data-theme="night"] .nav,html[data-theme="forest"] .nav,body.hk-night .nav{
 html[data-theme="night"] .nav button,body.hk-night .nav button{color:#CFE8DF!important}
 html[data-theme="night"] .nav button.on,body.hk-night .nav button.on{color:#FFB59A!important}
 html[data-theme="night"] .foxbubble,body.hk-night .foxbubble{background:#FFF3D6!important;color:#073B3A!important}
+
+/* ===== لوحة ألوان موحدة (build 244) — 60-30-10 =====
+   60% كريمي دافي، 30% تركوازي عميق، 10% مرجاني/كهرماني، بنفسجي بلمسة.
+   كروت باستيل بنص حبر غامق بدل كتل مشبعة، تدرجات من نفس العيلة. */
+:root{--hkp-cream:#FFF7EA;--hkp-teal:#0B5563;--hkp-teal2:#0E7C86;--hkp-coral:#E4572E;
+--hkp-amber:#F2B705;--hkp-violet:#6C5CE7;--hkp-ink:#14332F}
+html,body{background:linear-gradient(180deg,#FFF7EA 0,#FDF1DC 55%,#EAF6F3 100%)!important;color:var(--hkp-ink)!important}
+.top,.rhead,.ptop{background:linear-gradient(120deg,#083F4A,#0B5563 60%,#0E7C86)!important;color:#FFF7EA!important}
+.brand,.top .brand{color:#CDEBE6!important}
+.hkwow-hero{background:linear-gradient(125deg,#083F4A,#0B5563 58%,#0E7C86)!important;color:#FFF7EA!important}
+.hkwow-hero p{color:#E6F4F1!important}
+.hkwow-cta{background:#FFF7EA!important;color:#B33A1F!important;box-shadow:0 6px 0 #F2B705!important}
+.unitbanner{background:linear-gradient(120deg,#0B5563,#0E7C86)!important;color:#FFF7EA!important;box-shadow:0 8px 0 #083F4A,0 20px 36px rgba(11,85,99,.30)!important}
+.unitbanner span{color:#E6F4F1!important}
+.hkwow-featured{background:linear-gradient(120deg,#FFF1D6,#FFE3C2)!important;color:var(--hkp-ink)!important;box-shadow:0 9px 0 #F0D9AE,0 22px 40px rgba(180,120,40,.22)!important}
+.hkwow-featured p{color:#5A4632!important}
+.primary,.startbtn,.checkbtn,.play,.hkd-btn,.guidebtn{background:linear-gradient(180deg,#E4572E,#C7431F)!important;color:#FFFFFF!important;box-shadow:0 6px 0 #9C3418,0 16px 28px rgba(228,87,46,.30)!important}
+/* كروت ملونة باستيل + حبر غامق */
+.hkdelight-card{color:var(--hkp-ink)!important;border:2px solid rgba(11,85,99,.10)}
+.hkdelight-card h3,.hkdelight-card p,.hkdelight-card span{color:var(--hkp-ink)!important}
+.hkdelight .c1{background:linear-gradient(135deg,#FFE8D6,#FFD9BE)!important}
+.hkdelight .c2{background:linear-gradient(135deg,#E7E3FF,#D9D2FF)!important}
+.hkdelight .c3{background:linear-gradient(135deg,#D9F2EE,#C2EAE3)!important}
+.hkdelight .c4{background:linear-gradient(135deg,#FFF3C4,#FFE89A)!important}
+.hkdelight button{background:#0B5563!important;color:#FFF7EA!important;box-shadow:0 5px 0 #083F4A!important}
+.hkbadges span{background:rgba(255,255,255,.75)!important;color:var(--hkp-ink)!important}
+.hkicon{background:rgba(255,255,255,.8)!important}.hkicon svg{stroke:#0B5563!important}
+/* مستويات متناسقة: تدرج تركوازي→مرجاني→بنفسجي هادي */
+.lvl.a1 .badge{background:#2E7D5B!important}.lvl.a2 .badge{background:#0E7C86!important}
+.lvl.b1 .badge{background:#0B5563!important}.lvl.b2 .badge{background:#3D5A99!important}
+.lvl.c1 .badge{background:#6C5CE7!important}.lvl.c2 .badge{background:linear-gradient(120deg,#6C5CE7,#8E44AD)!important}
+.pathlist:before{background:repeating-linear-gradient(180deg,#0E7C86 0 18px,transparent 18px 34px)!important}
+.foxbubble{background:#FFF3C4!important;border-color:#F2B705!important;color:#14332F!important}
+.nav button.on{color:#C7431F!important}
+/* ليلي غني: تركوازي عميق/كحلي */
+html[data-theme="night"] body,html[data-theme="forest"] body,body.hk-night{
+  background:linear-gradient(180deg,#07272E 0,#0A3238 50%,#0D2138 100%)!important;color:#FFF7EA!important}
+html[data-theme="night"] .hkdelight .c1,body.hk-night .hkdelight .c1{background:linear-gradient(135deg,#4A2C1A,#5C3520)!important}
+html[data-theme="night"] .hkdelight .c2,body.hk-night .hkdelight .c2{background:linear-gradient(135deg,#2E2A5C,#3A3470)!important}
+html[data-theme="night"] .hkdelight .c3,body.hk-night .hkdelight .c3{background:linear-gradient(135deg,#0E3D3A,#114A45)!important}
+html[data-theme="night"] .hkdelight .c4,body.hk-night .hkdelight .c4{background:linear-gradient(135deg,#4A3D10,#5C4C14)!important}
+html[data-theme="night"] .hkdelight-card,body.hk-night .hkdelight-card,
+html[data-theme="night"] .hkdelight-card h3,body.hk-night .hkdelight-card h3,
+html[data-theme="night"] .hkdelight-card p,body.hk-night .hkdelight-card p,
+html[data-theme="night"] .hkdelight-card span,body.hk-night .hkdelight-card span{color:#FFF7EA!important}
+html[data-theme="night"] .hkwow-featured,body.hk-night .hkwow-featured{background:linear-gradient(120deg,#3A2E14,#4A3A18)!important;color:#FFF7EA!important}
+html[data-theme="night"] .hkwow-featured p,body.hk-night .hkwow-featured p{color:#F5E6C8!important}
