@@ -25,6 +25,7 @@
     book:   { n: "كتاب", v: "يحجز" },
     rose:   { n: "وردة", v: "ارتفع / طلع" },
     ring:   { n: "خاتم", v: "يرن / يتصل" },
+    beat:   { v: "يهزم", n: "ضربة" },
     watch:  { n: "ساعة يد", v: "يراقب / يتفرج" },
     light:  { n: "نور", a: "خفيف / فاتح", v: "يولّع" },
     right:  { a: "صح", n: "حق / يمين" },
@@ -90,6 +91,14 @@
     plan:   { n: "خطة", v: "يخطط" },
     plant:  { n: "نبتة / مصنع", v: "يزرع" },
     post:   { n: "بريد / منصب", v: "ينشر" },
+    bound:  { a: "متجه إلى", v: "يربط / يقفز", n: "حدود" },
+    stable: { n: "إسطبل", a: "مستقر / ثابت" },
+    court:  { n: "ملعب / محكمة", v: "يتودد" },
+    firm:   { a: "ثابت / جامد", n: "شركة" },
+    bow:    { n: "فيونكة / ربطة", v: "ينحني", n2: "مقدمة القارب" },
+    live:   { v: "يعيش", a: "مباشر / حيّ" },
+    grave:  { a: "جاد / متجهّم", n: "قبر" },
+    pupil:  { n: "تلميذ / بؤبؤ" },
     pound:  { n: "جنيه / رطل", v: "يدق" },
     present: { n: "هدية / الحاضر", a: "موجود", v: "يقدّم" },
     press:  { v: "يدوس / يضغط", n: "صحافة" },
@@ -105,7 +114,7 @@
     row:    { n: "صف / مشاجرة", v: "يجدّف" },
     rule:   { n: "قاعدة", v: "يحكم" },
     rush:   { v: "يستعجل", n: "زحمة" },
-    safe:   { a: "آمن", n: "خزنة" },
+    safe:   { a: "آمن", n: "خزنة", d: "a" },
     scale:  { n: "ميزان / حجم" },
     season: { n: "موسم / فصل" },
     seat:   { n: "كرسي / مكان", v: "يقعد حد" },
@@ -124,7 +133,7 @@
     stage:  { n: "مسرح / مرحلة" },
     stand:  { v: "يقف", n: "كشك" },
     start:  { v: "يبدأ", n: "بداية" },
-    state:  { n: "حالة / ولاية", v: "يقول" },
+    state:  { n: "حالة / ولاية", v: "يذكر / يصرّح" },
     stay:   { v: "يفضل / يقعد", n: "إقامة" },
     step:   { n: "خطوة / درجة", v: "يخطي" },
     stick:  { n: "عصاية", v: "يلزق" },
@@ -201,6 +210,10 @@
     pool:   { n: "حمام سباحة / بركة", v: "يجمع (فلوس)" },
     bark:   { n: "نباح / لحاء الشجر", v: "ينبح" },
     seal:   { n: "فقمة / ختم", v: "يختم / يقفل" },
+    bear:   { n: "دب", v: "يستحمل / يتحمل" },
+    shed:   { n: "سقيفة / مخزن", v: "يسقط / يبكي" },
+    lean:   { n: "العجاف (لحم)", v: "يتسند / يميل", a: "نحيف / عجاف" },
+    minute: { n: "دقيقة", a: "صغير جدًا / دقيق" },
     sole:   { n: "نعل", a: "وحيد / الوحيد" },
     practice: { n: "تمرين", v: "يتمرن" },
     prize:  { n: "جايزة" },
@@ -221,6 +234,38 @@
 
   /* ---------- ١ب) كلمات القصص اللي مش في أي قاموس ---------- */
   var EXTRA = {
+    "ash": "رماد", "paste": "معجون / يلصق", "mice": "فئران",
+    "pasted": "يلصق", "pastes": "يلصق", "pasting": "يلصق", "ashes": "رماد",
+    "businessman": "رجل أعمال", "businesswoman": "سيدة أعمال", "club": "نادي", "stadium": "استاد",
+    "steak": "ستيك / شريحة لحم", "rob": "يسرق", "stall": "كشك", "stir": "يقلّب / يحرّك",
+    "strawberry": "فراولة", "stressful": "مقلق / متعب نفسيًا", "stripe": "خط / شريط",
+    "studio": "استوديو", "stylish": "أنيق", "host": "مضيف / يستضيف", "import": "يستورد / واردات",
+    "liberty": "حرية", "stab": "يطعن", "stain": "بقعة / يبقّع", "statistics": "إحصائيات",
+    "steadily": "بثبات", "steam": "بخار", "steel": "فولاذ / صلب", "steer": "يوجّه / يقود",
+    "steering": "توجيه / عجلة القيادة", "stepfather": "زوج الأم", "stimulate": "يحفّز",
+    "stool": "كرسي بدون ظهر", "storey": "دور / طابق", "stormy": "عاصف",
+    "straightforward": "بسيط / مباشر", "strain": "إجهاد / يجهد", "strengthen": "يقوّي",
+    "stunning": "مذهل", "theme": "موضوع / فكرة رئيسية", "triangle": "مثلث", "virtual": "افتراضي",
+    "zip": "سحّاب / يغلق بسحّاب", "liberation": "تحرير", "stability": "استقرار",
+    "staircase": "سلّم / درج", "stamina": "تحمّل / قوة", "starve": "يتضور جوعًا",
+    "statistic": "رقم إحصائي", "statistical": "إحصائي", "stereotype": "صورة نمطية",
+    "strategic": "استراتيجي", "striker": "مهاجم", "strip": "شريط / يخلع",
+    "clumsiness": "عدم رشاقة", "outstay": "يبقى أكتر من اللازم", "premium": "علاوة / مميز",
+    "stagger": "يترنح", "stake": "حصة / عمود", "stance": "موقف / وقفة", "standpoint": "وجهة نظر",
+    "stardom": "نجومية / شهرة", "starvation": "جوع شديد", "stereotypical": "نمطي",
+    "stimulus": "محفّز", "stitch": "غرزة / يحيك", "strap": "حزام / يربط",
+    "strategically": "باستراتيجية", "strenuous": "شاق", "strive": "يجتهد",
+    "structural": "إنشائي / هيكلي", "stumble": "يتعثر", "stunned": "مصدوم", "stupidity": "غباء",
+    "flavor": "نكهة", "humor": "مرح / فكاهة", "jewelry": "مجوهرات", "offense": "إساءة / جريمة",
+    "catalog": "كتالوج / فهرس", "fulfill": "ينفّذ / يحقّق", "enroll": "يسجّل",
+    "browser": "متصفح", "script": "نص / سيناريو",
+    "dependable": "يُعتمد عليه", "litotes": "تعبير تهكمي", "covid": "كوفيد",
+    "yep": "أيوة", "nope": "لأ", "uh": "إمم", "um": "إمم", "huh": "هاه؟",
+    "c'mon": "يلا", "ma'am": "سيدة (احترام)", "cuz": "لأن (عامية)", "y'all": "أنتم (عامية)",
+    "im": "أنا", "ive": "أنا عندي", "youre": "أنت", "theyre": "هم",
+    "isnt": "مش / ليس", "arent": "مش", "wasnt": "ما كانش", "werent": "ما كانوش",
+    "wouldnt": "ما كانش هـ", "couldnt": "ما قدرش", "shouldnt": "ماينفعش",
+    "havent": "لسه ما", "hasnt": "لسه ما", "aint": "مش",
     "rung": "درجة السلم", "original": "أصلي / أصلي مش صورة", "signal": "إشارة",
     "client": "عميل", "association": "جمعية", "passenger": "راكب", "bit": "قطعة / شوية",
     "metre": "متر", "meter": "عداد / متر", "exchange": "تبادل / يستبدل", "tax": "ضريبة",
@@ -271,6 +316,10 @@
 
   /* ---------- ٣) جذور الكلمة ---------- */
   var NO_LEMMA = { hardly: 1, once: 1, tough: 1, only: 1, early: 1, likely: 1, lonely: 1, lovely: 1, friendly: 1, silly: 1, ugly: 1, easy: 1, busy: 1 };
+  /* كلمات بتخلص بـ ing أو ed ومش أفعال (spring · thing · ring · shed · red) */
+  var NOT_ING = { spring: 1, springs: 1, thing: 1, things: 1, ring: 1, rings: 1, bring: 1, brings: 1, sing: 1, sings: 1, king: 1, kings: 1, wing: 1, wings: 1, string: 1, strings: 1, swing: 1, morning: 1, evenings: 1, evening: 1, during: 1, ceiling: 1, nothing: 1, something: 1, everything: 1, anything: 1, building: 1, wedding: 1, meeting: 1, ending: 1, feeling: 1, meaning: 1 };
+  var NOT_ED = { bed: 1, beds: 1, red: 1, shed: 1, sheds: 1, need: 1, needs: 1, feed: 1, feeds: 1, seed: 1, seeds: 1, speed: 1, hundred: 1, sacred: 1, wicked: 1, naked: 1, hatred: 1, hundred2: 0 };
+  function isVerbForm(w) { return (/ed$/.test(w) && !NOT_ED[w]) || (/ing$/.test(w) && !NOT_ING[w]); }
   function bases(w) {
     var out = [w];
     if (NO_LEMMA[w]) { return out; }
@@ -289,12 +338,42 @@
     return out;
   }
 
+  /* ---------- ٣أ) تصحيحات مباشرة قبل أي طبقة تانية ----------
+     مداخل كانت مترجمة غلط في طبقات تانية (كلاي (اسم) · se = حد ذاتها). */
+  var FIX = {
+    clay: "طين / صلصال", skiff: "قارب صغير", tassel: "شرابة", marcher: "متظاهر",
+    winkle: "حلزون بحري", bray: "نهيق", wax: "شمع", steam: "بخار",
+    ghost: "شبح", quilt: "لحاف / بطانية مبطنة", geese: "إوز (جمع أوزة)", goose: "أوزة",
+    ledge: "حرف / حافة بارزة", ledges: "حروف / حواف بارزة", mom: "ماما", halfway: "في منتصف الطريق",
+    firefly: "اليراعة (حشرة)", "i'm": "أنا", "i'll": "هـ / سوف", children: "أطفال", said: "قال",
+    seed: "بذرة", seeds: "بذور", seedling: "شتلة",
+    beer: "بيرة", user: "مستخدم", wing: "جناح", deer: "غزال", weed: "حشيشة / عشب ضار", upper: "أعلى"
+  };
+  function isPlaceholder(v) { return /^اسم علم( \(|$)/.test(String(v || "").trim()); }
+  function nameOf(v) {
+    var m = /^(.+?)\s*\((اسم|فعل|صفة|حال|ظرف|جمع)\)$/.exec(String(v || ""));
+    if (!m) { return v; }
+    return "اسم علم (" + m[1] + ")";
+  }
+
+  /* ---------- ٣ب) بعد is/was: اسم المفعول/الفاعل مش المصدر ----------
+     was closed = كان مقفول (مش «يقفل»)، is standing = واقف. */
+  var PART = {
+    closed: "مقفول", open: "مفتوح", opened: "مفتوح", standing: "واقف", sitting: "قاعد",
+    going: "رايح", coming: "جاي", removed: "متشال", finished: "منتهي", covered: "متغطي",
+    moved: "متحرك", used: "مستخدم", signed: "موقّع", smiling: "مبتسم", wearing: "لابس",
+    waiting: "منتظر", tired: "تعبان", published: "منشور", cancelled: "ملغي", canceled: "ملغي",
+    broken: "مكسور", hidden: "مخفي", written: "مكتوب", gone: "مشيو / خلص", lost: "ضايع",
+    married: "متجوز", dressed: "لابس", surprised: "متفاجئ", worried: "قلقان", pleased: "مبسوط"
+  };
+
   /* ---------- ٤) نوع الكلمة من الجملة ---------- */
-  var DET = { a: 1, an: 1, the: 1, my: 1, your: 1, his: 1, her: 1, its: 1, our: 1, their: 1, this: 1, that: 1, these: 1, those: 1, some: 1, any: 1, every: 1, each: 1, no: 1, another: 1, one: 1, two: 1, three: 1, "a's": 1 };
+  var DET = { a: 1, an: 1, the: 1, my: 1, your: 1, his: 1, her: 1, its: 1, our: 1, their: 1, this: 1, that: 1, these: 1, those: 1, some: 1, any: 1, every: 1, each: 1, no: 1, another: 1, one: 1, two: 1, three: 1, "a's": 1, whose: 1, which: 1, what: 1 };
   var SUBJ = { i: 1, you: 1, we: 1, they: 1, he: 1, she: 1, it: 1, who: 1, that: 1 };
   var AUX = { to: 1, will: 1, would: 1, can: 1, could: 1, should: 1, must: 1, may: 1, might: 1, do: 1, does: 1, did: 1, not: 1, "don't": 1, "doesn't": 1, "didn't": 1, "won't": 1, "can't": 1, "couldn't": 1, "shouldn't": 1, have: 1, has: 1, had: 1, am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, please: 1, then: 1, and: 1, so: 1, but: 1, if: 1, when: 1, because: 1 };
   var BE = { am: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, "isn't": 1, "wasn't": 1, "aren't": 1, "weren't": 1 };
   var DEG = { very: 1, so: 1, too: 1, quite: 1, really: 1, more: 1, most: 1, less: 1, extremely: 1, pretty: 1, almost: 1, nearly: 1 };
+  var ADV = { still: 1, already: 1, just: 1, always: 1, often: 1, never: 1, usually: 1, sometimes: 1, also: 1, almost: 1, nearly: 1 };
 
   function prevWord(w, sentence) {
     var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
@@ -304,12 +383,122 @@
     return before[before.length - 1] || "";
   }
 
+  function prevWord2(w, sentence) {
+    var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+    var i = s.indexOf(" " + w + " ");
+    if (i < 0) { return ""; }
+    var before = s.slice(0, i).trim().split(/\s+/);
+    return before[before.length - 2] || "";
+  }
+
   function nextWord(w, sentence) {
     var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
     var i = s.indexOf(" " + w + " ");
     if (i < 0) { return ""; }
     var after = s.slice(i + w.length + 2).trim().split(/\s+/);
     return after[0] || "";
+  }
+
+  /* ---------- ٤ب) السياق هو اللي يكسب: تقييم لكل معنى ----------
+     القاعدة القديمة كانت بتاخد المعنى الأشهر لو مفيش قرينة بنيوية واضحة.
+     الجديد: بنقيّم كل معنى (اسم/فعل/صفة) بنقط من الكلمة اللي قبل واللي بعد،
+     واللي ياخد أعلى نقط بفارق واضح هو اللي يكسب. الأشهر يبقى آخر خيار بس. */
+  var PREP = { in: 1, on: 1, at: 1, of: 1, for: 1, with: 1, from: 1, by: 1, into: 1, over: 1, under: 1, above: 1, below: 1, between: 1, behind: 1, before: 1, after: 1, during: 1, without: 1, about: 1, against: 1, across: 1, along: 1, around: 1, through: 1, near: 1, off: 1, onto: 1, upon: 1, toward: 1, towards: 1, inside: 1, outside: 1, than: 1, per: 1 };
+  var PRON = { i: 1, you: 1, we: 1, they: 1, he: 1, she: 1, it: 1, who: 1, him: 1, them: 1, us: 1, me: 1, someone: 1, somebody: 1, anyone: 1, everyone: 1, nobody: 1, something: 1, nothing: 1, everything: 1, anything: 1 };
+  var MODAL = { to: 1, will: 1, would: 1, can: 1, could: 1, should: 1, must: 1, may: 1, might: 1, do: 1, does: 1, did: 1, not: 1, "don't": 1, "doesn't": 1, "didn't": 1, "won't": 1, "can't": 1, cannot: 1, "couldn't": 1, "shouldn't": 1, "isn't": 1, "wasn't": 1, "aren't": 1, "weren't": 1, please: 1, never: 1, always: 1, often: 1, just: 1, still: 1, already: 1, also: 1, usually: 1, sometimes: 1 };
+  var MOTION = { go: 1, goes: 1, went: 1, gone: 1, turn: 1, turns: 1, turned: 1, walk: 1, walks: 1, walked: 1, move: 1, moves: 1, moved: 1, head: 1, heads: 1, headed: 1, drive: 1, drove: 1, come: 1, came: 1, look: 1, looks: 1, looked: 1, step: 1, steps: 1, stepped: 1, point: 1, points: 1, pointed: 1, face: 1, faces: 1, faced: 1 };
+  var NUMW = { one: 1, two: 1, three: 1, four: 1, five: 1, six: 1, seven: 1, eight: 1, nine: 1, ten: 1, eleven: 1, twelve: 1, thirteen: 1, fourteen: 1, fifteen: 1, sixteen: 1, seventeen: 1, eighteen: 1, nineteen: 1, twenty: 1, thirty: 1, forty: 1, fifty: 1, sixty: 1, seventy: 1, eighty: 1, ninety: 1, hundred: 1, thousand: 1, million: 1, first: 1, second: 1, third: 1, few: 1, several: 1, many: 1 };
+
+  /* نوع الكلمة اللي جنبها: بنعتمد على أول حرف في HK_POS (الأكثر شيوعاً أولاً) */
+  function cls(w) {
+    if (!w) { return ""; }
+    if (DET[w] || NUMW[w]) { return "t"; }
+    if (PREP[w]) { return "p"; }
+    if (PRON[w]) { return "r"; }
+    if (BE[w]) { return "b"; }
+    if (DEG[w]) { return "d"; }
+    if (MODAL[w]) { return "v"; }
+    var c = "";
+    try { c = String((window.HK_POS || {})[w] || "").charAt(0); } catch (e) { c = ""; }
+    if (c === "n" || c === "v" || c === "a" || c === "d" || c === "p" || c === "r" || c === "t" || c === "m") { return c; }
+    return "";
+  }
+
+  function posHasN(w) {
+    var p2 = "";
+    try { p2 = String((window.HK_POS || {})[w] || ""); } catch (e) { p2 = ""; }
+    return p2.indexOf("n") >= 0;
+  }
+
+  function sensesOf(w) {
+    if (SENSES[w]) { return SENSES[w]; }
+    var bs = bases(w);
+    for (var i = 0; i < bs.length; i++) { if (SENSES[bs[i]]) { return SENSES[bs[i]]; } }
+    return null;
+  }
+
+  /* نقط لكل معنى من الكلمة اللي قبل واللي بعد. فاضي = مفيش قرينة كفاية */
+  function ctxPos(w, sentence) {
+    var S = sensesOf(w);
+    if (!S) { return ""; }
+    var pw = prevWord(w, sentence);
+    var nw = nextWord(w, sentence);
+    var sc = { n: 0, v: 0, a: 0 };
+    function add(k, v) { if (S[k]) { sc[k] += v; } }
+    var pc = cls(pw);
+    var nc = cls(nw);
+
+    /* الكلمة اللي قبل */
+    if (pc === "t") { add("n", 3); }
+    else if (pc === "p") { add("n", 4); }
+    else if (pc === "r") { add("v", 3); }
+    else if (MODAL[pw]) { add("v", 3); }
+    else if (pc === "b") { add("a", 3); add("v", 1); }
+    else if (pc === "d") { add("a", 3); }
+    else if (pc === "a") { add("n", 2); }
+    else if (pc === "n") { add("v", 2); }
+    else if (pc === "v") { add("a", 1); add("n", 1); }
+    if (MOTION[pw] && /^(right|left|north|south|east|west|straight|forward|back|up|down|inside|outside)$/.test(w)) { add("n", 2); }
+    /* a gold ring · the old house: أداة + صفة + الكلمة = اسم */
+    var p2w = prevWord2(w, sentence);
+    if (p2w && DET[p2w] && pc !== "t") { add("n", 5); }
+
+    /* الكلمة اللي بعد */
+    if (nw) {
+      if (nc === "t") { if (pc === "n" && !DET[pw]) { add("n", 3); } else { add("v", 2); } }
+      else if (nc === "p") { if (pc === "t" || pc === "p" || pc === "a") { add("n", 2); } else { add("v", 2); } }
+      else if (nc === "n") { add("a", 2); }
+      else if (nc === "v") { add("n", 2); }
+    }
+
+    /* أداة + الكلمة + اسم = صفة (a fair deal · a kind teacher) */
+    if (pc === "t" && S.a && nw && !PREP[nw] && !BE[nw] && !DET[nw] && !MODAL[nw] && !NUMW[nw] && posHasN(nw)) { add("a", 3); }
+    if (pc === "t" && S.a && NUMW[nw] && posHasN(nextWord(nw, sentence))) { add("a", 3); }
+
+    /* a fair deal · a light room: بعد a/an والكلمة قبل اسم = صفة */
+    if ((pw === "a" || pw === "an") && S.a && nw && nc !== "p" && nc !== "b" && nc !== "d" && nc !== "" && (posHasN(nw) || nc === "v" || nc === "a")) { add("a", 4); }
+
+    /* شكل الكلمة نفسها */
+    if (/ed$/.test(w) && !NOT_ED[w] && S.v) { add("v", 2); }
+    if (/ing$/.test(w) && !NOT_ING[w] && S.v && pc !== "t") { add("v", 1); }
+    if (!pw && S.v && inSentence(w, sentence)) { add("v", 1); }   /* أمر في أول الجملة */
+
+    var best = "", bs2 = -1, second = -1;
+    var ks = ["n", "v", "a"];
+    for (var i = 0; i < ks.length; i++) {
+      var k = ks[i];
+      if (!S[k]) { continue; }
+      if (sc[k] > bs2) { second = bs2; bs2 = sc[k]; best = k; }
+      else if (sc[k] > second) { second = sc[k]; }
+    }
+    if (best && bs2 >= 3 && bs2 - second >= 1) { return best; }
+    return "";
+  }
+
+  /* الكلمة موجودة فعلًا في الجملة؟ (لو مش موجودة منعاملها كأول الجملة) */
+  function inSentence(w, sentence) {
+    var s = " " + String(sentence || "").toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+    return s.indexOf(" " + w + " ") >= 0;
   }
 
   function posInSentence(w, sentence) {
@@ -322,57 +511,97 @@
     var prev2 = before[before.length - 2] || "";
     var next = after[0] || "";
     if (BE[prev]) { return "be"; }
+    if (BE[prev2] && ADV[prev]) { return "be"; }   /* the winter is still cold */
     if (DEG[prev] && !DET[prev2]) { return "a"; }
     if (AUX[prev] || SUBJ[prev] || (SUBJ[prev2] && AUX[prev])) { return "v"; }
-    if (DET[prev]) { return "n"; }
+    if (DET[prev]) {
+      if (prev === "that" && !next && SENSES[w] && SENSES[w].v) { return "v"; }
+      var cpd = ctxPos(w, sentence); if (cpd) { return cpd; } return "n";
+    }
     var pc2 = "";
     try { pc2 = String((window.HK_POS || {})[prev] || ""); } catch (e) { pc2 = ""; }
     if (DET[prev2] && !next && pc2.charAt(0) === "a") { return "n"; }   /* a red rose. (مش the water rose) */
     if (IRREG[w]) { return "v"; }                 /* the sun rose over … */
-    if (/ed$|ing$/.test(w)) { return "v"; }
+    if (isVerbForm(w)) { return "v"; }
     if (/ly$/.test(prev)) { return "a"; }
     /* حرف جر بعد الكلمة مش دليل اسم (Prices fall in winter) — الأداة قبلها هي الدليل */
-    return "";
+    return ctxPos(w, sentence);
   }
 
-  function senseOf(w, sentence) {
+  function senseOf(w, sentence, probe) {
     var S = SENSES[w];
     if (!S) { return ""; }
-    var p = posInSentence(w, sentence);
+    var ctxw = probe || w;
+    /* لو الكلمة نفسها مش في الجملة (المضغوطة مضارع/جذر) ندوّر على صيغة موجودة فعلًا */
+    if (sentence && !inSentence(ctxw, sentence)) {
+      var b2 = bases(ctxw);
+      for (var bi = 1; bi < b2.length; bi++) { if (inSentence(b2[bi], sentence)) { ctxw = b2[bi]; break; } }
+      if (!inSentence(ctxw, sentence)) {
+        var infl = [ctxw + "ed", ctxw + "d", ctxw + "s", ctxw + "ing", ctxw + "es"];
+        for (var ii = 0; ii < infl.length; ii++) { if (inSentence(infl[ii], sentence)) { ctxw = infl[ii]; break; } }
+      }
+    }
+    var p = posInSentence(ctxw, sentence);
     /* What does this word mean? — بعد does / did / do = فعل */
     if (S.v && /\b(does|did|do|doesn't|didn't|don't)\b/i.test(String(sentence || "").split(w)[0] || "")) {
       var tail = String(sentence || "").split(new RegExp("\\b" + w + "\\b"))[0] || "";
       if (/\b(does|did|do|doesn't|didn't|don't)\b\s*(this|that|the|your|his|her|these|those)?\s*(\w+\s*){0,3}$/i.test(tail)) { return S.v; }
     }
     /* نبع ميه: spring = نبع لو الجملة فيها كلام عن ميه أو بئر */
-    if (w === "spring" && S.n2 && /(water|river|well|stream|drink|springs|flow)/i.test(String(sentence || ""))) { return S.n2; }
-    var pw = prevWord(w, sentence);
+    if (w === "spring" && S.n2 && /\b(water|river|well|stream|drink|springs|flowing|flows)\b/i.test(String(sentence || ""))) { return S.n2; }
+    var pw = prevWord(ctxw, sentence);
     var pv = "";
     try { pv = String((window.HK_POS || {})[pw] || ""); } catch (e) { pv = ""; }
-    var prevIsVerb = pv.indexOf("v") >= 0 || !!IRREG[pw] || /ed$/.test(pw) ||
+    var prevIsVerb = pv.charAt(0) === "v" || !!IRREG[pw] || /ed$/.test(pw) ||
       /^(is|was|are|were|be|been|look|looks|looked|seem|seems|seemed|feel|feels|felt|go|goes|went|sound|sounds|sounded|taste|tastes|tasted)$/.test(pw);
     /* went fine · looked calm: بعد فعل = صفة (بس لما مفيش قرينة أوضح) */
     if (!p && S.a && prevIsVerb) { return S.a; }
     /* last year / last night: قبل اسم وقت = صفة */
-    if (!p && S.a && /^(year|years|month|week|day|night|summer|winter|spring|autumn|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(nextWord(w, sentence))) { return S.a; }
+    if (!p && S.a && /^(year|years|month|week|day|night|summer|winter|spring|autumn|time|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/.test(nextWord(ctxw, sentence))) { return S.a; }
     /* nothing left / no charge left: بعد اسم وآخر الجملة = صفة */
-    if (!p && S.a && !nextWord(w, sentence) && !DET[pw]) { return S.a; }
+    if (!p && S.a && !nextWord(ctxw, sentence) && pv.indexOf("n") >= 0 && !/^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|a|an|the|few|several|many|some|any|every|each|another|no)$/.test(pw)) { return S.a; }
     /* a kind teacher: أداة + الكلمة + اسم = صفة */
     /* Fine. — الكلمة أول جملة بحرف كبير ومفيش بعدها اسم = صفة */
     if (w === "fine" && !pw) { return S.a; }
+    if (!pw && S.a && /^(enough|too|very|so)$/.test(nextWord(ctxw, sentence))) { return S.a; }
     /* kind: noun بس في «a kind of» */
-    if (w === "kind" && nextWord(w, sentence) !== "of") { return S.a || S.n; }
+    if (w === "kind" && nextWord(ctxw, sentence) !== "of") { return S.a || S.n; }
     /* أمر في أول الجملة: Draw the curtains / Sound the alarm = فعل */
-    if (!pw && S.v) { return S.v; }
+    if (!pw && S.v && inSentence(ctxw, sentence)) { return S.v; }
+    /* note: ورقة نقدية */
+    if (w === "note" && /\b(worth|pounds?|dollars?|euros?|banknote)\b/i.test(String(sentence || ""))) { return "ورقة نقدية"; }
     /* بعد فاعل وقبل صفة: the plan sounds good = فعل */
     if (!p && S.v) {
-      var na = nextWord(w, sentence);
-      var ac = "";
-      try { ac = String((window.HK_POS || {})[na] || ""); } catch (e) { ac = ""; }
-      if (na && ac.indexOf("a") >= 0 && ac.indexOf("n") < 0) { return S.v; }
+      var na = nextWord(ctxw, sentence);
+      if (cls(na) === "a") { return S.v; }
     }
     /* a figure of 20 / per cent = رقم */
     if (w === "figure" && /(percent|per cent|\d|figures|sales|price)/i.test(String(sentence || ""))) { return "رقم"; }
+    /* state: كلام عن بلد/حكومة = الدولة */
+    if (w === "state" && S.n) {
+      if (/\b(country|countries|government|nation|states|border|president|army|law|built|owns|pays|said)\b/i.test(String(sentence || ""))) { return "الدولة"; }
+      var nst = nextWord(ctxw, sentence);
+      if (cls(nst) === "v") { return "الدولة"; }
+    }
+    /* lean: بعد don't / cannot = فعل · قبل اسم = صفة */
+    if (w === "lean" && S.v) {
+      if (/^(don't|doesn't|didn't|not|cannot|can|to|will|must|should)$/.test(pw)) { return S.v; }
+      var nl = nextWord(ctxw, sentence);
+      if (/^(on|against|over|towards|toward|back|forward|in|into)$/.test(nl)) { return S.v; }
+      var lc = "";
+      lc = cls(nl);
+      if (S.a && /^(meat|body|years|face|muscle|build|frame)$/.test(nl)) { return S.a; }
+      if (S.a && lc === "n") { return S.a; }
+    }
+    /* bear: بعد the وقبل فعل ماضي = الدب · بعد فاعل = يستحمل */
+    if (w === "bear" && S.n) {
+      if (/^(cannot|can|can't|could|must|will|would|should|may|might|to|not)$/.test(pw)) { return S.v; }
+      var nb = nextWord(ctxw, sentence);
+      if (DET[pw] || /ed$/.test(nb) || /^(slept|ate|ran|walked|stood|sat|lay|came|went)$/.test(nb)) { return S.n; }
+      if (cls(nb) === "v") { return S.n; }
+    }
+    /* minute: بعد was/is = صفة (صغير جدًا) */
+    if (w === "minute" && S.a && /^(is|was|are|were|be|been|very|so|too)$/.test(pw)) { return S.a; }
     /* seal: فقمة في سياق البحر · ختم غير كده */
     if (w === "seal" && S.n) {
       if (/\b(sea|swim|swam|swimming|boat|ocean|water|beach|fish|ice)\b/i.test(String(sentence || ""))) { return "فقمة"; }
@@ -388,16 +617,64 @@
       if (/(phone|battery|charger|power|electric)/i.test(String(sentence || ""))) { return "شحن"; }
       if (/(court|judge|police|crime|murder|accuse)/i.test(String(sentence || ""))) { return "تهمة"; }
     }
+    /* near miss */
+    if (w === "miss" && /near miss/i.test(String(sentence || ""))) { return "حادثة كادت تقع"; }
+    /* bound: for/to = متجه · غير كده = مجلّد / مربوط */
+    if (w === "bound" && S.a) {
+      if (/ed$/.test(ctxw)) { return S.v || S.a; }
+      var nbd = nextWord(ctxw, sentence);
+      if (/^(for|to|towards|toward)$/.test(nbd)) { return "متجه إلى"; }
+      return "مجلّد / مربوط";
+    }
+    /* cost: قبل less/more = فعل */
+    if (w === "cost" && S.v && /^(less|more|much|than|about|around)$/.test(nextWord(ctxw, sentence))) { return S.v; }
+    /* court: بلاط ملكي */
+    if (w === "court" && /(\bking\b|\bqueen\b|royal|palace|man of the court|lords?)/i.test(String(sentence || ""))) { return "بلاط"; }
+    /* bank: نهر/ميه = ضفة · فلوس = بنك */
+    if (w === "bank" && S.n) {
+      if (/\b(river|water|lake|sea|boat|swim|swam|sat|fishing|stream|banks?)\b/i.test(String(sentence || "")) && /\b(bank|banks)\b/i.test(String(sentence || ""))) { if (/\b(river|water|lake|sea|boat|swim|swam|sat|fishing|stream)\b/i.test(String(sentence || ""))) { return "ضفة"; } }
+      return "بنك";
+    }
+    /* right: بعد فعل حركة = يمين */
+    if (w === "right" && S.n && MOTION[pw]) { return "يمين"; }
+    /* bow: شعر = فيونكة · قارب = مقدمة القارب */
+    if (w === "bow" && S.n) {
+      if (/ed$/.test(ctxw)) { return S.v || S.n; }
+      if (/\b(hair|head|ribbon|neck|shoes?|gift|present)\b/i.test(String(sentence || ""))) { return "فيونكة / ربطة"; }
+      if (S.n2 && /\b(boat|ship|deck|sail|row|canoe)\b/i.test(String(sentence || ""))) { return S.n2; }
+      return "فيونكة / ربطة";
+    }
+    /* live: تلفزيون/ماتش = مباشر */
+    if (w === "live" && S.a && /\b(tv|television|match|game|broadcast|show|stream|streaming|air|radio|news)\b/i.test(String(sentence || ""))) { return "مباشر"; }
+    /* beat: قلب/طبل = يدق · ماتش = يهزم */
+    if (w === "beat" && S.v) {
+      if (/\b(heart|drum|drums|pulse|wings?|fast|loud|beating)\b/i.test(String(sentence || ""))) { return "يدق"; }
+    }
+    /* pupil: كلام عن عين = بؤبؤ · غير كده = تلميذ */
+    if (w === "pupil" && S.n) {
+      if (/\b(eye|eyes|wide|dark|light|fear|see|look|stare|dilat\w*)\b/i.test(String(sentence || ""))) { return "بؤبؤ"; }
+      return "تلميذ";
+    }
+    /* court: تنس/كرة = ملعب · قاضي/قانون = محكمة */
+    if (w === "court" && S.n) {
+      if (/(tennis|basketball|volleyball|ball|played|playing|game|match|net)/i.test(String(sentence || ""))) { return "ملعب"; }
+      if (/(judge|law|lawyer|trial|case|crime|police|guilty|witness|prosecution|jury|appeal|ruling|permission|legal|sentenc)/i.test(String(sentence || ""))) { return "محكمة"; }
+      return "ملعب / محكمة";
+    }
+    /* post: جواب/رسالة = يرسل · صورة/خبر على النت = ينشر */
+    if (w === "post" && S.v) {
+      if (/(letter|mail|parcel|package|card|gift|envelope)/i.test(String(sentence || ""))) { return "يرسل"; }
+    }
     /* field of medicine = مجال · field of wheat = حقل */
     if (w === "field" && S.n) {
       if (/(wheat|corn|rice|grass|crop|cows|sheep|flowers|trees|farm)/i.test(String(sentence || ""))) { return "حقل"; }
       return "مجال";
     }
     /* بعد الكلمة حرف جر أو ظرف ومفيش اسم بعدها = فعل (Prices fall in winter) */
-    if (!p && S.v && /^(in|of|to|at|on|for|with|from|by|into|over|under|up|down|again|out|off|back|away)$/.test(nextWord(w, sentence))) { return S.v; }
+    if (!p && S.v && /^(in|of|to|at|on|for|with|from|by|into|over|under|up|down|again|out|off|back|away)$/.test(nextWord(ctxw, sentence))) { return S.v; }
     /* match: a football match = اسم · the colours match = فعل */
     if (w === "match" && S.v) {
-      var nm = nextWord(w, sentence);
+      var nm = nextWord(ctxw, sentence);
       if (DET[pw] || /^(football|final|first|last|big|small|next|second|third|cup|boxing|tennis|return)$/.test(pw)) { return S.n; }
       if (!nm || /^(the|a|an|with|to|in|at|for)$/.test(nm) === false || !nm) { return S.v; }
       return S.v;
@@ -406,41 +683,28 @@
     if (w === "left" && /^(go|goes|went|turn|turns|turned|look|looks|looked|walk|walks|walked|move|moves|moved)$/.test(pw)) { return S.n || S.a || ""; }
     /* left في آخر جملة/قبل and بعد اسم = فاضل */
     if (w === "left" && S.a) {
-      var nl = nextWord(w, sentence);
+      var nl = nextWord(ctxw, sentence);
       if ((!nl || nl === "and" || nl === "but" || nl === "or") && !DET[pw] && !/^(he|she|it|they|we|i|you)$/.test(pw)) { return S.a; }
     }
     /* the last minute: أداة + الكلمة + اسم بعدها = صفة (مش لما الكلمة في آخر الجملة) */
-    if (p === "n" && !S.n && S.a) {
-      var nx3 = nextWord(w, sentence);
-      var nc3 = "";
-      try { nc3 = String((window.HK_POS || {})[nx3] || ""); } catch (e) { nc3 = ""; }
-      if (nx3 && nc3.indexOf("n") >= 0) { return S.a; }
-      p = "";
-    }
+    if (p === "n" && !S.n && S.a) { return S.a; }   /* the last two pages · a quiet place */
     /* kind eyes / kind teacher: الكلمة قبل اسم = صفة */
     if (!p && S.a) {
-      var nx2 = nextWord(w, sentence);
-      if (nx2) {
-        var nc2 = "";
-        try { nc2 = String((window.HK_POS || {})[nx2] || ""); } catch (e) { nc2 = ""; }
-        if (nc2.indexOf("n") >= 0 && nc2.indexOf("v") < 0) { return S.a; }
-      }
+      var nx2 = nextWord(ctxw, sentence);
+      if (nx2 && cls(nx2) === "n") { return S.a; }
     }
     if (S.a && p === "n") {
-      var nx = nextWord(w, sentence);
-      if (nx) {
-        var nc = "";
-        try { nc = String((window.HK_POS || {})[nx] || ""); } catch (e) { nc = ""; }
-        if (nc.indexOf("n") >= 0) { p = "a"; }
-      }
+      var nx = nextWord(ctxw, sentence);
+      if (nx && cls(nx) === "n" && cls(pw) !== "p") { p = "a"; }
     }
     if (p === "be") { return (S.a || S.v || S.n || ""); }
     if (p === "v" && S.v) { return S.v; }
     if (p === "a" && S.a) { return S.a; }
     if (p === "n" && S.n) { return S.n; }
     /* فعل شاذ (rose / fell / broke) بعد فاعل = فعل، مش اسم */
-    if (!p && IRREG[w] && S.v) { return S.v; }
-    /* مفيش قرينة واضحة: الاسم لو موجود، وإلا الفعل */
+    if (!p && IRREG[ctxw] && S.v) { return S.v; }
+    /* مفيش قرينة خالص: المعنى الافتراضي المسجّل، وبعده الاسم/الفعل/الصفة */
+    if (S.d && S[S.d]) { return S[S.d]; }
     return S.n || S.v || S.a || "";
   }
 
@@ -482,19 +746,28 @@
     var all = window.HK_ALL_GLOSS || {};
     var bs = bases(w);
 
+    /* (٠) بعد is/was: اسم المفعول أو الفاعل (was closed = مقفول) */
+    if (/^(is|was|are|were|be|been|am|isn't|wasn't)$/.test(prevWord(w, sentence))) {
+      if (PART[w]) { return PART[w]; }
+      for (var pi2 = 0; pi2 < bs.length; pi2++) { if (PART[bs[pi2]]) { return PART[bs[pi2]]; } }
+    }
+
     /* (أ) الكلمات المشتركة اللي ليها أكتر من معنى: الجملة هي اللي تحدد */
     var sen = senseOf(w, sentence);
     if (sen) { return sen; }
     /* نفس الكلمة في صيغة تانية (sounds → sound · figures → figure) */
     for (var si = 0; si < bs.length; si++) {
-      if (bs[si] !== w && SENSES[bs[si]]) { var sen2 = senseOf(bs[si], sentence); if (sen2) { return sen2; } }
+      if (bs[si].length < 3) { continue; }
+      if (bs[si] !== w && SENSES[bs[si]]) { var sen2 = senseOf(bs[si], sentence, w); if (sen2) { return sen2; } }
     }
+
+    if (FIX[w]) { return FIX[w]; }
 
     /* (ب) معنى القصة نفسها */
     if (gloss[w]) { return gloss[w]; }
 
     /* (ج) قاموس كل القصص */
-    if (all[w]) { return all[w]; }
+    if (all[w] && !isPlaceholder(all[w])) { return nameOf(all[w]); }
 
     /* (د) القواميس العامة */
     var banks = [window.HK_MSA, window.HK_AR_BASE, window.HK_AR_EXTRA, window.HK_POS_CLOSED];
@@ -508,15 +781,17 @@
     /* (هـ) الجذر في كل الطبقات */
     for (var i = 0; i < bs.length; i++) {
       var k = bs[i];
-      if (k === w) { continue; }
+      if (k === w || k.length < 3) { continue; }
       if (gloss[k]) { return gloss[k]; }
-      if (all[k]) { return all[k]; }
+      if (all[k] && !isPlaceholder(all[k])) { return nameOf(all[k]); }
       for (var b2 = 0; b2 < banks.length; b2++) {
         if (banks[b2] && banks[b2][k]) { return banks[b2][k]; }
       }
+      if (FIX[k]) { return FIX[k]; }
       if (EXTRA[k]) { return EXTRA[k]; }
       try { if (window.HK_WORD_EXTRA2 && window.HK_WORD_EXTRA2[k]) { return window.HK_WORD_EXTRA2[k]; } } catch (e) {}
     }
+    if (all[w] && isPlaceholder(all[w])) { return "اسم علم (اسم شخص أو مكان)"; }
     return "";
   }
 
