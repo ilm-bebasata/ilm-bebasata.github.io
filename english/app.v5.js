@@ -1131,6 +1131,11 @@ function nextChapter(){
   renderChapter(); window.scrollTo(0,0);
 }
 document.getElementById("rNext").addEventListener("click",nextChapter);
+/* مراجع خام ثابتة: موديولات كتير بتلفّ window.openStory، فلازم يبقى فيه
+   مرجع مضمون للدالة الأصلية (زرار «ابدأ الحكاية» في hk-story-form بيعتمد عليه). */
+try { window.__hkRawOpenStory = openStory; } catch (e) {}
+try { if (typeof startStory === 'function') window.__hkRawStartStory = startStory; } catch (e) {}
+
 /* كليك الكلمة متربط على المستند (event delegation) مش على #rText،
    عشان أي قصة بتعيد بناء حاوية النص ما تفقدش الربط. */
 document.addEventListener("click",function(e){
