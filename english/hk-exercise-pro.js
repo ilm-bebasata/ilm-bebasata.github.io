@@ -498,8 +498,18 @@
     return q;
   }
 
+  /* الاستماع اختياري دايمًا: تخطيه مش غلطة ومش بيقفل أي تقدم */
+  function isListeningType(type) {
+    return type === 'listen-word' || type === 'listen-sentence' || type === 'dictation';
+  }
+  function summarize(items, correct, skipped) {
+    var total = Math.max(0, (items || []).length - (skipped || 0));
+    return { correct: correct || 0, total: total, skipped: skipped || 0,
+             complete: true };
+  }
   var api = {
     build: build, verify: verify, matchingPairs: matchingPairs,
+    isListeningType: isListeningType, summarize: summarize,
     recordMistake: recordMistake, clearMistake: clearMistake, mistakes: mistakes,
     keywords: keywords, sentences: sentences,
     RATES: RATES, PAUSES: PAUSES, TYPES: TYPES, SET_ORDER: SET_ORDER
@@ -591,7 +601,7 @@
       if (typeof toast === 'function') toast('مفيش تمارين جاهزة دلوقتي 🦊 افتح قصة وخلّص فصل، وهنجهّز تمارينها');
       return;
     }
-    var idx = 0, correct = 0, missed = [], judgedThis = false;
+    var idx = 0, correct = 0, skipped = 0, missed = [], judgedThis = false;
     if (!document.getElementById('hkExProWrapCSS')) {
       var wst = document.createElement('style'); wst.id = 'hkExProWrapCSS';
       wst.textContent = '#hkExPro *{overflow-wrap:break-word}';
@@ -620,11 +630,13 @@
       if (opts.onFinish) { var cb = opts.onFinish; opts.onFinish = null; try { cb(); } catch (e) {} }
       bar.style.width = '100%';
       meta.textContent = '';
-      var msg = correct === items.length ? 'مجموعة كاملة من غير غلطة! 🌟' :
-        correct >= items.length * 0.6 ? 'شغل جميل! الغلطات اتسجلت عشان تراجعها الجلسة الجاية.' :
+      var sum = summarize(items, correct, skipped);
+      var msg = sum.total && correct === sum.total ? 'مجموعة كاملة من غير غلطة! 🌟' :
+        sum.total && correct >= sum.total * 0.6 ? 'شغل جميل! الغلطات اتسجلت عشان تراجعها الجلسة الجاية.' :
         'بداية شجاعة 🦊 — الغلطات دي هي خطة جلستك الجاية.';
       body.innerHTML = '<div class="hkxp-fb good">🦊 ' + esc(msg) +
-        '<br><b>' + correct + ' / ' + items.length + '</b> صح</div>';
+        '<br><b>' + correct + ' / ' + sum.total + '</b> صح' +
+        (skipped ? '<br>تخطيت ' + skipped + ' استماع — الاستماع اختياري، من غير أي عقاب 💛' : '') + '</div>';
       if (missed.length && !opts.isReview) {
         body.appendChild(btn('📌 راجع غلطاتك دلوقتي (' + missed.length + ')', 'teal', function () {
           runSession(missed.slice(), '📌 مراجعة أخطائك', { isReview: true });
@@ -701,6 +713,17 @@
       else if (item.type === 'matching') { showMatching(item, fb); }
       else if (item.type === 'production') { showProduction(item, fb); }
       body.appendChild(fb);
+      if (isListeningType(item.type)) {
+        body.appendChild(btn('تخطي — الاستماع اختياري 💛', 'ghost', function () {
+          if (judgedThis) return;
+          judgedThis = true; skipped++; stopAudio();
+          if (idx + 1 >= items.length && opts.onFinish) {
+            var cb3 = opts.onFinish; opts.onFinish = null;
+            try { cb3(); } catch (e) {}
+          }
+          next();
+        }));
+      }
     }
     function showMcq(item, fb) {
       var picked = null, wrap = document.createElement('div');

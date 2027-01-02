@@ -108,6 +108,20 @@
   }
 
   /* ---------- الرسم ---------- */
+  /* الاستماع اختياري: التخطي بيعدّي التمرين من غير ما يتحسب غلط ولا يقفل الدرس */
+  function skipListening(box) {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (typeof feedback === 'function') { feedback(true, 'تخطيت الاستماع — هو اختياري دايمًا 💛', box); }
+    if (typeof continueBtn === 'function') { continueBtn(box); }
+    else if (typeof nextExercise === 'function') { nextExercise(); }
+  }
+  function skipBtnHtml() {
+    return '<button class="checkbtn" id="hkExSkipListen" style="margin:6px 0 10px">تخطي — الاستماع اختياري 💛</button>';
+  }
+  function wireSkip(box) {
+    var b = box.querySelector('#hkExSkipListen');
+    if (b) { b.onclick = function () { b.disabled = true; skipListening(box); }; }
+  }
   function score(it, ok, box) {
     try { LES.all = LES.all || { correct: 0, total: 0, wrong: [] }; LES.all.total++; } catch (e) {}
     if (ok) { try { LES.correct++; LES.all.correct++; } catch (e) {} }
@@ -169,11 +183,12 @@
     if (it.type === 'listen') {
       var lo = it.options.map(function (o, i) { return '<button class="opt" data-i="' + i + '" dir="ltr">' + o + '</button>'; }).join('');
       box.innerHTML = head() + '<div class="qtext">اسمع الكلمة واختارها</div>' +
-        '<button class="checkbtn" id="hkExPlay" style="margin:6px 0 10px">🔊 اسمع تاني</button>' +
+        '<button class="checkbtn" id="hkExPlay" style="margin:6px 0 10px">🔊 اسمع تاني</button>' + skipBtnHtml() +
         '<div class="opts">' + lo + '</div><div class="fb" id="fb"></div>' +
         '<button class="checkbtn" id="checkMcq" disabled>تحقق</button>';
       var playBtn = box.querySelector('#hkExPlay');
       if (playBtn) { playBtn.onclick = function () { speak(it.w); }; }
+      wireSkip(box);
       setTimeout(function () { speak(it.w); }, 220);
       var lp = null;
       box.querySelectorAll('.opt').forEach(function (b3) {
@@ -199,12 +214,13 @@
     }
     /* spell */
     box.innerHTML = head() + '<div class="qtext">اسمع الكلمة واكتبها صح</div>' +
-      '<button class="checkbtn" id="hkExPlay2" style="margin:6px 0 10px">🔊 اسمع تاني</button>' +
+      '<button class="checkbtn" id="hkExPlay2" style="margin:6px 0 10px">🔊 اسمع تاني</button>' + skipBtnHtml() +
       '<input class="hkl-in" id="hkSpellIn" type="text" dir="ltr" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="اكتب الكلمة اللي سمعتها" style="width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:inherit;margin:4px 0 10px">' +
       '<div class="fb" id="fb"></div><button class="checkbtn" id="checkSpell">تحقق</button>';
     var inp = box.querySelector('#hkSpellIn');
     var pb = box.querySelector('#hkExPlay2');
     if (pb) { pb.onclick = function () { speak(it.w); }; }
+    wireSkip(box);
     setTimeout(function () { speak(it.w); try { inp.focus(); } catch (e) {} }, 240);
     var sb = box.querySelector('#checkSpell');
     function checkSpell() {
@@ -234,5 +250,5 @@
     };
   }
 
-  window.HKEXT = { v: 1, build: build, pool: pool };
+  window.HKEXT = { v: 2, build: build, pool: pool, skipListening: skipListening };
 })();

@@ -149,16 +149,23 @@
       };
     });
   }
+  /* الاستماع اختياري: تخطيه (pick = -1) بيخرجه من المقام ومن حد النجاح،
+     والشهادة بتتاخد من غيره. النجاح 75% من اللي اتجاوب فعلًا. */
   function scoreTest(items, picks) {
-    var bySkill = {}, correct = 0;
-    SKILLS.forEach(function (s) { bySkill[s] = { ok: 0, total: 0 }; });
+    var bySkill = {}, correct = 0, answered = 0, skippedListening = 0;
+    SKILLS.forEach(function (s) { bySkill[s] = { ok: 0, total: 0, skipped: 0 }; });
     items.forEach(function (it, i) {
+      var skipped = it.skill === 'listening' && (picks[i] == null || picks[i] < 0);
+      if (skipped) { skippedListening++; bySkill[it.skill].skipped++; return; }
+      answered++;
       bySkill[it.skill].total++;
       if (picks[i] === it.answer) { correct++; bySkill[it.skill].ok++; }
     });
+    var need = Math.ceil(answered * 0.75);
     return {
-      correct: correct, total: items.length, bySkill: bySkill,
-      passed: correct >= PASS
+      correct: correct, total: answered, answered: answered,
+      skippedListening: skippedListening, need: need, bySkill: bySkill,
+      passed: answered > 0 && correct >= need
     };
   }
 
@@ -183,7 +190,7 @@
     all[level] = {
       best: Math.max(prevBest, correct),
       last: correct, total: total,
-      passed: prev.passed === true || prevBest >= PASS || !!result.passed,
+      passed: prev.passed === true || (Number(prev.total) >= TOTAL && prevBest >= PASS) || !!result.passed,
       attempts: Math.max(0, Math.floor(Number(prev.attempts)) || 0) + 1,
       at: prevAt
     };
@@ -370,8 +377,7 @@
     }).join('');
     sheet(
       headHtml('🏁 اختبار نهاية المستوى',
-        '12 سؤالًا قصيرًا: مفردات وقواعد وقراءة واستماع. النجاح من ' + PASS +
-        ' — ولو ما عدّيتش المرة دي، عادي جدًا: راجع وارجع وقت ما تحب، مفيش قلوب ولا عقاب 🦊') +
+        '12 سؤالًا قصيرًا: مفردات وقواعد وقراءة، واستماع اختياري تقدر تتخطاه. النجاح 75% من اللي تجاوبه — والشهادة بتتاخد من غير استماع. ولو ما عدّيتش المرة دي، عادي جدًا: راجع وارجع وقت ما تحب، مفيش قلوب ولا عقاب 🦊') +
       '<div class="hket-row" role="group" aria-label="المستوى">' + chips + '</div>' +
       (saved
         ? '<p class="hket-sub">آخر نتيجة في ' + esc(level) + ': <b>' + saved.last + '/' + saved.total +
@@ -411,6 +417,8 @@
           '<button type="button" class="hket-chip" data-slow="1">🐢 بالراحة</button></div>'
         : '') +
       '<p class="hket-q" dir="ltr" lang="en">' + esc(it.q) + '</p>' +
+      (it.skill === 'listening'
+        ? '<button type="button" class="hket-ghost" data-skip="1">تخطي — الاستماع اختياري 💛</button>' : '') +
       '<div data-opts="1">' + it.options.map(function (o, i) {
         return '<button type="button" class="hket-opt" data-opt="' + i +
           '" dir="ltr" lang="en">' + esc(o) + '</button>';
@@ -428,6 +436,16 @@
     Array.prototype.forEach.call(rootEl.querySelectorAll('[data-opt]'), function (b) {
       b.onclick = function () { answer(+b.getAttribute('data-opt')); };
     });
+    var skipB = rootEl.querySelector('[data-skip]');
+    if (skipB) { skipB.onclick = function () { skipListening(); }; }
+  }
+  function skipListening() {
+    if (!session || session.answered) { return; }
+    session.answered = true;
+    session.picks[session.idx] = -1; /* متخطي: برّه المقام وحد النجاح */
+    try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {}
+    var last = session.idx + 1 >= session.items.length;
+    if (last) { finish(); } else { session.idx++; viewQuestion(); }
   }
   function answer(pick) {
     if (!session || session.answered) { return; }
@@ -455,15 +473,16 @@
     var result = scoreTest(session.items, session.picks);
     var saved = saveResult(session.level, result);
     var level = session.level;
-    var missed = session.items.filter(function (it, i) { return session.picks[i] !== it.answer; });
+    var missed = session.items.filter(function (it, i) { return session.picks[i] != null && session.picks[i] >= 0 && session.picks[i] !== it.answer; });
     var skillsHtml = SKILLS.map(function (s) {
       var b = result.bySkill[s];
-      return '<div class="hket-skill">' + esc(SKILL_AR[s]) + ': ' + b.ok + '/' + b.total +
-        (b.ok === b.total ? ' 🌟' : '') + '</div>';
+      return '<div class="hket-skill">' + esc(SKILL_AR[s]) + ': ' +
+        (b.total ? b.ok + '/' + b.total : 'اختياري — اتخطى 💛') +
+        (b.total && b.ok === b.total ? ' 🌟' : '') + '</div>';
     }).join('');
     var msg = result.passed
       ? '🎉 عدّيت مستوى ' + level + '! حكّاوي فخور بيك — شهادتك جاهزة تحت.'
-      : result.correct >= PASS - 2
+      : result.correct >= result.need - 2
         ? '💪 قريب أوي! راجع اللي فاتك تحت وجرّب تاني وقت ما تحب — إنت على بعد خطوة.'
         : '🦊 بداية شجاعة! اللي فاتك تحت هو خطة مراجعتك، والاختبار موجود دايمًا لما تجهز.';
     sheet(

@@ -99,6 +99,7 @@
       '<button id="hkqWrite" class="alt">✍️ اكتب بنفسك</button>' +
       '<button id="hkqPlan">🗓️ خطة أسبوعي</button>' +
       '<button id="hkqCards" class="alt">🖨️ كلمات القصة للطباعة</button>' +
+      '<button id="hkqPod">🎧 بودكاست حكايات (اختياري)</button>' +
       '<button id="hkqExit">🎓 اختبار نهاية المستوى</button>' +
       '<button id="hkqCert" class="alt">🏅 شهادة مستواي</button>' +
       '<div class="why">📚 خلصت <b>' + m.done + '</b> قصة' + (m.next ? ' — الإنجاز الجاي عند <b>' + m.next + '</b> قصة' : ' — إنت أسطورة حكايات!') + '<br>' +
@@ -110,6 +111,15 @@
     $('hkqWrite').onclick = function () { if (window.HKWritingPro) HKWritingPro.open(); };
     $('hkqPlan').onclick = function () { if (window.HKWeekPlan) HKWeekPlan.open(); };
     $('hkqCards').onclick = function () { if (window.HKFlashcardsPrint) HKFlashcardsPrint.open(); };
+    $('hkqPod').onclick = function () {
+      if (window.HKPodcast) { HKPodcast.open(); return; }
+      /* تحميل كسول: البودكاست مش في أول تحميل، وبيتخزن أوفلاين من أول فتح */
+      var s = document.createElement('script');
+      s.src = 'hk-podcast.js?v=1';
+      s.onload = function () { if (window.HKPodcast) HKPodcast.open(); };
+      s.onerror = function () { if (typeof toast === 'function') toast('البودكاست محتاج نت أول مرة بس 🦊'); };
+      document.head.appendChild(s);
+    };
     $('hkqExit').onclick = function () { if (window.HKExitTest) HKExitTest.open(); };
     $('hkqCert').onclick = function () { certificate(); };
   }

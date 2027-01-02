@@ -251,8 +251,15 @@
 
   function answerItem(st, item, chosen) {
     if (!st || !item || LEVELS.indexOf(item.level) < 0 || SKILLS.indexOf(item.skill) < 0) return false;
-    if (chosen !== -1 && chosen !== null && chosen !== undefined &&
+    if (chosen !== -1 && chosen !== -2 && chosen !== null && chosen !== undefined &&
         (typeof chosen !== 'number' || chosen < 0 || chosen >= (item.options || []).length)) chosen = -1;
+    /* الاستماع اختياري: chosen = -2 تخطي — لا بيحرّك التقدير ولا بيتحسب «مش عارف» */
+    if (chosen === -2 && item.skill === 'listening') {
+      st.skillAsked[item.skill]++;
+      st.used[BANK.indexOf(item)] = 1;
+      st.asked.push({ item: item, chosen: -2, ok: false, dontKnow: false, skipped: true });
+      return false;
+    }
     var dontKnow = (chosen === -1 || chosen === null || chosen === undefined);
     var ok = !dontKnow && chosen === item.answer;
     var itemLevel = LEVELS.indexOf(item.level);
@@ -276,8 +283,12 @@
     return ok;
   }
 
+  function effectiveAsked(st) {
+    return st.asked.filter(function (a) { return !a.skipped; }).length;
+  }
   function shouldStop(st) {
-    var n = st.asked.length;
+    var n = effectiveAsked(st);
+    if (st.asked.length >= MAX_ITEMS + 8) { return true; } /* سقف أمان مع التخطيات */
     if (n >= MAX_ITEMS) { return true; }
     if (n < MIN_ITEMS) { return false; }
     /* نقف بدري لو التقدير ثابت وبعيد عن حدود مستوى */
@@ -285,10 +296,11 @@
   }
 
   function confidenceOf(st) {
-    var n = st.asked.length;
+    var n = effectiveAsked(st);
     if (!n) { return 0; }
     var dk = 0, consistent = 0;
     st.asked.forEach(function (a) {
+      if (a.skipped) { return; }
       if (a.dontKnow) { dk++; }
       var lv = LEVELS.indexOf(a.item.level);
       /* إجابة «متسقة» لو صح في مستوى <= التقدير أو غلط في مستوى أعلى منه */
@@ -331,13 +343,14 @@
     var idx = levelIndexOfTheta(st.theta);
     var level = LEVELS[idx];
     var conf = confidenceOf(st);
-    var correct = 0, dk = 0;
+    var correct = 0, dk = 0, skipped = 0;
     var skills = {};
-    SKILLS.forEach(function (s) { skills[s] = { asked: 0, correct: 0, dontKnow: 0, level: null }; });
+    SKILLS.forEach(function (s) { skills[s] = { asked: 0, correct: 0, dontKnow: 0, skipped: 0, level: null }; });
     st.asked.forEach(function (a) {
+      var sk = skills[a.item.skill];
+      if (a.skipped) { skipped++; sk.skipped++; return; }
       if (a.ok) { correct++; }
       if (a.dontKnow) { dk++; }
-      var sk = skills[a.item.skill];
       sk.asked++; if (a.ok) { sk.correct++; } if (a.dontKnow) { sk.dontKnow++; }
     });
     SKILLS.forEach(function (s) {
@@ -360,7 +373,8 @@
           : 'إنت في أول ' + level + ' — ابدأ من أول المستوى ومتستعجلش على اللي بعده.')
         : '',
       correct: correct,
-      total: st.asked.length,
+      total: effectiveAsked(st),
+      skippedListening: skipped,
       dontKnow: dk,
       skills: skills,
       canDo: CAN_DO[level].slice(),
@@ -371,7 +385,7 @@
         return {
           level: a.item.level, skill: a.item.skill, q: a.item.q, say: a.item.say || null,
           options: a.item.options.slice(), answer: a.item.answer,
-          chosen: a.chosen, ok: a.ok, dontKnow: a.dontKnow, why: a.item.why
+          chosen: a.chosen, ok: a.ok, dontKnow: a.dontKnow, skipped: !!a.skipped, why: a.item.why
         };
       }),
       at: new Date().toISOString()
@@ -499,7 +513,7 @@
       var hist = readHistory();
       var last = hist.length ? hist[0] : null;
       var h = '<h2>اختبار تحديد المستوى</h2>';
-      h += '<p class="sub">حوالي ' + MIN_ITEMS + '–' + MAX_ITEMS + ' سؤال في المفردات والقواعد والقراءة والاستماع. الأسئلة بتتظبط على إجاباتك: تصعب لما تجاوب صح وتسهل لما تغلط. لو مش عارف، دوس «مش عارف» — ده بيساعدنا نحدد مستواك بدقة أكتر من التخمين.</p>';
+      h += '<p class="sub">حوالي ' + MIN_ITEMS + '–' + MAX_ITEMS + ' سؤال في المفردات والقواعد والقراءة والاستماع. الأسئلة بتتظبط على إجاباتك: تصعب لما تجاوب صح وتسهل لما تغلط. الاستماع اختياري وتقدر تتخطاه. لو مش عارف، دوس «مش عارف» — ده بيساعدنا نحدد مستواك بدقة أكتر من التخمين.</p>';
       h += mascotLine(cheers[0]);
       if (last) {
         h += '<p class="note">آخر نتيجة ليك: <bdi dir="ltr">' + esc(last.level) + '</bdi> · ' +
@@ -540,6 +554,9 @@
         h += '<button class="opt" type="button" data-pos="' + pos + '"><span class="n">' + (pos + 1) +
           '</span><span class="tx' + (isEnglishText(txt) ? ' en' : '') + '">' + esc(txt) + '</span></button>';
       });
+      if (current.skill === 'listening') {
+        h += '<button class="dk" id="hkppSkipListen" type="button">تخطي — الاستماع اختياري 💛</button>';
+      }
       h += '<button class="dk" id="hkppDK" type="button">مش عارف</button>';
       h += '</div>';
       wrap.innerHTML = h;
@@ -568,6 +585,16 @@
           next();
         };
       });
+      var skipBtn = wrap.querySelector('#hkppSkipListen');
+      if (skipBtn) {
+        skipBtn.onclick = function () {
+          if (locked) { return; }
+          locked = true;
+          try { if (root.speechSynthesis) root.speechSynthesis.cancel(); } catch (e) {}
+          answerItem(st, current, -2);
+          next();
+        };
+      }
       wrap.querySelector('#hkppDK').onclick = function () {
         if (locked) { return; }
         locked = true;
@@ -597,7 +624,7 @@
         var sk = result.skills[s];
         h += '<div class="skillrow"><span class="nm">' + esc(SKILL_AR[s]) + '</span>' +
           '<span class="lv">' + esc(sk.level || '—') + '</span>' +
-          '<span class="sc">' + sk.correct + ' صح من ' + sk.asked +
+          '<span class="sc">' + (sk.asked ? sk.correct + ' صح من ' + sk.asked : 'اختياري — اتخطى 💛') +
           (sk.dontKnow ? ' · مش عارف ' + sk.dontKnow : '') + '</span></div>';
       });
       h += '<p class="note">تقدير كل مهارة لوحدها تقريبي، لأنه مبني على أسئلة قليلة لكل مهارة.</p></div>';
@@ -618,7 +645,7 @@
       }
       h += '</div>';
 
-      var missed = result.review.filter(function (r) { return !r.ok; });
+      var missed = result.review.filter(function (r) { return !r.ok && !r.skipped; });
       if (missed.length) {
         h += '<div class="card"><details><summary>راجع اللي فاتك (' + missed.length + ')</summary>';
         missed.forEach(function (r) {
