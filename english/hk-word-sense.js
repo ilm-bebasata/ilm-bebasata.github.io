@@ -657,7 +657,7 @@
   };
 
   /* ---------- ٣) جذور الكلمة ---------- */
-  var NO_LEMMA = { hardly: 1, once: 1, tough: 1, only: 1, early: 1, likely: 1, lonely: 1, lovely: 1, friendly: 1, silly: 1, ugly: 1, easy: 1, busy: 1 };
+  var NO_LEMMA = { hardly: 1, once: 1, tough: 1, only: 1, early: 1, likely: 1, lonely: 1, lovely: 1, friendly: 1, silly: 1, ugly: 1, easy: 1, busy: 1, drawer: 1, dressing: 1, speaker: 1, player: 1, teacher: 1, worker: 1, builder: 1, farmer: 1, singer: 1, dancer: 1, writer: 1, reader: 1, runner: 1, swimmer: 1, driver: 1, rider: 1, waiter: 1, container: 1, corner: 1, finger: 1, cover: 1, letter: 1, member: 1, order: 1, offer: 1, owner: 1, power: 1, tower: 1, flower: 1, shower: 1 };
   /* كلمات بتخلص بـ ing أو ed ومش أفعال (spring · thing · ring · shed · red) */
   var NOT_ING = { spring: 1, springs: 1, thing: 1, things: 1, ring: 1, rings: 1, bring: 1, brings: 1, sing: 1, sings: 1, king: 1, kings: 1, wing: 1, wings: 1, string: 1, strings: 1, swing: 1, morning: 1, evenings: 1, evening: 1, during: 1, ceiling: 1, nothing: 1, something: 1, everything: 1, anything: 1, building: 1, wedding: 1, meeting: 1, ending: 1, feeling: 1, meaning: 1 };
   var NOT_ED = { bed: 1, beds: 1, red: 1, shed: 1, sheds: 1, need: 1, needs: 1, feed: 1, feeds: 1, seed: 1, seeds: 1, speed: 1, hundred: 1, sacred: 1, wicked: 1, naked: 1, hatred: 1, hundred2: 0 };
@@ -760,6 +760,7 @@
     trough: "حوض / معلف", tub: "حوض / بانيو", turnip: "لفت", violet: "بنفسجي / بنفسجة",
     walnut: "جوز", weasel: "ابن عرس", whip: "سوط / يسوط", wig: "باروكة",
     willow: "شجرة الصفصاف", yarn: "خيط غزل / حكاية", yolk: "صفار البيض",
+    dressing: "صوص السلطة / تتبيلة / تضميد", drawer: "درج",
     bathtub: "بانيو / حوض استحمام",
     closet: "دولاب",
     driveway: "مدخل العربية",
