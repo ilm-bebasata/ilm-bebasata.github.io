@@ -21,3 +21,6 @@ img,svg,video{max-width:100%}
 @media(max-height:740px){.hkwow-hero{padding:16px}.hkwow-hero img{width:88px;height:88px}.hkwow-hero h2{font-size:24px}.top,.rhead{padding:14px 16px 16px!important}.appname{font-size:26px!important}}
 @media(max-height:640px){.hkwow-hero p{display:none}.mascotrow img,#pathFox{width:84px!important;height:84px!important}button{min-height:44px}}
 body.hk-night,body.dark{color:var(--hk-cream)!important}
+/* Evidence-based: one task per screen, CTA in thumb zone, scroll for browsing/reading */
+.checkbtn,.startbtn{width:100%;max-width:680px;margin-inline:auto;display:block}
+#s-ex .opt,#s-quiz .opt{min-height:56px}
