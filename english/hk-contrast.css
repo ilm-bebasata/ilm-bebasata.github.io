@@ -137,3 +137,14 @@ html[data-theme="night"] .hkdelight-card p,body.hk-night .hkdelight-card p,
 html[data-theme="night"] .hkdelight-card span,body.hk-night .hkdelight-card span{color:#FFF7EA!important}
 html[data-theme="night"] .hkwow-featured,body.hk-night .hkwow-featured{background:linear-gradient(120deg,#3A2E14,#4A3A18)!important;color:#FFF7EA!important}
 html[data-theme="night"] .hkwow-featured p,body.hk-night .hkwow-featured p{color:#F5E6C8!important}
+
+/* دلالية + عمى ألوان: لون + علامة */
+.opt.good,#hkRivalModal .opt.good{background:#DFF3E6!important;color:#14532D!important;border-color:#2E7D5B!important}
+.opt.bad,#hkRivalModal .opt.bad{background:#FDECEA!important;color:#7A1F1A!important;border-color:#B3261E!important}
+.opt.good:after{content:" ✓";font-weight:950}.opt.bad:after{content:" ✕";font-weight:950}
+body.hk-night .opt.good{background:#123B2A!important;color:#B9F0CE!important}
+body.hk-night .opt.bad{background:#4A1E1A!important;color:#FFC9C2!important}
+.hkrival-bar i{background:linear-gradient(90deg,#0E7C86,#F2B705)!important}
+.hkrival-week span.on{background:#F2B705!important;border-color:#C98A00!important;color:#14332F!important}
+.hkrival-card{background:linear-gradient(135deg,#FFF1D6,#D9F2EE)!important;color:#14332F!important}
+body.hk-night .hkrival-card{background:linear-gradient(135deg,#0E3D3A,#2E2A5C)!important;color:#FFF7EA!important}
