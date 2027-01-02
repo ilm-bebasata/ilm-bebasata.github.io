@@ -152,5 +152,3 @@
     boot();
   }
 })();
-
-/* retrigger pages build 232 */
