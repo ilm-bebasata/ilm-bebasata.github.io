@@ -81,8 +81,8 @@
     })[0] || null;
   }
 
-  var CSS = '#hkPodcast{position:fixed;inset:0;z-index:1300;background:rgba(24,32,38,.72);display:flex;align-items:flex-end;justify-content:center}' +
-    '#hkPodcast .sheet{background:#FFF8EF;color:#22303A;width:100%;max-width:680px;max-height:94vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:20px}' +
+  var CSS = '#hkPodcast{position:fixed;inset:0;z-index:1300;background:rgba(24,32,38,.72);display:flex;align-items:center;justify-content:center}' +
+    '#hkPodcast .sheet{position:relative;transform:none;left:auto;right:auto;bottom:auto;margin:0 auto;border-radius:26px;background:#FFF8EF;color:#22303A;width:100%;max-width:680px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:20px}' +
     '#hkPodcast h2{margin:0 0 6px}#hkPodcast .sub{color:#5A6B73;line-height:1.9;margin:0 0 12px}' +
     '#hkPodcast .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}' +
     '#hkPodcast button{border:0;border-radius:999px;padding:11px 16px;font-weight:900;cursor:pointer;background:#EAF7F5;color:#0B6B6B;min-height:48px}' +

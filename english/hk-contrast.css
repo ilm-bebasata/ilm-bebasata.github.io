@@ -1,0 +1,92 @@
+/* حكايات · إصلاح تباين ومواضع (build 243) — يُحمَّل أخيرًا.
+   السبب الجذري: إعادة التصميم فرضت خلفيات فاتحة بينما متغيرات الثيم
+   الليلي الافتراضي تترك النص فاتحًا. هنا كل سطح له نص مضمون ≥4.5:1
+   في الفاتح والليلي معًا، وشريط تنقل صلب، وشيتات ظاهرة في الشاشة. */
+
+/* ===== فاتح (الافتراضي هنا) ===== */
+:root{--hkc-ink:#102E2B;--hkc-ink2:#33524D;--hkc-card:#FFFFFF;--hkc-paper:#FFF8EC;--hkc-nav:#FFFFFF}
+.card,.stat,.story,.lvl,.wod,.chap,.fcard,.hkd-card,.hkd-sec,.hl2,.hl2-row,.sheetin,.opt,.mascotrow{
+  background:var(--hkc-card)!important;color:var(--hkc-ink)!important}
+.card *, .story *, .lvl *, .hl2-row *, .opt *{color:inherit}
+small,.meta,.sub,.hl2-meta,.story .meta,.hl2-h,.hl2-sub,.hl2-conth{color:var(--hkc-ink2)!important}
+.hl2-n,.hl2-h1,.hl2-head h1,.hl2-contn,.hl2-sh b,.story h3,.card h3,.lvl h3,.sec-title{color:var(--hkc-ink)!important}
+.hl2-pct,.hl2-meta em{color:#0B6B5E!important}
+#rText,.text,.rtext{background:var(--hkc-paper)!important;color:#1C3532!important}
+#rText .sent,#rText .w,.text .sent,.text .w,.sent{color:#1C3532!important}
+#rText .sent .ar,.sent .ar{color:#3D5A54!important}
+#rText .sent.on,#rText .sent.active{background:#FFE29A!important;color:#3A2A00!important}
+#rText .sent.on .w,#rText .sent.active .w{color:#3A2A00!important}
+.foxbubble{color:#073B3A!important}
+/* كروت ملونة: تدرجات أغمق عشان الأبيض يعدي 4.5 */
+.hkdelight-card{color:#FFFFFF!important}
+.hkdelight-card h3,.hkdelight-card p,.hkdelight-card span{color:#FFFFFF!important}
+.hkdelight .c1{background:linear-gradient(135deg,#B33A1F,#8A5A00)!important}
+.hkdelight .c2{background:linear-gradient(135deg,#5B3DF0,#C2185B)!important}
+.hkdelight .c3{background:linear-gradient(135deg,#00796B,#01579B)!important}
+.hkdelight .c4{background:linear-gradient(135deg,#1B7A43,#00796B)!important}
+.hkdelight button{background:#FFFFFF!important;color:#073B3A!important}
+.hkbadges span{background:rgba(0,0,0,.28)!important;color:#FFFFFF!important}
+.lvl.a1 .badge{background:#177245!important}.lvl.a2 .badge{background:#00796B!important}
+.lvl.b1 .badge{background:#01579B!important}.lvl.b2 .badge{background:#5B3DF0!important}
+.lvl.c1 .badge{background:#C2185B!important}
+.lvl.c2 .badge{background:linear-gradient(120deg,#5B3DF0,#C2185B)!important}
+.badge,.chip{color:#FFFFFF}
+.primary,.startbtn,.checkbtn,.play,.hkd-btn,.guidebtn{
+  background:linear-gradient(180deg,#D84315,#BF360C)!important;color:#FFFFFF!important}
+.hkwow-hero p,.hkwow-featured p,.unitbanner span{color:#FFFFFF!important}
+.hkwow-pills span{background:rgba(0,0,0,.30)!important;color:#FFFFFF!important}
+/* شريط تنقل صلب + مساحة محتوى */
+.nav{background:var(--hkc-nav)!important;opacity:1!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;z-index:900!important;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;
+  border-top:2px solid rgba(7,59,58,.16)!important}
+.nav button{color:#33524D!important;background:transparent!important}
+.nav button.on{color:#BF360C!important}
+.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
+.screen{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#s-read{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+/* شيتات/مودالات: ظاهرة داخل الشاشة دائمًا (قاعدة .sheet العامة كانت
+   بتحركها translateY(110%) بره الشاشة) */
+#hkPodcast,#hkRivalModal{align-items:center!important;justify-content:center!important;
+  padding:14px!important;box-sizing:border-box;z-index:2000!important}
+#hkPodcast .sheet,#hkRivalModal .sheet{position:relative!important;transform:none!important;
+  left:auto!important;right:auto!important;bottom:auto!important;margin:0 auto!important;
+  max-height:92dvh!important;overflow-y:auto!important;border-radius:26px!important;
+  box-sizing:border-box}
+#hkGuide,#hkExitTest,#hkWeekPlan,#hkFlashPrint{align-items:center!important;z-index:2000!important}
+#hkGuide .hkg-sheet,#hkExitTest .hket-sheet,#hkWeekPlan .hkwp-sheet,#hkFlashPrint .hkfp-sheet{
+  transform:none!important;position:relative!important;max-height:92dvh!important}
+.sheet.on{transform:none!important}
+
+/* ===== ليلي ===== */
+html[data-theme="night"] body,html[data-theme="forest"] body,body.hk-night{
+  background:linear-gradient(180deg,#0B2422 0,#0E2E2A 45%,#14243A 100%)!important;color:#FFF8EC!important}
+html[data-theme="night"] .card,html[data-theme="forest"] .card,body.hk-night .card,
+html[data-theme="night"] .story,html[data-theme="forest"] .story,body.hk-night .story,
+html[data-theme="night"] .lvl,html[data-theme="forest"] .lvl,body.hk-night .lvl,
+html[data-theme="night"] .hl2-row,html[data-theme="forest"] .hl2-row,body.hk-night .hl2-row,
+html[data-theme="night"] .stat,body.hk-night .stat,html[data-theme="night"] .opt,body.hk-night .opt,
+html[data-theme="night"] .mascotrow,body.hk-night .mascotrow,
+html[data-theme="night"] .sheetin,body.hk-night .sheetin{
+  background:#173B37!important;color:#FFF8EC!important;border-color:rgba(255,248,236,.18)!important}
+html[data-theme="night"] small,body.hk-night small,html[data-theme="night"] .meta,body.hk-night .meta,
+html[data-theme="night"] .sub,body.hk-night .sub,html[data-theme="night"] .hl2-h,body.hk-night .hl2-h,
+html[data-theme="night"] .hl2-meta,body.hk-night .hl2-meta,html[data-theme="night"] .hl2-sub,body.hk-night .hl2-sub{
+  color:#CFE8DF!important}
+html[data-theme="night"] .hl2-n,body.hk-night .hl2-n,html[data-theme="night"] .story h3,body.hk-night .story h3,
+html[data-theme="night"] .sec-title,body.hk-night .sec-title,html[data-theme="night"] .hl2-head h1,body.hk-night .hl2-head h1,
+html[data-theme="night"] .hl2-contn,body.hk-night .hl2-contn,html[data-theme="night"] .hl2-sh b,body.hk-night .hl2-sh b{
+  color:#FFF8EC!important}
+html[data-theme="night"] .hl2-pct,body.hk-night .hl2-pct{color:#7FE3C3!important}
+html[data-theme="night"] #rText,body.hk-night #rText,html[data-theme="night"] .text,body.hk-night .text{
+  background:#14312E!important;color:#FFF3D6!important}
+html[data-theme="night"] #rText .sent,body.hk-night #rText .sent,
+html[data-theme="night"] #rText .w,body.hk-night #rText .w{color:#FFF3D6!important}
+html[data-theme="night"] .sent .ar,body.hk-night .sent .ar{color:#CFE8DF!important}
+html[data-theme="night"] #rText .sent.on,body.hk-night #rText .sent.on{background:#FFE29A!important;color:#3A2A00!important}
+html[data-theme="night"] #rText .sent.on .w,body.hk-night #rText .sent.on .w{color:#3A2A00!important}
+html[data-theme="night"] .nav,html[data-theme="forest"] .nav,body.hk-night .nav{
+  background:#0E2E2A!important;border-top-color:rgba(255,248,236,.22)!important}
+html[data-theme="night"] .nav button,body.hk-night .nav button{color:#CFE8DF!important}
+html[data-theme="night"] .nav button.on,body.hk-night .nav button.on{color:#FFB59A!important}
+html[data-theme="night"] .foxbubble,body.hk-night .foxbubble{background:#FFF3D6!important;color:#073B3A!important}

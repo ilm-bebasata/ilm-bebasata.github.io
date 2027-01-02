@@ -18,8 +18,8 @@
 .hkrival-cast figcaption{font-weight:900;font-size:14px}
 .hkrival-cast small{display:block;line-height:1.6;color:#4b6470}
 .hkrival-input{width:100%;min-height:50px;border-radius:14px;border:2px solid #e5d5bd;padding:10px 12px;font:700 15px inherit;margin:6px 0;box-sizing:border-box}
-#hkRivalModal{position:fixed;inset:0;z-index:1300;background:rgba(18,34,40,.74);display:flex;align-items:flex-end;justify-content:center}
-#hkRivalModal .sheet{background:#fff8ef;color:#17303a;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:20px;box-sizing:border-box}
+#hkRivalModal{position:fixed;inset:0;z-index:1300;background:rgba(18,34,40,.74);display:flex;align-items:center;justify-content:center}
+#hkRivalModal .sheet{position:relative;transform:none;left:auto;right:auto;bottom:auto;margin:0 auto;#fff8ef;color:#17303a;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border-radius:26px 26px 0 0;padding:20px;box-sizing:border-box}
 #hkRivalModal .q{font-size:22px;font-weight:900;line-height:1.6;margin:10px 0}
 #hkRivalModal .opt{display:block;width:100%;min-height:54px;margin:8px 0;border-radius:16px;border:2px solid #eadbc4;border-bottom-width:5px;background:#fff;font:900 17px inherit;cursor:pointer;color:#17303a;padding:12px}
 #hkRivalModal .opt.good{background:#dcf7e3;border-color:#2fbf71}
@@ -29,6 +29,6 @@
 body.hk-night .hkrival-card{background:linear-gradient(135deg,#1d2f38,#33243d);color:#fff8ef;border-color:#3d5563}
 body.hk-night .hkrival-week span,body.hk-night .hkrival-cast figure{background:#24363f;color:#fff8ef;border-color:#3d5563}
 body.hk-night .hkrival-cast small{color:#c7d6db}
-body.hk-night #hkRivalModal .sheet{background:#1d2a31;color:#fff8ef}
+body.hk-night #hkRivalModal .sheet{position:relative;transform:none;left:auto;right:auto;bottom:auto;margin:0 auto;#1d2a31;color:#fff8ef}
 body.hk-night #hkRivalModal .opt{background:#24363f;color:#fff8ef;border-color:#3d5563}
 @media (prefers-reduced-motion:reduce){.hkrival-bar i{transition:none}.hkrival-btn:active{transform:none}}
