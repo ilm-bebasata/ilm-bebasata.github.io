@@ -23,7 +23,7 @@
     ["talker.js", 5],
     ["azkar.js", 4],
     ["listenbook.js", 4],
-    ["srs.js", 2],
+    ["srs.js", 3],
     ["hk-level-exam.js", 10],
     ["hk-lv-explain.js", 2],
     ["hk-import.js", 54],
