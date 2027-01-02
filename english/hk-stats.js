@@ -109,7 +109,7 @@
           '<div class="hks-card"><b>' + ar(d.words) + '</b><span>كلمة في مكتبتك</span></div>' +
           '<div class="hks-card"><b>' + ar(d.due) + '</b><span>كلمة مستنية المراجعة</span></div>' +
           '<div class="hks-card"><b>' + ar(d.read) + '</b><span>قصة خلصتها</span></div>' +
-          '<div class="hks-card"><b>' + ar(d.left) + '</b><span>قصة فاضلة</span></div>' +
+          '<div class="hks-card"><b>' + ar(d.left) + '</b><span>محتوى فاضل</span></div>' +
         '</div>' +
         '<div class="hks-sec">نشاط آخر 7 أيام</div>' +
         ((d.weekWords + d.weekLessons) ? ('<div class="hks-bars">' + bars + '</div>')
