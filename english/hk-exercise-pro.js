@@ -607,6 +607,13 @@
       wst.textContent = '#hkExPro *{overflow-wrap:break-word}';
       (document.head || document.documentElement).appendChild(wst);
     }
+    /* الستايل لازم يتأكد إنه متحمّل قبل الرسم: الملف كان مش مربوط في index.html
+       فالعنصر كان بيتحط static آخر الصفحة (y=4525) والمستخدم مش شايف حاجة. */
+    if (!document.getElementById('hkExProCSS')) {
+      var lk = document.createElement('link');
+      lk.id = 'hkExProCSS'; lk.rel = 'stylesheet'; lk.href = 'hk-exercise-pro.css?v=2';
+      (document.head || document.documentElement).appendChild(lk);
+    }
     rootEl = document.createElement('div');
     rootEl.id = 'hkExPro'; rootEl.dir = 'rtl';
     rootEl.innerHTML = '<div class="hkxp-card" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
@@ -614,6 +621,24 @@
       '<h3>' + esc(title) + '</h3><div class="hkxp-bar"><i></i></div>' +
       '<div class="hkxp-meta"></div><div class="hkxp-body"></div></div>';
     document.body.appendChild(rootEl);
+    /* احتياط لو الستايل اتأخر: نضمن إن العنصر ظاهر ومتثبت على الشاشة */
+    try {
+      rootEl.style.position = 'fixed';
+      rootEl.style.inset = '0';
+      rootEl.style.zIndex = '1300';
+      rootEl.style.display = 'flex';
+      rootEl.style.alignItems = 'flex-end';
+      rootEl.style.justifyContent = 'center';
+    } catch (e) {}
+    setTimeout(function () {
+      try {
+        var rr = rootEl.getBoundingClientRect();
+        if (rr.top > (window.innerHeight || 800) - 40 || rr.bottom < 40) {
+          rootEl.style.position = 'fixed'; rootEl.style.inset = '0';
+          try { rootEl.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (e2) { rootEl.scrollIntoView(false); }
+        }
+      } catch (e3) {}
+    }, 40);
     if (window.HKA11Y) HKA11Y.trap(rootEl, { close: close }); /* Phase8 a11y */
     rootEl.querySelector('.hkxp-x').onclick = close;
     rootEl.addEventListener('click', function (e) { if (e.target === rootEl) close(); });
